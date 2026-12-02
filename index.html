@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DP_MATH_QUIZ | Sanjivani International School</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Blinking Green Sanjivani Monthly GK Quiz Button */
+    @keyframes greenBlink {
+      0%, 100% {
+        background-color: #15803d;
+        box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+        transform: scale(1);
+      }
+      50% {
+        background-color: #10b981;
+        box-shadow: 0 0 18px rgba(16, 185, 129, 0.95);
+        transform: scale(1.03);
+      }
+    }
+
+    .gk-header-btn {
+      background-color: #15803d;
+      color: #ffffff;
+      border: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      animation: greenBlink 1.4s infinite ease-in-out;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .gk-card-accent {
+      border-top: 5px solid #10b981;
+    }
+
+    .btn-gk-green {
+      background: linear-gradient(135deg, #15803d 0%, #10b981 100%);
+      color: #ffffff;
+      padding: 0.85rem 1.8rem;
+      border-radius: var(--radius-md);
+      border: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+      transition: all 0.2s;
+      width: 100%;
+    }
+
+    .btn-gk-green:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+    }
+
+    @media (max-width: 768px) {
+      .portal-header { flex-direction: column; gap: 0.75rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+
+  <!-- Navigation Header with Blinking Green GK Portal on Right -->
+  <header class="portal-header">
+    <div class="brand-wrapper" style="cursor: pointer;" onclick="switchRole('student')">
+      <div class="brand-icon">∑</div>
+      <div class="portal-brand">
+        <h1 id="headerPortalName">DP_MATH_QUIZ</h1>
+        <p id="headerTagline"></p>
+      </div>
+    </div>
+
+    <!-- Right-Side Blinking Green Sanjivani Monthly GK Quiz Button -->
+    <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; justify-content: center;">
+      <button class="gk-header-btn" id="headerGkBtn" onclick="openGkPortal()">
+        🌿 Sanjivani International Monthly GK Quiz
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Portal Navigation Tabs -->
+    <div class="role-tabs-wrapper" id="mainRoleTabsWrapper">
+      <div class="role-tabs">
+        <button class="role-tab-btn active" id="tabBtnStudent" onclick="switchRole('student')">👨‍🎓 Math Portal</button>
+        <button class="role-tab-btn" id="tabBtnGk" style="color: #15803d;" onclick="openGkPortal()">🌿 Monthly GK Quiz</button>
+        <button class="role-tab-btn" id="tabBtnAdmin" onclick="switchRole('admin')">🔒 Admin</button>
+      </div>
+    </div>
+
+    <!-- ==================== 1. STUDENT MATH VIEW ==================== -->
+    <div id="studentRoleView">
+      
+      <!-- STEP 1: Clean Student Login Form (No student name pre-selected) -->
+      <section id="studentLoginCard" class="app-card">
+        <div style="text-align: center; margin-bottom: 1.5rem;">
+          <h2 style="color: var(--primary-navy); font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px;">
+            Student Assessment Login
+          </h2>
+          <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 0.3rem;">
+            Grades 7–10 • Select your class details & enter PIN
+          </p>
+        </div>
+
+        <form onsubmit="handleStudentLogin(event)">
+          <div class="input-grid">
+            <div class="input-group">
+              <label class="input-label" for="selectGrade">1. Select Grade</label>
+              <select id="selectGrade" class="input-field" onchange="onGradeSelected()" required>
+                <option value="" disabled selected>-- Select Grade --</option>
+                <option value="7">Grade 7</option>
+                <option value="8">Grade 8</option>
+                <option value="9">Grade 9</option>
+                <option value="10">Grade 10</option>
+              </select>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label" for="selectSection">2. Select Section</label>
+              <select id="selectSection" class="input-field" onchange="onSectionSelected()" required>
+                <option value="" disabled selected>-- Select Section --</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="input-grid">
+            <div class="input-group">
+              <label class="input-label" for="selectStudentName">3. Choose Your Name</label>
+              <select id="selectStudentName" class="input-field" required>
+                <option value="" disabled selected>-- Select Your Name --</option>
+              </select>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label" for="studentPinInput">4. Enter 4-Digit PIN</label>
+              <input type="password" id="studentPinInput" class="input-field" placeholder="••••" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" required />
+            </div>
+          </div>
+
+          <p id="pinErrorMessage" style="color: var(--rose-border); font-size: 0.85rem; font-weight: 700; margin-bottom: 1rem; display: none;">
+            ⚠️ Incorrect PIN. Please check your assigned 4-digit code.
+          </p>
+
+          <button type="submit" class="btn-primary" style="margin-top: 0.2rem;">Verify & Select Chapter →</button>
+        </form>
+      </section>
+
+      <!-- STEP 2: Grade 7 Chapter Selection Hub -->
+      <section id="chapterSelectionCard" class="app-card" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap;">
+          <div>
+            <h3 style="color: var(--primary-navy); font-size: 1.35rem; font-weight: 800;">
+              Select Mathematics Chapter
+            </h3>
+            <p style="color: var(--text-muted); font-size: 0.88rem;">
+              Student: <strong id="chapterStudentName" style="color: var(--brand-blue);"></strong>
+            </p>
+          </div>
+          <button class="btn-secondary" onclick="returnToLogin()">Sign Out</button>
+        </div>
+
+        <div class="chapters-grid" id="chaptersContainer"></div>
+      </section>
+
+      <!-- STEP 3: Student Briefing Screen -->
+      <section id="studentBriefingCard" class="app-card" style="display: none;">
+        <h3 style="color: var(--primary-navy); font-size: 1.35rem; font-weight: 800;">
+          Welcome, <span id="briefingStudentName" style="color: var(--brand-blue);"></span>!
+        </h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.2rem;">
+          Assessment: <strong id="briefingChapterName" style="color: var(--primary-navy);"></strong>
+        </p>
+
+        <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 1.25rem; margin: 1.25rem 0;">
+          <div style="font-weight: 800; color: var(--primary-navy); font-size: 0.92rem; margin-bottom: 0.5rem;">
+            🏆 Speed & Accuracy Trophies:
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.86rem; color: #334155;">
+            <div>⚡ <strong>Lightning Badge:</strong> Solve correctly under 10 seconds!</div>
+            <div>🎯 <strong>Bullseye Badge:</strong> Solve correctly under 20 seconds!</div>
+            <div>🧠 <strong>Scholar Brain:</strong> Solve correctly under 30 seconds!</div>
+            <div>⭐ <strong>Star Badge:</strong> Solve correctly within 40 seconds!</div>
+          </div>
+        </div>
+
+        <div style="background: #fffbeb; border: 1.5px solid #fef3c7; border-radius: 10px; padding: 0.9rem 1.1rem; margin-bottom: 1.25rem; font-size: 0.84rem; color: #92400e; line-height: 1.5;">
+          🔒 <strong>Official Test Policy:</strong> Once the official test starts, <strong>you cannot pause, exit, or go back</strong>. Any page refresh or exit will automatically submit your test.
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 0.65rem 1rem; border-radius: 10px; border: 1px solid #e2e8f0; margin-bottom: 1.4rem;">
+          <span style="font-size: 0.85rem; font-weight: 600; color: #475569;">Timer "Tik-Tik" Sound</span>
+          <input type="checkbox" id="studentAudioToggle" checked style="width: 18px; height: 18px; cursor: pointer;" />
+        </div>
+
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+          <button class="btn-secondary" style="flex: 1; padding: 0.85rem; font-size: 0.92rem;" onclick="startDemoQuiz()">
+            🧪 Try Practice Demo (3 Questions)
+          </button>
+          <button class="btn-primary" style="flex: 1.2; padding: 0.85rem;" onclick="startOfficialQuiz()">
+            🚀 Start Official Quiz (20 Questions)
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 4: Interactive Quiz Card (Shared by Math & GK) -->
+      <section id="studentQuizCard" class="app-card" style="display: none;">
+        
+        <div id="quizModeBanner" style="display: flex; justify-content: space-between; align-items: center; background: #fee2e2; border: 1px solid #fca5a5; padding: 0.4rem 0.9rem; border-radius: 8px; margin-bottom: 0.9rem; font-size: 0.82rem; font-weight: 700; color: #991b1b;">
+          <span>🔒 OFFICIAL TEST IN PROGRESS</span>
+          <span id="quizLockIndicator">🔒 LOCKED</span>
+        </div>
+
+        <div class="student-trophy-bar">
+          <div class="trophy-student-info">
+            <span style="font-weight: 800; font-size: 0.95rem; color: var(--primary-navy);" id="quizActiveStudentName"></span>
+            <span style="font-size: 0.78rem; background: #e2e8f0; padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: 700;" id="quizActiveStudentSec"></span>
+          </div>
+
+          <div class="trophy-group">
+            <div class="reward-pill lightning" title="Solved under 10 seconds">⚡ <span id="countLightning">0</span></div>
+            <div class="reward-pill bullseye"  title="Solved under 20 seconds">🎯 <span id="countBullseye">0</span></div>
+            <div class="reward-pill brain"     title="Solved under 30 seconds">🧠 <span id="countBrain">0</span></div>
+            <div class="reward-pill"           title="Standard correct solve">⭐ <span id="countStar">0</span></div>
+          </div>
+        </div>
+
+        <div id="appreciationBadge" class="appreciation-popup"></div>
+
+        <div class="quiz-statusbar">
+          <span class="quiz-step-tag" id="quizCounter">Problem 1</span>
+
+          <div class="timer-widget" id="timerWidget">
+            <svg class="timer-circle-svg" viewBox="0 0 36 36">
+              <path class="timer-circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+              <path id="timerCircleProgress" class="timer-circle-progress" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+            </svg>
+            <span class="timer-text" id="timeRemaining">40s</span>
+          </div>
+
+          <div style="font-family: var(--font-mono); font-weight: 700; color: var(--brand-blue);" id="quizScoreTracker">Score: 0</div>
+        </div>
+
+        <div id="quizQuestionArea">
+          <span class="question-topic" id="qTopic"></span>
+          <div class="question-text" id="qText"></div>
+          <div class="options-grid" id="qOptions"></div>
+          <div class="explanation-box" id="qExplanation"></div>
+
+          <div style="margin-top: 1.5rem; display: flex; justify-content: flex-end;">
+            <button class="btn-primary" id="btnNext" onclick="nextQuestion()" style="display: none; width: auto;">Next Question →</button>
+          </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="quizResultArea" style="display: none; text-align: center; padding: 2rem 0;">
+          <h3 style="color: var(--primary-navy); font-size: 1.6rem; font-weight: 800;" id="resultHeaderTitle">Assessment Completed!</h3>
+          <div style="width: 100px; height: 100px; border-radius: 50%; background: #f8fafc; border: 4px solid var(--brand-blue); color: var(--primary-navy); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 2rem; font-weight: 800; margin: 1.25rem auto;" id="finalScoreVal">0/0</div>
+          
+          <div style="display: inline-flex; gap: 0.8rem; margin-bottom: 1.5rem; flex-wrap: wrap; justify-content: center;">
+            <div class="reward-pill lightning" style="font-size: 0.9rem; padding: 0.4rem 0.8rem;">⚡ Lightning (<span id="sumLightning">0</span>)</div>
+            <div class="reward-pill bullseye"  style="font-size: 0.9rem; padding: 0.4rem 0.8rem;">🎯 Bullseye (<span id="sumBullseye">0</span>)</div>
+            <div class="reward-pill brain"     style="font-size: 0.9rem; padding: 0.4rem 0.8rem;">🧠 Scholar (<span id="sumBrain">0</span>)</div>
+          </div>
+
+          <p id="feedbackText" style="color: #475569; font-size: 1rem; margin-bottom: 1.5rem;"></p>
+          <button class="btn-primary" id="btnAfterQuizAction" onclick="handlePostQuizNavigation()" style="width: auto;">Continue</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== 2. SANJIVANI MONTHLY GK QUIZ (OPEN TO ALL) ==================== -->
+    <div id="gkRoleView" style="display: none;">
+      <section class="app-card gk-card-accent">
+        <div style="text-align: center; margin-bottom: 1.5rem;">
+          <span style="background: #dcfce7; color: #15803d; border: 1px solid #86efac; padding: 0.3rem 0.8rem; border-radius: 999px; font-size: 0.78rem; font-weight: 800;">
+            20 RANDOM QUESTIONS FROM 600 BANK • PRACTICE & RECORD
+          </span>
+          <h2 style="color: #14532d; font-size: 1.55rem; font-weight: 800; margin-top: 0.6rem;">
+            🌿 Sanjivani International Monthly GK Quiz
+          </h2>
+          <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 0.3rem;">
+            Practice anytime from home! Every attempt and date is recorded in Admin.
+          </p>
+        </div>
+
+        <form onsubmit="startGkQuiz(event)">
+          <div class="input-group">
+            <label class="input-label" for="gkStudentName">1. Student Full Name</label>
+            <input type="text" id="gkStudentName" class="input-field" placeholder="Enter your full name" required />
+          </div>
+
+          <div class="input-grid">
+            <div class="input-group">
+              <label class="input-label" for="gkStudentGrade">2. Select Class / Grade</label>
+              <select id="gkStudentGrade" class="input-field" required>
+                <option value="" disabled selected>-- Select Grade --</option>
+                <option value="Grade 5">Grade 5</option>
+                <option value="Grade 6">Grade 6</option>
+                <option value="Grade 7">Grade 7</option>
+                <option value="Grade 8">Grade 8</option>
+                <option value="Grade 9">Grade 9</option>
+                <option value="Grade 10">Grade 10</option>
+              </select>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label" for="gkStudentSection">3. Section / Division</label>
+              <input type="text" id="gkStudentSection" class="input-field" placeholder="e.g. A, B, C" maxlength="5" required />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-gk-green" style="margin-top: 0.5rem;">
+            🌿 Start 20-Question GK Practice Quiz →
+          </button>
+        </form>
+      </section>
+    </div>
+
+    <!-- ==================== 3. ADMIN VIEW ==================== -->
+    <div id="adminRoleView" style="display: none;">
+      <section class="app-card" id="adminAuthCard">
+        <h3 style="color: var(--primary-navy); font-size: 1.3rem; font-weight: 800; margin-bottom: 0.3rem;">
+          Administrator Gate
+        </h3>
+        <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1.25rem;">
+          Grade-wise Math and Monthly GK Quiz practice logs are strictly restricted to admin.
+        </p>
+        <form onsubmit="handleAdminLogin(event)">
+          <div class="input-group">
+            <label class="input-label" for="adminPasscode">Admin Password</label>
+            <input type="password" id="adminPasscode" class="input-field" placeholder="Enter admin password" required />
+          </div>
+          <button type="submit" class="btn-primary">Access Performance Rosters →</button>
+        </form>
+      </section>
+
+      <section class="app-card" id="adminRankingsCard" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
+          <div>
+            <h3 style="color: var(--primary-navy); font-size: 1.3rem; font-weight: 800;">
+              📊 Student Performance & Date-Wise Logs
+            </h3>
+            <span style="font-size: 0.8rem; color: #64748b;">Every practice attempt with date & marks is recorded</span>
+          </div>
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="btn-secondary" onclick="clearGradeRankings()">Reset Active Tab</button>
+            <button class="btn-secondary" onclick="logoutAdmin()">Sign Out</button>
+          </div>
+        </div>
+
+        <div class="grade-tab-nav">
+          <button class="grade-tab-btn active" onclick="setAdminActiveGrade(7)">Grade 7</button>
+          <button class="grade-tab-btn" onclick="setAdminActiveGrade(8)">Grade 8</button>
+          <button class="grade-tab-btn" onclick="setAdminActiveGrade(9)">Grade 9</button>
+          <button class="grade-tab-btn" onclick="setAdminActiveGrade(10)">Grade 10</button>
+          <button class="grade-tab-btn" style="color: #15803d;" onclick="setAdminActiveGrade('GK')">🌿 Monthly GK</button>
+        </div>
+
+        <div style="overflow-x: auto;">
+          <table class="ranking-table">
+            <thead>
+              <tr>
+                <th style="width: 7%;">#</th>
+                <th style="width: 24%;">Student Name</th>
+                <th style="width: 13%;">Class/Sec</th>
+                <th style="width: 20%;">Date & Time</th>
+                <th style="width: 14%;">Trophies</th>
+                <th style="width: 22%; text-align: right;">Marks / Score</th>
+              </tr>
+            </thead>
+            <tbody id="adminGradeTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- Bottom-Left Teacher Profile Dock -->
+  <footer class="portal-footer" id="portalFooter">
+    <div class="footer-layout">
+      
+      <div class="teacher-profile-dock">
+        <div id="dockAvatar" class="dock-avatar"></div>
+        <div class="dock-info">
+          <div class="dock-name" id="dockTeacherName"></div>
+          <div class="dock-designation" id="dockDesignation"></div>
+          <div class="dock-school" id="dockSchool"></div>
+          
+          <div class="dock-meta">
+            <span id="dockAddress"></span>
+            <span id="dockContact"></span>
+          </div>
+
+          <div class="dock-social-links">
+            <a id="dockInstagram" href="#" target="_blank" class="social-pill instagram">
+              📸 Instagram
+            </a>
+            <a id="dockYoutube" href="#" target="_blank" class="social-pill youtube">
+              ▶ YouTube
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-rights">
+        <strong style="color: var(--primary-navy); display: block; font-size: 0.95rem;">DP_MATH_QUIZ</strong>
+        <span>Secondary Mathematics & GK Assessment System</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="config.js"></script>
+  <script src="questions.js"></script>
+  <script>
+    // --- 1. Populate Teacher Profile into Dock ---
+    function renderAvatar() {
+      const container = document.getElementById("dockAvatar");
+      if (TEACHER_PROFILE.photoUrl && TEACHER_PROFILE.photoUrl.trim() !== "") {
+        container.innerHTML = `<img src="${TEACHER_PROFILE.photoUrl}" alt="${TEACHER_PROFILE.name}">`;
+      } else {
+        const initials = TEACHER_PROFILE.name.split(" ").map(w => w[0]).join("");
+        container.textContent = initials;
+      }
+    }
+
+    document.getElementById("headerPortalName").textContent = TEACHER_PROFILE.portalName;
+    document.getElementById("headerTagline").textContent = TEACHER_PROFILE.portalTagline;
+
+    document.getElementById("dockTeacherName").textContent = TEACHER_PROFILE.name;
+    document.getElementById("dockDesignation").textContent = TEACHER_PROFILE.designation;
+    document.getElementById("dockSchool").textContent = TEACHER_PROFILE.school;
+    document.getElementById("dockAddress").textContent = `📍 ${TEACHER_PROFILE.address}`;
+    document.getElementById("dockContact").textContent = `📞 ${TEACHER_PROFILE.contactNumber}`;
+
+    document.getElementById("dockInstagram").href = TEACHER_PROFILE.instagramUrl;
+    document.getElementById("dockYoutube").href = TEACHER_PROFILE.youtubeUrl;
+
+    renderAvatar();
+
+    // --- 2. Clean Dropdowns (Starts blank so no student name is exposed on first screen) ---
+    function onGradeSelected() {
+      const grade = document.getElementById("selectGrade").value;
+      const sectionSelect = document.getElementById("selectSection");
+      const studentSelect = document.getElementById("selectStudentName");
+
+      sectionSelect.innerHTML = '<option value="" disabled selected>-- Select Section --</option>';
+      studentSelect.innerHTML = '<option value="" disabled selected>-- Select Your Name --</option>';
+
+      if (!grade) return;
+
+      const sections = Object.keys(STUDENT_ROSTER[grade] || {});
+      sections.forEach(sec => {
+        const opt = document.createElement("option");
+        opt.value = sec;
+        opt.textContent = `Section ${sec}`;
+        sectionSelect.appendChild(opt);
+      });
+    }
+
+    function onSectionSelected() {
+      const grade = document.getElementById("selectGrade").value;
+      const section = document.getElementById("selectSection").value;
+      const studentSelect = document.getElementById("selectStudentName");
+
+      studentSelect.innerHTML = '<option value="" disabled selected>-- Select Your Name --</option>';
+
+      if (!grade || !section) return;
+
+      const studentList = (STUDENT_ROSTER[grade] && STUDENT_ROSTER[grade][section]) || [];
+      studentList.forEach(studentObj => {
+        const opt = document.createElement("option");
+        opt.value = studentObj.name;
+        opt.textContent = studentObj.name;
+        studentSelect.appendChild(opt);
+      });
+
+      document.getElementById("pinErrorMessage").style.display = "none";
+      document.getElementById("studentPinInput").value = "";
+    }
+
+    // --- 3. Role & Portal Navigation ---
+    function switchRole(role) {
+      if (isQuizLocked) {
+        alert("Action blocked: Assessment is currently in progress!");
+        return;
+      }
+      document.getElementById("studentRoleView").style.display = role === 'student' ? 'block' : 'none';
+      document.getElementById("gkRoleView").style.display = role === 'gk' ? 'block' : 'none';
+      document.getElementById("adminRoleView").style.display = role === 'admin' ? 'block' : 'none';
+
+      document.getElementById("tabBtnStudent").classList.toggle("active", role === 'student');
+      document.getElementById("tabBtnGk").classList.toggle("active", role === 'gk');
+      document.getElementById("tabBtnAdmin").classList.toggle("active", role === 'admin');
+    }
+
+    function openGkPortal() {
+      if (isQuizLocked) {
+        alert("Action blocked: Assessment is currently in progress!");
+        return;
+      }
+      switchRole('gk');
+    }
+
+    // --- 4. Web Audio Engine ---
+    let audioCtx = null;
+    function playTikSound(isUrgent = false) {
+      const toggle = document.getElementById("studentAudioToggle");
+      if (toggle && !toggle.checked) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(isUrgent ? 880 : 620, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(120, audioCtx.currentTime + 0.03);
+
+        gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.03);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.035);
+      } catch (e) {}
+    }
+
+    // --- 5. Celebration Effects ---
+    let trophies = { lightning: 0, bullseye: 0, brain: 0, star: 0 };
+
+    function triggerAppreciation(elapsedSeconds) {
+      const badge = document.getElementById("appreciationBadge");
+      badge.className = "appreciation-popup";
+
+      let message = "";
+      if (elapsedSeconds <= 10) {
+        trophies.lightning++;
+        message = "⚡ LIGHTNING FAST! Superhuman Speed!";
+        badge.classList.add("popup-lightning");
+      } else if (elapsedSeconds <= 20) {
+        trophies.bullseye++;
+        message = "🎯 SHARP SHOOTER! High Precision!";
+        badge.classList.add("popup-bullseye");
+      } else if (elapsedSeconds <= 30) {
+        trophies.brain++;
+        message = "🧠 SCHOLAR BRAIN! Brilliant Focus!";
+        badge.classList.add("popup-brain");
+      } else {
+        trophies.star++;
+        message = "⭐ WELL DONE! Accurate Answer!";
+        badge.classList.add("popup-star");
+      }
+
+      document.getElementById("countLightning").textContent = trophies.lightning;
+      document.getElementById("countBullseye").textContent = trophies.bullseye;
+      document.getElementById("countBrain").textContent = trophies.brain;
+      document.getElementById("countStar").textContent = trophies.star;
+
+      badge.textContent = message;
+      badge.classList.add("show");
+
+      shootConfetti();
+
+      setTimeout(() => {
+        badge.classList.remove("show");
+      }, 1400);
+    }
+
+    function shootConfetti() {
+      const canvas = document.getElementById("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const particles = [];
+      const colors = ["#2563eb", "#10b981", "#f59e0b", "#ec4899", "#8b5cf6", "#eab308"];
+
+      for (let i = 0; i < 35; i++) {
+        particles.push({
+          x: canvas.width / 2,
+          y: canvas.height / 2,
+          vx: (Math.random() - 0.5) * 14,
+          vy: (Math.random() - 0.8) * 16,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          size: Math.random() * 6 + 4,
+          life: 45
+        });
+      }
+
+      function animateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        particles.forEach(p => {
+          if (p.life > 0) {
+            alive = true;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.4;
+            p.life--;
+            ctx.fillStyle = p.color;
+            ctx.fillRect(p.x, p.y, p.size, p.size);
+          }
+        });
+        if (alive) requestAnimationFrame(animateConfetti);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      animateConfetti();
+    }
+
+    // --- 6. Student Math Login & Chapter Navigation ---
+    let activeStudent = null;
+    let selectedChapter = null;
+    let currentQuizCategory = "MATH"; // "MATH" or "GK"
+
+    function handleStudentLogin(e) {
+      e.preventDefault();
+      const grade = parseInt(document.getElementById("selectGrade").value, 10);
+      const section = document.getElementById("selectSection").value;
+      const selectedName = document.getElementById("selectStudentName").value;
+      const enteredPin = document.getElementById("studentPinInput").value.trim();
+
+      if (!grade || !section || !selectedName) return;
+
+      const studentList = (STUDENT_ROSTER[grade] && STUDENT_ROSTER[grade][section]) || [];
+      const match = studentList.find(s => s.name === selectedName);
+
+      if (!match || match.pin !== enteredPin) {
+        document.getElementById("pinErrorMessage").style.display = "block";
+        document.getElementById("studentPinInput").focus();
+        return;
+      }
+
+      document.getElementById("pinErrorMessage").style.display = "none";
+      activeStudent = { name: selectedName, grade, section };
+      currentQuizCategory = "MATH";
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+      document.getElementById("studentLoginCard").style.display = "none";
+      document.getElementById("chapterSelectionCard").style.display = "block";
+      document.getElementById("chapterStudentName").textContent = `${activeStudent.name} (Grade ${activeStudent.grade} - ${activeStudent.section})`;
+
+      renderChaptersList();
+    }
+
+    function renderChaptersList() {
+      const container = document.getElementById("chaptersContainer");
+      if (!container) return;
+      container.innerHTML = "";
+
+      const chapters = (typeof GRADE_7_CHAPTERS !== "undefined") ? GRADE_7_CHAPTERS : [
+        { id: 2, name: "Chapter 2: Arithmetic Expressions", active: true, totalInBank: 50, testCount: 20 }
+      ];
+
+      chapters.forEach((ch) => {
+        const card = document.createElement("div");
+        card.className = `chapter-card ${ch.active ? 'active-chapter' : 'disabled-chapter'}`;
+        card.style.display = "flex";
+        card.style.justifyContent = "space-between";
+        card.style.alignItems = "center";
+        card.style.padding = "1rem 1.2rem";
+        card.style.border = "1.5px solid #e2e8f0";
+        card.style.borderRadius = "10px";
+        card.style.marginBottom = "0.75rem";
+        card.style.background = ch.active ? "#eff6ff" : "#f8fafc";
+        card.style.cursor = ch.active ? "pointer" : "not-allowed";
+
+        card.innerHTML = `
+          <div>
+            <div style="font-weight: 700; color: #0f172a; font-size: 1rem;">${ch.name}</div>
+            <div style="font-size: 0.8rem; color: #64748b; margin-top: 0.2rem;">
+              ${ch.active ? '20 Randomized Questions (from 50 MCQ Bank)' : 'Question bank under preparation'}
+            </div>
+          </div>
+          <div>
+            <span style="font-size: 0.75rem; font-weight: 700; padding: 0.35rem 0.8rem; border-radius: 999px; ${ch.active ? 'background:#dcfce7; color:#15803d; border:1px solid #86efac;' : 'background:#f1f5f9; color:#94a3b8; border:1px solid #e2e8f0;'}">
+              ${ch.active ? 'Available ➔' : 'Coming Soon'}
+            </span>
+          </div>
+        `;
+
+        if (ch.active) {
+          card.onclick = function() {
+            openBriefing(ch);
+          };
+        }
+
+        container.appendChild(card);
+      });
+    }
+
+    function openBriefing(chapter) {
+      selectedChapter = chapter;
+      document.getElementById("chapterSelectionCard").style.display = "none";
+      document.getElementById("studentBriefingCard").style.display = "block";
+
+      document.getElementById("briefingStudentName").textContent = activeStudent.name;
+      document.getElementById("briefingChapterName").textContent = chapter.name;
+    }
+
+    function handlePostQuizNavigation() {
+      if (isQuizLocked) return;
+      document.getElementById("quizResultArea").style.display = "none";
+      document.getElementById("studentQuizCard").style.display = "none";
+
+      if (currentQuizCategory === "GK") {
+        switchRole('gk');
+      } else {
+        document.getElementById("chapterSelectionCard").style.display = "block";
+      }
+    }
+
+    function returnToLogin() {
+      if (isQuizLocked) return;
+      document.getElementById("chapterSelectionCard").style.display = "none";
+      document.getElementById("studentLoginCard").style.display = "block";
+      document.getElementById("studentPinInput").value = "";
+    }
+
+    // --- 7. Sanjivani International Monthly GK Quiz (20 Questions from 600 Bank) ---
+    function startGkQuiz(e) {
+      e.preventDefault();
+      const name = document.getElementById("gkStudentName").value.trim();
+      const gradeLabel = document.getElementById("gkStudentGrade").value;
+      const section = document.getElementById("gkStudentSection").value.trim().toUpperCase();
+
+      if (!name || !gradeLabel || !section) return;
+
+      currentQuizCategory = "GK";
+      activeStudent = { name, grade: gradeLabel, section };
+      selectedChapter = { id: "GK", name: "Monthly GK Quiz (20 Qs)" };
+      isOfficialMode = true;
+      isQuizLocked = true;
+
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+      document.getElementById("gkRoleView").style.display = "none";
+      document.getElementById("studentRoleView").style.display = "block";
+      document.getElementById("studentLoginCard").style.display = "none";
+      document.getElementById("chapterSelectionCard").style.display = "none";
+      document.getElementById("studentBriefingCard").style.display = "none";
+      document.getElementById("mainRoleTabsWrapper").style.display = "none";
+      document.getElementById("headerGkBtn").style.display = "none";
+
+      history.pushState(null, null, window.location.href);
+
+      const gkQuestions = (typeof GK_QUIZ_DATA !== "undefined") ? GK_QUIZ_DATA : [];
+      const gkCount = Math.min(20, gkQuestions.length);
+
+      launchQuizWithBank(
+        gkQuestions,
+        gkCount,
+        "🌿 MONTHLY GK PRACTICE QUIZ (20 QUESTIONS)",
+        "#dcfce7",
+        "#86efac",
+        "#14532d",
+        "🌿 LIVE GK"
+      );
+    }
+
+    // --- 8. Quiz Engine (Math & GK) ---
+    const TIME_PER_QUESTION = 40;
+    let timerInterval = null;
+    let timeLeft = TIME_PER_QUESTION;
+    let currentIndex = 0;
+    let score = 0;
+    let activeQuizQuestions = [];
+    let isOfficialMode = false;
+    let isQuizLocked = false;
+
+    window.addEventListener("beforeunload", function (e) {
+      if (isQuizLocked) {
+        e.preventDefault();
+        e.returnValue = "Warning: Leaving or reloading now will discard your active test!";
+        return e.returnValue;
+      }
+    });
+
+    window.addEventListener("popstate", function (e) {
+      if (isQuizLocked) {
+        history.pushState(null, null, window.location.href);
+        alert("Navigation blocked! You cannot go back while taking the quiz.");
+      }
+    });
+
+    function shuffleArrayGeneric(arr) {
+      const clone = [...arr];
+      for (let i = clone.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [clone[i], clone[j]] = [clone[j], clone[i]];
+      }
+      return clone;
+    }
+
+    function shuffleAndPick(array, count) {
+      const pickedQuestions = shuffleArrayGeneric(array).slice(0, count);
+
+      return pickedQuestions.map(q => {
+        const optionPairs = q.options.map((optText, idx) => ({
+          text: optText,
+          isCorrect: idx === q.correct
+        }));
+
+        const shuffledOptions = shuffleArrayGeneric(optionPairs);
+        const newCorrectIndex = shuffledOptions.findIndex(item => item.isCorrect);
+
+        return {
+          ...q,
+          options: shuffledOptions.map(item => item.text),
+          correct: newCorrectIndex
+        };
+      });
+    }
+
+    function startDemoQuiz() {
+      isOfficialMode = false;
+      isQuizLocked = false;
+      document.getElementById("mainRoleTabsWrapper").style.display = "none";
+      document.getElementById("headerGkBtn").style.display = "none";
+
+      const gradeBank = QUIZ_DATA[activeStudent.grade] || {};
+      const fullBank = gradeBank[selectedChapter.id] || [];
+      launchQuizWithBank(fullBank, 3, "🧪 PRACTICE DEMO ROUND (Scores are not recorded)", "#fef3c7", "#fde68a", "#92400e", "🧪 DEMO");
+    }
+
+    function startOfficialQuiz() {
+      isOfficialMode = true;
+      isQuizLocked = true;
+      history.pushState(null, null, window.location.href);
+      document.getElementById("mainRoleTabsWrapper").style.display = "none";
+      document.getElementById("headerGkBtn").style.display = "none";
+
+      const gradeBank = QUIZ_DATA[activeStudent.grade] || {};
+      const fullBank = gradeBank[selectedChapter.id] || [];
+      launchQuizWithBank(fullBank, 20, "🔒 OFFICIAL ASSESSMENT LOCKED (No going back)", "#fee2e2", "#fca5a5", "#991b1b", "🔒 LOCKED");
+    }
+
+    function launchQuizWithBank(bankArray, count, bannerText, bgCol, borderCol, textCol, badgeLabel) {
+      if (!bankArray || bankArray.length === 0) {
+        alert("Questions could not be loaded. Please check questions.js.");
+        isQuizLocked = false;
+        document.getElementById("mainRoleTabsWrapper").style.display = "flex";
+        document.getElementById("headerGkBtn").style.display = "inline-flex";
+        return;
+      }
+
+      document.getElementById("studentBriefingCard").style.display = "none";
+      document.getElementById("studentQuizCard").style.display = "block";
+
+      const banner = document.getElementById("quizModeBanner");
+      banner.style.display = "flex";
+      banner.children[0].textContent = bannerText;
+      banner.style.background = bgCol;
+      banner.style.borderColor = borderCol;
+      banner.style.color = textCol;
+      document.getElementById("quizLockIndicator").textContent = badgeLabel;
+
+      trophies = { lightning: 0, bullseye: 0, brain: 0, star: 0 };
+      document.getElementById("countLightning").textContent = "0";
+      document.getElementById("countBullseye").textContent = "0";
+      document.getElementById("countBrain").textContent = "0";
+      document.getElementById("countStar").textContent = "0";
+
+      document.getElementById("quizActiveStudentName").textContent = activeStudent.name;
+      document.getElementById("quizActiveStudentSec").textContent = currentQuizCategory === "GK"
+        ? `${activeStudent.grade} - ${activeStudent.section}`
+        : `Grade ${activeStudent.grade} - ${activeStudent.section}`;
+
+      activeQuizQuestions = shuffleAndPick(bankArray, count);
+      currentIndex = 0;
+      score = 0;
+      document.getElementById("quizScoreTracker").textContent = `Score: ${score}`;
+      document.getElementById("quizQuestionArea").style.display = "block";
+      document.getElementById("quizResultArea").style.display = "none";
+
+      loadQuestion();
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      timeLeft = TIME_PER_QUESTION;
+      updateTimerDisplay();
+
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        playTikSound(timeLeft <= 8);
+        updateTimerDisplay();
+
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          handleTimeOut();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const widget = document.getElementById("timerWidget");
+      const text = document.getElementById("timeRemaining");
+      const progress = document.getElementById("timerCircleProgress");
+
+      text.textContent = `${timeLeft}s`;
+      const offset = 100 - (timeLeft / TIME_PER_QUESTION) * 100;
+      progress.style.strokeDashoffset = offset;
+
+      if (timeLeft <= 8) {
+        widget.classList.add("warning");
+        progress.style.stroke = "var(--rose-border)";
+      } else {
+        widget.classList.remove("warning");
+        progress.style.stroke = "var(--brand-blue)";
+      }
+    }
+
+    function loadQuestion() {
+      const q = activeQuizQuestions[currentIndex];
+      document.getElementById("quizCounter").textContent = `Question ${currentIndex + 1} of ${activeQuizQuestions.length}`;
+      document.getElementById("qTopic").textContent = q.topic;
+      document.getElementById("qText").textContent = q.question;
+
+      const explBox = document.getElementById("qExplanation");
+      explBox.style.display = "none";
+      explBox.className = "explanation-box";
+      document.getElementById("btnNext").style.display = "none";
+
+      const optContainer = document.getElementById("qOptions");
+      optContainer.innerHTML = "";
+
+      q.options.forEach((optText, i) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerHTML = `
+          <span class="option-key">${String.fromCharCode(65 + i)}</span>
+          <span class="option-text">${optText}</span>
+        `;
+        btn.onclick = () => handleAnswer(i, btn);
+        optContainer.appendChild(btn);
+      });
+
+      startTimer();
+    }
+
+    function handleAnswer(selectedIndex, selectedBtn) {
+      clearInterval(timerInterval);
+      const elapsedSeconds = TIME_PER_QUESTION - timeLeft;
+
+      const q = activeQuizQuestions[currentIndex];
+      const allButtons = document.querySelectorAll(".option-btn");
+      allButtons.forEach(btn => btn.disabled = true);
+
+      const explBox = document.getElementById("qExplanation");
+
+      if (selectedIndex === q.correct) {
+        selectedBtn.classList.add("correct");
+        score++;
+        document.getElementById("quizScoreTracker").textContent = `Score: ${score}`;
+        explBox.className = "explanation-box correct";
+        explBox.innerHTML = `<strong>✓ Correct:</strong> ${q.explanation}`;
+
+        triggerAppreciation(elapsedSeconds);
+      } else {
+        selectedBtn.classList.add("wrong");
+        allButtons[q.correct].classList.add("correct");
+        explBox.className = "explanation-box wrong";
+        explBox.innerHTML = `<strong>✕ Answer:</strong> ${q.explanation}`;
+      }
+
+      explBox.style.display = "block";
+      document.getElementById("btnNext").style.display = "inline-flex";
+    }
+
+    function handleTimeOut() {
+      const q = activeQuizQuestions[currentIndex];
+      const allButtons = document.querySelectorAll(".option-btn");
+      allButtons.forEach(btn => btn.disabled = true);
+
+      allButtons[q.correct].classList.add("correct");
+      const explBox = document.getElementById("qExplanation");
+      explBox.className = "explanation-box wrong";
+      explBox.innerHTML = `<strong>⏰ Time is up!</strong> ${q.explanation}`;
+      explBox.style.display = "block";
+
+      document.getElementById("btnNext").style.display = "inline-flex";
+    }
+
+    function nextQuestion() {
+      currentIndex++;
+      if (currentIndex < activeQuizQuestions.length) {
+        loadQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      clearInterval(timerInterval);
+      document.getElementById("quizQuestionArea").style.display = "none";
+      const resultArea = document.getElementById("quizResultArea");
+      resultArea.style.display = "block";
+
+      document.getElementById("finalScoreVal").textContent = `${score}/${activeQuizQuestions.length}`;
+      document.getElementById("sumLightning").textContent = trophies.lightning;
+      document.getElementById("sumBullseye").textContent = trophies.bullseye;
+      document.getElementById("sumBrain").textContent = trophies.brain;
+
+      isQuizLocked = false;
+      document.getElementById("mainRoleTabsWrapper").style.display = "flex";
+      document.getElementById("headerGkBtn").style.display = "inline-flex";
+
+      if (currentQuizCategory === "GK") {
+        document.getElementById("resultHeaderTitle").textContent = "🌿 Monthly GK Quiz Completed!";
+        document.getElementById("feedbackText").textContent = `Thank you for practicing, ${activeStudent.name} (${activeStudent.grade} - ${activeStudent.section})! Your score (${score}/${activeQuizQuestions.length}) and date are recorded in Admin.`;
+        document.getElementById("btnAfterQuizAction").textContent = "Practice Again / Return to GK";
+        recordGradeScore(activeStudent.name, "GK", `${activeStudent.grade}-${activeStudent.section}`, selectedChapter.name, score, activeQuizQuestions.length, trophies);
+      } else if (isOfficialMode) {
+        document.getElementById("resultHeaderTitle").textContent = "Assessment Completed!";
+        const percentage = (score / activeQuizQuestions.length) * 100;
+        let msg = percentage >= 50
+          ? `Well done, ${activeStudent.name}! You scored ${score} out of ${activeQuizQuestions.length}. Record filed with date.`
+          : `Assessment completed, ${activeStudent.name}. You scored ${score} out of ${activeQuizQuestions.length}. Review solutions and practice again.`;
+
+        document.getElementById("feedbackText").textContent = msg;
+        document.getElementById("btnAfterQuizAction").textContent = "Finish & Return to Chapters";
+        recordGradeScore(activeStudent.name, activeStudent.grade, activeStudent.section, selectedChapter.name, score, activeQuizQuestions.length, trophies);
+      } else {
+        document.getElementById("resultHeaderTitle").textContent = "Practice Demo Finished! 🧪";
+        document.getElementById("feedbackText").textContent = `Great practice run, ${activeStudent.name}! You scored ${score} of 3.`;
+        document.getElementById("btnAfterQuizAction").textContent = "Ready for Official Quiz →";
+      }
+    }
+
+    // --- 9. Admin Portal Data Management (Every Attempt + Date Recorded) ---
+    function getGradeRankings(gradeKey) {
+      const key = `dpMathRoster_G${gradeKey}`;
+      const data = localStorage.getItem(key);
+      if (data) return JSON.parse(data);
+      return [];
+    }
+
+    function formatAttemptDateTime() {
+      const now = new Date();
+      const dateStr = now.toLocaleDateString("en-IN", { day: "2-digit", month: "2-digit", year: "numeric" });
+      const timeStr = now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+      return `${dateStr}, ${timeStr}`;
+    }
+
+    function recordGradeScore(name, gradeKey, section, chapter, sc, total, trophyObj) {
+      const key = `dpMathRoster_G${gradeKey}`;
+      let list = getGradeRankings(gradeKey);
+      const badgesStr = `⚡${trophyObj.lightning} 🎯${trophyObj.bullseye} 🧠${trophyObj.brain}`;
+      const attemptDate = formatAttemptDateTime();
+
+      list.unshift({
+        name,
+        section,
+        chapter,
+        date: attemptDate,
+        score: sc,
+        total,
+        badges: badgesStr
+      });
+
+      localStorage.setItem(key, JSON.stringify(list));
+    }
+
+    let adminActiveGrade = 7;
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const pwd = document.getElementById("adminPasscode").value;
+      if (pwd === TEACHER_PROFILE.adminPassword) {
+        document.getElementById("adminAuthCard").style.display = "none";
+        document.getElementById("adminRankingsCard").style.display = "block";
+        setAdminActiveGrade(7);
+      } else {
+        alert("Incorrect Admin password.");
+      }
+    }
+
+    function logoutAdmin() {
+      document.getElementById("adminAuthCard").style.display = "block";
+      document.getElementById("adminRankingsCard").style.display = "none";
+      document.getElementById("adminPasscode").value = "";
+    }
+
+    function setAdminActiveGrade(gradeKey) {
+      adminActiveGrade = gradeKey;
+      const keys = [7, 8, 9, 10, 'GK'];
+      document.querySelectorAll(".grade-tab-btn").forEach((btn, idx) => {
+        btn.classList.toggle("active", keys[idx] === gradeKey);
+      });
+      renderAdminGradeTable();
+    }
+
+    function renderAdminGradeTable() {
+      const tbody = document.getElementById("adminGradeTableBody");
+      tbody.innerHTML = "";
+      const list = getGradeRankings(adminActiveGrade);
+
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #94a3b8; padding: 1.5rem;">No attempts recorded yet for ${adminActiveGrade === 'GK' ? 'Monthly GK Quiz' : 'Grade ' + adminActiveGrade}.</td></tr>`;
+        return;
+      }
+
+      list.forEach((item, index) => {
+        const tr = document.createElement("tr");
+        const pct = Math.round((item.score / item.total) * 100);
+
+        tr.innerHTML = `
+          <td><strong>#${index + 1}</strong></td>
+          <td>
+            <strong>${item.name}</strong>
+            <div style="font-size: 0.75rem; color: #64748b;">${item.chapter || ''}</div>
+          </td>
+          <td>${item.section || '—'}</td>
+          <td style="font-size: 0.82rem; color: #334155; font-family: var(--font-mono);">${item.date || '—'}</td>
+          <td style="font-size: 0.85rem; font-family: var(--font-mono);">${item.badges || '—'}</td>
+          <td style="text-align: right; font-family: var(--font-mono); font-weight: 700; color: ${pct >= 50 ? '#059669' : '#dc2626'};">${item.score}/${item.total} (${pct}%)</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function clearGradeRankings() {
+      if (confirm(`Reset all records for this tab?`)) {
+        localStorage.removeItem(`dpMathRoster_G${adminActiveGrade}`);
+        renderAdminGradeTable();
+      }
+    }
+  </script>
+</body>
+</html>
