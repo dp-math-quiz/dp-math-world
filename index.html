@@ -691,7 +691,7 @@
           <div>
             <div style="font-weight: 700; color: #0f172a; font-size: 1rem;">${ch.name}</div>
             <div style="font-size: 0.8rem; color: #64748b; margin-top: 0.2rem;">
-              ${ch.active ? '20 Randomized Questions (from 50 MCQ Bank)' : 'Question bank under preparation'}
+              ${ch.active ? '20 Randomized Questions (from ' + (ch.totalInBank || 50) + ' MCQ Bank)' : 'Question bank under preparation'}
             </div>
           </div>
           <div>
