@@ -300,7 +300,7 @@ const QUIZ_DATA = {
   },
 8: {
     // =========================================================
-    // GRADE 8: WE DISTRIBUTE, YET THINGS MULTIPLY (50 MCQs)
+    // GRADE 8: WE DISTRIBUTE, YET THINGS MULTIPLY (100 MCQs)
     // =========================================================
     1: [
       { id: 1, topic: "Distributive Property", question: "According to the distributive property, a(b + c) is equal to:", options: ["ab + c", "a + bc", "ab + ac", "abc"], correct: 2, explanation: "Multiply the outside term 'a' by each term inside the brackets: ab + ac." },
@@ -405,7 +405,7 @@ const QUIZ_DATA = {
       { id: 100, topic: "Algebraic Value", question: "If a + b = 8 and ab = 15, find the value of a² + b²:", options: ["64", "34", "49", "94"], correct: 1, explanation: "a² + b² = (a + b)² - 2ab = 64 - 30 = 34." }
     ],
 // =========================================================
-    // GRADE 8: FRACTIONS IN DISGUISE (50 MCQs)
+    // GRADE 8: FRACTIONS IN DISGUISE (100 MCQs)
     // =========================================================
     2: [
       { id: 1, topic: "Understanding Percentages", question: "The word 'percent' literally means:", options: ["Per ten", "Per hundred", "Per thousand", "Per unit"], correct: 1, explanation: "'Per cent' comes from Latin 'per centum', meaning out of every 100." },
