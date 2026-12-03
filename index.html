@@ -663,9 +663,16 @@
       if (!container) return;
       container.innerHTML = "";
 
-      const chapters = (typeof GRADE_7_CHAPTERS !== "undefined") ? GRADE_7_CHAPTERS : [
-        { id: 2, name: "Chapter 2: Arithmetic Expressions", active: true, totalInBank: 50, testCount: 20 }
-      ];
+     let chapters = [];
+  if (activeStudent && String(activeStudent.grade) === "8" && typeof GRADE_8_CHAPTERS !== "undefined") {
+    chapters = GRADE_8_CHAPTERS;
+  } else if (typeof GRADE_7_CHAPTERS !== "undefined") {
+    chapters = GRADE_7_CHAPTERS;
+  } else {
+    chapters = [
+      { id: 2, name: "Chapter 2: Arithmetic Expressions", active: true, totalInBank: 50, testCount: 20 }
+    ];
+  }
 
       chapters.forEach((ch) => {
         const card = document.createElement("div");
