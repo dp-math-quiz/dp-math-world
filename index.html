@@ -1050,7 +1050,10 @@
       }
     }
 
-    // --- 9. Admin Portal Data Management (Every Attempt + Date Recorded) ---
+ // --- 9. Admin Portal Data Management (Live Google Sheets + Local Backup) ---
+    const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbz4sDbc46N7AhnzKESyKw0011hlwBgwrYQcgrZVbwy3uz04ed7itpufqU54UXUPSpK5/exec";
+    let cloudScoresCache = null;
+
     function getGradeRankings(gradeKey) {
       const key = `dpMathRoster_G${gradeKey}`;
       const data = localStorage.getItem(key);
@@ -1070,6 +1073,7 @@
       let list = getGradeRankings(gradeKey);
       const badgesStr = `⚡${trophyObj.lightning} 🎯${trophyObj.bullseye} 🧠${trophyObj.brain}`;
       const attemptDate = formatAttemptDateTime();
+      const pct = Math.round((sc / total) * 100) + "%";
 
       list.unshift({
         name,
@@ -1082,9 +1086,39 @@
       });
 
       localStorage.setItem(key, JSON.stringify(list));
+
+      // Send live score to Google Sheets
+      fetch(GOOGLE_SHEET_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          name: name,
+          grade: String(gradeKey),
+          section: section,
+          chapter: chapter,
+          score: sc,
+          total: total,
+          percentage: pct
+        })
+      }).catch(err => console.error("Sheet sync error:", err));
     }
 
     let adminActiveGrade = 7;
+
+    async function fetchCloudScores() {
+      const tbody = document.getElementById("adminGradeTableBody");
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #2563eb; padding: 1.5rem; font-weight: 600;">⏳ Loading live scores from Google Sheets...</td></tr>`;
+      try {
+        const res = await fetch(GOOGLE_SHEET_URL);
+        const data = await res.json();
+        cloudScoresCache = Array.isArray(data) ? data.reverse() : [];
+      } catch (e) {
+        console.error("Failed to fetch cloud scores:", e);
+        cloudScoresCache = null;
+      }
+      renderAdminGradeTable();
+    }
 
     function handleAdminLogin(e) {
       e.preventDefault();
@@ -1092,7 +1126,12 @@
       if (pwd === TEACHER_PROFILE.adminPassword) {
         document.getElementById("adminAuthCard").style.display = "none";
         document.getElementById("adminRankingsCard").style.display = "block";
-        setAdminActiveGrade(7);
+        adminActiveGrade = 7;
+        const keys = [7, 8, 9, 10, 'GK'];
+        document.querySelectorAll(".grade-tab-btn").forEach((btn, idx) => {
+          btn.classList.toggle("active", keys[idx] === 7);
+        });
+        fetchCloudScores();
       } else {
         alert("Incorrect Admin password.");
       }
@@ -1116,7 +1155,23 @@
     function renderAdminGradeTable() {
       const tbody = document.getElementById("adminGradeTableBody");
       tbody.innerHTML = "";
-      const list = getGradeRankings(adminActiveGrade);
+
+      let list = [];
+      if (cloudScoresCache !== null) {
+        list = cloudScoresCache
+          .filter(item => String(item.grade) === String(adminActiveGrade))
+          .map(item => ({
+            name: item.name,
+            section: item.section,
+            chapter: item.chapter,
+            date: item.timestamp,
+            score: Number(item.score) || 0,
+            total: Number(item.total) || 20,
+            badges: "☁️ Live"
+          }));
+      } else {
+        list = getGradeRankings(adminActiveGrade);
+      }
 
       if (list.length === 0) {
         tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #94a3b8; padding: 1.5rem;">No attempts recorded yet for ${adminActiveGrade === 'GK' ? 'Monthly GK Quiz' : 'Grade ' + adminActiveGrade}.</td></tr>`;
@@ -1125,7 +1180,7 @@
 
       list.forEach((item, index) => {
         const tr = document.createElement("tr");
-        const pct = Math.round((item.score / item.total) * 100);
+        const pct = item.total > 0 ? Math.round((item.score / item.total) * 100) : 0;
 
         tr.innerHTML = `
           <td><strong>#${index + 1}</strong></td>
@@ -1143,7 +1198,7 @@
     }
 
     function clearGradeRankings() {
-      if (confirm(`Reset all records for this tab?`)) {
+      if (confirm(`Reset local records for this tab? (To delete live scores, clear rows in your Google Sheet)`)) {
         localStorage.removeItem(`dpMathRoster_G${adminActiveGrade}`);
         renderAdminGradeTable();
       }
