@@ -1099,7 +1099,8 @@
           chapter: chapter,
           score: sc,
           total: total,
-          percentage: pct
+          percentage: pct,
+          badges: badgesStr
         })
       }).catch(err => console.error("Sheet sync error:", err));
     }
@@ -1167,7 +1168,7 @@
             date: item.timestamp,
             score: Number(item.score) || 0,
             total: Number(item.total) || 20,
-            badges: "☁️ Live"
+            badges: item.badges || "—"
           }));
       } else {
         list = getGradeRankings(adminActiveGrade);
