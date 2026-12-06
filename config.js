@@ -62,7 +62,7 @@ const STUDENT_ROSTER = {
       { name: "Kote Vibhuti", pin: "7934" },
       { name: "Kulkarni Swara", pin: "7481" },
       { name: "Mali Rudransh", pin: "7762" },
-      { name: "P Archit", pin: "7590" },
+      { name: "Pangavhane Archit", pin: "7590" },
       { name: "Sanyam Kumar", pin: "7913" },
       { name: "Shetty Saishka", pin: "7246" },
       { name: "Shinde Dhanashree", pin: "7685" },
