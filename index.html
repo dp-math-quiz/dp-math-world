@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DP_MATH_QUIZ | Sanjivani International School</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial, sans-serif' font-size='42' font-weight='bold'%3E%CE%A3%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css" />
   <style>
     /* Blinking Green Sanjivani Monthly GK Quiz Button */
     @keyframes greenBlink {
@@ -59,12 +59,95 @@
       box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
     }
 
+    /* PIN Input Styling */
+    .pin-input-wrapper {
+      position: relative;
+      max-width: 320px;
+      margin: 0 auto 1rem auto;
+    }
+
+    .pin-code-field {
+      width: 100%;
+      padding: 0.95rem 2.8rem 0.95rem 1rem;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 0.35rem;
+      text-align: center;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      color: var(--primary-navy);
+      background: #f8fafc;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      box-sizing: border-box;
+    }
+
+    .pin-code-field:focus {
+      outline: none;
+      border-color: var(--brand-blue);
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+
+    .pin-toggle-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #64748b;
+      font-size: 1.1rem;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    /* Night Lock Fullscreen Overlay (11:30 PM - 4:00 AM IST) */
+    .night-lock-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      z-index: 99999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .night-lock-card {
+      max-width: 440px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 20px;
+      padding: 2.2rem 1.8rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
     @media (max-width: 768px) {
       .portal-header { flex-direction: column; gap: 0.75rem; text-align: center; }
     }
   </style>
 </head>
 <body>
+
+  <!-- Night Lock Overlay (11:30 PM to 4:00 AM IST) -->
+  <div id="nightLockOverlay" class="night-lock-overlay">
+    <div class="night-lock-card">
+      <div style="font-size: 3rem; margin-bottom: 0.75rem;">🌙</div>
+      <h2 style="font-size: 1.65rem; font-weight: 800; color: #f8fafc; margin-bottom: 0.6rem;">
+        Portal Resting Hours
+      </h2>
+      <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.25rem;">
+        To encourage healthy rest and sleep habits, <strong>DP_MATH_QUIZ</strong> is closed from <strong>11:30 PM to 4:00 AM IST</strong>.
+      </p>
+      <div style="background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 10px; padding: 0.75rem 1rem; font-family: var(--font-mono); font-size: 0.88rem; color: #93c5fd;">
+        Current IST Time: <strong id="nightLockIstClock">--:--</strong><br/>
+        Reopens automatically at <strong>04:00 AM IST</strong>
+      </div>
+    </div>
+  </div>
 
   <!-- Confetti Canvas -->
   <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
@@ -101,61 +184,54 @@
     <!-- ==================== 1. STUDENT MATH VIEW ==================== -->
     <div id="studentRoleView">
       
-      <!-- STEP 1: Clean Student Login Form (No student name pre-selected) -->
+      <!-- STEP 1: Secure PIN-Only Student Login (Zero Student Names Exposed) -->
       <section id="studentLoginCard" class="app-card">
         <div style="text-align: center; margin-bottom: 1.5rem;">
-          <h2 style="color: var(--primary-navy); font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px;">
+          <span style="background: #eff6ff; color: var(--brand-blue); border: 1px solid #bfdbfe; padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.75rem; font-weight: 800;">
+            🔒 SECURE STUDENT ACCESS
+          </span>
+          <h2 style="color: var(--primary-navy); font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px; margin-top: 0.65rem;">
             Student Assessment Login
           </h2>
           <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 0.3rem;">
-            Grades 7–10 • Select your class details & enter PIN
+            Grades 7–10 • Enter your personal Access PIN
           </p>
         </div>
 
-        <form onsubmit="handleStudentLogin(event)">
-          <div class="input-grid">
-            <div class="input-group">
-              <label class="input-label" for="selectGrade">1. Select Grade</label>
-              <select id="selectGrade" class="input-field" onchange="onGradeSelected()" required>
-                <option value="" disabled selected>-- Select Grade --</option>
-                <option value="7">Grade 7</option>
-                <option value="8">Grade 8</option>
-                <option value="9">Grade 9</option>
-                <option value="10">Grade 10</option>
-              </select>
-            </div>
-
-            <div class="input-group">
-              <label class="input-label" for="selectSection">2. Select Section</label>
-              <select id="selectSection" class="input-field" onchange="onSectionSelected()" required>
-                <option value="" disabled selected>-- Select Section --</option>
-              </select>
-            </div>
+        <form onsubmit="handleStudentLogin(event)" style="text-align: center;">
+          <div class="pin-input-wrapper">
+            <input
+              type="password"
+              id="studentPinInput"
+              class="pin-code-field"
+              placeholder="••••"
+              maxlength="6"
+              inputmode="numeric"
+              autocomplete="off"
+              required
+            />
+            <button
+              type="button"
+              class="pin-toggle-btn"
+              onclick="togglePinVisibility()"
+              title="Show or Hide PIN"
+              aria-label="Show or Hide PIN"
+            >👁️</button>
           </div>
 
-          <div class="input-grid">
-            <div class="input-group">
-              <label class="input-label" for="selectStudentName">3. Choose Your Name</label>
-              <select id="selectStudentName" class="input-field" required>
-                <option value="" disabled selected>-- Select Your Name --</option>
-              </select>
-            </div>
-
-            <div class="input-group">
-              <label class="input-label" for="studentPinInput">4. Enter 4-Digit PIN</label>
-              <input type="password" id="studentPinInput" class="input-field" placeholder="••••" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" required />
-            </div>
-          </div>
-
-          <p id="pinErrorMessage" style="color: var(--rose-border); font-size: 0.85rem; font-weight: 700; margin-bottom: 1rem; display: none;">
-            ⚠️ Incorrect PIN. Please check your assigned 4-digit code.
+          <p id="pinErrorMessage" style="color: var(--rose-border); font-size: 0.86rem; font-weight: 700; margin-bottom: 1rem; display: none;">
+            ⚠️ Incorrect PIN. Please check your assigned Access PIN.
           </p>
 
-          <button type="submit" class="btn-primary" style="margin-top: 0.2rem;">Verify & Select Chapter →</button>
+          <div style="max-width: 320px; margin: 0 auto;">
+            <button type="submit" id="studentLoginBtn" class="btn-primary">
+              Verify PIN & Continue →
+            </button>
+          </div>
         </form>
       </section>
 
-      <!-- STEP 2: Grade 7 Chapter Selection Hub -->
+      <!-- STEP 2: Chapter Selection Hub -->
       <section id="chapterSelectionCard" class="app-card" style="display: none;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap;">
           <div>
@@ -421,10 +497,80 @@
     </div>
   </footer>
 
-  <!-- Scripts -->
+  <!-- Existing Configuration & Question Banks -->
   <script src="config.js"></script>
   <script src="questions.js"></script>
+
+  <!-- Firebase SDK Module (Firestore PIN Auth & Cloud Score Backup) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getFirestore, doc, getDoc, addDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAAIWVis-bAIBUzq_LMjqjsdyWaZI4KDBk",
+      authDomain: "dp-math-world.firebaseapp.com",
+      projectId: "dp-math-world",
+      storageBucket: "dp-math-world.firebasestorage.app",
+      messagingSenderId: "652284697801",
+      appId: "1:652284697801:web:304a7f55d33fe7757d0118"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Fetch single student record by PIN from Firestore 'students' collection
+    window.firebaseGetStudentByPin = async function (pin) {
+      const snap = await getDoc(doc(db, "students", String(pin).trim()));
+      if (!snap.exists()) return null;
+      return { pin: String(pin).trim(), ...snap.data() };
+    };
+
+    // Save quiz result to Firestore 'scores' collection
+    window.firebaseSaveScore = async function (payload) {
+      try {
+        await addDoc(collection(db, "scores"), {
+          ...payload,
+          submittedAt: serverTimestamp()
+        });
+      } catch (err) {
+        console.error("Firebase score save error:", err);
+      }
+    };
+  </script>
+
+  <!-- Main Portal Logic -->
   <script>
+    // --- 0. Night Lock Gatekeeper (11:30 PM to 4:00 AM IST) ---
+    function checkNightLock() {
+      const now = new Date();
+      const utcMs = now.getTime() + (now.getTimezoneOffset() * 60000);
+      const ist = new Date(utcMs + (5.5 * 3600000));
+
+      const hours = ist.getHours();
+      const minutes = ist.getMinutes();
+      const totalMinutes = hours * 60 + minutes;
+
+      const clockEl = document.getElementById("nightLockIstClock");
+      if (clockEl) {
+        clockEl.textContent = ist.toLocaleTimeString("en-IN", {
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: true
+        });
+      }
+
+      // Locked if >= 23:30 (1410 mins) OR < 04:00 (240 mins)
+      const isLocked = totalMinutes >= 1410 || totalMinutes < 240;
+      const overlay = document.getElementById("nightLockOverlay");
+      if (overlay) {
+        overlay.style.display = isLocked ? "flex" : "none";
+      }
+      return isLocked;
+    }
+
+    checkNightLock();
+    setInterval(checkNightLock, 30000);
+
     // --- 1. Populate Teacher Profile into Dock ---
     function renderAvatar() {
       const container = document.getElementById("dockAvatar");
@@ -450,49 +596,15 @@
 
     renderAvatar();
 
-    // --- 2. Clean Dropdowns (Starts blank so no student name is exposed on first screen) ---
-    function onGradeSelected() {
-      const grade = document.getElementById("selectGrade").value;
-      const sectionSelect = document.getElementById("selectSection");
-      const studentSelect = document.getElementById("selectStudentName");
-
-      sectionSelect.innerHTML = '<option value="" disabled selected>-- Select Section --</option>';
-      studentSelect.innerHTML = '<option value="" disabled selected>-- Select Your Name --</option>';
-
-      if (!grade) return;
-
-      const sections = Object.keys(STUDENT_ROSTER[grade] || {});
-      sections.forEach(sec => {
-        const opt = document.createElement("option");
-        opt.value = sec;
-        opt.textContent = `Section ${sec}`;
-        sectionSelect.appendChild(opt);
-      });
-    }
-
-    function onSectionSelected() {
-      const grade = document.getElementById("selectGrade").value;
-      const section = document.getElementById("selectSection").value;
-      const studentSelect = document.getElementById("selectStudentName");
-
-      studentSelect.innerHTML = '<option value="" disabled selected>-- Select Your Name --</option>';
-
-      if (!grade || !section) return;
-
-      const studentList = (STUDENT_ROSTER[grade] && STUDENT_ROSTER[grade][section]) || [];
-      studentList.forEach(studentObj => {
-        const opt = document.createElement("option");
-        opt.value = studentObj.name;
-        opt.textContent = studentObj.name;
-        studentSelect.appendChild(opt);
-      });
-
-      document.getElementById("pinErrorMessage").style.display = "none";
-      document.getElementById("studentPinInput").value = "";
+    // --- 2. PIN Visibility Toggle ---
+    function togglePinVisibility() {
+      const pinInput = document.getElementById("studentPinInput");
+      pinInput.type = pinInput.type === "password" ? "text" : "password";
     }
 
     // --- 3. Role & Portal Navigation ---
     function switchRole(role) {
+      if (checkNightLock()) return;
       if (isQuizLocked) {
         alert("Action blocked: Assessment is currently in progress!");
         return;
@@ -507,6 +619,7 @@
     }
 
     function openGkPortal() {
+      if (checkNightLock()) return;
       if (isQuizLocked) {
         alert("Action blocked: Assessment is currently in progress!");
         return;
@@ -623,39 +736,79 @@
       animateConfetti();
     }
 
-    // --- 6. Student Math Login & Chapter Navigation ---
+    // --- 6. Secure Firebase PIN Login & Chapter Navigation ---
     let activeStudent = null;
     let selectedChapter = null;
     let currentQuizCategory = "MATH"; // "MATH" or "GK"
 
-    function handleStudentLogin(e) {
+    async function handleStudentLogin(e) {
       e.preventDefault();
-      const grade = parseInt(document.getElementById("selectGrade").value, 10);
-      const section = document.getElementById("selectSection").value;
-      const selectedName = document.getElementById("selectStudentName").value;
-      const enteredPin = document.getElementById("studentPinInput").value.trim();
+      if (checkNightLock()) return;
 
-      if (!grade || !section || !selectedName) return;
+      const pinInput = document.getElementById("studentPinInput");
+      const errorEl = document.getElementById("pinErrorMessage");
+      const loginBtn = document.getElementById("studentLoginBtn");
+      const enteredPin = pinInput.value.trim();
 
-      const studentList = (STUDENT_ROSTER[grade] && STUDENT_ROSTER[grade][section]) || [];
-      const match = studentList.find(s => s.name === selectedName);
+      errorEl.style.display = "none";
 
-      if (!match || match.pin !== enteredPin) {
-        document.getElementById("pinErrorMessage").style.display = "block";
-        document.getElementById("studentPinInput").focus();
+      if (!enteredPin) {
+        errorEl.textContent = "⚠️ Please enter your Access PIN.";
+        errorEl.style.display = "block";
+        pinInput.focus();
         return;
       }
 
-      document.getElementById("pinErrorMessage").style.display = "none";
-      activeStudent = { name: selectedName, grade, section };
-      currentQuizCategory = "MATH";
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (typeof window.firebaseGetStudentByPin !== "function") {
+        errorEl.textContent = "⚠️ Database initializing. Please wait 2 seconds and try again.";
+        errorEl.style.display = "block";
+        return;
+      }
 
-      document.getElementById("studentLoginCard").style.display = "none";
-      document.getElementById("chapterSelectionCard").style.display = "block";
-      document.getElementById("chapterStudentName").textContent = `${activeStudent.name} (Grade ${activeStudent.grade} - ${activeStudent.section})`;
+      loginBtn.disabled = true;
+      loginBtn.textContent = "Verifying PIN...";
 
-      renderChaptersList();
+      try {
+        const studentRecord = await window.firebaseGetStudentByPin(enteredPin);
+
+        if (!studentRecord) {
+          errorEl.textContent = "⚠️ Incorrect PIN. Please check your assigned Access PIN.";
+          errorEl.style.display = "block";
+          pinInput.value = "";
+          pinInput.focus();
+          return;
+        }
+
+        // Supports grade stored as "7B", "8A" OR separate grade: "7", section: "B"
+        const rawGrade = String(studentRecord.grade || "7").trim();
+        const parsedGrade = parseInt(rawGrade.replace(/[^0-9]/g, ""), 10) || 7;
+        const parsedSection = studentRecord.section
+          ? String(studentRecord.section).trim().toUpperCase()
+          : (rawGrade.replace(/[0-9]/g, "").trim().toUpperCase() || "A");
+
+        activeStudent = {
+          name: studentRecord.name,
+          grade: parsedGrade,
+          section: parsedSection,
+          pin: enteredPin
+        };
+        currentQuizCategory = "MATH";
+
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        document.getElementById("studentLoginCard").style.display = "none";
+        document.getElementById("chapterSelectionCard").style.display = "block";
+        document.getElementById("chapterStudentName").textContent = `${activeStudent.name} (Grade ${activeStudent.grade} - ${activeStudent.section})`;
+
+        renderChaptersList();
+      } catch (err) {
+        console.error("PIN verification error:", err);
+        errorEl.textContent = "⚠️ Connection error. Please check your internet and try again.";
+        errorEl.style.display = "block";
+      } finally {
+        loginBtn.disabled = false;
+        loginBtn.textContent = "Verify PIN & Continue →";
+      }
     }
 
     function renderChaptersList() {
@@ -663,16 +816,16 @@
       if (!container) return;
       container.innerHTML = "";
 
-     let chapters = [];
-  if (activeStudent && String(activeStudent.grade) === "8" && typeof GRADE_8_CHAPTERS !== "undefined") {
-    chapters = GRADE_8_CHAPTERS;
-  } else if (typeof GRADE_7_CHAPTERS !== "undefined") {
-    chapters = GRADE_7_CHAPTERS;
-  } else {
-    chapters = [
-      { id: 2, name: "Chapter 2: Arithmetic Expressions", active: true, totalInBank: 50, testCount: 20 }
-    ];
-  }
+      let chapters = [];
+      if (activeStudent && String(activeStudent.grade) === "8" && typeof GRADE_8_CHAPTERS !== "undefined") {
+        chapters = GRADE_8_CHAPTERS;
+      } else if (typeof GRADE_7_CHAPTERS !== "undefined") {
+        chapters = GRADE_7_CHAPTERS;
+      } else {
+        chapters = [
+          { id: 2, name: "Chapter 2: Arithmetic Expressions", active: true, totalInBank: 50, testCount: 20 }
+        ];
+      }
 
       chapters.forEach((ch) => {
         const card = document.createElement("div");
@@ -734,14 +887,20 @@
 
     function returnToLogin() {
       if (isQuizLocked) return;
+      activeStudent = null;
       document.getElementById("chapterSelectionCard").style.display = "none";
       document.getElementById("studentLoginCard").style.display = "block";
-      document.getElementById("studentPinInput").value = "";
+      const pinInput = document.getElementById("studentPinInput");
+      pinInput.value = "";
+      pinInput.type = "password";
+      document.getElementById("pinErrorMessage").style.display = "none";
     }
 
     // --- 7. Sanjivani International Monthly GK Quiz (20 Questions from 600 Bank) ---
     function startGkQuiz(e) {
       e.preventDefault();
+      if (checkNightLock()) return;
+
       const name = document.getElementById("gkStudentName").value.trim();
       const gradeLabel = document.getElementById("gkStudentGrade").value;
       const section = document.getElementById("gkStudentSection").value.trim().toUpperCase();
@@ -749,7 +908,7 @@
       if (!name || !gradeLabel || !section) return;
 
       currentQuizCategory = "GK";
-      activeStudent = { name, grade: gradeLabel, section };
+      activeStudent = { name, grade: gradeLabel, section, pin: "GK_OPEN" };
       selectedChapter = { id: "GK", name: "Monthly GK Quiz (20 Qs)" };
       isOfficialMode = true;
       isQuizLocked = true;
@@ -835,6 +994,7 @@
     }
 
     function startDemoQuiz() {
+      if (checkNightLock()) return;
       isOfficialMode = false;
       isQuizLocked = false;
       document.getElementById("mainRoleTabsWrapper").style.display = "none";
@@ -846,6 +1006,7 @@
     }
 
     function startOfficialQuiz() {
+      if (checkNightLock()) return;
       isOfficialMode = true;
       isQuizLocked = true;
       history.pushState(null, null, window.location.href);
@@ -1050,7 +1211,7 @@
       }
     }
 
- // --- 9. Admin Portal Data Management (Live Google Sheets + Local Backup) ---
+    // --- 9. Admin Portal Data Management (Live Google Sheets + Firebase Firestore + Local Backup) ---
     const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbz4sDbc46N7AhnzKESyKw0011hlwBgwrYQcgrZVbwy3uz04ed7itpufqU54UXUPSpK5/exec";
     let cloudScoresCache = null;
 
@@ -1087,7 +1248,7 @@
 
       localStorage.setItem(key, JSON.stringify(list));
 
-      // Send live score to Google Sheets
+      // 1. Send live score to Google Sheets
       fetch(GOOGLE_SHEET_URL, {
         method: "POST",
         mode: "no-cors",
@@ -1103,6 +1264,21 @@
           badges: badgesStr
         })
       }).catch(err => console.error("Sheet sync error:", err));
+
+      // 2. Also record to Firebase Firestore 'scores' collection
+      if (typeof window.firebaseSaveScore === "function") {
+        window.firebaseSaveScore({
+          pin: (activeStudent && activeStudent.pin) || "N/A",
+          name: name,
+          grade: String(gradeKey),
+          section: section,
+          chapter: chapter,
+          score: sc,
+          total: total,
+          percentage: pct,
+          badges: badgesStr
+        });
+      }
     }
 
     let adminActiveGrade = 7;
