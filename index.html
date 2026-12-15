@@ -185,7 +185,187 @@
       opacity: 0.7;
       cursor: not-allowed;
     }
+/* ==================== DUAL LOGIN & ADMIN CONTROL STYLES ==================== */
+    #studentLoginCard {
+      max-width: 455px;
+    }
 
+    .login-mode-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
+      background: #f1f5f9;
+      padding: 0.32rem;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 1.05rem;
+    }
+
+    .login-mode-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 0.55rem 0.5rem;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+
+    .login-mode-btn.active {
+      background: #ffffff;
+      color: var(--india-navy);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+    }
+
+    .login-mode-btn.active.ext-active {
+      background: linear-gradient(135deg, #0a194e 0%, #1e3a8a 100%);
+      color: #ffffff;
+    }
+
+    .navy-access-pill {
+      display: inline-block;
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      color: #1e3a8a;
+      border: 1px solid #93c5fd;
+      padding: 0.22rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-google-signin {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      background: #ffffff;
+      color: #1e293b;
+      border: 2px solid #cbd5e1;
+      border-radius: 11px;
+      padding: 0.78rem 1.2rem;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      transition: all 0.18s ease;
+    }
+
+    .btn-google-signin:hover:not(:disabled) {
+      border-color: #2563eb;
+      background: #f8fafc;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.16);
+    }
+
+    .btn-google-signin:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .ext-feature-badges {
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 0.8rem 0.95rem;
+      margin: 0.9rem 0 1.05rem;
+      font-size: 0.8rem;
+      color: #334155;
+      text-align: left;
+    }
+
+    .ext-verified-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      padding: 0.48rem 0.75rem;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+    }
+
+    .ext-switch-link {
+      background: none;
+      border: none;
+      color: #dc2626;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 0;
+    }
+
+    .admin-roster-form {
+      display: grid;
+      grid-template-columns: 1fr 2fr 1fr 1fr auto;
+      gap: 0.6rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 0.9rem;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      align-items: end;
+    }
+
+    @media (max-width: 768px) {
+      .admin-roster-form {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .status-badge-active {
+      background: #dcfce7;
+      color: #15803d;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .status-badge-blocked {
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .mini-action-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.28rem 0.6rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .mini-action-btn:hover {
+      background: #f1f5f9;
+    }
+
+    .mini-action-btn.danger {
+      border-color: #fecaca;
+      color: #b91c1c;
+      background: #fef2f2;
+    }
     /* ==================== COMPACT TEACHER FOOTER (NO ADDRESS, ICON EMBLEMS) ==================== */
     .portal-footer {
       background: rgba(255, 255, 255, 0.94) !important;
@@ -959,88 +1139,204 @@
     <!-- ==================== 1. STUDENT MATH VIEW ==================== -->
     <div id="studentRoleView">
       
-      <!-- STEP 1: Compact 4-Factor Student Login -->
+     <!-- STEP 1: Dual Access Student Login Card -->
       <section id="studentLoginCard" class="app-card">
-        <div style="text-align: center; margin-bottom: 1.05rem;">
-          <span class="saffron-access-pill">
-            🔒 4-STEP VERIFIED STUDENT ACCESS
-          </span>
-          <h2 style="color: var(--india-navy); font-size: 1.38rem; font-weight: 800; letter-spacing: -0.4px; margin-top: 0.5rem; margin-bottom: 0.2rem;">
-            Student Assessment Login
-          </h2>
-          <p style="color: var(--text-muted); font-size: 0.82rem; margin: 0;">
-            Verify Class, Division, Name &amp; Personal PIN
-          </p>
+        
+        <!-- Mode Switcher: School Student vs External Student -->
+        <div class="login-mode-switcher">
+          <button type="button" class="login-mode-btn active" id="loginModeSchoolBtn" onclick="setStudentLoginMode('school')">
+            🏫 School Student
+          </button>
+          <button type="button" class="login-mode-btn" id="loginModeExternalBtn" onclick="setStudentLoginMode('external')">
+            🌐 Open / External
+          </button>
         </div>
 
-        <form onsubmit="handleStudentLogin(event)" class="secure-login-form">
-          <div class="input-grid" style="gap: 0.75rem;">
-            <div class="input-group">
-              <label class="input-label" for="studentGradeSelect">1. Class / Grade</label>
-              <select id="studentGradeSelect" class="input-field" required>
-                <option value="" disabled selected>-- Select Class --</option>
-                <option value="7">Grade 7</option>
-                <option value="8">Grade 8</option>
-                <option value="9">Grade 9</option>
-                <option value="10">Grade 10</option>
-              </select>
+        <!-- PANE A: School 4-Factor Login -->
+        <div id="schoolLoginPane">
+          <div style="text-align: center; margin-bottom: 1rem;">
+            <span class="saffron-access-pill">
+              🔒 4-STEP VERIFIED SCHOOL ACCESS
+            </span>
+            <h2 style="color: var(--india-navy); font-size: 1.34rem; font-weight: 800; letter-spacing: -0.4px; margin-top: 0.48rem; margin-bottom: 0.18rem;">
+              Student Assessment Login
+            </h2>
+            <p style="color: var(--text-muted); font-size: 0.81rem; margin: 0;">
+              Verify Class, Division, Name &amp; Personal PIN
+            </p>
+          </div>
+
+          <form onsubmit="handleStudentLogin(event)" class="secure-login-form">
+            <div class="input-grid" style="gap: 0.75rem;">
+              <div class="input-group">
+                <label class="input-label" for="studentGradeSelect">1. Class / Grade</label>
+                <select id="studentGradeSelect" class="input-field" required>
+                  <option value="" disabled selected>-- Select Class --</option>
+                  <option value="7">Grade 7</option>
+                  <option value="8">Grade 8</option>
+                  <option value="9">Grade 9</option>
+                  <option value="10">Grade 10</option>
+                </select>
+              </div>
+
+              <div class="input-group">
+                <label class="input-label" for="studentSectionSelect">2. Division</label>
+                <select id="studentSectionSelect" class="input-field" required>
+                  <option value="" disabled selected>-- Division --</option>
+                  <option value="A">Division A</option>
+                  <option value="B">Division B</option>
+                </select>
+              </div>
             </div>
 
             <div class="input-group">
-              <label class="input-label" for="studentSectionSelect">2. Division</label>
-              <select id="studentSectionSelect" class="input-field" required>
-                <option value="" disabled selected>-- Division --</option>
-                <option value="A">Division A</option>
-                <option value="B">Division B</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="input-group">
-            <label class="input-label" for="studentNameInput">3. Student Name</label>
-            <input
-              type="text"
-              id="studentNameInput"
-              class="input-field"
-              placeholder="First Name, Surname, or Full Name"
-              autocomplete="off"
-              required
-            />
-          </div>
-
-          <div class="input-group" style="margin-bottom: 1rem;">
-            <label class="input-label" for="studentPinInput">4. Personal 4-Digit PIN</label>
-            <div class="pin-input-wrapper">
+              <label class="input-label" for="studentNameInput">3. Student Name</label>
               <input
-                type="password"
-                id="studentPinInput"
-                class="pin-code-field"
-                placeholder="••••"
-                maxlength="6"
-                inputmode="numeric"
+                type="text"
+                id="studentNameInput"
+                class="input-field"
+                placeholder="First Name, Surname, or Full Name"
                 autocomplete="off"
                 required
               />
-              <button
-                type="button"
-                class="pin-toggle-btn"
-                onclick="togglePinVisibility()"
-                title="Show or Hide PIN"
-                aria-label="Show or Hide PIN"
-              >👁️</button>
             </div>
+
+            <div class="input-group" style="margin-bottom: 0.95rem;">
+              <label class="input-label" for="studentPinInput">4. Personal 4-Digit PIN</label>
+              <div class="pin-input-wrapper">
+                <input
+                  type="password"
+                  id="studentPinInput"
+                  class="pin-code-field"
+                  placeholder="••••"
+                  maxlength="6"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  required
+                />
+                <button
+                  type="button"
+                  class="pin-toggle-btn"
+                  onclick="togglePinVisibility()"
+                  title="Show or Hide PIN"
+                  aria-label="Show or Hide PIN"
+                >👁️</button>
+              </div>
+            </div>
+
+            <div id="pinErrorMessage" class="login-error-banner">
+              ⚠️ Verification failed. Please check Class, Division, Name, and PIN.
+            </div>
+
+            <button type="submit" id="studentLoginBtn" class="btn-saffron-primary">
+              Verify Details &amp; Continue →
+            </button>
+          </form>
+        </div>
+
+        <!-- PANE B: External Student Google Sign-In + Unique Mobile Lock -->
+        <div id="externalLoginPane" style="display: none;">
+          <div style="text-align: center; margin-bottom: 0.9rem;">
+            <span class="navy-access-pill">
+              🌐 OPEN MATH PORTAL • GRADES 7–10
+            </span>
+            <h2 style="color: var(--india-navy); font-size: 1.32rem; font-weight: 800; letter-spacing: -0.4px; margin-top: 0.48rem; margin-bottom: 0.18rem;">
+              External Student Access
+            </h2>
+            <p style="color: var(--text-muted); font-size: 0.81rem; margin: 0;">
+              For students from any school &amp; <strong>@dp_math_world</strong> learners
+            </p>
           </div>
 
-          <div id="pinErrorMessage" class="login-error-banner">
-            ⚠️ Verification failed. Please check Class, Division, Name, and PIN.
+          <!-- Step B1: Google Sign-In Button -->
+          <div id="externalGoogleSignInBox">
+            <div class="ext-feature-badges">
+              <div>✅ <strong>Instant Verified Entry:</strong> Sign in safely with your Google account.</div>
+              <div>📱 <strong>1 Mobile = 1 Account:</strong> Prevents duplicate spam accounts &amp; locks your rank profile.</div>
+              <div>🏆 <strong>Full Quiz Access:</strong> Attempt chapter-wise randomized quizzes &amp; win speed badges.</div>
+            </div>
+
+            <button type="button" id="googleSignInBtn" class="btn-google-signin" onclick="handleExternalGoogleSignIn()">
+              <svg width="20" height="20" viewBox="0 0 48 48">
+                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+              </svg>
+              <span>Continue with Google</span>
+            </button>
           </div>
 
-          <button type="submit" id="studentLoginBtn" class="btn-saffron-primary">
-            Verify Details &amp; Continue →
-          </button>
-        </form>
+          <!-- Step B2: One-Time Profile Setup (Shown ONLY on First Login) -->
+          <form id="externalSetupBox" onsubmit="handleExternalProfileSetup(event)" class="secure-login-form" style="display: none;">
+            <div class="ext-verified-pill">
+              <span id="extSignedInEmail" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"></span>
+              <button type="button" class="ext-switch-link" onclick="resetExternalGoogleState()">Change</button>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label" for="extStudentName">1. Student Full Name (Permanent)</label>
+              <input
+                type="text"
+                id="extStudentName"
+                class="input-field"
+                placeholder="Enter your full name"
+                maxlength="45"
+                required
+              />
+            </div>
+
+            <div class="input-grid" style="gap: 0.75rem;">
+              <div class="input-group">
+                <label class="input-label" for="extStudentGrade">2. Class / Grade</label>
+                <select id="extStudentGrade" class="input-field" required>
+                  <option value="" disabled selected>-- Class --</option>
+                  <option value="7">Grade 7</option>
+                  <option value="8">Grade 8</option>
+                  <option value="9">Grade 9</option>
+                  <option value="10">Grade 10</option>
+                </select>
+              </div>
+
+              <div class="input-group">
+                <label class="input-label" for="extStudentMobile">3. Mobile Number (10-Digit)</label>
+                <input
+                  type="tel"
+                  id="extStudentMobile"
+                  class="input-field"
+                  placeholder="9876543210"
+                  maxlength="10"
+                  inputmode="numeric"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="input-group" style="margin-bottom: 0.9rem;">
+              <label class="input-label" for="extStudentSchool">4. School Name / Place</label>
+              <input
+                type="text"
+                id="extStudentSchool"
+                class="input-field"
+                placeholder="e.g. St. Mary's School, Kerala"
+                maxlength="60"
+                required
+              />
+            </div>
+
+            <div style="font-size: 0.74rem; color: #64748b; margin-bottom: 0.8rem; line-height: 1.4;">
+              🔒 <strong>Note:</strong> Your name, grade, and mobile number will be permanently locked to this account (1 mobile = 1 account).
+            </div>
+
+            <button type="submit" id="extLockSubmitBtn" class="btn-saffron-primary">
+              Lock Profile &amp; Enter Portal →
+            </button>
+          </form>
+
+          <div id="externalErrorMessage" class="login-error-banner" style="margin-top: 0.8rem; margin-bottom: 0;"></div>
+        </div>
+
       </section>
-
       <!-- Mobile & Tablet Scrolling Indian Mathematicians Strip -->
       <section id="legendsMobileStrip" aria-label="Legends of Indian Mathematics">
         <div class="legends-strip-header">
@@ -1228,14 +1524,14 @@
           Administrator Gate
         </h3>
         <p style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 1.15rem;">
-          Grade-wise Math and Monthly GK Quiz practice logs are strictly restricted to admin.
+          Grade-wise Math, External Student accounts, and School PIN rosters are restricted to admin.
         </p>
         <form onsubmit="handleAdminLogin(event)">
           <div class="input-group">
             <label class="input-label" for="adminPasscode">Admin Password</label>
             <input type="password" id="adminPasscode" class="input-field" placeholder="Enter admin password" required />
           </div>
-          <button type="submit" class="btn-primary">Access Performance Rosters →</button>
+          <button type="submit" class="btn-primary">Access Admin Dashboard →</button>
         </form>
       </section>
 
@@ -1243,12 +1539,12 @@
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
           <div>
             <h3 style="color: var(--india-navy); font-size: 1.3rem; font-weight: 800;">
-              📊 Student Performance &amp; Date-Wise Logs
+              📊 DP MATH WORLD — Admin Control Center
             </h3>
-            <span style="font-size: 0.8rem; color: #64748b;">Every practice attempt with date &amp; marks is recorded</span>
+            <span style="font-size: 0.8rem; color: #64748b;">Manage scores, external Google accounts, and school student PINs</span>
           </div>
           <div style="display: flex; gap: 0.5rem;">
-            <button class="btn-secondary" onclick="clearGradeRankings()">Reset Active Tab</button>
+            <button class="btn-secondary" id="adminResetTabBtn" onclick="clearGradeRankings()">Reset Active Tab</button>
             <button class="btn-secondary" onclick="logoutAdmin()">Sign Out</button>
           </div>
         </div>
@@ -1259,26 +1555,101 @@
           <button class="grade-tab-btn" onclick="setAdminActiveGrade(9)">Grade 9</button>
           <button class="grade-tab-btn" onclick="setAdminActiveGrade(10)">Grade 10</button>
           <button class="grade-tab-btn" style="color: #138808;" onclick="setAdminActiveGrade('GK')">🌿 Monthly GK</button>
+          <button class="grade-tab-btn" style="color: #1d4ed8;" onclick="setAdminActiveGrade('EXTERNAL')">🌐 External Users</button>
+          <button class="grade-tab-btn" style="color: #c2410c;" onclick="setAdminActiveGrade('ROSTER')">🏫 School PINs</button>
         </div>
 
-        <div style="overflow-x: auto;">
+        <!-- SUB-PANEL 1: Score Logs Table -->
+        <div id="adminLogsSection" style="overflow-x: auto;">
           <table class="ranking-table">
             <thead>
               <tr>
                 <th style="width: 7%;">#</th>
-                <th style="width: 24%;">Student Name</th>
-                <th style="width: 13%;">Class/Sec</th>
-                <th style="width: 20%;">Date &amp; Time</th>
+                <th style="width: 25%;">Student Name</th>
+                <th style="width: 16%;">Sec / School</th>
+                <th style="width: 18%;">Date &amp; Time</th>
                 <th style="width: 14%;">Trophies</th>
-                <th style="width: 22%; text-align: right;">Marks / Score</th>
+                <th style="width: 20%; text-align: right;">Marks / Score</th>
               </tr>
             </thead>
             <tbody id="adminGradeTableBody"></tbody>
           </table>
         </div>
+
+        <!-- SUB-PANEL 2: External Registered Students (1 Mobile = 1 Account) -->
+        <div id="adminExternalSection" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; margin-bottom: 0.85rem; flex-wrap: wrap;">
+            <input type="text" id="adminExternalSearch" class="input-field" style="max-width: 300px; padding: 0.5rem 0.75rem; font-size: 0.84rem;" placeholder="🔍 Search name, mobile, or school..." oninput="renderExternalUsersTable()" />
+            <button type="button" class="mini-action-btn" onclick="fetchExternalUsers()">🔄 Refresh List</button>
+          </div>
+          <div style="overflow-x: auto;">
+            <table class="ranking-table">
+              <thead>
+                <tr>
+                  <th>Student Name</th>
+                  <th>Grade</th>
+                  <th>Locked Mobile</th>
+                  <th>Google Email</th>
+                  <th>School / Place</th>
+                  <th>Status</th>
+                  <th style="text-align: right;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="adminExternalTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SUB-PANEL 3: School Students PIN Roster Manager -->
+        <div id="adminRosterSection" style="display: none;">
+          <form onsubmit="handleAddSchoolStudent(event)" class="admin-roster-form">
+            <div>
+              <label class="input-label" style="font-size: 0.75rem;">4-Digit PIN</label>
+              <input type="text" id="rosterPinInput" class="input-field" style="padding: 0.48rem 0.65rem; font-size: 0.85rem;" placeholder="e.g. 4821" maxlength="6" inputmode="numeric" required />
+            </div>
+            <div>
+              <label class="input-label" style="font-size: 0.75rem;">Student Full Name</label>
+              <input type="text" id="rosterNameInput" class="input-field" style="padding: 0.48rem 0.65rem; font-size: 0.85rem;" placeholder="e.g. Aarav Sharma" required />
+            </div>
+            <div>
+              <label class="input-label" style="font-size: 0.75rem;">Grade</label>
+              <select id="rosterGradeInput" class="input-field" style="padding: 0.48rem 0.65rem; font-size: 0.85rem;" required>
+                <option value="7">Grade 7</option>
+                <option value="8">Grade 8</option>
+                <option value="9">Grade 9</option>
+                <option value="10">Grade 10</option>
+              </select>
+            </div>
+            <div>
+              <label class="input-label" style="font-size: 0.75rem;">Division</label>
+              <select id="rosterSectionInput" class="input-field" style="padding: 0.48rem 0.65rem; font-size: 0.85rem;" required>
+                <option value="A">Div A</option>
+                <option value="B">Div B</option>
+              </select>
+            </div>
+            <button type="submit" id="rosterAddBtn" class="btn-saffron-primary" style="padding: 0.52rem 1rem !important; font-size: 0.82rem !important; width: auto;">
+              + Save PIN
+            </button>
+          </form>
+
+          <div style="overflow-x: auto;">
+            <table class="ranking-table">
+              <thead>
+                <tr>
+                  <th>PIN</th>
+                  <th>Student Name</th>
+                  <th>Grade</th>
+                  <th>Division</th>
+                  <th style="text-align: right;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="adminRosterTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
       </section>
     </div>
-
   </main>
 
   <!-- Compact Bottom-Left Teacher Profile Dock (Address Removed, Icon-Only Social Links) -->
@@ -1324,13 +1695,31 @@
   <script src="config.js"></script>
   <script src="questions.js"></script>
 
-  <!-- Firebase SDK Module -->
+  <!-- Firebase SDK Module (Firestore + Google Auth + Unique Mobile Lock) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-    import { getFirestore, doc, getDoc, addDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      getDocs,
+      collection,
+      runTransaction,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyAAIWVis-bAIBUzq_LMjqjsdyWaZI4KDBk",
+    const firebaseConfig = (typeof FIREBASE_CONFIG !== "undefined") ? FIREBASE_CONFIG : {
+      apiKey: "AIzaSyAAIVwiS-bAIBUzq_LMjqjsdyWaZ14KD8k",
       authDomain: "dp-math-world.firebaseapp.com",
       projectId: "dp-math-world",
       storageBucket: "dp-math-world.firebasestorage.app",
@@ -1340,13 +1729,18 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
+    const auth = getAuth(app);
+    const googleProvider = new GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: "select_account" });
 
+    // 1. School Student PIN Lookup
     window.firebaseGetStudentByPin = async function (pin) {
       const snap = await getDoc(doc(db, "students", String(pin).trim()));
       if (!snap.exists()) return null;
       return { pin: String(pin).trim(), ...snap.data() };
     };
 
+    // 2. Save Score to Firestore
     window.firebaseSaveScore = async function (payload) {
       try {
         await addDoc(collection(db, "scores"), {
@@ -1357,8 +1751,107 @@
         console.error("Firebase score save error:", err);
       }
     };
-  </script>
 
+    // 3. Google Sign-In for External Students
+    window.firebaseGoogleSignIn = async function () {
+      const result = await signInWithPopup(auth, googleProvider);
+      const user = result.user;
+      const profileSnap = await getDoc(doc(db, "external_users", user.uid));
+      return {
+        user: {
+          uid: user.uid,
+          email: user.email || "",
+          displayName: user.displayName || ""
+        },
+        profile: profileSnap.exists() ? profileSnap.data() : null
+      };
+    };
+
+    // 4. Atomic One-Time Registration with 1 Mobile = 1 Account Lock
+    window.firebaseRegisterExternalStudent = async function ({ uid, email, name, grade, mobile, school }) {
+      const userRef = doc(db, "external_users", uid);
+      const mobileLockRef = doc(db, "mobile_locks", mobile);
+
+      await runTransaction(db, async (transaction) => {
+        const existingUserSnap = await transaction.get(userRef);
+        if (existingUserSnap.exists()) {
+          throw new Error("ACCOUNT_ALREADY_EXISTS");
+        }
+
+        const existingMobileSnap = await transaction.get(mobileLockRef);
+        if (existingMobileSnap.exists()) {
+          const lockedData = existingMobileSnap.data();
+          if (lockedData.uid !== uid) {
+            const err = new Error("MOBILE_ALREADY_USED");
+            err.lockedEmail = lockedData.email || "";
+            throw err;
+          }
+        }
+
+        const profileData = {
+          uid,
+          email,
+          name,
+          grade: Number(grade),
+          mobile,
+          school,
+          blocked: false,
+          createdAt: serverTimestamp()
+        };
+
+        transaction.set(mobileLockRef, {
+          uid,
+          email,
+          name,
+          grade: Number(grade),
+          createdAt: serverTimestamp()
+        });
+
+        transaction.set(userRef, profileData);
+      });
+
+      return { uid, email, name, grade: Number(grade), mobile, school, blocked: false };
+    };
+
+    window.firebaseSignOutUser = async function () {
+      try {
+        await signOut(auth);
+      } catch (e) {}
+    };
+
+    // 5. Admin: Manage External Students
+    window.firebaseListExternalUsers = async function () {
+      const snap = await getDocs(collection(db, "external_users"));
+      const items = [];
+      snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+      return items;
+    };
+
+    window.firebaseToggleBlockExternalUser = async function (uid, blocked) {
+      await updateDoc(doc(db, "external_users", uid), { blocked: Boolean(blocked) });
+    };
+
+    // 6. Admin: Manage School Student PIN Roster
+    window.firebaseListSchoolRoster = async function () {
+      const snap = await getDocs(collection(db, "students"));
+      const items = [];
+      snap.forEach(d => items.push({ pin: d.id, ...d.data() }));
+      return items;
+    };
+
+    window.firebaseSaveSchoolStudent = async function (pin, name, grade, section) {
+      await setDoc(doc(db, "students", String(pin).trim()), {
+        name: String(name).trim(),
+        grade: Number(grade),
+        section: String(section).trim().toUpperCase(),
+        updatedAt: serverTimestamp()
+      });
+    };
+
+    window.firebaseDeleteSchoolStudent = async function (pin) {
+      await deleteDoc(doc(db, "students", String(pin).trim()));
+    };
+  </script>
   <!-- 11 Indian Mathematicians Data, Floating Orbs (Full Name + Clickable) & Bio Modal -->
   <script>
     const INDIAN_MATHEMATICIANS = [
@@ -2114,7 +2607,199 @@
     document.getElementById("dockYoutube").href = TEACHER_PROFILE.youtubeUrl;
 
     renderAvatar();
+// Update Footer & Night Lock Brand Name to DP MATH WORLD
+    const footerBrandEl = document.querySelector(".footer-rights strong");
+    if (footerBrandEl) footerBrandEl.textContent = TEACHER_PROFILE.portalName || "DP MATH WORLD";
+    const nightBrandEl = document.querySelector("#nightLockOverlay strong");
+    if (nightBrandEl) nightBrandEl.textContent = TEACHER_PROFILE.portalName || "DP MATH WORLD";
 
+    // --- 2A. Login Mode Switcher & External Google Sign-In + Unique Mobile Lock ---
+    let pendingGoogleUser = null;
+
+    function setStudentLoginMode(mode) {
+      const schoolBtn = document.getElementById("loginModeSchoolBtn");
+      const extBtn = document.getElementById("loginModeExternalBtn");
+      const schoolPane = document.getElementById("schoolLoginPane");
+      const extPane = document.getElementById("externalLoginPane");
+
+      if (mode === "external") {
+        schoolBtn.classList.remove("active");
+        extBtn.classList.add("active", "ext-active");
+        schoolPane.style.display = "none";
+        extPane.style.display = "block";
+      } else {
+        extBtn.classList.remove("active", "ext-active");
+        schoolBtn.classList.add("active");
+        extPane.style.display = "none";
+        schoolPane.style.display = "block";
+      }
+    }
+
+    function resetExternalGoogleState() {
+      pendingGoogleUser = null;
+      if (typeof window.firebaseSignOutUser === "function") {
+        window.firebaseSignOutUser();
+      }
+      document.getElementById("externalGoogleSignInBox").style.display = "block";
+      document.getElementById("externalSetupBox").style.display = "none";
+      document.getElementById("externalErrorMessage").style.display = "none";
+      document.getElementById("extStudentName").value = "";
+      document.getElementById("extStudentGrade").value = "";
+      document.getElementById("extStudentMobile").value = "";
+      document.getElementById("extStudentSchool").value = "";
+    }
+
+    function maskEmailAddress(email) {
+      if (!email || !email.includes("@")) return "another Google account";
+      const [local, domain] = email.split("@");
+      return `${local.slice(0, 2)}***@${domain}`;
+    }
+
+    async function handleExternalGoogleSignIn() {
+      if (checkNightLock()) return;
+
+      const btn = document.getElementById("googleSignInBtn");
+      const errEl = document.getElementById("externalErrorMessage");
+      errEl.style.display = "none";
+
+      if (typeof window.firebaseGoogleSignIn !== "function") {
+        errEl.textContent = "⚠️ Authentication service initializing. Please wait 2 seconds and try again.";
+        errEl.style.display = "block";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.querySelector("span").textContent = "Connecting to Google...";
+
+      try {
+        const { user, profile } = await window.firebaseGoogleSignIn();
+
+        if (profile) {
+          if (profile.blocked) {
+            await window.firebaseSignOutUser();
+            errEl.textContent = "🚫 This account has been blocked by the Administrator.";
+            errEl.style.display = "block";
+            return;
+          }
+          enterPortalAsExternalStudent(profile);
+          return;
+        }
+
+        pendingGoogleUser = user;
+        document.getElementById("externalGoogleSignInBox").style.display = "none";
+        document.getElementById("externalSetupBox").style.display = "block";
+        document.getElementById("extSignedInEmail").textContent = `✓ ${user.email}`;
+        if (user.displayName) {
+          document.getElementById("extStudentName").value = user.displayName;
+        }
+      } catch (err) {
+        console.error("Google Sign-In error:", err);
+        if (err && err.code === "auth/popup-closed-by-user") {
+          errEl.textContent = "ℹ️ Sign-in popup closed. Click 'Continue with Google' when ready.";
+        } else if (err && err.code === "auth/unauthorized-domain") {
+          errEl.textContent = "⚠️ Domain not authorized in Firebase Console.";
+        } else {
+          errEl.textContent = "⚠️ Google Sign-In failed. Please check internet connection and try again.";
+        }
+        errEl.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        btn.querySelector("span").textContent = "Continue with Google";
+      }
+    }
+
+    async function handleExternalProfileSetup(e) {
+      e.preventDefault();
+      if (checkNightLock()) return;
+
+      const errEl = document.getElementById("externalErrorMessage");
+      const submitBtn = document.getElementById("extLockSubmitBtn");
+      errEl.style.display = "none";
+
+      if (!pendingGoogleUser) {
+        resetExternalGoogleState();
+        return;
+      }
+
+      const name = document.getElementById("extStudentName").value.trim();
+      const grade = document.getElementById("extStudentGrade").value.trim();
+      const rawMobile = document.getElementById("extStudentMobile").value.trim().replace(/\D/g, "");
+      const school = document.getElementById("extStudentSchool").value.trim();
+
+      if (name.length < 3) {
+        errEl.textContent = "⚠️ Please enter your full name (at least 3 characters).";
+        errEl.style.display = "block";
+        return;
+      }
+      if (!grade) {
+        errEl.textContent = "⚠️ Please select your Class / Grade.";
+        errEl.style.display = "block";
+        return;
+      }
+      if (!/^[6-9]\d{9}$/.test(rawMobile)) {
+        errEl.textContent = "⚠️ Please enter a valid 10-digit Indian mobile number.";
+        errEl.style.display = "block";
+        document.getElementById("extStudentMobile").focus();
+        return;
+      }
+      if (school.length < 2) {
+        errEl.textContent = "⚠️ Please enter your School Name or Place.";
+        errEl.style.display = "block";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Verifying & Locking Account...";
+
+      try {
+        const savedProfile = await window.firebaseRegisterExternalStudent({
+          uid: pendingGoogleUser.uid,
+          email: pendingGoogleUser.email,
+          name,
+          grade: Number(grade),
+          mobile: rawMobile,
+          school
+        });
+
+        pendingGoogleUser = null;
+        enterPortalAsExternalStudent(savedProfile);
+      } catch (err) {
+        console.error("External registration error:", err);
+        if (err && err.message === "MOBILE_ALREADY_USED") {
+          const masked = maskEmailAddress(err.lockedEmail);
+          errEl.textContent = `🔒 Mobile number ${rawMobile} is already registered with ${masked}. Only 1 account is allowed per mobile number.`;
+        } else {
+          errEl.textContent = "⚠️ Could not save profile. Please check your internet and try again.";
+        }
+        errEl.style.display = "block";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Lock Profile & Enter Portal →";
+      }
+    }
+
+    function enterPortalAsExternalStudent(profile) {
+      activeStudent = {
+        name: profile.name,
+        grade: Number(profile.grade),
+        section: profile.school || "External",
+        pin: `EXT_${profile.mobile}`,
+        studentType: "EXTERNAL",
+        mobile: profile.mobile,
+        email: profile.email,
+        uid: profile.uid
+      };
+      currentQuizCategory = "MATH";
+
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+      document.getElementById("studentLoginCard").style.display = "none";
+      document.getElementById("chapterSelectionCard").style.display = "block";
+      document.getElementById("chapterStudentName").textContent = `${activeStudent.name} (Grade ${activeStudent.grade} • ${activeStudent.section})`;
+
+      renderChaptersList();
+      syncPortalVisualState();
+    }
     // --- 2. PIN Visibility Toggle ---
     function togglePinVisibility() {
       const pinInput = document.getElementById("studentPinInput");
@@ -2894,9 +3579,11 @@
       }
     }
 
-    // --- 9. Admin Portal Data Management ---
+   // --- 9. Admin Portal Data Management ---
     const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbz4sDbc46N7AhnzKESyKw0011hlwBgwrYQcgrZVbwy3uz04ed7itpufqU54UXUPSpK5/exec";
     let cloudScoresCache = null;
+    let externalUsersCache = [];
+    let schoolRosterCache = [];
 
     function getGradeRankings(gradeKey) {
       const key = `dpMathRoster_G${gradeKey}`;
@@ -2950,6 +3637,9 @@
       if (typeof window.firebaseSaveScore === "function") {
         window.firebaseSaveScore({
           pin: (activeStudent && activeStudent.pin) || "N/A",
+          studentType: (activeStudent && activeStudent.studentType) || "SCHOOL",
+          mobile: (activeStudent && activeStudent.mobile) || "",
+          email: (activeStudent && activeStudent.email) || "",
           name: name,
           grade: String(gradeKey),
           section: section,
@@ -2984,11 +3674,7 @@
       if (pwd === TEACHER_PROFILE.adminPassword) {
         document.getElementById("adminAuthCard").style.display = "none";
         document.getElementById("adminRankingsCard").style.display = "block";
-        adminActiveGrade = 7;
-        const keys = [7, 8, 9, 10, 'GK'];
-        document.querySelectorAll(".grade-tab-btn").forEach((btn, idx) => {
-          btn.classList.toggle("active", keys[idx] === 7);
-        });
+        setAdminActiveGrade(7);
         fetchCloudScores();
       } else {
         alert("Incorrect Admin password.");
@@ -3003,11 +3689,32 @@
 
     function setAdminActiveGrade(gradeKey) {
       adminActiveGrade = gradeKey;
-      const keys = [7, 8, 9, 10, 'GK'];
+      const keys = [7, 8, 9, 10, 'GK', 'EXTERNAL', 'ROSTER'];
       document.querySelectorAll(".grade-tab-btn").forEach((btn, idx) => {
         btn.classList.toggle("active", keys[idx] === gradeKey);
       });
-      renderAdminGradeTable();
+
+      const logsSec = document.getElementById("adminLogsSection");
+      const extSec = document.getElementById("adminExternalSection");
+      const rosterSec = document.getElementById("adminRosterSection");
+      const resetBtn = document.getElementById("adminResetTabBtn");
+
+      logsSec.style.display = "none";
+      extSec.style.display = "none";
+      rosterSec.style.display = "none";
+      resetBtn.style.display = "none";
+
+      if (gradeKey === "EXTERNAL") {
+        extSec.style.display = "block";
+        fetchExternalUsers();
+      } else if (gradeKey === "ROSTER") {
+        rosterSec.style.display = "block";
+        fetchSchoolRoster();
+      } else {
+        logsSec.style.display = "block";
+        resetBtn.style.display = "inline-block";
+        renderAdminGradeTable();
+      }
     }
 
     function renderAdminGradeTable() {
@@ -3053,6 +3760,136 @@
         `;
         tbody.appendChild(tr);
       });
+    }
+
+    async function fetchExternalUsers() {
+      const tbody = document.getElementById("adminExternalTableBody");
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: #1d4ed8; padding: 1.5rem; font-weight: 600;">⏳ Loading registered external students...</td></tr>`;
+      try {
+        externalUsersCache = await window.firebaseListExternalUsers();
+        renderExternalUsersTable();
+      } catch (e) {
+        console.error("Failed to load external users:", e);
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: #b91c1c; padding: 1.5rem;">⚠️ Could not load external users. Check Firestore rules.</td></tr>`;
+      }
+    }
+
+    function renderExternalUsersTable() {
+      const tbody = document.getElementById("adminExternalTableBody");
+      const query = (document.getElementById("adminExternalSearch").value || "").toLowerCase().trim();
+      tbody.innerHTML = "";
+
+      const filtered = externalUsersCache.filter(u => {
+        if (!query) return true;
+        return (u.name || "").toLowerCase().includes(query)
+          || (u.mobile || "").includes(query)
+          || (u.school || "").toLowerCase().includes(query)
+          || (u.email || "").toLowerCase().includes(query);
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: #94a3b8; padding: 1.5rem;">No registered external students found.</td></tr>`;
+        return;
+      }
+
+      filtered.forEach(u => {
+        const tr = document.createElement("tr");
+        const isBlocked = Boolean(u.blocked);
+        tr.innerHTML = `
+          <td><strong>${u.name || '—'}</strong></td>
+          <td>Grade ${u.grade || '—'}</td>
+          <td style="font-family: var(--font-mono); font-weight: 700;">${u.mobile || '—'}</td>
+          <td style="font-size: 0.78rem; color: #475569;">${u.email || '—'}</td>
+          <td style="font-size: 0.82rem;">${u.school || '—'}</td>
+          <td>${isBlocked ? '<span class="status-badge-blocked">Blocked</span>' : '<span class="status-badge-active">Active</span>'}</td>
+          <td style="text-align: right;">
+            <button type="button" class="mini-action-btn ${isBlocked ? '' : 'danger'}" onclick="toggleExternalBlock('${u.id}', ${!isBlocked})">
+              ${isBlocked ? 'Unblock' : 'Block'}
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function toggleExternalBlock(uid, nextBlocked) {
+      try {
+        await window.firebaseToggleBlockExternalUser(uid, nextBlocked);
+        await fetchExternalUsers();
+      } catch (e) {
+        alert("Failed to update user status.");
+      }
+    }
+
+    async function fetchSchoolRoster() {
+      const tbody = document.getElementById("adminRosterTableBody");
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #c2410c; padding: 1.5rem; font-weight: 600;">⏳ Loading school PIN roster...</td></tr>`;
+      try {
+        schoolRosterCache = await window.firebaseListSchoolRoster();
+        schoolRosterCache.sort((a, b) => (a.grade - b.grade) || String(a.section).localeCompare(String(b.section)) || String(a.name).localeCompare(String(b.name)));
+        renderSchoolRosterTable();
+      } catch (e) {
+        console.error("Roster load error:", e);
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #b91c1c; padding: 1.5rem;">⚠️ Could not load school roster.</td></tr>`;
+      }
+    }
+
+    function renderSchoolRosterTable() {
+      const tbody = document.getElementById("adminRosterTableBody");
+      tbody.innerHTML = "";
+
+      if (schoolRosterCache.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #94a3b8; padding: 1.5rem;">No school student PINs found. Add students above.</td></tr>`;
+        return;
+      }
+
+      schoolRosterCache.forEach(s => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td style="font-family: var(--font-mono); font-weight: 800; color: var(--india-navy);">${s.pin}</td>
+          <td><strong>${s.name || '—'}</strong></td>
+          <td>Grade ${s.grade || '—'}</td>
+          <td>Div ${s.section || '—'}</td>
+          <td style="text-align: right;">
+            <button type="button" class="mini-action-btn danger" onclick="deleteSchoolStudentPin('${s.pin}')">Remove</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function handleAddSchoolStudent(e) {
+      e.preventDefault();
+      const pin = document.getElementById("rosterPinInput").value.trim();
+      const name = document.getElementById("rosterNameInput").value.trim();
+      const grade = document.getElementById("rosterGradeInput").value;
+      const section = document.getElementById("rosterSectionInput").value;
+      const btn = document.getElementById("rosterAddBtn");
+
+      if (!pin || !name) return;
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+      try {
+        await window.firebaseSaveSchoolStudent(pin, name, grade, section);
+        document.getElementById("rosterPinInput").value = "";
+        document.getElementById("rosterNameInput").value = "";
+        await fetchSchoolRoster();
+      } catch (err) {
+        alert("Failed to save student PIN.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "+ Save PIN";
+      }
+    }
+
+    async function deleteSchoolStudentPin(pin) {
+      if (!confirm(`Remove PIN ${pin} from school roster?`)) return;
+      try {
+        await window.firebaseDeleteSchoolStudent(pin);
+        await fetchSchoolRoster();
+      } catch (e) {
+        alert("Failed to delete student.");
+      }
     }
 
     function clearGradeRankings() {
