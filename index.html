@@ -7,6 +7,490 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial, sans-serif' font-size='42' font-weight='bold'%3E%CE%A3%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css" />
   <style>
+    /* ==================== COSMIC MILKY WAY BACKGROUND ==================== */
+    body {
+      background: #020617 !important;
+      background-image: none !important;
+      position: relative;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.35s ease;
+    }
+
+    #cosmicMathCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      display: block;
+    }
+
+    .portal-header,
+    .container,
+    .portal-footer {
+      position: relative;
+      z-index: 4;
+    }
+
+    .portal-header {
+      background: rgba(255, 255, 255, 0.92) !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+      box-shadow: 0 4px 24px rgba(2, 6, 23, 0.45);
+    }
+
+    .role-tabs {
+      background: rgba(255, 255, 255, 0.94) !important;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 8px 25px rgba(2, 6, 23, 0.4);
+    }
+
+    .app-card {
+      background: rgba(255, 255, 255, 0.95) !important;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.55) !important;
+      box-shadow: 0 18px 45px rgba(2, 6, 23, 0.6), 0 0 30px rgba(56, 189, 248, 0.16) !important;
+    }
+
+    .portal-footer {
+      background: rgba(255, 255, 255, 0.93) !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    /* Clean Distraction-Free Mode During Active Quiz */
+    body.quiz-clean-mode {
+      background: #f1f5f9 !important;
+    }
+
+    body.quiz-clean-mode #cosmicMathCanvas,
+    body.quiz-clean-mode #legendsFloatingLayer,
+    body.quiz-clean-mode #legendsMobileStrip {
+      display: none !important;
+    }
+
+    body.quiz-clean-mode .portal-header,
+    body.quiz-clean-mode .portal-footer {
+      background: #ffffff !important;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    body.quiz-clean-mode .app-card {
+      background: #ffffff !important;
+      border: 1px solid #e2e8f0 !important;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08) !important;
+    }
+
+    .confetti-canvas {
+      z-index: 9999 !important;
+    }
+
+    /* ==================== FLOATING INDIAN MATHEMATICIANS (DESKTOP) ==================== */
+    #legendsFloatingLayer {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      overflow: hidden;
+      display: none;
+    }
+
+    body.legends-visible #legendsFloatingLayer {
+      display: block;
+    }
+
+    .legend-orb {
+      position: absolute;
+      width: 118px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      pointer-events: auto;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.25s ease, filter 0.25s ease;
+      will-change: transform, opacity;
+    }
+
+    .legend-orb:hover {
+      transform: scale(1.12) !important;
+      z-index: 10;
+      filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.75));
+    }
+
+    .legend-avatar-ring {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8, #fbbf24);
+      box-shadow: 0 8px 24px rgba(2, 6, 23, 0.7), 0 0 16px rgba(129, 140, 248, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .legend-avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #1e3a8a, #0f172a 80%);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .legend-avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .legend-symbol-fallback {
+      display: none;
+      color: #fde68a;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.5px;
+      text-shadow: 0 0 12px rgba(251, 191, 36, 0.65);
+      font-family: Georgia, serif;
+    }
+
+    .legend-orb-name {
+      margin-top: 0.45rem;
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      color: #f8fafc;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.22rem 0.58rem;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+      white-space: nowrap;
+      max-width: 138px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .legend-orb-hint {
+      margin-top: 0.18rem;
+      font-size: 0.64rem;
+      font-weight: 600;
+      color: #7dd3fc;
+      opacity: 0.85;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+    }
+
+    /* ==================== MOBILE / TABLET SCROLLING LEGENDS STRIP ==================== */
+    #legendsMobileStrip {
+      display: none;
+      margin-top: 1.25rem;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 16px;
+      padding: 0.9rem 0.75rem 1rem;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(2, 6, 23, 0.45);
+    }
+
+    .legends-strip-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.7rem;
+      padding: 0 0.25rem;
+    }
+
+    .legends-strip-title {
+      color: #f8fafc;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .legends-strip-sub {
+      color: #7dd3fc;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .legends-marquee-viewport {
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .legends-marquee-track {
+      display: flex;
+      gap: 0.85rem;
+      width: max-content;
+      animation: legendsMarquee 36s linear infinite;
+    }
+
+    .legends-marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes legendsMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .legend-chip {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 88px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .legend-chip:hover {
+      transform: translateY(-3px);
+    }
+
+    .legend-chip .legend-avatar-ring {
+      width: 62px;
+      height: 62px;
+    }
+
+    .legend-chip .legend-symbol-fallback {
+      font-size: 1.05rem;
+    }
+
+    .legend-chip-name {
+      margin-top: 0.35rem;
+      color: #e2e8f0;
+      font-size: 0.69rem;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.2;
+      max-width: 86px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 1120px) {
+      #legendsFloatingLayer {
+        display: none !important;
+      }
+      body.legends-visible #legendsMobileStrip {
+        display: block;
+      }
+    }
+
+    /* ==================== MATHEMATICIAN BIO POPUP MODAL ==================== */
+    .legend-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 10000;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .legend-modal-backdrop.open {
+      display: flex;
+      animation: modalFadeIn 0.22s ease;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .legend-modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: linear-gradient(160deg, #0f172a 0%, #1e293b 100%);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      border-radius: 22px;
+      padding: 1.75rem 1.5rem 1.4rem;
+      color: #f8fafc;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(56, 189, 248, 0.18);
+    }
+
+    .legend-modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(30, 41, 59, 0.9);
+      color: #e2e8f0;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .legend-modal-close:hover {
+      background: #ef4444;
+      border-color: #ef4444;
+      transform: scale(1.06);
+    }
+
+    .legend-modal-top {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      margin-bottom: 1.15rem;
+      padding-right: 2rem;
+    }
+
+    .legend-modal-avatar {
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8, #fbbf24);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+    }
+
+    .legend-modal-avatar .legend-symbol-fallback {
+      font-size: 1.8rem;
+    }
+
+    .legend-era-pill {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #7dd3fc;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.4rem;
+    }
+
+    .legend-modal-name {
+      margin: 0;
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .legend-modal-title {
+      margin: 0.28rem 0 0;
+      font-size: 0.86rem;
+      color: #fde68a;
+      font-weight: 600;
+    }
+
+    .legend-modal-bio {
+      font-size: 0.9rem;
+      line-height: 1.62;
+      color: #cbd5e1;
+      margin: 0 0 1rem;
+    }
+
+    .legend-modal-box {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .legend-modal-box-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #93c5fd;
+      margin-bottom: 0.4rem;
+    }
+
+    .legend-contrib-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.86rem;
+      color: #e2e8f0;
+      line-height: 1.55;
+    }
+
+    .legend-fun-box {
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 12px;
+      padding: 0.8rem 1rem;
+      font-size: 0.85rem;
+      color: #fef3c7;
+      line-height: 1.55;
+      margin-bottom: 1.1rem;
+    }
+
+    .legend-modal-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+      padding-top: 0.9rem;
+    }
+
+    .legend-nav-btn {
+      background: rgba(51, 65, 85, 0.85);
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      padding: 0.5rem 0.95rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .legend-nav-btn:hover {
+      background: #2563eb;
+      border-color: #3b82f6;
+    }
+
+    .legend-modal-counter {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      font-weight: 700;
+      font-family: var(--font-mono);
+    }
+
+    @media (max-width: 520px) {
+      .legend-modal-top {
+        flex-direction: column;
+        text-align: center;
+        padding-right: 0;
+      }
+    }
+
+    /* ==================== EXISTING PORTAL STYLES ==================== */
     /* Blinking Green Sanjivani Monthly GK Quiz Button */
     @keyframes greenBlink {
       0%, 100% {
@@ -148,7 +632,48 @@
     }
   </style>
 </head>
-<body>
+<body class="legends-visible">
+
+  <!-- Animated Rotating Milky Way & Mathematical Universe Canvas -->
+  <canvas id="cosmicMathCanvas" aria-hidden="true"></canvas>
+
+  <!-- Desktop Floating Indian Mathematicians Layer (Left & Right Sides on Login Screen) -->
+  <div id="legendsFloatingLayer" aria-label="Legends of Indian Mathematics"></div>
+
+  <!-- Indian Mathematician Details Popup Modal -->
+  <div id="mathLegendModal" class="legend-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legendModalName">
+    <div class="legend-modal-card">
+      <button type="button" class="legend-modal-close" onclick="closeLegendModal()" aria-label="Close">✕</button>
+
+      <div class="legend-modal-top">
+        <div class="legend-modal-avatar">
+          <div class="legend-avatar-inner" id="legendModalAvatarInner"></div>
+        </div>
+        <div>
+          <span class="legend-era-pill" id="legendModalEra"></span>
+          <h3 class="legend-modal-name" id="legendModalName"></h3>
+          <p class="legend-modal-title" id="legendModalTitle"></p>
+        </div>
+      </div>
+
+      <p class="legend-modal-bio" id="legendModalBio"></p>
+
+      <div class="legend-modal-box">
+        <div class="legend-modal-box-label">✨ Major Contributions</div>
+        <ul class="legend-contrib-list" id="legendModalContribs"></ul>
+      </div>
+
+      <div class="legend-fun-box">
+        <strong>💡 Did You Know?</strong> <span id="legendModalFunFact"></span>
+      </div>
+
+      <div class="legend-modal-nav">
+        <button type="button" class="legend-nav-btn" onclick="stepLegendModal(-1)">← Previous</button>
+        <span class="legend-modal-counter" id="legendModalCounter">1 / 11</span>
+        <button type="button" class="legend-nav-btn" onclick="stepLegendModal(1)">Next →</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Night Lock Overlay (11:30 PM to 4:00 AM IST) -->
   <div id="nightLockOverlay" class="night-lock-overlay">
@@ -284,6 +809,17 @@
         </form>
       </section>
 
+      <!-- Mobile & Tablet Scrolling Indian Mathematicians Strip (Visible only on Login Screen < 1120px) -->
+      <section id="legendsMobileStrip" aria-label="Legends of Indian Mathematics">
+        <div class="legends-strip-header">
+          <span class="legends-strip-title">✨ Legends of Indian Mathematics</span>
+          <span class="legends-strip-sub">Tap any portrait to read</span>
+        </div>
+        <div class="legends-marquee-viewport">
+          <div class="legends-marquee-track" id="legendsMarqueeTrack"></div>
+        </div>
+      </section>
+
       <!-- STEP 2: Chapter Selection Hub -->
       <section id="chapterSelectionCard" class="app-card" style="display: none;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap;">
@@ -341,7 +877,7 @@
         </div>
       </section>
 
-      <!-- STEP 4: Interactive Quiz Card (Shared by Math & GK) -->
+      <!-- STEP 4: Interactive Quiz Card (Shared by Math & GK — Distraction-Free Mode) -->
       <section id="studentQuizCard" class="app-card" style="display: none;">
         
         <div id="quizModeBanner" style="display: flex; justify-content: space-between; align-items: center; background: #fee2e2; border: 1px solid #fca5a5; padding: 0.4rem 0.9rem; border-radius: 8px; margin-bottom: 0.9rem; font-size: 0.82rem; font-weight: 700; color: #991b1b;">
@@ -591,8 +1127,641 @@
     };
   </script>
 
+  <!-- 11 Indian Mathematicians Data, Floating Orbs & Bio Modal Engine -->
+  <script>
+    const INDIAN_MATHEMATICIANS = [
+      {
+        name: "Baudhayana",
+        shortName: "Baudhayana",
+        era: "c. 800 BCE",
+        file: "baudhayana.jpg",
+        symbol: "√2",
+        title: "Pioneer of Vedic Geometry & Sulba Sutras",
+        bio: "Author of the earliest known Sulba Sutras, Baudhayana formulated geometric principles for constructing precise geometric altars and described the relationship between the sides of a right-angled triangle centuries before Pythagoras.",
+        contributions: [
+          "Stated the Baudhayana–Pythagoras Theorem (a² + b² = c²) using the diagonal of a rectangle.",
+          "Calculated √2 ≈ 1.414215 using fractions—accurate to five decimal places.",
+          "Developed geometric methods for doubling a square and transforming shapes while preserving area."
+        ],
+        funFact: "In his Sulba Sutra, Baudhayana proved that the square drawn on the diagonal of a square has exactly double its area!"
+      },
+      {
+        name: "Acharya Pingala",
+        shortName: "Pingala",
+        era: "c. 300–200 BCE",
+        file: "pingala.jpg",
+        symbol: "01",
+        title: "Father of Binary Numbers & Combinatorics",
+        bio: "In his celebrated Sanskrit treatise Chandaḥśāstra on poetic meters, Acharya Pingala analyzed patterns of short (laghu) and long (guru) syllables, laying the earliest known mathematical foundation for binary numbers.",
+        contributions: [
+          "Introduced the earliest known binary number system using two symbols (equivalent to 0 and 1).",
+          "Described Meru Prastara—the triangular number pattern known today as Pascal's Triangle.",
+          "Explored binomial coefficients and combinatorial counting methods."
+        ],
+        funFact: "Every modern smartphone and computer runs on binary code—a concept Pingala explored over 2,200 years ago through poetry!"
+      },
+      {
+        name: "Aryabhata",
+        shortName: "Aryabhata",
+        era: "476–550 CE",
+        file: "aryabhata.jpg",
+        symbol: "π",
+        title: "Master of Mathematics & Astronomy",
+        bio: "At just 23 years old, Aryabhata authored the monumental Aryabhatiya in Kusumapura (modern Patna), ushering in the Golden Age of Indian mathematics and astronomy.",
+        contributions: [
+          "Approximated π ≈ 3.1416 (62832 / 20000) and recognized that π is irrational.",
+          "Used the decimal place-value system and created accurate sine tables (ardha-jya).",
+          "Solved linear indeterminate equations using the Kuttaka (pulverizer) algorithm."
+        ],
+        funFact: "India's very first artificial satellite, launched in 1975, was named Aryabhata in honor of his genius."
+      },
+      {
+        name: "Brahmagupta",
+        shortName: "Brahmagupta",
+        era: "598–668 CE",
+        file: "brahmagupta.jpg",
+        symbol: "0",
+        title: "Architect of Zero & Negative Numbers",
+        bio: "Head of the famous astronomical observatory at Ujjain, Brahmagupta authored Brahmasphutasiddhanta—the first mathematical text to define zero (0) as an independent number with clear arithmetic rules.",
+        contributions: [
+          "Formulated rules for addition, subtraction, and multiplication with zero and negative numbers.",
+          "Gave an explicit general formula for solving quadratic equations.",
+          "Discovered Brahmagupta's Formula for the area of a cyclic quadrilateral."
+        ],
+        funFact: "To make negative numbers easy to understand, he called positive numbers 'fortunes' (dhana) and negative numbers 'debts' (rina)!"
+      },
+      {
+        name: "Virahanka",
+        shortName: "Virahanka",
+        era: "c. 700 CE",
+        file: "virahanka.jpg",
+        symbol: "1,2,3,5",
+        title: "Discoverer of the Virahanka–Fibonacci Sequence",
+        bio: "Studying Sanskrit poetic rhythms, Virahanka wrote the first explicit rule for generating the famous number sequence where each number is the sum of the two preceding ones.",
+        contributions: [
+          "Described the Virahanka sequence: 1, 2, 3, 5, 8, 13, 21, 34, 55...",
+          "Documented these numbers roughly 500 years before Fibonacci introduced them to Europe.",
+          "Connected rhythmic syllable combinations directly to recursive number patterns."
+        ],
+        funFact: "Virahanka numbers appear across nature—in sunflower spirals, flower petals, pinecones, and even spiral galaxies!"
+      },
+      {
+        name: "Mahaviracharya",
+        shortName: "Mahaviracharya",
+        era: "c. 850 CE",
+        file: "mahaviracharya.jpg",
+        symbol: "a/b",
+        title: "Author of India's First Pure Math Textbook",
+        bio: "Working under Rashtrakuta King Amoghavarsha in Karnataka, Mahaviracharya wrote Ganitasarasangraha—the first Indian textbook devoted exclusively to mathematics independent of astronomy.",
+        contributions: [
+          "Formulated the modern rule for dividing fractions ('invert and multiply').",
+          "Introduced the concept of Least Common Multiple (LCM / Niruddha) and combinations (nCr).",
+          "Clearly stated that negative numbers do not have a real square root."
+        ],
+        funFact: "His textbook was written with lively, practical puzzles and was taught in South Indian schools for centuries!"
+      },
+      {
+        name: "Bhaskaracharya",
+        shortName: "Bhaskaracharya",
+        era: "1114–1185 CE",
+        file: "bhaskaracharya.jpg",
+        symbol: "x²",
+        title: "Author of Lilavati & Bijaganita",
+        bio: "One of medieval India's greatest mathematicians, Bhaskaracharya (Bhaskara II) authored Siddhanta Shiromani, featuring the beloved arithmetic classic Lilavati full of poetic math puzzles.",
+        contributions: [
+          "Perfected the Chakravala method to solve Pell's equation centuries before Europe.",
+          "Introduced early ideas of differential calculus, including instantaneous velocity.",
+          "Presented a crisp visual proof of the Baudhayana–Pythagoras theorem with one word: 'Behold!'"
+        ],
+        funFact: "His famous Lilavati lotus puzzle uses a swaying lotus in a pond and a right triangle to calculate the depth of the lake!"
+      },
+      {
+        name: "Sangamagrama Madhava",
+        shortName: "Madhava",
+        era: "c. 1340–1425 CE",
+        file: "madhava.jpg",
+        symbol: "∞",
+        title: "Founder of the Kerala School of Mathematics",
+        bio: "Born near Irinjalakuda in Kerala, Madhava pioneered mathematical analysis and infinite series more than two centuries before Isaac Newton and Gottfried Leibniz.",
+        contributions: [
+          "Discovered the Madhava–Leibniz infinite series for π: π/4 = 1 − 1/3 + 1/5 − 1/7 + ...",
+          "Derived infinite power series for sin(x), cos(x), and arctan(x).",
+          "Calculated the value of π accurately to 11 decimal places (3.14159265359)."
+        ],
+        funFact: "Madhava's Kerala School developed core ideas of calculus over 250 years before they appeared in Europe!"
+      },
+      {
+        name: "Srinivasa Ramanujan",
+        shortName: "Ramanujan",
+        era: "1887–1920",
+        file: "ramanujan.jpg",
+        symbol: "1729",
+        title: "The Man Who Knew Infinity",
+        bio: "A largely self-taught mathematical genius from Tamil Nadu, Ramanujan independently discovered nearly 3,900 identities and equations, astonishing mathematicians at Cambridge University.",
+        contributions: [
+          "Discovered ultra-fast converging infinite series for calculating π used by modern computers.",
+          "Made groundbreaking discoveries in number theory, partitions, and mock theta functions.",
+          "Immortalized the Hardy–Ramanujan Taxicab number 1729."
+        ],
+        funFact: "1729 = 1³ + 12³ = 9³ + 10³ — the smallest number expressible as the sum of two cubes in two ways! December 22, his birthday, is National Mathematics Day."
+      },
+      {
+        name: "D. R. Kaprekar",
+        shortName: "Kaprekar",
+        era: "1905–1986",
+        file: "kaprekar.jpg",
+        symbol: "6174",
+        title: "Wizard of Recreational Number Theory",
+        bio: "A dedicated school mathematics teacher from Devlali, Maharashtra, Dattatreya Ramchandra Kaprekar amazed mathematicians worldwide with astonishing patterns hidden inside everyday numbers.",
+        contributions: [
+          "Discovered Kaprekar's Constant (6174), a magical fixed point for 4-digit numbers.",
+          "Defined Harshad numbers ('joy-giving numbers' divisible by the sum of their digits).",
+          "Discovered Self numbers, Demlo numbers, and Kaprekar numbers."
+        ],
+        funFact: "Pick any 4-digit number (not all digits equal), subtract ascending from descending digits, and repeat—you ALWAYS hit 6174 in at most 7 steps!"
+      },
+      {
+        name: "Shakuntala Devi",
+        shortName: "Shakuntala Devi",
+        era: "1929–2013",
+        file: "shakuntala.jpg",
+        symbol: "⚡",
+        title: "The Human Computer of India",
+        bio: "Celebrated across the globe for her lightning-fast mental arithmetic, Shakuntala Devi inspired millions of students to overcome fear of math and discover the joy of numbers.",
+        contributions: [
+          "Entered the Guinness Book of World Records (1980) by multiplying two 13-digit numbers mentally in 28 seconds.",
+          "Extracted the 23rd root of a 201-digit number mentally faster than a Univac computer.",
+          "Authored popular books including 'Figuring: The Joy of Numbers' and 'In the Wonderland of Numbers'."
+        ],
+        funFact: "Tell her any date in the past or future, and she could mentally announce the exact day of the week in seconds!"
+      }
+    ];
+
+    let activeModalLegendIndex = 0;
+    let isLegendModalOpen = false;
+
+    // Tries images/<file> first, then root <file>, then falls back smoothly to glowing math symbol
+    function createLegendAvatarHTML(legend) {
+      return `
+        <img src="images/${legend.file}" alt="${legend.name}" loading="lazy"
+          onerror="if(!this.dataset.triedRoot){this.dataset.triedRoot='1';this.src='${legend.file}';}else{this.style.display='none';this.nextElementSibling.style.display='block';}">
+        <span class="legend-symbol-fallback">${legend.symbol}</span>
+      `;
+    }
+
+    function openLegendModal(index) {
+      activeModalLegendIndex = ((index % INDIAN_MATHEMATICIANS.length) + INDIAN_MATHEMATICIANS.length) % INDIAN_MATHEMATICIANS.length;
+      const legend = INDIAN_MATHEMATICIANS[activeModalLegendIndex];
+
+      document.getElementById("legendModalAvatarInner").innerHTML = createLegendAvatarHTML(legend);
+      document.getElementById("legendModalEra").textContent = legend.era;
+      document.getElementById("legendModalName").textContent = legend.name;
+      document.getElementById("legendModalTitle").textContent = legend.title;
+      document.getElementById("legendModalBio").textContent = legend.bio;
+      document.getElementById("legendModalFunFact").textContent = legend.funFact;
+      document.getElementById("legendModalCounter").textContent = `${activeModalLegendIndex + 1} / ${INDIAN_MATHEMATICIANS.length}`;
+
+      const listEl = document.getElementById("legendModalContribs");
+      listEl.innerHTML = legend.contributions.map(item => `<li>${item}</li>`).join("");
+
+      const modal = document.getElementById("mathLegendModal");
+      modal.classList.add("open");
+      isLegendModalOpen = true;
+    }
+
+    function closeLegendModal() {
+      const modal = document.getElementById("mathLegendModal");
+      modal.classList.remove("open");
+      isLegendModalOpen = false;
+    }
+
+    function stepLegendModal(delta) {
+      openLegendModal(activeModalLegendIndex + delta);
+    }
+
+    document.getElementById("mathLegendModal").addEventListener("click", function (e) {
+      if (e.target === this) closeLegendModal();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (!isLegendModalOpen) return;
+      if (e.key === "Escape") closeLegendModal();
+      if (e.key === "ArrowRight") stepLegendModal(1);
+      if (e.key === "ArrowLeft") stepLegendModal(-1);
+    });
+
+    // Build Mobile/Tablet Horizontal Scrolling Strip (Duplicated for seamless infinite loop)
+    (function buildMobileLegendsStrip() {
+      const track = document.getElementById("legendsMarqueeTrack");
+      if (!track) return;
+      const items = [...INDIAN_MATHEMATICIANS, ...INDIAN_MATHEMATICIANS];
+      track.innerHTML = items.map((legend, i) => {
+        const realIdx = i % INDIAN_MATHEMATICIANS.length;
+        return `
+          <div class="legend-chip" onclick="openLegendModal(${realIdx})" title="Tap to read about ${legend.name}">
+            <div class="legend-avatar-ring">
+              <div class="legend-avatar-inner">
+                ${createLegendAvatarHTML(legend)}
+              </div>
+            </div>
+            <div class="legend-chip-name">${legend.shortName}</div>
+          </div>
+        `;
+      }).join("");
+    })();
+
+    // Build Desktop Floating Orbs (3 Left + 3 Right smoothly cycling through all 11 legends)
+    (function initDesktopFloatingLegends() {
+      const layer = document.getElementById("legendsFloatingLayer");
+      if (!layer) return;
+
+      const SLOT_CONFIGS = [
+        { side: "left",  xPct: 5,  startY: 12, speed: 0.28, swayAmp: 12, swaySpeed: 0.008 },
+        { side: "left",  xPct: 11, startY: 46, speed: 0.24, swayAmp: 14, swaySpeed: 0.007 },
+        { side: "left",  xPct: 4,  startY: 80, speed: 0.30, swayAmp: 10, swaySpeed: 0.009 },
+        { side: "right", xPct: 86, startY: 26, speed: 0.26, swayAmp: 12, swaySpeed: 0.008 },
+        { side: "right", xPct: 81, startY: 60, speed: 0.29, swayAmp: 14, swaySpeed: 0.007 },
+        { side: "right", xPct: 87, startY: 94, speed: 0.25, swayAmp: 11, swaySpeed: 0.009 }
+      ];
+
+      let nextLegendCursor = 0;
+      const slots = SLOT_CONFIGS.map((cfg, idx) => {
+        const legendIdx = nextLegendCursor % INDIAN_MATHEMATICIANS.length;
+        nextLegendCursor++;
+
+        const el = document.createElement("div");
+        el.className = "legend-orb";
+
+        const slotObj = {
+          ...cfg,
+          el,
+          legendIdx,
+          yPx: (cfg.startY / 100) * window.innerHeight,
+          phase: idx * 1.15,
+          hovered: false
+        };
+
+        function renderSlotContent() {
+          const legend = INDIAN_MATHEMATICIANS[slotObj.legendIdx];
+          el.innerHTML = `
+            <div class="legend-avatar-ring">
+              <div class="legend-avatar-inner">
+                ${createLegendAvatarHTML(legend)}
+              </div>
+            </div>
+            <div class="legend-orb-name">${legend.shortName}</div>
+            <div class="legend-orb-hint">Click to explore</div>
+          `;
+          el.title = `Click to learn about ${legend.name}`;
+        }
+
+        slotObj.renderContent = renderSlotContent;
+        renderSlotContent();
+
+        el.addEventListener("mouseenter", () => { slotObj.hovered = true; });
+        el.addEventListener("mouseleave", () => { slotObj.hovered = false; });
+        el.addEventListener("click", () => openLegendModal(slotObj.legendIdx));
+
+        layer.appendChild(el);
+        return slotObj;
+      });
+
+      function animateOrbs() {
+        const isDesktop = window.innerWidth > 1120;
+        const shouldRun = isDesktop
+          && !document.hidden
+          && !isLegendModalOpen
+          && document.body.classList.contains("legends-visible")
+          && !document.body.classList.contains("quiz-clean-mode");
+
+        if (shouldRun) {
+          const vh = window.innerHeight;
+          const vw = window.innerWidth;
+          const topLimit = 72;
+          const bottomLimit = vh + 40;
+
+          slots.forEach(slot => {
+            if (!slot.hovered) {
+              slot.yPx -= slot.speed;
+              slot.phase += slot.swaySpeed;
+            }
+
+            if (slot.yPx < topLimit - 110) {
+              slot.yPx = bottomLimit;
+              slot.legendIdx = nextLegendCursor % INDIAN_MATHEMATICIANS.length;
+              nextLegendCursor++;
+              slot.renderContent();
+            }
+
+            // Smooth fade-in at bottom & fade-out near top header
+            let opacity = 1;
+            const distFromTop = slot.yPx - topLimit;
+            const distFromBottom = bottomLimit - slot.yPx;
+            if (distFromTop < 110) {
+              opacity = Math.max(0, Math.min(1, (distFromTop + 40) / 150));
+            } else if (distFromBottom < 130) {
+              opacity = Math.max(0, Math.min(1, distFromBottom / 130));
+            }
+
+            const baseX = (slot.xPct / 100) * vw;
+            const clampedX = slot.side === "right" ? Math.min(baseX, vw - 135) : Math.max(12, baseX);
+            const swayX = Math.sin(slot.phase) * slot.swayAmp;
+
+            slot.el.style.transform = `translate3d(${(clampedX + swayX).toFixed(1)}px, ${slot.yPx.toFixed(1)}px, 0)`;
+            slot.el.style.opacity = slot.hovered ? "1" : opacity.toFixed(2);
+          });
+        }
+        requestAnimationFrame(animateOrbs);
+      }
+
+      requestAnimationFrame(animateOrbs);
+    })();
+  </script>
+
+  <!-- Animated Rotating Milky Way & Mathematical Universe Background Engine -->
+  <script>
+    (function initCosmicMathBackground() {
+      const bgCanvas = document.getElementById("cosmicMathCanvas");
+      if (!bgCanvas) return;
+      const ctx = bgCanvas.getContext("2d");
+
+      let w = 0;
+      let h = 0;
+      let galaxyStars = [];
+      let fieldStars = [];
+      let mathParticles = [];
+      let shootingStars = [];
+      let globalRotation = 0;
+
+      const MATH_SYMBOLS = [
+        "π", "∑", "∞", "√2", "θ", "Δ", "∫", "φ", "0", "01",
+        "a² + b² = c²", "1, 2, 3, 5, 8, 13", "1729", "6174",
+        "e^(iπ) + 1 = 0", "sin θ", "cos θ", "n!", "±", "λ"
+      ];
+
+      const STAR_PALETTE = [
+        "rgba(255, 255, 255,",
+        "rgba(186, 230, 253,",
+        "rgba(199, 210, 254,",
+        "rgba(253, 230, 138,",
+        "rgba(165, 180, 252,"
+      ];
+
+      function setupScene() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        bgCanvas.width = w * dpr;
+        bgCanvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const maxRadius = Math.max(w, h) * 0.56;
+
+        // 1. Rotating Milky Way Spiral Arm Stars
+        galaxyStars = [];
+        const arms = 3;
+        const armStarCount = w < 768 ? 160 : 280;
+        for (let i = 0; i < armStarCount; i++) {
+          const arm = i % arms;
+          const distNorm = Math.pow(Math.random(), 0.72);
+          const radius = 14 + distNorm * maxRadius;
+          const spiralTwist = distNorm * 4.4;
+          const scatter = (Math.random() - 0.5) * (0.45 + distNorm * 0.65);
+          const baseAngle = (arm * ((Math.PI * 2) / arms)) + spiralTwist + scatter;
+
+          galaxyStars.push({
+            radius,
+            baseAngle,
+            size: Math.random() * 1.9 + 0.55,
+            speed: 0.22 + (1 - distNorm) * 0.55,
+            alpha: Math.random() * 0.65 + 0.25,
+            twinklePhase: Math.random() * Math.PI * 2,
+            twinkleSpeed: Math.random() * 0.025 + 0.008,
+            color: STAR_PALETTE[Math.floor(Math.random() * STAR_PALETTE.length)]
+          });
+        }
+
+        // 2. Deep-Space Background Twinkling Stars
+        fieldStars = [];
+        const fieldCount = w < 768 ? 85 : 155;
+        for (let i = 0; i < fieldCount; i++) {
+          fieldStars.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            size: Math.random() * 1.5 + 0.4,
+            vx: (Math.random() - 0.5) * 0.08,
+            vy: (Math.random() - 0.5) * 0.08,
+            alpha: Math.random() * 0.65 + 0.2,
+            phase: Math.random() * Math.PI * 2,
+            twinkleSpeed: Math.random() * 0.02 + 0.006,
+            color: STAR_PALETTE[Math.floor(Math.random() * STAR_PALETTE.length)]
+          });
+        }
+
+        // 3. Drifting & Gently Rotating Mathematical Symbols
+        mathParticles = [];
+        const symbolCount = w < 768 ? 16 : 26;
+        for (let i = 0; i < symbolCount; i++) {
+          const text = MATH_SYMBOLS[i % MATH_SYMBOLS.length];
+          const isFormula = text.length > 3;
+          mathParticles.push({
+            text,
+            x: Math.random() * w,
+            y: Math.random() * h,
+            vx: (Math.random() - 0.5) * 0.22,
+            vy: -(Math.random() * 0.22 + 0.08),
+            fontSize: isFormula ? (Math.random() * 4 + 13) : (Math.random() * 13 + 16),
+            rotation: (Math.random() - 0.5) * 0.5,
+            rotSpeed: (Math.random() - 0.5) * 0.003,
+            alpha: Math.random() * 0.22 + 0.14,
+            phase: Math.random() * Math.PI * 2,
+            color: i % 3 === 0 ? "rgba(125, 211, 252," : (i % 3 === 1 ? "rgba(196, 181, 253," : "rgba(253, 224, 71,")
+          });
+        }
+      }
+
+      function spawnShootingStar() {
+        shootingStars.push({
+          x: Math.random() * w * 0.85,
+          y: Math.random() * h * 0.45,
+          vx: Math.random() * 6 + 6,
+          vy: Math.random() * 3 + 2.5,
+          length: Math.random() * 75 + 55,
+          life: 1.0
+        });
+      }
+
+      function drawFrame() {
+        // Automatically pause cosmic animation during active quiz for zero distraction & battery savings
+        if (!document.hidden && !document.body.classList.contains("quiz-clean-mode")) {
+          globalRotation += 0.0014;
+
+          const skyGrad = ctx.createLinearGradient(0, 0, w, h);
+          skyGrad.addColorStop(0, "#020617");
+          skyGrad.addColorStop(0.5, "#0b1128");
+          skyGrad.addColorStop(1, "#0f172a");
+          ctx.fillStyle = skyGrad;
+          ctx.fillRect(0, 0, w, h);
+
+          const gx = w < 768 ? w * 0.5 : w * 0.24;
+          const gy = w < 768 ? h * 0.36 : h * 0.50;
+
+          const coreGlow = ctx.createRadialGradient(gx, gy, 8, gx, gy, Math.max(w, h) * 0.48);
+          coreGlow.addColorStop(0, "rgba(129, 140, 248, 0.28)");
+          coreGlow.addColorStop(0.28, "rgba(56, 189, 248, 0.13)");
+          coreGlow.addColorStop(0.62, "rgba(79, 70, 229, 0.06)");
+          coreGlow.addColorStop(1, "rgba(2, 6, 23, 0)");
+          ctx.fillStyle = coreGlow;
+          ctx.fillRect(0, 0, w, h);
+
+          const rightGlow = ctx.createRadialGradient(w * 0.82, h * 0.28, 10, w * 0.82, h * 0.28, Math.max(w, h) * 0.35);
+          rightGlow.addColorStop(0, "rgba(16, 185, 129, 0.10)");
+          rightGlow.addColorStop(0.5, "rgba(59, 130, 246, 0.06)");
+          rightGlow.addColorStop(1, "rgba(2, 6, 23, 0)");
+          ctx.fillStyle = rightGlow;
+          ctx.fillRect(0, 0, w, h);
+
+          // Faint Rotating Mathematical Geometric Orbit Rings
+          ctx.save();
+          ctx.translate(gx, gy);
+          ctx.rotate(-0.34);
+          [110, 195, 290].forEach((r, idx) => {
+            ctx.save();
+            ctx.scale(1, 0.52);
+            ctx.rotate(globalRotation * (idx % 2 === 0 ? 1.1 : -0.7));
+            ctx.beginPath();
+            ctx.setLineDash(idx === 1 ? [6, 10] : [2, 8]);
+            ctx.arc(0, 0, r, 0, Math.PI * 2);
+            ctx.strokeStyle = "rgba(147, 197, 253, 0.13)";
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.restore();
+          });
+          ctx.restore();
+
+          // Deep-Space Background Stars
+          for (let i = 0; i < fieldStars.length; i++) {
+            const s = fieldStars[i];
+            s.x += s.vx;
+            s.y += s.vy;
+            if (s.x < 0) s.x = w;
+            if (s.x > w) s.x = 0;
+            if (s.y < 0) s.y = h;
+            if (s.y > h) s.y = 0;
+
+            s.phase += s.twinkleSpeed;
+            const a = Math.max(0.08, s.alpha * (0.65 + 0.35 * Math.sin(s.phase)));
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+            ctx.fillStyle = `${s.color} ${a.toFixed(2)})`;
+            ctx.fill();
+          }
+
+          // Rotating Milky Way Spiral Stars
+          const tiltAngle = -0.34;
+          const cosT = Math.cos(tiltAngle);
+          const sinT = Math.sin(tiltAngle);
+
+          for (let i = 0; i < galaxyStars.length; i++) {
+            const gs = galaxyStars[i];
+            const theta = gs.baseAngle + globalRotation * gs.speed;
+            const localX = Math.cos(theta) * gs.radius;
+            const localY = Math.sin(theta) * gs.radius * 0.52;
+
+            const screenX = gx + (localX * cosT - localY * sinT);
+            const screenY = gy + (localX * sinT + localY * cosT);
+
+            gs.twinklePhase += gs.twinkleSpeed;
+            const a = Math.max(0.1, gs.alpha * (0.65 + 0.35 * Math.sin(gs.twinklePhase)));
+
+            ctx.beginPath();
+            ctx.arc(screenX, screenY, gs.size, 0, Math.PI * 2);
+            ctx.fillStyle = `${gs.color} ${a.toFixed(2)})`;
+            ctx.fill();
+          }
+
+          // Drifting Mathematical Symbols & Indian Math Numbers
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          for (let i = 0; i < mathParticles.length; i++) {
+            const mp = mathParticles[i];
+            mp.x += mp.vx;
+            mp.y += mp.vy;
+            mp.rotation += mp.rotSpeed;
+            mp.phase += 0.015;
+
+            if (mp.y < -40) { mp.y = h + 40; mp.x = Math.random() * w; }
+            if (mp.x < -80) mp.x = w + 80;
+            if (mp.x > w + 80) mp.x = -80;
+
+            const a = mp.alpha * (0.75 + 0.25 * Math.sin(mp.phase));
+            ctx.save();
+            ctx.translate(mp.x, mp.y);
+            ctx.rotate(mp.rotation);
+            ctx.font = `600 ${mp.fontSize}px "Segoe UI", system-ui, serif`;
+            ctx.fillStyle = `${mp.color} ${a.toFixed(2)})`;
+            ctx.fillText(mp.text, 0, 0);
+            ctx.restore();
+          }
+
+          // Occasional Shooting Stars
+          if (Math.random() < 0.0045 && shootingStars.length < 2) {
+            spawnShootingStar();
+          }
+          for (let i = shootingStars.length - 1; i >= 0; i--) {
+            const st = shootingStars[i];
+            st.x += st.vx;
+            st.y += st.vy;
+            st.life -= 0.022;
+
+            if (st.life <= 0) {
+              shootingStars.splice(i, 1);
+              continue;
+            }
+
+            const tailX = st.x - st.vx * (st.length / 8);
+            const tailY = st.y - st.vy * (st.length / 8);
+            const grad = ctx.createLinearGradient(st.x, st.y, tailX, tailY);
+            grad.addColorStop(0, `rgba(255, 255, 255, ${st.life.toFixed(2)})`);
+            grad.addColorStop(1, "rgba(147, 197, 253, 0)");
+
+            ctx.beginPath();
+            ctx.moveTo(st.x, st.y);
+            ctx.lineTo(tailX, tailY);
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
+          }
+        }
+        requestAnimationFrame(drawFrame);
+      }
+
+      setupScene();
+      window.addEventListener("resize", setupScene);
+      requestAnimationFrame(drawFrame);
+    })();
+  </script>
+
   <!-- Main Portal Logic -->
   <script>
+    // --- Visual Mode Controller (Cosmic + Legends on Home, Clean Distraction-Free Screen in Quiz) ---
+    function syncPortalVisualState() {
+      const studentView = document.getElementById("studentRoleView");
+      const loginCard = document.getElementById("studentLoginCard");
+      const quizCard = document.getElementById("studentQuizCard");
+
+      const isStudentViewVisible = studentView && studentView.style.display !== "none";
+      const isLoginVisible = isStudentViewVisible && loginCard && loginCard.style.display !== "none";
+      const isQuizVisible = isStudentViewVisible && quizCard && quizCard.style.display !== "none";
+
+      document.body.classList.toggle("quiz-clean-mode", Boolean(isQuizVisible));
+      document.body.classList.toggle("legends-visible", Boolean(isLoginVisible));
+
+      if (!isLoginVisible && typeof closeLegendModal === "function") {
+        closeLegendModal();
+      }
+    }
+
     // --- 0. Night Lock Gatekeeper (11:30 PM to 4:00 AM IST) ---
     function checkNightLock() {
       const now = new Date();
@@ -669,6 +1838,7 @@
       document.getElementById("tabBtnStudent").classList.toggle("active", role === 'student');
       document.getElementById("tabBtnGk").classList.toggle("active", role === 'gk');
       document.getElementById("tabBtnAdmin").classList.toggle("active", role === 'admin');
+      syncPortalVisualState();
     }
 
     function openGkPortal() {
@@ -800,15 +1970,13 @@
     const FAILED_ATTEMPTS_KEY = "dpMathLoginFailedCount";
     let loginLockInterval = null;
 
-    // Strip spaces, dots, and punctuation; lowercase for comparison
     function normalizeNameText(str) {
       return String(str || "").toLowerCase().replace(/[^a-z0-9]/g, "");
     }
 
-    // Generate all non-empty permutations (1-part, 2-part, 3-part 3! = 6, etc.) without spaces
     function getAllNamePermutations(tokens) {
       const results = new Set();
-      const capped = tokens.slice(0, 5); // safe cap for unusually long names
+      const capped = tokens.slice(0, 5);
 
       function build(current, usedMask) {
         if (current.length > 0) {
@@ -825,7 +1993,6 @@
       return results;
     }
 
-    // Matches any single part, pair, or full-name permutation regardless of order, spacing, dots, or case
     function isStudentNameMatch(enteredName, dbName) {
       const cleanedInput = normalizeNameText(enteredName);
       if (cleanedInput.length < 3) return false;
@@ -910,7 +2077,6 @@
       }
     }
 
-    // Resume lockout countdown if page was refreshed during cooldown
     updateLoginLockUI();
 
     async function handleStudentLogin(e) {
@@ -992,7 +2158,6 @@
           return;
         }
 
-        // All 4 factors verified!
         resetLoginSecurityState();
 
         activeStudent = {
@@ -1010,6 +2175,7 @@
         document.getElementById("chapterStudentName").textContent = `${activeStudent.name} (Grade ${activeStudent.grade} - ${activeStudent.section})`;
 
         renderChaptersList();
+        syncPortalVisualState();
       } catch (err) {
         console.error("Login verification error:", err);
         errorEl.textContent = "⚠️ Connection error. Please check your internet and try again.";
@@ -1082,6 +2248,7 @@
 
       document.getElementById("briefingStudentName").textContent = activeStudent.name;
       document.getElementById("briefingChapterName").textContent = chapter.name;
+      syncPortalVisualState();
     }
 
     function handlePostQuizNavigation() {
@@ -1093,6 +2260,7 @@
         switchRole('gk');
       } else {
         document.getElementById("chapterSelectionCard").style.display = "block";
+        syncPortalVisualState();
       }
     }
 
@@ -1109,6 +2277,7 @@
       pinInput.type = "password";
       document.getElementById("pinErrorMessage").style.display = "none";
       updateLoginLockUI();
+      syncPortalVisualState();
     }
 
     // --- 7. Sanjivani International Monthly GK Quiz (20 Questions from 600 Bank) ---
@@ -1239,11 +2408,13 @@
         isQuizLocked = false;
         document.getElementById("mainRoleTabsWrapper").style.display = "flex";
         document.getElementById("headerGkBtn").style.display = "inline-flex";
+        syncPortalVisualState();
         return;
       }
 
       document.getElementById("studentBriefingCard").style.display = "none";
       document.getElementById("studentQuizCard").style.display = "block";
+      syncPortalVisualState();
 
       const banner = document.getElementById("quizModeBanner");
       banner.style.display = "flex";
@@ -1595,6 +2766,9 @@
         renderAdminGradeTable();
       }
     }
+
+    // Initialize visual state on load
+    syncPortalVisualState();
   </script>
 </body>
 </html>
