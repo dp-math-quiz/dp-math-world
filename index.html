@@ -17,7 +17,7 @@
       --saffron-ring: linear-gradient(135deg, #ffb347 0%, #FF9933 48%, #ea580c 100%);
     }
 
-    /* ==================== COSMIC NAVY & VEDIC HERITAGE BACKGROUND ==================== */
+    /* ==================== COSMIC NAVY & GEOMETRIC MATH BACKGROUND ==================== */
     body {
       background: #02081c !important;
       background-image: none !important;
@@ -864,7 +864,7 @@
 </head>
 <body class="legends-visible">
 
-  <!-- Animated Rotating Milky Way & Bharatiya Mathematical Heritage Canvas -->
+  <!-- Animated Rotating Milky Way & Geometric Math Universe Canvas -->
   <canvas id="cosmicMathCanvas" aria-hidden="true"></canvas>
 
   <!-- Desktop Floating Indian Mathematicians Layer (Clickable above sides) -->
@@ -1704,7 +1704,7 @@
     })();
   </script>
 
-  <!-- Animated Rotating Milky Way + Bharatiya Vedic Sacred Geometry & Math Universe Engine -->
+  <!-- Animated Rotating Milky Way + Clean Mathematical Geometrical Patterns Engine -->
   <script>
     (function initCosmicMathBackground() {
       const bgCanvas = document.getElementById("cosmicMathCanvas");
@@ -1719,11 +1719,11 @@
       let shootingStars = [];
       let globalRotation = 0;
 
-      // Blend of Vedic/Bharatiya Heritage Symbols & Mathematical Constants
+      // Pure Mathematical Symbols, Constants & Indian Math Sequences
       const MATH_SYMBOLS = [
-        "ॐ", "गणित", "० १ २ ३", "π", "∑", "∞", "√2", "θ", "Δ", "∫",
-        "φ", "0", "01", "a² + b² = c²", "1, 2, 3, 5, 8, 13", "1729", "6174",
-        "e^(iπ) + 1 = 0", "sin θ", "n!", "शून्य"
+        "π", "∑", "∞", "√2", "θ", "Δ", "∫", "φ", "0", "01",
+        "a² + b² = c²", "1, 2, 3, 5, 8, 13", "1729", "6174",
+        "e^(iπ) + 1 = 0", "sin θ", "cos θ", "n!", "±", "λ"
       ];
 
       const STAR_PALETTE = [
@@ -1800,7 +1800,7 @@
             y: Math.random() * h,
             vx: (Math.random() - 0.5) * 0.22,
             vy: -(Math.random() * 0.22 + 0.08),
-            fontSize: text === "ॐ" ? 24 : (isFormula ? (Math.random() * 4 + 13) : (Math.random() * 11 + 16)),
+            fontSize: isFormula ? (Math.random() * 4 + 13) : (Math.random() * 11 + 16),
             rotation: (Math.random() - 0.5) * 0.4,
             rotSpeed: (Math.random() - 0.5) * 0.0025,
             alpha: Math.random() * 0.20 + 0.14,
@@ -1810,56 +1810,70 @@
         }
       }
 
-      // Draw subtle rotating Vedic Sacred Geometry Mandala (Sri Yantra triangles + Lotus petals)
-      function drawSacredMandala(cx, cy, baseRadius, rot) {
+      // Draw Clean Rotating Mathematical Geometrical Pattern (Nested Regular Polygons + Circles)
+      function drawRegularPolygon(sides, radius, strokeStyle, lineWidth, showVertices) {
+        ctx.beginPath();
+        for (let i = 0; i < sides; i++) {
+          const ang = (i * Math.PI * 2) / sides;
+          const px = Math.cos(ang) * radius;
+          const py = Math.sin(ang) * radius;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.strokeStyle = strokeStyle;
+        ctx.lineWidth = lineWidth;
+        ctx.stroke();
+
+        if (showVertices) {
+          ctx.fillStyle = "rgba(255, 179, 102, 0.32)";
+          for (let i = 0; i < sides; i++) {
+            const ang = (i * Math.PI * 2) / sides;
+            ctx.beginPath();
+            ctx.arc(Math.cos(ang) * radius, Math.sin(ang) * radius, 2.1, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+
+      function drawGeometricPattern(cx, cy, baseRadius, rot) {
         ctx.save();
         ctx.translate(cx, cy);
-        ctx.rotate(rot);
 
-        // Outer Lotus Petal Ring (12 petals)
-        const petals = 12;
+        // Outer Dashed Orbit Circle
+        ctx.save();
+        ctx.rotate(rot * 0.5);
+        ctx.beginPath();
+        ctx.setLineDash([5, 9]);
+        ctx.arc(0, 0, baseRadius, 0, Math.PI * 2);
         ctx.strokeStyle = "rgba(255, 153, 51, 0.14)";
-        ctx.lineWidth = 1.1;
-        for (let i = 0; i < petals; i++) {
-          ctx.save();
-          ctx.rotate((i * Math.PI * 2) / petals);
-          ctx.beginPath();
-          ctx.moveTo(0, -baseRadius * 0.62);
-          ctx.quadraticCurveTo(baseRadius * 0.18, -baseRadius * 0.88, 0, -baseRadius);
-          ctx.quadraticCurveTo(-baseRadius * 0.18, -baseRadius * 0.88, 0, -baseRadius * 0.62);
-          ctx.stroke();
-          ctx.restore();
-        }
-
-        // Interlocking Sacred Triangles (Shatkona / Yantra motif)
-        const triR = baseRadius * 0.56;
-        ctx.strokeStyle = "rgba(253, 224, 71, 0.13)";
-        ctx.lineWidth = 1.1;
-        for (let k = 0; k < 2; k++) {
-          ctx.beginPath();
-          for (let j = 0; j < 3; j++) {
-            const ang = (j * (Math.PI * 2) / 3) + (k === 0 ? -Math.PI / 2 : Math.PI / 2);
-            const px = Math.cos(ang) * triR;
-            const py = Math.sin(ang) * triR;
-            if (j === 0) ctx.moveTo(px, py);
-            else ctx.lineTo(px, py);
-          }
-          ctx.closePath();
-          ctx.stroke();
-        }
-
-        // Concentric Dashed Sacred Circles
-        ctx.beginPath();
-        ctx.setLineDash([4, 8]);
-        ctx.arc(0, 0, baseRadius * 1.08, 0, Math.PI * 2);
-        ctx.strokeStyle = "rgba(255, 153, 51, 0.12)";
+        ctx.lineWidth = 1;
         ctx.stroke();
+        ctx.restore();
 
-        ctx.beginPath();
+        // Rotating Regular Octagon (8-sided)
+        ctx.save();
+        ctx.rotate(rot * 0.8);
         ctx.setLineDash([]);
-        ctx.arc(0, 0, baseRadius * 0.62, 0, Math.PI * 2);
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.09)";
+        drawRegularPolygon(8, baseRadius * 0.86, "rgba(147, 197, 253, 0.13)", 1, true);
+        ctx.restore();
+
+        // Counter-Rotating Regular Hexagon (6-sided)
+        ctx.save();
+        ctx.rotate(-rot * 1.05);
+        drawRegularPolygon(6, baseRadius * 0.62, "rgba(255, 153, 51, 0.15)", 1, true);
+        ctx.restore();
+
+        // Inner Inscribed Circle & Rotating Square
+        ctx.save();
+        ctx.rotate(rot * 1.35);
+        ctx.beginPath();
+        ctx.arc(0, 0, baseRadius * 0.42, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.10)";
+        ctx.lineWidth = 1;
         ctx.stroke();
+        drawRegularPolygon(4, baseRadius * 0.42, "rgba(253, 224, 71, 0.14)", 1, false);
+        ctx.restore();
 
         ctx.restore();
       }
@@ -1889,8 +1903,8 @@
 
           // Warm Saffron Cosmic Nebula (Upper Left)
           const saffronGlow = ctx.createRadialGradient(w * 0.16, h * 0.24, 10, w * 0.16, h * 0.24, Math.max(w, h) * 0.44);
-          saffronGlow.addColorStop(0, "rgba(255, 153, 51, 0.20)");
-          saffronGlow.addColorStop(0.45, "rgba(234, 88, 12, 0.08)");
+          saffronGlow.addColorStop(0, "rgba(255, 153, 51, 0.18)");
+          saffronGlow.addColorStop(0.45, "rgba(234, 88, 12, 0.07)");
           saffronGlow.addColorStop(1, "rgba(2, 8, 28, 0)");
           ctx.fillStyle = saffronGlow;
           ctx.fillRect(0, 0, w, h);
@@ -1907,18 +1921,18 @@
           ctx.fillStyle = coreGlow;
           ctx.fillRect(0, 0, w, h);
 
-          // Subtle Golden-Saffron & Green Nebula on Right
+          // Subtle Saffron-Green Nebula on Right
           const rightGlow = ctx.createRadialGradient(w * 0.85, h * 0.76, 10, w * 0.85, h * 0.76, Math.max(w, h) * 0.38);
-          rightGlow.addColorStop(0, "rgba(255, 153, 51, 0.14)");
+          rightGlow.addColorStop(0, "rgba(255, 153, 51, 0.13)");
           rightGlow.addColorStop(0.5, "rgba(19, 136, 8, 0.08)");
           rightGlow.addColorStop(1, "rgba(2, 8, 28, 0)");
           ctx.fillStyle = rightGlow;
           ctx.fillRect(0, 0, w, h);
 
-          // Draw Subtle Rotating Vedic Sacred Geometry Mandalas in Background
-          drawSacredMandala(gx, gy, Math.min(w, h) * 0.26, globalRotation * 0.45);
+          // Draw Clean Rotating Mathematical Geometrical Patterns
+          drawGeometricPattern(gx, gy, Math.min(w, h) * 0.25, globalRotation * 0.55);
           if (w > 900) {
-            drawSacredMandala(w * 0.82, h * 0.30, Math.min(w, h) * 0.18, -globalRotation * 0.35);
+            drawGeometricPattern(w * 0.82, h * 0.30, Math.min(w, h) * 0.17, -globalRotation * 0.45);
           }
 
           // Deep-Space Background Stars
@@ -1962,7 +1976,7 @@
             ctx.fill();
           }
 
-          // Drifting Vedic & Mathematical Symbols
+          // Drifting Pure Mathematical Symbols
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           for (let i = 0; i < mathParticles.length; i++) {
