@@ -1,7 +1,7 @@
-// config.js - Central Configuration for DP_MATH_QUIZ
+// config.js - Central Configuration for DP MATH WORLD
 
 const TEACHER_PROFILE = {
-  portalName: "DP_MATH_QUIZ",
+  portalName: "DP MATH WORLD",
   portalTagline: "Secondary Mathematics Assessment Portal • Grades 7–10",
   gradeCoverage: "Grades 7–10",
 
@@ -25,5 +25,15 @@ const TEACHER_PROFILE = {
   teacherPassword: "maths2026"
 };
 
-// Registered Class Rosters with Individual 4-Digit Security PINs
+// Firebase Configuration (dp-math-world)
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyAAIVwiS-bAIBUzq_LMjqjsdyWaZ14KD8k",
+  authDomain: "dp-math-world.firebaseapp.com",
+  projectId: "dp-math-world",
+  storageBucket: "dp-math-world.firebasestorage.app",
+  messagingSenderId: "652284697801",
+  appId: "1:652284697801:web:304a7f55d33fe7757d0118"
+};
+
+// Registered Class Rosters (Synced with Firebase Firestore)
 const STUDENT_ROSTER = {};
