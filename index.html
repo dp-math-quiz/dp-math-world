@@ -59,22 +59,27 @@
       box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
     }
 
-    /* PIN Input Styling */
+    /* Secure Multi-Factor Student Login Styling */
+    .secure-login-form {
+      max-width: 440px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
     .pin-input-wrapper {
       position: relative;
-      max-width: 320px;
-      margin: 0 auto 1rem auto;
+      width: 100%;
     }
 
     .pin-code-field {
       width: 100%;
-      padding: 0.95rem 2.8rem 0.95rem 1rem;
-      font-size: 1.45rem;
+      padding: 0.85rem 2.8rem 0.85rem 1rem;
+      font-size: 1.3rem;
       font-weight: 800;
       letter-spacing: 0.35rem;
       text-align: center;
       border: 2px solid #cbd5e1;
-      border-radius: 12px;
+      border-radius: 10px;
       color: var(--primary-navy);
       background: #f8fafc;
       transition: border-color 0.2s, box-shadow 0.2s;
@@ -99,6 +104,19 @@
       font-size: 1.1rem;
       cursor: pointer;
       padding: 4px;
+    }
+
+    .login-error-banner {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.7rem 0.9rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      text-align: center;
+      display: none;
     }
 
     /* Night Lock Fullscreen Overlay (11:30 PM - 4:00 AM IST) */
@@ -184,50 +202,85 @@
     <!-- ==================== 1. STUDENT MATH VIEW ==================== -->
     <div id="studentRoleView">
       
-      <!-- STEP 1: Secure PIN-Only Student Login (Zero Student Names Exposed) -->
+      <!-- STEP 1: Secure 4-Factor Student Login (Class + Division + Name + PIN, Zero Roster Exposed) -->
       <section id="studentLoginCard" class="app-card">
         <div style="text-align: center; margin-bottom: 1.5rem;">
           <span style="background: #eff6ff; color: var(--brand-blue); border: 1px solid #bfdbfe; padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.75rem; font-weight: 800;">
-            🔒 SECURE STUDENT ACCESS
+            🔒 4-STEP VERIFIED STUDENT ACCESS
           </span>
           <h2 style="color: var(--primary-navy); font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px; margin-top: 0.65rem;">
             Student Assessment Login
           </h2>
           <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 0.3rem;">
-            Grades 7–10 • Enter your personal Access PIN
+            Verify your Class, Division, Name & personal Access PIN
           </p>
         </div>
 
-        <form onsubmit="handleStudentLogin(event)" style="text-align: center;">
-          <div class="pin-input-wrapper">
+        <form onsubmit="handleStudentLogin(event)" class="secure-login-form">
+          <div class="input-grid">
+            <div class="input-group">
+              <label class="input-label" for="studentGradeSelect">1. Class / Grade</label>
+              <select id="studentGradeSelect" class="input-field" required>
+                <option value="" disabled selected>-- Select Class --</option>
+                <option value="7">Grade 7</option>
+                <option value="8">Grade 8</option>
+                <option value="9">Grade 9</option>
+                <option value="10">Grade 10</option>
+              </select>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label" for="studentSectionSelect">2. Division</label>
+              <select id="studentSectionSelect" class="input-field" required>
+                <option value="" disabled selected>-- Division --</option>
+                <option value="A">Division A</option>
+                <option value="B">Division B</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label class="input-label" for="studentNameInput">3. Student Name</label>
             <input
-              type="password"
-              id="studentPinInput"
-              class="pin-code-field"
-              placeholder="••••"
-              maxlength="6"
-              inputmode="numeric"
+              type="text"
+              id="studentNameInput"
+              class="input-field"
+              placeholder="Enter your First Name, Surname, or Full Name"
               autocomplete="off"
               required
             />
-            <button
-              type="button"
-              class="pin-toggle-btn"
-              onclick="togglePinVisibility()"
-              title="Show or Hide PIN"
-              aria-label="Show or Hide PIN"
-            >👁️</button>
           </div>
 
-          <p id="pinErrorMessage" style="color: var(--rose-border); font-size: 0.86rem; font-weight: 700; margin-bottom: 1rem; display: none;">
-            ⚠️ Incorrect PIN. Please check your assigned Access PIN.
-          </p>
-
-          <div style="max-width: 320px; margin: 0 auto;">
-            <button type="submit" id="studentLoginBtn" class="btn-primary">
-              Verify PIN & Continue →
-            </button>
+          <div class="input-group">
+            <label class="input-label" for="studentPinInput">4. Personal 4-Digit PIN</label>
+            <div class="pin-input-wrapper">
+              <input
+                type="password"
+                id="studentPinInput"
+                class="pin-code-field"
+                placeholder="••••"
+                maxlength="6"
+                inputmode="numeric"
+                autocomplete="off"
+                required
+              />
+              <button
+                type="button"
+                class="pin-toggle-btn"
+                onclick="togglePinVisibility()"
+                title="Show or Hide PIN"
+                aria-label="Show or Hide PIN"
+              >👁️</button>
+            </div>
           </div>
+
+          <div id="pinErrorMessage" class="login-error-banner">
+            ⚠️ Verification failed. Please check Class, Division, Name, and PIN.
+          </div>
+
+          <button type="submit" id="studentLoginBtn" class="btn-primary" style="width: 100%;">
+            Verify Details & Continue →
+          </button>
         </form>
       </section>
 
@@ -736,26 +789,163 @@
       animateConfetti();
     }
 
-    // --- 6. Secure Firebase PIN Login & Chapter Navigation ---
+    // --- 6. Secure 4-Factor Login (Class + Division + Permutation Name Match + PIN + 3-Attempt Lock) ---
     let activeStudent = null;
     let selectedChapter = null;
     let currentQuizCategory = "MATH"; // "MATH" or "GK"
+
+    const MAX_LOGIN_ATTEMPTS = 3;
+    const LOGIN_LOCK_SECONDS = 60;
+    const LOCK_UNTIL_KEY = "dpMathLoginLockUntil";
+    const FAILED_ATTEMPTS_KEY = "dpMathLoginFailedCount";
+    let loginLockInterval = null;
+
+    // Strip spaces, dots, and punctuation; lowercase for comparison
+    function normalizeNameText(str) {
+      return String(str || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    }
+
+    // Generate all non-empty permutations (1-part, 2-part, 3-part 3! = 6, etc.) without spaces
+    function getAllNamePermutations(tokens) {
+      const results = new Set();
+      const capped = tokens.slice(0, 5); // safe cap for unusually long names
+
+      function build(current, usedMask) {
+        if (current.length > 0) {
+          results.add(current);
+        }
+        for (let i = 0; i < capped.length; i++) {
+          if (!(usedMask & (1 << i))) {
+            build(current + capped[i], usedMask | (1 << i));
+          }
+        }
+      }
+
+      build("", 0);
+      return results;
+    }
+
+    // Matches any single part, pair, or full-name permutation regardless of order, spacing, dots, or case
+    function isStudentNameMatch(enteredName, dbName) {
+      const cleanedInput = normalizeNameText(enteredName);
+      if (cleanedInput.length < 3) return false;
+
+      const fullCleanedDb = normalizeNameText(dbName);
+      if (cleanedInput === fullCleanedDb) return true;
+
+      const tokens = String(dbName || "")
+        .toLowerCase()
+        .split(/[\s.]+/)
+        .map(t => t.replace(/[^a-z0-9]/g, ""))
+        .filter(Boolean);
+
+      if (tokens.length === 0) return false;
+
+      const validCombinations = getAllNamePermutations(tokens);
+      return validCombinations.has(cleanedInput);
+    }
+
+    function getRemainingLockSeconds() {
+      const lockUntil = Number(localStorage.getItem(LOCK_UNTIL_KEY) || 0);
+      const remaining = Math.ceil((lockUntil - Date.now()) / 1000);
+      if (remaining <= 0) {
+        localStorage.removeItem(LOCK_UNTIL_KEY);
+        return 0;
+      }
+      return remaining;
+    }
+
+    function updateLoginLockUI() {
+      const loginBtn = document.getElementById("studentLoginBtn");
+      const errorEl = document.getElementById("pinErrorMessage");
+      if (!loginBtn || !errorEl) return;
+
+      const remaining = getRemainingLockSeconds();
+      if (remaining > 0) {
+        loginBtn.disabled = true;
+        loginBtn.textContent = `🔒 Locked (${remaining}s)`;
+        errorEl.textContent = `🔒 Too many failed attempts. Login locked for ${remaining} seconds.`;
+        errorEl.style.display = "block";
+
+        if (!loginLockInterval) {
+          loginLockInterval = setInterval(() => {
+            const left = getRemainingLockSeconds();
+            if (left > 0) {
+              loginBtn.disabled = true;
+              loginBtn.textContent = `🔒 Locked (${left}s)`;
+              errorEl.textContent = `🔒 Too many failed attempts. Login locked for ${left} seconds.`;
+              errorEl.style.display = "block";
+            } else {
+              clearInterval(loginLockInterval);
+              loginLockInterval = null;
+              localStorage.setItem(FAILED_ATTEMPTS_KEY, "0");
+              loginBtn.disabled = false;
+              loginBtn.textContent = "Verify Details & Continue →";
+              errorEl.style.display = "none";
+            }
+          }, 1000);
+        }
+      }
+    }
+
+    function registerFailedLoginAttempt() {
+      const currentFails = Number(localStorage.getItem(FAILED_ATTEMPTS_KEY) || 0) + 1;
+      if (currentFails >= MAX_LOGIN_ATTEMPTS) {
+        localStorage.setItem(LOCK_UNTIL_KEY, String(Date.now() + LOGIN_LOCK_SECONDS * 1000));
+        localStorage.setItem(FAILED_ATTEMPTS_KEY, "0");
+        updateLoginLockUI();
+        return 0;
+      } else {
+        localStorage.setItem(FAILED_ATTEMPTS_KEY, String(currentFails));
+        return MAX_LOGIN_ATTEMPTS - currentFails;
+      }
+    }
+
+    function resetLoginSecurityState() {
+      localStorage.removeItem(FAILED_ATTEMPTS_KEY);
+      localStorage.removeItem(LOCK_UNTIL_KEY);
+      if (loginLockInterval) {
+        clearInterval(loginLockInterval);
+        loginLockInterval = null;
+      }
+    }
+
+    // Resume lockout countdown if page was refreshed during cooldown
+    updateLoginLockUI();
 
     async function handleStudentLogin(e) {
       e.preventDefault();
       if (checkNightLock()) return;
 
+      if (getRemainingLockSeconds() > 0) {
+        updateLoginLockUI();
+        return;
+      }
+
+      const gradeSelect = document.getElementById("studentGradeSelect");
+      const sectionSelect = document.getElementById("studentSectionSelect");
+      const nameInput = document.getElementById("studentNameInput");
       const pinInput = document.getElementById("studentPinInput");
       const errorEl = document.getElementById("pinErrorMessage");
       const loginBtn = document.getElementById("studentLoginBtn");
+
+      const selectedGrade = gradeSelect.value.trim();
+      const selectedSection = sectionSelect.value.trim().toUpperCase();
+      const enteredName = nameInput.value.trim();
       const enteredPin = pinInput.value.trim();
 
       errorEl.style.display = "none";
 
-      if (!enteredPin) {
-        errorEl.textContent = "⚠️ Please enter your Access PIN.";
+      if (!selectedGrade || !selectedSection || !enteredName || !enteredPin) {
+        errorEl.textContent = "⚠️ Please fill in Class, Division, Name, and PIN.";
         errorEl.style.display = "block";
-        pinInput.focus();
+        return;
+      }
+
+      if (normalizeNameText(enteredName).length < 3) {
+        errorEl.textContent = "⚠️ Please enter at least 3 letters of your name.";
+        errorEl.style.display = "block";
+        nameInput.focus();
         return;
       }
 
@@ -766,25 +956,44 @@
       }
 
       loginBtn.disabled = true;
-      loginBtn.textContent = "Verifying PIN...";
+      loginBtn.textContent = "Verifying Details...";
 
       try {
         const studentRecord = await window.firebaseGetStudentByPin(enteredPin);
 
-        if (!studentRecord) {
-          errorEl.textContent = "⚠️ Incorrect PIN. Please check your assigned Access PIN.";
-          errorEl.style.display = "block";
+        let isVerified = false;
+        let parsedGrade = 7;
+        let parsedSection = "A";
+
+        if (studentRecord) {
+          const rawGrade = String(studentRecord.grade || "").trim();
+          parsedGrade = parseInt(rawGrade.replace(/[^0-9]/g, ""), 10) || 0;
+          parsedSection = studentRecord.section
+            ? String(studentRecord.section).trim().toUpperCase()
+            : rawGrade.replace(/[0-9]/g, "").trim().toUpperCase();
+
+          const gradeMatches = String(parsedGrade) === selectedGrade;
+          const sectionMatches = parsedSection === selectedSection;
+          const nameMatches = isStudentNameMatch(enteredName, studentRecord.name);
+
+          if (gradeMatches && sectionMatches && nameMatches) {
+            isVerified = true;
+          }
+        }
+
+        if (!isVerified) {
           pinInput.value = "";
-          pinInput.focus();
+          const attemptsLeft = registerFailedLoginAttempt();
+          if (attemptsLeft > 0) {
+            errorEl.textContent = `⚠️ Verification failed. Check Class, Division, Name, and PIN. (${attemptsLeft} attempt${attemptsLeft === 1 ? "" : "s"} left)`;
+            errorEl.style.display = "block";
+            pinInput.focus();
+          }
           return;
         }
 
-        // Supports grade stored as "7B", "8A" OR separate grade: "7", section: "B"
-        const rawGrade = String(studentRecord.grade || "7").trim();
-        const parsedGrade = parseInt(rawGrade.replace(/[^0-9]/g, ""), 10) || 7;
-        const parsedSection = studentRecord.section
-          ? String(studentRecord.section).trim().toUpperCase()
-          : (rawGrade.replace(/[0-9]/g, "").trim().toUpperCase() || "A");
+        // All 4 factors verified!
+        resetLoginSecurityState();
 
         activeStudent = {
           name: studentRecord.name,
@@ -802,12 +1011,14 @@
 
         renderChaptersList();
       } catch (err) {
-        console.error("PIN verification error:", err);
+        console.error("Login verification error:", err);
         errorEl.textContent = "⚠️ Connection error. Please check your internet and try again.";
         errorEl.style.display = "block";
       } finally {
-        loginBtn.disabled = false;
-        loginBtn.textContent = "Verify PIN & Continue →";
+        if (getRemainingLockSeconds() === 0) {
+          loginBtn.disabled = false;
+          loginBtn.textContent = "Verify Details & Continue →";
+        }
       }
     }
 
@@ -890,10 +1101,14 @@
       activeStudent = null;
       document.getElementById("chapterSelectionCard").style.display = "none";
       document.getElementById("studentLoginCard").style.display = "block";
+      document.getElementById("studentGradeSelect").value = "";
+      document.getElementById("studentSectionSelect").value = "";
+      document.getElementById("studentNameInput").value = "";
       const pinInput = document.getElementById("studentPinInput");
       pinInput.value = "";
       pinInput.type = "password";
       document.getElementById("pinErrorMessage").style.display = "none";
+      updateLoginLockUI();
     }
 
     // --- 7. Sanjivani International Monthly GK Quiz (20 Questions from 600 Bank) ---
