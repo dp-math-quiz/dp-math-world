@@ -4,12 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DP_MATH_QUIZ | Sanjivani International School</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial, sans-serif' font-size='42' font-weight='bold'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FF9933'/%3E%3Cstop offset='50%25' stop-color='%231e3a8a'/%3E%3Cstop offset='100%25' stop-color='%23138808'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial, sans-serif' font-size='42' font-weight='bold'%3E%CE%A3%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css" />
   <style>
-    /* ==================== COSMIC MILKY WAY BACKGROUND ==================== */
+    :root {
+      --india-saffron: #FF9933;
+      --india-saffron-deep: #ea580c;
+      --india-white: #FFFFFF;
+      --india-green: #138808;
+      --india-navy: #0a194e;
+      --tricolour-bar: linear-gradient(90deg, #FF9933 0%, #FF9933 33.3%, #FFFFFF 33.3%, #FFFFFF 66.6%, #138808 66.6%, #138808 100%);
+    }
+
+    /* ==================== COSMIC NAVY & TRICOLOUR BACKGROUND ==================== */
     body {
-      background: #020617 !important;
+      background: #02081c !important;
       background-image: none !important;
       position: relative;
       min-height: 100vh;
@@ -34,34 +43,161 @@
       z-index: 4;
     }
 
+    /* Header with Indian Tricolour Top Accent Strip */
     .portal-header {
-      background: rgba(255, 255, 255, 0.92) !important;
+      background: rgba(255, 255, 255, 0.94) !important;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+      border-bottom: 1px solid rgba(255, 153, 51, 0.28);
       box-shadow: 0 4px 24px rgba(2, 6, 23, 0.45);
+      position: relative;
     }
 
+    .portal-header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--tricolour-bar);
+      z-index: 10;
+    }
+
+    .brand-icon {
+      background: linear-gradient(135deg, #0a194e 0%, #1d4ed8 60%, #FF9933 100%) !important;
+      box-shadow: 0 4px 12px rgba(255, 153, 51, 0.3);
+    }
+
+    /* Role Tabs with Saffron & Navy Highlight */
     .role-tabs {
-      background: rgba(255, 255, 255, 0.94) !important;
+      background: rgba(255, 255, 255, 0.95) !important;
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 8px 25px rgba(2, 6, 23, 0.4);
+      border: 1px solid rgba(255, 153, 51, 0.3);
+      box-shadow: 0 8px 25px rgba(2, 6, 23, 0.42);
     }
 
+    .role-tab-btn.active {
+      background: linear-gradient(135deg, #ea580c 0%, #FF9933 100%) !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 14px rgba(234, 88, 12, 0.38) !important;
+    }
+
+    #tabBtnGk.active {
+      background: linear-gradient(135deg, #138808 0%, #16a34a 100%) !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 14px rgba(19, 136, 8, 0.38) !important;
+    }
+
+    #tabBtnAdmin.active {
+      background: linear-gradient(135deg, #0a194e 0%, #1e3a8a 100%) !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 14px rgba(10, 25, 78, 0.4) !important;
+    }
+
+    /* App Cards with Tricolour Accent */
     .app-card {
-      background: rgba(255, 255, 255, 0.95) !important;
+      background: rgba(255, 255, 255, 0.96) !important;
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.55) !important;
-      box-shadow: 0 18px 45px rgba(2, 6, 23, 0.6), 0 0 30px rgba(56, 189, 248, 0.16) !important;
+      border: 1px solid rgba(255, 153, 51, 0.35) !important;
+      box-shadow: 0 18px 45px rgba(2, 6, 23, 0.62), 0 0 28px rgba(255, 153, 51, 0.14) !important;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .app-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: var(--tricolour-bar);
+    }
+
+    /* Compact Fit Student Login Box */
+    #studentLoginCard {
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 1.45rem 1.6rem 1.5rem !important;
+    }
+
+    #studentLoginCard .input-group {
+      margin-bottom: 0.78rem;
+    }
+
+    #studentLoginCard .input-label {
+      font-size: 0.82rem;
+      margin-bottom: 0.3rem;
+      color: #0f172a;
+    }
+
+    #studentLoginCard .input-field {
+      padding: 0.62rem 0.85rem;
+      font-size: 0.9rem;
+      border-color: #cbd5e1;
+    }
+
+    #studentLoginCard .input-field:focus {
+      border-color: var(--india-saffron) !important;
+      box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.2) !important;
+      outline: none;
+    }
+
+    .saffron-access-pill {
+      display: inline-block;
+      background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+      color: #c2410c;
+      border: 1px solid #fdba74;
+      padding: 0.22rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-saffron-primary {
+      background: linear-gradient(135deg, #ea580c 0%, #FF9933 100%) !important;
+      color: #ffffff !important;
+      border: none !important;
+      padding: 0.78rem 1.4rem !important;
+      border-radius: 10px !important;
+      font-weight: 800 !important;
+      font-size: 0.94rem !important;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(234, 88, 12, 0.36) !important;
+      transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+      width: 100%;
+    }
+
+    .btn-saffron-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(234, 88, 12, 0.48) !important;
+    }
+
+    .btn-saffron-primary:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
     }
 
     .portal-footer {
-      background: rgba(255, 255, 255, 0.93) !important;
+      background: rgba(255, 255, 255, 0.94) !important;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border-top: 1px solid rgba(148, 163, 184, 0.25);
+      border-top: none !important;
+      position: relative;
+    }
+
+    .portal-footer::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--tricolour-bar);
     }
 
     /* Clean Distraction-Free Mode During Active Quiz */
@@ -107,7 +243,7 @@
 
     .legend-orb {
       position: absolute;
-      width: 118px;
+      width: 112px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -122,16 +258,16 @@
     .legend-orb:hover {
       transform: scale(1.12) !important;
       z-index: 10;
-      filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.75));
+      filter: drop-shadow(0 0 18px rgba(255, 153, 51, 0.85));
     }
 
     .legend-avatar-ring {
-      width: 78px;
-      height: 78px;
+      width: 76px;
+      height: 76px;
       border-radius: 50%;
       padding: 3px;
-      background: linear-gradient(135deg, #38bdf8, #818cf8, #fbbf24);
-      box-shadow: 0 8px 24px rgba(2, 6, 23, 0.7), 0 0 16px rgba(129, 140, 248, 0.45);
+      background: linear-gradient(135deg, #FF9933 0%, #FFFFFF 50%, #138808 100%);
+      box-shadow: 0 8px 24px rgba(2, 6, 23, 0.72), 0 0 16px rgba(255, 153, 51, 0.42);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -143,7 +279,7 @@
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #1e3a8a, #0f172a 80%);
+      background: radial-gradient(circle at 30% 30%, #1e3a8a, #0a194e 82%);
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -162,45 +298,38 @@
       display: none;
       color: #fde68a;
       font-weight: 800;
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       letter-spacing: -0.5px;
-      text-shadow: 0 0 12px rgba(251, 191, 36, 0.65);
+      text-shadow: 0 0 12px rgba(255, 153, 51, 0.75);
       font-family: Georgia, serif;
     }
 
     .legend-orb-name {
       margin-top: 0.45rem;
-      background: rgba(15, 23, 42, 0.82);
-      border: 1px solid rgba(148, 163, 184, 0.32);
+      background: rgba(10, 25, 78, 0.86);
+      border: 1px solid rgba(255, 153, 51, 0.6);
       color: #f8fafc;
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 0.22rem 0.58rem;
+      padding: 0.22rem 0.62rem;
       border-radius: 999px;
       backdrop-filter: blur(6px);
       white-space: nowrap;
       max-width: 138px;
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-
-    .legend-orb-hint {
-      margin-top: 0.18rem;
-      font-size: 0.64rem;
-      font-weight: 600;
-      color: #7dd3fc;
-      opacity: 0.85;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
     }
 
     /* ==================== MOBILE / TABLET SCROLLING LEGENDS STRIP ==================== */
     #legendsMobileStrip {
       display: none;
-      margin-top: 1.25rem;
-      background: rgba(15, 23, 42, 0.78);
-      border: 1px solid rgba(148, 163, 184, 0.28);
+      max-width: 440px;
+      margin: 1.1rem auto 0;
+      background: rgba(10, 25, 78, 0.84);
+      border: 1px solid rgba(255, 153, 51, 0.42);
       border-radius: 16px;
-      padding: 0.9rem 0.75rem 1rem;
+      padding: 0.85rem 0.75rem 0.95rem;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       overflow: hidden;
@@ -210,22 +339,15 @@
     .legends-strip-header {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      margin-bottom: 0.7rem;
-      padding: 0 0.25rem;
+      justify-content: center;
+      margin-bottom: 0.65rem;
     }
 
     .legends-strip-title {
-      color: #f8fafc;
-      font-size: 0.82rem;
+      color: #ffedd5;
+      font-size: 0.8rem;
       font-weight: 800;
-      letter-spacing: 0.2px;
-    }
-
-    .legends-strip-sub {
-      color: #7dd3fc;
-      font-size: 0.7rem;
-      font-weight: 600;
+      letter-spacing: 0.3px;
     }
 
     .legends-marquee-viewport {
@@ -253,7 +375,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      width: 88px;
+      width: 84px;
       cursor: pointer;
       flex-shrink: 0;
       transition: transform 0.2s ease;
@@ -264,28 +386,28 @@
     }
 
     .legend-chip .legend-avatar-ring {
-      width: 62px;
-      height: 62px;
+      width: 58px;
+      height: 58px;
     }
 
     .legend-chip .legend-symbol-fallback {
-      font-size: 1.05rem;
+      font-size: 1rem;
     }
 
     .legend-chip-name {
-      margin-top: 0.35rem;
-      color: #e2e8f0;
-      font-size: 0.69rem;
+      margin-top: 0.32rem;
+      color: #f8fafc;
+      font-size: 0.68rem;
       font-weight: 700;
       text-align: center;
       line-height: 1.2;
-      max-width: 86px;
+      max-width: 82px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
-    @media (max-width: 1120px) {
+    @media (max-width: 960px) {
       #legendsFloatingLayer {
         display: none !important;
       }
@@ -299,7 +421,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.78);
+      background: rgba(2, 8, 28, 0.8);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       z-index: 10000;
@@ -321,27 +443,38 @@
     .legend-modal-card {
       position: relative;
       width: 100%;
-      max-width: 520px;
+      max-width: 510px;
       max-height: 90vh;
       overflow-y: auto;
-      background: linear-gradient(160deg, #0f172a 0%, #1e293b 100%);
-      border: 1px solid rgba(125, 211, 252, 0.35);
-      border-radius: 22px;
+      background: linear-gradient(160deg, #0a194e 0%, #0f172a 100%);
+      border: 1px solid rgba(255, 153, 51, 0.45);
+      border-radius: 20px;
       padding: 1.75rem 1.5rem 1.4rem;
       color: #f8fafc;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(56, 189, 248, 0.18);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), 0 0 36px rgba(255, 153, 51, 0.2);
+      overflow-x: hidden;
+    }
+
+    .legend-modal-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: var(--tricolour-bar);
     }
 
     .legend-modal-close {
       position: absolute;
-      top: 14px;
+      top: 16px;
       right: 14px;
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      background: rgba(30, 41, 59, 0.9);
-      color: #e2e8f0;
+      border: 1px solid rgba(255, 153, 51, 0.45);
+      background: rgba(15, 23, 42, 0.9);
+      color: #f8fafc;
       font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
@@ -352,8 +485,8 @@
     }
 
     .legend-modal-close:hover {
-      background: #ef4444;
-      border-color: #ef4444;
+      background: #ea580c;
+      border-color: #FF9933;
       transform: scale(1.06);
     }
 
@@ -361,29 +494,29 @@
       display: flex;
       align-items: center;
       gap: 1.15rem;
-      margin-bottom: 1.15rem;
+      margin-bottom: 1.1rem;
       padding-right: 2rem;
     }
 
     .legend-modal-avatar {
-      width: 96px;
-      height: 96px;
+      width: 92px;
+      height: 92px;
       flex-shrink: 0;
       border-radius: 50%;
       padding: 3px;
-      background: linear-gradient(135deg, #38bdf8, #818cf8, #fbbf24);
+      background: linear-gradient(135deg, #FF9933 0%, #FFFFFF 50%, #138808 100%);
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
     }
 
     .legend-modal-avatar .legend-symbol-fallback {
-      font-size: 1.8rem;
+      font-size: 1.75rem;
     }
 
     .legend-era-pill {
       display: inline-block;
-      background: rgba(56, 189, 248, 0.16);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      color: #7dd3fc;
+      background: rgba(255, 153, 51, 0.18);
+      border: 1px solid rgba(255, 153, 51, 0.55);
+      color: #fdba74;
       font-size: 0.72rem;
       font-weight: 800;
       padding: 0.2rem 0.65rem;
@@ -393,60 +526,60 @@
 
     .legend-modal-name {
       margin: 0;
-      font-size: 1.38rem;
+      font-size: 1.35rem;
       font-weight: 800;
       color: #ffffff;
       line-height: 1.2;
     }
 
     .legend-modal-title {
-      margin: 0.28rem 0 0;
-      font-size: 0.86rem;
-      color: #fde68a;
+      margin: 0.26rem 0 0;
+      font-size: 0.85rem;
+      color: #86efac;
       font-weight: 600;
     }
 
     .legend-modal-bio {
-      font-size: 0.9rem;
-      line-height: 1.62;
-      color: #cbd5e1;
+      font-size: 0.89rem;
+      line-height: 1.6;
+      color: #e2e8f0;
       margin: 0 0 1rem;
     }
 
     .legend-modal-box {
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(2, 8, 28, 0.62);
+      border: 1px solid rgba(148, 163, 184, 0.25);
       border-radius: 12px;
       padding: 0.85rem 1rem;
       margin-bottom: 0.85rem;
     }
 
     .legend-modal-box-label {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      color: #93c5fd;
+      color: #FF9933;
       margin-bottom: 0.4rem;
     }
 
     .legend-contrib-list {
       margin: 0;
       padding-left: 1.15rem;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: #e2e8f0;
       line-height: 1.55;
     }
 
     .legend-fun-box {
-      background: rgba(251, 191, 36, 0.1);
-      border: 1px solid rgba(251, 191, 36, 0.35);
+      background: rgba(19, 136, 8, 0.16);
+      border: 1px solid rgba(74, 222, 128, 0.35);
       border-radius: 12px;
       padding: 0.8rem 1rem;
-      font-size: 0.85rem;
-      color: #fef3c7;
+      font-size: 0.84rem;
+      color: #dcfce7;
       line-height: 1.55;
-      margin-bottom: 1.1rem;
+      margin-bottom: 1.05rem;
     }
 
     .legend-modal-nav {
@@ -454,30 +587,30 @@
       justify-content: space-between;
       align-items: center;
       gap: 0.75rem;
-      border-top: 1px solid rgba(148, 163, 184, 0.2);
-      padding-top: 0.9rem;
+      border-top: 1px solid rgba(255, 153, 51, 0.25);
+      padding-top: 0.85rem;
     }
 
     .legend-nav-btn {
-      background: rgba(51, 65, 85, 0.85);
+      background: rgba(30, 58, 138, 0.75);
       color: #f8fafc;
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      padding: 0.5rem 0.95rem;
+      border: 1px solid rgba(255, 153, 51, 0.4);
+      padding: 0.48rem 0.95rem;
       border-radius: 10px;
       font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.2s;
+      transition: background 0.2s, border-color 0.2s;
     }
 
     .legend-nav-btn:hover {
-      background: #2563eb;
-      border-color: #3b82f6;
+      background: #ea580c;
+      border-color: #FF9933;
     }
 
     .legend-modal-counter {
       font-size: 0.78rem;
-      color: #94a3b8;
+      color: #cbd5e1;
       font-weight: 700;
       font-family: var(--font-mono);
     }
@@ -491,22 +624,22 @@
     }
 
     /* ==================== EXISTING PORTAL STYLES ==================== */
-    /* Blinking Green Sanjivani Monthly GK Quiz Button */
+    /* Blinking India Green Sanjivani Monthly GK Quiz Button */
     @keyframes greenBlink {
       0%, 100% {
-        background-color: #15803d;
-        box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+        background-color: #138808;
+        box-shadow: 0 0 8px rgba(19, 136, 8, 0.45);
         transform: scale(1);
       }
       50% {
-        background-color: #10b981;
-        box-shadow: 0 0 18px rgba(16, 185, 129, 0.95);
+        background-color: #16a34a;
+        box-shadow: 0 0 18px rgba(22, 163, 74, 0.95);
         transform: scale(1.03);
       }
     }
 
     .gk-header-btn {
-      background-color: #15803d;
+      background-color: #138808;
       color: #ffffff;
       border: none;
       padding: 0.55rem 1.1rem;
@@ -520,12 +653,12 @@
       gap: 0.4rem;
     }
 
-    .gk-card-accent {
-      border-top: 5px solid #10b981;
+    .gk-card-accent::before {
+      background: linear-gradient(90deg, #138808, #16a34a) !important;
     }
 
     .btn-gk-green {
-      background: linear-gradient(135deg, #15803d 0%, #10b981 100%);
+      background: linear-gradient(135deg, #138808 0%, #16a34a 100%);
       color: #ffffff;
       padding: 0.85rem 1.8rem;
       border-radius: var(--radius-md);
@@ -533,19 +666,19 @@
       font-weight: 700;
       font-size: 0.95rem;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+      box-shadow: 0 4px 14px rgba(19, 136, 8, 0.28);
       transition: all 0.2s;
       width: 100%;
     }
 
     .btn-gk-green:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+      box-shadow: 0 6px 20px rgba(19, 136, 8, 0.38);
     }
 
     /* Secure Multi-Factor Student Login Styling */
     .secure-login-form {
-      max-width: 440px;
+      width: 100%;
       margin: 0 auto;
       text-align: left;
     }
@@ -557,14 +690,14 @@
 
     .pin-code-field {
       width: 100%;
-      padding: 0.85rem 2.8rem 0.85rem 1rem;
-      font-size: 1.3rem;
+      padding: 0.65rem 2.6rem 0.65rem 1rem;
+      font-size: 1.2rem;
       font-weight: 800;
       letter-spacing: 0.35rem;
       text-align: center;
       border: 2px solid #cbd5e1;
       border-radius: 10px;
-      color: var(--primary-navy);
+      color: var(--india-navy);
       background: #f8fafc;
       transition: border-color 0.2s, box-shadow 0.2s;
       box-sizing: border-box;
@@ -572,9 +705,9 @@
 
     .pin-code-field:focus {
       outline: none;
-      border-color: var(--brand-blue);
+      border-color: var(--india-saffron);
       background: #ffffff;
-      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+      box-shadow: 0 0 0 4px rgba(255, 153, 51, 0.18);
     }
 
     .pin-toggle-btn {
@@ -585,7 +718,7 @@
       background: none;
       border: none;
       color: #64748b;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       cursor: pointer;
       padding: 4px;
     }
@@ -594,11 +727,11 @@
       background: #fef2f2;
       border: 1px solid #fecaca;
       color: #b91c1c;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      padding: 0.7rem 0.9rem;
+      padding: 0.6rem 0.85rem;
       border-radius: 10px;
-      margin-bottom: 1rem;
+      margin-bottom: 0.85rem;
       text-align: center;
       display: none;
     }
@@ -608,7 +741,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+      background: linear-gradient(145deg, #02081c 0%, #0a194e 100%);
       color: #f8fafc;
       z-index: 99999;
       flex-direction: column;
@@ -620,11 +753,11 @@
 
     .night-lock-card {
       max-width: 440px;
-      background: rgba(30, 41, 59, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(255, 153, 51, 0.35);
       border-radius: 20px;
       padding: 2.2rem 1.8rem;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     }
 
     @media (max-width: 768px) {
@@ -685,7 +818,7 @@
       <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.25rem;">
         To encourage healthy rest and sleep habits, <strong>DP_MATH_QUIZ</strong> is closed from <strong>11:30 PM to 4:00 AM IST</strong>.
       </p>
-      <div style="background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 10px; padding: 0.75rem 1rem; font-family: var(--font-mono); font-size: 0.88rem; color: #93c5fd;">
+      <div style="background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(255, 153, 51, 0.35); border-radius: 10px; padding: 0.75rem 1rem; font-family: var(--font-mono); font-size: 0.88rem; color: #fdba74;">
         Current IST Time: <strong id="nightLockIstClock">--:--</strong><br/>
         Reopens automatically at <strong>04:00 AM IST</strong>
       </div>
@@ -719,7 +852,7 @@
     <div class="role-tabs-wrapper" id="mainRoleTabsWrapper">
       <div class="role-tabs">
         <button class="role-tab-btn active" id="tabBtnStudent" onclick="switchRole('student')">👨‍🎓 Math Portal</button>
-        <button class="role-tab-btn" id="tabBtnGk" style="color: #15803d;" onclick="openGkPortal()">🌿 Monthly GK Quiz</button>
+        <button class="role-tab-btn" id="tabBtnGk" style="color: #138808;" onclick="openGkPortal()">🌿 Monthly GK Quiz</button>
         <button class="role-tab-btn" id="tabBtnAdmin" onclick="switchRole('admin')">🔒 Admin</button>
       </div>
     </div>
@@ -727,22 +860,22 @@
     <!-- ==================== 1. STUDENT MATH VIEW ==================== -->
     <div id="studentRoleView">
       
-      <!-- STEP 1: Secure 4-Factor Student Login (Class + Division + Name + PIN, Zero Roster Exposed) -->
+      <!-- STEP 1: Compact 4-Factor Student Login (Class + Division + Name + PIN) -->
       <section id="studentLoginCard" class="app-card">
-        <div style="text-align: center; margin-bottom: 1.5rem;">
-          <span style="background: #eff6ff; color: var(--brand-blue); border: 1px solid #bfdbfe; padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.75rem; font-weight: 800;">
+        <div style="text-align: center; margin-bottom: 1.05rem;">
+          <span class="saffron-access-pill">
             🔒 4-STEP VERIFIED STUDENT ACCESS
           </span>
-          <h2 style="color: var(--primary-navy); font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px; margin-top: 0.65rem;">
+          <h2 style="color: var(--india-navy); font-size: 1.38rem; font-weight: 800; letter-spacing: -0.4px; margin-top: 0.5rem; margin-bottom: 0.2rem;">
             Student Assessment Login
           </h2>
-          <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 0.3rem;">
-            Verify your Class, Division, Name & personal Access PIN
+          <p style="color: var(--text-muted); font-size: 0.82rem; margin: 0;">
+            Verify Class, Division, Name &amp; Personal PIN
           </p>
         </div>
 
         <form onsubmit="handleStudentLogin(event)" class="secure-login-form">
-          <div class="input-grid">
+          <div class="input-grid" style="gap: 0.75rem;">
             <div class="input-group">
               <label class="input-label" for="studentGradeSelect">1. Class / Grade</label>
               <select id="studentGradeSelect" class="input-field" required>
@@ -770,13 +903,13 @@
               type="text"
               id="studentNameInput"
               class="input-field"
-              placeholder="Enter your First Name, Surname, or Full Name"
+              placeholder="First Name, Surname, or Full Name"
               autocomplete="off"
               required
             />
           </div>
 
-          <div class="input-group">
+          <div class="input-group" style="margin-bottom: 1rem;">
             <label class="input-label" for="studentPinInput">4. Personal 4-Digit PIN</label>
             <div class="pin-input-wrapper">
               <input
@@ -803,17 +936,16 @@
             ⚠️ Verification failed. Please check Class, Division, Name, and PIN.
           </div>
 
-          <button type="submit" id="studentLoginBtn" class="btn-primary" style="width: 100%;">
-            Verify Details & Continue →
+          <button type="submit" id="studentLoginBtn" class="btn-saffron-primary">
+            Verify Details &amp; Continue →
           </button>
         </form>
       </section>
 
-      <!-- Mobile & Tablet Scrolling Indian Mathematicians Strip (Visible only on Login Screen < 1120px) -->
+      <!-- Mobile & Tablet Scrolling Indian Mathematicians Strip (Visible only on Login Screen <= 960px) -->
       <section id="legendsMobileStrip" aria-label="Legends of Indian Mathematics">
         <div class="legends-strip-header">
           <span class="legends-strip-title">✨ Legends of Indian Mathematics</span>
-          <span class="legends-strip-sub">Tap any portrait to read</span>
         </div>
         <div class="legends-marquee-viewport">
           <div class="legends-marquee-track" id="legendsMarqueeTrack"></div>
@@ -824,11 +956,11 @@
       <section id="chapterSelectionCard" class="app-card" style="display: none;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap;">
           <div>
-            <h3 style="color: var(--primary-navy); font-size: 1.35rem; font-weight: 800;">
+            <h3 style="color: var(--india-navy); font-size: 1.35rem; font-weight: 800;">
               Select Mathematics Chapter
             </h3>
             <p style="color: var(--text-muted); font-size: 0.88rem;">
-              Student: <strong id="chapterStudentName" style="color: var(--brand-blue);"></strong>
+              Student: <strong id="chapterStudentName" style="color: var(--india-saffron-deep);"></strong>
             </p>
           </div>
           <button class="btn-secondary" onclick="returnToLogin()">Sign Out</button>
@@ -839,16 +971,16 @@
 
       <!-- STEP 3: Student Briefing Screen -->
       <section id="studentBriefingCard" class="app-card" style="display: none;">
-        <h3 style="color: var(--primary-navy); font-size: 1.35rem; font-weight: 800;">
-          Welcome, <span id="briefingStudentName" style="color: var(--brand-blue);"></span>!
+        <h3 style="color: var(--india-navy); font-size: 1.35rem; font-weight: 800;">
+          Welcome, <span id="briefingStudentName" style="color: var(--india-saffron-deep);"></span>!
         </h3>
         <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.2rem;">
-          Assessment: <strong id="briefingChapterName" style="color: var(--primary-navy);"></strong>
+          Assessment: <strong id="briefingChapterName" style="color: var(--india-navy);"></strong>
         </p>
 
         <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 1.25rem; margin: 1.25rem 0;">
-          <div style="font-weight: 800; color: var(--primary-navy); font-size: 0.92rem; margin-bottom: 0.5rem;">
-            🏆 Speed & Accuracy Trophies:
+          <div style="font-weight: 800; color: var(--india-navy); font-size: 0.92rem; margin-bottom: 0.5rem;">
+            🏆 Speed &amp; Accuracy Trophies:
           </div>
           <div style="display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.86rem; color: #334155;">
             <div>⚡ <strong>Lightning Badge:</strong> Solve correctly under 10 seconds!</div>
@@ -858,7 +990,7 @@
           </div>
         </div>
 
-        <div style="background: #fffbeb; border: 1.5px solid #fef3c7; border-radius: 10px; padding: 0.9rem 1.1rem; margin-bottom: 1.25rem; font-size: 0.84rem; color: #92400e; line-height: 1.5;">
+        <div style="background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 10px; padding: 0.9rem 1.1rem; margin-bottom: 1.25rem; font-size: 0.84rem; color: #9a3412; line-height: 1.5;">
           🔒 <strong>Official Test Policy:</strong> Once the official test starts, <strong>you cannot pause, exit, or go back</strong>. Any page refresh or exit will automatically submit your test.
         </div>
 
@@ -871,7 +1003,7 @@
           <button class="btn-secondary" style="flex: 1; padding: 0.85rem; font-size: 0.92rem;" onclick="startDemoQuiz()">
             🧪 Try Practice Demo (3 Questions)
           </button>
-          <button class="btn-primary" style="flex: 1.2; padding: 0.85rem;" onclick="startOfficialQuiz()">
+          <button class="btn-saffron-primary" style="flex: 1.2; width: auto;" onclick="startOfficialQuiz()">
             🚀 Start Official Quiz (20 Questions)
           </button>
         </div>
@@ -887,7 +1019,7 @@
 
         <div class="student-trophy-bar">
           <div class="trophy-student-info">
-            <span style="font-weight: 800; font-size: 0.95rem; color: var(--primary-navy);" id="quizActiveStudentName"></span>
+            <span style="font-weight: 800; font-size: 0.95rem; color: var(--india-navy);" id="quizActiveStudentName"></span>
             <span style="font-size: 0.78rem; background: #e2e8f0; padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: 700;" id="quizActiveStudentSec"></span>
           </div>
 
@@ -928,8 +1060,8 @@
 
         <!-- Result Screen -->
         <div id="quizResultArea" style="display: none; text-align: center; padding: 2rem 0;">
-          <h3 style="color: var(--primary-navy); font-size: 1.6rem; font-weight: 800;" id="resultHeaderTitle">Assessment Completed!</h3>
-          <div style="width: 100px; height: 100px; border-radius: 50%; background: #f8fafc; border: 4px solid var(--brand-blue); color: var(--primary-navy); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 2rem; font-weight: 800; margin: 1.25rem auto;" id="finalScoreVal">0/0</div>
+          <h3 style="color: var(--india-navy); font-size: 1.6rem; font-weight: 800;" id="resultHeaderTitle">Assessment Completed!</h3>
+          <div style="width: 100px; height: 100px; border-radius: 50%; background: #fff7ed; border: 4px solid var(--india-saffron); color: var(--india-navy); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 2rem; font-weight: 800; margin: 1.25rem auto;" id="finalScoreVal">0/0</div>
           
           <div style="display: inline-flex; gap: 0.8rem; margin-bottom: 1.5rem; flex-wrap: wrap; justify-content: center;">
             <div class="reward-pill lightning" style="font-size: 0.9rem; padding: 0.4rem 0.8rem;">⚡ Lightning (<span id="sumLightning">0</span>)</div>
@@ -938,22 +1070,22 @@
           </div>
 
           <p id="feedbackText" style="color: #475569; font-size: 1rem; margin-bottom: 1.5rem;"></p>
-          <button class="btn-primary" id="btnAfterQuizAction" onclick="handlePostQuizNavigation()" style="width: auto;">Continue</button>
+          <button class="btn-saffron-primary" id="btnAfterQuizAction" onclick="handlePostQuizNavigation()" style="width: auto; padding: 0.78rem 2rem !important;">Continue</button>
         </div>
       </section>
     </div>
 
     <!-- ==================== 2. SANJIVANI MONTHLY GK QUIZ (OPEN TO ALL) ==================== -->
     <div id="gkRoleView" style="display: none;">
-      <section class="app-card gk-card-accent">
-        <div style="text-align: center; margin-bottom: 1.5rem;">
-          <span style="background: #dcfce7; color: #15803d; border: 1px solid #86efac; padding: 0.3rem 0.8rem; border-radius: 999px; font-size: 0.78rem; font-weight: 800;">
-            20 RANDOM QUESTIONS FROM 600 BANK • PRACTICE & RECORD
+      <section class="app-card gk-card-accent" style="max-width: 540px; margin: 0 auto;">
+        <div style="text-align: center; margin-bottom: 1.35rem;">
+          <span style="background: #dcfce7; color: #138808; border: 1px solid #86efac; padding: 0.3rem 0.8rem; border-radius: 999px; font-size: 0.76rem; font-weight: 800;">
+            20 RANDOM QUESTIONS FROM 600 BANK • PRACTICE &amp; RECORD
           </span>
-          <h2 style="color: #14532d; font-size: 1.55rem; font-weight: 800; margin-top: 0.6rem;">
+          <h2 style="color: #14532d; font-size: 1.48rem; font-weight: 800; margin-top: 0.55rem;">
             🌿 Sanjivani International Monthly GK Quiz
           </h2>
-          <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 0.3rem;">
+          <p style="color: var(--text-muted); font-size: 0.86rem; margin-top: 0.25rem;">
             Practice anytime from home! Every attempt and date is recorded in Admin.
           </p>
         </div>
@@ -993,11 +1125,11 @@
 
     <!-- ==================== 3. ADMIN VIEW ==================== -->
     <div id="adminRoleView" style="display: none;">
-      <section class="app-card" id="adminAuthCard">
-        <h3 style="color: var(--primary-navy); font-size: 1.3rem; font-weight: 800; margin-bottom: 0.3rem;">
+      <section class="app-card" id="adminAuthCard" style="max-width: 440px; margin: 0 auto;">
+        <h3 style="color: var(--india-navy); font-size: 1.3rem; font-weight: 800; margin-bottom: 0.3rem;">
           Administrator Gate
         </h3>
-        <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1.25rem;">
+        <p style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 1.15rem;">
           Grade-wise Math and Monthly GK Quiz practice logs are strictly restricted to admin.
         </p>
         <form onsubmit="handleAdminLogin(event)">
@@ -1012,10 +1144,10 @@
       <section class="app-card" id="adminRankingsCard" style="display: none;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
           <div>
-            <h3 style="color: var(--primary-navy); font-size: 1.3rem; font-weight: 800;">
-              📊 Student Performance & Date-Wise Logs
+            <h3 style="color: var(--india-navy); font-size: 1.3rem; font-weight: 800;">
+              📊 Student Performance &amp; Date-Wise Logs
             </h3>
-            <span style="font-size: 0.8rem; color: #64748b;">Every practice attempt with date & marks is recorded</span>
+            <span style="font-size: 0.8rem; color: #64748b;">Every practice attempt with date &amp; marks is recorded</span>
           </div>
           <div style="display: flex; gap: 0.5rem;">
             <button class="btn-secondary" onclick="clearGradeRankings()">Reset Active Tab</button>
@@ -1028,7 +1160,7 @@
           <button class="grade-tab-btn" onclick="setAdminActiveGrade(8)">Grade 8</button>
           <button class="grade-tab-btn" onclick="setAdminActiveGrade(9)">Grade 9</button>
           <button class="grade-tab-btn" onclick="setAdminActiveGrade(10)">Grade 10</button>
-          <button class="grade-tab-btn" style="color: #15803d;" onclick="setAdminActiveGrade('GK')">🌿 Monthly GK</button>
+          <button class="grade-tab-btn" style="color: #138808;" onclick="setAdminActiveGrade('GK')">🌿 Monthly GK</button>
         </div>
 
         <div style="overflow-x: auto;">
@@ -1038,7 +1170,7 @@
                 <th style="width: 7%;">#</th>
                 <th style="width: 24%;">Student Name</th>
                 <th style="width: 13%;">Class/Sec</th>
-                <th style="width: 20%;">Date & Time</th>
+                <th style="width: 20%;">Date &amp; Time</th>
                 <th style="width: 14%;">Trophies</th>
                 <th style="width: 22%; text-align: right;">Marks / Score</th>
               </tr>
@@ -1079,8 +1211,8 @@
       </div>
 
       <div class="footer-rights">
-        <strong style="color: var(--primary-navy); display: block; font-size: 0.95rem;">DP_MATH_QUIZ</strong>
-        <span>Secondary Mathematics & GK Assessment System</span>
+        <strong style="color: var(--india-navy); display: block; font-size: 0.95rem;">DP_MATH_QUIZ</strong>
+        <span>Secondary Mathematics &amp; GK Assessment System</span>
       </div>
 
     </div>
@@ -1107,14 +1239,12 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    // Fetch single student record by PIN from Firestore 'students' collection
     window.firebaseGetStudentByPin = async function (pin) {
       const snap = await getDoc(doc(db, "students", String(pin).trim()));
       if (!snap.exists()) return null;
       return { pin: String(pin).trim(), ...snap.data() };
     };
 
-    // Save quiz result to Firestore 'scores' collection
     window.firebaseSaveScore = async function (payload) {
       try {
         await addDoc(collection(db, "scores"), {
@@ -1300,7 +1430,6 @@
     let activeModalLegendIndex = 0;
     let isLegendModalOpen = false;
 
-    // Tries images/<file> first, then root <file>, then falls back smoothly to glowing math symbol
     function createLegendAvatarHTML(legend) {
       return `
         <img src="images/${legend.file}" alt="${legend.name}" loading="lazy"
@@ -1350,7 +1479,7 @@
       if (e.key === "ArrowLeft") stepLegendModal(-1);
     });
 
-    // Build Mobile/Tablet Horizontal Scrolling Strip (Duplicated for seamless infinite loop)
+    // Build Mobile/Tablet Horizontal Scrolling Strip
     (function buildMobileLegendsStrip() {
       const track = document.getElementById("legendsMarqueeTrack");
       if (!track) return;
@@ -1358,7 +1487,7 @@
       track.innerHTML = items.map((legend, i) => {
         const realIdx = i % INDIAN_MATHEMATICIANS.length;
         return `
-          <div class="legend-chip" onclick="openLegendModal(${realIdx})" title="Tap to read about ${legend.name}">
+          <div class="legend-chip" onclick="openLegendModal(${realIdx})" title="${legend.name}">
             <div class="legend-avatar-ring">
               <div class="legend-avatar-inner">
                 ${createLegendAvatarHTML(legend)}
@@ -1370,18 +1499,18 @@
       }).join("");
     })();
 
-    // Build Desktop Floating Orbs (3 Left + 3 Right smoothly cycling through all 11 legends)
+    // Build Desktop Floating Orbs (3 Left + 3 Right framed around the compact 440px Login Box)
     (function initDesktopFloatingLegends() {
       const layer = document.getElementById("legendsFloatingLayer");
       if (!layer) return;
 
       const SLOT_CONFIGS = [
-        { side: "left",  xPct: 5,  startY: 12, speed: 0.28, swayAmp: 12, swaySpeed: 0.008 },
-        { side: "left",  xPct: 11, startY: 46, speed: 0.24, swayAmp: 14, swaySpeed: 0.007 },
-        { side: "left",  xPct: 4,  startY: 80, speed: 0.30, swayAmp: 10, swaySpeed: 0.009 },
-        { side: "right", xPct: 86, startY: 26, speed: 0.26, swayAmp: 12, swaySpeed: 0.008 },
-        { side: "right", xPct: 81, startY: 60, speed: 0.29, swayAmp: 14, swaySpeed: 0.007 },
-        { side: "right", xPct: 87, startY: 94, speed: 0.25, swayAmp: 11, swaySpeed: 0.009 }
+        { side: "left",  xPct: 5,  startY: 14, speed: 0.27, swayAmp: 12, swaySpeed: 0.008 },
+        { side: "left",  xPct: 16, startY: 48, speed: 0.23, swayAmp: 14, swaySpeed: 0.007 },
+        { side: "left",  xPct: 6,  startY: 82, speed: 0.29, swayAmp: 10, swaySpeed: 0.009 },
+        { side: "right", xPct: 84, startY: 26, speed: 0.26, swayAmp: 12, swaySpeed: 0.008 },
+        { side: "right", xPct: 75, startY: 60, speed: 0.28, swayAmp: 14, swaySpeed: 0.007 },
+        { side: "right", xPct: 86, startY: 94, speed: 0.24, swayAmp: 11, swaySpeed: 0.009 }
       ];
 
       let nextLegendCursor = 0;
@@ -1410,9 +1539,8 @@
               </div>
             </div>
             <div class="legend-orb-name">${legend.shortName}</div>
-            <div class="legend-orb-hint">Click to explore</div>
           `;
-          el.title = `Click to learn about ${legend.name}`;
+          el.title = legend.name;
         }
 
         slotObj.renderContent = renderSlotContent;
@@ -1427,7 +1555,7 @@
       });
 
       function animateOrbs() {
-        const isDesktop = window.innerWidth > 1120;
+        const isDesktop = window.innerWidth > 960;
         const shouldRun = isDesktop
           && !document.hidden
           && !isLegendModalOpen
@@ -1453,7 +1581,6 @@
               slot.renderContent();
             }
 
-            // Smooth fade-in at bottom & fade-out near top header
             let opacity = 1;
             const distFromTop = slot.yPx - topLimit;
             const distFromBottom = bottomLimit - slot.yPx;
@@ -1464,7 +1591,7 @@
             }
 
             const baseX = (slot.xPct / 100) * vw;
-            const clampedX = slot.side === "right" ? Math.min(baseX, vw - 135) : Math.max(12, baseX);
+            const clampedX = slot.side === "right" ? Math.min(baseX, vw - 128) : Math.max(14, baseX);
             const swayX = Math.sin(slot.phase) * slot.swayAmp;
 
             slot.el.style.transform = `translate3d(${(clampedX + swayX).toFixed(1)}px, ${slot.yPx.toFixed(1)}px, 0)`;
@@ -1478,7 +1605,7 @@
     })();
   </script>
 
-  <!-- Animated Rotating Milky Way & Mathematical Universe Background Engine -->
+  <!-- Animated Rotating Milky Way & Mathematical Universe Background Engine (Navy + Tricolour Glow) -->
   <script>
     (function initCosmicMathBackground() {
       const bgCanvas = document.getElementById("cosmicMathCanvas");
@@ -1499,12 +1626,13 @@
         "e^(iπ) + 1 = 0", "sin θ", "cos θ", "n!", "±", "λ"
       ];
 
+      // Tricolour + Ashoka Blue Cosmic Star Palette
       const STAR_PALETTE = [
         "rgba(255, 255, 255,",
-        "rgba(186, 230, 253,",
-        "rgba(199, 210, 254,",
-        "rgba(253, 230, 138,",
-        "rgba(165, 180, 252,"
+        "rgba(255, 179, 102,",
+        "rgba(147, 197, 253,",
+        "rgba(134, 239, 172,",
+        "rgba(253, 230, 138,"
       ];
 
       function setupScene() {
@@ -1517,7 +1645,6 @@
 
         const maxRadius = Math.max(w, h) * 0.56;
 
-        // 1. Rotating Milky Way Spiral Arm Stars
         galaxyStars = [];
         const arms = 3;
         const armStarCount = w < 768 ? 160 : 280;
@@ -1541,7 +1668,6 @@
           });
         }
 
-        // 2. Deep-Space Background Twinkling Stars
         fieldStars = [];
         const fieldCount = w < 768 ? 85 : 155;
         for (let i = 0; i < fieldCount; i++) {
@@ -1558,9 +1684,14 @@
           });
         }
 
-        // 3. Drifting & Gently Rotating Mathematical Symbols
         mathParticles = [];
         const symbolCount = w < 768 ? 16 : 26;
+        const symbolColors = [
+          "rgba(255, 169, 77,",  // Saffron
+          "rgba(241, 245, 249,", // White
+          "rgba(134, 239, 172,", // India Green tint
+          "rgba(147, 197, 253,"  // Sky / Chakra Blue tint
+        ];
         for (let i = 0; i < symbolCount; i++) {
           const text = MATH_SYMBOLS[i % MATH_SYMBOLS.length];
           const isFormula = text.length > 3;
@@ -1575,7 +1706,7 @@
             rotSpeed: (Math.random() - 0.5) * 0.003,
             alpha: Math.random() * 0.22 + 0.14,
             phase: Math.random() * Math.PI * 2,
-            color: i % 3 === 0 ? "rgba(125, 211, 252," : (i % 3 === 1 ? "rgba(196, 181, 253," : "rgba(253, 224, 71,")
+            color: symbolColors[i % symbolColors.length]
           });
         }
       }
@@ -1592,39 +1723,54 @@
       }
 
       function drawFrame() {
-        // Automatically pause cosmic animation during active quiz for zero distraction & battery savings
         if (!document.hidden && !document.body.classList.contains("quiz-clean-mode")) {
           globalRotation += 0.0014;
 
+          // Deep Ashoka Navy Cosmic Sky Base
           const skyGrad = ctx.createLinearGradient(0, 0, w, h);
-          skyGrad.addColorStop(0, "#020617");
-          skyGrad.addColorStop(0.5, "#0b1128");
-          skyGrad.addColorStop(1, "#0f172a");
+          skyGrad.addColorStop(0, "#02081c");
+          skyGrad.addColorStop(0.5, "#081433");
+          skyGrad.addColorStop(1, "#0b1a3d");
           ctx.fillStyle = skyGrad;
           ctx.fillRect(0, 0, w, h);
 
-          const gx = w < 768 ? w * 0.5 : w * 0.24;
-          const gy = w < 768 ? h * 0.36 : h * 0.50;
+          // Subtle Saffron Cosmic Nebula (Upper Left)
+          const saffronGlow = ctx.createRadialGradient(w * 0.14, h * 0.22, 10, w * 0.14, h * 0.22, Math.max(w, h) * 0.42);
+          saffronGlow.addColorStop(0, "rgba(255, 153, 51, 0.17)");
+          saffronGlow.addColorStop(0.45, "rgba(234, 88, 12, 0.07)");
+          saffronGlow.addColorStop(1, "rgba(2, 8, 28, 0)");
+          ctx.fillStyle = saffronGlow;
+          ctx.fillRect(0, 0, w, h);
 
-          const coreGlow = ctx.createRadialGradient(gx, gy, 8, gx, gy, Math.max(w, h) * 0.48);
-          coreGlow.addColorStop(0, "rgba(129, 140, 248, 0.28)");
-          coreGlow.addColorStop(0.28, "rgba(56, 189, 248, 0.13)");
-          coreGlow.addColorStop(0.62, "rgba(79, 70, 229, 0.06)");
-          coreGlow.addColorStop(1, "rgba(2, 6, 23, 0)");
+          // Rotating Milky Way Core (Navy-Blue + White-Gold Glow)
+          const gx = w < 768 ? w * 0.5 : w * 0.24;
+          const gy = w < 768 ? h * 0.36 : h * 0.52;
+
+          const coreGlow = ctx.createRadialGradient(gx, gy, 8, gx, gy, Math.max(w, h) * 0.46);
+          coreGlow.addColorStop(0, "rgba(147, 197, 253, 0.24)");
+          coreGlow.addColorStop(0.32, "rgba(59, 130, 246, 0.12)");
+          coreGlow.addColorStop(0.65, "rgba(30, 58, 138, 0.06)");
+          coreGlow.addColorStop(1, "rgba(2, 8, 28, 0)");
           ctx.fillStyle = coreGlow;
           ctx.fillRect(0, 0, w, h);
 
-          const rightGlow = ctx.createRadialGradient(w * 0.82, h * 0.28, 10, w * 0.82, h * 0.28, Math.max(w, h) * 0.35);
-          rightGlow.addColorStop(0, "rgba(16, 185, 129, 0.10)");
-          rightGlow.addColorStop(0.5, "rgba(59, 130, 246, 0.06)");
-          rightGlow.addColorStop(1, "rgba(2, 6, 23, 0)");
-          ctx.fillStyle = rightGlow;
+          // Subtle India Green Cosmic Nebula (Lower Right)
+          const greenGlow = ctx.createRadialGradient(w * 0.85, h * 0.78, 10, w * 0.85, h * 0.78, Math.max(w, h) * 0.40);
+          greenGlow.addColorStop(0, "rgba(19, 136, 8, 0.16)");
+          greenGlow.addColorStop(0.48, "rgba(22, 163, 74, 0.07)");
+          greenGlow.addColorStop(1, "rgba(2, 8, 28, 0)");
+          ctx.fillStyle = greenGlow;
           ctx.fillRect(0, 0, w, h);
 
-          // Faint Rotating Mathematical Geometric Orbit Rings
+          // Faint Rotating Geometric Orbit Rings (Saffron / White / Blue)
           ctx.save();
           ctx.translate(gx, gy);
           ctx.rotate(-0.34);
+          const ringColors = [
+            "rgba(255, 153, 51, 0.16)",
+            "rgba(255, 255, 255, 0.12)",
+            "rgba(74, 222, 128, 0.13)"
+          ];
           [110, 195, 290].forEach((r, idx) => {
             ctx.save();
             ctx.scale(1, 0.52);
@@ -1632,7 +1778,7 @@
             ctx.beginPath();
             ctx.setLineDash(idx === 1 ? [6, 10] : [2, 8]);
             ctx.arc(0, 0, r, 0, Math.PI * 2);
-            ctx.strokeStyle = "rgba(147, 197, 253, 0.13)";
+            ctx.strokeStyle = ringColors[idx];
             ctx.lineWidth = 1;
             ctx.stroke();
             ctx.restore();
@@ -1723,6 +1869,7 @@
             const tailY = st.y - st.vy * (st.length / 8);
             const grad = ctx.createLinearGradient(st.x, st.y, tailX, tailY);
             grad.addColorStop(0, `rgba(255, 255, 255, ${st.life.toFixed(2)})`);
+            grad.addColorStop(0.5, `rgba(255, 153, 51, ${(st.life * 0.7).toFixed(2)})`);
             grad.addColorStop(1, "rgba(147, 197, 253, 0)");
 
             ctx.beginPath();
@@ -1781,7 +1928,6 @@
         });
       }
 
-      // Locked if >= 23:30 (1410 mins) OR < 04:00 (240 mins)
       const isLocked = totalMinutes >= 1410 || totalMinutes < 240;
       const overlay = document.getElementById("nightLockOverlay");
       if (overlay) {
@@ -1925,7 +2071,7 @@
       canvas.height = window.innerHeight;
 
       const particles = [];
-      const colors = ["#2563eb", "#10b981", "#f59e0b", "#ec4899", "#8b5cf6", "#eab308"];
+      const colors = ["#FF9933", "#FFFFFF", "#138808", "#1d4ed8", "#f59e0b", "#10b981"];
 
       for (let i = 0; i < 35; i++) {
         particles.push({
@@ -1962,7 +2108,7 @@
     // --- 6. Secure 4-Factor Login (Class + Division + Permutation Name Match + PIN + 3-Attempt Lock) ---
     let activeStudent = null;
     let selectedChapter = null;
-    let currentQuizCategory = "MATH"; // "MATH" or "GK"
+    let currentQuizCategory = "MATH";
 
     const MAX_LOGIN_ATTEMPTS = 3;
     const LOGIN_LOCK_SECONDS = 60;
@@ -2211,21 +2357,21 @@
         card.style.justifyContent = "space-between";
         card.style.alignItems = "center";
         card.style.padding = "1rem 1.2rem";
-        card.style.border = "1.5px solid #e2e8f0";
+        card.style.border = ch.active ? "1.5px solid #fdba74" : "1.5px solid #e2e8f0";
         card.style.borderRadius = "10px";
         card.style.marginBottom = "0.75rem";
-        card.style.background = ch.active ? "#eff6ff" : "#f8fafc";
+        card.style.background = ch.active ? "#fff7ed" : "#f8fafc";
         card.style.cursor = ch.active ? "pointer" : "not-allowed";
 
         card.innerHTML = `
           <div>
-            <div style="font-weight: 700; color: #0f172a; font-size: 1rem;">${ch.name}</div>
+            <div style="font-weight: 700; color: #0a194e; font-size: 1rem;">${ch.name}</div>
             <div style="font-size: 0.8rem; color: #64748b; margin-top: 0.2rem;">
               ${ch.active ? '20 Randomized Questions (from ' + (ch.totalInBank || 50) + ' MCQ Bank)' : 'Question bank under preparation'}
             </div>
           </div>
           <div>
-            <span style="font-size: 0.75rem; font-weight: 700; padding: 0.35rem 0.8rem; border-radius: 999px; ${ch.active ? 'background:#dcfce7; color:#15803d; border:1px solid #86efac;' : 'background:#f1f5f9; color:#94a3b8; border:1px solid #e2e8f0;'}">
+            <span style="font-size: 0.75rem; font-weight: 700; padding: 0.35rem 0.8rem; border-radius: 999px; ${ch.active ? 'background:#dcfce7; color:#138808; border:1px solid #86efac;' : 'background:#f1f5f9; color:#94a3b8; border:1px solid #e2e8f0;'}">
               ${ch.active ? 'Available ➔' : 'Coming Soon'}
             </span>
           </div>
@@ -2597,7 +2743,7 @@
       }
     }
 
-    // --- 9. Admin Portal Data Management (Live Google Sheets + Firebase Firestore + Local Backup) ---
+    // --- 9. Admin Portal Data Management ---
     const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbz4sDbc46N7AhnzKESyKw0011hlwBgwrYQcgrZVbwy3uz04ed7itpufqU54UXUPSpK5/exec";
     let cloudScoresCache = null;
 
@@ -2634,7 +2780,6 @@
 
       localStorage.setItem(key, JSON.stringify(list));
 
-      // 1. Send live score to Google Sheets
       fetch(GOOGLE_SHEET_URL, {
         method: "POST",
         mode: "no-cors",
@@ -2651,7 +2796,6 @@
         })
       }).catch(err => console.error("Sheet sync error:", err));
 
-      // 2. Also record to Firebase Firestore 'scores' collection
       if (typeof window.firebaseSaveScore === "function") {
         window.firebaseSaveScore({
           pin: (activeStudent && activeStudent.pin) || "N/A",
@@ -2671,7 +2815,7 @@
 
     async function fetchCloudScores() {
       const tbody = document.getElementById("adminGradeTableBody");
-      tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #2563eb; padding: 1.5rem; font-weight: 600;">⏳ Loading live scores from Google Sheets...</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #ea580c; padding: 1.5rem; font-weight: 600;">⏳ Loading live scores from Google Sheets...</td></tr>`;
       try {
         const res = await fetch(GOOGLE_SHEET_URL);
         const data = await res.json();
@@ -2754,7 +2898,7 @@
           <td>${item.section || '—'}</td>
           <td style="font-size: 0.82rem; color: #334155; font-family: var(--font-mono);">${item.date || '—'}</td>
           <td style="font-size: 0.85rem; font-family: var(--font-mono);">${item.badges || '—'}</td>
-          <td style="text-align: right; font-family: var(--font-mono); font-weight: 700; color: ${pct >= 50 ? '#059669' : '#dc2626'};">${item.score}/${item.total} (${pct}%)</td>
+          <td style="text-align: right; font-family: var(--font-mono); font-weight: 700; color: ${pct >= 50 ? '#138808' : '#dc2626'};">${item.score}/${item.total} (${pct}%)</td>
         `;
         tbody.appendChild(tr);
       });
@@ -2767,7 +2911,6 @@
       }
     }
 
-    // Initialize visual state on load
     syncPortalVisualState();
   </script>
 </body>
