@@ -1526,9 +1526,19 @@
         <p style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 1.15rem;">
           Grade-wise Math, External Student accounts, and School PIN rosters are restricted to admin.
         </p>
+        <!-- Stage 2 (security migration): Google sign-in is the admin login.
+             The password form below is a TEMPORARY fallback only, kept until
+             Google admin login is proven live; Stage 4 removes it. -->
+        <button type="button" class="btn-primary" id="adminGoogleBtn" onclick="handleAdminGoogleLogin()" style="width: 100%;">
+          Continue with Google (Admin)
+        </button>
+        <p id="adminGoogleError" style="display: none; color: #b91c1c; font-size: 0.86rem; margin-top: 0.75rem;"></p>
+        <p style="color: var(--text-muted); font-size: 0.8rem; text-align: center; margin: 1rem 0 0.75rem;">
+          — or use the temporary password fallback —
+        </p>
         <form onsubmit="handleAdminLogin(event)">
           <div class="input-group">
-            <label class="input-label" for="adminPasscode">Admin Password</label>
+            <label class="input-label" for="adminPasscode">Admin Password (temporary fallback)</label>
             <input type="password" id="adminPasscode" class="input-field" placeholder="Enter admin password" required />
           </div>
           <button type="submit" class="btn-primary">Access Admin Dashboard →</button>
@@ -1811,6 +1821,33 @@
       });
 
       return { uid, email, name, grade: Number(grade), mobile, school, blocked: false };
+    };
+
+    // 3b. Google Sign-In for Admin (Stage 2 security migration)
+    // Only the confirmed admin identity (verified email) or a user with an
+    // `admin: true` custom claim may open the Admin Control Center.
+    // A non-admin Google user is signed straight back out and never
+    // reaches the panel. Note: Firebase Auth holds one session per
+    // browser, so admin sign-in replaces any external-student session.
+    const ADMIN_EMAIL = "dibinstars@gmail.com";
+    window.firebaseAdminGoogleSignIn = async function () {
+      const result = await signInWithPopup(auth, googleProvider);
+      const user = result.user;
+      const tokenResult = await user.getIdTokenResult();
+      const isAdmin = tokenResult.claims.admin === true ||
+        (user.emailVerified === true &&
+         String(user.email || "").toLowerCase() === ADMIN_EMAIL);
+      if (!isAdmin) {
+        await signOut(auth);
+        const err = new Error("This Google account is not the admin account.");
+        err.code = "admin/not-authorized";
+        throw err;
+      }
+      return {
+        uid: user.uid,
+        email: user.email || "",
+        displayName: user.displayName || ""
+      };
     };
 
     window.firebaseSignOutUser = async function () {
@@ -3668,23 +3705,73 @@
       renderAdminGradeTable();
     }
 
+    // Stage 2 (security migration): Google sign-in is the admin login.
+    // The password check in handleAdminLogin is a TEMPORARY fallback only,
+    // kept so the admin cannot be locked out before Google login is proven
+    // live. Stage 4 removes the fallback and the passwords in config.js.
+    let adminAuthMethod = null; // "google" | "password-fallback"
+
+    function openAdminDashboard(method) {
+      adminAuthMethod = method;
+      document.getElementById("adminAuthCard").style.display = "none";
+      document.getElementById("adminRankingsCard").style.display = "block";
+      setAdminActiveGrade(7);
+      fetchCloudScores();
+    }
+
+    async function handleAdminGoogleLogin() {
+      if (checkNightLock()) return;
+      const btn = document.getElementById("adminGoogleBtn");
+      const errEl = document.getElementById("adminGoogleError");
+      errEl.style.display = "none";
+
+      if (typeof window.firebaseAdminGoogleSignIn !== "function") {
+        errEl.textContent = "⚠️ Authentication service initializing. Please wait 2 seconds and try again.";
+        errEl.style.display = "block";
+        return;
+      }
+
+      btn.disabled = true;
+      try {
+        await window.firebaseAdminGoogleSignIn();
+        openAdminDashboard("google");
+      } catch (err) {
+        console.error("Admin Google Sign-In error:", err);
+        if (err && err.code === "admin/not-authorized") {
+          errEl.textContent = "🚫 This Google account is not the admin account.";
+        } else if (err && err.code === "auth/popup-closed-by-user") {
+          errEl.textContent = "ℹ️ Sign-in popup closed. Click 'Continue with Google (Admin)' when ready.";
+        } else if (err && err.code === "auth/unauthorized-domain") {
+          errEl.textContent = "⚠️ Domain not authorized in Firebase Console.";
+        } else {
+          errEl.textContent = "⚠️ Admin sign-in failed. Please try again, or use the temporary password fallback.";
+        }
+        errEl.style.display = "block";
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
     function handleAdminLogin(e) {
       e.preventDefault();
       const pwd = document.getElementById("adminPasscode").value;
       if (pwd === TEACHER_PROFILE.adminPassword) {
-        document.getElementById("adminAuthCard").style.display = "none";
-        document.getElementById("adminRankingsCard").style.display = "block";
-        setAdminActiveGrade(7);
-        fetchCloudScores();
+        openAdminDashboard("password-fallback");
       } else {
         alert("Incorrect Admin password.");
       }
     }
 
-    function logoutAdmin() {
+    async function logoutAdmin() {
       document.getElementById("adminAuthCard").style.display = "block";
       document.getElementById("adminRankingsCard").style.display = "none";
       document.getElementById("adminPasscode").value = "";
+      // Only end the Firebase session if admin signed in with Google, so a
+      // password-fallback visit never kills an external-student session.
+      if (adminAuthMethod === "google" && typeof window.firebaseSignOutUser === "function") {
+        await window.firebaseSignOutUser();
+      }
+      adminAuthMethod = null;
     }
 
     function setAdminActiveGrade(gradeKey) {
