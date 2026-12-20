@@ -11,7 +11,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dp-math-quiz.github.io/dp-math-world/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FF9933'/%3E%3Cstop offset='50%25' stop-color='%231e3a8a'/%3E%3Cstop offset='100%25' stop-color='%23138808'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial, sans-serif' font-size='42' font-weight='bold'%3E%CE%A3%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261220-persistentlogin" />
+  <link rel="stylesheet" href="style.css?v=20261220-polish1" />
   <style>
     :root {
       --india-saffron: #FF9933;
@@ -1166,6 +1166,15 @@
       #cosmicMathCanvas, #legendsFloatingLayer { display:none !important; }
     }
   </style>
+  <meta name="theme-color" content="#02081c" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DP MATH" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}</script>
+  <link rel="stylesheet" href="polish.css?v=20261220-polish1" />
 </head>
 <body class="legends-visible">
 
@@ -1884,8 +1893,54 @@
         </div>
 
         <!-- SUB-PANEL 1: Score Logs Table -->
-        <div id="adminLogsSection" style="overflow-x: auto;">
-          <table class="ranking-table">
+        <div id="adminLogsSection">
+
+<div id="admAnPanel" style="margin-bottom:1rem;">
+  <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;margin-bottom:0.6rem;">
+    <input type="search" id="admAnSearch" class="input-field"
+           style="flex:1 1 200px;max-width:320px;padding:0.5rem 0.75rem;font-size:0.84rem;"
+           placeholder="🔍 Search student, section, or chapter..."
+           aria-label="Search students"
+           oninput="admAnOnSearch(this.value)" />
+    <label style="font-size:0.82rem;color:#475569;display:flex;align-items:center;gap:0.35rem;">
+      Date
+      <input type="date" id="admAnDate" class="input-field"
+             style="padding:0.45rem 0.6rem;font-size:0.84rem;"
+             aria-label="Filter by a specific date"
+             onchange="admAnOnDate(this.value)" />
+    </label>
+    <div role="group" aria-label="Quick date filter" style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+      <button type="button" id="admAnQuickAll" class="btn-secondary"
+              style="padding:0.45rem 0.8rem;font-size:0.82rem;"
+              onclick="admAnSetQuick('all')">All</button>
+      <button type="button" id="admAnQuickToday" class="btn-secondary"
+              style="padding:0.45rem 0.8rem;font-size:0.82rem;"
+              onclick="admAnSetQuick('today')">Today</button>
+      <button type="button" id="admAnQuickWeek" class="btn-secondary"
+              style="padding:0.45rem 0.8rem;font-size:0.82rem;"
+              onclick="admAnSetQuick('last7')">Last 7 days</button>
+    </div>
+    <div role="group" aria-label="View" style="display:flex;gap:0.35rem;margin-left:auto;">
+      <button type="button" id="admAnViewStudents" class="btn-secondary"
+              style="padding:0.45rem 0.8rem;font-size:0.82rem;"
+              onclick="admAnSetView('students')">👥 Students</button>
+      <button type="button" id="admAnViewRaw" class="btn-secondary"
+              style="padding:0.45rem 0.8rem;font-size:0.82rem;"
+              onclick="admAnSetView('raw')">📋 Raw log</button>
+    </div>
+  </div>
+
+  <p id="admAnSummary" style="font-size:0.86rem;color:#334155;margin:0 0 0.7rem;font-weight:600;"></p>
+
+  <div id="admAnStudentsView">
+    <div id="admAnLeaderboard" style="margin-bottom:0.9rem;"></div>
+    <div id="admAnStudents"></div>
+  </div>
+</div>
+
+
+          <div class="dp-table-wrap" style="overflow-x: auto;">
+          <table class="ranking-table" id="adminRawLogTable">
             <thead>
               <tr>
                 <th style="width: 7%;">#</th>
@@ -1898,6 +1953,7 @@
             </thead>
             <tbody id="adminGradeTableBody"></tbody>
           </table>
+          </div>
         </div>
 
         <!-- SUB-PANEL 2: External Registered Students (1 Mobile = 1 Account) -->
@@ -2038,8 +2094,8 @@
   </footer>
 
   <!-- Existing Configuration & Question Banks -->
-  <script src="config.js?v=20261220-persistentlogin"></script>
-  <script src="questions.js?v=20261220-persistentlogin"></script>
+  <script src="config.js?v=20261220-polish1"></script>
+  <script src="questions.js?v=20261220-polish1"></script>
 
   <!-- Firebase SDK Module (Firestore + Google Auth + Unique Mobile Lock) -->
   <script type="module">
@@ -2501,7 +2557,7 @@
 
     function createLegendAvatarHTML(legend) {
       return `
-        <img src="images/${legend.file}" alt="${legend.name}" loading="lazy"
+        <img src="images/${legend.file}" alt="${legend.name}" loading="lazy" decoding="async" width="400" height="400"
           onerror="if(!this.dataset.triedRoot){this.dataset.triedRoot='1';this.src='${legend.file}';}else{this.style.display='none';this.nextElementSibling.style.display='block';}">
         <span class="legend-symbol-fallback">${legend.symbol}</span>
       `;
@@ -4768,6 +4824,7 @@
       const rowH = 30, width = 560, labelW = 190, barW = width - labelW - 70;
       const height = keys.length * rowH + 34;
       let svg = `<div style="font-weight:800; color:var(--india-navy); margin:1rem 0 0.4rem;">${profileEsc(title)}</div>`;
+      svg += `<div class="dp-chart-legend"><span class="dp-chart-legend__swatch" style="background:#138808"></span>70%+ <span class="dp-chart-legend__swatch" style="background:#d97706"></span>40–69% <span class="dp-chart-legend__swatch" style="background:#dc2626"></span>Below 40%</div>`;
       svg += `<svg viewBox="0 0 ${width} ${height}" style="width:100%; height:auto; background:#f8fafc; border:1.5px solid #e2e8f0; border-radius:12px;" role="img" aria-label="${profileEsc(title)}">`;
       keys.forEach((k, i) => {
         const pct = bucket[k].total ? Math.round((bucket[k].score / bucket[k].total) * 100) : 0;
@@ -4822,9 +4879,9 @@
       summary.innerHTML = `<div style="display:flex; gap:0.75rem; flex-wrap:wrap;">` +
         [["Tests Attempted", agg.tests], ["Overall Average", agg.tests ? agg.averagePct + "%" : "—"], ["Total Score", agg.tests ? agg.score + " / " + agg.total : "—"]]
           .map(([k, v]) => `<div style="flex:1; min-width:130px; background:#fff7ed; border:1.5px solid #fed7aa; border-radius:12px; padding:0.9rem; text-align:center;"><div style="font-size:1.4rem; font-weight:800; color:var(--india-navy);">${profileEsc(v)}</div><div style="font-size:0.78rem; color:#9a3412; font-weight:700;">${profileEsc(k)}</div></div>`).join("") +
-        `</div>` + (note ? `<div style="font-size:0.8rem; color:#64748b; margin-top:0.5rem;">${profileEsc(note)}</div>` : "");
+        `</div>` + (window.DpPolish ? `<div style="margin-top:0.85rem;">${DpPolish.streakBadgeHTML(DpPolish.summarise(records.map(r => r.ts || r.date)))}</div>` : "") + (note ? `<div style="font-size:0.8rem; color:#64748b; margin-top:0.5rem;">${profileEsc(note)}</div>` : "");
       if (!records.length) {
-        charts.innerHTML = `<div style="text-align:center; color:#64748b; padding:1.5rem 1rem;">No tests recorded yet. Complete an official test and your score card will appear here.</div>`;
+        charts.innerHTML = `<div class="dp-empty"><div class="dp-empty__icon">📝</div><div class="dp-empty__title">No tests recorded yet</div>Complete an official test and your score card will appear here.</div>`;
         weak.innerHTML = ""; history.innerHTML = "";
         return;
       }
@@ -4968,7 +5025,7 @@
 
     async function fetchCloudScores() {
       const tbody = document.getElementById("adminGradeTableBody");
-      tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #ea580c; padding: 1.5rem; font-weight: 600;">⏳ Loading live scores from Google Sheets...</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #ea580c; padding: 1.5rem; font-weight: 600;"><span class="dp-spinner" aria-hidden="true"></span> Loading live scores…</td></tr>`;
       try {
         const res = await fetch(GOOGLE_SHEET_URL);
         const data = await res.json();
@@ -5072,6 +5129,7 @@
     }
 
     function renderAdminGradeTable() {
+      if (typeof admAnRender === "function") admAnRender();
       const tbody = document.getElementById("adminGradeTableBody");
       tbody.innerHTML = "";
 
@@ -5116,9 +5174,583 @@
       });
     }
 
+    /* ===== Admin analytics: student-wise / date filter / Top 5 (2026-12-20) ===== */
+/*
+ * DP MATH WORLD — Admin analytics (sub-task A)
+ * ---------------------------------------------------------------------------
+ * DROP-IN: paste this whole file into index.html's main <script>, anywhere
+ * AFTER the declarations of `cloudScoresCache`, `adminActiveGrade` and
+ * `getGradeRankings()` (e.g. right after renderAdminGradeTable), and paste
+ * analytics.html inside #adminLogsSection above the raw <table>.
+ *
+ * ONE integration line: add `admAnRender();` as the FIRST line of
+ * renderAdminGradeTable() (first, not last, so its empty-list early return
+ * cannot skip the panel). That single hook covers grade-tab switches
+ * (setAdminActiveGrade), cloud load (fetchCloudScores) and tab resets,
+ * because all of them funnel through renderAdminGradeTable().
+ * admAnRender() never calls renderAdminGradeTable(), so there is no loop.
+ * Search/date/view handlers only re-render the analytics panel.
+ *
+ * Data sources (mirrors renderAdminGradeTable exactly):
+ *   cloudScoresCache !== null -> rows {name,section,chapter,timestamp,
+ *                                      score,total,badges,grade},
+ *                                filtered to String(grade)===String(adminActiveGrade)
+ *   otherwise                 -> getGradeRankings(adminActiveGrade)
+ *                                rows {name,section,chapter,date,score,total,badges}
+ *
+ * Semantics:
+ *   - Student identity = normalised name + section (trim, collapse spaces,
+ *     case-insensitive). Same name in two sections = two students.
+ *   - Average % = mean of per-attempt percentages (score/total*100),
+ *     counting only attempts with total > 0.
+ *   - Date filters use LOCAL calendar days. "Last 7 days" = today plus the
+ *     previous 6 calendar days. Undated attempts appear only under "All".
+ *   - Leaderboard = Top 5 of the CURRENT grade tab, respecting the date
+ *     filter but NOT the search box (searching one student must not distort
+ *     the Top 5). Minimum 3 attempts; ties broken by more attempts, then
+ *     higher total score, then name A-Z (deterministic).
+ *   - Student cards respect BOTH date filter and search, sorted by most
+ *     recently active first.
+ *   - Every interpolated string is HTML-escaped (names/chapters come from
+ *     students / a Google Sheet, i.e. untrusted input).
+ *
+ * Pure functions (no DOM) are exported for Node tests at the bottom.
+ */
+"use strict";
+
+/* ============================ pure helpers ============================ */
+
+function admAnEscapeHtml(value) {
+  return String(value == null ? "" : value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function admAnNormText(value) {
+  return String(value == null ? "" : value).trim().replace(/\s+/g, " ");
+}
+
+function admAnStudentKey(name, section) {
+  return admAnNormText(name).toLowerCase() + "|" +
+         admAnNormText(section).toLowerCase();
+}
+
+/*
+ * Parse an attempt date from any shape this site produces/receives:
+ *   local rows   : "20/12/2026, 02:30 pm"   (formatAttemptDateTime, en-IN)
+ *                  "20/12/2026" / "20-12-2026, 14:30"
+ *   Sheet rows   : ISO "2026-12-20T09:00:00.000Z" / "2026-12-20 14:30:00"
+ *                  US "12/20/2026 14:30:00", "12/20/2026, 2:30:00 PM"
+ *                  "20 Dec 2026, 2:30 PM", epoch ms / epoch s, Date objects
+ * Slash dates: if one part is > 12 it decides day vs month; if both are
+ * <= 12 we assume DD/MM/YYYY (this site's en-IN format). Returns a valid
+ * Date or null — never an Invalid Date, never throws.
+ */
+function admAnParseDate(value) {
+  if (value == null || value === "") return null;
+  if (value instanceof Date) {
+    return isNaN(value.getTime()) ? null : new Date(value.getTime());
+  }
+  if (typeof value === "number" && isFinite(value)) {
+    // Epoch seconds vs milliseconds: < 1e11 is seconds for any sane date.
+    var ms = Math.abs(value) < 1e11 ? value * 1000 : value;
+    var fromNum = new Date(ms);
+    return isNaN(fromNum.getTime()) ? null : fromNum;
+  }
+  var s = String(value).trim();
+  if (!s) return null;
+  if (/^\d{10,13}$/.test(s)) return admAnParseDate(Number(s));
+
+  var m;
+  // ISO / YYYY-MM-DD [T| ]HH:mm[:ss][.fff][Z|±HH:mm]
+  m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T ](\d{1,2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?\s*(Z|[+-]\d{2}:?\d{2})?)?$/i);
+  if (m) {
+    if (m[7]) { // explicit zone: let the platform parse the canonical form
+      var zoned = new Date(s.replace(" ", "T"));
+      return isNaN(zoned.getTime()) ? null : zoned;
+    }
+    return admAnMakeDate(+m[1], +m[2], +m[3], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0));
+  }
+
+  // DD/MM/YYYY or MM/DD/YYYY (also - or . separators), optional time.
+  m = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})(?:,?\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([AaPp][Mm])?)?$/);
+  if (m) {
+    var a = +m[1], b = +m[2], day, month;
+    if (a > 12 && b <= 12) { day = a; month = b; }        // DD/MM/YYYY
+    else if (b > 12 && a <= 12) { month = a; day = b; }   // MM/DD/YYYY
+    else { day = a; month = b; }                          // ambiguous: en-IN DD/MM
+    var hour = admAnHour12(m[4] ? +m[4] : 0, m[7]);
+    if (hour === null) return null;
+    return admAnMakeDate(+m[3], month, day, hour, +(m[5] || 0), +(m[6] || 0));
+  }
+
+  // "20 Dec 2026[, 2:30 PM]" / "Dec 20, 2026 2:30 PM"
+  var months = { jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12 };
+  m = s.match(/^(\d{1,2})\s+([A-Za-z]{3,9})\.?\s+(\d{4})(?:,?\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([AaPp][Mm])?)?$/) ||
+      s.match(/^([A-Za-z]{3,9})\.?\s+(\d{1,2}),?\s+(\d{4})(?:,?\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([AaPp][Mm])?)?$/);
+  if (m) {
+    var firstIsDay = /^\d/.test(m[1]);
+    var mon = months[(firstIsDay ? m[2] : m[1]).slice(0, 3).toLowerCase()];
+    if (!mon) return null;
+    var h2 = admAnHour12(m[4] ? +m[4] : 0, m[7]);
+    if (h2 === null) return null;
+    return admAnMakeDate(+m[3], mon, +(firstIsDay ? m[1] : m[2]), h2, +(m[5] || 0), +(m[6] || 0));
+  }
+
+  return null; // unknown shape: undated, not an error
+}
+
+function admAnHour12(hour, ampm) {
+  if (!ampm) return hour >= 0 && hour <= 23 ? hour : null;
+  if (hour < 1 || hour > 12) return null;
+  var pm = ampm.toLowerCase() === "pm";
+  if (pm && hour !== 12) return hour + 12;
+  if (!pm && hour === 12) return 0;
+  return hour;
+}
+
+/* Build a local Date, rejecting overflow like 31/02 instead of rolling over. */
+function admAnMakeDate(year, month, day, hour, minute, second) {
+  if (month < 1 || month > 12 || day < 1 || day > 31 ||
+      hour < 0 || hour > 23 || minute < 0 || minute > 59 ||
+      second < 0 || second > 59) return null;
+  var d = new Date(year, month - 1, day, hour, minute, second);
+  if (d.getFullYear() !== year || d.getMonth() !== month - 1 || d.getDate() !== day) {
+    return null;
+  }
+  return d;
+}
+
+/* Normalise a cloud (timestamp) or local (date) row into one shape. */
+function admAnNormalizeAttempt(raw) {
+  raw = raw || {};
+  var score = Number(raw.score);
+  var total = Number(raw.total);
+  if (!isFinite(score)) score = 0;
+  if (!isFinite(total) || total < 0) total = 0;
+  var dateRaw = raw.timestamp != null && raw.timestamp !== "" ? raw.timestamp : raw.date;
+  return {
+    name: admAnNormText(raw.name) || "—",
+    section: admAnNormText(raw.section),
+    chapter: admAnNormText(raw.chapter),
+    grade: raw.grade != null ? String(raw.grade) : "",
+    dateRaw: dateRaw == null ? "" : String(dateRaw),
+    date: admAnParseDate(dateRaw),
+    score: score,
+    total: total,
+    pct: total > 0 ? (score / total) * 100 : null,
+    badges: admAnNormText(raw.badges)
+  };
+}
+
+function admAnNormalizeAttempts(rows) {
+  return (Array.isArray(rows) ? rows : []).map(admAnNormalizeAttempt);
+}
+
+function admAnStartOfDay(d) {
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+}
+
+/*
+ * filter: { type: "all" | "today" | "last7" | "date", date: "YYYY-MM-DD" }
+ * `now` is injectable for tests. Undated attempts match only "all".
+ */
+function admAnFilterByDate(attempts, filter, now) {
+  var list = Array.isArray(attempts) ? attempts : [];
+  filter = filter || { type: "all" };
+  if (filter.type === "all" || !filter.type) return list.slice();
+  var ref = now instanceof Date && !isNaN(now.getTime()) ? now : new Date();
+  var from, to; // [from, to) local calendar range
+  if (filter.type === "today") {
+    from = admAnStartOfDay(ref);
+    to = new Date(from.getFullYear(), from.getMonth(), from.getDate() + 1);
+  } else if (filter.type === "last7") {
+    var today = admAnStartOfDay(ref);
+    from = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 6);
+    to = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+  } else if (filter.type === "date") {
+    var picked = admAnParseDate(filter.date); // "YYYY-MM-DD" from <input type=date>
+    if (!picked) return [];
+    from = admAnStartOfDay(picked);
+    to = new Date(from.getFullYear(), from.getMonth(), from.getDate() + 1);
+  } else {
+    return list.slice();
+  }
+  return list.filter(function (a) {
+    return a.date && a.date >= from && a.date < to;
+  });
+}
+
+/* Distinct participants + attempt count for a (filtered) attempt list. */
+function admAnParticipants(attempts) {
+  var seen = {};
+  var count = 0;
+  (attempts || []).forEach(function (a) {
+    var key = admAnStudentKey(a.name, a.section);
+    if (!seen[key]) { seen[key] = true; count++; }
+  });
+  return { participants: count, attempts: (attempts || []).length };
+}
+
+/*
+ * Group normalised attempts by student (name+section).
+ * -> [{ key, name, section, attempts:[...newest first], attemptCount,
+ *       avgPct (null if no scored attempt), totalScore, totalMarks,
+ *       lastActive (Date|null),
+ *       chapters: [{chapter, attempts, avgPct, lastActive}] most-tried first }]
+ * Sorted by lastActive desc (undated last), then name A-Z.
+ */
+function admAnGroupStudents(attempts) {
+  var byKey = {};
+  var order = [];
+  (attempts || []).forEach(function (a) {
+    var key = admAnStudentKey(a.name, a.section);
+    if (!byKey[key]) {
+      byKey[key] = { key: key, name: a.name, section: a.section, attempts: [] };
+      order.push(key);
+    }
+    byKey[key].attempts.push(a);
+  });
+
+  var students = order.map(function (key) {
+    var s = byKey[key];
+    s.attempts.sort(function (x, y) {
+      var tx = x.date ? x.date.getTime() : -Infinity;
+      var ty = y.date ? y.date.getTime() : -Infinity;
+      return ty - tx;
+    });
+    var pctSum = 0, pctCount = 0, totalScore = 0, totalMarks = 0, lastActive = null;
+    var chapterMap = {};
+    s.attempts.forEach(function (a) {
+      if (a.pct !== null) { pctSum += a.pct; pctCount++; }
+      totalScore += a.score;
+      totalMarks += a.total;
+      if (a.date && (!lastActive || a.date > lastActive)) lastActive = a.date;
+      var chName = a.chapter || "—";
+      if (!chapterMap[chName]) {
+        chapterMap[chName] = { chapter: chName, attempts: 0, pctSum: 0, pctCount: 0, lastActive: null };
+      }
+      var ch = chapterMap[chName];
+      ch.attempts++;
+      if (a.pct !== null) { ch.pctSum += a.pct; ch.pctCount++; }
+      if (a.date && (!ch.lastActive || a.date > ch.lastActive)) ch.lastActive = a.date;
+    });
+    var chapters = Object.keys(chapterMap).map(function (name) {
+      var ch = chapterMap[name];
+      return {
+        chapter: ch.chapter,
+        attempts: ch.attempts,
+        avgPct: ch.pctCount ? ch.pctSum / ch.pctCount : null,
+        lastActive: ch.lastActive
+      };
+    }).sort(function (x, y) {
+      return y.attempts - x.attempts || x.chapter.localeCompare(y.chapter);
+    });
+    return {
+      key: s.key,
+      name: s.name,
+      section: s.section,
+      attempts: s.attempts,
+      attemptCount: s.attempts.length,
+      avgPct: pctCount ? pctSum / pctCount : null,
+      totalScore: totalScore,
+      totalMarks: totalMarks,
+      lastActive: lastActive,
+      chapters: chapters
+    };
+  });
+
+  students.sort(function (x, y) {
+    var tx = x.lastActive ? x.lastActive.getTime() : -Infinity;
+    var ty = y.lastActive ? y.lastActive.getTime() : -Infinity;
+    return ty - tx || x.name.localeCompare(y.name);
+  });
+  return students;
+}
+
+/* Case-insensitive substring search over name, section and chapter names. */
+function admAnSearchStudents(students, query) {
+  var q = admAnNormText(query).toLowerCase();
+  if (!q) return (students || []).slice();
+  return (students || []).filter(function (s) {
+    if (s.name.toLowerCase().indexOf(q) !== -1) return true;
+    if ((s.section || "").toLowerCase().indexOf(q) !== -1) return true;
+    return s.chapters.some(function (ch) {
+      return ch.chapter.toLowerCase().indexOf(q) !== -1;
+    });
+  });
+}
+
+/*
+ * Top N students (input already restricted to the current grade tab):
+ * average % desc, min attempts (default 3), tie-break more attempts,
+ * then higher total score, then name A-Z. Adds rank + medal.
+ */
+function admAnTopStudents(students, limit, minAttempts) {
+  var n = limit == null ? 5 : limit;
+  var min = minAttempts == null ? 3 : minAttempts;
+  var medals = ["🥇", "🥈", "🥉"];
+  return (students || [])
+    .filter(function (s) { return s.attemptCount >= min && s.avgPct !== null; })
+    .slice()
+    .sort(function (x, y) {
+      return (y.avgPct - x.avgPct) ||
+             (y.attemptCount - x.attemptCount) ||
+             (y.totalScore - x.totalScore) ||
+             x.name.localeCompare(y.name);
+    })
+    .slice(0, n)
+    .map(function (s, i) {
+      var copy = {};
+      Object.keys(s).forEach(function (k) { copy[k] = s[k]; });
+      copy.rank = i + 1;
+      copy.medal = medals[i] || ("#" + (i + 1));
+      return copy;
+    });
+}
+
+/* Convenience: rows -> date-filtered -> grouped -> searched / top-5. */
+function admAnAnalyse(rows, filter, query, now) {
+  var all = admAnNormalizeAttempts(rows);
+  var dated = admAnFilterByDate(all, filter, now);
+  var grouped = admAnGroupStudents(dated);
+  return {
+    attempts: dated,
+    summary: admAnParticipants(dated),
+    students: admAnSearchStudents(grouped, query),
+    top: admAnTopStudents(grouped, 5, 3)
+  };
+}
+
+function admAnFormatDate(d) {
+  if (!d) return "—";
+  return d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) +
+    ", " + d.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+}
+
+function admAnFormatPct(pct) {
+  return pct === null || pct === undefined ? "—" : Math.round(pct) + "%";
+}
+
+/* ============================ browser / render ============================ */
+
+var admAnState = {
+  quick: "all",        // "all" | "today" | "last7" (ignored when date picked)
+  date: "",            // "YYYY-MM-DD" from #admAnDate, "" = none
+  query: "",
+  view: "students",    // "students" | "raw"
+  expanded: {},        // student key -> true
+  grade: null          // last grade tab seen; resets expansion on tab change
+};
+
+/* Current grade tab's rows, from the same source renderAdminGradeTable uses. */
+function admAnCurrentRows() {
+  if (typeof cloudScoresCache !== "undefined" && cloudScoresCache !== null &&
+      typeof adminActiveGrade !== "undefined") {
+    return cloudScoresCache.filter(function (item) {
+      return String(item.grade) === String(adminActiveGrade);
+    });
+  }
+  if (typeof getGradeRankings === "function" && typeof adminActiveGrade !== "undefined") {
+    return getGradeRankings(adminActiveGrade) || [];
+  }
+  return [];
+}
+
+function admAnCurrentFilter() {
+  if (admAnState.date) return { type: "date", date: admAnState.date };
+  return { type: admAnState.quick };
+}
+
+function admAnFilterLabel() {
+  if (admAnState.date) {
+    var d = admAnParseDate(admAnState.date);
+    return d ? "on " + d.toLocaleDateString("en-IN",
+      { day: "2-digit", month: "short", year: "numeric" }) : "";
+  }
+  if (admAnState.quick === "today") return "today";
+  if (admAnState.quick === "last7") return "in the last 7 days";
+  return "all time";
+}
+
+function admAnOnSearch(value) {
+  admAnState.query = value || "";
+  admAnRender();
+}
+
+function admAnOnDate(value) {
+  admAnState.date = value || "";
+  admAnRender();
+}
+
+function admAnSetQuick(quick) {
+  admAnState.quick = quick;
+  admAnState.date = "";
+  var dateInput = document.getElementById("admAnDate");
+  if (dateInput) dateInput.value = "";
+  admAnRender();
+}
+
+function admAnSetView(view) {
+  admAnState.view = view === "raw" ? "raw" : "students";
+  admAnRender();
+}
+
+function admAnToggleStudent(encodedKey) {
+  var key;
+  try { key = decodeURIComponent(encodedKey); } catch (e) { key = encodedKey; }
+  if (admAnState.expanded[key]) delete admAnState.expanded[key];
+  else admAnState.expanded[key] = true;
+  admAnRender();
+}
+
+function admAnMarkActive(id, active) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.style.fontWeight = active ? "800" : "";
+  el.style.outline = active ? "2px solid #1d4ed8" : "";
+  el.setAttribute("aria-pressed", active ? "true" : "false");
+}
+
+function admAnLeaderboardHtml(top) {
+  var title = "<h4 style=\"margin:0 0 0.5rem;font-size:0.95rem;color:#1e3a5f;\">" +
+    "🏆 Top 5 — average % (min. 3 attempts)</h4>";
+  if (!top.length) {
+    return title + "<p style=\"font-size:0.84rem;color:#94a3b8;margin:0;\">" +
+      "No student has 3+ attempts in this period yet.</p>";
+  }
+  var rows = top.map(function (s) {
+    return "<div style=\"display:flex;gap:0.6rem;align-items:baseline;padding:0.35rem 0;" +
+      "border-bottom:1px solid #e2e8f0;font-size:0.88rem;\">" +
+      "<span style=\"min-width:2rem;\">" + admAnEscapeHtml(s.medal) + "</span>" +
+      "<strong style=\"flex:1;\">" + admAnEscapeHtml(s.name) +
+        (s.section ? " <span style=\"color:#64748b;font-weight:400;\">(" +
+          admAnEscapeHtml(s.section) + ")</span>" : "") + "</strong>" +
+      "<span style=\"color:#475569;\">" + s.attemptCount + " attempts</span>" +
+      "<strong style=\"color:#138808;min-width:3.2rem;text-align:right;\">" +
+        admAnFormatPct(s.avgPct) + "</strong></div>";
+  }).join("");
+  return title + rows;
+}
+
+function admAnStudentCardHtml(s) {
+  var expanded = !!admAnState.expanded[s.key];
+  var chapters = s.chapters.map(function (ch) {
+    return "<span style=\"display:inline-block;background:#eef2ff;color:#334155;" +
+      "border-radius:999px;padding:0.12rem 0.55rem;font-size:0.74rem;margin:0 0.3rem 0.3rem 0;\">" +
+      admAnEscapeHtml(ch.chapter) + " ×" + ch.attempts +
+      " · " + admAnFormatPct(ch.avgPct) + "</span>";
+  }).join("");
+
+  var attemptsHtml = "";
+  if (expanded) {
+    attemptsHtml = "<div style=\"margin-top:0.55rem;border-top:1px dashed #cbd5e1;padding-top:0.45rem;\">" +
+      s.attempts.map(function (a) {
+        return "<div style=\"display:flex;flex-wrap:wrap;gap:0.5rem;font-size:0.82rem;" +
+          "padding:0.25rem 0;color:#334155;\">" +
+          "<span style=\"flex:1 1 140px;\">" + admAnEscapeHtml(a.chapter || "—") + "</span>" +
+          "<span>" + admAnEscapeHtml(a.date ? admAnFormatDate(a.date) : (a.dateRaw || "—")) + "</span>" +
+          (a.badges ? "<span>" + admAnEscapeHtml(a.badges) + "</span>" : "") +
+          "<strong style=\"min-width:5.5rem;text-align:right;color:" +
+            (a.pct !== null && a.pct >= 50 ? "#138808" : "#dc2626") + ";\">" +
+            a.score + "/" + a.total + " (" + admAnFormatPct(a.pct) + ")</strong></div>";
+      }).join("") + "</div>";
+  }
+
+  return "<div style=\"border:1px solid #e2e8f0;border-radius:10px;padding:0.7rem 0.85rem;" +
+    "margin-bottom:0.6rem;background:#fff;\">" +
+    "<div style=\"display:flex;flex-wrap:wrap;gap:0.5rem;align-items:baseline;\">" +
+      "<strong style=\"font-size:0.95rem;\">" + admAnEscapeHtml(s.name) + "</strong>" +
+      (s.section ? "<span style=\"color:#64748b;font-size:0.82rem;\">" +
+        admAnEscapeHtml(s.section) + "</span>" : "") +
+      "<span style=\"margin-left:auto;font-size:0.84rem;color:#475569;\">" +
+        s.attemptCount + (s.attemptCount === 1 ? " attempt" : " attempts") +
+        " · avg <strong style=\"color:#138808;\">" + admAnFormatPct(s.avgPct) + "</strong>" +
+        " · last " + admAnEscapeHtml(admAnFormatDate(s.lastActive)) + "</span>" +
+      "<button type=\"button\" class=\"btn-secondary\" aria-expanded=\"" + expanded + "\" " +
+        "style=\"padding:0.3rem 0.7rem;font-size:0.8rem;\" " +
+        // encodeURIComponent leaves ' alone; encode it too so the key can
+        // never break out of the single-quoted onclick argument.
+        "onclick=\"admAnToggleStudent('" +
+          encodeURIComponent(s.key).replace(/'/g, "%27") + "')\">" +
+        (expanded ? "Hide attempts ▴" : "Attempts ▾") + "</button>" +
+    "</div>" +
+    (chapters ? "<div style=\"margin-top:0.45rem;\">" + chapters + "</div>" : "") +
+    attemptsHtml +
+  "</div>";
+}
+
+function admAnRender() {
+  if (typeof document === "undefined") return;
+  var panel = document.getElementById("admAnPanel");
+  if (!panel) return; // HTML not inserted (yet): stay silent, raw table unaffected
+
+  var grade = typeof adminActiveGrade !== "undefined" ? String(adminActiveGrade) : "";
+  if (admAnState.grade !== grade) {
+    admAnState.grade = grade;
+    admAnState.expanded = {};
+  }
+
+  var result = admAnAnalyse(admAnCurrentRows(), admAnCurrentFilter(), admAnState.query);
+
+  var summary = document.getElementById("admAnSummary");
+  if (summary) {
+    summary.textContent =
+      result.summary.participants + (result.summary.participants === 1 ? " participant" : " participants") +
+      " · " + result.summary.attempts + (result.summary.attempts === 1 ? " attempt" : " attempts") +
+      " " + admAnFilterLabel() +
+      (admAnState.query ? " · " + result.students.length + " matching search" : "");
+  }
+
+  var leaderboard = document.getElementById("admAnLeaderboard");
+  if (leaderboard) leaderboard.innerHTML = admAnLeaderboardHtml(result.top);
+
+  var students = document.getElementById("admAnStudents");
+  if (students) {
+    students.innerHTML = result.students.length
+      ? result.students.map(admAnStudentCardHtml).join("")
+      : "<p style=\"font-size:0.86rem;color:#94a3b8;\">No students match this filter.</p>";
+  }
+
+  // View toggle: students panel vs the untouched raw table below it.
+  var studentsView = document.getElementById("admAnStudentsView");
+  var tbody = document.getElementById("adminGradeTableBody");
+  var rawTable = tbody && tbody.closest ? tbody.closest("table") : null;
+  if (studentsView) studentsView.style.display = admAnState.view === "students" ? "" : "none";
+  if (rawTable) rawTable.style.display = admAnState.view === "raw" ? "" : "none";
+
+  admAnMarkActive("admAnQuickAll", !admAnState.date && admAnState.quick === "all");
+  admAnMarkActive("admAnQuickToday", !admAnState.date && admAnState.quick === "today");
+  admAnMarkActive("admAnQuickWeek", !admAnState.date && admAnState.quick === "last7");
+  admAnMarkActive("admAnViewStudents", admAnState.view === "students");
+  admAnMarkActive("admAnViewRaw", admAnState.view === "raw");
+}
+
+/* Node export for tests; harmless in the browser. */
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = {
+    admAnEscapeHtml: admAnEscapeHtml,
+    admAnStudentKey: admAnStudentKey,
+    admAnParseDate: admAnParseDate,
+    admAnNormalizeAttempt: admAnNormalizeAttempt,
+    admAnNormalizeAttempts: admAnNormalizeAttempts,
+    admAnFilterByDate: admAnFilterByDate,
+    admAnParticipants: admAnParticipants,
+    admAnGroupStudents: admAnGroupStudents,
+    admAnSearchStudents: admAnSearchStudents,
+    admAnTopStudents: admAnTopStudents,
+    admAnAnalyse: admAnAnalyse,
+    admAnLeaderboardHtml: admAnLeaderboardHtml,
+    admAnStudentCardHtml: admAnStudentCardHtml
+  };
+}
+
     async function fetchExternalUsers() {
       const tbody = document.getElementById("adminExternalTableBody");
-      tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: #1d4ed8; padding: 1.5rem; font-weight: 600;">⏳ Loading registered external students...</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: #1d4ed8; padding: 1.5rem; font-weight: 600;"><span class="dp-spinner" aria-hidden="true"></span> Loading registered external students…</td></tr>`;
       try {
         externalUsersCache = await window.firebaseListExternalUsers();
         adminEntitlementsCache = {};
@@ -5261,7 +5893,7 @@
 
     async function fetchSchoolRoster() {
       const tbody = document.getElementById("adminRosterTableBody");
-      tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #c2410c; padding: 1.5rem; font-weight: 600;">⏳ Loading school PIN roster...</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #c2410c; padding: 1.5rem; font-weight: 600;"><span class="dp-spinner" aria-hidden="true"></span> Loading school PIN roster…</td></tr>`;
       try {
         schoolRosterCache = await window.firebaseListSchoolRoster();
         schoolRosterCache.sort((a, b) => (a.grade - b.grade) || String(a.section).localeCompare(String(b.section)) || String(a.name).localeCompare(String(b.name)));
@@ -5641,5 +6273,7 @@
     // guard inside makes double-calls harmless.
     if (typeof restorePersistentSession === "function") restorePersistentSession();
   </script>
+  <script src="polish.js?v=20261220-polish1" defer></script>
+  <script src="pwa-register.js?v=20261220-polish1" defer></script>
 </body>
 </html>

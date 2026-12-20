@@ -1,0 +1,24 @@
+{
+  "background_color": "#02081c",
+  "categories": [
+    "education"
+  ],
+  "description": "Maths practice for Classes 5-10 and competitive exams: chapter-wise tests, instant scores and explanations.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "any",
+      "src": "icon.svg",
+      "type": "image/svg+xml"
+    }
+  ],
+  "id": "./",
+  "lang": "en",
+  "name": "DP MATH WORLD",
+  "orientation": "portrait-primary",
+  "scope": "./",
+  "short_name": "DP MATH",
+  "start_url": "./",
+  "theme_color": "#02081c"
+}
