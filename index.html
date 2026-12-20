@@ -11,7 +11,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dp-math-quiz.github.io/dp-math-world/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FF9933'/%3E%3Cstop offset='50%25' stop-color='%231e3a8a'/%3E%3Cstop offset='100%25' stop-color='%23138808'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial, sans-serif' font-size='42' font-weight='bold'%3E%CE%A3%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261220-nav" />
+  <link rel="stylesheet" href="style.css?v=20261220-chapters" />
   <style>
     :root {
       --india-saffron: #FF9933;
@@ -1783,6 +1783,7 @@
           <button class="grade-tab-btn" style="color: #138808;" onclick="setAdminActiveGrade('GK')">🌿 Monthly GK</button>
           <button class="grade-tab-btn" style="color: #1d4ed8;" onclick="setAdminActiveGrade('EXTERNAL')">🌐 External Users</button>
           <button class="grade-tab-btn" style="color: #c2410c;" onclick="setAdminActiveGrade('ROSTER')">🏫 School PINs</button>
+          <button class="grade-tab-btn" style="color: #15803d;" onclick="setAdminActiveGrade('CHAPTERS')">🎛️ Chapter Controls</button>
         </div>
 
         <!-- SUB-PANEL 1: Score Logs Table -->
@@ -1874,6 +1875,23 @@
           </div>
         </div>
 
+        <!-- SUB-PANEL 4: Chapter Controls (school students only) -->
+        <div id="adminChapterSection" style="display: none;">
+          <p style="font-size:0.86rem; color:#475569; margin-bottom:0.6rem;">
+            Control which chapters <strong>school PIN students</strong> can open. External/member users are not affected.
+            <strong>Exam Mode:</strong> disable all, then enable + highlight only the 1–2 unit-test chapters, then Save.
+            Highlighted chapters show as ⭐ Exam Focus; disabled chapters stay visible but locked.
+          </p>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.85rem;">
+            <button type="button" class="mini-action-btn" onclick="chapterControlsSetAll(true)">Enable All</button>
+            <button type="button" class="mini-action-btn" onclick="chapterControlsSetAll(false)">Disable All</button>
+            <button type="button" class="mini-action-btn" onclick="fetchChapterControls()">🔄 Reload</button>
+            <button type="button" class="btn-saffron-primary" id="chapterControlsSaveBtn" style="padding:0.52rem 1rem !important; font-size:0.82rem !important; width:auto;" onclick="saveChapterControls()">💾 Save Chapter Controls</button>
+          </div>
+          <p id="chapterControlsStatus" style="display:none; font-size:0.86rem; margin-bottom:0.85rem;"></p>
+          <div id="adminChapterControlsList"></div>
+        </div>
+
       </section>
     </div>
     </div><!-- /portalView -->
@@ -1919,8 +1937,8 @@
   </footer>
 
   <!-- Existing Configuration & Question Banks -->
-  <script src="config.js?v=20261220-nav"></script>
-  <script src="questions.js?v=20261220-nav"></script>
+  <script src="config.js?v=20261220-chapters"></script>
+  <script src="questions.js?v=20261220-chapters"></script>
 
   <!-- Firebase SDK Module (Firestore + Google Auth + Unique Mobile Lock) -->
   <script type="module">
@@ -1965,6 +1983,22 @@
       const snap = await getDoc(doc(db, "students", String(pin).trim()));
       if (!snap.exists()) return null;
       return { pin: String(pin).trim(), ...snap.data() };
+    };
+
+    // 1b. Chapter access settings (Admin Chapter Controls).
+    // Public get of this single doc: school PIN students are
+    // unauthenticated and must read which chapters are enabled /
+    // highlighted. Missing doc = all enabled (fail-open in UI).
+    window.firebaseGetChapterAccess = async function () {
+      const snap = await getDoc(doc(db, "app_settings", "chapter_access"));
+      return snap.exists() ? snap.data() : null;
+    };
+    window.firebaseSaveChapterAccess = async function (payload) {
+      await setDoc(doc(db, "app_settings", "chapter_access"), {
+        schoolEnabled: payload.schoolEnabled || {},
+        schoolHighlight: payload.schoolHighlight || {},
+        updatedAt: serverTimestamp()
+      });
     };
 
     // 2. Save Score to Firestore
@@ -3458,21 +3492,157 @@
       }
     }
 
+    // --- Admin Chapter Controls (school students only) ---
+    // Settings live in Firestore app_settings/chapter_access:
+    // { schoolEnabled: {"7:1": bool}, schoolHighlight: {"7:201": bool} }
+    // Missing doc/keys or any read error = ALL enabled, none
+    // highlighted (fail-open, so nothing breaks before the updated
+    // rules are published or the doc is first saved).
+    let chapterAccessSettings = { schoolEnabled: {}, schoolHighlight: {} };
+    let chapterAccessLoaded = false;
+    let chapterAccessLoading = false;
+
+    function chapterAccessKey(grade, chapterId) { return grade + ":" + chapterId; }
+    function isSchoolPinStudent() {
+      return !!(activeStudent && activeStudent.studentType !== "EXTERNAL");
+    }
+    function isChapterEnabledForSchool(grade, chapterId) {
+      return chapterAccessSettings.schoolEnabled[chapterAccessKey(grade, chapterId)] !== false;
+    }
+    function isChapterHighlightedForSchool(grade, chapterId) {
+      return chapterAccessSettings.schoolHighlight[chapterAccessKey(grade, chapterId)] === true;
+    }
+    async function ensureChapterAccessLoaded(force) {
+      if (chapterAccessLoading || (chapterAccessLoaded && !force)) return;
+      chapterAccessLoading = true;
+      try {
+        if (typeof window.firebaseGetChapterAccess === "function") {
+          const data = await window.firebaseGetChapterAccess();
+          if (data) {
+            chapterAccessSettings = {
+              schoolEnabled: (data.schoolEnabled && typeof data.schoolEnabled === "object") ? data.schoolEnabled : {},
+              schoolHighlight: (data.schoolHighlight && typeof data.schoolHighlight === "object") ? data.schoolHighlight : {}
+            };
+          }
+        }
+      } catch (err) {
+        console.warn("Chapter access settings load failed; all chapters enabled.", err);
+        chapterAccessSettings = { schoolEnabled: {}, schoolHighlight: {} };
+      } finally {
+        chapterAccessLoading = false;
+        chapterAccessLoaded = true;
+      }
+    }
+    function allControllableChapterGroups() {
+      const groups = [];
+      if (typeof GRADE_7_CHAPTERS !== "undefined") groups.push({ grade: 7, title: "📘 Grade 7 — Ganita Prakash Part 1", chapters: GRADE_7_CHAPTERS });
+      if (typeof GRADE_7_PART2_CHAPTERS !== "undefined") groups.push({ grade: 7, title: "📗 Grade 7 — Ganita Prakash Part 2", chapters: GRADE_7_PART2_CHAPTERS });
+      if (typeof GRADE_8_CHAPTERS !== "undefined") groups.push({ grade: 8, title: "📙 Grade 8", chapters: GRADE_8_CHAPTERS });
+      return groups;
+    }
+    async function fetchChapterControls() {
+      const status = document.getElementById("chapterControlsStatus");
+      status.style.display = "block"; status.style.color = "#475569";
+      status.textContent = "⏳ Loading chapter controls...";
+      await ensureChapterAccessLoaded(true);
+      renderChapterControls();
+      status.textContent = "Loaded. Tick Enabled / Highlight, then Save.";
+    }
+    function renderChapterControls() {
+      const wrap = document.getElementById("adminChapterControlsList");
+      if (!wrap) return;
+      wrap.innerHTML = "";
+      allControllableChapterGroups().forEach((group) => {
+        const heading = document.createElement("div");
+        heading.textContent = group.title;
+        heading.style.cssText = "font-weight:800; color:#0a194e; margin:1rem 0 0.5rem;";
+        wrap.appendChild(heading);
+        group.chapters.forEach((ch) => {
+          const key = chapterAccessKey(group.grade, ch.id);
+          const row = document.createElement("div");
+          row.style.cssText = "display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap; padding:0.65rem 0.9rem; border:1px solid #e2e8f0; border-radius:10px; margin-bottom:0.5rem; background:#fff;";
+          row.innerHTML = `
+            <div style="font-weight:600; color:#0a194e; font-size:0.92rem;">${ch.name}</div>
+            <div style="display:flex; gap:1rem; font-size:0.85rem;">
+              <label style="cursor:pointer;"><input type="checkbox" data-chapter-enabled="${key}" ${isChapterEnabledForSchool(group.grade, ch.id) ? "checked" : ""} onchange="onChapterControlToggle('${key}','enabled',this.checked)"> Enabled for School Students</label>
+              <label style="cursor:pointer;"><input type="checkbox" data-chapter-highlight="${key}" ${isChapterHighlightedForSchool(group.grade, ch.id) ? "checked" : ""} onchange="onChapterControlToggle('${key}','highlight',this.checked)"> ⭐ Highlight (Exam Focus)</label>
+            </div>`;
+          wrap.appendChild(row);
+        });
+      });
+    }
+    function onChapterControlToggle(key, kind, checked) {
+      if (kind === "enabled") {
+        chapterAccessSettings.schoolEnabled[key] = !!checked;
+        if (!checked) chapterAccessSettings.schoolHighlight[key] = false;
+      } else {
+        chapterAccessSettings.schoolHighlight[key] = !!checked;
+        if (checked) chapterAccessSettings.schoolEnabled[key] = true; // highlight auto-enables
+      }
+      renderChapterControls();
+    }
+    function chapterControlsSetAll(enabled) {
+      allControllableChapterGroups().forEach((group) => {
+        group.chapters.forEach((ch) => {
+          const key = chapterAccessKey(group.grade, ch.id);
+          chapterAccessSettings.schoolEnabled[key] = !!enabled;
+          if (!enabled) chapterAccessSettings.schoolHighlight[key] = false;
+        });
+      });
+      renderChapterControls();
+    }
+    async function saveChapterControls() {
+      const status = document.getElementById("chapterControlsStatus");
+      const btn = document.getElementById("chapterControlsSaveBtn");
+      status.style.display = "block";
+      if (typeof window.firebaseSaveChapterAccess !== "function") {
+        status.style.color = "#b91c1c";
+        status.textContent = "⚠️ Firebase not ready yet. Wait a few seconds and try again.";
+        return;
+      }
+      btn.disabled = true;
+      status.style.color = "#475569";
+      status.textContent = "⏳ Saving...";
+      try {
+        await window.firebaseSaveChapterAccess({
+          schoolEnabled: chapterAccessSettings.schoolEnabled,
+          schoolHighlight: chapterAccessSettings.schoolHighlight
+        });
+        status.style.color = "#15803d";
+        status.textContent = "✅ Saved. School students will see the updated chapters on next login/refresh.";
+      } catch (err) {
+        console.error("Chapter controls save error:", err);
+        status.style.color = "#b91c1c";
+        status.textContent = (err && err.code === "permission-denied")
+          ? "⚠️ Save denied. Publish the updated firestore.rules in Firebase console first, then save again."
+          : "⚠️ Could not save. Check internet and try again.";
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
     function renderChaptersList() {
       const container = document.getElementById("chaptersContainer");
       if (!container) return;
       container.innerHTML = "";
 
+      if (!chapterAccessLoaded && !chapterAccessLoading) {
+        ensureChapterAccessLoaded().then(() => {
+          const card = document.getElementById("chapterSelectionCard");
+          if (card && card.style.display !== "none" && activeStudent) renderChaptersList();
+        });
+      }
+      const schoolControlsApply = isSchoolPinStudent();
       let groups = [];
       if (activeStudent && String(activeStudent.grade) === "8" && typeof GRADE_8_CHAPTERS !== "undefined") {
-        groups = [{ title: null, chapters: GRADE_8_CHAPTERS }];
+        groups = [{ title: null, grade: 8, chapters: GRADE_8_CHAPTERS }];
       } else if (typeof GRADE_7_CHAPTERS !== "undefined") {
         groups = [
-          { title: "📘 Ganita Prakash Part 1", chapters: GRADE_7_CHAPTERS },
-          { title: "📗 Ganita Prakash Part 2", chapters: (typeof GRADE_7_PART2_CHAPTERS !== "undefined" ? GRADE_7_PART2_CHAPTERS : []) }
+          { title: "📘 Ganita Prakash Part 1", grade: 7, chapters: GRADE_7_CHAPTERS },
+          { title: "📗 Ganita Prakash Part 2", grade: 7, chapters: (typeof GRADE_7_PART2_CHAPTERS !== "undefined" ? GRADE_7_PART2_CHAPTERS : []) }
         ];
       } else {
-        groups = [{ title: null, chapters: [
+        groups = [{ title: null, grade: 7, chapters: [
           { id: 2, name: "Chapter 2: Arithmetic Expressions", active: true, totalInBank: 150, testCount: 20 }
         ] }];
       }
@@ -3485,33 +3655,37 @@
           container.appendChild(heading);
         }
         group.chapters.forEach((ch) => {
+        const lockedByTeacher = schoolControlsApply && ch.active && !isChapterEnabledForSchool(group.grade, ch.id);
+        const examFocus = schoolControlsApply && ch.active && !lockedByTeacher && isChapterHighlightedForSchool(group.grade, ch.id);
+        const openable = ch.active && !lockedByTeacher;
         const card = document.createElement("div");
-        card.className = `chapter-card ${ch.active ? 'active-chapter' : 'disabled-chapter'}`;
+        card.className = `chapter-card ${openable ? 'active-chapter' : 'disabled-chapter'}${examFocus ? ' exam-focus-chapter' : ''}${lockedByTeacher ? ' locked-chapter' : ''}`;
         card.style.display = "flex";
         card.style.justifyContent = "space-between";
         card.style.alignItems = "center";
         card.style.padding = "1rem 1.2rem";
-        card.style.border = ch.active ? "1.5px solid #fdba74" : "1.5px solid #e2e8f0";
+        card.style.border = examFocus ? "2.5px solid #16a34a" : lockedByTeacher ? "1.5px solid #fecaca" : ch.active ? "1.5px solid #fdba74" : "1.5px solid #e2e8f0";
         card.style.borderRadius = "10px";
         card.style.marginBottom = "0.75rem";
-        card.style.background = ch.active ? "#fff7ed" : "#f8fafc";
-        card.style.cursor = ch.active ? "pointer" : "not-allowed";
+        card.style.background = examFocus ? "linear-gradient(135deg,#dcfce7,#fef9c3)" : lockedByTeacher ? "#fef2f2" : ch.active ? "#fff7ed" : "#f8fafc";
+        card.style.cursor = openable ? "pointer" : "not-allowed";
+        card.style.opacity = lockedByTeacher ? "0.75" : "1";
 
         card.innerHTML = `
           <div>
-            <div style="font-weight: 700; color: #0a194e; font-size: 1rem;">${ch.name}</div>
+            <div style="font-weight: 700; color: #0a194e; font-size: 1rem;">${examFocus ? '⭐ ' : ''}${ch.name}</div>
             <div style="font-size: 0.8rem; color: #64748b; margin-top: 0.2rem;">
-              ${ch.active ? '20 Randomized Questions (from ' + (ch.totalInBank || 50) + ' MCQ Bank' + ((ch.part === 1 || ch.part === 2) ? ' • Easy / Moderate / Difficult' : '') + ')' : 'Question bank under preparation'}
+              ${lockedByTeacher ? 'Locked by your teacher for now' : ch.active ? '20 Randomized Questions (from ' + (ch.totalInBank || 50) + ' MCQ Bank' + ((ch.part === 1 || ch.part === 2) ? ' • Easy / Moderate / Difficult' : '') + ')' : 'Question bank under preparation'}
             </div>
           </div>
           <div>
-            <span style="font-size: 0.75rem; font-weight: 700; padding: 0.35rem 0.8rem; border-radius: 999px; ${ch.active ? 'background:#dcfce7; color:#138808; border:1px solid #86efac;' : 'background:#f1f5f9; color:#94a3b8; border:1px solid #e2e8f0;'}">
-              ${ch.active ? 'Available ➔' : 'Coming Soon'}
+            <span style="font-size: 0.75rem; font-weight: 700; padding: 0.35rem 0.8rem; border-radius: 999px; white-space: nowrap; ${examFocus ? 'background:#16a34a; color:#ffffff; border:1px solid #15803d;' : lockedByTeacher ? 'background:#fee2e2; color:#b91c1c; border:1px solid #fecaca;' : ch.active ? 'background:#dcfce7; color:#138808; border:1px solid #86efac;' : 'background:#f1f5f9; color:#94a3b8; border:1px solid #e2e8f0;'}">
+              ${examFocus ? '⭐ Exam Focus / Unit Test' : lockedByTeacher ? '🔒 Locked by Teacher' : ch.active ? 'Available ➔' : 'Coming Soon'}
             </span>
           </div>
         `;
 
-        if (ch.active) {
+        if (openable) {
           card.onclick = function() {
             openBriefing(ch);
           };
@@ -4052,7 +4226,7 @@
 
     function setAdminActiveGrade(gradeKey) {
       adminActiveGrade = gradeKey;
-      const keys = [7, 8, 9, 10, 'GK', 'EXTERNAL', 'ROSTER'];
+      const keys = [7, 8, 9, 10, 'GK', 'EXTERNAL', 'ROSTER', 'CHAPTERS'];
       document.querySelectorAll(".grade-tab-btn").forEach((btn, idx) => {
         btn.classList.toggle("active", keys[idx] === gradeKey);
       });
@@ -4060,11 +4234,13 @@
       const logsSec = document.getElementById("adminLogsSection");
       const extSec = document.getElementById("adminExternalSection");
       const rosterSec = document.getElementById("adminRosterSection");
+      const chapterSec = document.getElementById("adminChapterSection");
       const resetBtn = document.getElementById("adminResetTabBtn");
 
       logsSec.style.display = "none";
       extSec.style.display = "none";
       rosterSec.style.display = "none";
+      if (chapterSec) chapterSec.style.display = "none";
       resetBtn.style.display = "none";
 
       if (gradeKey === "EXTERNAL") {
@@ -4073,6 +4249,9 @@
       } else if (gradeKey === "ROSTER") {
         rosterSec.style.display = "block";
         fetchSchoolRoster();
+      } else if (gradeKey === "CHAPTERS") {
+        if (chapterSec) chapterSec.style.display = "block";
+        fetchChapterControls();
       } else {
         logsSec.style.display = "block";
         resetBtn.style.display = "inline-block";
