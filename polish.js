@@ -11,7 +11,7 @@
   /* ---------- Theme (pure) ---------- */
   function resolveTheme(stored, prefersLight) {
     if (stored === 'light' || stored === 'dark') return stored;
-    return prefersLight ? 'light' : 'dark'; // first visit: follow OS; site default is dark navy
+    return 'dark'; // first visit: dark navy brand theme (2026-12-20; OS-light default surprised Dibin and hid Legends/hero contrast)
   }
   function nextTheme(current) { return current === 'light' ? 'dark' : 'light'; }
 

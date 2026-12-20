@@ -36,24 +36,42 @@ img,svg,canvas,video{max-width:100%}
 .container{width:min(100% - 2rem,var(--dp-max));margin-inline:auto}
 
 /* ---- Light theme component overrides (existing class names) ---- */
-html[data-theme="light"] body{background:var(--dp-bg)!important;background-image:none!important;color:var(--dp-text)}
-html[data-theme="light"] #cosmicMathCanvas,
-html[data-theme="light"] #legendsFloatingLayer{display:none!important}
+/* Original cosmic animated background restored in BOTH themes (Dibin,
+   2026-12-20): page background + canvas exactly as before polish.
+   Focus Mode still hides/pauses it during tests (rules below). */
+html[data-theme="light"] body{color:#f8fafc}
+/* Legends stay visible in BOTH themes (Dibin, 2026-12-20): floating orbs on
+   desktop (navy name pills read on light bg too), strip on mobile/tablet. */
 html[data-theme="light"] .portal-header{background:var(--dp-header-bg)!important;color:var(--dp-header-text);box-shadow:0 2px 16px rgba(15,23,42,.08)}
 html[data-theme="light"] .app-card,html[data-theme="light"] .lp-card{
   background:var(--dp-surface)!important;border:1px solid var(--dp-border-soft)!important;box-shadow:var(--dp-shadow)!important;color:var(--dp-on-surface)}
 html[data-theme="light"] .role-tabs{background:#fff!important;border-color:var(--dp-border-soft);box-shadow:var(--dp-shadow)}
-html[data-theme="light"] .lp-hero,html[data-theme="light"] .lp-section{color:var(--dp-text)}
-html[data-theme="light"] .lp-hero h2{color:#0a194e}
-html[data-theme="light"] .lp-hero .lp-sub{color:#9a3412}
-html[data-theme="light"] .lp-lead,html[data-theme="light"] .lp-sub,html[data-theme="light"] .lp-note{color:var(--dp-muted)}
-html[data-theme="light"] .lp-entry{background:#fff;border-color:var(--dp-border-soft)}
-html[data-theme="light"] .lp-entry strong{color:var(--dp-on-surface)}
-html[data-theme="light"] .lp-entry span{color:var(--dp-on-surface-muted)}
-html[data-theme="light"] .lp-btn-ghost{background:#fff;color:var(--dp-header-text);border-color:var(--dp-border)}
-html[data-theme="light"] .lp-exam-chip{background:#fff;color:var(--dp-on-surface);border-color:var(--dp-border)}
-html[data-theme="light"] .portal-footer,html[data-theme="light"] .lp-trust{color:var(--dp-muted)}
-html[data-theme="light"] .legend-chip{background:#fff;color:var(--dp-on-surface);border-color:var(--dp-border-soft)}
+/* Hero is a dark navy panel in BOTH themes — its text stays white/gold.
+   (Bug 2026-12-20: light tokens put navy text on the navy hero = invisible.) */
+.lp-hero{background:linear-gradient(160deg,#0a194e,#02081c)!important;color:#f8fafc}
+.lp-hero h2{color:#ffffff!important}
+.lp-hero .lp-sub{color:#fbbf24!important}
+.lp-hero p.lp-lead{color:#e2e8f0!important}
+.lp-hero .lp-trust{color:#cbd5e1!important}
+.lp-hero .lp-eyebrow{color:#fdba74!important}
+.lp-hero .lp-entry{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28);color:#e2e8f0}
+.lp-hero .lp-entry strong{color:#ffffff}
+.lp-hero .lp-entry span{color:#cbd5e1}
+.lp-hero .lp-btn-ghost{background:rgba(255,255,255,.10);color:#f8fafc;border:1px solid rgba(255,255,255,.45)}
+.lp-hero .lp-exam-strip h3{color:#fbbf24}
+.lp-hero .lp-exam-chip{background:rgba(255,255,255,.09);color:#ffffff;border-color:rgba(255,255,255,.4)}
+.lp-hero .lp-exam-live span{color:#86efac}
+.lp-hero .lp-exam-soon span{color:#fcd34d}
+html[data-theme="light"] .lp-section{color:#f8fafc}
+html[data-theme="light"] .lp-note{color:var(--dp-muted)}
+html[data-theme="light"] .portal-footer{color:var(--dp-muted)}
+/* Legends strip: navy panel + light text in both themes; names never white-on-white */
+#legendsMobileStrip{background:rgba(10,25,78,.94)!important}
+.legends-strip-title{color:#ffedd5!important}
+.legend-chip-name{color:#f8fafc!important}
+/* Discreet Admin link: readable on both page backgrounds */
+#landingAdminLink{color:#cbd5e1!important}
+html[data-theme="light"] #landingAdminLink{color:#cbd5e1!important}
 
 /* ---- Consistent radius / spacing / typography ---- */
 .app-card,.lp-card{border-radius:var(--dp-r-lg)}
@@ -170,5 +188,6 @@ body.focus-mode .dp-spinner{animation:dp-spin .8s linear infinite!important} /* 
   .dp-spinner{animation:dp-spin 1.6s linear infinite!important}
   .dp-skeleton{animation:none}
   #cosmicMathCanvas,#legendsFloatingLayer{display:none!important}
+  body.legends-visible #legendsMobileStrip{display:block!important;max-width:min(720px,94vw)}
 }
 @media (forced-colors:active){.dp-badge,.dp-streak,.dp-theme-toggle{border:1px solid ButtonText}}
