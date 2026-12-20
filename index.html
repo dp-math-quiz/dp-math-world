@@ -11,7 +11,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dp-math-quiz.github.io/dp-math-world/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FF9933'/%3E%3Cstop offset='50%25' stop-color='%231e3a8a'/%3E%3Cstop offset='100%25' stop-color='%23138808'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial, sans-serif' font-size='42' font-weight='bold'%3E%CE%A3%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261220-pricing99" />
+  <link rel="stylesheet" href="style.css?v=20261220-profile" />
   <style>
     :root {
       --india-saffron: #FF9933;
@@ -1634,10 +1634,24 @@
               Student: <strong id="chapterStudentName" style="color: var(--india-saffron-deep);"></strong>
             </p>
           </div>
-          <button class="btn-secondary" onclick="returnToLogin()">Sign Out</button>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;"><button class="btn-secondary" onclick="openProfile()">👤 My Profile</button><button class="btn-secondary" onclick="returnToLogin()">Sign Out</button></div>
         </div>
 
         <div class="chapters-grid" id="chaptersContainer"></div>
+      </section>
+
+
+      <!-- Personal Profile: locked details + score card + performance (private) -->
+      <section id="profileCard" class="app-card" style="display: none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.5rem;">
+          <h3 style="color: var(--india-navy); font-size: 1.35rem; font-weight: 800;">👤 My Profile</h3>
+          <button class="btn-secondary" onclick="closeProfile()">← Back to Chapters</button>
+        </div>
+        <div id="profileDetails"></div>
+        <div id="profileSummary" style="margin-top:1rem;"></div>
+        <div id="profileCharts"></div>
+        <div id="profileWeakTopics"></div>
+        <div id="profileHistory"></div>
       </section>
 
       <!-- STEP 3: Student Briefing Screen -->
@@ -2010,8 +2024,8 @@
   </footer>
 
   <!-- Existing Configuration & Question Banks -->
-  <script src="config.js?v=20261220-pricing99"></script>
-  <script src="questions.js?v=20261220-pricing99"></script>
+  <script src="config.js?v=20261220-profile"></script>
+  <script src="questions.js?v=20261220-profile"></script>
 
   <!-- Firebase SDK Module (Firestore + Google Auth + Unique Mobile Lock) -->
   <script type="module">
@@ -2026,6 +2040,8 @@
       deleteDoc,
       getDocs,
       collection,
+      query,
+      where,
       writeBatch,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
@@ -2074,7 +2090,14 @@
       });
     };
 
-    // 2. Save Score to Firestore
+    // 2. Save Score to Firestore.
+    // Profile extension (2026-12-20): payload may carry uid/subject/
+    // level/topicStats for the personal score card. The CURRENT
+    // published rules pin scores to the exact legacy 13 fields, so
+    // until Dibin publishes the updated rules the extended write is
+    // denied; we then retry with the legacy payload so score saving
+    // never breaks. After rules publish, extended docs save and the
+    // member can read back only their own (uid == auth.uid).
     window.firebaseSaveScore = async function (payload) {
       try {
         await addDoc(collection(db, "scores"), {
@@ -2082,8 +2105,27 @@
           submittedAt: serverTimestamp()
         });
       } catch (err) {
-        console.error("Firebase score save error:", err);
+        const legacy = { ...payload };
+        delete legacy.uid; delete legacy.subject;
+        delete legacy.level; delete legacy.topicStats;
+        try {
+          await addDoc(collection(db, "scores"), {
+            ...legacy,
+            submittedAt: serverTimestamp()
+          });
+        } catch (err2) {
+          console.error("Firebase score save error:", err2);
+        }
       }
+    };
+
+    // 2b. Member's own scores for the personal profile (rules:
+    // read allowed only where uid == auth.uid, or admin).
+    window.firebaseGetMyScores = async function (uid) {
+      const snap = await getDocs(query(collection(db, "scores"), where("uid", "==", uid)));
+      const items = [];
+      snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+      return items;
     };
 
     // 3. Google Sign-In for External Students
@@ -3826,6 +3868,8 @@
     function returnToLogin() {
       if (isQuizLocked) return;
       activeStudent = null;
+      const profileCardEl = document.getElementById("profileCard");
+      if (profileCardEl) { profileCardEl.style.display = "none"; ["profileDetails","profileSummary","profileCharts","profileWeakTopics","profileHistory"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = ""; }); }
       document.getElementById("chapterSelectionCard").style.display = "none";
       document.getElementById("studentLoginCard").style.display = "block";
       document.getElementById("studentGradeSelect").value = "";
@@ -3892,6 +3936,7 @@
     let activeQuizQuestions = [];
     let isOfficialMode = false;
     let isQuizLocked = false;
+    let quizAnswerLog = []; // per-question {topic, difficulty, correct} for profile weak topics
 
     window.addEventListener("beforeunload", function (e) {
       if (isQuizLocked) {
@@ -4060,6 +4105,7 @@
         : `Grade ${activeStudent.grade} - ${activeStudent.section}`;
 
       activeQuizQuestions = shuffleAndPick(bankArray, count);
+      quizAnswerLog = [];
       currentIndex = 0;
       score = 0;
       document.getElementById("quizScoreTracker").textContent = `Score: ${score}`;
@@ -4146,6 +4192,7 @@
 
     function handleAnswer(selectedIndex, selectedBtn) {
       clearInterval(timerInterval);
+      quizAnswerLog.push({ topic: (activeQuizQuestions[currentIndex] && activeQuizQuestions[currentIndex].topic) || "General", difficulty: (activeQuizQuestions[currentIndex] && activeQuizQuestions[currentIndex].difficulty) || "mixed", correct: selectedIndex === activeQuizQuestions[currentIndex].correct });
       const elapsedSeconds = TIME_PER_QUESTION - timeLeft;
 
       const q = activeQuizQuestions[currentIndex];
@@ -4177,6 +4224,7 @@
 
     function handleTimeOut() {
       const q = activeQuizQuestions[currentIndex];
+      quizAnswerLog.push({ topic: q.topic || "General", difficulty: q.difficulty || "mixed", correct: false });
       const allButtons = document.querySelectorAll(".option-btn");
       allButtons.forEach(btn => btn.disabled = true);
 
@@ -4238,6 +4286,182 @@
       if (typeof shootConfetti === "function") shootConfetti();
     }
 
+
+    // --- Personal Profile + Score Card + Performance (2026-12-20) ---
+    // Locked details (no edit controls), private score history.
+    // Member: own Firestore scores by uid (rules-enforced) merged
+    // with device-local history. School PIN student: no Firebase
+    // Auth identity, so scores are NEVER made readable by PIN;
+    // profile uses device-local history keyed by a PIN hash (raw
+    // PIN is not stored in the key), teacher/admin still see scores.
+    function profileHash(str) {
+      let h = 5381;
+      const t = String(str || "");
+      for (let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) >>> 0;
+      return h.toString(36);
+    }
+    function profileHistoryKey() {
+      if (!activeStudent) return null;
+      const id = activeStudent.studentType === "EXTERNAL"
+        ? "ext:" + (activeStudent.uid || activeStudent.mobile || activeStudent.email)
+        : "school:" + (activeStudent.pin || "") + ":" + activeStudent.name;
+      return "dpMathProfileHistory_v1_" + profileHash(id);
+    }
+    function loadLocalProfileHistory() {
+      try {
+        const key = profileHistoryKey();
+        if (!key) return [];
+        const data = JSON.parse(localStorage.getItem(key) || "[]");
+        return Array.isArray(data) ? data : [];
+      } catch (e) { return []; }
+    }
+    function saveLocalProfileHistory(record) {
+      try {
+        const key = profileHistoryKey();
+        if (!key || !activeStudent || activeStudent.pin === "GK_OPEN") return;
+        const list = loadLocalProfileHistory();
+        list.unshift(record);
+        localStorage.setItem(key, JSON.stringify(list.slice(0, 200)));
+      } catch (e) {}
+    }
+    function buildProfileScoreMeta(chapterName) {
+      let subject = "Mathematics";
+      if (currentQuizCategory === "GK") subject = "GK";
+      else if (selectedChapter && selectedChapter.ctetBank === "sst") subject = "CTET Social Studies";
+      else if (selectedChapter && selectedChapter.ctet) subject = "CTET Mathematics";
+      const level = currentQuizCategory === "GK" ? "mixed" : (selectedQuizLevel || "mixed");
+      const topicStats = {};
+      (quizAnswerLog || []).forEach(a => {
+        const t = String(a.topic || "General").slice(0, 80);
+        if (!topicStats[t]) topicStats[t] = { correct: 0, total: 0 };
+        topicStats[t].total++;
+        if (a.correct) topicStats[t].correct++;
+      });
+      return { subject, level, topicStats };
+    }
+    function profileAggregate(records) {
+      const agg = { tests: records.length, score: 0, total: 0, bySubject: {}, byChapter: {}, byLevel: {}, byTopic: {} };
+      records.forEach(r => {
+        agg.score += Number(r.score) || 0;
+        agg.total += Number(r.total) || 0;
+        [["bySubject", r.subject || "Mathematics"], ["byChapter", r.chapter || "Test"], ["byLevel", r.level || "mixed"]].forEach(([bucket, key]) => {
+          if (!agg[bucket][key]) agg[bucket][key] = { score: 0, total: 0, tests: 0 };
+          agg[bucket][key].score += Number(r.score) || 0;
+          agg[bucket][key].total += Number(r.total) || 0;
+          agg[bucket][key].tests++;
+        });
+        const ts = r.topicStats || {};
+        Object.keys(ts).forEach(t => {
+          if (!agg.byTopic[t]) agg.byTopic[t] = { correct: 0, total: 0 };
+          agg.byTopic[t].correct += Number(ts[t].correct) || 0;
+          agg.byTopic[t].total += Number(ts[t].total) || 0;
+        });
+      });
+      agg.averagePct = agg.total ? Math.round((agg.score / agg.total) * 100) : 0;
+      agg.weakTopics = Object.keys(agg.byTopic)
+        .filter(t => agg.byTopic[t].total >= 3)
+        .map(t => ({ topic: t, correct: agg.byTopic[t].correct, total: agg.byTopic[t].total, pct: Math.round((agg.byTopic[t].correct / agg.byTopic[t].total) * 100) }))
+        .sort((a, b) => a.pct - b.pct || b.total - a.total)
+        .slice(0, 5);
+      return agg;
+    }
+    function profileEsc(x) {
+      return String(x == null ? "" : x).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+    function profileBarChart(title, bucket) {
+      const keys = Object.keys(bucket).sort((a, b) => (bucket[b].total ? bucket[b].score / bucket[b].total : 0) - (bucket[a].total ? bucket[a].score / bucket[a].total : 0));
+      if (!keys.length) return "";
+      const rowH = 30, width = 560, labelW = 190, barW = width - labelW - 70;
+      const height = keys.length * rowH + 34;
+      let svg = `<div style="font-weight:800; color:var(--india-navy); margin:1rem 0 0.4rem;">${profileEsc(title)}</div>`;
+      svg += `<svg viewBox="0 0 ${width} ${height}" style="width:100%; height:auto; background:#f8fafc; border:1.5px solid #e2e8f0; border-radius:12px;" role="img" aria-label="${profileEsc(title)}">`;
+      keys.forEach((k, i) => {
+        const pct = bucket[k].total ? Math.round((bucket[k].score / bucket[k].total) * 100) : 0;
+        const y = 14 + i * rowH;
+        const label = k.length > 30 ? k.slice(0, 29) + "…" : k;
+        svg += `<text x="10" y="${y + 14}" font-size="12" fill="#334155">${profileEsc(label)}</text>`;
+        svg += `<rect x="${labelW}" y="${y}" width="${barW}" height="16" rx="8" fill="#e2e8f0"/>`;
+        svg += `<rect x="${labelW}" y="${y}" width="${Math.max(4, Math.round(barW * pct / 100))}" height="16" rx="8" fill="${pct >= 70 ? "#138808" : pct >= 40 ? "#d97706" : "#dc2626"}"/>`;
+        svg += `<text x="${labelW + barW + 8}" y="${y + 14}" font-size="12" font-weight="700" fill="#0a194e">${pct}%</text>`;
+      });
+      svg += "</svg>";
+      return svg;
+    }
+    function renderProfile(records, note) {
+      const details = document.getElementById("profileDetails");
+      const summary = document.getElementById("profileSummary");
+      const charts = document.getElementById("profileCharts");
+      const weak = document.getElementById("profileWeakTopics");
+      const history = document.getElementById("profileHistory");
+      if (!details || !activeStudent) return;
+      const isExt = activeStudent.studentType === "EXTERNAL";
+      const rows = isExt
+        ? [["Name", activeStudent.name], ["Email", activeStudent.email], ["Mobile", activeStudent.mobile], ["Class / Grade", activeStudent.grade], ["School / Place", activeStudent.section]]
+        : [["Name", activeStudent.name], ["Class / Grade", activeStudent.grade], ["Division", activeStudent.section]];
+      details.innerHTML = `<div style="background:#f8fafc; border:1.5px solid #e2e8f0; border-radius:12px; padding:1rem 1.25rem;">` +
+        rows.map(([k, v]) => `<div style="display:flex; justify-content:space-between; gap:1rem; padding:0.35rem 0; border-bottom:1px solid #e2e8f0;"><span style="color:#64748b; font-weight:600;">${profileEsc(k)}</span><strong style="color:var(--india-navy); text-align:right;">${profileEsc(v)}</strong></div>`).join("") +
+        `<div style="font-size:0.8rem; color:#9a3412; margin-top:0.6rem;">🔒 Details cannot be changed here — contact admin/teacher for corrections.</div></div>`;
+      const agg = profileAggregate(records);
+      summary.innerHTML = `<div style="display:flex; gap:0.75rem; flex-wrap:wrap;">` +
+        [["Tests Attempted", agg.tests], ["Overall Average", agg.tests ? agg.averagePct + "%" : "—"], ["Total Score", agg.tests ? agg.score + " / " + agg.total : "—"]]
+          .map(([k, v]) => `<div style="flex:1; min-width:130px; background:#fff7ed; border:1.5px solid #fed7aa; border-radius:12px; padding:0.9rem; text-align:center;"><div style="font-size:1.4rem; font-weight:800; color:var(--india-navy);">${profileEsc(v)}</div><div style="font-size:0.78rem; color:#9a3412; font-weight:700;">${profileEsc(k)}</div></div>`).join("") +
+        `</div>` + (note ? `<div style="font-size:0.8rem; color:#64748b; margin-top:0.5rem;">${profileEsc(note)}</div>` : "");
+      if (!records.length) {
+        charts.innerHTML = `<div style="text-align:center; color:#64748b; padding:1.5rem 1rem;">No tests recorded yet. Complete an official test and your score card will appear here.</div>`;
+        weak.innerHTML = ""; history.innerHTML = "";
+        return;
+      }
+      const levelBucket = {};
+      Object.keys(agg.byLevel).forEach(k => { levelBucket[{ easy: "Easy", moderate: "Moderate", difficult: "Difficult", mixed: "Mixed" }[k] || k] = agg.byLevel[k]; });
+      charts.innerHTML = profileBarChart("📊 Subject-wise Performance", agg.bySubject)
+        + profileBarChart("📚 Chapter-wise Performance", agg.byChapter)
+        + profileBarChart("🎚️ Level-wise Performance", levelBucket);
+      weak.innerHTML = `<div style="font-weight:800; color:var(--india-navy); margin:1rem 0 0.4rem;">🎯 Weak Topics — Practice These</div>` +
+        (agg.weakTopics.length
+          ? agg.weakTopics.map(w => `<div style="display:flex; justify-content:space-between; padding:0.45rem 0.8rem; background:#fef2f2; border:1px solid #fecaca; border-radius:8px; margin-bottom:0.4rem;"><span>${profileEsc(w.topic)}</span><strong>${w.correct}/${w.total} (${w.pct}%)</strong></div>`).join("")
+          : `<div style="color:#64748b; font-size:0.88rem;">More tests needed to find weak topics.</div>`);
+      history.innerHTML = `<div style="font-weight:800; color:var(--india-navy); margin:1rem 0 0.4rem;">🧾 Recent Tests</div>` +
+        records.slice(0, 20).map(r => {
+          const pct = r.total ? Math.round((r.score / r.total) * 100) : 0;
+          return `<div style="display:flex; justify-content:space-between; gap:0.75rem; flex-wrap:wrap; padding:0.5rem 0.8rem; border-bottom:1px solid #e2e8f0;"><span><strong>${profileEsc(r.chapter || "Test")}</strong><br><small style="color:#64748b;">${profileEsc(r.date || "")} • ${profileEsc(r.subject || "")} • ${profileEsc(r.level || "mixed")}</small></span><strong style="color:var(--india-navy);">${r.score}/${r.total} (${pct}%)</strong></div>`;
+        }).join("");
+    }
+    async function openProfile() {
+      if (!activeStudent || isQuizLocked) return;
+      document.getElementById("chapterSelectionCard").style.display = "none";
+      document.getElementById("studentBriefingCard").style.display = "none";
+      document.getElementById("profileCard").style.display = "block";
+      if (typeof lpShowView === "function") lpShowView("profile");
+      const local = loadLocalProfileHistory();
+      if (activeStudent.studentType === "EXTERNAL" && activeStudent.uid && typeof window.firebaseGetMyScores === "function") {
+        renderProfile(local, "Loading your saved scores…");
+        try {
+          const cloud = await window.firebaseGetMyScores(activeStudent.uid);
+          const cloudRecords = cloud.map(d => ({
+            date: d.submittedAt && d.submittedAt.toDate ? d.submittedAt.toDate().toLocaleString("en-IN") : "",
+            ts: d.submittedAt && d.submittedAt.toMillis ? d.submittedAt.toMillis() : 0,
+            subject: d.subject || "Mathematics", chapter: d.chapter, level: d.level || "mixed",
+            score: d.score, total: d.total, topicStats: d.topicStats || {}
+          }));
+          const seen = new Set(cloudRecords.map(r => r.chapter + "|" + r.score + "|" + r.total + "|" + Math.round((r.ts || 0) / 60000)));
+          const merged = cloudRecords.concat(local.filter(r => !seen.has(r.chapter + "|" + r.score + "|" + r.total + "|" + Math.round((r.ts || 0) / 60000))));
+          merged.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+          renderProfile(merged, "Your scores are private — only you and the admin can see them.");
+        } catch (e) {
+          renderProfile(local, "Showing scores saved on this device. Cloud score history will appear after the updated security rules are published.");
+        }
+      } else {
+        renderProfile(local, "Scores on this device are shown here. Your teacher/admin can also see your recorded scores.");
+      }
+      syncPortalVisualState();
+    }
+    function closeProfile() {
+      document.getElementById("profileCard").style.display = "none";
+      if (activeStudent) document.getElementById("chapterSelectionCard").style.display = "block";
+      if (typeof lpShowView === "function") lpShowView("portal");
+      syncPortalVisualState();
+    }
+
    // --- 9. Admin Portal Data Management ---
     const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbz4sDbc46N7AhnzKESyKw0011hlwBgwrYQcgrZVbwy3uz04ed7itpufqU54UXUPSpK5/exec";
     let cloudScoresCache = null;
@@ -4293,6 +4517,12 @@
         })
       }).catch(err => console.error("Sheet sync error:", err));
 
+      const profileMeta = buildProfileScoreMeta(chapter);
+      saveLocalProfileHistory({
+        date: attemptDate, ts: Date.now(), subject: profileMeta.subject,
+        chapter: chapter, level: profileMeta.level, score: sc, total: total,
+        topicStats: profileMeta.topicStats
+      });
       if (typeof window.firebaseSaveScore === "function") {
         window.firebaseSaveScore({
           pin: (activeStudent && activeStudent.pin) || "N/A",
@@ -4306,7 +4536,11 @@
           score: sc,
           total: total,
           percentage: pct,
-          badges: badgesStr
+          badges: badgesStr,
+          uid: (activeStudent && activeStudent.uid) || "",
+          subject: profileMeta.subject,
+          level: profileMeta.level,
+          topicStats: profileMeta.topicStats
         });
       }
     }
@@ -4610,7 +4844,7 @@
       return "https://wa.me/" + LP_WA_NUMBER + "?text=" + encodeURIComponent(message);
     }
     // --- View router: landing / portal / free-test as separate page-like views ---
-    var LP_VIEWS = ["home", "free-test", "ctet", "school-login", "member-login", "portal", "gk", "admin"];
+    var LP_VIEWS = ["home", "free-test", "ctet", "school-login", "member-login", "portal", "gk", "admin", "profile"];
     var LP_LANDING_ANCHORS = ["landingTop", "schoolMaths", "competitiveExams", "pricing", "exam-rrb", "exam-banking", "exam-upsc", "exam-kerala-psc"];
     function lpApplyView(view) {
       var landing = document.getElementById("landingView");
@@ -4620,7 +4854,7 @@
       if (!landing || !free || !portal) return;
       var isFree = view === "free-test";
       var isCtet = view === "ctet";
-      var isPortal = ["school-login", "member-login", "portal", "gk", "admin"].indexOf(view) !== -1;
+      var isPortal = ["school-login", "member-login", "portal", "gk", "admin", "profile"].indexOf(view) !== -1;
       landing.style.display = (!isFree && !isCtet && !isPortal) ? "block" : "none";
       free.style.display = isFree ? "block" : "none";
       if (ctet) ctet.style.display = isCtet ? "block" : "none";
@@ -4645,7 +4879,7 @@
       var hash = (window.location.hash || "").replace(/^#/, "");
       // Browser Back must not leave the portal mid-assessment.
       if (typeof isQuizLocked !== "undefined" && isQuizLocked &&
-          ["school-login", "member-login", "portal", "gk", "admin"].indexOf(hash) === -1) {
+          ["school-login", "member-login", "portal", "gk", "admin", "profile"].indexOf(hash) === -1) {
         history.pushState(null, "", "#portal");
         lpApplyView("portal");
         return;
@@ -4655,6 +4889,13 @@
           lpGoPortalLogin(hash === "member-login" ? "external" : "school", true);
         } else if (hash === "gk") {
           lpGoGk(true);
+        } else if (hash === "profile") {
+          if (typeof activeStudent !== "undefined" && activeStudent && typeof openProfile === "function") {
+            lpApplyView("portal");
+            openProfile();
+          } else {
+            lpGoPortalLogin("school", true);
+          }
         } else if (hash === "admin") {
           if (typeof switchRole === "function") switchRole("admin");
           lpApplyView("admin");
