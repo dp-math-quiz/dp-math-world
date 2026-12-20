@@ -11,7 +11,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dp-math-quiz.github.io/dp-math-world/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FF9933'/%3E%3Cstop offset='50%25' stop-color='%231e3a8a'/%3E%3Cstop offset='100%25' stop-color='%23138808'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial, sans-serif' font-size='42' font-weight='bold'%3E%CE%A3%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261220-class10" />
+  <link rel="stylesheet" href="style.css?v=20261220-foundation" />
   <style>
     :root {
       --india-saffron: #FF9933;
@@ -1161,6 +1161,57 @@
     .timer-widget, .timer-widget.warning { animation:none !important; }
     .quiz-progress-wrap { height:6px; background:#e2e8f0; border-radius:99px; overflow:hidden; margin:.2rem 0 1rem; }
     .quiz-progress-bar { height:100%; width:0; background:linear-gradient(90deg,#FF9933,#138808); transition:width .3s ease; }
+
+    /* Foundation Maths (2026-12-20): kid-friendly basics practice */
+    .fm-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:.7rem; margin:.4rem 0 1rem; }
+    @media (min-width:640px){ .fm-grid{ grid-template-columns:repeat(3,1fr);} }
+    .fm-section-btn { min-height:76px; border:2px solid #e2e8f0; border-radius:16px; background:#f8fafc;
+      color:#0a194e; cursor:pointer; padding:.7rem .4rem; font-family:inherit; }
+    .fm-section-btn .fm-ico { display:block; font-size:1.7rem; line-height:1.15; }
+    .fm-section-btn .fm-name { display:block; font-size:1rem; font-weight:900; margin-top:.15rem; }
+    .fm-section-btn .fm-sym { display:block; font-size:.8rem; font-weight:800; color:#64748b; }
+    .fm-section-btn.fm-selected { border-color:#FF9933; background:#fff7ed; box-shadow:0 0 0 2px rgba(255,153,51,.35); }
+    .fm-row-label { font-size:.82rem; font-weight:900; letter-spacing:.05em; color:#ea580c;
+      text-transform:uppercase; margin:.9rem 0 .45rem; }
+    .fm-pills { display:flex; flex-wrap:wrap; gap:.5rem; }
+    .fm-pill { min-height:48px; padding:.55rem 1rem; border-radius:999px; border:2px solid #cbd5e1;
+      background:#fff; color:#0a194e; font-size:.95rem; font-weight:850; cursor:pointer; font-family:inherit; }
+    .fm-pill.fm-selected { border-color:#138808; background:#dcfce7; color:#14532d; }
+    .fm-start { display:block; width:100%; min-height:60px; margin-top:1.1rem; border:none; border-radius:16px;
+      background:linear-gradient(90deg,#FF9933,#f97316); color:#1a1002; font-size:1.2rem; font-weight:950;
+      cursor:pointer; font-family:inherit; }
+    .fm-best { text-align:center; color:#475569; font-weight:750; font-size:.9rem; margin:.7rem 0 0; min-height:1.2em; }
+    .fm-play-head { display:flex; justify-content:space-between; align-items:center; gap:.6rem; flex-wrap:wrap;
+      color:#0a194e; font-weight:900; font-size:1rem; }
+    .fm-stop { min-height:44px; padding:.45rem .9rem; border-radius:999px; border:2px solid #cbd5e1;
+      background:#fff; color:#475569; font-weight:850; cursor:pointer; font-family:inherit; }
+    .fm-question { text-align:center; font-size:2.6rem; font-weight:950; color:#0a194e;
+      margin:1.2rem 0 .4rem; letter-spacing:.02em; }
+    @media (max-width:420px){ .fm-question{ font-size:2.15rem; } }
+    .fm-feedback { text-align:center; font-size:1.15rem; font-weight:900; min-height:1.6em; margin:.4rem 0 .8rem; }
+    .fm-feedback.fm-good { color:#166534; }
+    .fm-feedback.fm-try { color:#b45309; }
+    .fm-options { display:grid; grid-template-columns:1fr 1fr; gap:.7rem; max-width:26rem; margin:0 auto; }
+    .fm-option { min-height:64px; border:2px solid #cbd5e1; border-radius:16px; background:#fff;
+      color:#0a194e; font-size:1.5rem; font-weight:950; cursor:pointer; font-family:inherit; }
+    .fm-option:hover { border-color:#FF9933; }
+    .fm-option.fm-correct { background:#dcfce7; border-color:#16a34a; color:#14532d; }
+    .fm-option.fm-wrong { background:#fef3c7; border-color:#f59e0b; color:#92400e; }
+    .fm-option:disabled { cursor:default; opacity:.95; }
+    .fm-type-row { display:flex; gap:.6rem; justify-content:center; max-width:26rem; margin:0 auto; }
+    .fm-type-input { flex:1; min-height:64px; min-width:0; border:2px solid #cbd5e1; border-radius:16px;
+      font-size:1.6rem; font-weight:950; text-align:center; color:#0a194e; font-family:inherit; }
+    .fm-check { min-height:64px; padding:.5rem 1.2rem; border:none; border-radius:16px;
+      background:#138808; color:#fff; font-size:1.05rem; font-weight:950; cursor:pointer; font-family:inherit; }
+    .fm-next { display:block; margin:1rem auto 0; min-height:56px; padding:.6rem 1.6rem; border:none;
+      border-radius:999px; background:#0a194e; color:#fff; font-size:1.05rem; font-weight:950;
+      cursor:pointer; font-family:inherit; }
+    .fm-stars { text-align:center; font-size:2.2rem; letter-spacing:.15em; margin:.2rem 0; }
+    .fm-result-msg { text-align:center; color:#334155; font-size:1.05rem; font-weight:750; line-height:1.55; }
+    .fm-result-btns { display:flex; flex-wrap:wrap; gap:.6rem; justify-content:center; margin-top:1rem; }
+    .fm-result-btns .lp-btn { min-height:52px; }
+    html[data-theme="light"] .fm-section-btn, html[data-theme="light"] .fm-pill,
+    html[data-theme="light"] .fm-option, html[data-theme="light"] .fm-stop { background:#fff; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
       #cosmicMathCanvas, #legendsFloatingLayer { display:none !important; }
@@ -1185,7 +1236,7 @@
     if(b&&(b.classList.contains('focus-mode')||b.classList.contains('quiz-clean-mode')))return false;
     return true;
   };</script>
-  <link rel="stylesheet" href="polish.css?v=20261220-class10" />
+  <link rel="stylesheet" href="polish.css?v=20261220-foundation" />
 </head>
 <body class="legends-visible">
 
@@ -1261,8 +1312,8 @@
     </div>
 
     <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; justify-content: center;">
-      <button class="gk-header-btn" id="headerGkBtn" onclick="lpGoGk()">
-        🌿 Monthly GK Quiz
+      <button class="gk-header-btn" id="headerFoundationBtn" onclick="lpShowView('foundation')" aria-label="Foundation Maths practice for young children">
+        🧮 Foundation Maths
       </button>
       <div id="sessionBar" style="display:none; align-items:center; gap:0.45rem; flex-wrap:wrap; justify-content:center;">
         <button type="button" class="gk-header-btn" id="continueSessionBtn" onclick="continuePersistentSession()">Continue</button>
@@ -1322,6 +1373,16 @@
       </div>
     </section>
 
+
+
+    <section class="lp-section lp-card" id="foundationMaths">
+      <h3 class="lp-h">🧮 Foundation Maths — Free Practice for Young Children</h3>
+      <p class="lp-note">Addition, subtraction, multiplication, division and times tables as gentle games for Classes 1–5 basics. Big buttons, kind feedback, stars for effort — <strong>free, no login, no PIN</strong>. A happy first step before the Class 5 pack.</p>
+      <div class="lp-cta-row" style="justify-content:flex-start;">
+        <button type="button" class="lp-btn lp-btn-primary" onclick="lpShowView('foundation')">▶ Play Foundation Maths</button>
+        <button type="button" class="lp-btn lp-btn-ghost" style="color:#0a194e;border-color:#94a3b8;" onclick="lpGoGk()">🌿 Monthly GK Quiz</button>
+      </div>
+    </section>
 
     <section class="lp-section lp-card" id="schoolMaths">
       <h3 class="lp-h">📚 School Maths — Classes 5 to 10</h3>
@@ -1387,7 +1448,7 @@
           <div class="legends-marquee-track" id="legendsMarqueeTrack"></div>
         </div>
       </section>
-      <p style="text-align:center; margin:1.2rem 0 0.4rem;"><a href="#admin" id="landingAdminLink" style="color:#94a3b8; font-size:0.78rem; font-weight:600; text-decoration:none;">Admin</a></p>
+      <p style="text-align:center; margin:1.2rem 0 0.4rem;"><a href="#gk" onclick="lpGoGk();return false;" style="color:#94a3b8; font-size:0.85rem; font-weight:700; text-decoration:none;">🌿 Monthly GK Quiz</a> &nbsp;·&nbsp; <a href="#admin" id="landingAdminLink" style="color:#94a3b8; font-size:0.78rem; font-weight:600; text-decoration:none;">Admin</a></p>
     </div><!-- /landingView -->
 
     <!-- ===== Free Test view (separate page-like view) ===== -->
@@ -1435,6 +1496,39 @@
       </section>
     </div><!-- /ctetView -->
 
+
+
+    <!-- ===== Foundation Maths view (2026-12-20): free basics games, no login ===== -->
+    <div id="foundationView" style="display:none;">
+      <div class="lp-back-row"><button type="button" class="lp-back-btn" onclick="lpShowView('home')">← Back to Home</button></div>
+      <section class="lp-section lp-card" id="foundationCard">
+        <div id="fmSetup">
+          <h3 class="lp-h">🧮 Foundation Maths</h3>
+          <p class="lp-note">Pick a game. Small steps, big smiles — every try counts. 🌟</p>
+          <div class="fm-grid" id="fmSectionGrid" role="group" aria-label="Choose a practice section"></div>
+          <div class="fm-row-label">Level</div>
+          <div class="fm-pills" id="fmLevelPills" role="group" aria-label="Choose a level">
+            <button type="button" class="fm-pill" data-fm-level="1" onclick="fmPickLevel(1)">🌱 Level 1</button>
+            <button type="button" class="fm-pill" data-fm-level="2" onclick="fmPickLevel(2)">🌿 Level 2</button>
+            <button type="button" class="fm-pill" data-fm-level="3" onclick="fmPickLevel(3)">🌳 Level 3</button>
+          </div>
+          <div class="fm-row-label">Game</div>
+          <div class="fm-pills" id="fmModePills" role="group" aria-label="Choose a game mode">
+            <button type="button" class="fm-pill" data-fm-mode="practice" onclick="fmPickMode('practice')">⭐ 10 Questions</button>
+            <button type="button" class="fm-pill" data-fm-mode="challenge" onclick="fmPickMode('challenge')">⏱️ 60-Second Challenge</button>
+          </div>
+          <div class="fm-row-label">Answer by</div>
+          <div class="fm-pills" id="fmStylePills" role="group" aria-label="Choose how to answer">
+            <button type="button" class="fm-pill" data-fm-style="tap" onclick="fmPickStyle('tap')">👆 Tapping</button>
+            <button type="button" class="fm-pill" data-fm-style="type" onclick="fmPickStyle('type')">⌨️ Typing</button>
+          </div>
+          <button type="button" class="fm-start" onclick="fmStart()">▶ Start Playing</button>
+          <p class="fm-best" id="fmBestLine"></p>
+          <p class="lp-note" style="text-align:center;margin-top:.6rem;">Free for everyone — no login needed. Best scores stay on this device only.</p>
+        </div>
+        <div id="fmPlayer" style="display:none;"></div>
+      </section>
+    </div><!-- /foundationView -->
 
     <!-- ===== Portal view: role tabs, logins, GK, admin (existing flows) ===== -->
     <div id="portalView" style="display:none;">
@@ -2106,8 +2200,8 @@
   </footer>
 
   <!-- Existing Configuration & Question Banks -->
-  <script src="config.js?v=20261220-class10"></script>
-  <script src="questions.js?v=20261220-class10"></script>
+  <script src="config.js?v=20261220-foundation"></script>
+  <script src="questions.js?v=20261220-foundation"></script>
 
   <!-- Firebase SDK Module (Firestore + Google Auth + Unique Mobile Lock) -->
   <script type="module">
@@ -4473,7 +4567,7 @@
       document.getElementById("chapterSelectionCard").style.display = "none";
       document.getElementById("studentBriefingCard").style.display = "none";
       document.getElementById("mainRoleTabsWrapper").style.display = "none";
-      document.getElementById("headerGkBtn").style.display = "none";
+      document.getElementById("headerFoundationBtn").style.display = "none";
 
       history.pushState(null, null, window.location.href);
 
@@ -4608,7 +4702,7 @@
       isOfficialMode = false;
       isQuizLocked = false;
       document.getElementById("mainRoleTabsWrapper").style.display = "none";
-      document.getElementById("headerGkBtn").style.display = "none";
+      document.getElementById("headerFoundationBtn").style.display = "none";
 
       const gradeBank = QUIZ_DATA[(selectedChapter && selectedChapter.grade) || activeStudent.grade] || {};
       currentQuizLang = selectedChapter.bilingual ? getSelectedQuizLang() : "en";
@@ -4628,7 +4722,7 @@
       isQuizLocked = true;
       history.pushState(null, null, window.location.href);
       document.getElementById("mainRoleTabsWrapper").style.display = "none";
-      document.getElementById("headerGkBtn").style.display = "none";
+      document.getElementById("headerFoundationBtn").style.display = "none";
 
       const gradeBank = QUIZ_DATA[(selectedChapter && selectedChapter.grade) || activeStudent.grade] || {};
       currentQuizLang = selectedChapter.bilingual ? getSelectedQuizLang() : "en";
@@ -4647,7 +4741,7 @@
         alert("Questions could not be loaded. Please check questions.js.");
         isQuizLocked = false;
         document.getElementById("mainRoleTabsWrapper").style.display = "none"; // clean views: tabs stay hidden
-        document.getElementById("headerGkBtn").style.display = "inline-flex";
+        document.getElementById("headerFoundationBtn").style.display = "inline-flex";
         syncPortalVisualState();
         return;
       }
@@ -4831,7 +4925,7 @@
 
       isQuizLocked = false;
       document.getElementById("mainRoleTabsWrapper").style.display = "none"; // clean views: tabs stay hidden
-      document.getElementById("headerGkBtn").style.display = "inline-flex";
+      document.getElementById("headerFoundationBtn").style.display = "inline-flex";
 
       if (currentQuizCategory === "GK") {
         document.getElementById("resultHeaderTitle").textContent = "🌿 Monthly GK Quiz Completed!";
@@ -6101,22 +6195,26 @@ if (typeof module !== "undefined" && module.exports) {
       return "https://wa.me/" + LP_WA_NUMBER + "?text=" + encodeURIComponent(message);
     }
     // --- View router: landing / portal / free-test as separate page-like views ---
-    var LP_VIEWS = ["home", "free-test", "ctet", "school-login", "member-login", "portal", "gk", "admin", "profile"];
-    var LP_LANDING_ANCHORS = ["landingTop", "schoolMaths", "competitiveExams", "pricing", "exam-rrb", "exam-banking", "exam-upsc", "exam-kerala-psc"];
+    var LP_VIEWS = ["home", "free-test", "ctet", "foundation", "school-login", "member-login", "portal", "gk", "admin", "profile"];
+    var LP_LANDING_ANCHORS = ["landingTop", "foundationMaths", "schoolMaths", "competitiveExams", "pricing", "exam-rrb", "exam-banking", "exam-upsc", "exam-kerala-psc"];
     function lpApplyView(view) {
       var landing = document.getElementById("landingView");
       var free = document.getElementById("freeTestView");
       var ctet = document.getElementById("ctetView");
+      var foundation = document.getElementById("foundationView");
       var portal = document.getElementById("portalView");
       if (!landing || !free || !portal) return;
       var isFree = view === "free-test";
       var isCtet = view === "ctet";
+      var isFoundation = view === "foundation";
       var isPortal = ["school-login", "member-login", "portal", "gk", "admin", "profile"].indexOf(view) !== -1;
-      landing.style.display = (!isFree && !isCtet && !isPortal) ? "block" : "none";
+      landing.style.display = (!isFree && !isCtet && !isFoundation && !isPortal) ? "block" : "none";
       free.style.display = isFree ? "block" : "none";
       if (ctet) ctet.style.display = isCtet ? "block" : "none";
+      if (foundation) foundation.style.display = isFoundation ? "block" : "none";
+      if (!isFoundation && typeof fmStopGame === "function") fmStopGame(true);
       portal.style.display = isPortal ? "block" : "none";
-      if (!isFree) document.body.classList.remove("focus-mode");
+      if (!isFree && !(isFoundation && typeof fmState !== "undefined" && fmState && fmState.playing)) document.body.classList.remove("focus-mode");
       if (typeof syncPortalVisualState === "function") syncPortalVisualState();
       window.scrollTo(0, 0);
     }
@@ -6387,6 +6485,274 @@ if (typeof module !== "undefined" && module.exports) {
         '<h4 style="color:#0a194e;margin:1.2rem 0 0;">Answer Review</h4><div class="lp-review">' + review + "</div>";
       window.scrollTo(0, 0);
     }
+    // --- Foundation Maths (2026-12-20): free basics games for young
+    // children. Generated questions only; nothing is recorded or sent
+    // anywhere. Best scores are device-local (localStorage) only. ---
+    var FM_SECTIONS = [
+      { id: "addition", name: "Addition", icon: "➕", sym: "a + b" },
+      { id: "subtraction", name: "Subtraction", icon: "➖", sym: "a − b" },
+      { id: "multiplication", name: "Multiplication", icon: "✖️", sym: "a × b" },
+      { id: "division", name: "Division", icon: "➗", sym: "a ÷ b" },
+      { id: "mixed", name: "Mixed", icon: "🎲", sym: "+ − × ÷" },
+      { id: "tables", name: "Times Tables", icon: "🔢", sym: "2 × 3, 4 × 5…" }
+    ];
+    var fmPick = { section: "addition", level: 1, mode: "practice", style: "tap" };
+    var fmState = null;
+    function fmRand(rng, lo, hi) { return lo + Math.floor(rng() * (hi - lo + 1)); }
+    function fmMakeOptions(answer, rng) {
+      var opts = [answer], guard = 0;
+      var deltas = [1, -1, 2, -2, 10, -10, 3, -3, 5, -5, 11, -11, 20, -20];
+      while (opts.length < 4 && guard++ < 200) {
+        var d = deltas[Math.floor(rng() * deltas.length)];
+        var v = answer + d;
+        if (v >= 0 && opts.indexOf(v) === -1) opts.push(v);
+      }
+      var extra = answer + 4;
+      while (opts.length < 4) { if (opts.indexOf(extra) === -1) opts.push(extra); extra++; }
+      return lpShuffle(opts);
+    }
+    // Pure generator (rng injectable for tests). Division is always exact;
+    // subtraction never goes negative; answers are verified arithmetic.
+    function fmGenerate(section, level, rng) {
+      rng = rng || Math.random;
+      var kind = section;
+      if (kind === "mixed") kind = ["addition", "subtraction", "multiplication", "division"][Math.floor(rng() * 4)];
+      var a, b, answer, text;
+      if (kind === "addition") {
+        if (level === 1) { a = fmRand(rng, 1, 10); b = fmRand(rng, 1, 10); }
+        else if (level === 2) { a = fmRand(rng, 11, 99); b = fmRand(rng, 2, 99); }
+        else { a = fmRand(rng, 101, 999); b = fmRand(rng, 11, 499); }
+        answer = a + b; text = a + " + " + b + " = ?";
+      } else if (kind === "subtraction") {
+        if (level === 1) { a = fmRand(rng, 2, 20); b = fmRand(rng, 1, a); }
+        else if (level === 2) { a = fmRand(rng, 21, 99); b = fmRand(rng, 2, a - 1); }
+        else { a = fmRand(rng, 101, 999); b = fmRand(rng, 11, a - 1); }
+        answer = a - b; text = a + " − " + b + " = ?";
+      } else if (kind === "multiplication") {
+        if (level === 1) { a = fmRand(rng, 2, 5); b = fmRand(rng, 2, 10); }
+        else if (level === 2) { a = fmRand(rng, 3, 12); b = fmRand(rng, 3, 12); }
+        else { a = fmRand(rng, 13, 99); b = fmRand(rng, 3, 9); }
+        answer = a * b; text = a + " × " + b + " = ?";
+      } else if (kind === "division") {
+        var q;
+        if (level === 1) { b = fmRand(rng, 2, 5); q = fmRand(rng, 2, 10); }
+        else if (level === 2) { b = fmRand(rng, 3, 12); q = fmRand(rng, 3, 12); }
+        else { b = fmRand(rng, 3, 9); q = fmRand(rng, 13, 99); }
+        a = b * q; answer = q; text = a + " ÷ " + b + " = ?";
+      } else { // tables
+        if (level === 1) { a = fmRand(rng, 2, 5); b = fmRand(rng, 1, 10); }
+        else if (level === 2) { a = fmRand(rng, 6, 9); b = fmRand(rng, 2, 10); }
+        else { a = fmRand(rng, 11, 20); b = fmRand(rng, 2, 12); }
+        answer = a * b; text = a + " × " + b + " = ?";
+      }
+      return { section: section, kind: kind, level: level, a: a, b: b,
+               text: text, answer: answer, options: fmMakeOptions(answer, rng) };
+    }
+    function fmSectionName(id) {
+      for (var i = 0; i < FM_SECTIONS.length; i++) if (FM_SECTIONS[i].id === id) return FM_SECTIONS[i].name;
+      return id;
+    }
+    function fmBestKey() { return fmPick.section + "-L" + fmPick.level + "-" + fmPick.mode; }
+    function fmLoadBest() {
+      try { return JSON.parse(localStorage.getItem("dpFoundationBest") || "{}") || {}; }
+      catch (e) { return {}; }
+    }
+    function fmSaveBest(score) {
+      try {
+        var all = fmLoadBest(), k = fmBestKey();
+        if (!all[k] || score > all[k]) { all[k] = score; localStorage.setItem("dpFoundationBest", JSON.stringify(all)); return true; }
+      } catch (e) {}
+      return false;
+    }
+    function fmRenderSetup() {
+      var grid = document.getElementById("fmSectionGrid");
+      if (!grid) return;
+      grid.innerHTML = FM_SECTIONS.map(function (sec) {
+        var sel = fmPick.section === sec.id;
+        return '<button type="button" class="fm-section-btn' + (sel ? " fm-selected" : "") +
+          '" aria-pressed="' + sel + '" onclick="fmPickSection(\'' + sec.id + '\')">' +
+          '<span class="fm-ico" aria-hidden="true">' + sec.icon + '</span>' +
+          '<span class="fm-name">' + sec.name + '</span>' +
+          '<span class="fm-sym">' + sec.sym + "</span></button>";
+      }).join("");
+      document.querySelectorAll("[data-fm-level]").forEach(function (el) {
+        var sel = Number(el.getAttribute("data-fm-level")) === fmPick.level;
+        el.classList.toggle("fm-selected", sel); el.setAttribute("aria-pressed", sel);
+      });
+      document.querySelectorAll("[data-fm-mode]").forEach(function (el) {
+        var sel = el.getAttribute("data-fm-mode") === fmPick.mode;
+        el.classList.toggle("fm-selected", sel); el.setAttribute("aria-pressed", sel);
+      });
+      document.querySelectorAll("[data-fm-style]").forEach(function (el) {
+        var sel = el.getAttribute("data-fm-style") === fmPick.style;
+        el.classList.toggle("fm-selected", sel); el.setAttribute("aria-pressed", sel);
+      });
+      var best = fmLoadBest()[fmBestKey()];
+      document.getElementById("fmBestLine").textContent = best
+        ? "🏆 Best on this device: " + best + (fmPick.mode === "practice" ? " / 10" : " correct in 60 seconds")
+        : "";
+    }
+    function fmPickSection(id) { fmPick.section = id; fmRenderSetup(); }
+    function fmPickLevel(n) { fmPick.level = n; fmRenderSetup(); }
+    function fmPickMode(m) { fmPick.mode = m; fmRenderSetup(); }
+    function fmPickStyle(st) { fmPick.style = st; fmRenderSetup(); }
+    var FM_PRAISE = ["Well done! 🌟", "Super! 🎉", "You got it! ⭐", "Great thinking! 🌈", "Brilliant! ✨"];
+    function fmStart() {
+      fmStopGame(true);
+      fmState = { section: fmPick.section, level: fmPick.level, mode: fmPick.mode,
+                  style: fmPick.style, index: 0, score: 0, streak: 0, bestStreak: 0,
+                  answered: 0, playing: true, locked: false, q: null, timer: null, endsAt: 0 };
+      document.getElementById("fmSetup").style.display = "none";
+      document.getElementById("fmPlayer").style.display = "block";
+      // Focus Mode: calm plain background while playing, like other tests.
+      document.body.classList.add("focus-mode");
+      try { window.dispatchEvent(new CustomEvent("dp-visual-state")); } catch (e) {}
+      if (fmState.mode === "challenge") {
+        fmState.endsAt = Date.now() + 60000;
+        fmState.timer = setInterval(fmTick, 250);
+      }
+      fmNextQuestion();
+      window.scrollTo(0, 0);
+    }
+    function fmTick() {
+      if (!fmState || !fmState.playing) return;
+      var left = Math.max(0, Math.ceil((fmState.endsAt - Date.now()) / 1000));
+      var el = document.getElementById("fmTimer");
+      if (el) el.textContent = "⏱️ " + left + "s";
+      if (left <= 0) fmFinish();
+    }
+    function fmNextQuestion() {
+      if (!fmState || !fmState.playing) return;
+      fmState.q = fmGenerate(fmState.section, fmState.level);
+      fmState.locked = false;
+      fmRenderQuestion("");
+    }
+    function fmRenderQuestion(feedbackHtml) {
+      var st = fmState, q = st.q;
+      var head = st.mode === "practice"
+        ? "Question " + (st.index + 1) + " of 10"
+        : '<span id="fmTimer">⏱️ 60s</span>';
+      var html = '<div class="fm-play-head"><span>' + fmSectionName(st.section) +
+        " • Level " + st.level + "</span><span>" + head + "</span>" +
+        '<span>⭐ ' + st.score + (st.streak >= 2 ? " &nbsp;🔥 " + st.streak : "") + "</span>" +
+        '<button type="button" class="fm-stop" onclick="fmQuit()">✕ Stop</button></div>' +
+        '<div class="fm-question" aria-live="polite">' + q.text + "</div>" +
+        '<div class="fm-feedback" id="fmFeedback">' + (feedbackHtml || "") + "</div>";
+      if (st.style === "type") {
+        html += '<div class="fm-type-row"><input class="fm-type-input" id="fmTypeInput" type="number" ' +
+          'inputmode="numeric" autocomplete="off" aria-label="Type your answer" ' +
+          'onkeydown="if(event.key===\'Enter\')fmCheckTyped()"/>' +
+          '<button type="button" class="fm-check" id="fmCheckBtn" onclick="fmCheckTyped()">Check ✓</button></div>';
+      } else {
+        html += '<div class="fm-options">' + q.options.map(function (opt) {
+          return '<button type="button" class="fm-option" onclick="fmAnswerTap(' + opt + ')">' + opt + "</button>";
+        }).join("") + "</div>";
+      }
+      html += '<div id="fmNextRow"></div>';
+      document.getElementById("fmPlayer").innerHTML = html;
+      if (st.style === "type") {
+        var inp = document.getElementById("fmTypeInput");
+        if (inp) inp.focus();
+      }
+    }
+    function fmAnswerTap(value) { fmJudge(value); }
+    function fmCheckTyped() {
+      var inp = document.getElementById("fmTypeInput");
+      if (!inp || inp.value.trim() === "") return;
+      fmJudge(Number(inp.value));
+    }
+    function fmJudge(value) {
+      var st = fmState;
+      if (!st || !st.playing || st.locked) return;
+      st.locked = true;
+      st.answered++;
+      var right = value === st.q.answer;
+      if (right) { st.score++; st.streak++; if (st.streak > st.bestStreak) st.bestStreak = st.streak; }
+      else st.streak = 0;
+      // Gentle feedback: show the correct answer kindly, never shame.
+      var fb = document.getElementById("fmFeedback");
+      if (fb) {
+        fb.className = "fm-feedback " + (right ? "fm-good" : "fm-try");
+        fb.textContent = right
+          ? FM_PRAISE[Math.floor(Math.random() * FM_PRAISE.length)]
+          : "Good try! The answer is " + st.q.answer + ". You can do the next one! 💪";
+      }
+      document.querySelectorAll("#fmPlayer .fm-option").forEach(function (btn) {
+        btn.disabled = true;
+        var v = Number(btn.textContent);
+        if (v === st.q.answer) btn.classList.add("fm-correct");
+        else if (v === value) btn.classList.add("fm-wrong");
+      });
+      var inp = document.getElementById("fmTypeInput");
+      if (inp) inp.disabled = true;
+      var check = document.getElementById("fmCheckBtn");
+      if (check) check.disabled = true;
+      if (st.mode === "challenge") {
+        setTimeout(function () { if (fmState && fmState.playing) fmNextQuestion(); }, right ? 450 : 1100);
+      } else {
+        var last = st.index >= 9;
+        document.getElementById("fmNextRow").innerHTML =
+          '<button type="button" class="fm-next" onclick="fmAdvance()">' +
+          (last ? "See My Stars ⭐" : "Next →") + "</button>";
+      }
+    }
+    function fmAdvance() {
+      var st = fmState;
+      if (!st || !st.playing) return;
+      if (st.index >= 9) fmFinish();
+      else { st.index++; fmNextQuestion(); }
+    }
+    function fmFinish() {
+      var st = fmState;
+      if (!st) return;
+      if (st.timer) { clearInterval(st.timer); st.timer = null; }
+      st.playing = false;
+      document.body.classList.remove("focus-mode");
+      try { window.dispatchEvent(new CustomEvent("dp-visual-state")); } catch (e) {}
+      var isNewBest = fmSaveBest(st.score);
+      var stars, msg;
+      if (st.mode === "practice") {
+        stars = st.score >= 9 ? 3 : (st.score >= 7 ? 2 : 1);
+        msg = st.score === 10 ? "Perfect score! You are a maths star! 🏆"
+          : st.score >= 7 ? "Wonderful work! Keep shining! 🌟"
+          : "Great effort! Practice makes it easier every day. 🌱";
+      } else {
+        stars = st.score >= 20 ? 3 : (st.score >= 12 ? 2 : 1);
+        msg = "You answered " + st.score + " correctly in 60 seconds. " +
+          (st.score >= 12 ? "Speedy and smart! 🚀" : "Great effort — speed grows with practice! 🌱");
+      }
+      var starHtml = "⭐".repeat(stars) + "☆".repeat(3 - stars);
+      document.getElementById("fmPlayer").innerHTML =
+        '<div class="fm-stars" aria-label="' + stars + ' of 3 stars">' + starHtml + "</div>" +
+        '<div class="lp-score-big">' + st.score + (st.mode === "practice" ? " / 10" : "") + "</div>" +
+        '<p class="fm-result-msg">' + msg +
+        (st.bestStreak >= 3 ? "<br/>🔥 Best streak: " + st.bestStreak + " in a row!" : "") +
+        (isNewBest ? "<br/>🏆 New best score on this device!" : "") + "</p>" +
+        '<div class="fm-result-btns">' +
+        '<button type="button" class="lp-btn lp-btn-primary" onclick="fmStart()">▶ Play Again</button>' +
+        '<button type="button" class="lp-btn lp-btn-navy" onclick="fmQuit()">Choose Another Game</button>' +
+        '<button type="button" class="lp-btn lp-btn-ghost" style="color:#0a194e;border-color:#94a3b8;" onclick="lpShowView(\'home\')">Back to Home</button>' +
+        "</div>";
+      fmState = null;
+      window.scrollTo(0, 0);
+    }
+    function fmStopGame(silent) {
+      if (fmState && fmState.timer) clearInterval(fmState.timer);
+      if (fmState && fmState.playing) {
+        document.body.classList.remove("focus-mode");
+        try { window.dispatchEvent(new CustomEvent("dp-visual-state")); } catch (e) {}
+      }
+      fmState = null;
+    }
+    function fmQuit() {
+      fmStopGame(true);
+      document.getElementById("fmPlayer").style.display = "none";
+      document.getElementById("fmPlayer").innerHTML = "";
+      document.getElementById("fmSetup").style.display = "block";
+      fmRenderSetup();
+      window.scrollTo(0, 0);
+    }
+    fmRenderSetup();
     // Initial route: shareable hashes open the right view; default landing.
     lpRouteFromHash();
     // Persistent login restore (member Firebase session / school
@@ -6395,7 +6761,7 @@ if (typeof module !== "undefined" && module.exports) {
     // guard inside makes double-calls harmless.
     if (typeof restorePersistentSession === "function") restorePersistentSession();
   </script>
-  <script src="polish.js?v=20261220-class10" defer></script>
-  <script src="pwa-register.js?v=20261220-class10" defer></script>
+  <script src="polish.js?v=20261220-foundation" defer></script>
+  <script src="pwa-register.js?v=20261220-foundation" defer></script>
 </body>
 </html>
