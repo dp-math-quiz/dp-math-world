@@ -33,7 +33,7 @@ const PRECACHE_URLS = [
 const NETWORK_FIRST_PATHS = [
   /\/$/,
   /\/index\.html$/,
-  /\/questions\.js$/,
+  /\/questions\.js$/,\n  /\/class5-questions\.js$/,
   /\/config\.js$/,
   /\/manifest\.webmanifest$/
 ];
