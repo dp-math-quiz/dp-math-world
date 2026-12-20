@@ -8,7 +8,7 @@
 'use strict';
 
 /* Bump this on each release: 'v2', 'v3', ... */
-const VERSION = '20261220-classcards';
+const VERSION = '20261220-logo';
 const STATIC_CACHE = 'dp-math-world-static-' + VERSION;
 const RUNTIME_CACHE = 'dp-math-world-runtime-' + VERSION;
 const CURRENT_CACHES = [STATIC_CACHE, RUNTIME_CACHE];
@@ -23,8 +23,9 @@ const PRECACHE_URLS = [
   './style.css',
   './manifest.webmanifest',
   './icon.svg',
-  './icon-192.png',
-  './icon-512.png',
+  './icon-192.svg',
+  './icon-512.svg',
+  './images/dp-logo.svg',
   './images/strong-base-maths.svg'
 ];
 
