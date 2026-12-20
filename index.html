@@ -11,7 +11,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dp-math-quiz.github.io/dp-math-world/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FF9933'/%3E%3Cstop offset='50%25' stop-color='%231e3a8a'/%3E%3Cstop offset='100%25' stop-color='%23138808'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial, sans-serif' font-size='42' font-weight='bold'%3E%CE%A3%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261220-ctetsst" />
+  <link rel="stylesheet" href="style.css?v=20261220-heroexams" />
   <style>
     :root {
       --india-saffron: #FF9933;
@@ -1062,6 +1062,40 @@
       border-radius:14px; padding:.9rem .8rem; color:#e2e8f0; }
     .lp-entry strong { display:block; color:#fff; font-size:.95rem; margin-bottom:.25rem; }
     .lp-entry span { display:block; font-size:.8rem; color:#94a3b8; line-height:1.45; margin-bottom:.65rem; }
+    /* Hero first-screen exam strip (2026-12-20): competitive exams highlighted without scrolling */
+    .lp-hero { width:min(1180px,94vw); margin-left:50%; transform:translateX(-50%);
+      padding:1.35rem 1.1rem 1.15rem; }
+    .lp-hero h2 { font-size:clamp(1.65rem,5.2vw,2.6rem); margin:.45rem 0 .15rem; }
+    .lp-hero .lp-sub { margin-bottom:.35rem; }
+    .lp-hero p.lp-lead { font-size:.92rem; line-height:1.45; margin-bottom:.3rem; }
+    .lp-trust { margin-bottom:.8rem; }
+    .lp-exam-strip { margin:.85rem auto 0; max-width:1020px; text-align:center;
+      background:rgba(255,153,51,.10); border:1.5px solid rgba(251,191,36,.55);
+      border-radius:16px; padding:.7rem .7rem .8rem; }
+    .lp-exam-strip h3 { color:#fbbf24; font-size:.95rem; font-weight:900; letter-spacing:.08em;
+      margin:0 0 .55rem; text-transform:uppercase; }
+    .lp-exam-row { display:grid; grid-template-columns:repeat(3,1fr); gap:.5rem; }
+    @media (min-width:820px){ .lp-exam-row{ grid-template-columns:repeat(6,1fr);} }
+    .lp-exam-chip { display:block; width:100%; cursor:pointer; text-decoration:none; text-align:center;
+      background:rgba(255,255,255,.07); border:1.5px solid rgba(255,255,255,.28); border-radius:12px;
+      padding:.55rem .3rem .5rem; color:#fff; font-family:inherit; transition:transform .12s ease, border-color .12s ease; }
+    .lp-exam-chip:hover, .lp-exam-chip:focus-visible { border-color:#fbbf24; transform:translateY(-1px); }
+    .lp-exam-chip strong { display:block; font-size:.92rem; font-weight:900; line-height:1.2; }
+    .lp-exam-chip span { display:block; font-size:.66rem; font-weight:800; letter-spacing:.03em;
+      margin-top:.22rem; line-height:1.25; }
+    .lp-exam-live { border-color:rgba(74,222,128,.75); background:rgba(22,101,52,.35); }
+    .lp-exam-live span { color:#86efac; }
+    .lp-exam-soon span { color:#fcd34d; }
+    @media (max-width:639px){
+      .lp-hero { padding:1rem .7rem .9rem; }
+      .lp-entry-row { grid-template-columns:repeat(3,1fr); gap:.45rem; }
+      .lp-entry { padding:.6rem .35rem; }
+      .lp-entry strong { font-size:.76rem; }
+      .lp-entry span { display:none; }
+      .lp-entry .lp-btn-small { padding:.45rem .4rem; font-size:.74rem; }
+      .lp-cta-row .lp-btn { padding:.65rem .9rem; font-size:.88rem; }
+      .lp-exam-chip strong { font-size:.82rem; }
+    }
     .lp-card { background:rgba(255,255,255,.96); border-radius:18px; padding:1.4rem 1.2rem;
       box-shadow:0 14px 36px rgba(2,6,23,.45); border:1px solid rgba(255,153,51,.3); }
     .lp-card h3.lp-h { color:#0a194e; font-size:1.35rem; font-weight:900; margin:0 0 .3rem; }
@@ -1227,7 +1261,6 @@
       <div class="lp-cta-row">
         <a class="lp-btn lp-btn-primary" href="#free-test">▶ Start Free Test</a>
         <a class="lp-btn lp-btn-ghost" href="#schoolMaths">Explore Classes 5–10</a>
-        <a class="lp-btn lp-btn-ghost" href="#competitiveExams">Competitive Exams</a>
       </div>
       <div class="lp-entry-row">
         <div class="lp-entry">
@@ -1244,6 +1277,17 @@
           <strong>🏫 School Student Login (Free)</strong>
           <span>For Dibin sir's school students, with your class PIN.</span>
           <button type="button" class="lp-btn lp-btn-ghost lp-btn-small" onclick="lpGoPortalLogin('school')">School Login</button>
+        </div>
+      </div>
+      <div class="lp-exam-strip" id="heroExamStrip">
+        <h3>🏆 Competitive Exams</h3>
+        <div class="lp-exam-row">
+          <button type="button" class="lp-exam-chip lp-exam-live" onclick="lpStartFreeTest('ssc')"><strong>SSC</strong><span>FREE SAMPLE LIVE</span></button>
+          <button type="button" class="lp-exam-chip lp-exam-live" onclick="lpShowView('ctet')"><strong>CTET</strong><span>MATHS + SST LIVE</span></button>
+          <a class="lp-exam-chip lp-exam-soon" href="#exam-rrb"><strong>RRB</strong><span>COMING SOON</span></a>
+          <a class="lp-exam-chip lp-exam-soon" href="#exam-banking"><strong>Banking</strong><span>COMING SOON</span></a>
+          <a class="lp-exam-chip lp-exam-soon" href="#exam-upsc"><strong>UPSC CSAT</strong><span>COMING SOON</span></a>
+          <a class="lp-exam-chip lp-exam-soon" href="#exam-kerala-psc"><strong>Kerala PSC</strong><span>COMING SOON</span></a>
         </div>
       </div>
     </section>
@@ -1268,10 +1312,10 @@
       <div class="lp-grid">
         <div class="lp-tile"><span class="lp-status lp-status-live">FREE SAMPLE LIVE</span><h4>SSC — Quantitative Aptitude</h4><p>Percentage, ratio, average, time &amp; work, speed, profit &amp; loss, interest, algebra, geometry and more. Topic tests and mocks are being built.</p><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpStartFreeTest('ssc')">Free SSC Sample Test</button> <a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20am%20preparing%20for%20SSC.%20Please%20add%20me%20to%20the%20DP%20MATH%20WORLD%20SSC%20Quantitative%20Aptitude%20waitlist%20and%20inform%20me%20when%20topic%20tests%20are%20ready.">Join SSC Waitlist</a></div>
         <div class="lp-tile"><span class="lp-status lp-status-live">PAPER II MATHS LIVE</span><h4>CTET — Paper I &amp; Paper II</h4><p>Paper II Mathematics (150 questions) and Paper II Social Studies (583 questions, English + Hindi) banks are live. Other CTET sections are being built in batches — see the full Paper I / Paper II structure.</p><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpShowView('ctet')">Explore CTET Sections</button> <button type="button" class="lp-btn lp-btn-navy lp-btn-small" onclick="lpStartFreeTest('ctet')">Free CTET Sample Test</button> <a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20am%20preparing%20for%20CTET.%20Please%20add%20me%20to%20the%20DP%20MATH%20WORLD%20CTET%20Maths%20%26%20Pedagogy%20waitlist%20and%20inform%20me%20when%20topic%20tests%20are%20ready.">Join CTET Waitlist</a></div>
-        <div class="lp-tile"><span class="lp-status lp-status-soon">COMING SOON</span><h4>RRB / Railways</h4><p>Maths practice for railway exams, after SSC.</p><a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20want%20to%20join%20the%20DP%20MATH%20WORLD%20RRB/Railways%20waitlist.">Join Waitlist</a></div>
-        <div class="lp-tile"><span class="lp-status lp-status-soon">COMING SOON</span><h4>Banking</h4><p>Quantitative aptitude practice for bank exams, after SSC.</p><a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20want%20to%20join%20the%20DP%20MATH%20WORLD%20Banking%20exams%20waitlist.">Join Waitlist</a></div>
-        <div class="lp-tile"><span class="lp-status lp-status-soon">COMING SOON</span><h4>UPSC CSAT</h4><p>Aptitude practice for the CSAT paper, in a later phase.</p><a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20want%20to%20join%20the%20DP%20MATH%20WORLD%20UPSC%20CSAT%20waitlist.">Join Waitlist</a></div>
-        <div class="lp-tile"><span class="lp-status lp-status-soon">COMING SOON</span><h4>Kerala PSC</h4><p>Maths &amp; mental ability practice, in a later phase.</p><a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20want%20to%20join%20the%20DP%20MATH%20WORLD%20Kerala%20PSC%20waitlist.">Join Waitlist</a></div>
+        <div class="lp-tile" id="exam-rrb"><span class="lp-status lp-status-soon">COMING SOON</span><h4>RRB / Railways</h4><p>Maths practice for railway exams, after SSC.</p><a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20want%20to%20join%20the%20DP%20MATH%20WORLD%20RRB/Railways%20waitlist.">Join Waitlist</a></div>
+        <div class="lp-tile" id="exam-banking"><span class="lp-status lp-status-soon">COMING SOON</span><h4>Banking</h4><p>Quantitative aptitude practice for bank exams, after SSC.</p><a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20want%20to%20join%20the%20DP%20MATH%20WORLD%20Banking%20exams%20waitlist.">Join Waitlist</a></div>
+        <div class="lp-tile" id="exam-upsc"><span class="lp-status lp-status-soon">COMING SOON</span><h4>UPSC CSAT</h4><p>Aptitude practice for the CSAT paper, in a later phase.</p><a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20want%20to%20join%20the%20DP%20MATH%20WORLD%20UPSC%20CSAT%20waitlist.">Join Waitlist</a></div>
+        <div class="lp-tile" id="exam-kerala-psc"><span class="lp-status lp-status-soon">COMING SOON</span><h4>Kerala PSC</h4><p>Maths &amp; mental ability practice, in a later phase.</p><a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20want%20to%20join%20the%20DP%20MATH%20WORLD%20Kerala%20PSC%20waitlist.">Join Waitlist</a></div>
       </div>
     </section>
 
@@ -1964,8 +2008,8 @@
   </footer>
 
   <!-- Existing Configuration & Question Banks -->
-  <script src="config.js?v=20261220-ctetsst"></script>
-  <script src="questions.js?v=20261220-ctetsst"></script>
+  <script src="config.js?v=20261220-heroexams"></script>
+  <script src="questions.js?v=20261220-heroexams"></script>
 
   <!-- Firebase SDK Module (Firestore + Google Auth + Unique Mobile Lock) -->
   <script type="module">
@@ -4565,7 +4609,7 @@
     }
     // --- View router: landing / portal / free-test as separate page-like views ---
     var LP_VIEWS = ["home", "free-test", "ctet", "school-login", "member-login", "portal", "gk", "admin"];
-    var LP_LANDING_ANCHORS = ["landingTop", "schoolMaths", "competitiveExams", "pricing"];
+    var LP_LANDING_ANCHORS = ["landingTop", "schoolMaths", "competitiveExams", "pricing", "exam-rrb", "exam-banking", "exam-upsc", "exam-kerala-psc"];
     function lpApplyView(view) {
       var landing = document.getElementById("landingView");
       var free = document.getElementById("freeTestView");
