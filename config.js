@@ -20,9 +20,6 @@ const TEACHER_PROFILE = {
   // Photo placeholder: e.g. "images/dibin.jpg" or leave "" for avatar
   photoUrl: "",
 
-  // Private Passcodes
-  adminPassword: "D@P955576",
-  teacherPassword: "maths2026"
 };
 
 // Firebase Configuration (dp-math-world)
