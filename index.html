@@ -1718,7 +1718,7 @@
       deleteDoc,
       getDocs,
       collection,
-      runTransaction,
+      writeBatch,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
     import {
@@ -1778,47 +1778,49 @@
     };
 
     // 4. Atomic One-Time Registration with 1 Mobile = 1 Account Lock
+    // Stage 3 (security migration): one batch write, no pre-reads.
+    // The tightened Firestore rules deny non-admin reads of mobile_locks,
+    // so the old transaction (which read the lock first) would fail.
+    // Instead both docs are created in a single batch: if the mobile is
+    // already locked, or this account already has a profile, one of the
+    // writes becomes an update, the rules deny it, and the whole batch
+    // fails atomically -- nothing is half-registered.
     window.firebaseRegisterExternalStudent = async function ({ uid, email, name, grade, mobile, school }) {
       const userRef = doc(db, "external_users", uid);
       const mobileLockRef = doc(db, "mobile_locks", mobile);
 
-      await runTransaction(db, async (transaction) => {
-        const existingUserSnap = await transaction.get(userRef);
-        if (existingUserSnap.exists()) {
-          throw new Error("ACCOUNT_ALREADY_EXISTS");
-        }
+      const profileData = {
+        uid,
+        email,
+        name,
+        grade: Number(grade),
+        mobile,
+        school,
+        blocked: false,
+        createdAt: serverTimestamp()
+      };
 
-        const existingMobileSnap = await transaction.get(mobileLockRef);
-        if (existingMobileSnap.exists()) {
-          const lockedData = existingMobileSnap.data();
-          if (lockedData.uid !== uid) {
-            const err = new Error("MOBILE_ALREADY_USED");
-            err.lockedEmail = lockedData.email || "";
-            throw err;
-          }
-        }
-
-        const profileData = {
-          uid,
-          email,
-          name,
-          grade: Number(grade),
-          mobile,
-          school,
-          blocked: false,
-          createdAt: serverTimestamp()
-        };
-
-        transaction.set(mobileLockRef, {
-          uid,
-          email,
-          name,
-          grade: Number(grade),
-          createdAt: serverTimestamp()
-        });
-
-        transaction.set(userRef, profileData);
+      const batch = writeBatch(db);
+      batch.set(mobileLockRef, {
+        uid,
+        email,
+        name,
+        grade: Number(grade),
+        createdAt: serverTimestamp()
       });
+      batch.set(userRef, profileData);
+
+      try {
+        await batch.commit();
+      } catch (err) {
+        // Under the Stage 3 rules a duplicate mobile (or an existing
+        // profile) surfaces as permission-denied; keep the existing
+        // user-facing "already registered" message for that case.
+        if (err && err.code === "permission-denied") {
+          throw new Error("MOBILE_ALREADY_USED");
+        }
+        throw err;
+      }
 
       return { uid, email, name, grade: Number(grade), mobile, school, blocked: false };
     };
