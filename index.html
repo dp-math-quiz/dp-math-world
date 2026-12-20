@@ -11,7 +11,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dp-math-quiz.github.io/dp-math-world/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FF9933'/%3E%3Cstop offset='50%25' stop-color='%231e3a8a'/%3E%3Cstop offset='100%25' stop-color='%23138808'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial, sans-serif' font-size='42' font-weight='bold'%3E%CE%A3%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261220-contrast1" />
+  <link rel="stylesheet" href="style.css?v=20261220-lightstatic1" />
   <style>
     :root {
       --india-saffron: #FF9933;
@@ -1173,8 +1173,19 @@
   <meta name="apple-mobile-web-app-title" content="DP MATH" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
-  <script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){}</script>
-  <link rel="stylesheet" href="polish.css?v=20261220-contrast1" />
+  <script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){}
+  /* Background animation gate (Dibin, 2026-12-20): dark = original cosmic
+     animation; light = static/plain to save data + load. Focus Mode,
+     quiz-clean and reduced-motion also stop it. Loops listen for
+     'dp-theme-change' / 'dp-visual-state' to start/stop without reload. */
+  window.dpBackgroundAnimationAllowed=function(){
+    if(document.documentElement.dataset.theme==='light')return false;
+    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return false;
+    var b=document.body;
+    if(b&&(b.classList.contains('focus-mode')||b.classList.contains('quiz-clean-mode')))return false;
+    return true;
+  };</script>
+  <link rel="stylesheet" href="polish.css?v=20261220-lightstatic1" />
 </head>
 <body class="legends-visible">
 
@@ -2094,8 +2105,8 @@
   </footer>
 
   <!-- Existing Configuration & Question Banks -->
-  <script src="config.js?v=20261220-contrast1"></script>
-  <script src="questions.js?v=20261220-contrast1"></script>
+  <script src="config.js?v=20261220-lightstatic1"></script>
+  <script src="questions.js?v=20261220-lightstatic1"></script>
 
   <!-- Firebase SDK Module (Firestore + Google Auth + Unique Mobile Lock) -->
   <script type="module">
@@ -2556,12 +2567,34 @@
     let isLegendModalOpen = false;
 
     function createLegendAvatarHTML(legend) {
+      // Light mode = data-saving: do not download the large Legend photos;
+      // show the symbol + name instead. Switching to dark loads them
+      // (loadDeferredLegendImages below). Dark mode is unchanged.
+      const deferPhoto = document.documentElement.dataset.theme === "light";
+      const imgAttrs = deferPhoto
+        ? `data-src="images/${legend.file}" style="display:none"`
+        : `src="images/${legend.file}"`;
       return `
-        <img src="images/${legend.file}" alt="${legend.name}" loading="lazy" decoding="async" width="400" height="400"
+        <img ${imgAttrs} alt="${legend.name}" loading="lazy" decoding="async" width="400" height="400"
           onerror="if(!this.dataset.triedRoot){this.dataset.triedRoot='1';this.src='${legend.file}';}else{this.style.display='none';this.nextElementSibling.style.display='block';}">
-        <span class="legend-symbol-fallback">${legend.symbol}</span>
+        <span class="legend-symbol-fallback"${deferPhoto ? ' style="display:block"' : ""}>${legend.symbol}</span>
       `;
     }
+
+    function loadDeferredLegendImages() {
+      document.querySelectorAll("img[data-src]").forEach(function (img) {
+        const src = img.getAttribute("data-src");
+        img.removeAttribute("data-src");
+        img.onload = function () {
+          img.style.display = "block";
+          if (img.nextElementSibling) img.nextElementSibling.style.display = "none";
+        };
+        img.src = src;
+      });
+    }
+    window.addEventListener("dp-theme-change", function (e) {
+      if (e.detail && e.detail.theme === "dark") loadDeferredLegendImages();
+    });
 
     function openLegendModal(index) {
       activeModalLegendIndex = ((index % INDIAN_MATHEMATICIANS.length) + INDIAN_MATHEMATICIANS.length) % INDIAN_MATHEMATICIANS.length;
@@ -2690,17 +2723,23 @@
         return slotObj;
       });
 
-      function animateOrbs() {
+      let orbRafId = null;
+      let orbRunning = false;
+
+      function orbsMayAnimate() {
+        return window.dpBackgroundAnimationAllowed()
+          && window.innerWidth > 980
+          && !document.hidden
+          && document.body.classList.contains("legends-visible");
+      }
+
+      function renderOrbs(advance) {
         const isDesktop = window.innerWidth > 980;
         const shouldRun = isDesktop
-          && !document.hidden
           && !isLegendModalOpen
           && document.body.classList.contains("legends-visible")
           && !document.body.classList.contains("quiz-clean-mode");
 
-        if (document.body.classList.contains("focus-mode")) {
-          setTimeout(animateOrbs, 600); return;
-        }
         if (shouldRun) {
           const vh = window.innerHeight;
           const vw = window.innerWidth;
@@ -2708,12 +2747,12 @@
           const bottomLimit = vh - 70;
 
           slots.forEach(slot => {
-            if (!slot.hovered) {
+            if (advance && !slot.hovered) {
               slot.yPx -= slot.speed;
               slot.phase += slot.swaySpeed;
             }
 
-            if (slot.yPx < topLimit - 95) {
+            if (advance && slot.yPx < topLimit - 95) {
               slot.yPx = bottomLimit + 35;
               slot.legendIdx = nextLegendCursor % INDIAN_MATHEMATICIANS.length;
               nextLegendCursor++;
@@ -2734,13 +2773,38 @@
             const swayX = Math.sin(slot.phase) * slot.swayAmp;
 
             slot.el.style.transform = `translate3d(${(clampedX + swayX).toFixed(1)}px, ${slot.yPx.toFixed(1)}px, 0)`;
-            slot.el.style.opacity = slot.hovered ? "1" : opacity.toFixed(2);
+            slot.el.style.opacity = (slot.hovered || !advance) ? "1" : opacity.toFixed(2);
           });
         }
-        requestAnimationFrame(animateOrbs);
       }
 
-      requestAnimationFrame(animateOrbs);
+      function animateOrbs() {
+        if (!orbsMayAnimate()) { stopOrbs(); return; }
+        renderOrbs(true);
+        orbRafId = requestAnimationFrame(animateOrbs);
+      }
+
+      function startOrbs() {
+        if (orbRunning || !orbsMayAnimate()) return;
+        orbRunning = true;
+        orbRafId = requestAnimationFrame(animateOrbs);
+      }
+
+      function stopOrbs() {
+        if (orbRafId !== null) cancelAnimationFrame(orbRafId);
+        orbRafId = null;
+        orbRunning = false;
+        renderOrbs(false); // static, still visible + clickable (light mode)
+      }
+
+      function syncOrbAnimation() {
+        if (orbsMayAnimate()) startOrbs(); else stopOrbs();
+      }
+      window.addEventListener("dp-theme-change", syncOrbAnimation);
+      window.addEventListener("dp-visual-state", syncOrbAnimation);
+      document.addEventListener("visibilitychange", syncOrbAnimation);
+      window.addEventListener("resize", syncOrbAnimation);
+      syncOrbAnimation();
     })();
   </script>
 
@@ -2929,11 +2993,16 @@
         });
       }
 
+      let cosmicRafId = null;
+      let cosmicRunning = false;
+
+      function cosmicMayAnimate() {
+        return window.dpBackgroundAnimationAllowed() && !document.hidden;
+      }
+
       function drawFrame() {
-        if (document.body.classList.contains("focus-mode")) {
-          setTimeout(drawFrame, 600); return;
-        }
-        if (!document.hidden && !document.body.classList.contains("quiz-clean-mode")) {
+        if (!cosmicMayAnimate()) { stopCosmic(); return; }
+        {
           globalRotation += 0.0014;
 
           // Deep Ashoka Navy Cosmic Sky Base
@@ -3073,12 +3142,33 @@
             ctx.stroke();
           }
         }
-        requestAnimationFrame(drawFrame);
+        cosmicRafId = requestAnimationFrame(drawFrame);
       }
 
-      setupScene();
-      window.addEventListener("resize", setupScene);
-      requestAnimationFrame(drawFrame);
+      function startCosmic() {
+        if (cosmicRunning || !cosmicMayAnimate()) return;
+        setupScene(); // size/scene fresh for the current viewport
+        cosmicRunning = true;
+        cosmicRafId = requestAnimationFrame(drawFrame);
+      }
+
+      function stopCosmic() {
+        if (cosmicRafId !== null) cancelAnimationFrame(cosmicRafId);
+        cosmicRafId = null;
+        cosmicRunning = false;
+        if (w && h) ctx.clearRect(0, 0, w, h);
+      }
+
+      function syncCosmicAnimation() {
+        if (cosmicMayAnimate()) startCosmic(); else stopCosmic();
+      }
+      window.addEventListener("dp-theme-change", syncCosmicAnimation);
+      window.addEventListener("dp-visual-state", syncCosmicAnimation);
+      document.addEventListener("visibilitychange", syncCosmicAnimation);
+      window.addEventListener("resize", function () {
+        if (cosmicRunning) setupScene(); // no work at all in light mode
+      });
+      syncCosmicAnimation();
     })();
   </script>
 
@@ -3107,6 +3197,8 @@
       if (!isLoginVisible && typeof closeLegendModal === "function") {
         closeLegendModal();
       }
+      // Let background loops start/stop cleanly (Focus Mode / quiz-clean).
+      try { window.dispatchEvent(new CustomEvent("dp-visual-state")); } catch (e) {}
     }
 
     // --- 0. Night Lock Gatekeeper (11:30 PM to 4:00 AM IST) ---
@@ -6273,7 +6365,7 @@ if (typeof module !== "undefined" && module.exports) {
     // guard inside makes double-calls harmless.
     if (typeof restorePersistentSession === "function") restorePersistentSession();
   </script>
-  <script src="polish.js?v=20261220-contrast1" defer></script>
-  <script src="pwa-register.js?v=20261220-contrast1" defer></script>
+  <script src="polish.js?v=20261220-lightstatic1" defer></script>
+  <script src="pwa-register.js?v=20261220-lightstatic1" defer></script>
 </body>
 </html>

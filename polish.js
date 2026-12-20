@@ -2,8 +2,9 @@
    Load before </body>: <script src="polish.js" defer></script>
    To avoid a flash of the wrong theme, also put this tiny snippet in <head>
    (before polish.css): try{var t=localStorage.getItem('dpMathTheme');
-   document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:
-   (matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){} */
+   document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){}
+   Dark is the default; light is explicit-toggle only and stops the
+   background animation to save data/load (Dibin, 2026-12-20). */
 (function (global) {
   'use strict';
   var THEME_KEY = 'dpMathTheme';
@@ -133,12 +134,18 @@
   }
   function applyTheme(theme, persist) {
     document.documentElement.dataset.theme = theme;
+    // Background loops (index.html) start in dark / stop in light, no reload.
+    try {
+      global.dispatchEvent(new global.CustomEvent('dp-theme-change', { detail: { theme: theme } }));
+    } catch (e) {}
     if (persist) { try { global.localStorage.setItem(THEME_KEY, theme); } catch (e) {} }
     var btn = document.querySelector('.dp-theme-toggle');
     if (btn) {
       var toLight = theme === 'dark';
       btn.textContent = toLight ? '☀️' : '🌙';
-      btn.setAttribute('aria-label', toLight ? 'Switch to light theme' : 'Switch to dark theme');
+      btn.setAttribute('aria-label', toLight
+        ? 'Switch to light theme (background animation off to save data)'
+        : 'Switch to dark theme');
       btn.setAttribute('aria-pressed', String(theme === 'light'));
       btn.title = btn.getAttribute('aria-label');
     }
