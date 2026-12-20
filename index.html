@@ -11,7 +11,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dp-math-quiz.github.io/dp-math-world/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FF9933'/%3E%3Cstop offset='50%25' stop-color='%231e3a8a'/%3E%3Cstop offset='100%25' stop-color='%23138808'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial, sans-serif' font-size='42' font-weight='bold'%3E%CE%A3%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261220-part2" />
+  <link rel="stylesheet" href="style.css?v=20261220-nav" />
   <style>
     :root {
       --india-saffron: #FF9933;
@@ -1115,6 +1115,36 @@
     .lp-review-item { border:1px solid #e2e8f0; border-radius:12px; padding:.8rem 1rem; background:#fff;
       font-size:.9rem; line-height:1.55; color:#334155; }
     .lp-review-item strong { color:#0a194e; }
+    /* View navigation (2026-12-20): landing / portal / free-test separate views */
+    .lp-back-row { position:relative; z-index:4; margin:0 auto 1rem; }
+    .lp-back-btn { display:inline-block; cursor:pointer; font-weight:800; font-size:.92rem;
+      padding:.6rem 1.1rem; border-radius:999px; color:#0a194e;
+      background:rgba(255,255,255,.94); border:1.5px solid rgba(255,153,51,.6);
+      box-shadow:0 6px 18px rgba(2,6,23,.35); }
+    .lp-back-btn:active { transform:scale(.98); }
+    /* Focus Mode (2026-12-20): calm, distraction-free while a question is active */
+    body.focus-mode { background:#eef2f7 !important; }
+    body.focus-mode #cosmicMathCanvas,
+    body.focus-mode #legendsFloatingLayer,
+    body.focus-mode #legendsMobileStrip,
+    body.focus-mode #confettiCanvas,
+    body.focus-mode .portal-header,
+    body.focus-mode .portal-footer,
+    body.focus-mode .role-tabs-wrapper,
+    body.focus-mode .lp-back-row,
+    body.focus-mode #appreciationBadge,
+    body.focus-mode .reward-pill { display:none !important; }
+    body.focus-mode .app-card, body.focus-mode .lp-card {
+      background:#ffffff !important; border:1px solid #e2e8f0 !important;
+      box-shadow:0 8px 24px rgba(15,23,42,.08) !important; }
+    /* Calm timer (2026-12-20): colour shift only, never flashing */
+    .timer-widget, .timer-widget.warning { animation:none !important; }
+    .quiz-progress-wrap { height:6px; background:#e2e8f0; border-radius:99px; overflow:hidden; margin:.2rem 0 1rem; }
+    .quiz-progress-bar { height:100%; width:0; background:linear-gradient(90deg,#FF9933,#138808); transition:width .3s ease; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+      #cosmicMathCanvas, #legendsFloatingLayer { display:none !important; }
+    }
   </style>
 </head>
 <body class="legends-visible">
@@ -1182,7 +1212,7 @@
 
   <!-- Navigation Header -->
   <header class="portal-header">
-    <div class="brand-wrapper" style="cursor: pointer;" onclick="switchRole('student')">
+    <div class="brand-wrapper" style="cursor: pointer;" onclick="lpShowView('home')">
       <div class="brand-icon">∑</div>
       <div class="portal-brand">
         <h1 id="headerPortalName">DP_MATH_QUIZ</h1>
@@ -1191,7 +1221,7 @@
     </div>
 
     <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; justify-content: center;">
-      <button class="gk-header-btn" id="headerGkBtn" onclick="openGkPortal()">
+      <button class="gk-header-btn" id="headerGkBtn" onclick="lpGoGk()">
         🌿 Sanjivani International Monthly GK Quiz
       </button>
     </div>
@@ -1200,7 +1230,8 @@
   <main class="container">
 
 
-    <!-- ===== Phase 1 landing (2026-12-20): public offer above the existing portal ===== -->
+    <!-- ===== Landing view (default): public offer; portal/free-test are separate views ===== -->
+    <div id="landingView">
     <section class="lp-section lp-hero" id="landingTop">
       <span class="lp-eyebrow">DP MATH WORLD</span>
       <h2>Maths Practice for Classes 5–10<br/>and Competitive Exams</h2>
@@ -1208,7 +1239,7 @@
       <p class="lp-lead">Practice maths at home, without tuition timings. Try a free test first — no PIN, no sign-up — and see your score and weak areas instantly.</p>
       <p class="lp-trust">By Dibin P Haridasan, Mathematics Teacher</p>
       <div class="lp-cta-row">
-        <a class="lp-btn lp-btn-primary" href="#freeTests">▶ Start Free Test</a>
+        <a class="lp-btn lp-btn-primary" href="#free-test">▶ Start Free Test</a>
         <a class="lp-btn lp-btn-ghost" href="#schoolMaths">Explore Classes 5–10</a>
         <a class="lp-btn lp-btn-ghost" href="#competitiveExams">Competitive Exams</a>
       </div>
@@ -1216,7 +1247,7 @@
         <div class="lp-entry">
           <strong>🎯 Free Test (No PIN)</strong>
           <span>10 questions. Class 7 Triangles or SSC Quantitative Aptitude.</span>
-          <a class="lp-btn lp-btn-primary lp-btn-small" href="#freeTests">Try Free</a>
+          <a class="lp-btn lp-btn-primary lp-btn-small" href="#free-test">Try Free</a>
         </div>
         <div class="lp-entry">
           <strong>👤 Member Login</strong>
@@ -1231,22 +1262,6 @@
       </div>
     </section>
 
-    <section class="lp-section lp-card" id="freeTests">
-      <h3 class="lp-h">🎯 Free Tests — No PIN Needed</h3>
-      <p class="lp-note">Pick a test. You get your score, explanations and weak topics instantly. Free-test results are shown only on this screen — they are not recorded anywhere.</p>
-      <div class="lp-cta-row" style="justify-content:flex-start;">
-        <button type="button" class="lp-btn lp-btn-primary" onclick="lpStartFreeTest('class7')">Class 7 Triangles — 10 Questions</button>
-        <button type="button" class="lp-btn lp-btn-navy" onclick="lpStartFreeTest('ssc')">SSC Quantitative Aptitude — 10 Questions</button>
-      </div>
-      <div id="lpTestPlayer" style="display:none;">
-        <div class="lp-test-head">
-          <strong id="lpTestTitle" style="color:#0a194e;"></strong>
-          <span id="lpTestCounter" style="color:#64748b;font-weight:700;font-size:.88rem;"></span>
-        </div>
-        <div class="lp-progress"><div id="lpTestProgressBar"></div></div>
-        <div id="lpTestBody"></div>
-      </div>
-    </section>
 
     <section class="lp-section lp-card" id="schoolMaths">
       <h3 class="lp-h">📚 School Maths — Classes 5 to 10</h3>
@@ -1300,7 +1315,41 @@
       </div>
     </section>
 
-    <!-- Existing portal below: role tabs, logins, GK, admin (unchanged) -->
+    <!-- Legends strip on the landing view -->
+      <section id="legendsMobileStrip" aria-label="Legends of Indian Mathematics">
+        <div class="legends-strip-header">
+          <span class="legends-strip-title">✨ Legends of Indian Mathematics</span>
+        </div>
+        <div class="legends-marquee-viewport">
+          <div class="legends-marquee-track" id="legendsMarqueeTrack"></div>
+        </div>
+      </section>
+    </div><!-- /landingView -->
+
+    <!-- ===== Free Test view (separate page-like view) ===== -->
+    <div id="freeTestView" style="display:none;">
+      <div class="lp-back-row"><button type="button" class="lp-back-btn" onclick="lpShowView('home')">← Back to Home</button></div>
+    <section class="lp-section lp-card" id="freeTests">
+      <h3 class="lp-h">🎯 Free Tests — No PIN Needed</h3>
+      <p class="lp-note">Pick a test. You get your score, explanations and weak topics instantly. Free-test results are shown only on this screen — they are not recorded anywhere.</p>
+      <div class="lp-cta-row" style="justify-content:flex-start;">
+        <button type="button" class="lp-btn lp-btn-primary" onclick="lpStartFreeTest('class7')">Class 7 Triangles — 10 Questions</button>
+        <button type="button" class="lp-btn lp-btn-navy" onclick="lpStartFreeTest('ssc')">SSC Quantitative Aptitude — 10 Questions</button>
+      </div>
+      <div id="lpTestPlayer" style="display:none;">
+        <div class="lp-test-head">
+          <strong id="lpTestTitle" style="color:#0a194e;"></strong>
+          <span id="lpTestCounter" style="color:#64748b;font-weight:700;font-size:.88rem;"></span>
+        </div>
+        <div class="lp-progress"><div id="lpTestProgressBar"></div></div>
+        <div id="lpTestBody"></div>
+      </div>
+    </section>
+    </div><!-- /freeTestView -->
+
+    <!-- ===== Portal view: role tabs, logins, GK, admin (existing flows) ===== -->
+    <div id="portalView" style="display:none;">
+      <div class="lp-back-row"><button type="button" class="lp-back-btn" onclick="lpShowView('home')">← Back to Home</button></div>
     <!-- Portal Navigation Tabs -->
     <div class="role-tabs-wrapper" id="mainRoleTabsWrapper">
       <div class="role-tabs">
@@ -1512,14 +1561,6 @@
 
       </section>
       <!-- Mobile & Tablet Scrolling Indian Mathematicians Strip -->
-      <section id="legendsMobileStrip" aria-label="Legends of Indian Mathematics">
-        <div class="legends-strip-header">
-          <span class="legends-strip-title">✨ Legends of Indian Mathematics</span>
-        </div>
-        <div class="legends-marquee-viewport">
-          <div class="legends-marquee-track" id="legendsMarqueeTrack"></div>
-        </div>
-      </section>
 
       <!-- STEP 2: Chapter Selection Hub -->
       <section id="chapterSelectionCard" class="app-card" style="display: none;">
@@ -1575,7 +1616,7 @@
         </div>
 
         <div style="display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 0.65rem 1rem; border-radius: 10px; border: 1px solid #e2e8f0; margin-bottom: 1.4rem;">
-          <span style="font-size: 0.85rem; font-weight: 600; color: #475569;">Timer "Tik-Tik" Sound</span>
+          <span style="font-size: 0.85rem; font-weight: 600; color: #475569;">Timer sound (last 5 seconds)</span>
           <input type="checkbox" id="studentAudioToggle" checked style="width: 18px; height: 18px; cursor: pointer;" />
         </div>
 
@@ -1626,6 +1667,7 @@
 
           <div style="font-family: var(--font-mono); font-weight: 700; color: var(--brand-blue);" id="quizScoreTracker">Score: 0</div>
         </div>
+        <div class="quiz-progress-wrap" aria-hidden="true"><div class="quiz-progress-bar" id="quizProgressBar"></div></div>
 
         <div id="quizQuestionArea">
           <span class="question-topic" id="qTopic"></span>
@@ -1834,6 +1876,7 @@
 
       </section>
     </div>
+    </div><!-- /portalView -->
   </main>
 
   <!-- Compact Bottom-Left Teacher Profile Dock (Address Removed, Icon-Only Social Links) -->
@@ -1876,8 +1919,8 @@
   </footer>
 
   <!-- Existing Configuration & Question Banks -->
-  <script src="config.js?v=20261220-part2"></script>
-  <script src="questions.js?v=20261220-part2"></script>
+  <script src="config.js?v=20261220-nav"></script>
+  <script src="questions.js?v=20261220-nav"></script>
 
   <!-- Firebase SDK Module (Firestore + Google Auth + Unique Mobile Lock) -->
   <script type="module">
@@ -2370,6 +2413,9 @@
           && document.body.classList.contains("legends-visible")
           && !document.body.classList.contains("quiz-clean-mode");
 
+        if (document.body.classList.contains("focus-mode")) {
+          setTimeout(animateOrbs, 600); return;
+        }
         if (shouldRun) {
           const vh = window.innerHeight;
           const vw = window.innerWidth;
@@ -2599,6 +2645,9 @@
       }
 
       function drawFrame() {
+        if (document.body.classList.contains("focus-mode")) {
+          setTimeout(drawFrame, 600); return;
+        }
         if (!document.hidden && !document.body.classList.contains("quiz-clean-mode")) {
           globalRotation += 0.0014;
 
@@ -2754,13 +2803,21 @@
       const studentView = document.getElementById("studentRoleView");
       const loginCard = document.getElementById("studentLoginCard");
       const quizCard = document.getElementById("studentQuizCard");
+      const questionArea = document.getElementById("quizQuestionArea");
+      const portalView = document.getElementById("portalView");
+      const landingView = document.getElementById("landingView");
 
-      const isStudentViewVisible = studentView && studentView.style.display !== "none";
+      const isPortalVisible = !portalView || portalView.style.display !== "none";
+      const isLandingVisible = Boolean(landingView) && landingView.style.display !== "none";
+      const isStudentViewVisible = isPortalVisible && studentView && studentView.style.display !== "none";
       const isLoginVisible = isStudentViewVisible && loginCard && loginCard.style.display !== "none";
       const isQuizVisible = isStudentViewVisible && quizCard && quizCard.style.display !== "none";
+      // Focus Mode: only while a question is active (not on the result screen).
+      const isQuestionActive = isQuizVisible && questionArea && questionArea.style.display !== "none";
 
       document.body.classList.toggle("quiz-clean-mode", Boolean(isQuizVisible));
-      document.body.classList.toggle("legends-visible", Boolean(isLoginVisible));
+      document.body.classList.toggle("focus-mode", Boolean(isQuestionActive));
+      document.body.classList.toggle("legends-visible", Boolean(isLandingVisible || isLoginVisible));
 
       if (!isLoginVisible && typeof closeLegendModal === "function") {
         closeLegendModal();
@@ -3058,10 +3115,10 @@
         const gain = audioCtx.createGain();
 
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(isUrgent ? 880 : 620, audioCtx.currentTime);
+        osc.frequency.setValueAtTime(660, audioCtx.currentTime);
         osc.frequency.exponentialRampToValueAtTime(120, audioCtx.currentTime + 0.03);
 
-        gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.07, audioCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.03);
 
         osc.connect(gain);
@@ -3072,10 +3129,28 @@
       } catch (e) {}
     }
 
+    function playTimeUpTone() {
+      const toggle = document.getElementById("studentAudioToggle");
+      if (toggle && !toggle.checked) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(440, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.09, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + 0.3);
+      } catch (e) {}
+    }
+
     // --- 5. Celebration Effects ---
     let trophies = { lightning: 0, bullseye: 0, brain: 0, star: 0 };
 
     function triggerAppreciation(elapsedSeconds) {
+      if (document.body.classList.contains("focus-mode")) return; // celebrate only after finishing
       const badge = document.getElementById("appreciationBadge");
       badge.className = "appreciation-popup";
 
@@ -3486,6 +3561,7 @@
       document.getElementById("pinErrorMessage").style.display = "none";
       updateLoginLockUI();
       syncPortalVisualState();
+      if (typeof lpShowView === "function") lpShowView("home");
     }
 
     // --- 7. Monthly GK Quiz ---
@@ -3676,11 +3752,13 @@
 
       timerInterval = setInterval(() => {
         timeLeft--;
-        playTikSound(timeLeft <= 8);
+        // Concentration-friendly: soft tick only in the last 5 seconds.
+        if (timeLeft <= 5 && timeLeft > 0) playTikSound(true);
         updateTimerDisplay();
 
         if (timeLeft <= 0) {
           clearInterval(timerInterval);
+          playTimeUpTone();
           handleTimeOut();
         }
       }, 1000);
@@ -3695,11 +3773,13 @@
       const offset = 100 - (timeLeft / TIME_PER_QUESTION) * 100;
       progress.style.strokeDashoffset = offset;
 
-      if (timeLeft <= 8) {
-        widget.classList.add("warning");
-        progress.style.stroke = "var(--rose-border)";
+      // Calm colour shift only: amber in last 10s, red in last 5s, no flashing.
+      widget.classList.remove("warning");
+      if (timeLeft <= 5) {
+        progress.style.stroke = "#dc2626";
+      } else if (timeLeft <= 10) {
+        progress.style.stroke = "#d97706";
       } else {
-        widget.classList.remove("warning");
         progress.style.stroke = "var(--brand-blue)";
       }
     }
@@ -3707,6 +3787,8 @@
     function loadQuestion() {
       const q = activeQuizQuestions[currentIndex];
       document.getElementById("quizCounter").textContent = `Question ${currentIndex + 1} of ${activeQuizQuestions.length}`;
+      const quizProgressBar = document.getElementById("quizProgressBar");
+      if (quizProgressBar) quizProgressBar.style.width = Math.round(((currentIndex + 1) / activeQuizQuestions.length) * 100) + "%";
       document.getElementById("qTopic").textContent = q.topic;
       document.getElementById("qText").textContent = q.question;
 
@@ -3819,6 +3901,8 @@
         document.getElementById("feedbackText").textContent = `Great practice run, ${activeStudent.name}! You scored ${score} of 3.`;
         document.getElementById("btnAfterQuizAction").textContent = "Ready for Official Quiz →";
       }
+      syncPortalVisualState(); // question area hidden -> Focus Mode off
+      if (typeof shootConfetti === "function") shootConfetti();
     }
 
    // --- 9. Admin Portal Data Management ---
@@ -3963,6 +4047,7 @@
         await window.firebaseSignOutUser();
       }
       adminAuthMethod = null;
+      if (typeof lpShowView === "function") lpShowView("home");
     }
 
     function setAdminActiveGrade(gradeKey) {
@@ -4186,13 +4271,78 @@
     function lpWaLink(message) {
       return "https://wa.me/" + LP_WA_NUMBER + "?text=" + encodeURIComponent(message);
     }
-    function lpGoPortalLogin(mode) {
+    // --- View router: landing / portal / free-test as separate page-like views ---
+    var LP_VIEWS = ["home", "free-test", "school-login", "member-login", "portal", "gk", "admin"];
+    var LP_LANDING_ANCHORS = ["landingTop", "schoolMaths", "competitiveExams", "pricing"];
+    function lpApplyView(view) {
+      var landing = document.getElementById("landingView");
+      var free = document.getElementById("freeTestView");
+      var portal = document.getElementById("portalView");
+      if (!landing || !free || !portal) return;
+      var isFree = view === "free-test";
+      var isPortal = ["school-login", "member-login", "portal", "gk", "admin"].indexOf(view) !== -1;
+      landing.style.display = (!isFree && !isPortal) ? "block" : "none";
+      free.style.display = isFree ? "block" : "none";
+      portal.style.display = isPortal ? "block" : "none";
+      if (!isFree) document.body.classList.remove("focus-mode");
+      if (typeof syncPortalVisualState === "function") syncPortalVisualState();
+      window.scrollTo(0, 0);
+    }
+    function lpShowView(view) {
+      if (LP_VIEWS.indexOf(view) === -1) view = "home";
+      // Never leave the portal mid-assessment.
+      if (typeof isQuizLocked !== "undefined" && isQuizLocked && view !== "portal") {
+        alert("Action blocked: Assessment is currently in progress!");
+        return;
+      }
+      if ("#" + view !== window.location.hash) {
+        history.pushState(null, "", "#" + view);
+      }
+      lpApplyView(view);
+    }
+    function lpRouteFromHash() {
+      var hash = (window.location.hash || "").replace(/^#/, "");
+      // Browser Back must not leave the portal mid-assessment.
+      if (typeof isQuizLocked !== "undefined" && isQuizLocked &&
+          ["school-login", "member-login", "portal", "gk", "admin"].indexOf(hash) === -1) {
+        history.pushState(null, "", "#portal");
+        lpApplyView("portal");
+        return;
+      }
+      if (LP_VIEWS.indexOf(hash) !== -1) {
+        if (hash === "school-login" || hash === "member-login") {
+          lpGoPortalLogin(hash === "member-login" ? "external" : "school", true);
+        } else if (hash === "gk") {
+          lpGoGk(true);
+        } else if (hash === "admin") {
+          if (typeof switchRole === "function") switchRole("admin");
+          lpApplyView("admin");
+        } else {
+          lpApplyView(hash);
+        }
+      } else if (LP_LANDING_ANCHORS.indexOf(hash) !== -1) {
+        lpApplyView("home");
+        var el = document.getElementById(hash);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        lpApplyView("home");
+      }
+    }
+    window.addEventListener("hashchange", lpRouteFromHash);
+    window.addEventListener("popstate", lpRouteFromHash);
+    function lpGoPortalLogin(mode, fromHash) {
       if (typeof switchRole === "function") switchRole("student");
       var view = document.getElementById("studentRoleView");
       if (view && view.style.display === "none") return; // night-lock or quiz lock already messaged
       if (typeof setStudentLoginMode === "function") setStudentLoginMode(mode);
-      var card = document.getElementById("studentLoginCard");
-      if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+      var target = mode === "external" ? "member-login" : "school-login";
+      if (fromHash) lpApplyView(target); else lpShowView(target);
+    }
+    function lpGoGk(fromHash) {
+      if (typeof openGkPortal === "function") openGkPortal();
+      var view = document.getElementById("gkRoleView");
+      if (view && view.style.display === "none") return;
+      if (fromHash) lpApplyView("gk"); else lpShowView("gk");
     }
     function lpShuffle(arr) {
       var a = arr.slice();
@@ -4237,12 +4387,14 @@
                  explanation: q.explanation };
       }) : lpClass7Questions();
       if (!questions.length) { alert("Free test is loading. Please try again in a few seconds."); return; }
+      lpShowView("free-test");
+      document.body.classList.add("focus-mode");
       lpTestState = { kind: kind, questions: questions, index: 0, score: 0, answers: [] };
       document.getElementById("lpTestTitle").textContent =
         kind === "ssc" ? "SSC Quantitative Aptitude — Free Sample" : "Class 7 Triangles — Free Test";
       document.getElementById("lpTestPlayer").style.display = "block";
-      document.getElementById("freeTests").scrollIntoView({ behavior: "smooth", block: "start" });
       lpRenderFreeQuestion();
+      document.getElementById("lpTestPlayer").scrollIntoView({ behavior: "smooth", block: "start" });
     }
     function lpEsc(s) {
       return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -4292,6 +4444,8 @@
       else lpRenderFreeResult();
     }
     function lpRenderFreeResult() {
+      document.body.classList.remove("focus-mode");
+      if (typeof shootConfetti === "function") shootConfetti();
       var st = lpTestState;
       document.getElementById("lpTestProgressBar").style.width = "100%";
       document.getElementById("lpTestCounter").textContent = "Test complete";
@@ -4324,8 +4478,10 @@
         '<button type="button" class="lp-btn lp-btn-ghost" style="color:#0a194e;border-color:#94a3b8;" onclick="lpStartFreeTest(\'' +
         (isSsc ? "class7" : "ssc") + '\')">' + (isSsc ? "Try Class 7 Test" : "Try SSC Test") + "</button></div>" +
         '<h4 style="color:#0a194e;margin:1.2rem 0 0;">Answer Review</h4><div class="lp-review">' + review + "</div>";
-      document.getElementById("freeTests").scrollIntoView({ behavior: "smooth", block: "start" });
+      window.scrollTo(0, 0);
     }
+    // Initial route: shareable hashes open the right view; default landing.
+    lpRouteFromHash();
   </script>
 </body>
 </html>
