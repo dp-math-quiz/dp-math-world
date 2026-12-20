@@ -8,7 +8,7 @@
 'use strict';
 
 /* Bump this on each release: 'v2', 'v3', ... */
-const VERSION = '20261220-freetest';
+const VERSION = '20261220-plainlogo';
 const STATIC_CACHE = 'dp-math-world-static-' + VERSION;
 const RUNTIME_CACHE = 'dp-math-world-runtime-' + VERSION;
 const CURRENT_CACHES = [STATIC_CACHE, RUNTIME_CACHE];
@@ -25,6 +25,7 @@ const PRECACHE_URLS = [
   './icon.svg',
   './icon-192.svg',
   './icon-512.svg',
+  './icon-maskable.svg',
   './images/dp-logo.svg',
   './images/strong-base-maths.svg'
 ];
