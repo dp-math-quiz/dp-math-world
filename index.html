@@ -10,12 +10,12 @@
   <meta name="description" content="DP MATH WORLD — Maths practice for Classes 5–10 and competitive exams. Chapter-wise tests, instant scores, explanations and weak-area reports. Try a free test, no PIN needed. Every pack is just Rs 99/month." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dp-math-quiz.github.io/dp-math-world/" />
-  <link rel="icon" type="image/svg+xml" href="icon.svg?v=20261220-plainlogo" />
-  <link rel="apple-touch-icon" href="icon-192.svg?v=20261220-plainlogo" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg?v=20261220-tryfree" />
+  <link rel="apple-touch-icon" href="icon-192.svg?v=20261220-tryfree" />
   <meta property="og:image" content="https://dpmathworld.in/images/dp-logo.svg" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:image" content="https://dpmathworld.in/images/dp-logo.svg" />
-  <link rel="stylesheet" href="style.css?v=20261220-plainlogo" />
+  <link rel="stylesheet" href="style.css?v=20261220-tryfree" />
   <style>
     :root {
       --india-saffron: #FF9933;
@@ -1068,10 +1068,11 @@
     .lp-btn-navy { background:#0a194e; color:#fff; border:1px solid rgba(255,153,51,.55); }
     .lp-btn-wa { background:#128c4b; color:#fff; }
     .lp-btn-small { padding:.55rem .95rem; font-size:.86rem; border-radius:10px; }
-    .lp-entry-row { display:grid; grid-template-columns:1fr; gap:.6rem; max-width:640px; margin:0 auto; }
+    .lp-entry-row { display:grid; grid-template-columns:1fr; gap:.6rem; max-width:640px; margin:0 auto; align-items:stretch; }
     @media (min-width:640px){ .lp-entry-row{ grid-template-columns:repeat(3,1fr);} }
     .lp-entry { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.18);
-      border-radius:14px; padding:.9rem .8rem; color:#e2e8f0; }
+      border-radius:14px; padding:.9rem .8rem; color:#e2e8f0; display:flex; flex-direction:column; height:100%; box-sizing:border-box; }
+    .lp-entry .lp-btn { margin-top:auto; align-self:center; }
     .lp-entry strong { display:block; color:#fff; font-size:.95rem; margin-bottom:.25rem; }
     .lp-entry span { display:block; font-size:.8rem; color:#94a3b8; line-height:1.45; margin-bottom:.65rem; }
     /* Hero first-screen exam strip (2026-12-20): competitive exams highlighted without scrolling */
@@ -1100,11 +1101,10 @@
     .lp-exam-soon span { color:#fcd34d; }
     @media (max-width:639px){
       .lp-hero { padding:1rem .7rem .9rem; }
-      .lp-entry-row { grid-template-columns:repeat(3,1fr); gap:.45rem; }
-      .lp-entry { padding:.6rem .35rem; }
-      .lp-entry strong { font-size:.76rem; }
-      .lp-entry span { display:none; }
-      .lp-entry .lp-btn-small { padding:.45rem .4rem; font-size:.74rem; }
+      .lp-entry-row { grid-template-columns:1fr; gap:.5rem; }
+      .lp-entry { padding:.75rem .8rem; width:100%; }
+      .lp-entry strong { font-size:.92rem; }
+      .lp-entry .lp-btn-small { padding:.5rem .9rem; font-size:.85rem; }
       .lp-cta-row .lp-btn { padding:.65rem .9rem; font-size:.88rem; }
       .lp-exam-chip strong { font-size:.82rem; }
     }
@@ -1274,7 +1274,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="DP MATH" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="icon" href="icon.svg?v=20261220-plainlogo" type="image/svg+xml" />
+  <link rel="icon" href="icon.svg?v=20261220-tryfree" type="image/svg+xml" />
   <script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){}
   /* Background animation gate (Dibin, 2026-12-20): dark = original cosmic
      animation; light = static/plain to save data + load. Focus Mode,
@@ -1287,7 +1287,7 @@
     if(b&&(b.classList.contains('focus-mode')||b.classList.contains('quiz-clean-mode')))return false;
     return true;
   };</script>
-  <link rel="stylesheet" href="polish.css?v=20261220-plainlogo" />
+  <link rel="stylesheet" href="polish.css?v=20261220-tryfree" />
 </head>
 <body class="legends-visible">
 
@@ -1355,7 +1355,7 @@
   <!-- Navigation Header -->
   <header class="portal-header">
     <div class="brand-wrapper" style="cursor: pointer;" onclick="lpShowView('home')">
-      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261220-plainlogo" alt="DP MATH WORLD logo" width="46" height="46" /></div>
+      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261220-tryfree" alt="DP MATH WORLD logo" width="46" height="46" /></div>
       <div class="portal-brand">
         <h1 id="headerPortalName">DP_MATH_QUIZ</h1>
         <p id="headerTagline">Maths Made Easy</p>
@@ -1383,7 +1383,7 @@
       <p class="lp-lead">Practice maths at home, without tuition timings. Login and try a free 10-question test for your class or exam, and see your score and weak areas instantly.</p>
       <p class="lp-trust">By Dibin P Haridasan, Mathematics Teacher</p>
       <div class="lp-cta-row">
-        <a class="lp-btn lp-btn-primary" href="#free-test">▶ Start Free Test</a>
+        <a class="lp-btn lp-btn-primary" href="#free-test">▶ Try Free</a>
         <a class="lp-btn lp-btn-ghost" href="#schoolMaths">Explore Classes 5–10</a>
       </div>
       <div id="landingContinueRow" style="display:none; margin:0.4rem 0 0.8rem;">
@@ -1393,8 +1393,8 @@
       </div>
       <div class="lp-entry-row">
         <div class="lp-entry">
-          <strong>🎯 Free Test — 10 Questions</strong>
-          <span>For all grades • SSC • CTET</span>
+          <strong>🎯 Try Free</strong>
+          <span>10 Questions • For all grades • SSC • CTET</span>
           <a class="lp-btn lp-btn-primary lp-btn-small" href="#free-test">Try Free</a>
         </div>
         <div class="lp-entry">
@@ -1403,9 +1403,9 @@
           <button type="button" class="lp-btn lp-btn-ghost lp-btn-small" onclick="lpGoPortalLogin('external')">Member Login</button>
         </div>
         <div class="lp-entry">
-          <strong>🏫 School Student Login (Free)</strong>
-          <span>For our school students, with your class PIN — free concession.</span>
-          <button type="button" class="lp-btn lp-btn-ghost lp-btn-small" onclick="lpGoPortalLogin('school')">School Login</button>
+          <strong>🏫 DP Students</strong>
+          <span>PIN Login</span>
+          <button type="button" class="lp-btn lp-btn-ghost lp-btn-small" onclick="lpGoPortalLogin('school')">PIN Login</button>
         </div>
       </div>
       <div class="lp-exam-strip" id="heroExamStrip">
@@ -1425,7 +1425,7 @@
 
     <section class="lp-section lp-card sb-card" id="foundationMaths">
       <div class="sb-wrap">
-        <img class="sb-img" src="images/strong-base-maths.svg?v=20261220-plainlogo" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
+        <img class="sb-img" src="images/strong-base-maths.svg?v=20261220-tryfree" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
         <div class="sb-copy">
           <span class="sb-badge">LKG – CLASS 8</span>
           <h3 class="sb-title">STRONG BASE <span>MATHS</span></h3>
@@ -1455,8 +1455,8 @@
       <h3 class="lp-h">🏆 Competitive Exams</h3>
       <p class="lp-note">We are starting with SSC Quantitative Aptitude and CTET — a free 10-question test is live after login, and the CTET Paper II Mathematics bank (150 questions) is ready for members. Other exams will follow, in phases. <strong>Every pack is ₹99/month</strong> — Coming Soon packs will also launch at ₹99/month.</p>
       <div class="lp-grid">
-        <div class="lp-tile"><span class="lp-status lp-status-live">FREE SAMPLE LIVE</span><h4>SSC — Quantitative Aptitude</h4><p>Percentage, ratio, average, time &amp; work, speed, profit &amp; loss, interest, algebra, geometry and more. Topic tests and mocks are being built. <strong>Pack ₹99/month</strong> when topic tests launch.</p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpStartFreeTest()">Free Test</button> <a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20am%20preparing%20for%20SSC.%20Please%20add%20me%20to%20the%20DP%20MATH%20WORLD%20SSC%20Quantitative%20Aptitude%20waitlist%20and%20inform%20me%20when%20the%20SSC%20pack%20at%20Rs%2099/month%20is%20ready.">Join SSC Waitlist — Pack ₹99/month</a></div></div>
-        <div class="lp-tile"><span class="lp-status lp-status-live">PAPER II MATHS LIVE</span><h4>CTET — Paper I &amp; Paper II</h4><p>Paper II Mathematics (150 questions) and Paper II Social Studies (583 questions, English + Hindi) banks are live. Other CTET sections are being built in batches — see the full Paper I / Paper II structure. <strong>CTET Pack ₹99/month.</strong></p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpShowView('ctet')">Explore CTET Sections</button> <button type="button" class="lp-btn lp-btn-navy lp-btn-small" onclick="lpStartFreeTest()">Free Test</button> <a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20am%20preparing%20for%20CTET.%20Please%20add%20me%20to%20the%20DP%20MATH%20WORLD%20CTET%20Maths%20%26%20Pedagogy%20waitlist%20and%20inform%20me%20about%20the%20CTET%20pack%20at%20Rs%2099/month.">CTET Pack @ ₹99/month</a></div></div>
+        <div class="lp-tile"><span class="lp-status lp-status-live">FREE SAMPLE LIVE</span><h4>SSC — Quantitative Aptitude</h4><p>Percentage, ratio, average, time &amp; work, speed, profit &amp; loss, interest, algebra, geometry and more. Topic tests and mocks are being built. <strong>Pack ₹99/month</strong> when topic tests launch.</p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpStartFreeTest()">Try Free</button> <a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20am%20preparing%20for%20SSC.%20Please%20add%20me%20to%20the%20DP%20MATH%20WORLD%20SSC%20Quantitative%20Aptitude%20waitlist%20and%20inform%20me%20when%20the%20SSC%20pack%20at%20Rs%2099/month%20is%20ready.">Join SSC Waitlist — Pack ₹99/month</a></div></div>
+        <div class="lp-tile"><span class="lp-status lp-status-live">PAPER II MATHS LIVE</span><h4>CTET — Paper I &amp; Paper II</h4><p>Paper II Mathematics (150 questions) and Paper II Social Studies (583 questions, English + Hindi) banks are live. Other CTET sections are being built in batches — see the full Paper I / Paper II structure. <strong>CTET Pack ₹99/month.</strong></p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpShowView('ctet')">Explore CTET Sections</button> <button type="button" class="lp-btn lp-btn-navy lp-btn-small" onclick="lpStartFreeTest()">Try Free</button> <a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20am%20preparing%20for%20CTET.%20Please%20add%20me%20to%20the%20DP%20MATH%20WORLD%20CTET%20Maths%20%26%20Pedagogy%20waitlist%20and%20inform%20me%20about%20the%20CTET%20pack%20at%20Rs%2099/month.">CTET Pack @ ₹99/month</a></div></div>
         <div class="lp-tile" id="exam-rrb"><span class="lp-status lp-status-soon">COMING SOON</span><h4>RRB / Railways</h4><p>Maths practice for railway exams, after SSC. <strong>Pack ₹99/month</strong> at launch.</p><div class="lp-tile-actions"><a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20want%20to%20join%20the%20DP%20MATH%20WORLD%20RRB/Railways%20waitlist%20for%20the%20pack%20at%20Rs%2099/month%20at%20launch.">Join Waitlist — Pack ₹99/month</a></div></div>
         <div class="lp-tile" id="exam-banking"><span class="lp-status lp-status-soon">COMING SOON</span><h4>Banking</h4><p>Quantitative aptitude practice for bank exams, after SSC. <strong>Pack ₹99/month</strong> at launch.</p><div class="lp-tile-actions"><a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20want%20to%20join%20the%20DP%20MATH%20WORLD%20Banking%20exams%20waitlist%20for%20the%20pack%20at%20Rs%2099/month%20at%20launch.">Join Waitlist — Pack ₹99/month</a></div></div>
         <div class="lp-tile" id="exam-upsc"><span class="lp-status lp-status-soon">COMING SOON</span><h4>UPSC CSAT</h4><p>Aptitude practice for the CSAT paper, in a later phase. <strong>Pack ₹99/month</strong> at launch.</p><div class="lp-tile-actions"><a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20want%20to%20join%20the%20DP%20MATH%20WORLD%20UPSC%20CSAT%20waitlist%20for%20the%20pack%20at%20Rs%2099/month%20at%20launch.">Join Waitlist — Pack ₹99/month</a></div></div>
@@ -1480,14 +1480,14 @@
           <span class="lp-status lp-status-soon">COMING SOON — ₹99/MONTH AT LAUNCH</span>
           <h4>Coming Soon Packs — ₹99/month</h4>
           <p>SSC topic tests, RRB, Banking, UPSC CSAT and Kerala PSC packs, and the remaining CTET sections are being built in phases. Each will launch at <strong>₹99/month</strong> — join the waitlist for your class/exam above and we will inform you on WhatsApp when it is ready.</p>
-          <p><strong>School students:</strong> our school students continue to get free access with their class PIN, as a special concession. Use “School Student Login (Free)” above.</p>
+          <p><strong>School students:</strong> our school students continue to get free access with their class PIN, as a special concession. Use “DP Students” above.</p>
         </div>
       </div>
       <div class="lp-faq" style="margin-top:1rem;">
         <details><summary>Is the free test really free? Do I need a PIN?</summary><p>Yes. Login, and you get one free 10-question test for the class/exam in your profile. Your score and explanations appear instantly and the score is saved in your profile.</p></details>
         <details><summary>How much is each pack, and how do I join?</summary><p>Every pack is ₹99/month for now — Classes 5–10 and SSC, CTET, RRB, Banking, UPSC CSAT and Kerala PSC. Tap the pack's WhatsApp button above (or “Join a Pack on WhatsApp”), tell us the pack name, and we will confirm the pack, share UPI payment details, and activate your access manually after payment. Coming Soon packs launch at ₹99/month too; the waitlist only reserves your intimation, it does not unlock unfinished content. Please ask on WhatsApp for the current activation time.</p></details>
         <details><summary>Which classes and exams are ready today?</summary><p>Class 5 Maths Mela (15 chapters, 2,250 questions with Easy/Moderate/Difficult levels), Class 6 Ganita Prakash (10 chapters, 1,500 questions), Class 7 Ganita Prakash Part 1 and Part 2 (15 chapters, 2,250 questions with Easy/Moderate/Difficult levels), Class 8 Ganita Prakash Part 1 and Part 2 (14 chapters, 2,100 questions with Easy/Moderate/Difficult levels), Class 9 Ganita Manjari Part 1 and Part 2 (14 chapters, 2,100 questions), Class 10 Board Special (14 chapters × 200 = 2,800 questions, 50 Easy + 75 Moderate + 75 Difficult, case-based and assertion-reason board pattern) and CTET Paper II Mathematics (150 questions) and Paper II Social Studies (583 questions, English + Hindi) tests are live for members, plus free SSC and CTET samples. Other CTET sections and other exams are coming soon at ₹99/month — join the waitlist to be informed.</p></details>
-        <details><summary>I am one of your school students. Should I pay?</summary><p>No. Use “School Student Login (Free)” with your class, division, name and personal PIN, exactly as before.</p></details>
+        <details><summary>I am one of your school students. Should I pay?</summary><p>No. Use “DP Students” PIN Login with your class, division, name and personal PIN, exactly as before.</p></details>
         <details><summary>What device do I need?</summary><p>Any smartphone, tablet or computer with a browser and internet. The tests work well on mobile.</p></details>
         <details><summary>Refund, renewal or support questions?</summary><p>Please ask on WhatsApp before joining, so you get the current terms clearly.</p></details>
       </div>
@@ -1509,10 +1509,10 @@
     <div id="freeTestView" style="display:none;">
       <div class="lp-back-row"><button type="button" class="lp-back-btn" onclick="lpShowView('home')">← Back to Home</button></div>
     <section class="lp-section lp-card" id="freeTests">
-      <h3 class="lp-h">🎯 Free Test — 10 Questions</h3>
+      <h3 class="lp-h">🎯 Try Free — 10 Questions</h3>
       <p class="lp-note">For all grades • SSC • CTET. Login first: your free test is for the class/exam in your profile, and it can be taken <strong>once</strong> per account. Your score is saved to your profile.</p>
       <div class="lp-cta-row" style="justify-content:flex-start;">
-        <button type="button" class="lp-btn lp-btn-primary" id="lpFreeStartBtn" onclick="lpStartFreeTest()">▶ Start My Free Test</button>
+        <button type="button" class="lp-btn lp-btn-primary" id="lpFreeStartBtn" onclick="lpStartFreeTest()">▶ Try Free</button>
       </div>
       <p class="lp-note" id="lpFreeStatus" style="display:none;"></p>
       <div id="lpTestPlayer" style="display:none;">
@@ -1574,13 +1574,13 @@
         <h4 style="color:#0a194e;margin:1.2rem 0 0.6rem;">Paper I — Classes 1 to 5</h4>
         <div class="lp-grid">
           <div class="lp-tile"><span class="lp-status lp-status-soon">COMING SOON</span><h4>Child Development &amp; Pedagogy — 30 Marks</h4><p>Child development, learning and pedagogy for primary classes. Question bank being built.</p><div class="lp-tile-actions"><a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20am%20preparing%20for%20CTET%20Paper%20I.%20Please%20add%20me%20to%20the%20Child%20Development%20and%20Pedagogy%20waitlist.">Join Waitlist</a></div></div>
-          <div class="lp-tile"><span class="lp-status lp-status-soon">COMING SOON</span><h4>Mathematics — 30 Marks</h4><p>Content 15 + maths pedagogy 15: shapes, numbers, operations, measurement, data handling, patterns and money. Full bank coming soon; try the free test meanwhile.</p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpStartFreeTest()">Free Test</button> <a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20am%20preparing%20for%20CTET%20Paper%20I%20Mathematics.%20Please%20add%20me%20to%20the%20waitlist.">Join Waitlist</a></div></div>
+          <div class="lp-tile"><span class="lp-status lp-status-soon">COMING SOON</span><h4>Mathematics — 30 Marks</h4><p>Content 15 + maths pedagogy 15: shapes, numbers, operations, measurement, data handling, patterns and money. Full bank coming soon; try the free test meanwhile.</p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpStartFreeTest()">Try Free</button> <a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20am%20preparing%20for%20CTET%20Paper%20I%20Mathematics.%20Please%20add%20me%20to%20the%20waitlist.">Join Waitlist</a></div></div>
           <div class="lp-tile"><span class="lp-status lp-status-soon">COMING SOON</span><h4>Environmental Studies (EVS) — 30 Marks</h4><p>EVS content and pedagogy for primary classes. Question bank being built.</p><div class="lp-tile-actions"><a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20am%20preparing%20for%20CTET%20Paper%20I%20EVS.%20Please%20add%20me%20to%20the%20waitlist.">Join Waitlist</a></div></div>
         </div>
         <h4 style="color:#0a194e;margin:1.4rem 0 0.6rem;">Paper II — Classes 6 to 8</h4>
         <div class="lp-grid">
           <div class="lp-tile"><span class="lp-status lp-status-soon">COMING SOON</span><h4>Child Development &amp; Pedagogy — 30 Marks</h4><p>Child development, learning and pedagogy for upper-primary classes. Question bank being built.</p><div class="lp-tile-actions"><a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20am%20preparing%20for%20CTET%20Paper%20II.%20Please%20add%20me%20to%20the%20Child%20Development%20and%20Pedagogy%20waitlist.">Join Waitlist</a></div></div>
-          <div class="lp-tile"><span class="lp-status lp-status-live">AVAILABLE — 150 QUESTIONS</span><h4>Mathematics — 30 Marks</h4><p>Part of Mathematics &amp; Science (60 marks). Content 20 + maths pedagogy 10 in the exam. Live bank: <strong>150 questions</strong> (50 Easy + 50 Moderate + 50 Difficult) — number system, algebra, geometry, mensuration, data handling and maths pedagogy. Member login needed for the full bank.</p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpStartCtetPaper2Maths()">Start Paper II Maths Test</button> <button type="button" class="lp-btn lp-btn-navy lp-btn-small" onclick="lpStartFreeTest()">Free Test</button></div></div>
+          <div class="lp-tile"><span class="lp-status lp-status-live">AVAILABLE — 150 QUESTIONS</span><h4>Mathematics — 30 Marks</h4><p>Part of Mathematics &amp; Science (60 marks). Content 20 + maths pedagogy 10 in the exam. Live bank: <strong>150 questions</strong> (50 Easy + 50 Moderate + 50 Difficult) — number system, algebra, geometry, mensuration, data handling and maths pedagogy. Member login needed for the full bank.</p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpStartCtetPaper2Maths()">Start Paper II Maths Test</button> <button type="button" class="lp-btn lp-btn-navy lp-btn-small" onclick="lpStartFreeTest()">Try Free</button></div></div>
           <div class="lp-tile"><span class="lp-status lp-status-soon">COMING SOON</span><h4>Science — 30 Marks</h4><p>Part of Mathematics &amp; Science (60 marks). Science content and pedagogy bank being built.</p><div class="lp-tile-actions"><a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20am%20preparing%20for%20CTET%20Paper%20II%20Science.%20Please%20add%20me%20to%20the%20waitlist.">Join Waitlist</a></div></div>
           <div class="lp-tile"><span class="lp-status lp-status-live">AVAILABLE — 583 QUESTIONS</span><h4>Social Studies / Social Science — 60 Marks</h4><p>Alternative to Mathematics &amp; Science in Paper II: content 40 + pedagogy 20 in the exam. Live bank: <strong>583 questions</strong> (516 content + 67 SST pedagogy), in <strong>English + Hindi</strong> — choose your language in the test, switch anytime. Built in batches toward 1,000+. Member login needed for the full bank.</p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpStartCtetPaper2Sst()">Start Paper II SST Test</button></div></div>
         </div>
@@ -2334,10 +2334,10 @@
   </footer>
 
   <!-- Existing Configuration & Question Banks -->
-  <script src="config.js?v=20261220-plainlogo"></script>
-  <script src="questions.js?v=20261220-plainlogo"></script>
-  <script src="class5-questions.js?v=20261220-plainlogo"></script>
-  <script src="class6-questions.js?v=20261220-plainlogo"></script>
+  <script src="config.js?v=20261220-tryfree"></script>
+  <script src="questions.js?v=20261220-tryfree"></script>
+  <script src="class5-questions.js?v=20261220-tryfree"></script>
+  <script src="class6-questions.js?v=20261220-tryfree"></script>
 
   <!-- Firebase SDK Module (Firestore + Google Auth + Unique Mobile Lock) -->
   <script type="module">
@@ -7328,7 +7328,7 @@ if (typeof module !== "undefined" && module.exports) {
     // guard inside makes double-calls harmless.
     if (typeof restorePersistentSession === "function") restorePersistentSession();
   </script>
-  <script src="polish.js?v=20261220-plainlogo" defer></script>
-  <script src="pwa-register.js?v=20261220-plainlogo" defer></script>
+  <script src="polish.js?v=20261220-tryfree" defer></script>
+  <script src="pwa-register.js?v=20261220-tryfree" defer></script>
 </body>
 </html>
