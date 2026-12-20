@@ -3178,3 +3178,2109 @@ const GK_QUIZ_DATA = [
   { id: 599, topic: "भूगोल (Geography)", question: "पृथ्वी को 'नीला ग्रह' (Blue Planet) क्यों कहा जाता है?", options: ["इसके वायुमंडल के कारण", "क्योंकि इसकी सतह का लगभग दो-तिहाई (71%) भाग जल से ढका है", "सूर्य के प्रकाश के कारण", "ओज़ोन परत के कारण"], correct: 1, explanation: "पृथ्वी का लगभग 71% हिस्सा महासागरों और जल से ढका होने के कारण अंतरिक्ष से यह नीली दिखाई देती है।" },
   { id: 600, topic: "नागरिक शास्त्र (Civics)", question: "भारत में मतदान करने की न्यूनतम आयु कितनी है?", options: ["16 वर्ष", "18 वर्ष", "21 वर्ष", "25 वर्ष"], correct: 1, explanation: "61वें संविधान संशोधन (1988) के बाद से भारत में सार्वभौमिक वयस्क मताधिकार की आयु 18 वर्ष निर्धारित है।" }
 ];
+
+
+// CTET Paper II Mathematics bank (batch 1 toward 1000+: 150 = 50 Easy / 50 Moderate / 50 Difficult;
+// 100 content + 50 maths pedagogy, official CTET Paper II syllabus topics, original questions)
+const CTET_PAPER2_MATHS = [
+  {
+    "id": 1,
+    "topic": "Number System — Integers",
+    "difficulty": "easy",
+    "question": "What is the value of -7 + 12?",
+    "options": [
+      "5",
+      "-5",
+      "19",
+      "-19"
+    ],
+    "correct": 0,
+    "explanation": "-7 + 12 = 5."
+  },
+  {
+    "id": 2,
+    "topic": "Number System — Knowing Our Numbers",
+    "difficulty": "easy",
+    "question": "What is the place value of the digit 6 in 4,63,208?",
+    "options": [
+      "6,000",
+      "6,00,000",
+      "60,000",
+      "600"
+    ],
+    "correct": 2,
+    "explanation": "The digit 6 is in the ten-thousands place, so its place value is 60,000."
+  },
+  {
+    "id": 3,
+    "topic": "Number System — Fractions",
+    "difficulty": "easy",
+    "question": "What is 3/4 of 48?",
+    "options": [
+      "36",
+      "12",
+      "32",
+      "64"
+    ],
+    "correct": 0,
+    "explanation": "3/4 of 48 = (3 x 48)/4 = 36."
+  },
+  {
+    "id": 4,
+    "topic": "Number System — Whole Numbers",
+    "difficulty": "easy",
+    "question": "What is the successor of 999?",
+    "options": [
+      "998",
+      "1000",
+      "990",
+      "1099"
+    ],
+    "correct": 1,
+    "explanation": "The successor of a number is one more than it: 999 + 1 = 1000."
+  },
+  {
+    "id": 5,
+    "topic": "Number System — Playing with Numbers",
+    "difficulty": "easy",
+    "question": "Which of the following is a factor of 36?",
+    "options": [
+      "7",
+      "8",
+      "10",
+      "9"
+    ],
+    "correct": 3,
+    "explanation": "36 = 9 x 4, so 9 is a factor of 36; 7, 8 and 10 do not divide 36 exactly."
+  },
+  {
+    "id": 6,
+    "topic": "Number System — Integers",
+    "difficulty": "easy",
+    "question": "On a number line, which integer is 3 units to the left of -2?",
+    "options": [
+      "1",
+      "-1",
+      "-5",
+      "5"
+    ],
+    "correct": 2,
+    "explanation": "Moving 3 units left from -2 gives -2 - 3 = -5."
+  },
+  {
+    "id": 7,
+    "topic": "Number System — Fractions",
+    "difficulty": "easy",
+    "question": "Which fraction is equivalent to 2/5?",
+    "options": [
+      "5/15",
+      "4/15",
+      "6/15",
+      "3/10"
+    ],
+    "correct": 2,
+    "explanation": "Multiplying numerator and denominator of 2/5 by 3 gives 6/15."
+  },
+  {
+    "id": 8,
+    "topic": "Number System — Whole Numbers",
+    "difficulty": "easy",
+    "question": "Which number is the additive identity for whole numbers?",
+    "options": [
+      "1",
+      "0",
+      "-1",
+      "10"
+    ],
+    "correct": 1,
+    "explanation": "Adding 0 to any whole number leaves it unchanged, so 0 is the additive identity."
+  },
+  {
+    "id": 9,
+    "topic": "Number System — Knowing Our Numbers",
+    "difficulty": "easy",
+    "question": "What is the Roman numeral for 49?",
+    "options": [
+      "IL",
+      "XLIX",
+      "XXXXIX",
+      "LXIX"
+    ],
+    "correct": 1,
+    "explanation": "49 = 40 + 9 = XL + IX = XLIX."
+  },
+  {
+    "id": 10,
+    "topic": "Number System — Integers",
+    "difficulty": "easy",
+    "question": "The temperature falls from 5°C to -3°C. By how many degrees does it fall?",
+    "options": [
+      "2",
+      "8",
+      "3",
+      "15"
+    ],
+    "correct": 1,
+    "explanation": "The fall is 5 - (-3) = 8 degrees."
+  },
+  {
+    "id": 11,
+    "topic": "Number System — Fractions",
+    "difficulty": "easy",
+    "question": "What is 1/2 + 1/4?",
+    "options": [
+      "2/6",
+      "1/6",
+      "2/4",
+      "3/4"
+    ],
+    "correct": 3,
+    "explanation": "1/2 + 1/4 = 2/4 + 1/4 = 3/4."
+  },
+  {
+    "id": 12,
+    "topic": "Number System — Integers",
+    "difficulty": "moderate",
+    "question": "What is the value of (-4) x 6 + 10?",
+    "options": [
+      "34",
+      "-34",
+      "-14",
+      "14"
+    ],
+    "correct": 2,
+    "explanation": "(-4) x 6 = -24, and -24 + 10 = -14."
+  },
+  {
+    "id": 13,
+    "topic": "Number System — Playing with Numbers",
+    "difficulty": "moderate",
+    "question": "What is the HCF of 18 and 24?",
+    "options": [
+      "3",
+      "12",
+      "6",
+      "72"
+    ],
+    "correct": 2,
+    "explanation": "18 = 2 x 3 x 3 and 24 = 2 x 2 x 2 x 3, so the HCF is 2 x 3 = 6."
+  },
+  {
+    "id": 14,
+    "topic": "Number System — Playing with Numbers",
+    "difficulty": "moderate",
+    "question": "What is the LCM of 6, 8 and 12?",
+    "options": [
+      "12",
+      "48",
+      "24",
+      "96"
+    ],
+    "correct": 2,
+    "explanation": "24 is the smallest number divisible by 6, 8 and 12."
+  },
+  {
+    "id": 15,
+    "topic": "Number System — Fractions",
+    "difficulty": "moderate",
+    "question": "What is 5/6 - 2/3?",
+    "options": [
+      "3/3",
+      "1/3",
+      "7/6",
+      "1/6"
+    ],
+    "correct": 3,
+    "explanation": "5/6 - 2/3 = 5/6 - 4/6 = 1/6."
+  },
+  {
+    "id": 16,
+    "topic": "Number System — Whole Numbers",
+    "difficulty": "moderate",
+    "question": "What is the smallest 3-digit number divisible by 9?",
+    "options": [
+      "99",
+      "108",
+      "100",
+      "117"
+    ],
+    "correct": 1,
+    "explanation": "99 is divisible by 9 but has 2 digits; the next multiple, 108, is the smallest 3-digit one."
+  },
+  {
+    "id": 17,
+    "topic": "Number System — Knowing Our Numbers",
+    "difficulty": "moderate",
+    "question": "What is 7,864 rounded off to the nearest hundred?",
+    "options": [
+      "7,800",
+      "7,860",
+      "7,900",
+      "8,000"
+    ],
+    "correct": 2,
+    "explanation": "The tens digit is 6, which is 5 or more, so 7,864 rounds up to 7,900."
+  },
+  {
+    "id": 18,
+    "topic": "Number System — Integers",
+    "difficulty": "moderate",
+    "question": "What is the value of (-18) / (-3) - 7?",
+    "options": [
+      "13",
+      "-1",
+      "-13",
+      "1"
+    ],
+    "correct": 1,
+    "explanation": "(-18)/(-3) = 6, and 6 - 7 = -1."
+  },
+  {
+    "id": 19,
+    "topic": "Number System — Fractions",
+    "difficulty": "moderate",
+    "question": "What is (2/3) x (9/10)?",
+    "options": [
+      "3/5",
+      "18/13",
+      "11/30",
+      "5/3"
+    ],
+    "correct": 0,
+    "explanation": "(2/3) x (9/10) = 18/30 = 3/5."
+  },
+  {
+    "id": 20,
+    "topic": "Number System — Playing with Numbers",
+    "difficulty": "moderate",
+    "question": "What is the prime factorisation of 84?",
+    "options": [
+      "2 x 2 x 3 x 7",
+      "2 x 3 x 14",
+      "4 x 3 x 7",
+      "2 x 2 x 21"
+    ],
+    "correct": 0,
+    "explanation": "84 = 4 x 21 = 2 x 2 x 3 x 7, with all factors prime."
+  },
+  {
+    "id": 21,
+    "topic": "Number System — Whole Numbers",
+    "difficulty": "moderate",
+    "question": "Using distributivity, what is 99 x 25?",
+    "options": [
+      "2475",
+      "2400",
+      "2500",
+      "2470"
+    ],
+    "correct": 0,
+    "explanation": "99 x 25 = (100 - 1) x 25 = 2500 - 25 = 2475."
+  },
+  {
+    "id": 22,
+    "topic": "Number System — Integers",
+    "difficulty": "difficult",
+    "question": "If a = -3 and b = 5, what is the value of a² - 2b?",
+    "options": [
+      "19",
+      "-19",
+      "4",
+      "-1"
+    ],
+    "correct": 3,
+    "explanation": "a² = (-3)² = 9 and 2b = 10, so 9 - 10 = -1."
+  },
+  {
+    "id": 23,
+    "topic": "Number System — Fractions",
+    "difficulty": "difficult",
+    "question": "Which fraction lies between 3/5 and 4/5?",
+    "options": [
+      "1/2",
+      "9/10",
+      "7/10",
+      "5/6"
+    ],
+    "correct": 2,
+    "explanation": "3/5 = 6/10 and 4/5 = 8/10, so 7/10 lies between them."
+  },
+  {
+    "id": 24,
+    "topic": "Number System — Playing with Numbers",
+    "difficulty": "difficult",
+    "question": "What is the smallest number divisible by 12, 15 and 20?",
+    "options": [
+      "120",
+      "60",
+      "240",
+      "30"
+    ],
+    "correct": 1,
+    "explanation": "The LCM of 12, 15 and 20 is 60."
+  },
+  {
+    "id": 25,
+    "topic": "Number System — Knowing Our Numbers",
+    "difficulty": "difficult",
+    "question": "What is the difference between the place values of the two 7s in 47,472?",
+    "options": [
+      "6,300",
+      "693",
+      "6,930",
+      "7,070"
+    ],
+    "correct": 2,
+    "explanation": "The 7s are in the thousands and tens places: 7,000 - 70 = 6,930."
+  },
+  {
+    "id": 26,
+    "topic": "Number System — Integers",
+    "difficulty": "difficult",
+    "question": "What is the value of (-2)³ + (-3)²?",
+    "options": [
+      "-17",
+      "17",
+      "1",
+      "-1"
+    ],
+    "correct": 2,
+    "explanation": "(-2)³ = -8 and (-3)² = 9, so the sum is 1."
+  },
+  {
+    "id": 27,
+    "topic": "Number System — Fractions",
+    "difficulty": "difficult",
+    "question": "3/4 of a number is 27. What is the number?",
+    "options": [
+      "36",
+      "20",
+      "24",
+      "81"
+    ],
+    "correct": 0,
+    "explanation": "The number is 27 x 4/3 = 36."
+  },
+  {
+    "id": 28,
+    "topic": "Number System — Playing with Numbers",
+    "difficulty": "difficult",
+    "question": "What is the remainder when 12,345 is divided by 9?",
+    "options": [
+      "0",
+      "3",
+      "5",
+      "6"
+    ],
+    "correct": 3,
+    "explanation": "The digit sum is 1+2+3+4+5 = 15, and 15 leaves remainder 6 on division by 9, so the remainder is 6."
+  },
+  {
+    "id": 29,
+    "topic": "Number System — Whole Numbers",
+    "difficulty": "difficult",
+    "question": "What is the product of the first five odd whole numbers starting from 1?",
+    "options": [
+      "15",
+      "105",
+      "945",
+      "9450"
+    ],
+    "correct": 2,
+    "explanation": "1 x 3 x 5 x 7 x 9 = 945."
+  },
+  {
+    "id": 30,
+    "topic": "Number System — Integers",
+    "difficulty": "difficult",
+    "question": "How many integers x satisfy -2 < x < 3?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "correct": 1,
+    "explanation": "The integers are -1, 0, 1 and 2, which are 4 in number."
+  },
+  {
+    "id": 31,
+    "topic": "Algebra — Introduction to Algebra",
+    "difficulty": "easy",
+    "question": "In the expression 3x + 5, which symbol is the variable?",
+    "options": [
+      "x",
+      "3",
+      "5",
+      "+"
+    ],
+    "correct": 0,
+    "explanation": "x can take different values, so x is the variable."
+  },
+  {
+    "id": 32,
+    "topic": "Algebra — Introduction to Algebra",
+    "difficulty": "easy",
+    "question": "Which expression represents 5 more than twice a number y?",
+    "options": [
+      "2(y + 5)",
+      "5y + 2",
+      "y + 10",
+      "2y + 5"
+    ],
+    "correct": 3,
+    "explanation": "Twice y is 2y, and 5 more than that is 2y + 5."
+  },
+  {
+    "id": 33,
+    "topic": "Algebra — Introduction to Algebra",
+    "difficulty": "easy",
+    "question": "If x = 4, what is the value of 3x - 2?",
+    "options": [
+      "14",
+      "9",
+      "10",
+      "6"
+    ],
+    "correct": 2,
+    "explanation": "3x - 2 = 3(4) - 2 = 12 - 2 = 10."
+  },
+  {
+    "id": 34,
+    "topic": "Algebra — Ratio and Proportion",
+    "difficulty": "easy",
+    "question": "What is the ratio 12 : 18 in its simplest form?",
+    "options": [
+      "3 : 2",
+      "6 : 9",
+      "2 : 3",
+      "4 : 5"
+    ],
+    "correct": 2,
+    "explanation": "Dividing both terms by 6 gives 2 : 3."
+  },
+  {
+    "id": 35,
+    "topic": "Algebra — Ratio and Proportion",
+    "difficulty": "easy",
+    "question": "If 2 : 5 = x : 15, what is the value of x?",
+    "options": [
+      "5",
+      "6",
+      "10",
+      "25"
+    ],
+    "correct": 1,
+    "explanation": "x = (2 x 15)/5 = 6."
+  },
+  {
+    "id": 36,
+    "topic": "Algebra — Introduction to Algebra",
+    "difficulty": "easy",
+    "question": "What is the solution of the equation x + 7 = 15?",
+    "options": [
+      "22",
+      "7",
+      "9",
+      "8"
+    ],
+    "correct": 3,
+    "explanation": "x = 15 - 7 = 8."
+  },
+  {
+    "id": 37,
+    "topic": "Algebra — Ratio and Proportion",
+    "difficulty": "easy",
+    "question": "₹30 is shared between A and B in the ratio 1 : 2. How much does B get?",
+    "options": [
+      "₹10",
+      "₹15",
+      "₹20",
+      "₹25"
+    ],
+    "correct": 2,
+    "explanation": "There are 3 parts in all; B gets 2/3 of ₹30 = ₹20."
+  },
+  {
+    "id": 38,
+    "topic": "Algebra — Introduction to Algebra",
+    "difficulty": "moderate",
+    "question": "What is the solution of the equation 3x - 5 = 16?",
+    "options": [
+      "11",
+      "5",
+      "7",
+      "21"
+    ],
+    "correct": 2,
+    "explanation": "3x = 21, so x = 7."
+  },
+  {
+    "id": 39,
+    "topic": "Algebra — Introduction to Algebra",
+    "difficulty": "moderate",
+    "question": "Which expression is obtained on simplifying 4a + 3b - a + 5b?",
+    "options": [
+      "5a + 8b",
+      "3a + 2b",
+      "11ab",
+      "3a + 8b"
+    ],
+    "correct": 3,
+    "explanation": "Combining like terms: 4a - a = 3a and 3b + 5b = 8b, giving 3a + 8b."
+  },
+  {
+    "id": 40,
+    "topic": "Algebra — Ratio and Proportion",
+    "difficulty": "moderate",
+    "question": "15 pens cost ₹120. At the same rate, what is the cost of 8 pens?",
+    "options": [
+      "₹56",
+      "₹72",
+      "₹96",
+      "₹64"
+    ],
+    "correct": 3,
+    "explanation": "One pen costs ₹120/15 = ₹8, so 8 pens cost 8 x ₹8 = ₹64."
+  },
+  {
+    "id": 41,
+    "topic": "Algebra — Introduction to Algebra",
+    "difficulty": "moderate",
+    "question": "If a = 2 and b = -1, what is the value of a² + 3b?",
+    "options": [
+      "7",
+      "-1",
+      "1",
+      "5"
+    ],
+    "correct": 2,
+    "explanation": "a² = 4 and 3b = -3, so 4 + (-3) = 1."
+  },
+  {
+    "id": 42,
+    "topic": "Algebra — Introduction to Algebra",
+    "difficulty": "moderate",
+    "question": "What is the solution of the equation 2(x - 3) = 14?",
+    "options": [
+      "4",
+      "7",
+      "17",
+      "10"
+    ],
+    "correct": 3,
+    "explanation": "x - 3 = 7, so x = 10."
+  },
+  {
+    "id": 43,
+    "topic": "Algebra — Ratio and Proportion",
+    "difficulty": "moderate",
+    "question": "What is the ratio of 45 minutes to 1.5 hours in its simplest form?",
+    "options": [
+      "2 : 1",
+      "1 : 2",
+      "45 : 15",
+      "3 : 2"
+    ],
+    "correct": 1,
+    "explanation": "1.5 hours = 90 minutes, and 45 : 90 simplifies to 1 : 2."
+  },
+  {
+    "id": 44,
+    "topic": "Algebra — Ratio and Proportion",
+    "difficulty": "moderate",
+    "question": "If x/4 = 9/12, what is the value of x?",
+    "options": [
+      "4",
+      "6",
+      "12",
+      "3"
+    ],
+    "correct": 3,
+    "explanation": "9/12 = 3/4, so x/4 = 3/4 and x = 3."
+  },
+  {
+    "id": 45,
+    "topic": "Algebra — Introduction to Algebra",
+    "difficulty": "difficult",
+    "question": "What is the solution of the equation 5x + 3 = 3x + 17?",
+    "options": [
+      "5",
+      "7",
+      "10",
+      "14"
+    ],
+    "correct": 1,
+    "explanation": "5x - 3x = 17 - 3, so 2x = 14 and x = 7."
+  },
+  {
+    "id": 46,
+    "topic": "Algebra — Ratio and Proportion",
+    "difficulty": "difficult",
+    "question": "The ages of two children are in the ratio 3 : 5 and their sum is 64 years. What is the difference of their ages?",
+    "options": [
+      "8 years",
+      "24 years",
+      "40 years",
+      "16 years"
+    ],
+    "correct": 3,
+    "explanation": "The ages are 24 and 40 years, so the difference is 16 years."
+  },
+  {
+    "id": 47,
+    "topic": "Algebra — Introduction to Algebra",
+    "difficulty": "difficult",
+    "question": "Two numbers x and y satisfy x + y = 10 and x - y = 2. What is the value of x?",
+    "options": [
+      "6",
+      "4",
+      "5",
+      "8"
+    ],
+    "correct": 0,
+    "explanation": "Adding the equations gives 2x = 12, so x = 6."
+  },
+  {
+    "id": 48,
+    "topic": "Algebra — Introduction to Algebra",
+    "difficulty": "difficult",
+    "question": "A rectangle has length (2x + 3) units and breadth x units. What is its perimeter?",
+    "options": [
+      "3x + 3 units",
+      "6x + 6 units",
+      "6x + 3 units",
+      "2x² + 3x units"
+    ],
+    "correct": 1,
+    "explanation": "Perimeter = 2[(2x + 3) + x] = 2(3x + 3) = 6x + 6 units."
+  },
+  {
+    "id": 49,
+    "topic": "Algebra — Ratio and Proportion",
+    "difficulty": "difficult",
+    "question": "6 workers can finish a job in 10 days. Working at the same rate, in how many days can 5 workers finish it?",
+    "options": [
+      "8 days",
+      "12 days",
+      "9 days",
+      "15 days"
+    ],
+    "correct": 1,
+    "explanation": "The job needs 6 x 10 = 60 worker-days, so 5 workers need 60/5 = 12 days."
+  },
+  {
+    "id": 50,
+    "topic": "Algebra — Ratio and Proportion",
+    "difficulty": "difficult",
+    "question": "If a/b = 2/3, what is the value of (a + b)/b?",
+    "options": [
+      "2/5",
+      "5/3",
+      "3/5",
+      "5/2"
+    ],
+    "correct": 1,
+    "explanation": "(a + b)/b = a/b + 1 = 2/3 + 1 = 5/3."
+  },
+  {
+    "id": 51,
+    "topic": "Geometry — Basic 2-D Ideas",
+    "difficulty": "easy",
+    "question": "How many end points does a line segment have?",
+    "options": [
+      "0",
+      "2",
+      "1",
+      "Infinitely many"
+    ],
+    "correct": 1,
+    "explanation": "A line segment has exactly two end points."
+  },
+  {
+    "id": 52,
+    "topic": "Geometry — Basic 2-D Ideas",
+    "difficulty": "easy",
+    "question": "An angle measuring exactly 90° is called a/an",
+    "options": [
+      "acute angle",
+      "obtuse angle",
+      "straight angle",
+      "right angle"
+    ],
+    "correct": 3,
+    "explanation": "An angle of exactly 90° is a right angle."
+  },
+  {
+    "id": 53,
+    "topic": "Geometry — Elementary 2-D Shapes",
+    "difficulty": "easy",
+    "question": "A triangle has sides 3 cm, 4 cm and 5 cm. It is a",
+    "options": [
+      "equilateral triangle",
+      "isosceles triangle",
+      "obtuse-angled triangle",
+      "right-angled triangle"
+    ],
+    "correct": 3,
+    "explanation": "3² + 4² = 9 + 16 = 25 = 5², so the triangle is right-angled."
+  },
+  {
+    "id": 54,
+    "topic": "Geometry — Symmetry and Reflection",
+    "difficulty": "easy",
+    "question": "How many lines of symmetry does a square have?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "8"
+    ],
+    "correct": 2,
+    "explanation": "A square has 4 lines of symmetry: two through opposite vertices and two through midpoints of opposite sides."
+  },
+  {
+    "id": 55,
+    "topic": "Geometry — Elementary 3-D Shapes",
+    "difficulty": "easy",
+    "question": "How many faces does a cube have?",
+    "options": [
+      "6",
+      "8",
+      "12",
+      "4"
+    ],
+    "correct": 0,
+    "explanation": "A cube has 6 square faces."
+  },
+  {
+    "id": 56,
+    "topic": "Geometry — Basic 2-D Ideas",
+    "difficulty": "easy",
+    "question": "Two lines in a plane that never meet, however far they are extended, are called",
+    "options": [
+      "perpendicular lines",
+      "intersecting lines",
+      "transversal lines",
+      "parallel lines"
+    ],
+    "correct": 3,
+    "explanation": "Lines in a plane that never meet are parallel lines."
+  },
+  {
+    "id": 57,
+    "topic": "Geometry — Basic 2-D Ideas",
+    "difficulty": "easy",
+    "question": "What is the complement of an angle of 35°?",
+    "options": [
+      "55°",
+      "145°",
+      "65°",
+      "45°"
+    ],
+    "correct": 0,
+    "explanation": "Complementary angles add up to 90°, so the complement is 90° - 35° = 55°."
+  },
+  {
+    "id": 58,
+    "topic": "Geometry — Elementary 2-D Shapes",
+    "difficulty": "easy",
+    "question": "A circle has radius 7 cm. What is its diameter?",
+    "options": [
+      "14 cm",
+      "3.5 cm",
+      "21 cm",
+      "49 cm"
+    ],
+    "correct": 0,
+    "explanation": "Diameter = 2 x radius = 2 x 7 = 14 cm."
+  },
+  {
+    "id": 59,
+    "topic": "Geometry — Symmetry and Reflection",
+    "difficulty": "easy",
+    "question": "Which of the following capital letters has a vertical line of symmetry?",
+    "options": [
+      "A",
+      "F",
+      "G",
+      "J"
+    ],
+    "correct": 0,
+    "explanation": "The letter A is symmetric about a vertical line through its apex; F, G and J are not."
+  },
+  {
+    "id": 60,
+    "topic": "Geometry — Basic 2-D Ideas",
+    "difficulty": "moderate",
+    "question": "What is the supplement of an angle of 128°?",
+    "options": [
+      "62°",
+      "42°",
+      "52°",
+      "72°"
+    ],
+    "correct": 2,
+    "explanation": "Supplementary angles add up to 180°, so the supplement is 180° - 128° = 52°."
+  },
+  {
+    "id": 61,
+    "topic": "Geometry — Elementary 2-D Shapes",
+    "difficulty": "moderate",
+    "question": "Two angles of a triangle measure 50° and 60°. What is the measure of the third angle?",
+    "options": [
+      "60°",
+      "80°",
+      "70°",
+      "110°"
+    ],
+    "correct": 2,
+    "explanation": "The angles of a triangle add up to 180°, so the third angle is 180° - 50° - 60° = 70°."
+  },
+  {
+    "id": 62,
+    "topic": "Geometry — Elementary 2-D Shapes",
+    "difficulty": "moderate",
+    "question": "The two interior opposite angles of an exterior angle of a triangle are 40° and 55°. What is the measure of the exterior angle?",
+    "options": [
+      "95°",
+      "85°",
+      "105°",
+      "125°"
+    ],
+    "correct": 0,
+    "explanation": "An exterior angle equals the sum of its interior opposite angles: 40° + 55° = 95°."
+  },
+  {
+    "id": 63,
+    "topic": "Geometry — Elementary 2-D Shapes",
+    "difficulty": "moderate",
+    "question": "Three angles of a quadrilateral measure 90°, 80° and 110°. What is the measure of the fourth angle?",
+    "options": [
+      "80°",
+      "70°",
+      "90°",
+      "100°"
+    ],
+    "correct": 0,
+    "explanation": "The angles of a quadrilateral add up to 360°, so the fourth angle is 360° - 280° = 80°."
+  },
+  {
+    "id": 64,
+    "topic": "Geometry — Basic 2-D Ideas",
+    "difficulty": "moderate",
+    "question": "Angles 2x and 3x form a linear pair. What is the value of x (in degrees)?",
+    "options": [
+      "30°",
+      "45°",
+      "60°",
+      "36°"
+    ],
+    "correct": 3,
+    "explanation": "A linear pair adds up to 180°: 2x + 3x = 180°, so x = 36°."
+  },
+  {
+    "id": 65,
+    "topic": "Geometry — Elementary 2-D Shapes",
+    "difficulty": "moderate",
+    "question": "In an isosceles triangle, the vertex angle is 40°. What is the measure of each base angle?",
+    "options": [
+      "40°",
+      "60°",
+      "70°",
+      "80°"
+    ],
+    "correct": 2,
+    "explanation": "The base angles are equal and sum to 180° - 40° = 140°, so each is 70°."
+  },
+  {
+    "id": 66,
+    "topic": "Geometry — Elementary 3-D Shapes",
+    "difficulty": "moderate",
+    "question": "What is the sum of the number of edges and the number of vertices of a cube?",
+    "options": [
+      "18",
+      "20",
+      "24",
+      "14"
+    ],
+    "correct": 1,
+    "explanation": "A cube has 12 edges and 8 vertices, giving a sum of 20."
+  },
+  {
+    "id": 67,
+    "topic": "Geometry — Symmetry and Reflection",
+    "difficulty": "moderate",
+    "question": "How many lines of symmetry does a regular pentagon have?",
+    "options": [
+      "4",
+      "6",
+      "10",
+      "5"
+    ],
+    "correct": 3,
+    "explanation": "A regular pentagon has 5 lines of symmetry, one through each vertex."
+  },
+  {
+    "id": 68,
+    "topic": "Geometry — Construction",
+    "difficulty": "moderate",
+    "question": "Every point on the perpendicular bisector of a line segment is",
+    "options": [
+      "equidistant from the two end points of the segment",
+      "closer to one end point than the other",
+      "on the segment itself",
+      "at the midpoint of the segment"
+    ],
+    "correct": 0,
+    "explanation": "Points on the perpendicular bisector are equidistant from the segment's two end points."
+  },
+  {
+    "id": 69,
+    "topic": "Geometry — Elementary 2-D Shapes",
+    "difficulty": "difficult",
+    "question": "An exterior angle of a triangle is 120° and one interior opposite angle is 45°. What is the other interior opposite angle?",
+    "options": [
+      "75°",
+      "60°",
+      "90°",
+      "165°"
+    ],
+    "correct": 0,
+    "explanation": "The exterior angle equals the sum of the interior opposite angles, so the other angle is 120° - 45° = 75°."
+  },
+  {
+    "id": 70,
+    "topic": "Geometry — Elementary 2-D Shapes",
+    "difficulty": "difficult",
+    "question": "What is the sum of the interior angles of a hexagon?",
+    "options": [
+      "720°",
+      "540°",
+      "900°",
+      "1080°"
+    ],
+    "correct": 0,
+    "explanation": "Sum = (n - 2) x 180° = (6 - 2) x 180° = 720°."
+  },
+  {
+    "id": 71,
+    "topic": "Geometry — Elementary 2-D Shapes",
+    "difficulty": "difficult",
+    "question": "Each exterior angle of a regular polygon is 40°. How many sides does the polygon have?",
+    "options": [
+      "8",
+      "10",
+      "9",
+      "12"
+    ],
+    "correct": 2,
+    "explanation": "Number of sides = 360°/40° = 9."
+  },
+  {
+    "id": 72,
+    "topic": "Geometry — Basic 2-D Ideas",
+    "difficulty": "difficult",
+    "question": "Two parallel lines are cut by a transversal. One of a pair of co-interior angles is 115°. What is the other angle?",
+    "options": [
+      "115°",
+      "75°",
+      "25°",
+      "65°"
+    ],
+    "correct": 3,
+    "explanation": "Co-interior angles are supplementary, so the other angle is 180° - 115° = 65°."
+  },
+  {
+    "id": 73,
+    "topic": "Geometry — Elementary 2-D Shapes",
+    "difficulty": "difficult",
+    "question": "Which set of lengths (in cm) can be the sides of a triangle?",
+    "options": [
+      "2, 3, 6",
+      "4, 5, 9",
+      "3, 3, 7",
+      "5, 6, 10"
+    ],
+    "correct": 3,
+    "explanation": "5 + 6 > 10, so these lengths satisfy the triangle inequality; in each other set the sum of two sides is not greater than the third."
+  },
+  {
+    "id": 74,
+    "topic": "Geometry — Symmetry and Reflection",
+    "difficulty": "difficult",
+    "question": "What is the reflection of the point (3, -2) in the x-axis?",
+    "options": [
+      "(-3, -2)",
+      "(3, 2)",
+      "(-3, 2)",
+      "(2, 3)"
+    ],
+    "correct": 1,
+    "explanation": "Reflection in the x-axis changes the sign of the y-coordinate only, giving (3, 2)."
+  },
+  {
+    "id": 75,
+    "topic": "Geometry — Construction",
+    "difficulty": "difficult",
+    "question": "The circumcentre of a triangle is the point where the following meet:",
+    "options": [
+      "angle bisectors of the angles",
+      "medians of the triangle",
+      "perpendicular bisectors of the sides",
+      "altitudes of the triangle"
+    ],
+    "correct": 2,
+    "explanation": "The perpendicular bisectors of the sides meet at the circumcentre."
+  },
+  {
+    "id": 76,
+    "topic": "Mensuration — Perimeter and Area",
+    "difficulty": "easy",
+    "question": "What is the perimeter of a square of side 9 cm?",
+    "options": [
+      "18 cm",
+      "36 cm",
+      "27 cm",
+      "81 cm"
+    ],
+    "correct": 1,
+    "explanation": "Perimeter = 4 x side = 4 x 9 = 36 cm."
+  },
+  {
+    "id": 77,
+    "topic": "Mensuration — Perimeter and Area",
+    "difficulty": "easy",
+    "question": "What is the area of a rectangle of length 8 cm and breadth 5 cm?",
+    "options": [
+      "13 cm²",
+      "40 cm²",
+      "26 cm²",
+      "80 cm²"
+    ],
+    "correct": 1,
+    "explanation": "Area = length x breadth = 8 x 5 = 40 cm²."
+  },
+  {
+    "id": 78,
+    "topic": "Mensuration — Perimeter and Area",
+    "difficulty": "easy",
+    "question": "What is the perimeter of a rectangle of length 10 cm and breadth 4 cm?",
+    "options": [
+      "28 cm",
+      "14 cm",
+      "40 cm",
+      "24 cm"
+    ],
+    "correct": 0,
+    "explanation": "Perimeter = 2(length + breadth) = 2(10 + 4) = 28 cm."
+  },
+  {
+    "id": 79,
+    "topic": "Mensuration — Perimeter and Area",
+    "difficulty": "easy",
+    "question": "What is the area of a square of side 7 cm?",
+    "options": [
+      "14 cm²",
+      "28 cm²",
+      "49 cm²",
+      "77 cm²"
+    ],
+    "correct": 2,
+    "explanation": "Area = side x side = 7 x 7 = 49 cm²."
+  },
+  {
+    "id": 80,
+    "topic": "Mensuration — Volume",
+    "difficulty": "easy",
+    "question": "What is the volume of a cube of side 3 cm?",
+    "options": [
+      "27 cm³",
+      "9 cm³",
+      "18 cm³",
+      "12 cm³"
+    ],
+    "correct": 0,
+    "explanation": "Volume = side³ = 3³ = 27 cm³."
+  },
+  {
+    "id": 81,
+    "topic": "Mensuration — Perimeter and Area",
+    "difficulty": "moderate",
+    "question": "What is the area of a triangle with base 12 cm and height 7 cm?",
+    "options": [
+      "84 cm²",
+      "19 cm²",
+      "42 cm²",
+      "38 cm²"
+    ],
+    "correct": 2,
+    "explanation": "Area = (1/2) x base x height = (1/2) x 12 x 7 = 42 cm²."
+  },
+  {
+    "id": 82,
+    "topic": "Mensuration — Circle",
+    "difficulty": "moderate",
+    "question": "What is the circumference of a circle of radius 7 cm? (Take π = 22/7.)",
+    "options": [
+      "22 cm",
+      "154 cm",
+      "44 cm",
+      "88 cm"
+    ],
+    "correct": 2,
+    "explanation": "Circumference = 2πr = 2 x (22/7) x 7 = 44 cm."
+  },
+  {
+    "id": 83,
+    "topic": "Mensuration — Circle",
+    "difficulty": "moderate",
+    "question": "What is the area of a circle of radius 7 cm? (Take π = 22/7.)",
+    "options": [
+      "44 cm²",
+      "77 cm²",
+      "308 cm²",
+      "154 cm²"
+    ],
+    "correct": 3,
+    "explanation": "Area = πr² = (22/7) x 7 x 7 = 154 cm²."
+  },
+  {
+    "id": 84,
+    "topic": "Mensuration — Volume",
+    "difficulty": "moderate",
+    "question": "What is the volume of a cuboid of length 5 cm, breadth 4 cm and height 3 cm?",
+    "options": [
+      "12 cm³",
+      "47 cm³",
+      "94 cm³",
+      "60 cm³"
+    ],
+    "correct": 3,
+    "explanation": "Volume = length x breadth x height = 5 x 4 x 3 = 60 cm³."
+  },
+  {
+    "id": 85,
+    "topic": "Mensuration — Perimeter and Area",
+    "difficulty": "moderate",
+    "question": "What is the perimeter of an equilateral triangle of side 13.5 cm?",
+    "options": [
+      "27 cm",
+      "40.5 cm",
+      "40 cm",
+      "54 cm"
+    ],
+    "correct": 1,
+    "explanation": "Perimeter = 3 x side = 3 x 13.5 = 40.5 cm."
+  },
+  {
+    "id": 86,
+    "topic": "Mensuration — Perimeter and Area",
+    "difficulty": "difficult",
+    "question": "The area of a square is 144 cm². What is its perimeter?",
+    "options": [
+      "48 cm",
+      "36 cm",
+      "72 cm",
+      "144 cm"
+    ],
+    "correct": 0,
+    "explanation": "The side is 12 cm (since 12² = 144), so the perimeter is 4 x 12 = 48 cm."
+  },
+  {
+    "id": 87,
+    "topic": "Mensuration — Perimeter and Area",
+    "difficulty": "difficult",
+    "question": "The length of a rectangle is twice its breadth and its perimeter is 36 cm. What is its area?",
+    "options": [
+      "72 cm²",
+      "48 cm²",
+      "60 cm²",
+      "108 cm²"
+    ],
+    "correct": 0,
+    "explanation": "If the breadth is b, 2(2b + b) = 36 gives b = 6 cm and length 12 cm, so the area is 72 cm²."
+  },
+  {
+    "id": 88,
+    "topic": "Mensuration — Volume",
+    "difficulty": "difficult",
+    "question": "What is the volume of a cylinder of radius 7 cm and height 10 cm? (Take π = 22/7.)",
+    "options": [
+      "440 cm³",
+      "1540 cm³",
+      "770 cm³",
+      "3080 cm³"
+    ],
+    "correct": 1,
+    "explanation": "Volume = πr²h = (22/7) x 7 x 7 x 10 = 1540 cm³."
+  },
+  {
+    "id": 89,
+    "topic": "Mensuration — Perimeter and Area",
+    "difficulty": "difficult",
+    "question": "A square garden of side 20 m has a path 1 m wide built outside it all around. What is the area of the path?",
+    "options": [
+      "80 m²",
+      "40 m²",
+      "100 m²",
+      "84 m²"
+    ],
+    "correct": 3,
+    "explanation": "The outer square has side 22 m, so the path area is 22² - 20² = 484 - 400 = 84 m²."
+  },
+  {
+    "id": 90,
+    "topic": "Mensuration — Perimeter and Area",
+    "difficulty": "difficult",
+    "question": "A trapezium has parallel sides of lengths 10 cm and 16 cm, and the distance between them is 6 cm. What is its area?",
+    "options": [
+      "60 cm²",
+      "78 cm²",
+      "96 cm²",
+      "156 cm²"
+    ],
+    "correct": 1,
+    "explanation": "Area = (1/2) x (sum of parallel sides) x distance = (1/2) x 26 x 6 = 78 cm²."
+  },
+  {
+    "id": 91,
+    "topic": "Data Handling — Mean, Median and Mode",
+    "difficulty": "easy",
+    "question": "What is the mean of 4, 6 and 8?",
+    "options": [
+      "6",
+      "5",
+      "7",
+      "18"
+    ],
+    "correct": 0,
+    "explanation": "Mean = (4 + 6 + 8)/3 = 18/3 = 6."
+  },
+  {
+    "id": 92,
+    "topic": "Data Handling — Mean, Median and Mode",
+    "difficulty": "easy",
+    "question": "What is the mode of the data 2, 3, 3, 5, 3?",
+    "options": [
+      "3",
+      "2",
+      "5",
+      "8"
+    ],
+    "correct": 0,
+    "explanation": "3 occurs most often (three times), so the mode is 3."
+  },
+  {
+    "id": 93,
+    "topic": "Data Handling — Graphs",
+    "difficulty": "easy",
+    "question": "In a pictograph, one symbol represents 5 books. How many books do 4 symbols represent?",
+    "options": [
+      "9",
+      "25",
+      "15",
+      "20"
+    ],
+    "correct": 3,
+    "explanation": "4 symbols represent 4 x 5 = 20 books."
+  },
+  {
+    "id": 94,
+    "topic": "Data Handling — Mean, Median and Mode",
+    "difficulty": "moderate",
+    "question": "What is the median of 3, 7, 5, 9, 11?",
+    "options": [
+      "5",
+      "9",
+      "35",
+      "7"
+    ],
+    "correct": 3,
+    "explanation": "In order the data are 3, 5, 7, 9, 11, so the middle value, 7, is the median."
+  },
+  {
+    "id": 95,
+    "topic": "Data Handling — Mean, Median and Mode",
+    "difficulty": "moderate",
+    "question": "What is the range of the data 18, 7, 25, 12?",
+    "options": [
+      "12",
+      "18",
+      "25",
+      "32"
+    ],
+    "correct": 1,
+    "explanation": "Range = highest - lowest = 25 - 7 = 18."
+  },
+  {
+    "id": 96,
+    "topic": "Data Handling — Mean, Median and Mode",
+    "difficulty": "moderate",
+    "question": "What is the mean of the marks 10, 15, 20, 25 and 30?",
+    "options": [
+      "15",
+      "20",
+      "25",
+      "100"
+    ],
+    "correct": 1,
+    "explanation": "Mean = (10 + 15 + 20 + 25 + 30)/5 = 100/5 = 20."
+  },
+  {
+    "id": 97,
+    "topic": "Data Handling — Graphs",
+    "difficulty": "moderate",
+    "question": "A bar graph shows 40 students in Class A and 25 students in Class B. How many more students are there in Class A than in Class B?",
+    "options": [
+      "15",
+      "65",
+      "25",
+      "10"
+    ],
+    "correct": 0,
+    "explanation": "The difference is 40 - 25 = 15 students."
+  },
+  {
+    "id": 98,
+    "topic": "Data Handling — Mean, Median and Mode",
+    "difficulty": "difficult",
+    "question": "The mean of 5 numbers is 12. One number, 10, is replaced by 20. What is the new mean?",
+    "options": [
+      "14",
+      "13",
+      "15",
+      "22"
+    ],
+    "correct": 0,
+    "explanation": "The old sum is 60; the new sum is 60 - 10 + 20 = 70, so the new mean is 70/5 = 14."
+  },
+  {
+    "id": 99,
+    "topic": "Data Handling — Mean, Median and Mode",
+    "difficulty": "difficult",
+    "question": "What is the median of 4, 8, 10 and 14?",
+    "options": [
+      "8",
+      "10",
+      "12",
+      "9"
+    ],
+    "correct": 3,
+    "explanation": "With 4 values, the median is the mean of the middle two: (8 + 10)/2 = 9."
+  },
+  {
+    "id": 100,
+    "topic": "Data Handling — Chance and Probability",
+    "difficulty": "difficult",
+    "question": "A bag contains 3 red balls and 5 blue balls. One ball is drawn at random. What is the probability that it is red?",
+    "options": [
+      "3/5",
+      "3/8",
+      "5/8",
+      "1/3"
+    ],
+    "correct": 1,
+    "explanation": "There are 8 balls in all, 3 of them red, so the probability is 3/8."
+  },
+  {
+    "id": 101,
+    "topic": "Pedagogy — Nature of Mathematics",
+    "difficulty": "easy",
+    "question": "Which statement best describes the nature of mathematics?",
+    "options": [
+      "It is only a collection of formulas to be memorised.",
+      "It is a study of patterns, relationships and logical reasoning.",
+      "It is only fast arithmetic calculation.",
+      "It is a subject useful only for engineers."
+    ],
+    "correct": 1,
+    "explanation": "Mathematics involves identifying patterns and relationships and reasoning logically about them, not merely memorising formulas."
+  },
+  {
+    "id": 102,
+    "topic": "Pedagogy — Place of Mathematics in Curriculum",
+    "difficulty": "easy",
+    "question": "A major reason for including mathematics as a compulsory school subject is to",
+    "options": [
+      "prepare every child only for engineering.",
+      "replace the study of languages.",
+      "develop logical and quantitative reasoning useful in daily life.",
+      "rank children according to speed of calculation."
+    ],
+    "correct": 2,
+    "explanation": "School mathematics aims to develop reasoning and quantitative skills needed in everyday life and further learning."
+  },
+  {
+    "id": 103,
+    "topic": "Pedagogy — Language of Mathematics",
+    "difficulty": "easy",
+    "question": "In mathematics, the symbol ≠ means",
+    "options": [
+      "is not equal to.",
+      "is approximately equal to.",
+      "is greater than.",
+      "is less than."
+    ],
+    "correct": 0,
+    "explanation": "The symbol ≠ is read as 'is not equal to'."
+  },
+  {
+    "id": 104,
+    "topic": "Pedagogy — Community Mathematics",
+    "difficulty": "easy",
+    "question": "A teacher asks learners to collect prices of vegetables from a local market and prepare a household budget. This is an example of",
+    "options": [
+      "rote learning.",
+      "summative evaluation.",
+      "remedial teaching.",
+      "community mathematics."
+    ],
+    "correct": 3,
+    "explanation": "Using mathematical ideas from the learners' community and daily life is community mathematics."
+  },
+  {
+    "id": 105,
+    "topic": "Pedagogy — Evaluation",
+    "difficulty": "easy",
+    "question": "Assessment carried out during teaching-learning to provide feedback and improve learning is called",
+    "options": [
+      "summative assessment.",
+      "diagnostic assessment at the end of the year.",
+      "formative assessment.",
+      "placement assessment."
+    ],
+    "correct": 2,
+    "explanation": "Formative assessment occurs during learning and is used to give feedback and adjust teaching."
+  },
+  {
+    "id": 106,
+    "topic": "Pedagogy — Evaluation",
+    "difficulty": "easy",
+    "question": "A final examination at the end of a term, used to certify learners' achievement, is an example of",
+    "options": [
+      "formative assessment.",
+      "summative assessment.",
+      "peer assessment.",
+      "self-assessment."
+    ],
+    "correct": 1,
+    "explanation": "Summative assessment summarises achievement at the end of a unit, term or course."
+  },
+  {
+    "id": 107,
+    "topic": "Pedagogy — Evaluation and CCE",
+    "difficulty": "easy",
+    "question": "Continuous and Comprehensive Evaluation (CCE) in mathematics means",
+    "options": [
+      "testing only at the end of the year.",
+      "assessing only calculation speed.",
+      "giving marks without feedback.",
+      "assessing learning regularly through varied scholastic and co-scholastic aspects."
+    ],
+    "correct": 3,
+    "explanation": "CCE is regular and broad-based, covering different aspects of a learner's development over time."
+  },
+  {
+    "id": 108,
+    "topic": "Pedagogy — Error Analysis",
+    "difficulty": "easy",
+    "question": "A student says -3 is greater than -1 because 3 is greater than 1. The error shows that the student is",
+    "options": [
+      "comparing magnitudes while ignoring the negative sign and position on the number line.",
+      "using the number line correctly.",
+      "confusing addition with multiplication.",
+      "unable to read numerals."
+    ],
+    "correct": 0,
+    "explanation": "On a number line -3 lies to the left of -1, so -3 is smaller; the student ignored the sign."
+  },
+  {
+    "id": 109,
+    "topic": "Pedagogy — Remedial Teaching",
+    "difficulty": "easy",
+    "question": "After a diagnostic test on fractions, a teacher gives targeted practice on the specific prerequisite ideas some learners have missed. This is",
+    "options": [
+      "summative evaluation.",
+      "remedial teaching.",
+      "acceleration.",
+      "rote drilling for the whole class."
+    ],
+    "correct": 1,
+    "explanation": "Remedial teaching addresses diagnosed learning gaps with focused support."
+  },
+  {
+    "id": 110,
+    "topic": "Pedagogy — Problems of Teaching Mathematics",
+    "difficulty": "easy",
+    "question": "Mathematics anxiety in learners is most likely to increase when the teacher",
+    "options": [
+      "allows learners to explain different strategies.",
+      "uses concrete materials before symbols.",
+      "gives specific, encouraging feedback.",
+      "emphasises speed, public comparison and fear of mistakes."
+    ],
+    "correct": 3,
+    "explanation": "Pressure for speed, comparison with others and fear of errors are known contributors to mathematics anxiety."
+  },
+  {
+    "id": 111,
+    "topic": "Pedagogy — Van Hiele Levels",
+    "difficulty": "easy",
+    "question": "A child recognises a triangle only by its overall appearance and says a long, thin figure 'is not a triangle'. This reflects Van Hiele Level 0, which is",
+    "options": [
+      "deduction.",
+      "rigour.",
+      "visualisation.",
+      "abstraction."
+    ],
+    "correct": 2,
+    "explanation": "At the visualisation level, shapes are recognised by appearance rather than by properties."
+  },
+  {
+    "id": 112,
+    "topic": "Pedagogy — Concrete-Pictorial-Abstract",
+    "difficulty": "easy",
+    "question": "In the concrete-pictorial-abstract approach, the concrete stage involves learners",
+    "options": [
+      "handling objects such as counters or blocks.",
+      "drawing bar models only.",
+      "writing symbolic equations only.",
+      "memorising definitions."
+    ],
+    "correct": 0,
+    "explanation": "The concrete stage uses physical materials that learners can manipulate."
+  },
+  {
+    "id": 113,
+    "topic": "Pedagogy — Activity-Based Learning",
+    "difficulty": "easy",
+    "question": "Activity-based learning in mathematics primarily means learners",
+    "options": [
+      "copy worked examples silently.",
+      "listen to a long lecture.",
+      "complete only timed worksheets.",
+      "learn by doing, exploring and discussing mathematical tasks."
+    ],
+    "correct": 3,
+    "explanation": "Activity-based learning engages learners in hands-on exploration and discussion."
+  },
+  {
+    "id": 114,
+    "topic": "Pedagogy — NCF and Constructivism",
+    "difficulty": "easy",
+    "question": "According to the constructivist view supported by the NCF, learners",
+    "options": [
+      "receive knowledge passively from the textbook.",
+      "construct knowledge by connecting new ideas with prior experience.",
+      "learn best only through memorisation.",
+      "should not discuss ideas with peers."
+    ],
+    "correct": 1,
+    "explanation": "Constructivism holds that learners actively build understanding from prior knowledge and experience."
+  },
+  {
+    "id": 115,
+    "topic": "Pedagogy — Inclusive Mathematics Teaching",
+    "difficulty": "easy",
+    "question": "Which practice best supports inclusive mathematics teaching?",
+    "options": [
+      "Using only one textbook method for every learner.",
+      "Giving the same timed test without any support.",
+      "Providing multiple representations, such as tactile materials, diagrams and verbal explanation.",
+      "Excluding learners with disabilities from problem-solving tasks."
+    ],
+    "correct": 2,
+    "explanation": "Multiple representations and appropriate supports make mathematics accessible to diverse learners."
+  },
+  {
+    "id": 116,
+    "topic": "Pedagogy — Error Analysis",
+    "difficulty": "moderate",
+    "question": "A student writes 1/2 + 1/3 = 2/5. The most likely misconception is that the student",
+    "options": [
+      "adds numerators and denominators separately as if they were whole numbers.",
+      "finds a common denominator correctly.",
+      "confuses fractions with decimals.",
+      "thinks addition always makes a number smaller."
+    ],
+    "correct": 0,
+    "explanation": "Adding numerators and denominators separately gives 2/5; fractions need a common denominator."
+  },
+  {
+    "id": 117,
+    "topic": "Pedagogy — Error Analysis",
+    "difficulty": "moderate",
+    "question": "A student simplifies 3(x + 4) as 3x + 4. This error indicates incomplete understanding of",
+    "options": [
+      "the commutative property of addition.",
+      "solving linear equations.",
+      "the distributive property of multiplication over addition.",
+      "the concept of a variable."
+    ],
+    "correct": 2,
+    "explanation": "The multiplier 3 must apply to both terms: 3(x + 4) = 3x + 12."
+  },
+  {
+    "id": 118,
+    "topic": "Pedagogy — Error Analysis",
+    "difficulty": "moderate",
+    "question": "A student insists that a square is not a rectangle because 'a rectangle is long'. The teacher should address the misconception that",
+    "options": [
+      "squares have unequal sides.",
+      "rectangles have no right angles.",
+      "all quadrilaterals are squares.",
+      "geometric categories can overlap when defining properties are satisfied."
+    ],
+    "correct": 3,
+    "explanation": "A square satisfies the defining properties of a rectangle, so it is a special rectangle."
+  },
+  {
+    "id": 119,
+    "topic": "Pedagogy — Van Hiele Levels",
+    "difficulty": "moderate",
+    "question": "A learner can prove that the diagonals of a parallelogram bisect each other by logically ordering properties and reasons. This mainly reflects the Van Hiele level of",
+    "options": [
+      "visualisation.",
+      "deduction.",
+      "analysis only by appearance.",
+      "recognition of shapes."
+    ],
+    "correct": 1,
+    "explanation": "Constructing a logical proof from properties characterises the deduction level."
+  },
+  {
+    "id": 120,
+    "topic": "Pedagogy — Concrete-Pictorial-Abstract",
+    "difficulty": "moderate",
+    "question": "After using counters to model sharing, a teacher asks learners to draw a bar model before writing a division equation. The bar model represents the",
+    "options": [
+      "pictorial stage.",
+      "concrete stage.",
+      "abstract stage.",
+      "summative stage."
+    ],
+    "correct": 0,
+    "explanation": "Drawings and diagrams form the pictorial stage between concrete materials and symbols."
+  },
+  {
+    "id": 121,
+    "topic": "Pedagogy — Language of Mathematics",
+    "difficulty": "moderate",
+    "question": "The phrase '5 less than a number x' is correctly represented as",
+    "options": [
+      "5 - x",
+      "5x",
+      "x + 5",
+      "x - 5"
+    ],
+    "correct": 3,
+    "explanation": "'5 less than x' means starting from x and subtracting 5, that is x - 5."
+  },
+  {
+    "id": 122,
+    "topic": "Pedagogy — Evaluation",
+    "difficulty": "moderate",
+    "question": "Before beginning a unit on ratio, a teacher checks whether learners understand fractions and multiplication. This is best described as",
+    "options": [
+      "summative assessment.",
+      "grading.",
+      "diagnostic assessment.",
+      "certification."
+    ],
+    "correct": 2,
+    "explanation": "Diagnostic assessment identifies prerequisite knowledge and gaps before teaching."
+  },
+  {
+    "id": 123,
+    "topic": "Pedagogy — Error Analysis",
+    "difficulty": "moderate",
+    "question": "The main purpose of analysing learners' errors in mathematics is to",
+    "options": [
+      "identify misconceptions and plan appropriate teaching.",
+      "punish learners for carelessness.",
+      "reduce the syllabus.",
+      "rank learners in the class."
+    ],
+    "correct": 0,
+    "explanation": "Error analysis reveals underlying misconceptions so teaching can address them."
+  },
+  {
+    "id": 124,
+    "topic": "Pedagogy — Remedial Teaching",
+    "difficulty": "moderate",
+    "question": "Which sequence is most appropriate for remedial teaching after learners repeatedly fail problems on percentage?",
+    "options": [
+      "Give a harder test, then move to the next chapter.",
+      "Diagnose the gap, reteach the prerequisite idea using a different representation, then check understanding.",
+      "Repeat the same lecture louder.",
+      "Ask learners to copy solutions from the board."
+    ],
+    "correct": 1,
+    "explanation": "Effective remediation diagnoses the gap, reteaches differently and verifies improvement."
+  },
+  {
+    "id": 125,
+    "topic": "Pedagogy — Community Mathematics",
+    "difficulty": "moderate",
+    "question": "Learners measure a school garden using local units used by farmers nearby and then convert the measurements to metres. This activity best illustrates",
+    "options": [
+      "rote memorisation of formulas.",
+      "summative evaluation.",
+      "linking community knowledge with school mathematics.",
+      "remedial teaching."
+    ],
+    "correct": 2,
+    "explanation": "Connecting local practices and units with standard measures links community and school mathematics."
+  },
+  {
+    "id": 126,
+    "topic": "Pedagogy — Nature of Mathematics and Logical Thinking",
+    "difficulty": "moderate",
+    "question": "To show that the statement 'all prime numbers are odd' is false, it is sufficient to",
+    "options": [
+      "give one counterexample, such as 2.",
+      "check many odd primes.",
+      "ask the class to vote.",
+      "draw a diagram of odd numbers."
+    ],
+    "correct": 0,
+    "explanation": "A single counterexample disproves a universal statement; 2 is an even prime."
+  },
+  {
+    "id": 127,
+    "topic": "Pedagogy — Place of Mathematics in Curriculum",
+    "difficulty": "moderate",
+    "question": "Revisiting the idea of fractions in successive classes with increasing depth is an example of",
+    "options": [
+      "linear memorisation.",
+      "remedial teaching.",
+      "summative evaluation.",
+      "a spiral curriculum."
+    ],
+    "correct": 3,
+    "explanation": "A spiral curriculum revisits concepts over time at increasing levels of complexity."
+  },
+  {
+    "id": 128,
+    "topic": "Pedagogy — Evaluation",
+    "difficulty": "moderate",
+    "question": "Which feedback is most useful as formative assessment on a learner's solution?",
+    "options": [
+      "'Wrong. 2 out of 10.'",
+      "'Your method is correct until the step where the sign changes; check that step and try again.'",
+      "'You are weak in mathematics.'",
+      "'Copy the correct answer.'"
+    ],
+    "correct": 1,
+    "explanation": "Specific feedback identifies what is correct and the next step for improvement."
+  },
+  {
+    "id": 129,
+    "topic": "Pedagogy — Inclusive Mathematics Teaching",
+    "difficulty": "moderate",
+    "question": "For a learner with dyscalculia who struggles with number facts, a suitable classroom support is",
+    "options": [
+      "a number line, manipulatives and extra processing time.",
+      "removing mathematics from the learner's timetable.",
+      "only oral timed drills.",
+      "public comparison with faster learners."
+    ],
+    "correct": 0,
+    "explanation": "Visual supports, manipulatives and extra time reduce barriers for learners with dyscalculia."
+  },
+  {
+    "id": 130,
+    "topic": "Pedagogy — Problems of Teaching Mathematics",
+    "difficulty": "moderate",
+    "question": "Learners can recite algebraic formulas but cannot explain what the symbols mean. A likely cause is that",
+    "options": [
+      "too many concrete activities were used.",
+      "learners discussed ideas too much.",
+      "abstract symbols were introduced without building meaning through examples and representations.",
+      "assessment was too frequent."
+    ],
+    "correct": 2,
+    "explanation": "Symbols introduced without meaning lead to mechanical recall without understanding."
+  },
+  {
+    "id": 131,
+    "topic": "Pedagogy — Error Analysis",
+    "difficulty": "difficult",
+    "question": "A student calculates -4 - (-6) = -10, explaining 'minus and minus make more minus'. The most effective teacher response is to",
+    "options": [
+      "tell the student to memorise the rule again.",
+      "give fifty similar sums for practice.",
+      "mark it wrong and move on.",
+      "use a number-line or debt model to show that subtracting -6 means moving 6 units in the positive direction, giving 2."
+    ],
+    "correct": 3,
+    "explanation": "A model makes the meaning of subtracting a negative visible: -4 - (-6) = -4 + 6 = 2."
+  },
+  {
+    "id": 132,
+    "topic": "Pedagogy — Error Analysis",
+    "difficulty": "difficult",
+    "question": "A student says 1/8 is greater than 1/4 because 8 is greater than 4. The best intervention is to",
+    "options": [
+      "ask the student to memorise that bigger denominators are smaller.",
+      "have the student compare equal wholes divided into 4 and 8 parts using fraction strips.",
+      "teach decimal conversion immediately.",
+      "give a test on equivalent fractions."
+    ],
+    "correct": 1,
+    "explanation": "Comparing parts of the same whole shows that more equal parts means each part is smaller."
+  },
+  {
+    "id": 133,
+    "topic": "Pedagogy — Language of Mathematics",
+    "difficulty": "difficult",
+    "question": "A student solves 3 + 4 = □ + 5 by writing 7 in the box, saying 'the answer comes after equals'. This reveals a misconception about",
+    "options": [
+      "addition facts.",
+      "place value.",
+      "the equals sign as a signal to write an answer rather than a symbol of equivalence.",
+      "fractions."
+    ],
+    "correct": 2,
+    "explanation": "The student treats '=' operationally instead of understanding both sides must be equal; the box is 2."
+  },
+  {
+    "id": 134,
+    "topic": "Pedagogy — Van Hiele Levels",
+    "difficulty": "difficult",
+    "question": "Learners can list properties of quadrilaterals but cannot explain why a rhombus is a parallelogram or order reasons in a proof. To move them towards deduction, the teacher should",
+    "options": [
+      "ask them to memorise more definitions.",
+      "give only shape-recognition worksheets.",
+      "skip geometry proofs.",
+      "have them sort quadrilaterals by properties and justify inclusions with reasons."
+    ],
+    "correct": 3,
+    "explanation": "Justifying class inclusions from properties bridges analysis towards deduction."
+  },
+  {
+    "id": 135,
+    "topic": "Pedagogy — Evaluation",
+    "difficulty": "difficult",
+    "question": "A mathematics test item uses very complex language, and many learners who understand the concept fail it. This primarily threatens the item's",
+    "options": [
+      "validity, because it measures reading difficulty more than mathematics.",
+      "reliability of printing.",
+      "difficulty level only.",
+      "objectivity of the answer key."
+    ],
+    "correct": 0,
+    "explanation": "If language load dominates, the item does not validly measure the intended mathematics."
+  },
+  {
+    "id": 136,
+    "topic": "Pedagogy — Evaluation and CCE",
+    "difficulty": "difficult",
+    "question": "Under CCE, a mathematics portfolio is most useful because it",
+    "options": [
+      "replaces all teaching.",
+      "shows evidence of a learner's progress and strategies over time.",
+      "contains only final examination marks.",
+      "is used only for ranking learners."
+    ],
+    "correct": 1,
+    "explanation": "Portfolios collect work over time, evidencing growth, strategies and reflection."
+  },
+  {
+    "id": 137,
+    "topic": "Pedagogy — Remedial Teaching",
+    "difficulty": "difficult",
+    "question": "A learner repeatedly writes 52 - 28 = 36 by subtracting the smaller digit from the larger in each column. Remedial teaching should first rebuild understanding of",
+    "options": [
+      "multiplication tables.",
+      "fraction equivalence.",
+      "angle measurement.",
+      "place value and regrouping using base-ten materials."
+    ],
+    "correct": 3,
+    "explanation": "The error stems from weak place-value and regrouping understanding, best rebuilt with base-ten models."
+  },
+  {
+    "id": 138,
+    "topic": "Pedagogy — NCF and Constructivism",
+    "difficulty": "difficult",
+    "question": "A teacher asks learners to predict whether doubling the side of a square doubles its area, then test with grid paper and discuss the surprise. This constructivist strategy works mainly by",
+    "options": [
+      "creating cognitive conflict that prompts learners to revise their prior idea.",
+      "giving the formula before exploration.",
+      "rewarding the fastest answer.",
+      "avoiding discussion of wrong predictions."
+    ],
+    "correct": 0,
+    "explanation": "Confronting a prediction with evidence creates conflict that drives conceptual change."
+  },
+  {
+    "id": 139,
+    "topic": "Pedagogy — Language of Mathematics",
+    "difficulty": "difficult",
+    "question": "Which classroom instruction is mathematically precise?",
+    "options": [
+      "'Cancel the numbers and get the answer.'",
+      "'Move the number to the other side and change it.'",
+      "'Subtract 5 from both sides to keep the equation balanced.'",
+      "'Bring down the zero somehow.'"
+    ],
+    "correct": 2,
+    "explanation": "Precise language describes the operation and why equality is preserved."
+  },
+  {
+    "id": 140,
+    "topic": "Pedagogy — Inclusive Mathematics Teaching",
+    "difficulty": "difficult",
+    "question": "In a mixed-ability class studying linear patterns, the best differentiation strategy is to",
+    "options": [
+      "give advanced learners only more repetitive sums.",
+      "offer tiered tasks on the same concept, from completing tables to generalising and justifying the nth term.",
+      "teach only the average learners.",
+      "separate learners permanently by marks."
+    ],
+    "correct": 1,
+    "explanation": "Tiered tasks keep a common concept while varying depth and challenge."
+  },
+  {
+    "id": 141,
+    "topic": "Pedagogy — Nature of Mathematics and Logical Thinking",
+    "difficulty": "difficult",
+    "question": "A student checks that the sum of angles is 180 degrees in ten triangles and claims this proves it for all triangles. The teacher should explain that",
+    "options": [
+      "examples can suggest a result, but a deductive proof is needed to establish it for all cases.",
+      "ten examples are enough for a proof.",
+      "measurement is always exact.",
+      "only the textbook can state results."
+    ],
+    "correct": 0,
+    "explanation": "Mathematical proof requires deductive reasoning, not verification in finitely many cases."
+  },
+  {
+    "id": 142,
+    "topic": "Pedagogy — Community Mathematics",
+    "difficulty": "difficult",
+    "question": "Studying symmetry and repeating patterns in local weaving or rangoli designs to teach transformations is valuable because it",
+    "options": [
+      "avoids the prescribed curriculum.",
+      "replaces proof with decoration.",
+      "is useful only for art periods.",
+      "connects mathematical structures with learners' cultural and community experience."
+    ],
+    "correct": 3,
+    "explanation": "Community practices embody mathematical structures and make concepts meaningful and culturally rooted."
+  },
+  {
+    "id": 143,
+    "topic": "Pedagogy — Evaluation",
+    "difficulty": "difficult",
+    "question": "Mid-lesson, a teacher asks one carefully chosen question and, seeing most learners choose a distractor based on a misconception, reteaches the idea differently. This is an example of using",
+    "options": [
+      "summative assessment.",
+      "a blueprint.",
+      "a hinge question for formative assessment.",
+      "norm-referenced testing."
+    ],
+    "correct": 2,
+    "explanation": "A hinge question checks understanding at a critical point to decide the next teaching step."
+  },
+  {
+    "id": 144,
+    "topic": "Pedagogy — Evaluation",
+    "difficulty": "difficult",
+    "question": "Before setting a summative mathematics paper, preparing a blueprint mainly helps to ensure",
+    "options": [
+      "the paper is as long as possible.",
+      "balanced coverage of content areas and cognitive levels.",
+      "every learner gets full marks.",
+      "questions are copied from one chapter."
+    ],
+    "correct": 1,
+    "explanation": "A blueprint plans weightage across content and objectives for a balanced, valid paper."
+  },
+  {
+    "id": 145,
+    "topic": "Pedagogy — Error Analysis",
+    "difficulty": "difficult",
+    "question": "A student says 0.25 is greater than 0.3 because 25 is greater than 3. The underlying misconception is about",
+    "options": [
+      "fraction addition.",
+      "negative numbers.",
+      "angle size.",
+      "decimal place value, treating the part after the decimal point as a whole number."
+    ],
+    "correct": 3,
+    "explanation": "The student ignores place value: 0.3 equals 0.30, which is greater than 0.25."
+  },
+  {
+    "id": 146,
+    "topic": "Pedagogy — Activity-Based Learning",
+    "difficulty": "difficult",
+    "question": "A teacher demonstrates the full procedure for finding the area of a parallelogram, then gives learners cut-outs to verify the formula. To make this genuinely activity-based and exploratory, the teacher should",
+    "options": [
+      "add more demonstration examples.",
+      "remove all materials.",
+      "let learners first cut and rearrange the parallelogram into a rectangle, notice the relationship, and then formalise the formula.",
+      "ask learners to memorise the formula before the activity."
+    ],
+    "correct": 2,
+    "explanation": "Exploration before formalisation lets learners discover why the formula works."
+  },
+  {
+    "id": 147,
+    "topic": "Pedagogy — Place of Mathematics in Curriculum",
+    "difficulty": "difficult",
+    "question": "Learners plot temperature data collected in science class and interpret the graph in mathematics class. This illustrates",
+    "options": [
+      "interdisciplinary integration of mathematics with other subjects.",
+      "remedial teaching.",
+      "summative evaluation.",
+      "rote learning."
+    ],
+    "correct": 0,
+    "explanation": "Using mathematics in another subject shows its cross-curricular place and applications."
+  },
+  {
+    "id": 148,
+    "topic": "Pedagogy — Problems of Teaching Mathematics",
+    "difficulty": "difficult",
+    "question": "A teacher mostly calls on boys for difficult problems, believing girls are 'naturally weaker' at mathematics. The most appropriate corrective action is to",
+    "options": [
+      "accept this as a natural difference.",
+      "ensure equitable participation and challenge stereotyped expectations with equal opportunities and feedback.",
+      "give girls only easy questions.",
+      "separate the class by gender for mathematics."
+    ],
+    "correct": 1,
+    "explanation": "Equitable participation and high expectations for all counter gender stereotypes in mathematics."
+  },
+  {
+    "id": 149,
+    "topic": "Pedagogy — Evaluation",
+    "difficulty": "difficult",
+    "question": "For an open-ended problem with several valid strategies, the fairest assessment tool is",
+    "options": [
+      "a single-answer key with no partial credit.",
+      "marks only for the final answer.",
+      "a rubric that credits reasoning, strategy and communication as well as the answer.",
+      "comparison with the fastest learner."
+    ],
+    "correct": 2,
+    "explanation": "A rubric can recognise multiple valid approaches and levels of reasoning."
+  },
+  {
+    "id": 150,
+    "topic": "Pedagogy — Remedial Teaching",
+    "difficulty": "difficult",
+    "question": "Before planning remediation for a learner who fails word problems, the most informative first step is to",
+    "options": [
+      "assign more word problems of the same type.",
+      "lower the learner's grade.",
+      "ask the learner to copy model solutions.",
+      "interview the learner while solving, to locate whether the difficulty is reading, modelling, or computation."
+    ],
+    "correct": 3,
+    "explanation": "A diagnostic interview reveals where the solving process breaks down, guiding targeted remediation."
+  }
+];
