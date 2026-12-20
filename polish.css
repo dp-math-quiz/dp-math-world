@@ -39,16 +39,16 @@ img,svg,canvas,video{max-width:100%}
 /* Theme behaviour (Dibin, 2026-12-20): DARK (default) = original cosmic
    animated background + moving Legends, exactly as before. LIGHT (explicit
    toggle only) = plain static background, animation frozen/stopped and
-   Legend photos not downloaded, to save data + load. Legends content stays
-   visible/accessible in both; Focus Mode calm in both (rules below). */
+   Legend photos not downloaded, to save data + load. Legends are fully
+   DISABLED/hidden in light mode (Dibin, 2026-12-20 — static Legends looks
+   bad there); dark mode Legends exactly as before. Focus Mode calm in both. */
 html[data-theme="light"] body{background:#f1f5f9!important;background-image:none!important;color:#0f172a}
 html[data-theme="light"] #cosmicMathCanvas{display:none!important}
 /* Freeze decorative animation in light mode (loading spinner stays functional) */
 html[data-theme="light"] *:not(.dp-spinner),
 html[data-theme="light"] *:not(.dp-spinner)::before,
 html[data-theme="light"] *:not(.dp-spinner)::after{animation-play-state:paused!important}
-html[data-theme="light"] .legends-marquee-track{animation:none!important}
-html[data-theme="light"] .legends-marquee-viewport{overflow-x:auto;-webkit-overflow-scrolling:touch}
+html[data-theme="light"] #legendsFloatingLayer,html[data-theme="light"] #legendsMobileStrip{display:none!important}
 html[data-theme="light"] .legend-orb,html[data-theme="light"] .legend-avatar-ring,
 html[data-theme="light"] .legend-chip{transition:none!important}
 html[data-theme="light"] .legend-chip:hover{transform:none}
