@@ -11,7 +11,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dp-math-quiz.github.io/dp-math-world/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FF9933'/%3E%3Cstop offset='50%25' stop-color='%231e3a8a'/%3E%3Cstop offset='100%25' stop-color='%23138808'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial, sans-serif' font-size='42' font-weight='bold'%3E%CE%A3%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261220-foundation" />
+  <link rel="stylesheet" href="style.css?v=20261220-foundation2" />
   <style>
     :root {
       --india-saffron: #FF9933;
@@ -1236,7 +1236,7 @@
     if(b&&(b.classList.contains('focus-mode')||b.classList.contains('quiz-clean-mode')))return false;
     return true;
   };</script>
-  <link rel="stylesheet" href="polish.css?v=20261220-foundation" />
+  <link rel="stylesheet" href="polish.css?v=20261220-foundation2" />
 </head>
 <body class="legends-visible">
 
@@ -1376,10 +1376,11 @@
 
 
     <section class="lp-section lp-card" id="foundationMaths">
-      <h3 class="lp-h">🧮 Foundation Maths — Free Practice for Young Children</h3>
-      <p class="lp-note">Addition, subtraction, multiplication, division and times tables as gentle games for Classes 1–5 basics. Big buttons, kind feedback, stars for effort — <strong>free, no login, no PIN</strong>. A happy first step before the Class 5 pack.</p>
+      <h3 class="lp-h">🧮 Foundation Maths Bundle — ₹299/year</h3>
+      <p class="lp-note">Addition, subtraction, multiplication, division and times tables as gentle games for Classes 1–5 basics. Big buttons, kind feedback, stars for effort. <strong>Free preview:</strong> Level 1 practice, no login. <strong>Full bundle ₹299 for one year</strong> unlocks Levels 2–3 and the 60-second challenge (member login). Our school students get it free with their class PIN.</p>
       <div class="lp-cta-row" style="justify-content:flex-start;">
-        <button type="button" class="lp-btn lp-btn-primary" onclick="lpShowView('foundation')">▶ Play Foundation Maths</button>
+        <button type="button" class="lp-btn lp-btn-primary" onclick="lpShowView('foundation')">▶ Try Free Preview</button>
+        <a class="lp-btn lp-btn-wa" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20want%20the%20DP%20MATH%20WORLD%20Foundation%20Maths%20Bundle%20at%20Rs%20299%20for%20one%20year.%20Please%20share%20payment%20details.">Bundle @ ₹299/year on WhatsApp</a>
         <button type="button" class="lp-btn lp-btn-ghost" style="color:#0a194e;border-color:#94a3b8;" onclick="lpGoGk()">🌿 Monthly GK Quiz</button>
       </div>
     </section>
@@ -1412,7 +1413,7 @@
 
     <section class="lp-section lp-card" id="pricing">
       <h3 class="lp-h">💳 Pricing — Every Pack ₹99/month</h3>
-      <p class="lp-note">One simple price for now: <strong>every pack is ₹99/month</strong> — all classes (5–10) and all competitive exams (SSC, CTET, RRB, Banking, UPSC CSAT, Kerala PSC). Coming Soon packs will also launch at ₹99/month; joining a waitlist does not give instant access to content that is not ready yet.</p>
+      <p class="lp-note">One simple price for now: <strong>every class/exam pack is ₹99/month</strong> — all classes (5–10) and all competitive exams (SSC, CTET, RRB, Banking, UPSC CSAT, Kerala PSC). The <strong>Foundation Maths Bundle for young children is ₹299 for one year</strong> (free Level 1 preview). Coming Soon packs will also launch at ₹99/month; joining a waitlist does not give instant access to content that is not ready yet.</p>
       <div class="lp-grid">
         <div class="lp-tile">
           <span class="lp-status lp-status-live">NOW JOINING</span>
@@ -1504,7 +1505,7 @@
       <section class="lp-section lp-card" id="foundationCard">
         <div id="fmSetup">
           <h3 class="lp-h">🧮 Foundation Maths</h3>
-          <p class="lp-note">Pick a game. Small steps, big smiles — every try counts. 🌟</p>
+          <p class="lp-note" id="fmAccessNote">Pick a game. Small steps, big smiles — every try counts. 🌟</p>
           <div class="fm-grid" id="fmSectionGrid" role="group" aria-label="Choose a practice section"></div>
           <div class="fm-row-label">Level</div>
           <div class="fm-pills" id="fmLevelPills" role="group" aria-label="Choose a level">
@@ -1524,7 +1525,7 @@
           </div>
           <button type="button" class="fm-start" onclick="fmStart()">▶ Start Playing</button>
           <p class="fm-best" id="fmBestLine"></p>
-          <p class="lp-note" style="text-align:center;margin-top:.6rem;">Free for everyone — no login needed. Best scores stay on this device only.</p>
+          <p class="lp-note" style="text-align:center;margin-top:.6rem;" id="fmBundleNote">Free preview: Level 1 practice. Full bundle <strong>₹299/year</strong> unlocks Levels 2–3 + 60-second challenge. Best scores stay on this device only.</p>
         </div>
         <div id="fmPlayer" style="display:none;"></div>
       </section>
@@ -2065,7 +2066,7 @@
         <!-- SUB-PANEL 2: External Registered Students (1 Mobile = 1 Account) -->
         <div id="adminExternalSection" style="display: none;">
           <p style="font-size:0.86rem; color:#475569; margin-bottom:0.6rem;">
-            <strong>💳 Pack activation (₹99/month):</strong> activate only after verifying the UPI payment was actually received in your account — a payment screenshot alone is not proof. Choose the pack under the member, then Activate 30 days / Extend 30 days / Deactivate.
+            <strong>💳 Pack activation:</strong> class/exam packs ₹99/month (30 days); Foundation Maths Bundle ₹299/year (365 days). Activate only after verifying the UPI payment was actually received in your account — a payment screenshot alone is not proof. Choose the pack under the member, then Activate / Extend / Deactivate.
           </p>
           <p id="adminPackStatus" style="display:none; font-size:0.86rem; margin-bottom:0.85rem;"></p>
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; margin-bottom: 0.85rem; flex-wrap: wrap;">
@@ -2200,8 +2201,8 @@
   </footer>
 
   <!-- Existing Configuration & Question Banks -->
-  <script src="config.js?v=20261220-foundation"></script>
-  <script src="questions.js?v=20261220-foundation"></script>
+  <script src="config.js?v=20261220-foundation2"></script>
+  <script src="questions.js?v=20261220-foundation2"></script>
 
   <!-- Firebase SDK Module (Firestore + Google Auth + Unique Mobile Lock) -->
   <script type="module">
@@ -4092,7 +4093,8 @@
       { id: "rrb", label: "RRB Pack" },
       { id: "banking", label: "Banking Pack" },
       { id: "upsc", label: "UPSC CSAT Pack" },
-      { id: "kerala-psc", label: "Kerala PSC Pack" }
+      { id: "kerala-psc", label: "Kerala PSC Pack" },
+      { id: "foundation", label: "Foundation Maths Bundle", price: "₹299/year", days: 365 }
     ];
     let memberEntitlement = null;
     let memberEntitlementLoaded = false;
@@ -4102,6 +4104,14 @@
     function packLabel(packId) {
       const found = PACK_CATALOG.find(p => p.id === packId);
       return found ? found.label : packId;
+    }
+    function packPrice(packId) {
+      const found = PACK_CATALOG.find(p => p.id === packId);
+      return found && found.price ? found.price : "₹99/month";
+    }
+    function packDays(packId) {
+      const found = PACK_CATALOG.find(p => p.id === packId);
+      return found && found.days ? found.days : 30;
     }
     function packExpiryMs(entry) {
       if (!entry || typeof entry !== "object") return 0;
@@ -4132,8 +4142,8 @@
     }
     function packWaLink(packId, expired) {
       const msg = expired
-        ? "Namaste, my DP MATH WORLD " + packLabel(packId) + " has expired. I want to renew it at Rs 99/month. Please share payment details."
-        : "Namaste, I want to activate the DP MATH WORLD " + packLabel(packId) + " at Rs 99/month. Please share payment details.";
+        ? "Namaste, my DP MATH WORLD " + packLabel(packId) + " has expired. I want to renew it at " + packPrice(packId).replace("₹", "Rs ") + ". Please share payment details."
+        : "Namaste, I want to activate the DP MATH WORLD " + packLabel(packId) + " at " + packPrice(packId).replace("₹", "Rs ") + ". Please share payment details.";
       return "https://wa.me/919747955576?text=" + encodeURIComponent(msg);
     }
     async function ensureMemberEntitlementLoaded(force) {
@@ -4170,8 +4180,8 @@
       if (isPackActiveForMember(packId)) return true;
       const expired = memberPackStatus(packId) === "expired";
       alert(expired
-        ? "🔒 Your " + packLabel(packId) + " has expired. Renew at ₹99/month on WhatsApp to continue."
-        : "🔒 " + packLabel(packId) + " is a paid pack (₹99/month). Activate it on WhatsApp to unlock these tests. Free sample tests remain free.");
+        ? "🔒 Your " + packLabel(packId) + " has expired. Renew at " + packPrice(packId) + " on WhatsApp to continue."
+        : "🔒 " + packLabel(packId) + " is a paid pack (" + packPrice(packId) + "). Activate it on WhatsApp to unlock these tests. Free sample tests remain free.");
       const briefing = document.getElementById("studentBriefingCard");
       if (briefing) briefing.style.display = "none";
       const chapters = document.getElementById("chapterSelectionCard");
@@ -5064,11 +5074,11 @@
         inner = active.map(p => "✅ <strong>" + profileEsc(p.label) + "</strong> — active till " +
           profileEsc(formatPackExpiry(memberEntitlement.packs[p.id]))).join("<br>");
       } else {
-        inner = "🔒 No active pack. Every pack is ₹99/month.";
+        inner = "🔒 No active pack. Class/exam packs are ₹99/month; Foundation Maths Bundle is ₹299/year.";
       }
       if (expired.length) {
         inner += "<br>⏰ Expired: " + expired.map(p => profileEsc(p.label)).join(", ") +
-          ' — <a href="' + packWaLink(expired[0].id, true) + '" target="_blank" rel="noopener" style="font-weight:700; color:#15803d;">Renew on WhatsApp — ₹99/month</a>';
+          ' — <a href="' + packWaLink(expired[0].id, true) + '" target="_blank" rel="noopener" style="font-weight:700; color:#15803d;">Renew on WhatsApp</a>';
       } else if (memberEntitlementLoaded && !active.length) {
         inner += ' <a href="' + packWaLink("class7", false) + '" target="_blank" rel="noopener" style="font-weight:700; color:#15803d;">Activate a pack on WhatsApp</a>';
       }
@@ -6000,6 +6010,14 @@ if (typeof module !== "undefined" && module.exports) {
         });
       return parts.length ? parts.join(" • ") : "No pack activated";
     }
+    function adminPackSelectChanged(uid) {
+      const select = document.getElementById("packSelect-" + uid);
+      const days = packDays(select ? select.value : "class7");
+      const a = document.getElementById("packActivateBtn-" + uid);
+      const e = document.getElementById("packExtendBtn-" + uid);
+      if (a) a.textContent = "Activate " + days + " days";
+      if (e) e.textContent = "Extend " + days + " days";
+    }
     async function adminPackAction(uid, action) {
       const status = document.getElementById("adminPackStatus");
       const select = document.getElementById("packSelect-" + uid);
@@ -6018,14 +6036,15 @@ if (typeof module !== "undefined" && module.exports) {
       const packs = Object.assign({}, existing && existing.packs ? existing.packs : {});
       const now = Date.now();
       const DAY = 24 * 60 * 60 * 1000;
+      const durationDays = packDays(packId); // foundation = 365, others = 30
       if (action === "activate") {
-        packs[packId] = { start: new Date(now).toISOString(), expiry: new Date(now + 30 * DAY).toISOString() };
+        packs[packId] = { start: new Date(now).toISOString(), expiry: new Date(now + durationDays * DAY).toISOString() };
       } else if (action === "extend") {
         const cur = packs[packId];
         const base = Math.max(now, packExpiryMs(cur));
         packs[packId] = {
           start: cur && cur.start ? cur.start : new Date(now).toISOString(),
-          expiry: new Date(base + 30 * DAY).toISOString()
+          expiry: new Date(base + durationDays * DAY).toISOString()
         };
       } else if (action === "deactivate") {
         delete packs[packId];
@@ -6086,11 +6105,11 @@ if (typeof module !== "undefined" && module.exports) {
             <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
               <strong style="color:#9a3412;">💳 Packs:</strong>
               <span>${adminPackSummary(u.id)}</span>
-              <select id="packSelect-${u.id}" class="input-field" style="max-width:190px; padding:0.4rem 0.6rem; font-size:0.84rem;">
-                ${PACK_CATALOG.map(p => `<option value="${p.id}">${p.label}</option>`).join("")}
+              <select id="packSelect-${u.id}" class="input-field" style="max-width:220px; padding:0.4rem 0.6rem; font-size:0.84rem;" onchange="adminPackSelectChanged('${u.id}')">
+                ${PACK_CATALOG.map(p => `<option value="${p.id}">${p.label} (${packPrice(p.id)})</option>`).join("")}
               </select>
-              <button type="button" class="mini-action-btn" onclick="adminPackAction('${u.id}','activate')">Activate 30 days</button>
-              <button type="button" class="mini-action-btn" onclick="adminPackAction('${u.id}','extend')">Extend 30 days</button>
+              <button type="button" class="mini-action-btn" id="packActivateBtn-${u.id}" onclick="adminPackAction('${u.id}','activate')">Activate 30 days</button>
+              <button type="button" class="mini-action-btn" id="packExtendBtn-${u.id}" onclick="adminPackAction('${u.id}','extend')">Extend 30 days</button>
               <button type="button" class="mini-action-btn danger" onclick="adminPackAction('${u.id}','deactivate')">Deactivate</button>
             </div>
           </td>`;
@@ -6213,6 +6232,12 @@ if (typeof module !== "undefined" && module.exports) {
       if (ctet) ctet.style.display = isCtet ? "block" : "none";
       if (foundation) foundation.style.display = isFoundation ? "block" : "none";
       if (!isFoundation && typeof fmStopGame === "function") fmStopGame(true);
+      if (isFoundation && typeof fmRenderSetup === "function") {
+        fmRenderSetup();
+        if (typeof ensureMemberEntitlementLoaded === "function") {
+          ensureMemberEntitlementLoaded().then(function () { fmRenderSetup(); });
+        }
+      }
       portal.style.display = isPortal ? "block" : "none";
       if (!isFree && !(isFoundation && typeof fmState !== "undefined" && fmState && fmState.playing)) document.body.classList.remove("focus-mode");
       if (typeof syncPortalVisualState === "function") syncPortalVisualState();
@@ -6498,6 +6523,26 @@ if (typeof module !== "undefined" && module.exports) {
     ];
     var fmPick = { section: "addition", level: 1, mode: "practice", style: "tap" };
     var fmState = null;
+    // Foundation Maths Bundle: Rs 299 for ONE YEAR (365 days), pack id
+    // "foundation". Free preview = Level 1, 10-question practice, any
+    // section, no login. Levels 2-3 + 60-second challenge need the
+    // bundle (member login + admin activation) or school PIN
+    // concession (free for our school students, like other packs).
+    function fmIsSchoolStudent() {
+      return typeof activeStudent !== "undefined" && activeStudent &&
+        activeStudent.studentType !== "EXTERNAL" && activeStudent.pin !== "GK_OPEN";
+    }
+    function fmBundleStatus() {
+      if (fmIsSchoolStudent()) return "active"; // school concession
+      if (typeof activeStudent === "undefined" || !activeStudent ||
+          activeStudent.studentType !== "EXTERNAL") return "guest";
+      return typeof memberPackStatus === "function" ? memberPackStatus("foundation") : "locked";
+    }
+    function fmHasFullAccess() { return fmBundleStatus() === "active"; }
+    function fmPreviewAllowed(level, mode) { return level === 1 && mode === "practice"; }
+    function fmSelectionAllowed() {
+      return fmHasFullAccess() || fmPreviewAllowed(fmPick.level, fmPick.mode);
+    }
     function fmRand(rng, lo, hi) { return lo + Math.floor(rng() * (hi - lo + 1)); }
     function fmMakeOptions(answer, rng) {
       var opts = [answer], guard = 0;
@@ -6587,6 +6632,25 @@ if (typeof module !== "undefined" && module.exports) {
         var sel = el.getAttribute("data-fm-style") === fmPick.style;
         el.classList.toggle("fm-selected", sel); el.setAttribute("aria-pressed", sel);
       });
+      // Lock badges + access note (preview vs bundle).
+      var full = fmHasFullAccess(), status = fmBundleStatus();
+      document.querySelectorAll("[data-fm-level]").forEach(function (el) {
+        var lvl = Number(el.getAttribute("data-fm-level"));
+        var locked = !full && lvl > 1;
+        el.textContent = (lvl === 1 ? "🌱 Level 1" : lvl === 2 ? "🌿 Level 2" : "🌳 Level 3") + (locked ? " 🔒" : "");
+      });
+      document.querySelectorAll("[data-fm-mode]").forEach(function (el) {
+        var m = el.getAttribute("data-fm-mode");
+        el.textContent = m === "practice" ? "⭐ 10 Questions" : "⏱️ 60-Second Challenge" + (full ? "" : " 🔒");
+      });
+      var note = document.getElementById("fmAccessNote");
+      if (note) note.textContent = full
+        ? (fmIsSchoolStudent()
+            ? "Pick a game. Full Foundation Maths is free for our school students. 🌟"
+            : "Pick a game. Your Foundation Maths Bundle is active — all levels open! 🌟")
+        : status === "expired"
+          ? "Your Foundation Maths Bundle has expired. Level 1 preview is still free — renew ₹299/year to unlock everything. 🌟"
+          : "Free preview: Level 1 practice. Levels 2–3 and the challenge are in the ₹299/year bundle. 🌟";
       var best = fmLoadBest()[fmBestKey()];
       document.getElementById("fmBestLine").textContent = best
         ? "🏆 Best on this device: " + best + (fmPick.mode === "practice" ? " / 10" : " correct in 60 seconds")
@@ -6597,7 +6661,36 @@ if (typeof module !== "undefined" && module.exports) {
     function fmPickMode(m) { fmPick.mode = m; fmRenderSetup(); }
     function fmPickStyle(st) { fmPick.style = st; fmRenderSetup(); }
     var FM_PRAISE = ["Well done! 🌟", "Super! 🎉", "You got it! ⭐", "Great thinking! 🌈", "Brilliant! ✨"];
-    function fmStart() {
+    function fmShowLocked() {
+      var status = fmBundleStatus();
+      var expired = status === "expired";
+      var wa = typeof packWaLink === "function" ? packWaLink("foundation", expired)
+        : "https://wa.me/919747955576?text=" + encodeURIComponent("Namaste, I want the DP MATH WORLD Foundation Maths Bundle at Rs 299 for one year. Please share payment details.");
+      document.getElementById("fmSetup").style.display = "none";
+      var player = document.getElementById("fmPlayer");
+      player.style.display = "block";
+      player.innerHTML =
+        '<div class="fm-stars" aria-hidden="true">🔒</div>' +
+        '<p class="fm-result-msg"><strong>' +
+        (expired ? "Your Foundation Maths Bundle has expired." : "This is part of the Foundation Maths Bundle.") +
+        "</strong><br/>Levels 2–3 and the 60-second challenge unlock with the bundle — <strong>₹299 for one year</strong>." +
+        (status === "guest" ? "<br/>Already bought it? Login as a member first, then come back here." : "") +
+        "<br/>Level 1 practice stays as a free preview. 🌱</p>" +
+        '<div class="fm-result-btns">' +
+        '<a class="lp-btn lp-btn-wa" target="_blank" rel="noopener" href="' + wa + '">' +
+        (expired ? "Renew on WhatsApp — ₹299/year" : "Get Bundle on WhatsApp — ₹299/year") + "</a>" +
+        (status === "guest"
+          ? '<button type="button" class="lp-btn lp-btn-navy" onclick="lpGoPortalLogin(\'external\')">Member Login</button>' : "") +
+        '<button type="button" class="lp-btn lp-btn-ghost" style="color:#0a194e;border-color:#94a3b8;" onclick="fmQuit()">Back to Free Preview</button>' +
+        "</div>";
+      window.scrollTo(0, 0);
+    }
+    async function fmStart() {
+      // Member entitlement may still be loading; check before gating.
+      if (typeof ensureMemberEntitlementLoaded === "function") {
+        try { await ensureMemberEntitlementLoaded(); } catch (e) {}
+      }
+      if (!fmSelectionAllowed()) { fmShowLocked(); return; }
       fmStopGame(true);
       fmState = { section: fmPick.section, level: fmPick.level, mode: fmPick.mode,
                   style: fmPick.style, index: 0, score: 0, streak: 0, bestStreak: 0,
@@ -6761,7 +6854,7 @@ if (typeof module !== "undefined" && module.exports) {
     // guard inside makes double-calls harmless.
     if (typeof restorePersistentSession === "function") restorePersistentSession();
   </script>
-  <script src="polish.js?v=20261220-foundation" defer></script>
-  <script src="pwa-register.js?v=20261220-foundation" defer></script>
+  <script src="polish.js?v=20261220-foundation2" defer></script>
+  <script src="pwa-register.js?v=20261220-foundation2" defer></script>
 </body>
 </html>
