@@ -1526,23 +1526,12 @@
         <p style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 1.15rem;">
           Grade-wise Math, External Student accounts, and School PIN rosters are restricted to admin.
         </p>
-        <!-- Stage 2 (security migration): Google sign-in is the admin login.
-             The password form below is a TEMPORARY fallback only, kept until
-             Google admin login is proven live; Stage 4 removes it. -->
+        <!-- Stage 4 (security migration): Google sign-in is the only admin
+             login, proven live with the tightened Firestore rules. -->
         <button type="button" class="btn-primary" id="adminGoogleBtn" onclick="handleAdminGoogleLogin()" style="width: 100%;">
           Continue with Google (Admin)
         </button>
         <p id="adminGoogleError" style="display: none; color: #b91c1c; font-size: 0.86rem; margin-top: 0.75rem;"></p>
-        <p style="color: var(--text-muted); font-size: 0.8rem; text-align: center; margin: 1rem 0 0.75rem;">
-          — or use the temporary password fallback —
-        </p>
-        <form onsubmit="handleAdminLogin(event)">
-          <div class="input-group">
-            <label class="input-label" for="adminPasscode">Admin Password (temporary fallback)</label>
-            <input type="password" id="adminPasscode" class="input-field" placeholder="Enter admin password" required />
-          </div>
-          <button type="submit" class="btn-primary">Access Admin Dashboard →</button>
-        </form>
       </section>
 
       <section class="app-card" id="adminRankingsCard" style="display: none;">
@@ -3707,11 +3696,9 @@
       renderAdminGradeTable();
     }
 
-    // Stage 2 (security migration): Google sign-in is the admin login.
-    // The password check in handleAdminLogin is a TEMPORARY fallback only,
-    // kept so the admin cannot be locked out before Google login is proven
-    // live. Stage 4 removes the fallback and the passwords in config.js.
-    let adminAuthMethod = null; // "google" | "password-fallback"
+    // Stage 4 (security migration): Google sign-in is the only admin login,
+    // proven live with the tightened Firestore rules.
+    let adminAuthMethod = null; // "google"
 
     function openAdminDashboard(method) {
       adminAuthMethod = method;
@@ -3746,7 +3733,7 @@
         } else if (err && err.code === "auth/unauthorized-domain") {
           errEl.textContent = "⚠️ Domain not authorized in Firebase Console.";
         } else {
-          errEl.textContent = "⚠️ Admin sign-in failed. Please try again, or use the temporary password fallback.";
+          errEl.textContent = "⚠️ Admin sign-in failed. Please try again.";
         }
         errEl.style.display = "block";
       } finally {
@@ -3754,22 +3741,10 @@
       }
     }
 
-    function handleAdminLogin(e) {
-      e.preventDefault();
-      const pwd = document.getElementById("adminPasscode").value;
-      if (pwd === TEACHER_PROFILE.adminPassword) {
-        openAdminDashboard("password-fallback");
-      } else {
-        alert("Incorrect Admin password.");
-      }
-    }
-
     async function logoutAdmin() {
       document.getElementById("adminAuthCard").style.display = "block";
       document.getElementById("adminRankingsCard").style.display = "none";
-      document.getElementById("adminPasscode").value = "";
-      // Only end the Firebase session if admin signed in with Google, so a
-      // password-fallback visit never kills an external-student session.
+      // End the Firebase session opened for admin Google sign-in.
       if (adminAuthMethod === "google" && typeof window.firebaseSignOutUser === "function") {
         await window.firebaseSignOutUser();
       }
