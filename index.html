@@ -6581,7 +6581,7 @@ if (typeof module !== "undefined" && module.exports) {
       { id: "division", name: "Division", icon: "➗", sym: "a ÷ b" },
       { id: "mixed", name: "Mixed", icon: "🎲", sym: "+ − × ÷" },
       { id: "tables", name: "Times Tables", icon: "🔢", sym: "2 × 3, 4 × 5…" },
-      { id: "integers", name: "Integers", icon: "🌡️", sym: "+5, −3" }
+      { id: "integers", name: "Integers", icon: "🌡️", sym: "" }
     ];
     var fmPick = { section: "addition", level: 1, mode: "practice", style: "tap" };
     var fmState = null;
@@ -6704,7 +6704,7 @@ if (typeof module !== "undefined" && module.exports) {
           '" aria-pressed="' + sel + '" onclick="fmPickSection(\'' + sec.id + '\')">' +
           '<span class="fm-ico" aria-hidden="true">' + sec.icon + '</span>' +
           '<span class="fm-name">' + sec.name + '</span>' +
-          '<span class="fm-sym">' + sec.sym + "</span></button>";
+          (sec.sym ? '<span class="fm-sym">' + sec.sym + "</span>" : "") + "</button>";
       }).join("");
       document.querySelectorAll("[data-fm-level]").forEach(function (el) {
         var sel = Number(el.getAttribute("data-fm-level")) === fmPick.level;
