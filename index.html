@@ -11,7 +11,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dp-math-quiz.github.io/dp-math-world/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FF9933'/%3E%3Cstop offset='50%25' stop-color='%231e3a8a'/%3E%3Cstop offset='100%25' stop-color='%23138808'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial, sans-serif' font-size='42' font-weight='bold'%3E%CE%A3%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261220-chapters" />
+  <link rel="stylesheet" href="style.css?v=20261220-cleanviews" />
   <style>
     :root {
       --india-saffron: #FF9933;
@@ -1324,6 +1324,7 @@
           <div class="legends-marquee-track" id="legendsMarqueeTrack"></div>
         </div>
       </section>
+      <p style="text-align:center; margin:1.2rem 0 0.4rem;"><a href="#admin" id="landingAdminLink" style="color:#94a3b8; font-size:0.78rem; font-weight:600; text-decoration:none;">Admin</a></p>
     </div><!-- /landingView -->
 
     <!-- ===== Free Test view (separate page-like view) ===== -->
@@ -1351,7 +1352,9 @@
     <div id="portalView" style="display:none;">
       <div class="lp-back-row"><button type="button" class="lp-back-btn" onclick="lpShowView('home')">← Back to Home</button></div>
     <!-- Portal Navigation Tabs -->
-    <div class="role-tabs-wrapper" id="mainRoleTabsWrapper">
+    <!-- Clean portal views (2026-12-20): shared role tabs hidden; each entry
+         opens only its own box. Switch entries via Back to Home. -->
+    <div class="role-tabs-wrapper" id="mainRoleTabsWrapper" style="display: none;" aria-hidden="true">
       <div class="role-tabs">
         <button class="role-tab-btn active" id="tabBtnStudent" onclick="switchRole('student')">👨‍🎓 Math Portal</button>
         <button class="role-tab-btn" id="tabBtnGk" style="color: #138808;" onclick="openGkPortal()">🌿 Monthly GK Quiz</button>
@@ -1366,7 +1369,7 @@
       <section id="studentLoginCard" class="app-card">
         
         <!-- Mode Switcher: School Student vs External Student -->
-        <div class="login-mode-switcher">
+        <div class="login-mode-switcher" id="loginModeSwitcher" style="display: none;" aria-hidden="true">
           <button type="button" class="login-mode-btn active" id="loginModeSchoolBtn" onclick="setStudentLoginMode('school')">
             🏫 School Student
           </button>
@@ -1382,7 +1385,7 @@
               🔒 4-STEP VERIFIED SCHOOL ACCESS
             </span>
             <h2 style="color: var(--india-navy); font-size: 1.34rem; font-weight: 800; letter-spacing: -0.4px; margin-top: 0.48rem; margin-bottom: 0.18rem;">
-              Student Assessment Login
+              🏫 School Student Login (Free)
             </h2>
             <p style="color: var(--text-muted); font-size: 0.81rem; margin: 0;">
               Verify Class, Division, Name &amp; Personal PIN
@@ -1464,7 +1467,7 @@
               🌐 OPEN MATH PORTAL • GRADES 7–10
             </span>
             <h2 style="color: var(--india-navy); font-size: 1.32rem; font-weight: 800; letter-spacing: -0.4px; margin-top: 0.48rem; margin-bottom: 0.18rem;">
-              External Student Access
+              👤 Member Login
             </h2>
             <p style="color: var(--text-muted); font-size: 0.81rem; margin: 0;">
               For students from any school &amp; <strong>@dp_math_world</strong> learners
@@ -1748,7 +1751,7 @@
     <div id="adminRoleView" style="display: none;">
       <section class="app-card" id="adminAuthCard" style="max-width: 440px; margin: 0 auto;">
         <h3 style="color: var(--india-navy); font-size: 1.3rem; font-weight: 800; margin-bottom: 0.3rem;">
-          Administrator Gate
+          🔒 Admin Login
         </h3>
         <p style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 1.15rem;">
           Grade-wise Math, External Student accounts, and School PIN rosters are restricted to admin.
@@ -1937,8 +1940,8 @@
   </footer>
 
   <!-- Existing Configuration & Question Banks -->
-  <script src="config.js?v=20261220-chapters"></script>
-  <script src="questions.js?v=20261220-chapters"></script>
+  <script src="config.js?v=20261220-cleanviews"></script>
+  <script src="questions.js?v=20261220-cleanviews"></script>
 
   <!-- Firebase SDK Module (Firestore + Google Auth + Unique Mobile Lock) -->
   <script type="module">
@@ -3880,7 +3883,7 @@
       if (!bankArray || bankArray.length === 0) {
         alert("Questions could not be loaded. Please check questions.js.");
         isQuizLocked = false;
-        document.getElementById("mainRoleTabsWrapper").style.display = "flex";
+        document.getElementById("mainRoleTabsWrapper").style.display = "none"; // clean views: tabs stay hidden
         document.getElementById("headerGkBtn").style.display = "inline-flex";
         syncPortalVisualState();
         return;
@@ -4052,7 +4055,7 @@
       document.getElementById("sumBrain").textContent = trophies.brain;
 
       isQuizLocked = false;
-      document.getElementById("mainRoleTabsWrapper").style.display = "flex";
+      document.getElementById("mainRoleTabsWrapper").style.display = "none"; // clean views: tabs stay hidden
       document.getElementById("headerGkBtn").style.display = "inline-flex";
 
       if (currentQuizCategory === "GK") {
