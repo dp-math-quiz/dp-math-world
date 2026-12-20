@@ -11,7 +11,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dp-math-quiz.github.io/dp-math-world/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FF9933'/%3E%3Cstop offset='50%25' stop-color='%231e3a8a'/%3E%3Cstop offset='100%25' stop-color='%23138808'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial, sans-serif' font-size='42' font-weight='bold'%3E%CE%A3%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261220-paidlock" />
+  <link rel="stylesheet" href="style.css?v=20261220-persistentlogin" />
   <style>
     :root {
       --india-saffron: #FF9933;
@@ -1244,6 +1244,11 @@
       <button class="gk-header-btn" id="headerGkBtn" onclick="lpGoGk()">
         🌿 Monthly GK Quiz
       </button>
+      <div id="sessionBar" style="display:none; align-items:center; gap:0.45rem; flex-wrap:wrap; justify-content:center;">
+        <button type="button" class="gk-header-btn" id="continueSessionBtn" onclick="continuePersistentSession()">Continue</button>
+        <button type="button" class="gk-header-btn" onclick="openProfileFromSession()">👤 My Profile</button>
+        <button type="button" class="gk-header-btn" onclick="returnToLogin()">Sign Out</button>
+      </div>
     </div>
   </header>
 
@@ -1261,6 +1266,11 @@
       <div class="lp-cta-row">
         <a class="lp-btn lp-btn-primary" href="#free-test">▶ Start Free Test</a>
         <a class="lp-btn lp-btn-ghost" href="#schoolMaths">Explore Classes 5–10</a>
+      </div>
+      <div id="landingContinueRow" style="display:none; margin:0.4rem 0 0.8rem;">
+        <button type="button" class="lp-btn lp-btn-primary" id="landingContinueBtn" onclick="continuePersistentSession()">Continue</button>
+        <button type="button" class="lp-btn lp-btn-ghost" onclick="openProfileFromSession()">👤 My Profile</button>
+        <button type="button" class="lp-btn lp-btn-ghost" onclick="returnToLogin()">Sign Out</button>
       </div>
       <div class="lp-entry-row">
         <div class="lp-entry">
@@ -2028,8 +2038,8 @@
   </footer>
 
   <!-- Existing Configuration & Question Banks -->
-  <script src="config.js?v=20261220-paidlock"></script>
-  <script src="questions.js?v=20261220-paidlock"></script>
+  <script src="config.js?v=20261220-persistentlogin"></script>
+  <script src="questions.js?v=20261220-persistentlogin"></script>
 
   <!-- Firebase SDK Module (Firestore + Google Auth + Unique Mobile Lock) -->
   <script type="module">
@@ -2053,7 +2063,10 @@
       getAuth,
       GoogleAuthProvider,
       signInWithPopup,
-      signOut
+      signOut,
+      onAuthStateChanged,
+      setPersistence,
+      browserLocalPersistence
     } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
     const firebaseConfig = (typeof FIREBASE_CONFIG !== "undefined") ? FIREBASE_CONFIG : {
@@ -2070,6 +2083,11 @@
     const auth = getAuth(app);
     const googleProvider = new GoogleAuthProvider();
     googleProvider.setCustomParameters({ prompt: "select_account" });
+    // Persistent login (2026-12-20): member/admin Google session
+    // survives tab/browser close until explicit Sign Out.
+    const authPersistenceReady = setPersistence(auth, browserLocalPersistence).catch(err => {
+      console.warn("Auth persistence setup failed:", err);
+    });
 
     // 1. School Student PIN Lookup
     window.firebaseGetStudentByPin = async function (pin) {
@@ -2159,6 +2177,7 @@
 
     // 3. Google Sign-In for External Students
     window.firebaseGoogleSignIn = async function () {
+      await authPersistenceReady;
       const result = await signInWithPopup(auth, googleProvider);
       const user = result.user;
       const profileSnap = await getDoc(doc(db, "external_users", user.uid));
@@ -2220,6 +2239,37 @@
       return { uid, email, name, grade: Number(grade), mobile, school, blocked: false };
     };
 
+    // 3a. Restore persistent member session on page load.
+    // Resolves once with the first auth state. Admin identity is
+    // reported as {admin:true} and NEVER auto-opens the panel;
+    // Dibin explicitly opens #admin. Blocked/profile checks are
+    // done by the caller with the returned profile.
+    window.firebaseRestoreMemberSession = function () {
+      return new Promise(resolve => {
+        const unsub = onAuthStateChanged(auth, async user => {
+          unsub();
+          if (!user) { resolve(null); return; }
+          try {
+            const tokenResult = await user.getIdTokenResult();
+            const isAdmin = tokenResult.claims.admin === true ||
+              (user.emailVerified === true &&
+               String(user.email || "").toLowerCase() === "dibinstars@gmail.com");
+            const userInfo = { uid: user.uid, email: user.email || "", displayName: user.displayName || "" };
+            if (isAdmin) { resolve({ admin: true, user: userInfo }); return; }
+            const profileSnap = await getDoc(doc(db, "external_users", user.uid));
+            resolve({ user: userInfo, profile: profileSnap.exists() ? profileSnap.data() : null });
+          } catch (err) {
+            console.warn("Session restore failed:", err);
+            resolve(null);
+          }
+        }, () => resolve(null));
+      });
+    };
+
+    if (typeof window.dpRestorePersistentSession === "function") {
+      window.dpRestorePersistentSession();
+    }
+
     // 3b. Google Sign-In for Admin (Stage 2 security migration)
     // Only the confirmed admin identity (verified email) or a user with an
     // `admin: true` custom claim may open the Admin Control Center.
@@ -2228,6 +2278,7 @@
     // browser, so admin sign-in replaces any external-student session.
     const ADMIN_EMAIL = "dibinstars@gmail.com";
     window.firebaseAdminGoogleSignIn = async function () {
+      await authPersistenceReady;
       const result = await signInWithPopup(auth, googleProvider);
       const user = result.user;
       const tokenResult = await user.getIdTokenResult();
@@ -3226,7 +3277,139 @@
       }
     }
 
+    // --- Persistent login session (2026-12-20) ---
+    // Member: Firebase Auth LOCAL persistence (above) restores the
+    // Google session; profile + paid-lock entitlement are reloaded
+    // on every restore. School PIN: device-local session for
+    // 30 days WITHOUT storing the raw PIN (only a hash reference
+    // + name/grade/division). Anyone with the unlocked device can
+    // resume that school session until Sign Out/expiry, so Sign
+    // Out is prominent; no personal data beyond name/class is
+    // stored, and Chapter Controls are re-checked on restore.
+    const SCHOOL_SESSION_KEY = "dpMathSchoolSession_v1";
+    const SCHOOL_SESSION_MS = 30 * 24 * 60 * 60 * 1000;
+    let persistentRestoreDone = false;
+    function sessionHash(str) {
+      let h = 5381; const t = String(str || "");
+      for (let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) >>> 0;
+      return h.toString(36);
+    }
+    function saveSchoolSession(student, pin) {
+      try {
+        localStorage.setItem(SCHOOL_SESSION_KEY, JSON.stringify({
+          v: 1, name: student.name, grade: student.grade, section: student.section,
+          pinHash: sessionHash(String(pin) + ":" + student.name),
+          profileKey: "dpMathProfileHistory_v1_" + sessionHash("school:" + pin + ":" + student.name),
+          expiresAt: Date.now() + SCHOOL_SESSION_MS
+        }));
+      } catch (e) {}
+    }
+    function loadSchoolSession() {
+      try {
+        const data = JSON.parse(localStorage.getItem(SCHOOL_SESSION_KEY) || "null");
+        if (!data || !data.name || !data.grade || !data.section || !data.expiresAt) return null;
+        if (Date.now() > Number(data.expiresAt)) { localStorage.removeItem(SCHOOL_SESSION_KEY); return null; }
+        return data;
+      } catch (e) { return null; }
+    }
+    function clearSchoolSession() {
+      try { localStorage.removeItem(SCHOOL_SESSION_KEY); } catch (e) {}
+    }
+    function renderSessionBar() {
+      const bar = document.getElementById("sessionBar");
+      const row = document.getElementById("landingContinueRow");
+      const active = !!(typeof activeStudent !== "undefined" && activeStudent && activeStudent.pin !== "GK_OPEN");
+      if (bar) bar.style.display = active ? "flex" : "none";
+      if (row) row.style.display = active ? "block" : "none";
+      if (active) {
+        const label = "▶ Continue as " + activeStudent.name;
+        const b1 = document.getElementById("continueSessionBtn");
+        const b2 = document.getElementById("landingContinueBtn");
+        if (b1) b1.textContent = label;
+        if (b2) b2.textContent = label;
+      }
+    }
+    function continuePersistentSession() {
+      if (!activeStudent) return;
+      if (typeof switchRole === "function") switchRole("student");
+      document.getElementById("studentLoginCard").style.display = "none";
+      document.getElementById("profileCard").style.display = "none";
+      document.getElementById("chapterSelectionCard").style.display = "block";
+      renderChaptersList();
+      if (typeof lpShowView === "function") lpShowView("portal");
+      syncPortalVisualState();
+    }
+    function openProfileFromSession() {
+      if (!activeStudent) return;
+      if (typeof switchRole === "function") switchRole("student");
+      if (typeof lpShowView === "function") lpShowView("portal");
+      openProfile();
+    }
+    function restoreSchoolSession() {
+      const data = loadSchoolSession();
+      if (!data) return false;
+      activeStudent = {
+        name: data.name, grade: Number(data.grade), section: data.section,
+        pin: "SCHOOL_SESSION", studentType: "SCHOOL",
+        restoredSession: true, profileKeyOverride: data.profileKey || null
+      };
+      currentQuizCategory = "MATH";
+      document.getElementById("studentLoginCard").style.display = "none";
+      document.getElementById("chapterSelectionCard").style.display = "block";
+      document.getElementById("chapterStudentName").textContent = `${activeStudent.name} (Grade ${activeStudent.grade} - ${activeStudent.section})`;
+      // Chapter Controls re-checked fresh on every restore.
+      chapterAccessLoaded = false;
+      renderChaptersList();
+      ensureChapterAccessLoaded(true).then(() => {
+        if (activeStudent && activeStudent.studentType !== "EXTERNAL") renderChaptersList();
+      });
+      renderSessionBar();
+      syncPortalVisualState();
+      return true;
+    }
+    async function restorePersistentSession() {
+      if (persistentRestoreDone) return;
+      persistentRestoreDone = true;
+      const hash = (window.location.hash || "").replace(/^#/, "");
+      const autoEnter = ["", "home", "portal", "profile", "member-login", "school-login"].indexOf(hash) !== -1;
+      // School device session first (explicit member login replaces it).
+      if (restoreSchoolSession()) {
+        if (autoEnter && typeof lpShowView === "function") {
+          if (hash === "profile") { openProfileFromSession(); }
+          else lpShowView("portal");
+        }
+        return;
+      }
+      if (typeof window.firebaseRestoreMemberSession !== "function") return;
+      const restored = await window.firebaseRestoreMemberSession();
+      if (!restored || restored.admin) return; // admin never auto-opens
+      if (restored.profile && restored.profile.blocked) {
+        await window.firebaseSignOutUser();
+        if (typeof lpGoPortalLogin === "function") lpGoPortalLogin("external");
+        const errEl = document.getElementById("externalErrorMessage");
+        if (errEl) { errEl.textContent = "🚫 This account has been blocked by the Administrator."; errEl.style.display = "block"; }
+        return;
+      }
+      if (restored.profile) {
+        enterPortalAsExternalStudent(restored.profile);
+        if (autoEnter && typeof lpShowView === "function") {
+          if (hash === "profile") openProfileFromSession();
+          else lpShowView("portal");
+        }
+        return;
+      }
+      // Signed in with Google but registration not completed.
+      pendingGoogleUser = restored.user;
+      document.getElementById("externalGoogleSignInBox").style.display = "none";
+      document.getElementById("externalSetupBox").style.display = "block";
+      document.getElementById("extSignedInEmail").textContent = `✓ ${restored.user.email}`;
+      if (restored.user.displayName) document.getElementById("extStudentName").value = restored.user.displayName;
+      if (autoEnter && typeof lpGoPortalLogin === "function") lpGoPortalLogin("external");
+    }
+    window.dpRestorePersistentSession = restorePersistentSession;
+
     function enterPortalAsExternalStudent(profile) {
+      clearSchoolSession();
       clearMemberEntitlement();
       activeStudent = {
         name: profile.name,
@@ -3247,6 +3430,7 @@
       document.getElementById("chapterStudentName").textContent = `${activeStudent.name} (Grade ${activeStudent.grade} • ${activeStudent.section})`;
 
       renderChaptersList();
+      renderSessionBar();
       syncPortalVisualState();
       ensureMemberEntitlementLoaded().then(() => {
         const card = document.getElementById("chapterSelectionCard");
@@ -3627,7 +3811,9 @@
         document.getElementById("chapterSelectionCard").style.display = "block";
         document.getElementById("chapterStudentName").textContent = `${activeStudent.name} (Grade ${activeStudent.grade} - ${activeStudent.section})`;
 
+        saveSchoolSession(activeStudent, enteredPin);
         renderChaptersList();
+        renderSessionBar();
         syncPortalVisualState();
       } catch (err) {
         console.error("Login verification error:", err);
@@ -4064,7 +4250,15 @@
     function returnToLogin() {
       if (isQuizLocked) return;
       activeStudent = null;
+      clearSchoolSession();
       clearMemberEntitlement();
+      if (typeof window.firebaseSignOutUser === "function") window.firebaseSignOutUser();
+      pendingGoogleUser = null;
+      const gBox = document.getElementById("externalGoogleSignInBox");
+      const sBox = document.getElementById("externalSetupBox");
+      if (gBox) gBox.style.display = "block";
+      if (sBox) sBox.style.display = "none";
+      renderSessionBar();
       const profileCardEl = document.getElementById("profileCard");
       if (profileCardEl) { profileCardEl.style.display = "none"; ["profileDetails","profileSummary","profileCharts","profileWeakTopics","profileHistory"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = ""; }); }
       document.getElementById("chapterSelectionCard").style.display = "none";
@@ -4501,6 +4695,7 @@
     }
     function profileHistoryKey() {
       if (!activeStudent) return null;
+      if (activeStudent.profileKeyOverride) return activeStudent.profileKeyOverride;
       const id = activeStudent.studentType === "EXTERNAL"
         ? "ext:" + (activeStudent.uid || activeStudent.mobile || activeStudent.email)
         : "school:" + (activeStudent.pin || "") + ":" + activeStudent.name;
@@ -5221,6 +5416,13 @@
     window.addEventListener("hashchange", lpRouteFromHash);
     window.addEventListener("popstate", lpRouteFromHash);
     function lpGoPortalLogin(mode, fromHash) {
+      // Persistent session: matching login entry goes straight in.
+      if (typeof activeStudent !== "undefined" && activeStudent &&
+          ((mode === "external" && activeStudent.studentType === "EXTERNAL") ||
+           (mode === "school" && activeStudent.studentType !== "EXTERNAL" && activeStudent.pin !== "GK_OPEN"))) {
+        continuePersistentSession();
+        return;
+      }
       if (typeof switchRole === "function") switchRole("student");
       var view = document.getElementById("studentRoleView");
       if (view && view.style.display === "none") return; // night-lock or quiz lock already messaged
@@ -5433,6 +5635,11 @@
     }
     // Initial route: shareable hashes open the right view; default landing.
     lpRouteFromHash();
+    // Persistent login restore (member Firebase session / school
+    // device session). Firebase module is deferred, so it also
+    // calls window.dpRestorePersistentSession when ready; the
+    // guard inside makes double-calls harmless.
+    if (typeof restorePersistentSession === "function") restorePersistentSession();
   </script>
 </body>
 </html>
