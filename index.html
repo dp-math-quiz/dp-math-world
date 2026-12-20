@@ -11,7 +11,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dp-math-quiz.github.io/dp-math-world/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FF9933'/%3E%3Cstop offset='50%25' stop-color='%231e3a8a'/%3E%3Cstop offset='100%25' stop-color='%23138808'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial, sans-serif' font-size='42' font-weight='bold'%3E%CE%A3%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261220-cleanviews" />
+  <link rel="stylesheet" href="style.css?v=20261220-ctet" />
   <style>
     :root {
       --india-saffron: #FF9933;
@@ -910,19 +910,6 @@
     }
 
     /* ==================== EXISTING PORTAL STYLES ==================== */
-    @keyframes greenBlink {
-      0%, 100% {
-        background-color: #138808;
-        box-shadow: 0 0 8px rgba(19, 136, 8, 0.45);
-        transform: scale(1);
-      }
-      50% {
-        background-color: #16a34a;
-        box-shadow: 0 0 18px rgba(22, 163, 74, 0.95);
-        transform: scale(1.03);
-      }
-    }
-
     .gk-header-btn {
       background-color: #138808;
       color: #ffffff;
@@ -932,7 +919,6 @@
       font-size: 0.82rem;
       font-weight: 800;
       cursor: pointer;
-      animation: greenBlink 1.4s infinite ease-in-out;
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
@@ -1222,7 +1208,7 @@
 
     <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; justify-content: center;">
       <button class="gk-header-btn" id="headerGkBtn" onclick="lpGoGk()">
-        🌿 Sanjivani International Monthly GK Quiz
+        🌿 Monthly GK Quiz
       </button>
     </div>
   </header>
@@ -1246,7 +1232,7 @@
       <div class="lp-entry-row">
         <div class="lp-entry">
           <strong>🎯 Free Test (No PIN)</strong>
-          <span>10 questions. Class 7 Triangles or SSC Quantitative Aptitude.</span>
+          <span>10 questions. Class 7 Triangles, SSC Quantitative Aptitude or CTET Maths &amp; Pedagogy.</span>
           <a class="lp-btn lp-btn-primary lp-btn-small" href="#free-test">Try Free</a>
         </div>
         <div class="lp-entry">
@@ -1278,9 +1264,10 @@
 
     <section class="lp-section lp-card" id="competitiveExams">
       <h3 class="lp-h">🏆 Competitive Exams</h3>
-      <p class="lp-note">We are starting with SSC Quantitative Aptitude — the scored maths section in SSC CGL, CHSL and MTS. Other exams will follow, in phases.</p>
+      <p class="lp-note">We are starting with SSC Quantitative Aptitude and CTET Maths &amp; Pedagogy — free samples for both are live below. Other exams will follow, in phases.</p>
       <div class="lp-grid">
         <div class="lp-tile"><span class="lp-status lp-status-live">FREE SAMPLE LIVE</span><h4>SSC — Quantitative Aptitude</h4><p>Percentage, ratio, average, time &amp; work, speed, profit &amp; loss, interest, algebra, geometry and more. Topic tests and mocks are being built.</p><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpStartFreeTest('ssc')">Free SSC Sample Test</button> <a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20am%20preparing%20for%20SSC.%20Please%20add%20me%20to%20the%20DP%20MATH%20WORLD%20SSC%20Quantitative%20Aptitude%20waitlist%20and%20inform%20me%20when%20topic%20tests%20are%20ready.">Join SSC Waitlist</a></div>
+        <div class="lp-tile"><span class="lp-status lp-status-live">FREE SAMPLE LIVE</span><h4>CTET — Maths &amp; Pedagogy</h4><p>Mathematics content and pedagogy for CTET Paper I &amp; Paper II — number system, geometry, mensuration, data handling and how children learn maths. Topic tests and mocks are being built.</p><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpStartFreeTest('ctet')">Free CTET Sample Test</button> <a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20am%20preparing%20for%20CTET.%20Please%20add%20me%20to%20the%20DP%20MATH%20WORLD%20CTET%20Maths%20%26%20Pedagogy%20waitlist%20and%20inform%20me%20when%20topic%20tests%20are%20ready.">Join CTET Waitlist</a></div>
         <div class="lp-tile"><span class="lp-status lp-status-soon">COMING SOON</span><h4>RRB / Railways</h4><p>Maths practice for railway exams, after SSC.</p><a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20want%20to%20join%20the%20DP%20MATH%20WORLD%20RRB/Railways%20waitlist.">Join Waitlist</a></div>
         <div class="lp-tile"><span class="lp-status lp-status-soon">COMING SOON</span><h4>Banking</h4><p>Quantitative aptitude practice for bank exams, after SSC.</p><a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20want%20to%20join%20the%20DP%20MATH%20WORLD%20Banking%20exams%20waitlist.">Join Waitlist</a></div>
         <div class="lp-tile"><span class="lp-status lp-status-soon">COMING SOON</span><h4>UPSC CSAT</h4><p>Aptitude practice for the CSAT paper, in a later phase.</p><a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20want%20to%20join%20the%20DP%20MATH%20WORLD%20UPSC%20CSAT%20waitlist.">Join Waitlist</a></div>
@@ -1301,14 +1288,14 @@
         <div class="lp-tile">
           <span class="lp-status lp-status-soon">COMING SOON</span>
           <h4>Other Classes &amp; Exams</h4>
-          <p>Class 5, 6, 8, 9, 10 packs and SSC/competitive packs are being built in phases. Prices will be announced when each pack is ready — join the waitlist above and we will inform you.</p>
+          <p>Class 5, 6, 8, 9, 10 packs and SSC/CTET/competitive packs are being built in phases. Prices will be announced when each pack is ready — join the waitlist above and we will inform you.</p>
           <p><strong>School students:</strong> students of Dibin sir's school continue to get free access with their class PIN, as a special concession. Use “School Student Login (Free)” above.</p>
         </div>
       </div>
       <div class="lp-faq" style="margin-top:1rem;">
-        <details><summary>Is the free test really free? Do I need a PIN?</summary><p>Yes, the Class 7 Triangles and SSC sample tests above are free and need no PIN and no sign-up. Your score and explanations appear instantly on this page.</p></details>
+        <details><summary>Is the free test really free? Do I need a PIN?</summary><p>Yes, the Class 7 Triangles, SSC and CTET sample tests above are free and need no PIN and no sign-up. Your score and explanations appear instantly on this page.</p></details>
         <details><summary>How do I join the Class 7 pack?</summary><p>Tap “Join on WhatsApp”. We will confirm the pack, share UPI payment details, and activate your access manually after payment. Please ask on WhatsApp for the current activation time.</p></details>
-        <details><summary>Which classes and exams are ready today?</summary><p>Class 7 Ganita Prakash Part 1 and Part 2 (15 chapters, 2,250 questions with Easy/Moderate/Difficult levels) and Class 8 (2 chapters) tests are live, plus the free SSC sample. Classes 5, 6, 9, 10 and other exams are coming soon — join the waitlist to be informed.</p></details>
+        <details><summary>Which classes and exams are ready today?</summary><p>Class 7 Ganita Prakash Part 1 and Part 2 (15 chapters, 2,250 questions with Easy/Moderate/Difficult levels) and Class 8 (2 chapters) tests are live, plus the free SSC and CTET samples. Classes 5, 6, 9, 10 and other exams are coming soon — join the waitlist to be informed.</p></details>
         <details><summary>I am a student of Dibin sir's school. Should I pay?</summary><p>No. Use “School Student Login (Free)” with your class, division, name and personal PIN, exactly as before.</p></details>
         <details><summary>What device do I need?</summary><p>Any smartphone, tablet or computer with a browser and internet. The tests work well on mobile.</p></details>
         <details><summary>Refund, renewal or support questions?</summary><p>Please ask on WhatsApp before joining, so you get the current terms clearly.</p></details>
@@ -1336,6 +1323,7 @@
       <div class="lp-cta-row" style="justify-content:flex-start;">
         <button type="button" class="lp-btn lp-btn-primary" onclick="lpStartFreeTest('class7')">Class 7 Triangles — 10 Questions</button>
         <button type="button" class="lp-btn lp-btn-navy" onclick="lpStartFreeTest('ssc')">SSC Quantitative Aptitude — 10 Questions</button>
+        <button type="button" class="lp-btn lp-btn-ghost" style="color:#0a194e;border-color:#94a3b8;" onclick="lpStartFreeTest('ctet')">CTET Maths &amp; Pedagogy — 10 Questions</button>
       </div>
       <div id="lpTestPlayer" style="display:none;">
         <div class="lp-test-head">
@@ -1699,7 +1687,7 @@
       </section>
     </div>
 
-    <!-- ==================== 2. SANJIVANI MONTHLY GK QUIZ ==================== -->
+    <!-- ==================== 2. MONTHLY GK QUIZ ==================== -->
     <div id="gkRoleView" style="display: none;">
       <section class="app-card gk-card-accent" style="max-width: 540px; margin: 0 auto;">
         <div style="text-align: center; margin-bottom: 1.35rem;">
@@ -1707,7 +1695,7 @@
             20 RANDOM QUESTIONS FROM 600 BANK • PRACTICE &amp; RECORD
           </span>
           <h2 style="color: #14532d; font-size: 1.48rem; font-weight: 800; margin-top: 0.55rem;">
-            🌿 Sanjivani International Monthly GK Quiz
+            🌿 Monthly GK Quiz
           </h2>
           <p style="color: var(--text-muted); font-size: 0.86rem; margin-top: 0.25rem;">
             Practice anytime from home! Every attempt and date is recorded in Admin.
@@ -1940,8 +1928,8 @@
   </footer>
 
   <!-- Existing Configuration & Question Banks -->
-  <script src="config.js?v=20261220-cleanviews"></script>
-  <script src="questions.js?v=20261220-cleanviews"></script>
+  <script src="config.js?v=20261220-ctet"></script>
+  <script src="questions.js?v=20261220-ctet"></script>
 
   <!-- Firebase SDK Module (Firestore + Google Auth + Unique Mobile Lock) -->
   <script type="module">
@@ -4547,6 +4535,19 @@
       { topic: "Algebra", question: "If x + 1/x = 5, then x^2 + 1/x^2 is equal to:", options: ["21", "23", "25", "27"], correct: 1, explanation: "x^2 + 1/x^2 = (x + 1/x)^2 - 2 = 25 - 2 = 23." },
       { topic: "Geometry", question: "The sides of a triangle are 6 cm, 8 cm and 10 cm. Its area is:", options: ["20 cm^2", "24 cm^2", "30 cm^2", "48 cm^2"], correct: 1, explanation: "6^2 + 8^2 = 10^2, so it is right-angled. Area = 1/2 x 6 x 8 = 24 cm^2." }
     ];
+    // Original CTET-pattern sample questions (Maths content + pedagogy, Paper I/II style; answers verified).
+    var LP_CTET_QUESTIONS = [
+      { topic: "Pedagogy — Place Value", question: "Which activity best helps Class 2 children understand place value?", options: ["Copying numbers from 1 to 100 daily", "Bundling sticks into groups of ten and counting the bundles and loose sticks", "Memorising multiplication tables", "Solving sums silently from the textbook"], correct: 1, explanation: "Bundling into tens makes the idea of ten as a unit concrete, which is the foundation of place value." },
+      { topic: "Fractions", question: "What is 3/4 of 48?", options: ["32", "34", "36", "40"], correct: 2, explanation: "48 / 4 = 12, and 12 x 3 = 36." },
+      { topic: "Pedagogy — Error Analysis", question: "A child solves 52 - 28 as 36 by subtracting the smaller digit from the larger digit in each column. This mainly shows the child has not understood:", options: ["Number names", "Regrouping (borrowing) in subtraction", "Addition facts", "Place value of zero"], correct: 1, explanation: "The child treats each column independently, showing regrouping from the tens place is not yet understood." },
+      { topic: "Geometry", question: "The perimeter of a rectangle is 36 cm and its length is 10 cm. Its width is:", options: ["6 cm", "8 cm", "13 cm", "16 cm"], correct: 1, explanation: "Length + width = 36 / 2 = 18 cm, so width = 18 - 10 = 8 cm." },
+      { topic: "Pedagogy — Assessment", question: "The main purpose of formative assessment in mathematics is to:", options: ["Rank children at the end of the term", "Identify learning gaps during teaching and adjust instruction", "Select children for competitions", "Complete the syllabus faster"], correct: 1, explanation: "Formative assessment is assessment for learning — it guides teaching while learning is in progress." },
+      { topic: "Number System", question: "The HCF of 18 and 24 is:", options: ["3", "4", "6", "12"], correct: 2, explanation: "Common factors of 18 and 24 are 1, 2, 3 and 6. The greatest is 6." },
+      { topic: "Mensuration", question: "The circumference of a circle of radius 7 cm is (take pi = 22/7):", options: ["22 cm", "44 cm", "88 cm", "154 cm"], correct: 1, explanation: "Circumference = 2 x 22/7 x 7 = 44 cm." },
+      { topic: "Pedagogy — Geometry Learning", question: "A child identifies a square only when one side is horizontal and rejects a tilted square. At Van Hiele level 0 (visualisation), children recognise shapes mainly by:", options: ["Their properties", "Overall appearance", "Formal definitions", "Proof"], correct: 1, explanation: "At the visualisation level, shapes are recognised by their overall look, not by properties." },
+      { topic: "Algebra", question: "If 3x + 5 = 20, then x is equal to:", options: ["3", "5", "7", "15"], correct: 1, explanation: "3x = 15, so x = 5." },
+      { topic: "Data Handling", question: "The mean of 4, 6, 8, 10 and 12 is:", options: ["7", "8", "9", "10"], correct: 1, explanation: "Sum = 40, number of values = 5, mean = 40 / 5 = 8." }
+    ];
     var lpTestState = null;
     function lpClass7Questions() {
       var bank = (typeof QUIZ_DATA !== "undefined" && QUIZ_DATA[7] && QUIZ_DATA[7][7]) ? QUIZ_DATA[7][7] : [];
@@ -4560,7 +4561,8 @@
       });
     }
     function lpStartFreeTest(kind) {
-      var questions = kind === "ssc" ? lpShuffle(LP_SSC_QUESTIONS).map(function (q) {
+      var bank = kind === "ssc" ? LP_SSC_QUESTIONS : (kind === "ctet" ? LP_CTET_QUESTIONS : null);
+      var questions = bank ? lpShuffle(bank).map(function (q) {
         var opts = q.options.map(function (text, i) { return { text: text, ok: i === q.correct }; });
         opts = lpShuffle(opts);
         return { topic: q.topic, question: q.question,
@@ -4573,7 +4575,8 @@
       document.body.classList.add("focus-mode");
       lpTestState = { kind: kind, questions: questions, index: 0, score: 0, answers: [] };
       document.getElementById("lpTestTitle").textContent =
-        kind === "ssc" ? "SSC Quantitative Aptitude — Free Sample" : "Class 7 Triangles — Free Test";
+        kind === "ssc" ? "SSC Quantitative Aptitude — Free Sample" :
+        (kind === "ctet" ? "CTET Maths & Pedagogy — Free Sample" : "Class 7 Triangles — Free Test");
       document.getElementById("lpTestPlayer").style.display = "block";
       lpRenderFreeQuestion();
       document.getElementById("lpTestPlayer").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -4636,10 +4639,15 @@
         if (st.answers[i] !== q.correct && weak.indexOf(q.topic) === -1) weak.push(q.topic);
       });
       var isSsc = st.kind === "ssc";
+      var isCtet = st.kind === "ctet";
       var cta = isSsc
         ? '<a class="lp-btn lp-btn-wa" target="_blank" rel="noopener" href="' +
           lpWaLink("Namaste, I scored " + st.score + "/10 in the free DP MATH WORLD SSC sample test. Please add me to the SSC Quantitative Aptitude waitlist.") +
           '">Join SSC Waitlist on WhatsApp</a>'
+        : isCtet
+        ? '<a class="lp-btn lp-btn-wa" target="_blank" rel="noopener" href="' +
+          lpWaLink("Namaste, I scored " + st.score + "/10 in the free DP MATH WORLD CTET sample test. Please add me to the CTET Maths & Pedagogy waitlist.") +
+          '">Join CTET Waitlist on WhatsApp</a>'
         : '<a class="lp-btn lp-btn-wa" target="_blank" rel="noopener" href="' +
           lpWaLink("Namaste, my child scored " + st.score + "/10 in the free DP MATH WORLD Class 7 Triangles test. I want details of the Class 7 Maths Practice Pack at Rs 99/month.") +
           '">Get the Class 7 Pack @ ₹99/month</a>';
@@ -4658,7 +4666,7 @@
         '<div class="lp-cta-row" style="margin-top:1rem;">' + cta +
         '<button type="button" class="lp-btn lp-btn-navy" onclick="lpStartFreeTest(\'' + st.kind + '\')">Try Again</button>' +
         '<button type="button" class="lp-btn lp-btn-ghost" style="color:#0a194e;border-color:#94a3b8;" onclick="lpStartFreeTest(\'' +
-        (isSsc ? "class7" : "ssc") + '\')">' + (isSsc ? "Try Class 7 Test" : "Try SSC Test") + "</button></div>" +
+        (st.kind === "class7" ? "ssc" : "class7") + '\')">' + (st.kind === "class7" ? "Try SSC Test" : "Try Class 7 Test") + "</button></div>" +
         '<h4 style="color:#0a194e;margin:1.2rem 0 0;">Answer Review</h4><div class="lp-review">' + review + "</div>";
       window.scrollTo(0, 0);
     }
