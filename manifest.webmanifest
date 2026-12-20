@@ -7,25 +7,25 @@
   "display": "standalone",
   "icons": [
     {
-      "src": "icon-192.svg",
+      "src": "icon-192.svg?v=20261220-faviconbig",
       "sizes": "192x192",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "icon-512.svg",
+      "src": "icon-512.svg?v=20261220-faviconbig",
       "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "icon-maskable.svg",
+      "src": "icon-maskable.svg?v=20261220-faviconbig",
       "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "maskable"
     },
     {
-      "src": "icon.svg",
+      "src": "icon.svg?v=20261220-faviconbig",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
