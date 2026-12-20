@@ -1,0 +1,174 @@
+/* DP MATH WORLD — design polish (additive; load AFTER the inline <style> in index.html)
+   Default = existing dark navy cosmic theme. Light = html[data-theme="light"].
+   Contrast notes (WCAG 2.2 AA): body text ≥4.5:1, large text/UI ≥3:1 in both themes.
+   Dark: --dp-text #f8fafc on --dp-bg #02081c ≈ 19:1; --dp-muted #cbd5e1 ≈ 13:1.
+   Light: --dp-text #0f172a on --dp-bg #f1f5f9 ≈ 15:1; --dp-muted #475569 ≈ 7:1.
+   Gold #fbbf24 is decorative/large-text only on navy (never small body text);
+   saffron buttons use dark text #1a1002 on #FF9933 (≈7:1), not white (≈2.3:1 ✗).
+   Focus ring --dp-focus is ≥3:1 against both backgrounds. */
+:root{
+  --dp-bg:#02081c; --dp-bg-2:#0a194e; --dp-surface:rgba(255,255,255,.96);
+  --dp-surface-2:#f8fafc; --dp-on-surface:#0f172a; --dp-on-surface-muted:#475569;
+  --dp-text:#f8fafc; --dp-muted:#cbd5e1; --dp-border:rgba(255,153,51,.35);
+  --dp-border-soft:#e2e8f0; --dp-accent:#FF9933; --dp-accent-deep:#ea580c;
+  --dp-accent-ink:#1a1002; --dp-gold:#fbbf24; --dp-green:#138808;
+  --dp-danger:#b91c1c; --dp-success:#166534; --dp-focus:#fbbf24;
+  --dp-header-bg:rgba(255,255,255,.94); --dp-header-text:#0a194e;
+  --dp-input-bg:#ffffff; --dp-input-text:#0f172a; --dp-table-head:#0a194e;
+  --dp-shadow:0 18px 45px rgba(2,6,23,.62);
+  --dp-r-sm:10px; --dp-r:14px; --dp-r-lg:18px; --dp-r-pill:999px;
+  --dp-s1:.25rem; --dp-s2:.5rem; --dp-s3:.75rem; --dp-s4:1rem; --dp-s5:1.5rem; --dp-s6:2rem;
+  --dp-font:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+  --dp-font-mono:ui-monospace,"SF Mono",Consolas,monospace;
+  --dp-tap:44px; --dp-max:72rem;
+}
+html[data-theme="light"]{
+  --dp-bg:#f1f5f9; --dp-bg-2:#e2e8f0; --dp-surface:#ffffff; --dp-surface-2:#f8fafc;
+  --dp-text:#0f172a; --dp-muted:#475569; --dp-border:#cbd5e1; --dp-border-soft:#e2e8f0;
+  --dp-focus:#1d4ed8; --dp-header-bg:rgba(255,255,255,.97); --dp-shadow:0 10px 30px rgba(15,23,42,.10);
+  color-scheme:light;
+}
+html[data-theme="dark"]{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--dp-font);line-height:1.55;overflow-x:hidden}
+img,svg,canvas,video{max-width:100%}
+.container{width:min(100% - 2rem,var(--dp-max));margin-inline:auto}
+
+/* ---- Light theme component overrides (existing class names) ---- */
+html[data-theme="light"] body{background:var(--dp-bg)!important;background-image:none!important;color:var(--dp-text)}
+html[data-theme="light"] #cosmicMathCanvas,
+html[data-theme="light"] #legendsFloatingLayer{display:none!important}
+html[data-theme="light"] .portal-header{background:var(--dp-header-bg)!important;color:var(--dp-header-text);box-shadow:0 2px 16px rgba(15,23,42,.08)}
+html[data-theme="light"] .app-card,html[data-theme="light"] .lp-card{
+  background:var(--dp-surface)!important;border:1px solid var(--dp-border-soft)!important;box-shadow:var(--dp-shadow)!important;color:var(--dp-on-surface)}
+html[data-theme="light"] .role-tabs{background:#fff!important;border-color:var(--dp-border-soft);box-shadow:var(--dp-shadow)}
+html[data-theme="light"] .lp-hero,html[data-theme="light"] .lp-section{color:var(--dp-text)}
+html[data-theme="light"] .lp-hero h2{color:#0a194e}
+html[data-theme="light"] .lp-hero .lp-sub{color:#9a3412}
+html[data-theme="light"] .lp-lead,html[data-theme="light"] .lp-sub,html[data-theme="light"] .lp-note{color:var(--dp-muted)}
+html[data-theme="light"] .lp-entry{background:#fff;border-color:var(--dp-border-soft)}
+html[data-theme="light"] .lp-entry strong{color:var(--dp-on-surface)}
+html[data-theme="light"] .lp-entry span{color:var(--dp-on-surface-muted)}
+html[data-theme="light"] .lp-btn-ghost{background:#fff;color:var(--dp-header-text);border-color:var(--dp-border)}
+html[data-theme="light"] .lp-exam-chip{background:#fff;color:var(--dp-on-surface);border-color:var(--dp-border)}
+html[data-theme="light"] .portal-footer,html[data-theme="light"] .lp-trust{color:var(--dp-muted)}
+html[data-theme="light"] .legend-chip{background:#fff;color:var(--dp-on-surface);border-color:var(--dp-border-soft)}
+
+/* ---- Consistent radius / spacing / typography ---- */
+.app-card,.lp-card{border-radius:var(--dp-r-lg)}
+.lp-tile,.lp-entry,.lp-review-item,.explanation-box{border-radius:var(--dp-r)}
+h1,h2,h3{line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+.question-text,.lp-q-text{font-size:clamp(1.05rem,2.5vw,1.3rem);line-height:1.5}
+.input-label{font-weight:700;color:var(--dp-on-surface)}
+
+/* ---- Tap targets ≥44px ---- */
+button,.btn-primary,.btn-secondary,.btn-saffron-primary,.btn-gk-green,.btn-google-signin,
+.lp-btn,.lp-back-btn,.gk-header-btn,.role-tab-btn,.grade-tab-btn,.login-mode-btn,
+.mini-action-btn,.social-icon-btn,.legend-nav-btn,.legend-modal-close,.pin-toggle-btn,
+.dp-theme-toggle{min-height:var(--dp-tap);min-width:var(--dp-tap)}
+.lp-btn,.btn-primary,.btn-secondary,.btn-saffron-primary{display:inline-flex;align-items:center;justify-content:center;gap:var(--dp-s2);border-radius:var(--dp-r-pill);padding:.7rem 1.25rem;font-weight:800;cursor:pointer}
+.btn-saffron-primary,.lp-btn-primary{color:var(--dp-accent-ink)!important}
+input,select,textarea,.input-field{min-height:var(--dp-tap);font-size:1rem /* ≥16px stops iOS zoom */}
+.input-field{background:var(--dp-input-bg);color:var(--dp-input-text);border:1.5px solid var(--dp-border);border-radius:var(--dp-r-sm);padding:.65rem .85rem;width:100%}
+.input-field::placeholder{color:#64748b}
+a{color:inherit;text-underline-offset:2px}
+
+/* ---- Focus-visible (keyboard only, never removed) ---- */
+:focus-visible{outline:3px solid var(--dp-focus);outline-offset:2px;border-radius:4px}
+.app-card :focus-visible,.lp-card :focus-visible{outline-color:#1d4ed8}
+:focus:not(:focus-visible){outline:none}
+
+/* ---- Tables: scroll wrapper + sticky head; card mode on small screens ---- */
+.dp-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--dp-r);max-width:100%}
+table,.ranking-table{border-collapse:collapse;width:100%}
+.ranking-table th,.dp-table-wrap th{background:var(--dp-table-head);color:#fff;text-align:left;padding:.7rem .8rem;position:sticky;top:0}
+.ranking-table td,.dp-table-wrap td{padding:.65rem .8rem;border-bottom:1px solid var(--dp-border-soft);color:var(--dp-on-surface)}
+.ranking-table tbody tr:nth-child(even){background:var(--dp-surface-2)}
+@media (max-width:640px){
+  .dp-table-cards thead{position:absolute;left:-9999px}
+  .dp-table-cards tr{display:block;background:var(--dp-surface);border:1px solid var(--dp-border-soft);border-radius:var(--dp-r);margin-bottom:var(--dp-s3);padding:var(--dp-s2)}
+  .dp-table-cards td{display:flex;justify-content:space-between;gap:var(--dp-s4);border:0}
+  .dp-table-cards td::before{content:attr(data-label);font-weight:700;color:var(--dp-on-surface-muted)}
+}
+
+/* ---- Quiz options ---- */
+.options-grid,.lp-options{display:grid;grid-template-columns:1fr;gap:var(--dp-s3)}
+@media (min-width:720px){.options-grid{grid-template-columns:1fr 1fr}}
+.lp-option,.options-grid>*{width:100%;min-height:var(--dp-tap);text-align:left;border-radius:var(--dp-r);padding:.8rem 1rem;cursor:pointer}
+.chapters-grid,.lp-grid,.lp-grid-3{display:grid;gap:var(--dp-s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+.input-grid{display:grid;gap:var(--dp-s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr))}
+
+/* ---- Theme toggle (injected by polish.js) ---- */
+.dp-theme-toggle{display:inline-flex;align-items:center;justify-content:center;border-radius:var(--dp-r-pill);
+  border:1.5px solid var(--dp-border);background:var(--dp-surface);color:var(--dp-header-text);
+  font-size:1.05rem;cursor:pointer;padding:.45rem .8rem;margin-inline-start:var(--dp-s2)}
+.dp-theme-toggle:hover{border-color:var(--dp-accent)}
+
+/* ---- Loading / skeleton / empty ---- */
+.dp-spinner{width:2.25rem;height:2.25rem;border-radius:50%;border:4px solid var(--dp-border-soft);
+  border-top-color:var(--dp-accent-deep);animation:dp-spin .8s linear infinite;margin:var(--dp-s5) auto}
+@keyframes dp-spin{to{transform:rotate(360deg)}}
+.dp-loading{display:flex;flex-direction:column;align-items:center;gap:var(--dp-s3);color:var(--dp-muted);padding:var(--dp-s6) var(--dp-s4);text-align:center}
+.dp-skeleton{border-radius:var(--dp-r-sm);background:linear-gradient(90deg,var(--dp-border-soft) 25%,#f8fafc 50%,var(--dp-border-soft) 75%);
+  background-size:200% 100%;animation:dp-shimmer 1.4s ease infinite;min-height:1rem}
+.dp-skeleton--title{height:1.6rem;width:60%}.dp-skeleton--line{height:1rem;margin-top:var(--dp-s2)}
+.dp-skeleton--card{height:7rem;border-radius:var(--dp-r)}
+@keyframes dp-shimmer{to{background-position:-200% 0}}
+.dp-empty{border:1.5px dashed var(--dp-border);border-radius:var(--dp-r-lg);padding:var(--dp-s6) var(--dp-s4);
+  text-align:center;color:var(--dp-on-surface-muted);background:var(--dp-surface-2)}
+.dp-empty__icon{font-size:2rem;display:block;margin-bottom:var(--dp-s2)}
+.dp-empty__title{font-weight:800;color:var(--dp-on-surface);margin:0 0 var(--dp-s1)}
+
+/* ---- Charts (profile SVG / bars) ---- */
+.dp-chart{width:100%;height:auto;background:var(--dp-surface-2);border:1px solid var(--dp-border-soft);border-radius:var(--dp-r)}
+.dp-chart-label{font-size:.78rem;font-weight:700;fill:var(--dp-on-surface-muted);color:var(--dp-on-surface-muted)}
+.dp-chart-value{font-size:.9rem;font-weight:800;fill:var(--dp-on-surface);color:var(--dp-on-surface);font-family:var(--dp-font-mono)}
+.dp-chart-legend{display:flex;flex-wrap:wrap;gap:var(--dp-s3);font-size:.82rem;color:var(--dp-on-surface-muted);margin-top:var(--dp-s2)}
+.dp-chart-legend__swatch{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;margin-inline-end:.35rem;vertical-align:-1px}
+.dp-bar{height:.65rem;border-radius:var(--dp-r-pill);background:var(--dp-border-soft);overflow:hidden}
+.dp-bar__fill{height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--dp-accent),var(--dp-green));transition:width .3s ease}
+
+/* ---- Streaks & badges ---- */
+.dp-streak{display:inline-flex;align-items:center;gap:var(--dp-s2);font-weight:800;border-radius:var(--dp-r-pill);
+  padding:.4rem .9rem;background:#fff7ed;color:#9a3412;border:1.5px solid #fed7aa}
+.dp-streak__flame{font-size:1.1rem;line-height:1}
+.dp-streak--cold{background:var(--dp-surface-2);color:var(--dp-on-surface-muted);border-color:var(--dp-border-soft)}
+.dp-badges{display:flex;flex-wrap:wrap;gap:var(--dp-s2)}
+.dp-badge{display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;font-weight:800;border-radius:var(--dp-r-pill);
+  padding:.4rem .8rem;background:linear-gradient(135deg,#fef3c7,#fde68a);color:#92400e;border:1.5px solid var(--dp-gold)}
+.dp-badge--locked{background:var(--dp-surface-2);color:#94a3b8;border-color:var(--dp-border-soft);filter:grayscale(1)}
+.dp-badge__icon{font-size:1rem;line-height:1}
+
+/* ---- Mobile: no horizontal overflow ---- */
+@media (max-width:640px){
+  .container{width:calc(100% - 1.25rem)}
+  .portal-header{flex-wrap:wrap;gap:var(--dp-s2);padding-inline:var(--dp-s3)}
+  .lp-cta-row,.lp-entry-row,.footer-layout{flex-wrap:wrap}
+  .lp-btn,.btn-primary,.btn-saffron-primary{flex:1 1 auto}
+  .role-tabs{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .legends-marquee-viewport{overflow:hidden;max-width:100vw}
+  .quiz-statusbar{flex-wrap:wrap;gap:var(--dp-s2)}
+}
+
+/* ---- Focus Mode: calm in BOTH themes (wins over theme overrides) ---- */
+body.focus-mode{background:#eef2f7!important;background-image:none!important;color:#0f172a}
+html[data-theme="light"] body.focus-mode,html[data-theme="dark"] body.focus-mode{background:#eef2f7!important}
+body.focus-mode #cosmicMathCanvas,body.focus-mode #legendsFloatingLayer,body.focus-mode #legendsMobileStrip,
+body.focus-mode #confettiCanvas,body.focus-mode .portal-header,body.focus-mode .portal-footer,
+body.focus-mode .role-tabs-wrapper,body.focus-mode .lp-back-row,body.focus-mode #appreciationBadge,
+body.focus-mode .reward-pill,body.focus-mode .dp-theme-toggle{display:none!important}
+body.focus-mode .app-card,body.focus-mode .lp-card{background:#fff!important;border:1px solid #e2e8f0!important;
+  box-shadow:0 8px 24px rgba(15,23,42,.08)!important;color:#0f172a}
+body.focus-mode *,body.focus-mode *::before,body.focus-mode *::after{animation:none!important;transition:none!important}
+body.focus-mode .dp-spinner{animation:dp-spin .8s linear infinite!important} /* loading still readable */
+
+/* ---- Reduced motion ---- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .dp-spinner{animation:dp-spin 1.6s linear infinite!important}
+  .dp-skeleton{animation:none}
+  #cosmicMathCanvas,#legendsFloatingLayer{display:none!important}
+}
+@media (forced-colors:active){.dp-badge,.dp-streak,.dp-theme-toggle{border:1px solid ButtonText}}
