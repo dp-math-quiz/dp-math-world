@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DP MATH WORLD</title>
+  <title>DP MATH WORLD — Maths Practice for Classes 5–10 &amp; Competitive Exams</title>
 <meta property="og:title" content="DP MATH WORLD" />
 <meta property="og:site_name" content="DP MATH WORLD" />
 <meta property="og:description" content="Interactive Mathematics Quiz & Learning Portal" />
+  <meta name="description" content="DP MATH WORLD — Maths practice for Classes 5–10 and competitive exams. Chapter-wise tests, instant scores, explanations and weak-area reports. Try a free Class 7 Triangles test or a free SSC Quantitative Aptitude sample, no PIN needed." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dp-math-quiz.github.io/dp-math-world/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FF9933'/%3E%3Cstop offset='50%25' stop-color='%231e3a8a'/%3E%3Cstop offset='100%25' stop-color='%23138808'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial, sans-serif' font-size='42' font-weight='bold'%3E%CE%A3%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css" />
   <style>
@@ -1044,6 +1047,75 @@
       .portal-header { flex-direction: column; gap: 0.75rem; text-align: center; }
     }
   </style>
+
+  <style>
+    /* ===== Phase 1 landing (2026-12-20) — prefixed lp- to avoid portal clashes ===== */
+    .lp-section { position: relative; z-index: 4; margin: 0 auto 1.4rem; }
+    .lp-hero { text-align: center; padding: 2.2rem 1.2rem 1.8rem; border-radius: 20px;
+      background: linear-gradient(160deg, rgba(10,25,78,.92), rgba(2,8,28,.94));
+      border: 1px solid rgba(255,153,51,.45); box-shadow: 0 18px 44px rgba(2,6,23,.55); }
+    .lp-eyebrow { display:inline-block; font-size:.72rem; font-weight:800; letter-spacing:.14em;
+      color:#fdba74; border:1px solid rgba(255,153,51,.5); border-radius:999px; padding:.3rem .8rem; }
+    .lp-hero h2 { color:#fff; font-size:clamp(1.9rem,6vw,2.9rem); font-weight:900; margin:.7rem 0 .2rem; letter-spacing:-.5px; }
+    .lp-hero .lp-sub { color:#fbbf24; font-size:clamp(1.02rem,3.4vw,1.35rem); font-weight:800; margin:0 0 .6rem; }
+    .lp-hero p.lp-lead { color:#cbd5e1; font-size:.98rem; line-height:1.6; max-width:620px; margin:0 auto .5rem; }
+    .lp-trust { color:#94a3b8; font-size:.85rem; margin:0 0 1.2rem; }
+    .lp-cta-row { display:flex; flex-wrap:wrap; gap:.6rem; justify-content:center; margin-bottom:.7rem; }
+    .lp-btn { display:inline-block; border:none; cursor:pointer; text-decoration:none; font-weight:800;
+      font-size:.95rem; padding:.8rem 1.3rem; border-radius:12px; transition:transform .12s ease, box-shadow .12s ease; }
+    .lp-btn:active { transform:scale(.98); }
+    .lp-btn-primary { background:linear-gradient(135deg,#ffb347,#FF9933 55%,#ea580c); color:#1a1002;
+      box-shadow:0 8px 22px rgba(234,88,12,.4); }
+    .lp-btn-ghost { background:rgba(255,255,255,.08); color:#f8fafc; border:1px solid rgba(255,255,255,.35); }
+    .lp-btn-navy { background:#0a194e; color:#fff; border:1px solid rgba(255,153,51,.55); }
+    .lp-btn-wa { background:#128c4b; color:#fff; }
+    .lp-btn-small { padding:.55rem .95rem; font-size:.86rem; border-radius:10px; }
+    .lp-entry-row { display:grid; grid-template-columns:1fr; gap:.6rem; max-width:640px; margin:0 auto; }
+    @media (min-width:640px){ .lp-entry-row{ grid-template-columns:repeat(3,1fr);} }
+    .lp-entry { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.18);
+      border-radius:14px; padding:.9rem .8rem; color:#e2e8f0; }
+    .lp-entry strong { display:block; color:#fff; font-size:.95rem; margin-bottom:.25rem; }
+    .lp-entry span { display:block; font-size:.8rem; color:#94a3b8; line-height:1.45; margin-bottom:.65rem; }
+    .lp-card { background:rgba(255,255,255,.96); border-radius:18px; padding:1.4rem 1.2rem;
+      box-shadow:0 14px 36px rgba(2,6,23,.45); border:1px solid rgba(255,153,51,.3); }
+    .lp-card h3.lp-h { color:#0a194e; font-size:1.35rem; font-weight:900; margin:0 0 .3rem; }
+    .lp-card p.lp-note { color:#475569; font-size:.9rem; line-height:1.55; margin:0 0 1rem; }
+    .lp-grid { display:grid; grid-template-columns:1fr; gap:.8rem; }
+    @media (min-width:560px){ .lp-grid{ grid-template-columns:repeat(2,1fr);} }
+    @media (min-width:820px){ .lp-grid-3{ grid-template-columns:repeat(3,1fr);} }
+    .lp-tile { border:1.5px solid #e2e8f0; border-radius:14px; padding:1rem; background:#f8fafc; }
+    .lp-tile h4 { margin:0 0 .3rem; color:#0a194e; font-size:1.05rem; font-weight:850; }
+    .lp-tile p { margin:0 0 .7rem; color:#475569; font-size:.86rem; line-height:1.5; }
+    .lp-status { display:inline-block; font-size:.7rem; font-weight:900; letter-spacing:.06em;
+      padding:.22rem .6rem; border-radius:999px; margin-bottom:.55rem; }
+    .lp-status-live { background:#dcfce7; color:#166534; }
+    .lp-status-soon { background:#fef3c7; color:#92400e; }
+    .lp-price { font-size:1.6rem; font-weight:900; color:#0a194e; }
+    .lp-faq details { border-top:1px solid #e2e8f0; padding:.7rem 0; }
+    .lp-faq summary { cursor:pointer; font-weight:800; color:#0a194e; font-size:.95rem; }
+    .lp-faq p { color:#475569; font-size:.9rem; line-height:1.55; margin:.45rem 0 0; }
+    /* Free test player */
+    .lp-test-head { display:flex; justify-content:space-between; align-items:center; gap:.6rem; flex-wrap:wrap; }
+    .lp-progress { height:8px; background:#e2e8f0; border-radius:99px; overflow:hidden; margin:.7rem 0 1rem; }
+    .lp-progress > div { height:100%; background:linear-gradient(90deg,#FF9933,#138808); width:0; transition:width .25s ease; }
+    .lp-q-topic { font-size:.74rem; font-weight:900; letter-spacing:.07em; color:#ea580c; text-transform:uppercase; }
+    .lp-q-text { font-size:1.08rem; font-weight:750; color:#0f172a; line-height:1.55; margin:.35rem 0 1rem; }
+    .lp-options { display:grid; gap:.55rem; }
+    .lp-option { text-align:left; background:#fff; border:1.5px solid #cbd5e1; border-radius:12px;
+      padding:.8rem 1rem; font-size:.98rem; font-weight:650; color:#1e293b; cursor:pointer; }
+    .lp-option:hover { border-color:#FF9933; }
+    .lp-option.lp-correct { background:#dcfce7; border-color:#16a34a; color:#14532d; }
+    .lp-option.lp-wrong { background:#fee2e2; border-color:#dc2626; color:#7f1d1d; }
+    .lp-option:disabled { cursor:default; opacity:.92; }
+    .lp-explain { display:none; margin-top:.9rem; background:#fffbeb; border:1px solid #fcd34d;
+      border-radius:12px; padding:.8rem 1rem; color:#451a03; font-size:.92rem; line-height:1.55; }
+    .lp-score-big { font-size:2.4rem; font-weight:900; color:#0a194e; text-align:center; margin:.4rem 0; }
+    .lp-weak { text-align:center; color:#475569; font-size:.92rem; line-height:1.55; }
+    .lp-review { margin-top:1rem; display:grid; gap:.6rem; }
+    .lp-review-item { border:1px solid #e2e8f0; border-radius:12px; padding:.8rem 1rem; background:#fff;
+      font-size:.9rem; line-height:1.55; color:#334155; }
+    .lp-review-item strong { color:#0a194e; }
+  </style>
 </head>
 <body class="legends-visible">
 
@@ -1127,6 +1199,108 @@
 
   <main class="container">
 
+
+    <!-- ===== Phase 1 landing (2026-12-20): public offer above the existing portal ===== -->
+    <section class="lp-section lp-hero" id="landingTop">
+      <span class="lp-eyebrow">DP MATH WORLD</span>
+      <h2>Maths Practice for Classes 5–10<br/>and Competitive Exams</h2>
+      <p class="lp-sub">Chapter-wise tests • Instant scores • Explanations • Weak-area reports</p>
+      <p class="lp-lead">Practice maths at home, without tuition timings. Try a free test first — no PIN, no sign-up — and see your score and weak areas instantly.</p>
+      <p class="lp-trust">By Dibin P Haridasan, Mathematics Teacher</p>
+      <div class="lp-cta-row">
+        <a class="lp-btn lp-btn-primary" href="#freeTests">▶ Start Free Test</a>
+        <a class="lp-btn lp-btn-ghost" href="#schoolMaths">Explore Classes 5–10</a>
+        <a class="lp-btn lp-btn-ghost" href="#competitiveExams">Competitive Exams</a>
+      </div>
+      <div class="lp-entry-row">
+        <div class="lp-entry">
+          <strong>🎯 Free Test (No PIN)</strong>
+          <span>10 questions. Class 7 Triangles or SSC Quantitative Aptitude.</span>
+          <a class="lp-btn lp-btn-primary lp-btn-small" href="#freeTests">Try Free</a>
+        </div>
+        <div class="lp-entry">
+          <strong>👤 Member Login</strong>
+          <span>For outside students &amp; aspirants. Continue with Google.</span>
+          <button type="button" class="lp-btn lp-btn-ghost lp-btn-small" onclick="lpGoPortalLogin('external')">Member Login</button>
+        </div>
+        <div class="lp-entry">
+          <strong>🏫 School Student Login (Free)</strong>
+          <span>For Dibin sir's school students, with your class PIN.</span>
+          <button type="button" class="lp-btn lp-btn-ghost lp-btn-small" onclick="lpGoPortalLogin('school')">School Login</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-section lp-card" id="freeTests">
+      <h3 class="lp-h">🎯 Free Tests — No PIN Needed</h3>
+      <p class="lp-note">Pick a test. You get your score, explanations and weak topics instantly. Free-test results are shown only on this screen — they are not recorded anywhere.</p>
+      <div class="lp-cta-row" style="justify-content:flex-start;">
+        <button type="button" class="lp-btn lp-btn-primary" onclick="lpStartFreeTest('class7')">Class 7 Triangles — 10 Questions</button>
+        <button type="button" class="lp-btn lp-btn-navy" onclick="lpStartFreeTest('ssc')">SSC Quantitative Aptitude — 10 Questions</button>
+      </div>
+      <div id="lpTestPlayer" style="display:none;">
+        <div class="lp-test-head">
+          <strong id="lpTestTitle" style="color:#0a194e;"></strong>
+          <span id="lpTestCounter" style="color:#64748b;font-weight:700;font-size:.88rem;"></span>
+        </div>
+        <div class="lp-progress"><div id="lpTestProgressBar"></div></div>
+        <div id="lpTestBody"></div>
+      </div>
+    </section>
+
+    <section class="lp-section lp-card" id="schoolMaths">
+      <h3 class="lp-h">📚 School Maths — Classes 5 to 10</h3>
+      <p class="lp-note">Chapter-wise practice tests with instant scores and explanations. We are building class by class — the status below is honest: only classes marked “Available” have live tests today.</p>
+      <div class="lp-grid lp-grid-3">
+        <div class="lp-tile"><span class="lp-status lp-status-soon">COMING SOON</span><h4>Class 5</h4><p>Chapter tests are being prepared.</p><a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20want%20to%20join%20the%20DP%20MATH%20WORLD%20Class%205%20waitlist.%20Please%20inform%20me%20when%20Class%205%20tests%20are%20ready.">Join Waitlist on WhatsApp</a></div>
+        <div class="lp-tile"><span class="lp-status lp-status-soon">COMING SOON</span><h4>Class 6</h4><p>Chapter tests are being prepared.</p><a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20want%20to%20join%20the%20DP%20MATH%20WORLD%20Class%206%20waitlist.%20Please%20inform%20me%20when%20Class%206%20tests%20are%20ready.">Join Waitlist on WhatsApp</a></div>
+        <div class="lp-tile"><span class="lp-status lp-status-live">AVAILABLE</span><h4>Class 7</h4><p>Ganita Prakash Part I — 5 chapters live (350 questions), including Chapter 7: A Tale of Three Intersecting Lines. More chapters coming.</p><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpStartFreeTest('class7')">Free Triangles Test</button> <a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20want%20details%20of%20the%20DP%20MATH%20WORLD%20Class%207%20Maths%20Practice%20Pack%20%28Rs%2099/month%29.">Pack @ ₹99/month</a></div>
+        <div class="lp-tile"><span class="lp-status lp-status-live">AVAILABLE</span><h4>Class 8</h4><p>2 chapters live (200 questions): We Distribute, Yet Things Multiply; Fractions in Disguise. More chapters coming.</p><button type="button" class="lp-btn lp-btn-navy lp-btn-small" onclick="lpGoPortalLogin('external')">Login to Practice</button></div>
+        <div class="lp-tile"><span class="lp-status lp-status-soon">COMING SOON</span><h4>Class 9</h4><p>Chapter tests are being prepared.</p><a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20want%20to%20join%20the%20DP%20MATH%20WORLD%20Class%209%20waitlist.%20Please%20inform%20me%20when%20Class%209%20tests%20are%20ready.">Join Waitlist on WhatsApp</a></div>
+        <div class="lp-tile"><span class="lp-status lp-status-soon">COMING SOON</span><h4>Class 10</h4><p>Chapter tests are being prepared.</p><a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20want%20to%20join%20the%20DP%20MATH%20WORLD%20Class%2010%20waitlist.%20Please%20inform%20me%20when%20Class%2010%20tests%20are%20ready.">Join Waitlist on WhatsApp</a></div>
+      </div>
+    </section>
+
+    <section class="lp-section lp-card" id="competitiveExams">
+      <h3 class="lp-h">🏆 Competitive Exams</h3>
+      <p class="lp-note">We are starting with SSC Quantitative Aptitude — the scored maths section in SSC CGL, CHSL and MTS. Other exams will follow, in phases.</p>
+      <div class="lp-grid">
+        <div class="lp-tile"><span class="lp-status lp-status-live">FREE SAMPLE LIVE</span><h4>SSC — Quantitative Aptitude</h4><p>Percentage, ratio, average, time &amp; work, speed, profit &amp; loss, interest, algebra, geometry and more. Topic tests and mocks are being built.</p><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpStartFreeTest('ssc')">Free SSC Sample Test</button> <a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20am%20preparing%20for%20SSC.%20Please%20add%20me%20to%20the%20DP%20MATH%20WORLD%20SSC%20Quantitative%20Aptitude%20waitlist%20and%20inform%20me%20when%20topic%20tests%20are%20ready.">Join SSC Waitlist</a></div>
+        <div class="lp-tile"><span class="lp-status lp-status-soon">COMING SOON</span><h4>RRB / Railways</h4><p>Maths practice for railway exams, after SSC.</p><a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20want%20to%20join%20the%20DP%20MATH%20WORLD%20RRB/Railways%20waitlist.">Join Waitlist</a></div>
+        <div class="lp-tile"><span class="lp-status lp-status-soon">COMING SOON</span><h4>Banking</h4><p>Quantitative aptitude practice for bank exams, after SSC.</p><a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20want%20to%20join%20the%20DP%20MATH%20WORLD%20Banking%20exams%20waitlist.">Join Waitlist</a></div>
+        <div class="lp-tile"><span class="lp-status lp-status-soon">COMING SOON</span><h4>UPSC CSAT</h4><p>Aptitude practice for the CSAT paper, in a later phase.</p><a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20want%20to%20join%20the%20DP%20MATH%20WORLD%20UPSC%20CSAT%20waitlist.">Join Waitlist</a></div>
+        <div class="lp-tile"><span class="lp-status lp-status-soon">COMING SOON</span><h4>Kerala PSC</h4><p>Maths &amp; mental ability practice, in a later phase.</p><a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20want%20to%20join%20the%20DP%20MATH%20WORLD%20Kerala%20PSC%20waitlist.">Join Waitlist</a></div>
+      </div>
+    </section>
+
+    <section class="lp-section lp-card" id="pricing">
+      <h3 class="lp-h">💳 Pricing</h3>
+      <div class="lp-grid">
+        <div class="lp-tile">
+          <span class="lp-status lp-status-live">NOW JOINING</span>
+          <h4>Class 7 Maths Practice Pack</h4>
+          <p><span class="lp-price">₹99</span> <strong>/ month</strong></p>
+          <p>Chapter-wise tests with instant scores, explanations and weak-area reports. Joining is through WhatsApp: message us, pay by UPI, and your access is activated manually — it is not instant/automatic yet.</p>
+          <a class="lp-btn lp-btn-wa" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20want%20to%20join%20the%20DP%20MATH%20WORLD%20Class%207%20Maths%20Practice%20Pack%20at%20Rs%2099/month.%20Please%20share%20the%20payment%20and%20activation%20details.">Join on WhatsApp</a>
+        </div>
+        <div class="lp-tile">
+          <span class="lp-status lp-status-soon">COMING SOON</span>
+          <h4>Other Classes &amp; Exams</h4>
+          <p>Class 5, 6, 8, 9, 10 packs and SSC/competitive packs are being built in phases. Prices will be announced when each pack is ready — join the waitlist above and we will inform you.</p>
+          <p><strong>School students:</strong> students of Dibin sir's school continue to get free access with their class PIN, as a special concession. Use “School Student Login (Free)” above.</p>
+        </div>
+      </div>
+      <div class="lp-faq" style="margin-top:1rem;">
+        <details><summary>Is the free test really free? Do I need a PIN?</summary><p>Yes, the Class 7 Triangles and SSC sample tests above are free and need no PIN and no sign-up. Your score and explanations appear instantly on this page.</p></details>
+        <details><summary>How do I join the Class 7 pack?</summary><p>Tap “Join on WhatsApp”. We will confirm the pack, share UPI payment details, and activate your access manually after payment. Please ask on WhatsApp for the current activation time.</p></details>
+        <details><summary>Which classes and exams are ready today?</summary><p>Class 7 (5 chapters) and Class 8 (2 chapters) tests are live, plus the free SSC sample. Classes 5, 6, 9, 10 and other exams are coming soon — join the waitlist to be informed.</p></details>
+        <details><summary>I am a student of Dibin sir's school. Should I pay?</summary><p>No. Use “School Student Login (Free)” with your class, division, name and personal PIN, exactly as before.</p></details>
+        <details><summary>What device do I need?</summary><p>Any smartphone, tablet or computer with a browser and internet. The tests work well on mobile.</p></details>
+        <details><summary>Refund, renewal or support questions?</summary><p>Please ask on WhatsApp before joining, so you get the current terms clearly.</p></details>
+      </div>
+    </section>
+
+    <!-- Existing portal below: role tabs, logins, GK, admin (unchanged) -->
     <!-- Portal Navigation Tabs -->
     <div class="role-tabs-wrapper" id="mainRoleTabsWrapper">
       <div class="role-tabs">
@@ -3964,6 +4138,154 @@
     }
 
     syncPortalVisualState();
+  </script>
+
+  <!-- Phase 1 landing logic (2026-12-20): free tests + portal entry. No score recording. -->
+  <script>
+    var LP_WA_NUMBER = "919747955576";
+    function lpWaLink(message) {
+      return "https://wa.me/" + LP_WA_NUMBER + "?text=" + encodeURIComponent(message);
+    }
+    function lpGoPortalLogin(mode) {
+      if (typeof switchRole === "function") switchRole("student");
+      var view = document.getElementById("studentRoleView");
+      if (view && view.style.display === "none") return; // night-lock or quiz lock already messaged
+      if (typeof setStudentLoginMode === "function") setStudentLoginMode(mode);
+      var card = document.getElementById("studentLoginCard");
+      if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    function lpShuffle(arr) {
+      var a = arr.slice();
+      for (var i = a.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = a[i]; a[i] = a[j]; a[j] = t;
+      }
+      return a;
+    }
+    // Original SSC-pattern sample questions (authored for DP MATH WORLD, answers verified).
+    var LP_SSC_QUESTIONS = [
+      { topic: "Percentage", question: "240 is what percent of 800?", options: ["25%", "30%", "35%", "40%"], correct: 1, explanation: "240 / 800 x 100 = 30%." },
+      { topic: "Ratio", question: "Rs 840 is divided between A and B in the ratio 3 : 4. How much does B get?", options: ["Rs 360", "Rs 420", "Rs 480", "Rs 560"], correct: 2, explanation: "Total parts = 7. B gets 4/7 x 840 = Rs 480." },
+      { topic: "Average", question: "The average of 5 numbers is 36. If a sixth number 48 is added, what is the new average?", options: ["37", "38", "39", "40"], correct: 1, explanation: "Sum of 5 numbers = 180. New sum = 228. New average = 228 / 6 = 38." },
+      { topic: "Time and Work", question: "A can do a work in 12 days and B in 18 days. Working together, in how many days will they finish it?", options: ["6 days", "7.2 days", "8 days", "9 days"], correct: 1, explanation: "Together in 1 day: 1/12 + 1/18 = 5/36 of the work. Time = 36/5 = 7.2 days." },
+      { topic: "Speed and Distance", question: "A train covers 180 km in 3 hours. Its speed in metres per second is:", options: ["15 m/s", "16.67 m/s", "18 m/s", "20 m/s"], correct: 1, explanation: "Speed = 60 km/h. 60 x 5/18 = 16.67 m/s." },
+      { topic: "Profit and Loss", question: "An article bought for Rs 750 is sold for Rs 900. The profit percent is:", options: ["15%", "20%", "25%", "30%"], correct: 1, explanation: "Profit = Rs 150. Profit % = 150 / 750 x 100 = 20%." },
+      { topic: "Simple Interest", question: "What is the simple interest on Rs 5,000 at 8% per annum for 3 years?", options: ["Rs 1,000", "Rs 1,200", "Rs 1,400", "Rs 1,600"], correct: 1, explanation: "SI = P x R x T / 100 = 5000 x 8 x 3 / 100 = Rs 1,200." },
+      { topic: "Number System", question: "The smallest number divisible by 12, 18 and 20 is:", options: ["120", "160", "180", "240"], correct: 2, explanation: "LCM of 12, 18 and 20 = 180." },
+      { topic: "Algebra", question: "If x + 1/x = 5, then x^2 + 1/x^2 is equal to:", options: ["21", "23", "25", "27"], correct: 1, explanation: "x^2 + 1/x^2 = (x + 1/x)^2 - 2 = 25 - 2 = 23." },
+      { topic: "Geometry", question: "The sides of a triangle are 6 cm, 8 cm and 10 cm. Its area is:", options: ["20 cm^2", "24 cm^2", "30 cm^2", "48 cm^2"], correct: 1, explanation: "6^2 + 8^2 = 10^2, so it is right-angled. Area = 1/2 x 6 x 8 = 24 cm^2." }
+    ];
+    var lpTestState = null;
+    function lpClass7Questions() {
+      var bank = (typeof QUIZ_DATA !== "undefined" && QUIZ_DATA[7] && QUIZ_DATA[7][7]) ? QUIZ_DATA[7][7] : [];
+      return lpShuffle(bank).slice(0, 10).map(function (q) {
+        var opts = q.options.map(function (text, i) { return { text: text, ok: i === q.correct }; });
+        opts = lpShuffle(opts);
+        return { topic: q.topic || "Triangles", question: q.question,
+                 options: opts.map(function (o) { return o.text; }),
+                 correct: opts.findIndex(function (o) { return o.ok; }),
+                 explanation: q.explanation || "" };
+      });
+    }
+    function lpStartFreeTest(kind) {
+      var questions = kind === "ssc" ? lpShuffle(LP_SSC_QUESTIONS).map(function (q) {
+        var opts = q.options.map(function (text, i) { return { text: text, ok: i === q.correct }; });
+        opts = lpShuffle(opts);
+        return { topic: q.topic, question: q.question,
+                 options: opts.map(function (o) { return o.text; }),
+                 correct: opts.findIndex(function (o) { return o.ok; }),
+                 explanation: q.explanation };
+      }) : lpClass7Questions();
+      if (!questions.length) { alert("Free test is loading. Please try again in a few seconds."); return; }
+      lpTestState = { kind: kind, questions: questions, index: 0, score: 0, answers: [] };
+      document.getElementById("lpTestTitle").textContent =
+        kind === "ssc" ? "SSC Quantitative Aptitude — Free Sample" : "Class 7 Triangles — Free Test";
+      document.getElementById("lpTestPlayer").style.display = "block";
+      document.getElementById("freeTests").scrollIntoView({ behavior: "smooth", block: "start" });
+      lpRenderFreeQuestion();
+    }
+    function lpEsc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+    function lpRenderFreeQuestion() {
+      var st = lpTestState, q = st.questions[st.index];
+      document.getElementById("lpTestCounter").textContent =
+        "Question " + (st.index + 1) + " of " + st.questions.length + " • Score: " + st.score;
+      document.getElementById("lpTestProgressBar").style.width =
+        Math.round(st.index / st.questions.length * 100) + "%";
+      var html = '<div class="lp-q-topic">' + lpEsc(q.topic) + '</div>' +
+        '<div class="lp-q-text">' + lpEsc(q.question) + '</div><div class="lp-options">';
+      q.options.forEach(function (opt, i) {
+        html += '<button type="button" class="lp-option" onclick="lpAnswerFree(' + i + ')">' +
+          String.fromCharCode(65 + i) + ". " + lpEsc(opt) + "</button>";
+      });
+      html += '</div><div class="lp-explain" id="lpExplain"></div>' +
+        '<div style="margin-top:1rem;text-align:right;">' +
+        '<button type="button" class="lp-btn lp-btn-primary" id="lpNextBtn" style="display:none;" onclick="lpNextFree()">' +
+        (st.index === st.questions.length - 1 ? "See My Result" : "Next Question") + " →</button></div>";
+      document.getElementById("lpTestBody").innerHTML = html;
+    }
+    function lpAnswerFree(choice) {
+      var st = lpTestState, q = st.questions[st.index];
+      if (st.answers[st.index] !== undefined) return;
+      st.answers[st.index] = choice;
+      var right = choice === q.correct;
+      if (right) st.score++;
+      var btns = document.querySelectorAll("#lpTestBody .lp-option");
+      btns.forEach(function (b, i) {
+        b.disabled = true;
+        if (i === q.correct) b.classList.add("lp-correct");
+        else if (i === choice) b.classList.add("lp-wrong");
+      });
+      var ex = document.getElementById("lpExplain");
+      ex.style.display = "block";
+      ex.innerHTML = "<strong>" + (right ? "✅ Correct!" : "❌ Not quite.") + "</strong> " + lpEsc(q.explanation);
+      document.getElementById("lpNextBtn").style.display = "inline-block";
+      document.getElementById("lpTestCounter").textContent =
+        "Question " + (st.index + 1) + " of " + st.questions.length + " • Score: " + st.score;
+    }
+    function lpNextFree() {
+      var st = lpTestState;
+      if (st.index < st.questions.length - 1) { st.index++; lpRenderFreeQuestion(); }
+      else lpRenderFreeResult();
+    }
+    function lpRenderFreeResult() {
+      var st = lpTestState;
+      document.getElementById("lpTestProgressBar").style.width = "100%";
+      document.getElementById("lpTestCounter").textContent = "Test complete";
+      var weak = [];
+      st.questions.forEach(function (q, i) {
+        if (st.answers[i] !== q.correct && weak.indexOf(q.topic) === -1) weak.push(q.topic);
+      });
+      var isSsc = st.kind === "ssc";
+      var cta = isSsc
+        ? '<a class="lp-btn lp-btn-wa" target="_blank" rel="noopener" href="' +
+          lpWaLink("Namaste, I scored " + st.score + "/10 in the free DP MATH WORLD SSC sample test. Please add me to the SSC Quantitative Aptitude waitlist.") +
+          '">Join SSC Waitlist on WhatsApp</a>'
+        : '<a class="lp-btn lp-btn-wa" target="_blank" rel="noopener" href="' +
+          lpWaLink("Namaste, my child scored " + st.score + "/10 in the free DP MATH WORLD Class 7 Triangles test. I want details of the Class 7 Maths Practice Pack at Rs 99/month.") +
+          '">Get the Class 7 Pack @ ₹99/month</a>';
+      var review = st.questions.map(function (q, i) {
+        var ok = st.answers[i] === q.correct;
+        return '<div class="lp-review-item"><strong>' + (i + 1) + ". " + lpEsc(q.question) + "</strong><br/>" +
+          (ok ? "✅ Your answer: " : "❌ Your answer: ") + lpEsc(q.options[st.answers[i]]) +
+          (ok ? "" : "<br/>Correct answer: <strong>" + lpEsc(q.options[q.correct]) + "</strong>") +
+          "<br/>" + lpEsc(q.explanation) + "</div>";
+      }).join("");
+      document.getElementById("lpTestBody").innerHTML =
+        '<div class="lp-score-big">' + st.score + " / " + st.questions.length + "</div>" +
+        '<p class="lp-weak">' + (weak.length
+          ? "Topics to practice more: <strong>" + lpEsc(weak.join(", ")) + "</strong>"
+          : "Excellent — no weak topics in this test! 🎉") + "</p>" +
+        '<div class="lp-cta-row" style="margin-top:1rem;">' + cta +
+        '<button type="button" class="lp-btn lp-btn-navy" onclick="lpStartFreeTest(\'' + st.kind + '\')">Try Again</button>' +
+        '<button type="button" class="lp-btn lp-btn-ghost" style="color:#0a194e;border-color:#94a3b8;" onclick="lpStartFreeTest(\'' +
+        (isSsc ? "class7" : "ssc") + '\')">' + (isSsc ? "Try Class 7 Test" : "Try SSC Test") + "</button></div>" +
+        '<h4 style="color:#0a194e;margin:1.2rem 0 0;">Answer Review</h4><div class="lp-review">' + review + "</div>";
+      document.getElementById("freeTests").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   </script>
 </body>
 </html>
