@@ -1,6 +1,7 @@
 rules_version = '2';
 
-// DP MATH WORLD — Stage 3 tightened Firestore rules (2026-12-20).
+// DP MATH WORLD — tightened Firestore rules (Stage 3, 2026-12-20;
+// app_settings/chapter_access added for Admin Chapter Controls).
 // Publish by copying this whole file into Firebase console ->
 // Firestore Database -> Rules -> Publish, ONLY after the Stage 3 code
 // (batch registration) is merged to main and live. Rollback copy of the
@@ -171,6 +172,26 @@ service cloud.firestore {
       // Scores are read only by admin; the app itself never reads
       // Firestore scores back (admin table reads the Google Sheet).
       allow get, list, update, delete: if isAdmin();
+    }
+
+    // ---------- app_settings (Admin Chapter Controls) ----------
+    // Single doc chapter_access: { schoolEnabled: map, schoolHighlight:
+    // map, updatedAt }. School PIN students are unauthenticated and must
+    // read which chapters are enabled/highlighted, so get of THIS doc
+    // only is public. No listing, no other settings docs, writes are
+    // admin-only. Missing doc = site treats all chapters as enabled.
+    match /app_settings/chapter_access {
+      allow get: if true;
+      allow list: if false;
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(
+             ['schoolEnabled', 'schoolHighlight', 'updatedAt'])
+        && request.resource.data.schoolEnabled is map
+        && request.resource.data.schoolHighlight is map
+        && request.resource.data.schoolEnabled.size() <= 200
+        && request.resource.data.schoolHighlight.size() <= 200
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isAdmin();
     }
 
     // ---------- everything else ----------
