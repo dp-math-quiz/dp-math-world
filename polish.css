@@ -182,6 +182,7 @@ table,.ranking-table{border-collapse:collapse;width:100%}
 /* ---- Mobile: no horizontal overflow ---- */
 @media (max-width:640px){
   .container{width:calc(100% - 1.25rem)}
+  #headerGkBtn{padding:.45rem .7rem;font-size:.75rem}
   .portal-header{flex-wrap:wrap;gap:var(--dp-s2);padding-inline:var(--dp-s3)}
   .lp-cta-row,.lp-entry-row,.footer-layout{flex-wrap:wrap}
   .lp-btn,.btn-primary,.btn-saffron-primary{flex:1 1 auto}
