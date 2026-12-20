@@ -142,10 +142,15 @@
     var btn = document.querySelector('.dp-theme-toggle');
     if (btn) {
       var toLight = theme === 'dark';
-      btn.textContent = toLight ? '☀️' : '🌙';
+      // Icon shows the mode you switch TO, with fixed colours (emoji glyphs
+      // rendered pale/yellow and felt reversed): dark mode -> gold sun,
+      // light mode -> navy moon.
+      btn.innerHTML = toLight
+        ? '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><g fill="none" stroke="#e8930c" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></g><circle cx="12" cy="12" r="4.6" fill="#f5b301" stroke="#e8930c" stroke-width="1.6"/></svg>'
+        : '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20.6 14.2A8.8 8.8 0 1 1 9.8 3.4a7.2 7.2 0 1 0 10.8 10.8Z" fill="#0b2a5b"/></svg>';
       btn.setAttribute('aria-label', toLight
-        ? 'Switch to light theme (background animation off to save data)'
-        : 'Switch to dark theme');
+        ? 'Switch to light mode'
+        : 'Switch to dark mode');
       btn.setAttribute('aria-pressed', String(theme === 'light'));
       btn.title = btn.getAttribute('aria-label');
     }
