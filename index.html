@@ -11,7 +11,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dp-math-quiz.github.io/dp-math-world/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FF9933'/%3E%3Cstop offset='50%25' stop-color='%231e3a8a'/%3E%3Cstop offset='100%25' stop-color='%23138808'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial, sans-serif' font-size='42' font-weight='bold'%3E%CE%A3%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261220-profile" />
+  <link rel="stylesheet" href="style.css?v=20261220-paidlock" />
   <style>
     :root {
       --india-saffron: #FF9933;
@@ -1892,6 +1892,10 @@
 
         <!-- SUB-PANEL 2: External Registered Students (1 Mobile = 1 Account) -->
         <div id="adminExternalSection" style="display: none;">
+          <p style="font-size:0.86rem; color:#475569; margin-bottom:0.6rem;">
+            <strong>💳 Pack activation (₹99/month):</strong> activate only after verifying the UPI payment was actually received in your account — a payment screenshot alone is not proof. Choose the pack under the member, then Activate 30 days / Extend 30 days / Deactivate.
+          </p>
+          <p id="adminPackStatus" style="display:none; font-size:0.86rem; margin-bottom:0.85rem;"></p>
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; margin-bottom: 0.85rem; flex-wrap: wrap;">
             <input type="text" id="adminExternalSearch" class="input-field" style="max-width: 300px; padding: 0.5rem 0.75rem; font-size: 0.84rem;" placeholder="🔍 Search name, mobile, or school..." oninput="renderExternalUsersTable()" />
             <button type="button" class="mini-action-btn" onclick="fetchExternalUsers()">🔄 Refresh List</button>
@@ -2024,8 +2028,8 @@
   </footer>
 
   <!-- Existing Configuration & Question Banks -->
-  <script src="config.js?v=20261220-profile"></script>
-  <script src="questions.js?v=20261220-profile"></script>
+  <script src="config.js?v=20261220-paidlock"></script>
+  <script src="questions.js?v=20261220-paidlock"></script>
 
   <!-- Firebase SDK Module (Firestore + Google Auth + Unique Mobile Lock) -->
   <script type="module">
@@ -2117,6 +2121,31 @@
           console.error("Firebase score save error:", err2);
         }
       }
+    };
+
+    // 1c. Paid pack entitlements (Paid Lock, 2026-12-20).
+    // entitlements/{uid}: { packs: { class7: {start, expiry}, ... },
+    // updatedAt, updatedBy }. Member reads own doc only; admin writes.
+    // Missing doc = no paid pack (fail-closed for members). Before
+    // Dibin publishes the updated rules these reads/writes are denied;
+    // UI then keeps member packs locked with a clear message, while
+    // school PIN concession and free samples are unaffected.
+    window.firebaseGetEntitlement = async function (uid) {
+      const snap = await getDoc(doc(db, "entitlements", uid));
+      return snap.exists() ? snap.data() : null;
+    };
+    window.firebaseListEntitlements = async function () {
+      const snap = await getDocs(collection(db, "entitlements"));
+      const items = [];
+      snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+      return items;
+    };
+    window.firebaseSaveEntitlement = async function (uid, packs, updatedBy) {
+      await setDoc(doc(db, "entitlements", uid), {
+        packs: packs || {},
+        updatedAt: serverTimestamp(),
+        updatedBy: String(updatedBy || "admin")
+      });
     };
 
     // 2b. Member's own scores for the personal profile (rules:
@@ -3198,6 +3227,7 @@
     }
 
     function enterPortalAsExternalStudent(profile) {
+      clearMemberEntitlement();
       activeStudent = {
         name: profile.name,
         grade: Number(profile.grade),
@@ -3218,6 +3248,10 @@
 
       renderChaptersList();
       syncPortalVisualState();
+      ensureMemberEntitlementLoaded().then(() => {
+        const card = document.getElementById("chapterSelectionCard");
+        if (card && card.style.display !== "none" && activeStudent) renderChaptersList();
+      });
     }
     // --- 2. PIN Visibility Toggle ---
     function togglePinVisibility() {
@@ -3607,6 +3641,118 @@
       }
     }
 
+
+    // --- Paid Lock / Entitlement (2026-12-20) ---
+    // External/member packs are gated behind Rs 99 admin activation
+    // with 30-day expiry (Firestore entitlements/{uid}). Fail-closed
+    // for members: no doc / read denied / expired = locked. School
+    // PIN concession, Monthly GK and free samples are unaffected.
+    // NOTE: questions.js is public, so this is access gating, not
+    // DRM; server-side paid questions are a later phase.
+    const PACK_CATALOG = [
+      { id: "class5", label: "Class 5 Pack" },
+      { id: "class6", label: "Class 6 Pack" },
+      { id: "class7", label: "Class 7 Pack" },
+      { id: "class8", label: "Class 8 Pack" },
+      { id: "class9", label: "Class 9 Pack" },
+      { id: "class10", label: "Class 10 Pack" },
+      { id: "ssc", label: "SSC Pack" },
+      { id: "ctet", label: "CTET Pack" },
+      { id: "rrb", label: "RRB Pack" },
+      { id: "banking", label: "Banking Pack" },
+      { id: "upsc", label: "UPSC CSAT Pack" },
+      { id: "kerala-psc", label: "Kerala PSC Pack" }
+    ];
+    let memberEntitlement = null;
+    let memberEntitlementLoaded = false;
+    let memberEntitlementLoading = false;
+    let memberEntitlementError = false;
+
+    function packLabel(packId) {
+      const found = PACK_CATALOG.find(p => p.id === packId);
+      return found ? found.label : packId;
+    }
+    function packExpiryMs(entry) {
+      if (!entry || typeof entry !== "object") return 0;
+      const v = entry.expiry;
+      if (!v) return 0;
+      if (typeof v.toMillis === "function") return v.toMillis();
+      if (typeof v.seconds === "number") return v.seconds * 1000;
+      const parsed = Date.parse(v);
+      return isNaN(parsed) ? 0 : parsed;
+    }
+    function packStatusFromPacks(packs, packId, nowMs) {
+      const entry = packs && typeof packs === "object" ? packs[packId] : null;
+      if (!entry) return "locked";
+      return packExpiryMs(entry) > (nowMs || Date.now()) ? "active" : "expired";
+    }
+    function memberPackStatus(packId) {
+      if (!activeStudent || activeStudent.studentType !== "EXTERNAL") return "active";
+      const packs = memberEntitlement && memberEntitlement.packs;
+      return packStatusFromPacks(packs, packId);
+    }
+    function isPackActiveForMember(packId) {
+      return memberPackStatus(packId) === "active";
+    }
+    function chapterPackId(chapter, grade) {
+      if (chapter && chapter.ctet) return "ctet";
+      const g = grade || (chapter && chapter.grade) || (activeStudent && activeStudent.grade);
+      return "class" + g;
+    }
+    function packWaLink(packId, expired) {
+      const msg = expired
+        ? "Namaste, my DP MATH WORLD " + packLabel(packId) + " has expired. I want to renew it at Rs 99/month. Please share payment details."
+        : "Namaste, I want to activate the DP MATH WORLD " + packLabel(packId) + " at Rs 99/month. Please share payment details.";
+      return "https://wa.me/919747955576?text=" + encodeURIComponent(msg);
+    }
+    async function ensureMemberEntitlementLoaded(force) {
+      if (!activeStudent || activeStudent.studentType !== "EXTERNAL" || !activeStudent.uid) return;
+      if (memberEntitlementLoading || (memberEntitlementLoaded && !force)) return;
+      memberEntitlementLoading = true;
+      try {
+        if (typeof window.firebaseGetEntitlement === "function") {
+          memberEntitlement = await window.firebaseGetEntitlement(activeStudent.uid);
+          memberEntitlementError = false;
+        } else {
+          memberEntitlement = null;
+          memberEntitlementError = true;
+        }
+      } catch (err) {
+        console.warn("Entitlement load failed; member packs stay locked.", err);
+        memberEntitlement = null;
+        memberEntitlementError = true;
+      } finally {
+        memberEntitlementLoading = false;
+        memberEntitlementLoaded = true;
+      }
+    }
+    function clearMemberEntitlement() {
+      memberEntitlement = null;
+      memberEntitlementLoaded = false;
+      memberEntitlementLoading = false;
+      memberEntitlementError = false;
+    }
+    // Gate used at briefing + quiz start (not just card hiding), so
+    // deep links / stale screens cannot open a locked pack.
+    function guardPaidPack(packId) {
+      if (!activeStudent || activeStudent.studentType !== "EXTERNAL") return true;
+      if (isPackActiveForMember(packId)) return true;
+      const expired = memberPackStatus(packId) === "expired";
+      alert(expired
+        ? "🔒 Your " + packLabel(packId) + " has expired. Renew at ₹99/month on WhatsApp to continue."
+        : "🔒 " + packLabel(packId) + " is a paid pack (₹99/month). Activate it on WhatsApp to unlock these tests. Free sample tests remain free.");
+      const briefing = document.getElementById("studentBriefingCard");
+      if (briefing) briefing.style.display = "none";
+      const chapters = document.getElementById("chapterSelectionCard");
+      if (chapters) chapters.style.display = "block";
+      if (typeof renderChaptersList === "function") renderChaptersList();
+      return false;
+    }
+    function formatPackExpiry(entry) {
+      const ms = packExpiryMs(entry);
+      return ms ? new Date(ms).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "";
+    }
+
     // --- Admin Chapter Controls (school students only) ---
     // Settings live in Firestore app_settings/chapter_access:
     // { schoolEnabled: {"7:1": bool}, schoolHighlight: {"7:201": bool} }
@@ -3747,9 +3893,41 @@
           if (card && card.style.display !== "none" && activeStudent) renderChaptersList();
         });
       }
+      const isMember = !!(activeStudent && activeStudent.studentType === "EXTERNAL");
+      if (isMember && !memberEntitlementLoaded && !memberEntitlementLoading) {
+        ensureMemberEntitlementLoaded().then(() => {
+          const card = document.getElementById("chapterSelectionCard");
+          if (card && card.style.display !== "none" && activeStudent) renderChaptersList();
+        });
+      }
+      if (isMember) {
+        const banner = document.createElement("div");
+        const activePacks = PACK_CATALOG.filter(p => memberPackStatus(p.id) === "active");
+        const expiredPacks = PACK_CATALOG.filter(p => memberPackStatus(p.id) === "expired");
+        banner.style.cssText = "padding:0.9rem 1.1rem; border-radius:12px; margin-bottom:1rem; font-size:0.88rem; line-height:1.55; " +
+          (activePacks.length ? "background:#dcfce7; border:1.5px solid #86efac; color:#14532d;" : "background:#fff7ed; border:1.5px solid #fed7aa; color:#9a3412;");
+        if (!memberEntitlementLoaded) {
+          banner.innerHTML = "⏳ Checking your pack access…";
+        } else if (activePacks.length) {
+          banner.innerHTML = "✅ <strong>Your active pack(s):</strong> " + activePacks.map(p =>
+            p.label + " (till " + formatPackExpiry(memberEntitlement.packs[p.id]) + ")").join(", ") +
+            (expiredPacks.length ? "<br>⏰ Expired: " + expiredPacks.map(p => p.label).join(", ") + " — renew at ₹99/month on WhatsApp." : "");
+        } else {
+          banner.innerHTML = "🔒 <strong>No active pack yet.</strong> Packs are ₹99/month — tap a locked pack's WhatsApp button to activate. Free sample tests stay free." +
+            (expiredPacks.length ? "<br>⏰ Expired: " + expiredPacks.map(p => p.label).join(", ") + " — renew at ₹99/month." : "") +
+            (memberEntitlementError ? "<br>Pack access could not be verified just now; locked packs will open once access is confirmed." : "");
+        }
+        container.appendChild(banner);
+      }
       const schoolControlsApply = isSchoolPinStudent();
       let groups = [];
-      if (activeStudent && String(activeStudent.grade) === "8" && typeof GRADE_8_CHAPTERS !== "undefined") {
+      if (isMember && typeof GRADE_7_CHAPTERS !== "undefined") {
+        groups = [
+          { title: "📘 Class 7 — Ganita Prakash Part 1", grade: 7, chapters: GRADE_7_CHAPTERS },
+          { title: "📗 Class 7 — Ganita Prakash Part 2", grade: 7, chapters: (typeof GRADE_7_PART2_CHAPTERS !== "undefined" ? GRADE_7_PART2_CHAPTERS : []) },
+          { title: "📙 Class 8", grade: 8, chapters: (typeof GRADE_8_CHAPTERS !== "undefined" ? GRADE_8_CHAPTERS : []) }
+        ];
+      } else if (activeStudent && String(activeStudent.grade) === "8" && typeof GRADE_8_CHAPTERS !== "undefined") {
         groups = [{ title: null, grade: 8, chapters: GRADE_8_CHAPTERS }];
       } else if (typeof GRADE_7_CHAPTERS !== "undefined") {
         groups = [
@@ -3772,37 +3950,42 @@
         group.chapters.forEach((ch) => {
         const lockedByTeacher = schoolControlsApply && ch.active && !isChapterEnabledForSchool(group.grade, ch.id);
         const examFocus = schoolControlsApply && ch.active && !lockedByTeacher && isChapterHighlightedForSchool(group.grade, ch.id);
-        const openable = ch.active && !lockedByTeacher;
+        const packId = chapterPackId(ch, group.grade);
+        const packStatus = isMember && ch.active ? memberPackStatus(packId) : "active";
+        const paidLocked = packStatus !== "active";
+        const packExpired = packStatus === "expired";
+        const openable = ch.active && !lockedByTeacher && !paidLocked;
         const card = document.createElement("div");
         card.className = `chapter-card ${openable ? 'active-chapter' : 'disabled-chapter'}${examFocus ? ' exam-focus-chapter' : ''}${lockedByTeacher ? ' locked-chapter' : ''}`;
         card.style.display = "flex";
         card.style.justifyContent = "space-between";
         card.style.alignItems = "center";
         card.style.padding = "1rem 1.2rem";
-        card.style.border = examFocus ? "2.5px solid #16a34a" : lockedByTeacher ? "1.5px solid #fecaca" : ch.active ? "1.5px solid #fdba74" : "1.5px solid #e2e8f0";
+        card.style.border = examFocus ? "2.5px solid #16a34a" : (lockedByTeacher || paidLocked) ? "1.5px solid #fecaca" : ch.active ? "1.5px solid #fdba74" : "1.5px solid #e2e8f0";
         card.style.borderRadius = "10px";
         card.style.marginBottom = "0.75rem";
-        card.style.background = examFocus ? "linear-gradient(135deg,#dcfce7,#fef9c3)" : lockedByTeacher ? "#fef2f2" : ch.active ? "#fff7ed" : "#f8fafc";
+        card.style.background = examFocus ? "linear-gradient(135deg,#dcfce7,#fef9c3)" : (lockedByTeacher || paidLocked) ? "#fef2f2" : ch.active ? "#fff7ed" : "#f8fafc";
         card.style.cursor = openable ? "pointer" : "not-allowed";
-        card.style.opacity = lockedByTeacher ? "0.75" : "1";
+        card.style.opacity = (lockedByTeacher || paidLocked) ? "0.85" : "1";
 
         card.innerHTML = `
           <div>
             <div style="font-weight: 700; color: #0a194e; font-size: 1rem;">${examFocus ? '⭐ ' : ''}${ch.name}</div>
             <div style="font-size: 0.8rem; color: #64748b; margin-top: 0.2rem;">
-              ${lockedByTeacher ? 'Locked by your teacher for now' : ch.active ? '20 Randomized Questions (from ' + (ch.totalInBank || 50) + ' MCQ Bank' + ((ch.part === 1 || ch.part === 2) ? ' • Easy / Moderate / Difficult' : '') + ')' : 'Question bank under preparation'}
+              ${lockedByTeacher ? 'Locked by your teacher for now' : paidLocked ? (packExpired ? 'Pack expired — renew ₹99/month to continue' : '🔒 Pack ₹99/month — WhatsApp to activate') : ch.active ? '20 Randomized Questions (from ' + (ch.totalInBank || 50) + ' MCQ Bank' + ((ch.part === 1 || ch.part === 2) ? ' • Easy / Moderate / Difficult' : '') + ')' : 'Question bank under preparation'}
             </div>
+            ${paidLocked ? '<a href="' + packWaLink(packId, packExpired) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="display:inline-block; margin-top:0.45rem; background:#16a34a; color:#fff; font-weight:700; font-size:0.8rem; padding:0.4rem 0.85rem; border-radius:999px; text-decoration:none;">' + (packExpired ? 'Renew on WhatsApp — ₹99/month' : 'Activate on WhatsApp — ₹99/month') + '</a>' : ''}
           </div>
           <div>
             <span style="font-size: 0.75rem; font-weight: 700; padding: 0.35rem 0.8rem; border-radius: 999px; white-space: nowrap; ${examFocus ? 'background:#16a34a; color:#ffffff; border:1px solid #15803d;' : lockedByTeacher ? 'background:#fee2e2; color:#b91c1c; border:1px solid #fecaca;' : ch.active ? 'background:#dcfce7; color:#138808; border:1px solid #86efac;' : 'background:#f1f5f9; color:#94a3b8; border:1px solid #e2e8f0;'}">
-              ${examFocus ? '⭐ Exam Focus / Unit Test' : lockedByTeacher ? '🔒 Locked by Teacher' : ch.active ? 'Available ➔' : 'Coming Soon'}
+              ${examFocus ? '⭐ Exam Focus / Unit Test' : lockedByTeacher ? '🔒 Locked by Teacher' : paidLocked ? (packExpired ? 'Expired — Renew ₹99/month' : '🔒 ₹99/month') : ch.active ? 'Available ➔' : 'Coming Soon'}
             </span>
           </div>
         `;
 
         if (openable) {
           card.onclick = function() {
-            openBriefing(ch);
+            openBriefing(Object.assign({}, ch, { grade: group.grade, packId: packId }));
           };
         }
 
@@ -3816,29 +3999,42 @@
         heading.textContent = "🎓 CTET — Paper II (Classes 6–8)";
         heading.style.cssText = "font-weight:800; color:#0a194e; font-size:1.05rem; margin:1.1rem 0 0.7rem;";
         container.appendChild(heading);
+        const ctetStatus = memberPackStatus("ctet");
+        const ctetLocked = ctetStatus !== "active";
+        const ctetExpired = ctetStatus === "expired";
+        const ctetBadge = ctetLocked
+          ? '<span style="font-size: 0.75rem; font-weight: 700; padding: 0.35rem 0.8rem; border-radius: 999px; white-space: nowrap; background:#fee2e2; color:#b91c1c; border:1px solid #fecaca;">' + (ctetExpired ? 'Expired — Renew ₹99/month' : '🔒 ₹99/month') + '</span>'
+          : '<span style="font-size: 0.75rem; font-weight: 700; padding: 0.35rem 0.8rem; border-radius: 999px; white-space: nowrap; background:#dcfce7; color:#138808; border:1px solid #86efac;">Available ➔</span>';
+        const ctetWa = ctetLocked
+          ? '<a href="' + packWaLink("ctet", ctetExpired) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="display:inline-block; margin-top:0.45rem; background:#16a34a; color:#fff; font-weight:700; font-size:0.8rem; padding:0.4rem 0.85rem; border-radius:999px; text-decoration:none;">' + (ctetExpired ? 'Renew on WhatsApp — ₹99/month' : 'Activate on WhatsApp — ₹99/month') + '</a>'
+          : '';
         const card = document.createElement("div");
-        card.className = "chapter-card active-chapter";
-        card.style.cssText = "display:flex; justify-content:space-between; align-items:center; padding:1rem 1.2rem; border:1.5px solid #fdba74; border-radius:10px; margin-bottom:0.75rem; background:#fff7ed; cursor:pointer;";
+        card.className = "chapter-card " + (ctetLocked ? "disabled-chapter" : "active-chapter");
+        card.style.cssText = "display:flex; justify-content:space-between; align-items:center; padding:1rem 1.2rem; border-radius:10px; margin-bottom:0.75rem; " +
+          (ctetLocked ? "border:1.5px solid #fecaca; background:#fef2f2; cursor:not-allowed;" : "border:1.5px solid #fdba74; background:#fff7ed; cursor:pointer;");
         card.innerHTML = `
           <div>
             <div style="font-weight: 700; color: #0a194e; font-size: 1rem;">CTET Paper II — Mathematics</div>
-            <div style="font-size: 0.8rem; color: #64748b; margin-top: 0.2rem;">20 Randomized Questions (from 150 MCQ Bank • Easy / Moderate / Difficult)</div>
+            <div style="font-size: 0.8rem; color: #64748b; margin-top: 0.2rem;">${ctetLocked ? (ctetExpired ? 'Pack expired — renew ₹99/month to continue' : '🔒 Pack ₹99/month — WhatsApp to activate') : '20 Randomized Questions (from 150 MCQ Bank • Easy / Moderate / Difficult)'}</div>
+            ${ctetWa}
           </div>
-          <div><span style="font-size: 0.75rem; font-weight: 700; padding: 0.35rem 0.8rem; border-radius: 999px; white-space: nowrap; background:#dcfce7; color:#138808; border:1px solid #86efac;">Available ➔</span></div>`;
-        card.onclick = function() {
-          openBriefing({ id: "CTET_P2_MATHS", name: "CTET Paper II — Mathematics", active: true, totalInBank: 150, testCount: 20, ctet: true, ctetBank: "maths" });
+          <div>${ctetBadge}</div>`;
+        if (!ctetLocked) card.onclick = function() {
+          openBriefing({ id: "CTET_P2_MATHS", name: "CTET Paper II — Mathematics", active: true, totalInBank: 150, testCount: 20, ctet: true, ctetBank: "maths", packId: "ctet" });
         };
         container.appendChild(card);
         const sstCard = document.createElement("div");
-        sstCard.className = "chapter-card active-chapter";
+        sstCard.className = card.className;
         sstCard.style.cssText = card.style.cssText;
-        sstCard.innerHTML = `<div><div style="font-weight: 700; color: #0a194e; font-size: 1rem;">CTET Paper II — Social Studies (English + हिन्दी)</div><div style="font-size: 0.8rem; color: #64748b; margin-top: 0.2rem;">20 Randomized Questions (from 583 MCQ Bank • Easy / Moderate / Difficult • English / Hindi)</div></div><div><span style="font-size: 0.75rem; font-weight: 700; padding: 0.35rem 0.8rem; border-radius: 999px; white-space: nowrap; background:#dcfce7; color:#138808; border:1px solid #86efac;">Available ➔</span></div>`;
-        sstCard.onclick = function() { openBriefing({ id: "CTET_P2_SST", name: "CTET Paper II — Social Studies", active: true, totalInBank: 583, testCount: 20, ctet: true, ctetBank: "sst", bilingual: true }); };
+        sstCard.innerHTML = `<div><div style="font-weight: 700; color: #0a194e; font-size: 1rem;">CTET Paper II — Social Studies (English + हिन्दी)</div><div style="font-size: 0.8rem; color: #64748b; margin-top: 0.2rem;">${ctetLocked ? (ctetExpired ? 'Pack expired — renew ₹99/month to continue' : '🔒 Pack ₹99/month — WhatsApp to activate') : '20 Randomized Questions (from 583 MCQ Bank • Easy / Moderate / Difficult • English / Hindi)'}</div>${ctetWa}</div><div>${ctetBadge}</div>`;
+        if (!ctetLocked) sstCard.onclick = function() { openBriefing({ id: "CTET_P2_SST", name: "CTET Paper II — Social Studies", active: true, totalInBank: 583, testCount: 20, ctet: true, ctetBank: "sst", bilingual: true, packId: "ctet" }); };
         container.appendChild(sstCard);
       }
     }
 
     function openBriefing(chapter) {
+      if (activeStudent && activeStudent.studentType === "EXTERNAL" &&
+          !guardPaidPack(chapterPackId(chapter, chapter.grade))) return;
       selectedChapter = chapter;
       document.getElementById("chapterSelectionCard").style.display = "none";
       document.getElementById("studentBriefingCard").style.display = "block";
@@ -3868,6 +4064,7 @@
     function returnToLogin() {
       if (isQuizLocked) return;
       activeStudent = null;
+      clearMemberEntitlement();
       const profileCardEl = document.getElementById("profileCard");
       if (profileCardEl) { profileCardEl.style.display = "none"; ["profileDetails","profileSummary","profileCharts","profileWeakTopics","profileHistory"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = ""; }); }
       document.getElementById("chapterSelectionCard").style.display = "none";
@@ -4040,12 +4237,13 @@
     }
     function startDemoQuiz() {
       if (checkNightLock()) return;
+      if (!guardPaidPack(chapterPackId(selectedChapter, selectedChapter && selectedChapter.grade))) return;
       isOfficialMode = false;
       isQuizLocked = false;
       document.getElementById("mainRoleTabsWrapper").style.display = "none";
       document.getElementById("headerGkBtn").style.display = "none";
 
-      const gradeBank = QUIZ_DATA[activeStudent.grade] || {};
+      const gradeBank = QUIZ_DATA[(selectedChapter && selectedChapter.grade) || activeStudent.grade] || {};
       currentQuizLang = selectedChapter.bilingual ? getSelectedQuizLang() : "en";
       const sourceBank = selectedChapter.ctet
         ? ctetSourceBank()
@@ -4056,13 +4254,14 @@
 
     function startOfficialQuiz() {
       if (checkNightLock()) return;
+      if (!guardPaidPack(chapterPackId(selectedChapter, selectedChapter && selectedChapter.grade))) return;
       isOfficialMode = true;
       isQuizLocked = true;
       history.pushState(null, null, window.location.href);
       document.getElementById("mainRoleTabsWrapper").style.display = "none";
       document.getElementById("headerGkBtn").style.display = "none";
 
-      const gradeBank = QUIZ_DATA[activeStudent.grade] || {};
+      const gradeBank = QUIZ_DATA[(selectedChapter && selectedChapter.grade) || activeStudent.grade] || {};
       currentQuizLang = selectedChapter.bilingual ? getSelectedQuizLang() : "en";
       const sourceBank = selectedChapter.ctet
         ? ctetSourceBank()
@@ -4276,7 +4475,7 @@
 
         document.getElementById("feedbackText").textContent = msg;
         document.getElementById("btnAfterQuizAction").textContent = "Finish & Return to Chapters";
-        recordGradeScore(activeStudent.name, activeStudent.grade, activeStudent.section, selectedChapter.name + " [" + levelLabel() + "]", score, activeQuizQuestions.length, trophies);
+        recordGradeScore(activeStudent.name, (selectedChapter && selectedChapter.grade) || activeStudent.grade, activeStudent.section, selectedChapter.name + " [" + levelLabel() + "]", score, activeQuizQuestions.length, trophies);
       } else {
         document.getElementById("resultHeaderTitle").textContent = "Practice Demo Finished! 🧪";
         document.getElementById("feedbackText").textContent = `Great practice run, ${activeStudent.name}! You scored ${score} of 3.`;
@@ -4387,6 +4586,28 @@
       svg += "</svg>";
       return svg;
     }
+    function profilePackStatusHTML() {
+      const active = PACK_CATALOG.filter(p => memberPackStatus(p.id) === "active");
+      const expired = PACK_CATALOG.filter(p => memberPackStatus(p.id) === "expired");
+      let inner = "";
+      if (!memberEntitlementLoaded) {
+        inner = "⏳ Checking your pack access…";
+      } else if (active.length) {
+        inner = active.map(p => "✅ <strong>" + profileEsc(p.label) + "</strong> — active till " +
+          profileEsc(formatPackExpiry(memberEntitlement.packs[p.id]))).join("<br>");
+      } else {
+        inner = "🔒 No active pack. Every pack is ₹99/month.";
+      }
+      if (expired.length) {
+        inner += "<br>⏰ Expired: " + expired.map(p => profileEsc(p.label)).join(", ") +
+          ' — <a href="' + packWaLink(expired[0].id, true) + '" target="_blank" rel="noopener" style="font-weight:700; color:#15803d;">Renew on WhatsApp — ₹99/month</a>';
+      } else if (memberEntitlementLoaded && !active.length) {
+        inner += ' <a href="' + packWaLink("class7", false) + '" target="_blank" rel="noopener" style="font-weight:700; color:#15803d;">Activate a pack on WhatsApp</a>';
+      }
+      return `<div style="background:#fff7ed; border:1.5px solid #fed7aa; border-radius:12px; padding:1rem 1.25rem; margin-top:0.85rem;">
+        <div style="font-weight:800; color:var(--india-navy); margin-bottom:0.4rem;">💳 My Packs</div>
+        <div style="font-size:0.9rem; color:#334155; line-height:1.6;">${inner}</div></div>`;
+    }
     function renderProfile(records, note) {
       const details = document.getElementById("profileDetails");
       const summary = document.getElementById("profileSummary");
@@ -4400,7 +4621,8 @@
         : [["Name", activeStudent.name], ["Class / Grade", activeStudent.grade], ["Division", activeStudent.section]];
       details.innerHTML = `<div style="background:#f8fafc; border:1.5px solid #e2e8f0; border-radius:12px; padding:1rem 1.25rem;">` +
         rows.map(([k, v]) => `<div style="display:flex; justify-content:space-between; gap:1rem; padding:0.35rem 0; border-bottom:1px solid #e2e8f0;"><span style="color:#64748b; font-weight:600;">${profileEsc(k)}</span><strong style="color:var(--india-navy); text-align:right;">${profileEsc(v)}</strong></div>`).join("") +
-        `<div style="font-size:0.8rem; color:#9a3412; margin-top:0.6rem;">🔒 Details cannot be changed here — contact admin/teacher for corrections.</div></div>`;
+        `<div style="font-size:0.8rem; color:#9a3412; margin-top:0.6rem;">🔒 Details cannot be changed here — contact admin/teacher for corrections.</div></div>` +
+        (isExt ? profilePackStatusHTML() : "");
       const agg = profileAggregate(records);
       summary.innerHTML = `<div style="display:flex; gap:0.75rem; flex-wrap:wrap;">` +
         [["Tests Attempted", agg.tests], ["Overall Average", agg.tests ? agg.averagePct + "%" : "—"], ["Total Score", agg.tests ? agg.score + " / " + agg.total : "—"]]
@@ -4428,6 +4650,7 @@
     }
     async function openProfile() {
       if (!activeStudent || isQuizLocked) return;
+      if (activeStudent.studentType === "EXTERNAL") await ensureMemberEntitlementLoaded();
       document.getElementById("chapterSelectionCard").style.display = "none";
       document.getElementById("studentBriefingCard").style.display = "none";
       document.getElementById("profileCard").style.display = "block";
@@ -4466,6 +4689,7 @@
     const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbz4sDbc46N7AhnzKESyKw0011hlwBgwrYQcgrZVbwy3uz04ed7itpufqU54UXUPSpK5/exec";
     let cloudScoresCache = null;
     let externalUsersCache = [];
+    let adminEntitlementsCache = {};
     let schoolRosterCache = [];
 
     function getGradeRankings(gradeKey) {
@@ -4702,10 +4926,79 @@
       tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: #1d4ed8; padding: 1.5rem; font-weight: 600;">⏳ Loading registered external students...</td></tr>`;
       try {
         externalUsersCache = await window.firebaseListExternalUsers();
+        adminEntitlementsCache = {};
+        if (typeof window.firebaseListEntitlements === "function") {
+          try {
+            const ents = await window.firebaseListEntitlements();
+            ents.forEach(e => { adminEntitlementsCache[e.id] = e; });
+          } catch (entErr) {
+            console.warn("Entitlements load failed (publish updated rules?):", entErr);
+            const st = document.getElementById("adminPackStatus");
+            if (st) {
+              st.style.display = "block"; st.style.color = "#b91c1c";
+              st.textContent = "⚠️ Pack data could not be loaded. Publish the updated firestore.rules in Firebase console, then Refresh List.";
+            }
+          }
+        }
         renderExternalUsersTable();
       } catch (e) {
         console.error("Failed to load external users:", e);
         tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: #b91c1c; padding: 1.5rem;">⚠️ Could not load external users. Check Firestore rules.</td></tr>`;
+      }
+    }
+    function adminPackSummary(uid) {
+      const ent = adminEntitlementsCache[uid];
+      const packs = ent && ent.packs && typeof ent.packs === "object" ? ent.packs : {};
+      const parts = PACK_CATALOG
+        .filter(p => packs[p.id])
+        .map(p => {
+          const st = packStatusFromPacks(packs, p.id);
+          return (st === "active" ? "✅ " : "⏰ ") + p.label + " till " + formatPackExpiry(packs[p.id]) + (st === "active" ? "" : " (expired)");
+        });
+      return parts.length ? parts.join(" • ") : "No pack activated";
+    }
+    async function adminPackAction(uid, action) {
+      const status = document.getElementById("adminPackStatus");
+      const select = document.getElementById("packSelect-" + uid);
+      const packId = select ? select.value : "class7";
+      const show = (msg, ok) => {
+        if (!status) return;
+        status.style.display = "block";
+        status.style.color = ok ? "#15803d" : "#b91c1c";
+        status.textContent = msg;
+      };
+      if (typeof window.firebaseSaveEntitlement !== "function") {
+        show("⚠️ Firebase not ready yet. Wait a few seconds and try again.", false);
+        return;
+      }
+      const existing = adminEntitlementsCache[uid];
+      const packs = Object.assign({}, existing && existing.packs ? existing.packs : {});
+      const now = Date.now();
+      const DAY = 24 * 60 * 60 * 1000;
+      if (action === "activate") {
+        packs[packId] = { start: new Date(now).toISOString(), expiry: new Date(now + 30 * DAY).toISOString() };
+      } else if (action === "extend") {
+        const cur = packs[packId];
+        const base = Math.max(now, packExpiryMs(cur));
+        packs[packId] = {
+          start: cur && cur.start ? cur.start : new Date(now).toISOString(),
+          expiry: new Date(base + 30 * DAY).toISOString()
+        };
+      } else if (action === "deactivate") {
+        delete packs[packId];
+      }
+      show("⏳ Saving " + packLabel(packId) + "…", true);
+      try {
+        await window.firebaseSaveEntitlement(uid, packs, "admin");
+        adminEntitlementsCache[uid] = { id: uid, packs: packs };
+        renderExternalUsersTable();
+        show("✅ " + packLabel(packId) + " " +
+          (action === "deactivate" ? "deactivated." : "active till " + formatPackExpiry(packs[packId]) + "."), true);
+      } catch (err) {
+        console.error("Pack activation error:", err);
+        show((err && err.code === "permission-denied")
+          ? "⚠️ Save denied. Publish the updated firestore.rules in Firebase console first, then try again."
+          : "⚠️ Could not save pack. Check internet and try again.", false);
       }
     }
 
@@ -4744,6 +5037,21 @@
           </td>
         `;
         tbody.appendChild(tr);
+        const packTr = document.createElement("tr");
+        packTr.innerHTML = `
+          <td colspan="7" style="background:#fff7ed; font-size:0.84rem;">
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+              <strong style="color:#9a3412;">💳 Packs:</strong>
+              <span>${adminPackSummary(u.id)}</span>
+              <select id="packSelect-${u.id}" class="input-field" style="max-width:190px; padding:0.4rem 0.6rem; font-size:0.84rem;">
+                ${PACK_CATALOG.map(p => `<option value="${p.id}">${p.label}</option>`).join("")}
+              </select>
+              <button type="button" class="mini-action-btn" onclick="adminPackAction('${u.id}','activate')">Activate 30 days</button>
+              <button type="button" class="mini-action-btn" onclick="adminPackAction('${u.id}','extend')">Extend 30 days</button>
+              <button type="button" class="mini-action-btn danger" onclick="adminPackAction('${u.id}','deactivate')">Deactivate</button>
+            </div>
+          </td>`;
+        tbody.appendChild(packTr);
       });
     }
 
@@ -4927,14 +5235,22 @@
       if (fromHash) lpApplyView("gk"); else lpShowView("gk");
     }
     function lpStartCtetPaper2Maths() {
-      // Full CTET bank is for members (external login). School students unaffected.
+      // Full CTET bank needs an active CTET pack. School students unaffected.
       if (typeof activeStudent !== "undefined" && activeStudent && activeStudent.studentType === "EXTERNAL" &&
           typeof openBriefing === "function") {
+        if (typeof guardPaidPack === "function" && !guardPaidPack("ctet")) {
+          lpShowView("portal");
+          if (typeof switchRole === "function") switchRole("student");
+          document.getElementById("studentLoginCard").style.display = "none";
+          document.getElementById("chapterSelectionCard").style.display = "block";
+          if (typeof renderChaptersList === "function") renderChaptersList();
+          return;
+        }
         lpShowView("portal");
         if (typeof switchRole === "function") switchRole("student");
         document.getElementById("studentLoginCard").style.display = "none";
         document.getElementById("chapterSelectionCard").style.display = "none";
-        openBriefing({ id: "CTET_P2_MATHS", name: "CTET Paper II — Mathematics", active: true, totalInBank: 150, testCount: 20, ctet: true, ctetBank: "maths" });
+        openBriefing({ id: "CTET_P2_MATHS", name: "CTET Paper II — Mathematics", active: true, totalInBank: 150, testCount: 20, ctet: true, ctetBank: "maths", packId: "ctet" });
       } else {
         lpGoPortalLogin("external");
       }
@@ -4942,11 +5258,19 @@
     function lpStartCtetPaper2Sst() {
       if (typeof activeStudent !== "undefined" && activeStudent && activeStudent.studentType === "EXTERNAL" &&
           typeof openBriefing === "function") {
+        if (typeof guardPaidPack === "function" && !guardPaidPack("ctet")) {
+          lpShowView("portal");
+          if (typeof switchRole === "function") switchRole("student");
+          document.getElementById("studentLoginCard").style.display = "none";
+          document.getElementById("chapterSelectionCard").style.display = "block";
+          if (typeof renderChaptersList === "function") renderChaptersList();
+          return;
+        }
         lpShowView("portal");
         if (typeof switchRole === "function") switchRole("student");
         document.getElementById("studentLoginCard").style.display = "none";
         document.getElementById("chapterSelectionCard").style.display = "none";
-        openBriefing({ id: "CTET_P2_SST", name: "CTET Paper II — Social Studies", active: true, totalInBank: 583, testCount: 20, ctet: true, ctetBank: "sst", bilingual: true });
+        openBriefing({ id: "CTET_P2_SST", name: "CTET Paper II — Social Studies", active: true, totalInBank: 583, testCount: 20, ctet: true, ctetBank: "sst", bilingual: true, packId: "ctet" });
       } else {
         lpGoPortalLogin("external");
       }

@@ -3,8 +3,10 @@ rules_version = '2';
 // DP MATH WORLD — tightened Firestore rules (Stage 3, 2026-12-20;
 // app_settings/chapter_access added for Admin Chapter Controls;
 // scores uid/subject/level/topicStats + own-score read added for
-// Personal Profile — Dibin publishes after that merge; until then
-// the site retries score saves with the legacy payload).
+// Personal Profile; entitlements/{uid} added for Paid Lock
+// (2026-12-20) — Dibin publishes after that merge; until then the
+// site retries score saves with the legacy payload and member
+// packs stay locked with a clear message).
 // Publish by copying this whole file into Firebase console ->
 // Firestore Database -> Rules -> Publish, ONLY after the Stage 3 code
 // (batch registration) is merged to main and live. Rollback copy of the
@@ -216,6 +218,27 @@ service cloud.firestore {
         && request.resource.data.schoolEnabled.size() <= 200
         && request.resource.data.schoolHighlight.size() <= 200
         && request.resource.data.updatedAt == request.time;
+      allow delete: if isAdmin();
+    }
+
+
+    // ---------- entitlements (Paid Lock; doc ID = member uid) ----------
+    // { packs: { class7: {start, expiry}, ctet: {...}, ... },
+    //   updatedAt, updatedBy }. Written ONLY by admin after manual
+    // WhatsApp/UPI payment verification (Rs 99/month, 30 days).
+    // Member reads own doc only; no member writes, so a member
+    // cannot grant themselves a pack. Missing doc = no paid pack.
+    // Start/expiry are ISO timestamp strings written by admin UI.
+    match /entitlements/{uid} {
+      allow get: if isOwnDoc(uid) || isAdmin();
+      allow list: if isAdmin();
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(
+             ['packs', 'updatedAt', 'updatedBy'])
+        && request.resource.data.packs is map
+        && request.resource.data.packs.size() <= 20
+        && request.resource.data.updatedAt == request.time
+        && shortString(request.resource.data.updatedBy);
       allow delete: if isAdmin();
     }
 
