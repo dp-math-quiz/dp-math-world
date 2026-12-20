@@ -10,12 +10,12 @@
   <meta name="description" content="DP MATH WORLD — Maths practice for Classes 5–10 and competitive exams. Chapter-wise tests, instant scores, explanations and weak-area reports. Try a free test, no PIN needed. Every pack is just Rs 99/month." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dp-math-quiz.github.io/dp-math-world/" />
-  <link rel="icon" type="image/svg+xml" href="icon.svg?v=20261220-freetest" />
-  <link rel="apple-touch-icon" href="icon-192.svg?v=20261220-freetest" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg?v=20261220-plainlogo" />
+  <link rel="apple-touch-icon" href="icon-192.svg?v=20261220-plainlogo" />
   <meta property="og:image" content="https://dpmathworld.in/images/dp-logo.svg" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:image" content="https://dpmathworld.in/images/dp-logo.svg" />
-  <link rel="stylesheet" href="style.css?v=20261220-freetest" />
+  <link rel="stylesheet" href="style.css?v=20261220-plainlogo" />
   <style>
     :root {
       --india-saffron: #FF9933;
@@ -56,7 +56,10 @@
 
     /* Header with Indian Tricolour Top Accent Strip */
     .portal-header {
-      background: rgba(255, 255, 255, 0.94) !important;
+      /* Light off-white header in BOTH themes (Dibin 2026-12-20) so the
+         plain ribbon DP logo matches; logo colours unchanged. */
+      background: #faf8f2 !important;
+      color: #0a194e;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(255, 153, 51, 0.28);
@@ -76,12 +79,14 @@
     }
 
     .brand-icon {
-      background: #0a194e !important;
-      box-shadow: 0 4px 12px rgba(255, 153, 51, 0.3);
-      width: 46px !important; height: 46px !important;
+      background: transparent !important;
+      box-shadow: none;
+      width: 64px !important; height: 46px !important;
       padding: 0 !important; overflow: hidden; flex: none;
     }
-    .brand-icon img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .brand-icon img { width: 100%; height: 100%; display: block; object-fit: contain; }
+    .portal-brand h1 { color: #0a194e !important; }
+    .portal-brand p { color: #1d4ed8 !important; }
 
     /* Role Tabs with Saffron & Navy Highlight */
     .role-tabs {
@@ -1269,7 +1274,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="DP MATH" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="icon" href="icon.svg?v=20261220-freetest" type="image/svg+xml" />
+  <link rel="icon" href="icon.svg?v=20261220-plainlogo" type="image/svg+xml" />
   <script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){}
   /* Background animation gate (Dibin, 2026-12-20): dark = original cosmic
      animation; light = static/plain to save data + load. Focus Mode,
@@ -1282,7 +1287,7 @@
     if(b&&(b.classList.contains('focus-mode')||b.classList.contains('quiz-clean-mode')))return false;
     return true;
   };</script>
-  <link rel="stylesheet" href="polish.css?v=20261220-freetest" />
+  <link rel="stylesheet" href="polish.css?v=20261220-plainlogo" />
 </head>
 <body class="legends-visible">
 
@@ -1350,7 +1355,7 @@
   <!-- Navigation Header -->
   <header class="portal-header">
     <div class="brand-wrapper" style="cursor: pointer;" onclick="lpShowView('home')">
-      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261220-freetest" alt="DP MATH WORLD logo" width="46" height="46" /></div>
+      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261220-plainlogo" alt="DP MATH WORLD logo" width="46" height="46" /></div>
       <div class="portal-brand">
         <h1 id="headerPortalName">DP_MATH_QUIZ</h1>
         <p id="headerTagline">Maths Made Easy</p>
@@ -1420,7 +1425,7 @@
 
     <section class="lp-section lp-card sb-card" id="foundationMaths">
       <div class="sb-wrap">
-        <img class="sb-img" src="images/strong-base-maths.svg?v=20261220-freetest" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
+        <img class="sb-img" src="images/strong-base-maths.svg?v=20261220-plainlogo" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
         <div class="sb-copy">
           <span class="sb-badge">LKG – CLASS 8</span>
           <h3 class="sb-title">STRONG BASE <span>MATHS</span></h3>
@@ -2329,10 +2334,10 @@
   </footer>
 
   <!-- Existing Configuration & Question Banks -->
-  <script src="config.js?v=20261220-freetest"></script>
-  <script src="questions.js?v=20261220-freetest"></script>
-  <script src="class5-questions.js?v=20261220-freetest"></script>
-  <script src="class6-questions.js?v=20261220-freetest"></script>
+  <script src="config.js?v=20261220-plainlogo"></script>
+  <script src="questions.js?v=20261220-plainlogo"></script>
+  <script src="class5-questions.js?v=20261220-plainlogo"></script>
+  <script src="class6-questions.js?v=20261220-plainlogo"></script>
 
   <!-- Firebase SDK Module (Firestore + Google Auth + Unique Mobile Lock) -->
   <script type="module">
@@ -7323,7 +7328,7 @@ if (typeof module !== "undefined" && module.exports) {
     // guard inside makes double-calls harmless.
     if (typeof restorePersistentSession === "function") restorePersistentSession();
   </script>
-  <script src="polish.js?v=20261220-freetest" defer></script>
-  <script src="pwa-register.js?v=20261220-freetest" defer></script>
+  <script src="polish.js?v=20261220-plainlogo" defer></script>
+  <script src="pwa-register.js?v=20261220-plainlogo" defer></script>
 </body>
 </html>
