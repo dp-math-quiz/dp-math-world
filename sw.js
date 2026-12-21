@@ -8,7 +8,7 @@
 'use strict';
 
 /* Bump this on each release: 'v2', 'v3', ... */
-const VERSION = '20261221-rrb';
+const VERSION = '20261221-sscreasoning1';
 const STATIC_CACHE = 'dp-math-world-static-' + VERSION;
 const RUNTIME_CACHE = 'dp-math-world-runtime-' + VERSION;
 const CURRENT_CACHES = [STATIC_CACHE, RUNTIME_CACHE];
@@ -40,6 +40,7 @@ const NETWORK_FIRST_PATHS = [
   /\/class5-questions\.js$/,
   /\/class6-questions\.js$/,
   /\/ssc-questions\.js$/,
+  /\/ssc-reasoning-questions\.js$/,
   /\/config\.js$/,
   /\/manifest\.webmanifest$/
 ];
