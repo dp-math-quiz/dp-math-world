@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://dpmathworld.in/images/dp-logo.svg" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:image" content="https://dpmathworld.in/images/dp-logo.svg" />
-  <link rel="stylesheet" href="style.css?v=20261221-ramanujanpremium" />
+  <link rel="stylesheet" href="style.css?v=20261221-ramanujancelebrate" />
   <style>
     :root {
       --india-saffron: #FF9933;
@@ -1282,6 +1282,27 @@
     .fm-result-btns .lp-btn { min-height:52px; }
     html[data-theme="light"] .fm-section-btn, html[data-theme="light"] .fm-pill,
     html[data-theme="light"] .fm-option, html[data-theme="light"] .fm-stop { background:#fff; }
+
+    /* Celebration effects (live quiz) */
+    .rq-confetti-layer { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:6; }
+    .rq-confetti-piece { position:absolute; top:-24px; width:11px; height:16px; opacity:0;
+      animation:rqConfettiFall linear forwards; }
+    @keyframes rqConfettiFall {
+      0% { opacity:1; transform:translate(0,-24px) rotate(0deg); }
+      100% { opacity:0; transform:translate(var(--dx,0px),820px) rotate(720deg); }
+    }
+    .rq-celebrate { text-align:center; font-size:clamp(1.6rem,3.6vw,2.5rem); font-weight:900;
+      margin:1.1rem 0 .2rem; color:#f5c542; text-shadow:0 3px 20px rgba(245,197,66,.5);
+      animation:rqPop .55s cubic-bezier(.2,1.6,.4,1) both; }
+    .rq-celebrate.rq-celebrate-small { font-size:clamp(1.3rem,3vw,2rem); }
+    .rq-encourage { text-align:center; font-size:clamp(1.25rem,2.8vw,1.8rem); font-weight:900;
+      margin:1.1rem 0 .2rem; color:#fde68a; animation:rqPop .45s ease both; }
+    @keyframes rqPop { 0% { transform:scale(.6); opacity:0; } 100% { transform:scale(1); opacity:1; } }
+    .rq-points-pop { display:inline-block; animation:rqPointsPop .7s cubic-bezier(.2,1.8,.4,1) both; }
+    @keyframes rqPointsPop { 0% { transform:scale(1); } 45% { transform:scale(1.65); } 100% { transform:scale(1); } }
+    .rq-trophy { display:inline-block; animation:rqTrophyBounce 1s ease-in-out infinite alternate; }
+    @keyframes rqTrophyBounce { from { transform:translateY(0) rotate(-6deg) scale(1); }
+      to { transform:translateY(-14px) rotate(6deg) scale(1.18); } }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
       #cosmicMathCanvas, #legendsFloatingLayer { display:none !important; }
@@ -1306,7 +1327,7 @@
     if(b&&(b.classList.contains('focus-mode')||b.classList.contains('quiz-clean-mode')))return false;
     return true;
   };</script>
-  <link rel="stylesheet" href="polish.css?v=20261221-ramanujanpremium" />
+  <link rel="stylesheet" href="polish.css?v=20261221-ramanujancelebrate" />
 
   <style>
     /* Sanjivani Ramanujan Quiz — premium board stage (Maths Day house competition, temporary) */
@@ -1397,6 +1418,8 @@
       color:#f5c542; text-shadow:0 3px 22px rgba(245,197,66,.45); }
     @media (prefers-reduced-motion: reduce) {
       .rq-option, .rq-big-btn, .rq-timer-bar { transition:none; }
+      .rq-confetti-layer { display:none; }
+      .rq-celebrate, .rq-encourage, .rq-points-pop, .rq-trophy { animation:none; }
       .rq-option:hover:not(:disabled), .rq-big-btn:hover { transform:none; }
     }
     @media (max-width:860px) {
@@ -1472,7 +1495,7 @@
   <!-- Navigation Header -->
   <header class="portal-header">
     <div class="brand-wrapper" style="cursor: pointer;" onclick="lpShowView('home')">
-      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261221-ramanujanpremium" alt="DP MATH WORLD logo" width="46" height="46" /></div>
+      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261221-ramanujancelebrate" alt="DP MATH WORLD logo" width="46" height="46" /></div>
       <div class="portal-brand">
         <h1 id="headerPortalName">DP_MATH_QUIZ</h1>
         <p id="headerTagline">Maths Made Easy</p>
@@ -1544,7 +1567,7 @@
 
     <section class="lp-section lp-card sb-card" id="foundationMaths">
       <div class="sb-wrap">
-        <img class="sb-img" src="images/strong-base-maths.svg?v=20261221-ramanujanpremium" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
+        <img class="sb-img" src="images/strong-base-maths.svg?v=20261221-ramanujancelebrate" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
         <div class="sb-copy">
           <span class="sb-badge">LKG – CLASS 8</span>
           <h3 class="sb-title">STRONG BASE <span>MATHS</span></h3>
@@ -2520,7 +2543,7 @@
     <div class="footer-layout">
       
       <div class="teacher-profile-dock">
-        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261221-ramanujanpremium" alt="DP MATH WORLD logo" width="64" height="46" /></div>
+        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261221-ramanujancelebrate" alt="DP MATH WORLD logo" width="64" height="46" /></div>
         <div class="dock-info">
           <div class="dock-name" id="dockTeacherName"></div>
           <div class="dock-subline">
@@ -2563,12 +2586,12 @@
   </footer>
 
   <!-- Existing Configuration & Question Banks -->
-  <script src="config.js?v=20261221-ramanujanpremium"></script>
-  <script src="questions.js?v=20261221-ramanujanpremium"></script>
-  <script src="class5-questions.js?v=20261221-ramanujanpremium"></script>
-  <script src="class6-questions.js?v=20261221-ramanujanpremium"></script>
-  <script src="ssc-questions.js?v=20261221-ramanujanpremium"></script>
-  <script src="ssc-reasoning-questions.js?v=20261221-ramanujanpremium"></script>
+  <script src="config.js?v=20261221-ramanujancelebrate"></script>
+  <script src="questions.js?v=20261221-ramanujancelebrate"></script>
+  <script src="class5-questions.js?v=20261221-ramanujancelebrate"></script>
+  <script src="class6-questions.js?v=20261221-ramanujancelebrate"></script>
+  <script src="ssc-questions.js?v=20261221-ramanujancelebrate"></script>
+  <script src="ssc-reasoning-questions.js?v=20261221-ramanujancelebrate"></script>
 
   <!-- Firebase SDK Module (Firestore + Google Auth + Unique Mobile Lock) -->
   <script type="module">
@@ -8300,7 +8323,7 @@ if (typeof module !== "undefined" && module.exports) {
       rqStopTimer(); rqSetPlaying(false); rqState = null;
       lpShowView("home");
     }
-    function rqScoreTableHTML(currentHouseId) {
+    function rqScoreTableHTML(currentHouseId, popHouseId) {
       var st = rqState ? rqStandings(rqState) : RQ_HOUSES.map(function (h) {
         return { id: h.id, name: h.name, colour: h.colour, correct: 0, wrong: 0, points: 0 };
       });
@@ -8312,7 +8335,7 @@ if (typeof module !== "undefined" && module.exports) {
         return '<tr' + (h.id === currentHouseId ? ' class="rq-turn"' : "") + '>' +
           '<td class="rq-house-name"><span class="rq-dot" style="background:' + h.colour + '"></span>' +
           rqEsc(h.name) + crown + "</td><td>" + r.correct + "</td><td>" + r.wrong +
-          "</td><td><strong>" + r.points + "</strong></td></tr>";
+          "</td><td><strong" + (h.id === popHouseId ? ' class="rq-points-pop"' : "") + ">" + r.points + "</strong></td></tr>";
       }).join("");
       return '<div class="rq-score"><h3>🏆 Score Table</h3><table>' +
         "<tr><th style=\"text-align:left\">House</th><th>✓ Correct</th><th>✗ Wrong</th><th>Points</th></tr>" +
@@ -8399,6 +8422,30 @@ if (typeof module !== "undefined" && module.exports) {
         if (leftMs <= 0) { rqStopTimer(); rqAnswer(-1); }
       }, 200);
     }
+
+    function rqCelebrate(house, count) {
+      try {
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var card = document.querySelector(".rq-card");
+        if (!card || !document.createElement) return;
+        var layer = document.createElement("div");
+        layer.className = "rq-confetti-layer";
+        var colours = [house.colour, "#f5c542", "#ffffff", house.tint, "#FF9933", "#22c55e"];
+        for (var i = 0; i < count; i++) {
+          var piece = document.createElement("span");
+          piece.className = "rq-confetti-piece";
+          piece.style.left = (Math.random() * 100) + "%";
+          piece.style.background = colours[i % colours.length];
+          piece.style.borderRadius = (i % 3 === 0) ? "50%" : "3px";
+          piece.style.setProperty("--dx", ((Math.random() * 240) - 120) + "px");
+          piece.style.animationDuration = (1.8 + Math.random() * 1.6) + "s";
+          piece.style.animationDelay = (Math.random() * 0.5) + "s";
+          layer.appendChild(piece);
+        }
+        card.appendChild(layer);
+        setTimeout(function () { if (layer.parentNode) layer.parentNode.removeChild(layer); }, 4200);
+      } catch (e) { /* celebration must never break the quiz */ }
+    }
     function rqAnswer(choice) {
       if (!rqState || (rqState.phase !== "playing" && rqState.phase !== "extra") || rqState.answered) return;
       rqStopTimer();
@@ -8413,7 +8460,7 @@ if (typeof module !== "undefined" && module.exports) {
       if (clueBtn) clueBtn.disabled = true;
       /* Refresh score table in place */
       var layout = rqRoot().querySelector(".rq-layout");
-      if (layout && layout.firstChild) layout.firstChild.innerHTML = rqScoreTableHTML(house.id);
+      if (layout && layout.firstChild) layout.firstChild.innerHTML = rqScoreTableHTML(house.id, outcome === "correct" ? house.id : null);
       q.options.forEach(function (opt, i) {
         var btn = document.getElementById("rqOpt" + i);
         if (!btn) return;
@@ -8427,7 +8474,11 @@ if (typeof module !== "undefined" && module.exports) {
         var head = outcome === "correct" ? "✅ Correct! +" + (rqState.clueUsed ? 3 : 5) + " points for " + house.name + "!"
           : outcome === "timeout" ? "⏰ Time out! −1 point for " + house.name + "."
           : "❌ Wrong! −1 point for " + house.name + ".";
-        fb.innerHTML = '<div class="rq-feedback ' + (outcome === "correct" ? "rq-good" : "rq-bad") + '">' +
+        var banner = outcome === "correct"
+          ? '<div class="rq-celebrate' + (rqState.clueUsed ? " rq-celebrate-small" : "") + '">🎉 ' +
+            (rqState.clueUsed ? "Well done, " : "Excellent, ") + rqEsc(house.name) + "! +" + (rqState.clueUsed ? 3 : 5) + " 🎉</div>"
+          : '<div class="rq-encourage">💪 Good try, ' + rqEsc(house.name) + "! Keep going!</div>";
+        fb.innerHTML = banner + '<div class="rq-feedback ' + (outcome === "correct" ? "rq-good" : "rq-bad") + '">' +
           "<strong>" + rqEsc(head) + "</strong><br/>Correct answer: <strong>" +
           letters[q.correct] + ". " + rqEsc(q.options[q.correct]) + "</strong><br/>" +
           rqEsc(q.why) + "</div>";
@@ -8437,6 +8488,7 @@ if (typeof module !== "undefined" && module.exports) {
         nextRow.style.display = "flex";
         nextRow.innerHTML = '<button type="button" class="rq-big-btn" onclick="rqNext()">Next ▶</button>';
       }
+      if (outcome === "correct") rqCelebrate(house, rqState.clueUsed ? 45 : 80);
     }
     function rqNext() {
       if (!rqState || !rqState.answered) return;
@@ -8493,12 +8545,12 @@ if (typeof module !== "undefined" && module.exports) {
       rqSetPlaying(false);
       var winners = rqWinners(rqState);
       var winnerText = winners.length === 1
-        ? "🏆 Winner: " + winners[0].name + "!"
-        : "🤝 Tie between " + winners.map(function (w) { return w.name; }).join(" & ") + "!";
+        ? "Winner: " + winners[0].name + "!"
+        : "Tie between " + winners.map(function (w) { return w.name; }).join(" & ") + "!";
       rqRoot().innerHTML =
         '<div class="rq-title">🏆 Final Standings</div>' +
         (rqState.endedEarly ? '<p class="rq-sub">(Quiz ended early)</p>' : "") +
-        '<div class="rq-winner">' + rqEsc(winnerText) + "</div>" +
+        '<div class="rq-winner"><span class="rq-trophy">🏆</span> ' + rqEsc(winnerText) + ' <span class="rq-trophy">🎉</span></div>' +
         '<div class="rq-layout"><div>' + rqScoreTableHTML(null) + '</div><div>' +
         '<div class="rq-houses" style="grid-template-columns:1fr 1fr">' + rqStandingsHTML() + "</div>" +
         '<div class="rq-btn-row">' +
@@ -8506,10 +8558,14 @@ if (typeof module !== "undefined" && module.exports) {
         '<button type="button" class="rq-ghost-btn" onclick="rqRenderStart()">Back to Quiz Home</button>' +
         "</div></div></div>";
       window.scrollTo(0, 0);
+      winners.forEach(function (w) {
+        var h = RQ_HOUSES.filter(function (x) { return x.id === w.id; })[0];
+        if (h) rqCelebrate(h, 150);
+      });
     }
     rqRenderStart();
   </script>
-  <script src="polish.js?v=20261221-ramanujanpremium" defer></script>
-  <script src="pwa-register.js?v=20261221-ramanujanpremium" defer></script>
+  <script src="polish.js?v=20261221-ramanujancelebrate" defer></script>
+  <script src="pwa-register.js?v=20261221-ramanujancelebrate" defer></script>
 </body>
 </html>
