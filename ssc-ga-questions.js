@@ -4,7 +4,12 @@
  * Physics Part 1 (2026-12-21): 100 questions. Physics is planned as
  * 300 questions built 100 at a time (Dibin's decision); Part 1 covers
  * units, motion, force, work/energy, gravitation, pressure, heat,
- * light and sound basics, electricity basics. Parts 2-3 to come.
+ * light and sound basics, electricity basics.
+ * Physics Part 2 (2026-12-21): next 100 (Physics 200 of planned 300).
+ * Part 2 covers deeper Electricity, Magnetism & electromagnetism,
+ * Optics deeper, Waves & sound deeper, Thermodynamics deeper,
+ * Fluids/surface tension/viscosity, elasticity, rotational motion.
+ * Modern Physics mainly left for Part 3.
  * GA plan: History, Geography, Polity, Economy 100 each; Physics 300;
  * Chemistry, Biology, Environment & Science, Static GK,
  * Art/Culture & World GK to come.
@@ -6023,6 +6028,1206 @@ const SSC_GA_TOPICS = {
    "correct": 0,
    "difficulty": "difficult",
    "explanation": "At terminal velocity net force is zero, so velocity becomes constant."
+  },
+  {
+   "question": "What is the SI unit of electrical resistance?",
+   "options": [
+    "Ohm",
+    "Volt",
+    "Ampere",
+    "Watt"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Resistance is measured in ohms (Ω)."
+  },
+  {
+   "question": "A voltmeter is connected in a circuit in:",
+   "options": [
+    "Series",
+    "Either series or parallel",
+    "Neither series nor parallel",
+    "Parallel"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "A voltmeter measures potential difference and is connected in parallel."
+  },
+  {
+   "question": "An ammeter is connected in a circuit in:",
+   "options": [
+    "Parallel",
+    "Across the battery only",
+    "Across a resistor only",
+    "Series"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "An ammeter measures current and is connected in series."
+  },
+  {
+   "question": "The safety device that melts and breaks a circuit when current is too high is a:",
+   "options": [
+    "Switch",
+    "Resistor",
+    "Capacitor",
+    "Fuse"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "A fuse wire melts when excess current flows, protecting the circuit."
+  },
+  {
+   "question": "A battery converts which form of energy into electrical energy?",
+   "options": [
+    "Heat energy",
+    "Chemical energy",
+    "Light energy",
+    "Sound energy"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Cells and batteries convert chemical energy into electrical energy."
+  },
+  {
+   "question": "Which metal is the best conductor of electricity?",
+   "options": [
+    "Copper",
+    "Silver",
+    "Aluminium",
+    "Iron"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Silver has the highest electrical conductivity of all metals."
+  },
+  {
+   "question": "The direction of conventional current in a circuit is from:",
+   "options": [
+    "Negative terminal to positive terminal outside the cell",
+    "Positive to negative inside the cell only",
+    "Positive terminal to negative terminal outside the cell",
+    "Either direction randomly"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Conventional current flows from positive to negative outside the cell."
+  },
+  {
+   "question": "Which device is used to measure electric current?",
+   "options": [
+    "Voltmeter",
+    "Ammeter",
+    "Galvanometer scale only",
+    "Ohmmeter only"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "An ammeter measures the current flowing in a circuit."
+  },
+  {
+   "question": "Outside a bar magnet, magnetic field lines go from:",
+   "options": [
+    "North pole to south pole",
+    "South pole to north pole",
+    "Both poles outward",
+    "Both poles inward"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Outside a magnet, field lines emerge from north and enter south."
+  },
+  {
+   "question": "The core of an electromagnet is usually made of:",
+   "options": [
+    "Steel",
+    "Copper",
+    "Soft iron",
+    "Aluminium"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Soft iron magnetises and demagnetises easily, ideal for electromagnets."
+  },
+  {
+   "question": "A permanent magnet is usually made of:",
+   "options": [
+    "Soft iron",
+    "Copper",
+    "Steel",
+    "Plastic"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Steel retains magnetism for long, so it is used for permanent magnets."
+  },
+  {
+   "question": "A compass needle always points approximately towards:",
+   "options": [
+    "Geographic north",
+    "Geographic south",
+    "The equator",
+    "The nearest magnet only"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "A compass needle aligns with Earth's magnetic field, pointing roughly north."
+  },
+  {
+   "question": "Magnetic poles always exist:",
+   "options": [
+    "In pairs",
+    "Singly",
+    "In triples",
+    "Only at the north"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "A magnet always has both north and south poles; isolated poles do not exist."
+  },
+  {
+   "question": "A coil of wire wound in the form of a helix is called a:",
+   "options": [
+    "Resistor",
+    "Capacitor",
+    "Solenoid",
+    "Transformer"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "A solenoid is a long coil of insulated wire wound on a cylinder."
+  },
+  {
+   "question": "A concave lens is also called a:",
+   "options": [
+    "Converging lens",
+    "Magnifying lens",
+    "Diverging lens",
+    "Cylindrical lens"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "A concave lens spreads parallel rays apart, so it is a diverging lens."
+  },
+  {
+   "question": "Which mirror is used as a rear-view mirror in vehicles?",
+   "options": [
+    "Concave mirror",
+    "Convex mirror",
+    "Plane mirror",
+    "Cylindrical mirror"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "A convex mirror gives a wider field of view, useful for rear-view mirrors."
+  },
+  {
+   "question": "A virtual image is one that:",
+   "options": [
+    "Can be obtained on a screen",
+    "Cannot be obtained on a screen",
+    "Is always inverted",
+    "Is always magnified"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Virtual images are formed where rays appear to meet and cannot be caught on a screen."
+  },
+  {
+   "question": "In the human eye, the image is formed on the:",
+   "options": [
+    "Cornea",
+    "Retina",
+    "Iris",
+    "Pupil"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "The eye lens focuses light onto the retina, where the image forms."
+  },
+  {
+   "question": "Short-sightedness (myopia) is corrected using a:",
+   "options": [
+    "Convex lens",
+    "Concave lens",
+    "Cylindrical lens",
+    "Bifocal lens"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Myopia is corrected with a diverging concave lens."
+  },
+  {
+   "question": "Long-sightedness (hypermetropia) is corrected using a:",
+   "options": [
+    "Concave lens",
+    "Cylindrical lens",
+    "Plane glass",
+    "Convex lens"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Hypermetropia is corrected with a converging convex lens."
+  },
+  {
+   "question": "The bending of light when it passes from one medium to another is called:",
+   "options": [
+    "Reflection",
+    "Diffraction",
+    "Refraction",
+    "Polarisation"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Refraction is the bending of light due to change of speed in a new medium."
+  },
+  {
+   "question": "Which lens is used in a magnifying glass?",
+   "options": [
+    "Concave lens",
+    "Convex lens",
+    "Cylindrical lens",
+    "Plano-concave lens"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "A convex lens magnifies objects placed within its focal length."
+  },
+  {
+   "question": "Sound of frequency above 20,000 Hz is called:",
+   "options": [
+    "Infrasonic",
+    "Ultrasonic",
+    "Audible",
+    "Supersonic"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Frequencies above 20 kHz are ultrasonic, beyond human hearing."
+  },
+  {
+   "question": "Sound of frequency below 20 Hz is called:",
+   "options": [
+    "Ultrasonic",
+    "Audible",
+    "Resonant",
+    "Infrasonic"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Frequencies below 20 Hz are infrasonic."
+  },
+  {
+   "question": "Light waves are which type of waves?",
+   "options": [
+    "Longitudinal waves",
+    "Mechanical waves only",
+    "Stationary waves",
+    "Transverse waves"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Light is an electromagnetic transverse wave."
+  },
+  {
+   "question": "Sound waves in air are which type of waves?",
+   "options": [
+    "Transverse waves",
+    "Electromagnetic waves",
+    "Longitudinal waves",
+    "Surface waves"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Sound in air travels as compressions and rarefactions, a longitudinal wave."
+  },
+  {
+   "question": "The distance between two consecutive crests of a wave is its:",
+   "options": [
+    "Amplitude",
+    "Wavelength",
+    "Frequency",
+    "Period"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Wavelength is the distance between two successive crests (or troughs)."
+  },
+  {
+   "question": "Absolute zero temperature is:",
+   "options": [
+    "-273.15°C",
+    "0°C",
+    "-100°C",
+    "273.15°C"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Absolute zero is 0 K, equal to -273.15°C."
+  },
+  {
+   "question": "The upward force exerted by a liquid on an immersed body is called:",
+   "options": [
+    "Friction",
+    "Tension",
+    "Upthrust",
+    "Thrust of gravity"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Upthrust or buoyant force acts upward on a body in a fluid."
+  },
+  {
+   "question": "A body rotating about a fixed axis has which type of motion?",
+   "options": [
+    "Rotational motion",
+    "Translational motion only",
+    "Oscillatory motion only",
+    "Random motion"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Rotation about a fixed axis is rotational motion."
+  },
+  {
+   "question": "A resistor of 10 Ω carries a current of 2 A. The potential difference across it is:",
+   "options": [
+    "5 V",
+    "20 V",
+    "12 V",
+    "0.2 V"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "By Ohm's law V = IR = 2 × 10 = 20 V."
+  },
+  {
+   "question": "Resistors of 4 Ω, 6 Ω and 10 Ω are connected in series. The total resistance is:",
+   "options": [
+    "20 Ω",
+    "2 Ω",
+    "10 Ω",
+    "240 Ω"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Series resistances add: 4 + 6 + 10 = 20 Ω."
+  },
+  {
+   "question": "An electric bulb rated 60 W is used for 5 hours. The energy consumed is:",
+   "options": [
+    "300 kWh",
+    "12 kWh",
+    "65 kWh",
+    "0.3 kWh"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Energy = 60 W × 5 h = 300 Wh = 0.3 kWh."
+  },
+  {
+   "question": "The heating effect of current is given by Joule's law as:",
+   "options": [
+    "H = IRt",
+    "H = VIt²",
+    "H = I²R/t",
+    "H = I²Rt"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Heat produced H = I²Rt, where t is time."
+  },
+  {
+   "question": "The resistance of a wire increases when its:",
+   "options": [
+    "Length increases",
+    "Thickness increases",
+    "Temperature of a metal decreases",
+    "Cross-sectional area increases"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Resistance is directly proportional to length of the wire."
+  },
+  {
+   "question": "Two cells of 1.5 V each connected in series give a total voltage of:",
+   "options": [
+    "3 V",
+    "1.5 V",
+    "0.75 V",
+    "4.5 V"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Voltages of cells in series add up: 1.5 + 1.5 = 3 V."
+  },
+  {
+   "question": "At a junction in a circuit, the sum of currents entering equals the sum leaving. This is:",
+   "options": [
+    "Ohm's law",
+    "Faraday's law",
+    "Kirchhoff's current law",
+    "Lenz's law"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Kirchhoff's current law expresses conservation of charge at a junction."
+  },
+  {
+   "question": "The SI unit of capacitance is:",
+   "options": [
+    "Farad",
+    "Henry",
+    "Tesla",
+    "Weber"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Capacitance is measured in farads (F)."
+  },
+  {
+   "question": "A charge of 10 C flows through a conductor in 5 seconds. The current is:",
+   "options": [
+    "50 A",
+    "2 A",
+    "0.5 A",
+    "15 A"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Current I = Q/t = 10/5 = 2 A."
+  },
+  {
+   "question": "Household electrical appliances are connected in parallel mainly so that:",
+   "options": [
+    "Current is same in all",
+    "Each gets full voltage and works independently",
+    "Voltage divides equally",
+    "Resistance becomes zero"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Parallel connection gives each appliance full supply voltage and independent switching."
+  },
+  {
+   "question": "An electric motor works on the principle of:",
+   "options": [
+    "Electromagnetic induction",
+    "Heating effect of current",
+    "Force on a current-carrying conductor in a magnetic field",
+    "Chemical effect of current"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "A motor converts electrical energy to mechanical energy using magnetic force on a conductor."
+  },
+  {
+   "question": "An electric generator works on the principle of:",
+   "options": [
+    "Heating effect of current",
+    "Magnetic effect of current only",
+    "Electromagnetic induction",
+    "Electrolysis"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "A generator induces emf by rotating a coil in a magnetic field."
+  },
+  {
+   "question": "A transformer works only with:",
+   "options": [
+    "Direct current",
+    "Both AC and DC equally",
+    "Static electricity",
+    "Alternating current"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Transformers need changing magnetic flux, so they work only with AC."
+  },
+  {
+   "question": "Fleming's left-hand rule gives the direction of:",
+   "options": [
+    "Induced current in a generator",
+    "Force on a current-carrying conductor in a magnetic field",
+    "Magnetic field around a wire",
+    "Current in a solenoid"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Fleming's left-hand rule is used for motors to find force direction."
+  },
+  {
+   "question": "The magnetic field inside a long solenoid can be increased by:",
+   "options": [
+    "Decreasing the number of turns",
+    "Increasing the current",
+    "Using a wooden core",
+    "Increasing its length only"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Field of a solenoid increases with current and turns per unit length."
+  },
+  {
+   "question": "Which device converts mechanical energy into electrical energy?",
+   "options": [
+    "Motor",
+    "Transformer",
+    "Battery",
+    "Generator"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "A generator converts mechanical energy into electrical energy."
+  },
+  {
+   "question": "The SI unit of magnetic field strength (flux density) is:",
+   "options": [
+    "Weber",
+    "Tesla",
+    "Henry",
+    "Gauss only"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Magnetic flux density is measured in tesla (T)."
+  },
+  {
+   "question": "An object is placed 10 cm in front of a concave mirror of focal length 15 cm. The image is:",
+   "options": [
+    "Real, inverted and diminished",
+    "Real, inverted and same size",
+    "Virtual, inverted and diminished",
+    "Virtual, erect and magnified"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Object inside focal length of a concave mirror gives a virtual, erect, magnified image."
+  },
+  {
+   "question": "A convex lens of focal length 25 cm has power:",
+   "options": [
+    "-4 D",
+    "+4 D",
+    "+0.04 D",
+    "+25 D"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Power = 1/f in metres = 1/0.25 = +4 dioptres."
+  },
+  {
+   "question": "Light travels at 2 × 10⁸ m/s in a medium. Its refractive index is:",
+   "options": [
+    "2.0",
+    "0.67",
+    "1.5",
+    "3.0"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Refractive index = c/v = 3×10⁸ / 2×10⁸ = 1.5."
+  },
+  {
+   "question": "Astigmatism of the eye is corrected using a:",
+   "options": [
+    "Cylindrical lens",
+    "Concave lens",
+    "Convex lens",
+    "Bifocal lens"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Astigmatism is corrected with cylindrical lenses."
+  },
+  {
+   "question": "The least distance of distinct vision for a normal eye is about:",
+   "options": [
+    "10 cm",
+    "50 cm",
+    "1 m",
+    "25 cm"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Near point of a normal eye is about 25 cm."
+  },
+  {
+   "question": "Which optical instrument is used to see distant stars and planets?",
+   "options": [
+    "Microscope",
+    "Periscope",
+    "Astronomical telescope",
+    "Kaleidoscope"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Telescopes magnify distant celestial objects."
+  },
+  {
+   "question": "A periscope works on the principle of:",
+   "options": [
+    "Refraction of light",
+    "Dispersion of light",
+    "Reflection of light",
+    "Diffraction of light"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "A periscope uses mirrors at 45° to reflect light."
+  },
+  {
+   "question": "The focal length of a plane mirror is:",
+   "options": [
+    "Zero",
+    "Equal to its size",
+    "25 cm",
+    "Infinity"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "A plane mirror has infinite focal length (zero power)."
+  },
+  {
+   "question": "Two lenses of powers +2 D and -1 D are placed in contact. Combined power is:",
+   "options": [
+    "+3 D",
+    "+1 D",
+    "-1 D",
+    "-3 D"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Powers in contact add: +2 + (-1) = +1 D."
+  },
+  {
+   "question": "A wave has frequency 50 Hz. Its time period is:",
+   "options": [
+    "50 s",
+    "2 s",
+    "0.5 s",
+    "0.02 s"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Period T = 1/f = 1/50 = 0.02 s."
+  },
+  {
+   "question": "The speed of a wave of frequency 200 Hz and wavelength 1.7 m is:",
+   "options": [
+    "118 m/s",
+    "340 m/s",
+    "201.7 m/s",
+    "0.0085 m/s"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "v = fλ = 200 × 1.7 = 340 m/s."
+  },
+  {
+   "question": "The loudness of sound is measured in:",
+   "options": [
+    "Hertz",
+    "Watt",
+    "Decibel",
+    "Metre"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Sound level is measured in decibels (dB)."
+  },
+  {
+   "question": "Ultrasound is used in medical imaging mainly because it:",
+   "options": [
+    "Is audible to patients",
+    "Travels faster than light",
+    "Reflects from internal organs and is safe",
+    "Produces X-rays"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Ultrasound echoes form images of internal organs without radiation."
+  },
+  {
+   "question": "In a stationary (standing) wave, points of zero displacement are called:",
+   "options": [
+    "Nodes",
+    "Antinodes",
+    "Crests",
+    "Troughs"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Nodes are points that remain at rest in a standing wave."
+  },
+  {
+   "question": "How much heat is needed to raise 1 kg of water by 10°C? (Specific heat of water = 4200 J/kg°C)",
+   "options": [
+    "42,000 J",
+    "4,200 J",
+    "420 J",
+    "42 J"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Q = mcΔT = 1 × 4200 × 10 = 42,000 J."
+  },
+  {
+   "question": "Boyle's law states that at constant temperature, pressure of a gas is:",
+   "options": [
+    "Inversely proportional to its volume",
+    "Directly proportional to volume",
+    "Independent of volume",
+    "Proportional to temperature only"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Boyle's law: PV = constant at constant temperature."
+  },
+  {
+   "question": "Charles's law relates volume of a gas at constant pressure to its:",
+   "options": [
+    "Density",
+    "Mass",
+    "Humidity",
+    "Absolute temperature"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Volume is directly proportional to absolute temperature at constant pressure."
+  },
+  {
+   "question": "Pressure at a depth in a liquid depends on:",
+   "options": [
+    "Depth, density and g",
+    "Only the shape of vessel",
+    "Only surface area",
+    "Only atmospheric pressure"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Liquid pressure P = hρg depends on depth, density and gravity."
+  },
+  {
+   "question": "Adding detergent to water mainly:",
+   "options": [
+    "Reduces surface tension",
+    "Increases surface tension",
+    "Increases viscosity greatly",
+    "Makes water boil faster"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Detergents lower surface tension, helping water wet surfaces."
+  },
+  {
+   "question": "As temperature rises, viscosity of a liquid generally:",
+   "options": [
+    "Increases",
+    "Remains same",
+    "Decreases",
+    "Becomes zero suddenly"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Liquids flow more easily when heated, so viscosity decreases."
+  },
+  {
+   "question": "Torque of 20 N applied at 0.5 m from the axis (perpendicular) is:",
+   "options": [
+    "40 N·m",
+    "20.5 N·m",
+    "10 N·m",
+    "0.025 N·m"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Torque = force × distance = 20 × 0.5 = 10 N·m."
+  },
+  {
+   "question": "Angular momentum of a rotating body is given by:",
+   "options": [
+    "L = I/ω",
+    "L = Iω",
+    "L = mω²",
+    "L = Iω²"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Angular momentum L equals moment of inertia times angular velocity."
+  },
+  {
+   "question": "A solid sphere and a hollow sphere of same mass and radius: which has larger moment of inertia about a diameter?",
+   "options": [
+    "Hollow sphere",
+    "Solid sphere",
+    "Both equal",
+    "Depends only on material"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Mass farther from axis gives hollow sphere larger moment of inertia."
+  },
+  {
+   "question": "Resistors 12 Ω and 6 Ω in parallel are connected to 12 V. Total current drawn is:",
+   "options": [
+    "1 A",
+    "2 A",
+    "3 A",
+    "18 A"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Equivalent resistance = 4 Ω, so I = 12/4 = 3 A."
+  },
+  {
+   "question": "A wire's resistance is 10 Ω. If it is stretched to double its length (volume constant), new resistance is:",
+   "options": [
+    "20 Ω",
+    "10 Ω",
+    "5 Ω",
+    "40 Ω"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Length doubles and area halves, so resistance becomes four times."
+  },
+  {
+   "question": "Two capacitors of 6 μF and 3 μF in series have equivalent capacitance:",
+   "options": [
+    "9 μF",
+    "2 μF",
+    "4.5 μF",
+    "18 μF"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Series: 1/C = 1/6 + 1/3 = 1/2, so C = 2 μF."
+  },
+  {
+   "question": "Drift velocity of electrons in a conductor increases when:",
+   "options": [
+    "Current increases for same wire",
+    "Wire becomes thicker at same current",
+    "Temperature of metal rises greatly",
+    "Length increases at same voltage only"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Higher current means electrons drift faster on average."
+  },
+  {
+   "question": "In a Wheatstone bridge, the galvanometer shows zero deflection when:",
+   "options": [
+    "Ratio of resistances in the two arms is equal",
+    "All resistances are zero",
+    "Battery is removed",
+    "Current is maximum"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Balanced bridge condition is P/Q = R/S."
+  },
+  {
+   "question": "The rms value of an AC voltage of peak value 220√2 V is:",
+   "options": [
+    "440 V",
+    "110 V",
+    "220 V",
+    "311 V"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Vrms = Vpeak/√2 = 220 V."
+  },
+  {
+   "question": "A bulb of resistance 100 Ω is connected to 200 V. Power consumed is:",
+   "options": [
+    "400 W",
+    "200 W",
+    "100 W",
+    "2 W"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "P = V²/R = 200²/100 = 400 W."
+  },
+  {
+   "question": "Kirchhoff's voltage law is based on conservation of:",
+   "options": [
+    "Charge",
+    "Momentum",
+    "Mass",
+    "Energy"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Sum of voltages around a loop is zero by energy conservation."
+  },
+  {
+   "question": "Magnetic field at distance r from a long straight wire carrying current I is proportional to:",
+   "options": [
+    "I × r",
+    "I/r²",
+    "r/I",
+    "I/r"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "B = μ₀I/(2πr), so B is proportional to I/r."
+  },
+  {
+   "question": "Force on a conductor of length L carrying current I perpendicular to magnetic field B is:",
+   "options": [
+    "F = BI/L",
+    "F = B/I L",
+    "F = IL/B",
+    "F = BIL"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Force on a current-carrying conductor is F = BIL sinθ."
+  },
+  {
+   "question": "A step-up transformer increases voltage by having:",
+   "options": [
+    "Fewer turns in secondary",
+    "Thicker primary wire only",
+    "More turns in secondary than primary",
+    "An iron core only"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Voltage ratio equals turns ratio; step-up needs more secondary turns."
+  },
+  {
+   "question": "Lenz's law states that induced current opposes:",
+   "options": [
+    "The magnetic field always",
+    "The change producing it",
+    "The motion of electrons",
+    "Resistance of the coil"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Induced current direction opposes the change in magnetic flux."
+  },
+  {
+   "question": "In an AC circuit with only an inductor, current:",
+   "options": [
+    "Leads voltage by 90°",
+    "Is in phase with voltage",
+    "Lags behind voltage by 90°",
+    "Is zero"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "In a pure inductor, current lags voltage by a quarter cycle."
+  },
+  {
+   "question": "A galvanometer is converted into an ammeter by connecting:",
+   "options": [
+    "A high resistance in series",
+    "A low resistance in parallel",
+    "A low resistance in series",
+    "A high resistance in parallel"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "A shunt (low resistance) in parallel makes an ammeter."
+  },
+  {
+   "question": "Apparent depth of a pool appears less than real depth due to:",
+   "options": [
+    "Reflection of light",
+    "Dispersion",
+    "Refraction of light",
+    "Total internal reflection"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Light bends away from normal leaving water, making bottom appear raised."
+  },
+  {
+   "question": "A mirage on a hot road is caused by:",
+   "options": [
+    "Scattering",
+    "Diffraction",
+    "Total internal reflection",
+    "Polarisation"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Hot air layers cause total internal reflection, forming a mirage."
+  },
+  {
+   "question": "Young's double-slit experiment demonstrates which property of light?",
+   "options": [
+    "Polarisation only",
+    "Photoelectric effect",
+    "Refraction only",
+    "Interference"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Double-slit fringes prove wave interference of light."
+  },
+  {
+   "question": "Bending of light around edges of an obstacle is called:",
+   "options": [
+    "Refraction",
+    "Reflection",
+    "Dispersion",
+    "Diffraction"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Diffraction is spreading of waves around obstacles or apertures."
+  },
+  {
+   "question": "Polarised light is light in which vibrations are:",
+   "options": [
+    "In all directions equally",
+    "Only along propagation",
+    "Absent",
+    "Confined to one plane"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Polarisation restricts vibrations to a single plane."
+  },
+  {
+   "question": "Chromatic aberration in a lens occurs because:",
+   "options": [
+    "Different colours focus at different points",
+    "Lens is too thick only",
+    "Light travels too fast",
+    "Image is virtual"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Refractive index varies with colour, causing chromatic aberration."
+  },
+  {
+   "question": "Critical angle for a medium of refractive index 2 (with air) satisfies sin C equal to:",
+   "options": [
+    "2",
+    "1/2",
+    "1/4",
+    "√2"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "sin C = 1/μ = 1/2, so C = 30°."
+  },
+  {
+   "question": "A Carnot engine works between 400 K and 300 K. Its efficiency is:",
+   "options": [
+    "75%",
+    "33%",
+    "100%",
+    "25%"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Efficiency = 1 - 300/400 = 0.25 = 25%."
+  },
+  {
+   "question": "Stefan-Boltzmann law states radiated power is proportional to:",
+   "options": [
+    "Fourth power of absolute temperature",
+    "Square of temperature",
+    "Temperature only",
+    "Inverse of temperature"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Radiated power ∝ T⁴ for a black body."
+  },
+  {
+   "question": "Wien's displacement law relates peak wavelength of radiation to:",
+   "options": [
+    "Inverse of absolute temperature",
+    "Square of temperature",
+    "Frequency only",
+    "Surface area"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "λmax × T = constant, so peak wavelength falls as temperature rises."
+  },
+  {
+   "question": "Torricelli's theorem gives speed of efflux of liquid from a hole at depth h as:",
+   "options": [
+    "√(gh)",
+    "2gh",
+    "√(2gh)",
+    "gh/2"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Efflux speed v = √(2gh), like free fall from height h."
+  },
+  {
+   "question": "Bernoulli's equation is based on conservation of:",
+   "options": [
+    "Momentum only",
+    "Mass only",
+    "Charge",
+    "Energy"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Bernoulli's principle follows from energy conservation in fluid flow."
+  },
+  {
+   "question": "Moment of inertia of a solid disc about its central axis is:",
+   "options": [
+    "MR²",
+    "(1/2)MR²",
+    "(2/5)MR²",
+    "(1/12)MR²"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "For a solid disc, I = ½MR² about an axis through centre."
+  },
+  {
+   "question": "Parallel axis theorem states moment of inertia about any axis equals:",
+   "options": [
+    "Icm + Md²",
+    "Icm - Md²",
+    "Icm × Md²",
+    "Md² only"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "I = Icm + Md², where d is distance between axes."
+  },
+  {
+   "question": "A source of sound moves towards a stationary observer. Observed frequency will be:",
+   "options": [
+    "Higher than actual",
+    "Lower than actual",
+    "Same as actual",
+    "Zero"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Doppler effect raises observed frequency when source approaches."
+  },
+  {
+   "question": "In simple harmonic motion, total mechanical energy is:",
+   "options": [
+    "Maximum at mean position only",
+    "Zero at extremes",
+    "Proportional to displacement",
+    "Constant (without damping)"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Kinetic plus potential energy stays constant in undamped SHM."
   }
  ]
 };
