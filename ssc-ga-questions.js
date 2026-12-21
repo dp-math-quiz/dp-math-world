@@ -1,9 +1,14 @@
 /* DP MATH WORLD — SSC General Awareness question banks.
  * Batch 1 (2026-12-21): Indian History, Indian Geography — 100 each.
  * Batch 2 (2026-12-21): Indian Polity & Constitution, Indian Economy — 100 each.
- * GA plan: 10 topics x 100 = 1000 (Physics, Chemistry, Biology,
- * Environment & Science, Static GK, Art/Culture & World GK to come).
- * Each topic 30 Easy + 40 Moderate + 30 Difficult.
+ * Physics Part 1 (2026-12-21): 100 questions. Physics is planned as
+ * 300 questions built 100 at a time (Dibin's decision); Part 1 covers
+ * units, motion, force, work/energy, gravitation, pressure, heat,
+ * light and sound basics, electricity basics. Parts 2-3 to come.
+ * GA plan: History, Geography, Polity, Economy 100 each; Physics 300;
+ * Chemistry, Biology, Environment & Science, Static GK,
+ * Art/Culture & World GK to come.
+ * Each 100-question set: 30 Easy + 40 Moderate + 30 Difficult.
  * Original questions with explanations; exactly one correct option each.
  * No current-affairs/dated questions.
  * Gated by SSC Premium (same pack as Quant, Reasoning and English);
@@ -4816,6 +4821,1208 @@ const SSC_GA_TOPICS = {
    "correct": 0,
    "difficulty": "difficult",
    "explanation": "The Laffer curve suggests tax revenue first rises, then falls, as tax rates increase beyond a point."
+  }
+ ],
+ "physics": [
+  {
+   "question": "What is the SI unit of force?",
+   "options": [
+    "Joule",
+    "Watt",
+    "Newton",
+    "Pascal"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Force is measured in newtons (N) in the SI system."
+  },
+  {
+   "question": "What is the SI unit of energy?",
+   "options": [
+    "Joule",
+    "Newton",
+    "Ampere",
+    "Hertz"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Energy and work are measured in joules (J)."
+  },
+  {
+   "question": "Speed is calculated as:",
+   "options": [
+    "Time divided by distance",
+    "Distance divided by time",
+    "Distance multiplied by time",
+    "Mass divided by volume"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Speed = distance covered ÷ time taken."
+  },
+  {
+   "question": "What is the SI unit of acceleration?",
+   "options": [
+    "Metre per second",
+    "Metre per second squared",
+    "Kilometre per hour",
+    "Newton per metre"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Acceleration is change in velocity per second, measured in m/s²."
+  },
+  {
+   "question": "Which instrument is used to measure temperature?",
+   "options": [
+    "Thermometer",
+    "Barometer",
+    "Ammeter",
+    "Hygrometer"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "A thermometer measures temperature; a barometer measures air pressure."
+  },
+  {
+   "question": "The acceleration due to gravity on Earth is approximately:",
+   "options": [
+    "1.6 m/s²",
+    "9.8 m/s²",
+    "3.7 m/s²",
+    "24.8 m/s²"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Near Earth's surface g ≈ 9.8 m/s²."
+  },
+  {
+   "question": "The speed of light in vacuum is approximately:",
+   "options": [
+    "3 × 10⁸ m/s",
+    "3 × 10⁶ m/s",
+    "3 × 10⁵ m/s",
+    "1.5 × 10⁸ m/s"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Light travels at about 3 × 10⁸ metres per second in vacuum."
+  },
+  {
+   "question": "Sound travels fastest through which medium?",
+   "options": [
+    "Liquid",
+    "Gas",
+    "Solid",
+    "Vacuum"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Sound needs a medium and travels fastest in solids; it cannot travel through vacuum."
+  },
+  {
+   "question": "What is the SI unit of power?",
+   "options": [
+    "Joule",
+    "Volt",
+    "Ohm",
+    "Watt"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Power, the rate of doing work, is measured in watts (W)."
+  },
+  {
+   "question": "What is the SI unit of pressure?",
+   "options": [
+    "Pascal",
+    "Newton",
+    "Joule",
+    "Watt"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Pressure is force per unit area, measured in pascals (Pa)."
+  },
+  {
+   "question": "What is the SI unit of mass?",
+   "options": [
+    "Kilogram",
+    "Gram",
+    "Pound",
+    "Tonne"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "The SI base unit of mass is the kilogram (kg)."
+  },
+  {
+   "question": "What is the SI unit of length?",
+   "options": [
+    "Metre",
+    "Centimetre",
+    "Kilometre",
+    "Inch"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "The SI base unit of length is the metre (m)."
+  },
+  {
+   "question": "What is the SI unit of time?",
+   "options": [
+    "Minute",
+    "Second",
+    "Hour",
+    "Day"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "The SI base unit of time is the second (s)."
+  },
+  {
+   "question": "What is the SI unit of electric current?",
+   "options": [
+    "Volt",
+    "Ohm",
+    "Coulomb",
+    "Ampere"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Electric current is measured in amperes (A)."
+  },
+  {
+   "question": "The image formed by a plane mirror is:",
+   "options": [
+    "Magnified",
+    "Same size as the object",
+    "Diminished",
+    "Inverted"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "A plane mirror forms an erect, virtual image of the same size as the object."
+  },
+  {
+   "question": "A convex lens is also called a:",
+   "options": [
+    "Diverging lens",
+    "Converging lens",
+    "Plane lens",
+    "Cylindrical lens"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "A convex lens converges parallel rays to a focus."
+  },
+  {
+   "question": "Which mirror is used by dentists to see a magnified image of teeth?",
+   "options": [
+    "Convex mirror",
+    "Plane mirror",
+    "Concave mirror",
+    "Cylindrical mirror"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "A concave mirror forms a magnified erect image when the object is close to it."
+  },
+  {
+   "question": "The splitting of white light into seven colours by a prism is called:",
+   "options": [
+    "Dispersion",
+    "Reflection",
+    "Diffraction",
+    "Polarisation"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Dispersion splits white light into its component colours, as in a rainbow."
+  },
+  {
+   "question": "The pitch of a sound depends mainly on its:",
+   "options": [
+    "Amplitude",
+    "Speed",
+    "Wavelength in vacuum",
+    "Frequency"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Higher frequency means higher pitch."
+  },
+  {
+   "question": "The loudness of a sound depends mainly on its:",
+   "options": [
+    "Frequency",
+    "Amplitude",
+    "Pitch",
+    "Quality"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Greater amplitude means a louder sound."
+  },
+  {
+   "question": "Friction always acts:",
+   "options": [
+    "Opposite to the direction of motion",
+    "In the direction of motion",
+    "Vertically downward",
+    "Towards the centre of Earth"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Friction opposes relative motion between surfaces."
+  },
+  {
+   "question": "Like poles of two magnets:",
+   "options": [
+    "Attract each other",
+    "Have no effect",
+    "Merge together",
+    "Repel each other"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Like poles repel and unlike poles attract."
+  },
+  {
+   "question": "Objects fall towards Earth because of:",
+   "options": [
+    "Magnetic pull of Earth",
+    "Air pressure",
+    "Rotation of Earth",
+    "Gravitational pull of Earth"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Earth's gravity pulls objects towards its centre."
+  },
+  {
+   "question": "The boiling point of pure water at sea level is:",
+   "options": [
+    "90°C",
+    "100°C",
+    "80°C",
+    "120°C"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "At standard atmospheric pressure water boils at 100°C."
+  },
+  {
+   "question": "Pure ice melts at:",
+   "options": [
+    "4°C",
+    "-4°C",
+    "0°C",
+    "10°C"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Ice melts at 0°C at standard pressure."
+  },
+  {
+   "question": "Which of these is a good conductor of electricity?",
+   "options": [
+    "Rubber",
+    "Wood",
+    "Copper",
+    "Plastic"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Copper is widely used in wires because it conducts electricity well."
+  },
+  {
+   "question": "Which of these is an electrical insulator?",
+   "options": [
+    "Copper",
+    "Aluminium",
+    "Rubber",
+    "Iron"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Rubber does not allow electric current to pass easily."
+  },
+  {
+   "question": "What is the SI unit of frequency?",
+   "options": [
+    "Hertz",
+    "Second",
+    "Metre",
+    "Decibel"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Frequency is measured in hertz (Hz), cycles per second."
+  },
+  {
+   "question": "The weight of an object is given by:",
+   "options": [
+    "Mass ÷ volume",
+    "Mass × acceleration due to gravity",
+    "Force ÷ area",
+    "Distance ÷ time"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Weight W = mg."
+  },
+  {
+   "question": "Density is calculated as:",
+   "options": [
+    "Volume divided by mass",
+    "Mass multiplied by volume",
+    "Weight divided by area",
+    "Mass divided by volume"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Density = mass ÷ volume."
+  },
+  {
+   "question": "A car travels 60 km in 2 hours. Its average speed is:",
+   "options": [
+    "60 km/h",
+    "120 km/h",
+    "15 km/h",
+    "30 km/h"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Average speed = 60 ÷ 2 = 30 km/h."
+  },
+  {
+   "question": "A body starts from rest and accelerates at 2 m/s² for 5 seconds. Its final velocity is:",
+   "options": [
+    "10 m/s",
+    "7 m/s",
+    "2.5 m/s",
+    "25 m/s"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "v = u + at = 0 + 2 × 5 = 10 m/s."
+  },
+  {
+   "question": "A body moving at 5 m/s accelerates at 2 m/s² for 3 seconds. Its final velocity is:",
+   "options": [
+    "10 m/s",
+    "15 m/s",
+    "6 m/s",
+    "11 m/s"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "v = u + at = 5 + 2 × 3 = 11 m/s."
+  },
+  {
+   "question": "A body starts from rest with acceleration 2 m/s². The distance covered in 4 seconds is:",
+   "options": [
+    "8 m",
+    "16 m",
+    "32 m",
+    "4 m"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "s = ut + ½at² = 0 + ½ × 2 × 16 = 16 m."
+  },
+  {
+   "question": "What force is needed to accelerate a 5 kg mass at 4 m/s²?",
+   "options": [
+    "20 N",
+    "9 N",
+    "1.25 N",
+    "45 N"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "F = ma = 5 × 4 = 20 N."
+  },
+  {
+   "question": "The momentum of a 2 kg body moving at 10 m/s is:",
+   "options": [
+    "20 kg·m/s",
+    "5 kg·m/s",
+    "12 kg·m/s",
+    "100 kg·m/s"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Momentum p = mv = 2 × 10 = 20 kg·m/s."
+  },
+  {
+   "question": "The kinetic energy of a 2 kg body moving at 3 m/s is:",
+   "options": [
+    "6 J",
+    "18 J",
+    "3 J",
+    "9 J"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "KE = ½mv² = ½ × 2 × 9 = 9 J."
+  },
+  {
+   "question": "Taking g = 10 m/s², the potential energy of a 2 kg mass at a height of 5 m is:",
+   "options": [
+    "100 J",
+    "10 J",
+    "25 J",
+    "50 J"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "PE = mgh = 2 × 10 × 5 = 100 J."
+  },
+  {
+   "question": "A force of 10 N moves a body 5 m in the direction of the force. The work done is:",
+   "options": [
+    "2 J",
+    "15 J",
+    "0 J",
+    "50 J"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Work = force × distance = 10 × 5 = 50 J."
+  },
+  {
+   "question": "If 100 J of work is done in 20 seconds, the power is:",
+   "options": [
+    "2000 W",
+    "80 W",
+    "5 W",
+    "120 W"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Power = work ÷ time = 100 ÷ 20 = 5 W."
+  },
+  {
+   "question": "A force of 100 N acts on an area of 2 m². The pressure is:",
+   "options": [
+    "50 Pa",
+    "200 Pa",
+    "102 Pa",
+    "25 Pa"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Pressure = force ÷ area = 100 ÷ 2 = 50 Pa."
+  },
+  {
+   "question": "A body of mass 12 kg has volume 3 m³. Its density is:",
+   "options": [
+    "36 kg/m³",
+    "4 kg/m³",
+    "0.25 kg/m³",
+    "15 kg/m³"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Density = 12 ÷ 3 = 4 kg/m³."
+  },
+  {
+   "question": "Relative density has:",
+   "options": [
+    "Unit kg/m³",
+    "Unit g/cm³",
+    "No unit",
+    "Unit newton"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Relative density is a ratio of two densities, so it has no unit."
+  },
+  {
+   "question": "According to Archimedes' principle, the buoyant force on a body equals:",
+   "options": [
+    "Weight of the body",
+    "Volume of the body",
+    "Density of the body",
+    "Weight of the fluid displaced"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Upthrust equals the weight of fluid displaced by the immersed part."
+  },
+  {
+   "question": "A body floats in a liquid when its average density is:",
+   "options": [
+    "Greater than the liquid",
+    "Equal to zero",
+    "Independent of the liquid",
+    "Less than the liquid"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "A body floats if its average density is less than that of the liquid."
+  },
+  {
+   "question": "Pascal's law is the working principle of:",
+   "options": [
+    "Electric motor",
+    "Hydraulic lift",
+    "Steam engine",
+    "Barometer"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Hydraulic machines transmit pressure equally through a confined fluid."
+  },
+  {
+   "question": "According to Bernoulli's principle, where fluid speed is higher, pressure is:",
+   "options": [
+    "Higher",
+    "Zero",
+    "Lower",
+    "Unchanged"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Faster-moving fluid exerts lower pressure."
+  },
+  {
+   "question": "Water drops are spherical mainly due to:",
+   "options": [
+    "Viscosity",
+    "Gravity alone",
+    "Surface tension",
+    "Air pressure"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Surface tension minimises surface area, making drops spherical."
+  },
+  {
+   "question": "Viscosity of a fluid is a measure of its:",
+   "options": [
+    "Density",
+    "Temperature",
+    "Compressibility",
+    "Resistance to flow"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Viscosity is internal friction resisting flow."
+  },
+  {
+   "question": "Capillary rise of water is greater in:",
+   "options": [
+    "A wider tube",
+    "A tube of any width equally",
+    "A narrower tube",
+    "No tube at all"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "The narrower the capillary tube, the higher the liquid rises."
+  },
+  {
+   "question": "Heat transfer through a metal rod held in a flame occurs mainly by:",
+   "options": [
+    "Convection",
+    "Radiation",
+    "Conduction",
+    "Evaporation"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "In solids heat travels by conduction from particle to particle."
+  },
+  {
+   "question": "Heat transfer in liquids and gases mainly occurs by:",
+   "options": [
+    "Convection",
+    "Conduction",
+    "Radiation only",
+    "Reflection"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Moving currents of fluid carry heat in convection."
+  },
+  {
+   "question": "Heat from the Sun reaches Earth mainly by:",
+   "options": [
+    "Conduction",
+    "Convection",
+    "Sound waves",
+    "Radiation"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Radiation needs no medium, so it crosses the vacuum of space."
+  },
+  {
+   "question": "Water is used as a coolant because it has:",
+   "options": [
+    "Low specific heat capacity",
+    "High density only",
+    "High specific heat capacity",
+    "Low boiling point"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Water absorbs much heat for a small temperature rise."
+  },
+  {
+   "question": "During melting of ice, its temperature:",
+   "options": [
+    "Rises steadily",
+    "Remains constant",
+    "Falls steadily",
+    "First rises then falls"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Heat supplied during melting is latent heat; temperature stays at 0°C."
+  },
+  {
+   "question": "A bimetallic strip bends on heating because the two metals have:",
+   "options": [
+    "Different colours",
+    "Different rates of thermal expansion",
+    "Different masses",
+    "Different melting points only"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Unequal expansion of the two strips causes bending."
+  },
+  {
+   "question": "In reflection of light, the angle of incidence is:",
+   "options": [
+    "Twice the angle of reflection",
+    "Half the angle of reflection",
+    "Always 90 degrees",
+    "Equal to the angle of reflection"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "The laws of reflection state angle of incidence = angle of reflection."
+  },
+  {
+   "question": "Refraction of light occurs because light changes its:",
+   "options": [
+    "Colour only",
+    "Speed in a different medium",
+    "Frequency in every medium",
+    "Direction in vacuum"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Light bends when its speed changes on entering another medium."
+  },
+  {
+   "question": "Total internal reflection is used in:",
+   "options": [
+    "Plane mirrors",
+    "Optical fibres",
+    "Magnifying glasses",
+    "Prisms for dispersion only"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Optical fibres guide light by repeated total internal reflection."
+  },
+  {
+   "question": "The SI unit of power of a lens is:",
+   "options": [
+    "Watt",
+    "Metre",
+    "Dioptre",
+    "Candela"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Lens power is measured in dioptres (D)."
+  },
+  {
+   "question": "A convex lens has focal length 20 cm. Its power is:",
+   "options": [
+    "-5 D",
+    "+0.05 D",
+    "+5 D",
+    "+20 D"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "P = 1/f in metres = 1/0.20 = +5 dioptres."
+  },
+  {
+   "question": "Magnification produced by a mirror is the ratio of:",
+   "options": [
+    "Object height to image height",
+    "Image height to object height",
+    "Focal length to radius",
+    "Image distance to focal length"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Magnification m = height of image ÷ height of object."
+  },
+  {
+   "question": "A sound wave of frequency 100 Hz has wavelength 3.4 m. Its speed is:",
+   "options": [
+    "29.4 m/s",
+    "0.34 m/s",
+    "1000 m/s",
+    "340 m/s"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "v = fλ = 100 × 3.4 = 340 m/s."
+  },
+  {
+   "question": "To hear a distinct echo, the reflecting surface should be at least about how far away?",
+   "options": [
+    "5 m",
+    "50 m",
+    "17 m",
+    "170 m"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Sound must travel to the surface and back in about 0.1 s, needing roughly 17 m."
+  },
+  {
+   "question": "When a sound source moves towards an observer, the observed pitch:",
+   "options": [
+    "Increases",
+    "Decreases",
+    "Stays the same",
+    "Becomes zero"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "This is the Doppler effect: approaching source gives higher observed frequency."
+  },
+  {
+   "question": "Ohm's law states that:",
+   "options": [
+    "V = I/R",
+    "R = VI",
+    "I = VR",
+    "V = IR"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Voltage = current × resistance."
+  },
+  {
+   "question": "Resistances connected in series:",
+   "options": [
+    "Combine as reciprocals",
+    "Add up directly",
+    "Cancel each other",
+    "Become zero"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Total series resistance is the sum of individual resistances."
+  },
+  {
+   "question": "Resistors of 6 Ω and 3 Ω in parallel have equivalent resistance:",
+   "options": [
+    "9 Ω",
+    "4.5 Ω",
+    "18 Ω",
+    "2 Ω"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "1/R = 1/6 + 1/3 = 1/2, so R = 2 Ω."
+  },
+  {
+   "question": "Electric power in a circuit is given by:",
+   "options": [
+    "P = VI",
+    "P = V/I",
+    "P = I/V",
+    "P = V + I"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Power = voltage × current."
+  },
+  {
+   "question": "What is the SI unit of electric charge?",
+   "options": [
+    "Ampere",
+    "Volt",
+    "Farad",
+    "Coulomb"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Electric charge is measured in coulombs (C)."
+  },
+  {
+   "question": "For a projectile launched from ground level, the range is maximum at an angle of:",
+   "options": [
+    "30 degrees",
+    "60 degrees",
+    "45 degrees",
+    "90 degrees"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Range is maximum at 45° for a given launch speed, neglecting air resistance."
+  },
+  {
+   "question": "The centripetal force on a mass m moving in a circle of radius r at speed v is:",
+   "options": [
+    "mv/r away from the centre",
+    "mv²/r towards the centre",
+    "mvr towards the centre",
+    "mv²r away from the centre"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Centripetal force = mv²/r, directed towards the centre."
+  },
+  {
+   "question": "What is the SI unit of angular velocity?",
+   "options": [
+    "Metre per second",
+    "Revolution per minute only",
+    "Radian per second",
+    "Degree per second only"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Angular velocity is measured in rad/s in SI."
+  },
+  {
+   "question": "Torque is calculated as:",
+   "options": [
+    "Force × perpendicular distance from axis",
+    "Force ÷ distance",
+    "Mass × velocity",
+    "Work ÷ time"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Torque = force × perpendicular distance from the axis of rotation."
+  },
+  {
+   "question": "Moment of inertia of a body measures its resistance to:",
+   "options": [
+    "Angular acceleration",
+    "Linear velocity",
+    "Weight",
+    "Temperature change"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Moment of inertia is the rotational analogue of mass."
+  },
+  {
+   "question": "In a collision with no external force, which quantity is always conserved?",
+   "options": [
+    "Total kinetic energy",
+    "Total momentum",
+    "Speed of each body",
+    "Temperature"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Momentum is conserved in all collisions when external impulse is negligible."
+  },
+  {
+   "question": "In a perfectly elastic collision, which is conserved along with momentum?",
+   "options": [
+    "Kinetic energy",
+    "Potential energy only",
+    "Heat energy",
+    "Sound energy"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Both momentum and kinetic energy are conserved in an elastic collision."
+  },
+  {
+   "question": "The escape velocity from Earth's surface is approximately:",
+   "options": [
+    "7.9 km/s",
+    "11.2 km/s",
+    "3 km/s",
+    "42 km/s"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "A body needs about 11.2 km/s to escape Earth's gravity."
+  },
+  {
+   "question": "A geostationary satellite completes one revolution in:",
+   "options": [
+    "12 hours",
+    "1 hour",
+    "24 hours",
+    "365 days"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "It orbits in 24 hours, staying over the same point on the equator."
+  },
+  {
+   "question": "Kepler's third law states that the square of a planet's orbital period is proportional to:",
+   "options": [
+    "Square of its mean distance",
+    "Its mass",
+    "Its diameter",
+    "Cube of its mean distance from the Sun"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "T² ∝ a³ for planets orbiting the Sun."
+  },
+  {
+   "question": "As we go to a greater altitude above Earth, the value of g:",
+   "options": [
+    "Increases",
+    "Stays exactly constant",
+    "Decreases",
+    "Becomes zero immediately"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Gravity weakens with distance from Earth's centre."
+  },
+  {
+   "question": "If the length of a simple pendulum is increased, its time period:",
+   "options": [
+    "Decreases",
+    "Stays the same",
+    "Becomes zero",
+    "Increases"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "T = 2π√(l/g), so a longer pendulum swings more slowly."
+  },
+  {
+   "question": "In simple harmonic motion, acceleration is:",
+   "options": [
+    "Proportional to displacement and opposite in direction",
+    "Constant always",
+    "Proportional to velocity",
+    "Always zero at extremes"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "SHM acceleration a = -ω²x, directed towards the mean position."
+  },
+  {
+   "question": "Resonance occurs when a body is forced to vibrate at its:",
+   "options": [
+    "Double frequency",
+    "Natural frequency",
+    "Zero frequency",
+    "Random frequency"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Amplitude becomes maximum when driving frequency equals natural frequency."
+  },
+  {
+   "question": "Beats are heard when two sound waves have:",
+   "options": [
+    "Exactly equal frequencies",
+    "Very different amplitudes only",
+    "Opposite phases always",
+    "Slightly different frequencies"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Beat frequency equals the difference of the two frequencies."
+  },
+  {
+   "question": "The intensity of sound from a point source follows which law with distance?",
+   "options": [
+    "Direct proportion",
+    "Inverse cube law",
+    "Inverse square law",
+    "No change with distance"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Intensity falls as 1/r² from a point source."
+  },
+  {
+   "question": "Refractive index of a medium is the ratio of:",
+   "options": [
+    "Speed of light in vacuum to speed in the medium",
+    "Speed in medium to speed in vacuum",
+    "Wavelength to frequency",
+    "Angle of incidence to angle of refraction"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "n = c/v, always greater than 1 for material media."
+  },
+  {
+   "question": "Total internal reflection can occur only when light travels:",
+   "options": [
+    "From rarer to denser medium",
+    "Along the normal",
+    "Through vacuum",
+    "From denser to rarer medium beyond critical angle"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Light must go from denser to rarer medium at angle above the critical angle."
+  },
+  {
+   "question": "In a prism, which colour of white light deviates the most?",
+   "options": [
+    "Red",
+    "Yellow",
+    "Violet",
+    "Green"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Violet has the shortest wavelength and is bent the most."
+  },
+  {
+   "question": "The blue colour of the sky is due to:",
+   "options": [
+    "Reflection from oceans",
+    "Scattering of light by air molecules",
+    "Refraction in clouds",
+    "Absorption of blue light"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Air molecules scatter short blue wavelengths most (Rayleigh scattering)."
+  },
+  {
+   "question": "An object beyond the centre of curvature of a concave mirror forms an image that is:",
+   "options": [
+    "Virtual and magnified",
+    "Real, inverted and diminished",
+    "Real and magnified",
+    "Virtual and diminished"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Beyond C, the image forms between F and C, real, inverted and smaller."
+  },
+  {
+   "question": "An object at twice the focal length of a convex lens forms an image:",
+   "options": [
+    "Magnified and virtual",
+    "Same size, inverted, at twice the focal length",
+    "Diminished at the focus",
+    "No image at all"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "At 2F the image is real, inverted and same size at 2F on the other side."
+  },
+  {
+   "question": "In Carnot efficiency calculations, temperatures must be expressed in:",
+   "options": [
+    "Kelvin",
+    "Celsius",
+    "Fahrenheit",
+    "Any scale equally"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Thermodynamic temperature in kelvin is used in efficiency formulas."
+  },
+  {
+   "question": "The first law of thermodynamics is a statement of conservation of:",
+   "options": [
+    "Momentum",
+    "Charge",
+    "Energy",
+    "Mass only"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Heat supplied equals increase in internal energy plus work done."
+  },
+  {
+   "question": "An adiabatic process is one in which:",
+   "options": [
+    "Temperature remains constant",
+    "Pressure remains constant",
+    "No heat is exchanged with surroundings",
+    "Volume remains constant"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "In an adiabatic change Q = 0."
+  },
+  {
+   "question": "An isothermal process is one in which:",
+   "options": [
+    "Heat exchange is zero",
+    "Pressure remains constant",
+    "Volume remains constant",
+    "Temperature remains constant"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Isothermal means constant temperature."
+  },
+  {
+   "question": "What is the SI unit of specific latent heat?",
+   "options": [
+    "Joule per kelvin",
+    "Watt per metre",
+    "Newton per kilogram",
+    "Joule per kilogram"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Latent heat per unit mass is measured in J/kg."
+  },
+  {
+   "question": "Young's modulus is the ratio of:",
+   "options": [
+    "Strain to stress",
+    "Force to area only",
+    "Stress to strain",
+    "Extension to force"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Young's modulus = tensile stress ÷ tensile strain within elastic limit."
+  },
+  {
+   "question": "Hooke's law states that within the elastic limit, extension is:",
+   "options": [
+    "Proportional to the applied force",
+    "Inversely proportional to force",
+    "Independent of force",
+    "Proportional to square of force"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Extension ∝ force within the elastic limit."
+  },
+  {
+   "question": "A falling body reaches terminal velocity when:",
+   "options": [
+    "Air drag equals its weight",
+    "Gravity becomes zero",
+    "Air drag becomes zero",
+    "Its mass decreases"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "At terminal velocity net force is zero, so velocity becomes constant."
   }
  ]
 };
