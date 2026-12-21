@@ -12,7 +12,8 @@ rules_version = '2';
 // admin_messages + admin_message_limits (active pack, 1/day),
 // app_settings/payment_mode (Admin Payment/Free Mode toggle,
 // 2026-12-21; free mode also opens Message Admin to members),
-// entitlements.activeUntil timestamp. Dibin must publish these
+// entitlements.activeUntil timestamp; daily_free_quiz/{uid}
+// (Free Tier 1 quiz/day, 2026-12-21). Dibin must publish these
 // rules after that merge; until then new registrations/free-test
 // records/messages are denied by the old rules).
 // Publish by copying this whole file into Firebase console ->
@@ -55,6 +56,16 @@ service cloud.firestore {
 
     function isOwnDoc(uid) {
       return signedIn() && request.auth.uid == uid;
+    }
+
+    // Today's date in India (IST = UTC+5:30) as YYYY-MM-DD, from
+    // server time — a member cannot fake the free-tier day.
+    function istToday() {
+      let t = request.time + duration.value(5, 'h')
+              + duration.value(30, 'm');
+      return string(t.year()) + '-'
+        + (t.month() < 10 ? '0' : '') + string(t.month()) + '-'
+        + (t.day() < 10 ? '0' : '') + string(t.day());
     }
 
     function shortString(value) {
@@ -362,6 +373,27 @@ service cloud.firestore {
         && request.resource.data.uid == uid
         && request.resource.data.lastAt == request.time
         && resource.data.lastAt < request.time - duration.value(20, 'h');
+      allow delete: if isAdmin();
+    }
+
+    // ---------- daily_free_quiz (Free Tier; doc ID = member uid) ----------
+    // { uid, date (IST YYYY-MM-DD), count, updatedAt }. One free
+    // quiz per day: create/update only with count == 1 and date ==
+    // today (IST, server time), so a second quiz the same day —
+    // or a faked device date — is denied. Next day the date
+    // changes and the write is allowed again. Premium/school
+    // users never write here. Admin may read/delete (support).
+    match /daily_free_quiz/{uid} {
+      allow get: if isOwnDoc(uid) || isAdmin();
+      allow list: if isAdmin();
+      allow create, update: if isOwnDoc(uid)
+        && request.resource.data.keys().hasOnly(
+             ['uid', 'date', 'count', 'updatedAt'])
+        && request.resource.data.uid == uid
+        && request.resource.data.date == istToday()
+        && request.resource.data.count == 1
+        && request.resource.data.updatedAt == request.time
+        && (resource == null || resource.data.date != istToday());
       allow delete: if isAdmin();
     }
 
