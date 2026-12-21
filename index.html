@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://dpmathworld.in/images/dp-logo.svg" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:image" content="https://dpmathworld.in/images/dp-logo.svg" />
-  <link rel="stylesheet" href="style.css?v=20261221-sscreasoning4" />
+  <link rel="stylesheet" href="style.css?v=20261221-portaltrack" />
   <style>
     :root {
       --india-saffron: #FF9933;
@@ -1306,7 +1306,7 @@
     if(b&&(b.classList.contains('focus-mode')||b.classList.contains('quiz-clean-mode')))return false;
     return true;
   };</script>
-  <link rel="stylesheet" href="polish.css?v=20261221-sscreasoning4" />
+  <link rel="stylesheet" href="polish.css?v=20261221-portaltrack" />
 </head>
 <body class="legends-visible">
 
@@ -1374,7 +1374,7 @@
   <!-- Navigation Header -->
   <header class="portal-header">
     <div class="brand-wrapper" style="cursor: pointer;" onclick="lpShowView('home')">
-      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261221-sscreasoning4" alt="DP MATH WORLD logo" width="46" height="46" /></div>
+      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261221-portaltrack" alt="DP MATH WORLD logo" width="46" height="46" /></div>
       <div class="portal-brand">
         <h1 id="headerPortalName">DP_MATH_QUIZ</h1>
         <p id="headerTagline">Maths Made Easy</p>
@@ -1445,7 +1445,7 @@
 
     <section class="lp-section lp-card sb-card" id="foundationMaths">
       <div class="sb-wrap">
-        <img class="sb-img" src="images/strong-base-maths.svg?v=20261221-sscreasoning4" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
+        <img class="sb-img" src="images/strong-base-maths.svg?v=20261221-portaltrack" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
         <div class="sb-copy">
           <span class="sb-badge">LKG – CLASS 8</span>
           <h3 class="sb-title">STRONG BASE <span>MATHS</span></h3>
@@ -2398,7 +2398,7 @@
     <div class="footer-layout">
       
       <div class="teacher-profile-dock">
-        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261221-sscreasoning4" alt="DP MATH WORLD logo" width="64" height="46" /></div>
+        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261221-portaltrack" alt="DP MATH WORLD logo" width="64" height="46" /></div>
         <div class="dock-info">
           <div class="dock-name" id="dockTeacherName"></div>
           <div class="dock-subline">
@@ -2441,12 +2441,12 @@
   </footer>
 
   <!-- Existing Configuration & Question Banks -->
-  <script src="config.js?v=20261221-sscreasoning4"></script>
-  <script src="questions.js?v=20261221-sscreasoning4"></script>
-  <script src="class5-questions.js?v=20261221-sscreasoning4"></script>
-  <script src="class6-questions.js?v=20261221-sscreasoning4"></script>
-  <script src="ssc-questions.js?v=20261221-sscreasoning4"></script>
-  <script src="ssc-reasoning-questions.js?v=20261221-sscreasoning4"></script>
+  <script src="config.js?v=20261221-portaltrack"></script>
+  <script src="questions.js?v=20261221-portaltrack"></script>
+  <script src="class5-questions.js?v=20261221-portaltrack"></script>
+  <script src="class6-questions.js?v=20261221-portaltrack"></script>
+  <script src="ssc-questions.js?v=20261221-portaltrack"></script>
+  <script src="ssc-reasoning-questions.js?v=20261221-portaltrack"></script>
 
   <!-- Firebase SDK Module (Firestore + Google Auth + Unique Mobile Lock) -->
   <script type="module">
@@ -4479,6 +4479,38 @@
     function isPackActiveForMember(packId) {
       return memberPackStatus(packId) === "active";
     }
+    // Portal track filter (Dibin's decision, 2026-12-21): after Member
+    // Login a member sees ONLY their registered class/exam track, plus
+    // any other pack they have actually bought (active or expired
+    // entitlement, so a paid pack is never hidden and can be renewed).
+    function memberRegisteredTrack() {
+      if (!activeStudent || activeStudent.studentType !== "EXTERNAL") return "";
+      if (activeStudent.track && TRACK_LABELS[activeStudent.track]) return activeStudent.track;
+      const legacy = "class" + Number(activeStudent.grade);
+      return TRACK_LABELS[legacy] ? legacy : "";
+    }
+    function memberVisiblePacks() {
+      const visible = new Set();
+      const track = memberRegisteredTrack();
+      if (track) visible.add(track);
+      PACK_CATALOG.forEach(p => {
+        const status = memberPackStatus(p.id);
+        if (status === "active" || status === "expired") visible.add(p.id);
+      });
+      return visible;
+    }
+    function packWaitlistWaLink(packId) {
+      const msg = "Namaste, I want to join the DP MATH WORLD " + trackLabel(packId, 0) +
+        " waitlist for the pack at Rs 99/month at launch.";
+      return "https://wa.me/919747955576?text=" + encodeURIComponent(msg);
+    }
+    function memberOwnPackWaLink() {
+      const track = memberRegisteredTrack();
+      if (track === "banking" || track === "upsc" || track === "kerala-psc") {
+        return packWaitlistWaLink(track);
+      }
+      return packWaLink(track || "class7", false);
+    }
     function chapterPackId(chapter, grade) {
       if (chapter && chapter.packId) return chapter.packId;
       if (chapter && chapter.ctet) return "ctet";
@@ -4694,6 +4726,7 @@
           if (card && card.style.display !== "none" && activeStudent) renderChaptersList();
         });
       }
+      const visiblePacks = isMember ? memberVisiblePacks() : null;
       if (isMember) {
         const banner = document.createElement("div");
         const activePacks = PACK_CATALOG.filter(p => memberPackStatus(p.id) === "active");
@@ -4705,28 +4738,35 @@
         } else if (activePacks.length) {
           banner.innerHTML = "✅ <strong>Your active pack(s):</strong> " + activePacks.map(p =>
             p.label + " (till " + formatPackExpiry(memberEntitlement.packs[p.id]) + ")").join(", ") +
-            (expiredPacks.length ? "<br>⏰ Expired: " + expiredPacks.map(p => p.label).join(", ") + " — renew at ₹99/month on WhatsApp." : "");
+            (expiredPacks.length ? "<br>⏰ Expired: " + expiredPacks.map(p => p.label + " (" + packPrice(p.id) + ")").join(", ") + " — renew on WhatsApp." : "");
         } else {
-          banner.innerHTML = "🔒 <strong>No active pack yet.</strong> Packs are ₹99/month — tap a locked pack's WhatsApp button to activate. Free sample tests stay free." +
-            (expiredPacks.length ? "<br>⏰ Expired: " + expiredPacks.map(p => p.label).join(", ") + " — renew at ₹99/month." : "") +
+          const ownTrack = memberRegisteredTrack();
+          const ownComingSoon = ownTrack === "banking" || ownTrack === "upsc" || ownTrack === "kerala-psc";
+          banner.innerHTML = "🔒 <strong>No active pack yet.</strong> " +
+            (ownComingSoon
+              ? "Your " + trackLabel(ownTrack, 0) + " pack is coming soon (₹99/month at launch) — join the waitlist below. Free sample tests stay free."
+              : ownTrack
+                ? "Your " + trackLabel(ownTrack, 0) + " pack is " + packPrice(ownTrack) + " — tap its WhatsApp button below to activate. Free sample tests stay free."
+                : "Tap your pack's WhatsApp button below to activate. Free sample tests stay free.") +
+            (expiredPacks.length ? "<br>⏰ Expired: " + expiredPacks.map(p => p.label + " (" + packPrice(p.id) + ")").join(", ") + " — renew on WhatsApp." : "") +
             (memberEntitlementError ? "<br>Pack access could not be verified just now; locked packs will open once access is confirmed." : "");
         }
         container.appendChild(banner);
       }
       const schoolControlsApply = isSchoolPinStudent();
       let groups = [];
-      if (isMember && typeof GRADE_7_CHAPTERS !== "undefined") {
+      if (isMember) {
         groups = [
           { title: "🌼 Class 5 — Maths Mela", grade: 5, chapters: (typeof GRADE_5_CHAPTERS !== "undefined" ? GRADE_5_CHAPTERS : []) },
           { title: "🌿 Class 6 — Ganita Prakash", grade: 6, chapters: (typeof GRADE_6_CHAPTERS !== "undefined" ? GRADE_6_CHAPTERS : []) },
-          { title: "📘 Class 7 — Ganita Prakash Part 1", grade: 7, chapters: GRADE_7_CHAPTERS },
+          { title: "📘 Class 7 — Ganita Prakash Part 1", grade: 7, chapters: (typeof GRADE_7_CHAPTERS !== "undefined" ? GRADE_7_CHAPTERS : []) },
           { title: "📗 Class 7 — Ganita Prakash Part 2", grade: 7, chapters: (typeof GRADE_7_PART2_CHAPTERS !== "undefined" ? GRADE_7_PART2_CHAPTERS : []) },
           { title: "📙 Class 8 — Ganita Prakash Part 1", grade: 8, chapters: (typeof GRADE_8_CHAPTERS !== "undefined" ? GRADE_8_CHAPTERS : []) },
           { title: "📗 Class 8 — Ganita Prakash Part 2", grade: 8, chapters: (typeof GRADE_8_PART2_CHAPTERS !== "undefined" ? GRADE_8_PART2_CHAPTERS : []) },
           { title: "📙 Class 9 — Ganita Manjari Part 1", grade: 9, chapters: (typeof GRADE_9_CHAPTERS !== "undefined" ? GRADE_9_CHAPTERS : []) },
           { title: "📗 Class 9 — Ganita Manjari Part 2", grade: 9, chapters: (typeof GRADE_9_PART2_CHAPTERS !== "undefined" ? GRADE_9_PART2_CHAPTERS : []) },
           { title: "🎓 Class 10 — Board Special (200/chapter)", grade: 10, chapters: (typeof GRADE_10_CHAPTERS !== "undefined" ? GRADE_10_CHAPTERS.concat([{ id: "BOARD_MOCK", part: 1, board: true, boardMock: true, name: "🏆 Full-Syllabus Board Mock (40 Qs, Mixed Chapters)", active: true, totalInBank: 2800, testCount: 40, revision: "Mixed chapters in CBSE unit proportion. Timed like the board Section A + case-based practice." }]) : []) }
-        ];
+        ].filter(group => visiblePacks.has("class" + group.grade));
       } else if (activeStudent && String(activeStudent.grade) === "5" && typeof GRADE_5_CHAPTERS !== "undefined") {
         groups = [{ title: "🌼 Maths Mela — All 15 Chapters", grade: 5, chapters: GRADE_5_CHAPTERS }];
       } else if (activeStudent && String(activeStudent.grade) === "6" && typeof GRADE_6_CHAPTERS !== "undefined") {
@@ -4803,8 +4843,8 @@
         });
       });
 
-      // SSC (members only): Quantitative Aptitude topic banks. School PIN students never see this.
-      if (activeStudent && activeStudent.studentType === "EXTERNAL") {
+      // SSC: only for SSC-track members (or members who bought the SSC pack).
+      if (isMember && visiblePacks.has("ssc")) {
         const sscHeading = document.createElement("div");
         sscHeading.textContent = "🏆 SSC — Quantitative Aptitude";
         sscHeading.style.cssText = "font-weight:800; color:#0a194e; font-size:1.05rem; margin:1.1rem 0 0.7rem;";
@@ -4838,8 +4878,8 @@
       }
 
 
-      // SSC Reasoning (members only): same SSC pack gates Analogy, Series, Coding-Decoding, Blood Relations, Direction Sense, Classification, Syllogism, Ranking.
-      if (activeStudent && activeStudent.studentType === "EXTERNAL") {
+      // SSC Reasoning: same SSC pack/track gate as Quant above.
+      if (isMember && visiblePacks.has("ssc")) {
         const rsHeading = document.createElement("div");
         rsHeading.textContent = "🧠 SSC — Reasoning (8 topics live, 2 topics coming soon)";
         rsHeading.style.cssText = "font-weight:800; color:#0a194e; font-size:1.05rem; margin:1.1rem 0 0.7rem;";
@@ -4873,9 +4913,9 @@
       }
 
 
-      // RRB (members only): Mathematics topics mapped onto the shared
-      // SSC Quant banks (no duplicated question data). School PIN never sees this.
-      if (activeStudent && activeStudent.studentType === "EXTERNAL") {
+      // RRB: Mathematics topics mapped onto the shared SSC Quant banks
+      // (no duplicated question data). Only RRB track / RRB pack members.
+      if (isMember && visiblePacks.has("rrb")) {
         const rrbHeading = document.createElement("div");
         rrbHeading.textContent = "🚆 RRB / Railways — Mathematics";
         rrbHeading.style.cssText = "font-weight:800; color:#0a194e; font-size:1.05rem; margin:1.1rem 0 0.7rem;";
@@ -4908,8 +4948,8 @@
         });
       }
 
-      // CTET (members only): Paper II Mathematics bank. School PIN students never see this.
-      if (activeStudent && activeStudent.studentType === "EXTERNAL") {
+      // CTET: Paper II banks. Only CTET track / CTET pack members.
+      if (isMember && visiblePacks.has("ctet")) {
         const heading = document.createElement("div");
         heading.textContent = "🎓 CTET — Paper II (Classes 6–8)";
         heading.style.cssText = "font-weight:800; color:#0a194e; font-size:1.05rem; margin:1.1rem 0 0.7rem;";
@@ -4944,6 +4984,69 @@
         sstCard.innerHTML = `<div><div style="font-weight: 700; color: #0a194e; font-size: 1rem;">CTET Paper II — Social Studies (English + हिन्दी)</div><div style="font-size: 0.8rem; color: #64748b; margin-top: 0.2rem;">${ctetLocked ? (ctetExpired ? 'Pack expired — renew ₹99/month to continue' : '🔒 Pack ₹99/month — WhatsApp to activate') : '20 Randomized Questions (from 583 MCQ Bank • Easy / Moderate / Difficult • English / Hindi)'}</div>${ctetWa}</div><div>${ctetBadge}</div>`;
         if (!ctetLocked) sstCard.onclick = function() { openBriefing({ id: "CTET_P2_SST", name: "CTET Paper II — Social Studies", active: true, totalInBank: 583, testCount: 20, ctet: true, ctetBank: "sst", bilingual: true, packId: "ctet" }); };
         container.appendChild(sstCard);
+      }
+
+      // Strong Base Maths: foundation-track members, or any member who
+      // bought the bundle, get a card into the existing #foundation view
+      // (its own free-preview / ₹299-per-year gating is unchanged).
+      if (isMember && visiblePacks.has("foundation")) {
+        const sbHeading = document.createElement("div");
+        sbHeading.textContent = "🌱 Strong Base Maths (LKG–Class 8)";
+        sbHeading.style.cssText = "font-weight:800; color:#0a194e; font-size:1.05rem; margin:1.1rem 0 0.7rem;";
+        container.appendChild(sbHeading);
+        const sbStatus = memberPackStatus("foundation");
+        const sbLocked = sbStatus !== "active";
+        const sbExpired = sbStatus === "expired";
+        const sbCard = document.createElement("div");
+        sbCard.className = "chapter-card active-chapter";
+        sbCard.style.cssText = "display:flex; justify-content:space-between; align-items:center; padding:1rem 1.2rem; border-radius:10px; margin-bottom:0.75rem; border:1.5px solid #fdba74; background:#fff7ed; cursor:pointer;";
+        sbCard.innerHTML = `
+          <div>
+            <div style="font-weight: 700; color: #0a194e; font-size: 1rem;">Strong Base Maths — Addition, Subtraction, Multiplication, Division &amp; Integers</div>
+            <div style="font-size: 0.8rem; color: #64748b; margin-top: 0.2rem;">${sbLocked ? (sbExpired ? 'Bundle expired — renew ₹299/year to continue. Free Level 1 preview stays free.' : 'Free Level 1 preview • Full bundle ₹299/year — WhatsApp to activate') : 'Strong base. Easy maths. Tap to practise.'}</div>
+            ${sbLocked ? '<a href="' + packWaLink("foundation", sbExpired) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="display:inline-block; margin-top:0.45rem; background:#16a34a; color:#fff; font-weight:700; font-size:0.8rem; padding:0.4rem 0.85rem; border-radius:999px; text-decoration:none;">' + (sbExpired ? 'Renew on WhatsApp — ₹299/year' : 'Activate on WhatsApp — ₹299/year') + '</a>' : ''}
+          </div>
+          <div><span style="font-size: 0.75rem; font-weight: 700; padding: 0.35rem 0.8rem; border-radius: 999px; white-space: nowrap; ${sbLocked ? 'background:#fee2e2; color:#b91c1c; border:1px solid #fecaca;' : 'background:#dcfce7; color:#138808; border:1px solid #86efac;'}">${sbExpired ? 'Expired — Renew ₹299/year' : sbLocked ? '▶ Free Preview' : 'Available ➔'}</span></div>`;
+        sbCard.onclick = function() {
+          if (typeof lpShowView === "function") lpShowView("foundation");
+          else location.hash = "foundation";
+        };
+        container.appendChild(sbCard);
+      }
+
+      // Tracks with no question bank yet: one honest Coming Soon card,
+      // only for members registered on (or entitled to) that track.
+      if (isMember) {
+        ["banking", "upsc", "kerala-psc"].forEach(function (packId) {
+          if (!visiblePacks.has(packId)) return;
+          const csHeading = document.createElement("div");
+          csHeading.textContent = "🏆 " + trackLabel(packId, 0);
+          csHeading.style.cssText = "font-weight:800; color:#0a194e; font-size:1.05rem; margin:1.1rem 0 0.7rem;";
+          container.appendChild(csHeading);
+          const csCard = document.createElement("div");
+          csCard.className = "chapter-card disabled-chapter";
+          csCard.style.cssText = "display:flex; justify-content:space-between; align-items:center; padding:1rem 1.2rem; border-radius:10px; margin-bottom:0.75rem; border:1.5px solid #e2e8f0; background:#f8fafc; cursor:not-allowed;";
+          csCard.innerHTML = `
+          <div>
+            <div style="font-weight: 700; color: #0a194e; font-size: 1rem;">${trackLabel(packId, 0)} — Question Bank</div>
+            <div style="font-size: 0.8rem; color: #64748b; margin-top: 0.2rem;">Question bank under preparation. Pack ₹99/month at launch — join the waitlist and we will inform you on WhatsApp.</div>
+            <a href="${packWaitlistWaLink(packId)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="display:inline-block; margin-top:0.45rem; background:#16a34a; color:#fff; font-weight:700; font-size:0.8rem; padding:0.4rem 0.85rem; border-radius:999px; text-decoration:none;">Join Waitlist — Pack ₹99/month</a>
+          </div>
+          <div><span style="font-size: 0.75rem; font-weight: 700; padding: 0.35rem 0.8rem; border-radius: 999px; white-space: nowrap; background:#f1f5f9; color:#94a3b8; border:1px solid #e2e8f0;">Coming Soon</span></div>`;
+          container.appendChild(csCard);
+        });
+      }
+
+      // Fail safe: a member profile with no recognisable track and no
+      // bought pack sees a clear message, never every class/exam.
+      if (isMember && memberEntitlementLoaded && visiblePacks.size === 0) {
+        const helpCard = document.createElement("div");
+        helpCard.className = "chapter-card disabled-chapter";
+        helpCard.style.cssText = "padding:1rem 1.2rem; border-radius:10px; margin-bottom:0.75rem; border:1.5px solid #fed7aa; background:#fff7ed;";
+        helpCard.innerHTML = '<div style="font-weight:700; color:#0a194e;">We could not find your class/exam on this account.</div>' +
+          '<div style="font-size:0.85rem; color:#64748b; margin-top:0.25rem;">Please message us on WhatsApp so we can fix your profile.</div>' +
+          '<a href="https://wa.me/919747955576?text=' + encodeURIComponent("Namaste, my DP MATH WORLD account does not show my class/exam. Please help fix my profile.") + '" target="_blank" rel="noopener" style="display:inline-block; margin-top:0.55rem; background:#16a34a; color:#fff; font-weight:700; font-size:0.8rem; padding:0.4rem 0.85rem; border-radius:999px; text-decoration:none;">Message on WhatsApp</a>';
+        container.appendChild(helpCard);
       }
     }
 
@@ -5555,7 +5658,7 @@
         inner += "<br>⏰ Expired: " + expired.map(p => profileEsc(p.label)).join(", ") +
           ' — <a href="' + packWaLink(expired[0].id, true) + '" target="_blank" rel="noopener" style="font-weight:700; color:#15803d;">Renew on WhatsApp</a>';
       } else if (memberEntitlementLoaded && !active.length) {
-        inner += ' <a href="' + packWaLink("class7", false) + '" target="_blank" rel="noopener" style="font-weight:700; color:#15803d;">Activate a pack on WhatsApp</a>';
+        inner += ' <a href="' + memberOwnPackWaLink() + '" target="_blank" rel="noopener" style="font-weight:700; color:#15803d;">Activate your pack on WhatsApp</a>';
       }
       return `<div style="background:#fff7ed; border:1.5px solid #fed7aa; border-radius:12px; padding:1rem 1.25rem; margin-top:0.85rem;">
         <div style="font-weight:800; color:var(--india-navy); margin-bottom:0.4rem;">💳 My Packs</div>
@@ -7668,7 +7771,7 @@ if (typeof module !== "undefined" && module.exports) {
     // guard inside makes double-calls harmless.
     if (typeof restorePersistentSession === "function") restorePersistentSession();
   </script>
-  <script src="polish.js?v=20261221-sscreasoning4" defer></script>
-  <script src="pwa-register.js?v=20261221-sscreasoning4" defer></script>
+  <script src="polish.js?v=20261221-portaltrack" defer></script>
+  <script src="pwa-register.js?v=20261221-portaltrack" defer></script>
 </body>
 </html>
