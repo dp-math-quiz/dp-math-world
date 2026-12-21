@@ -1,5 +1,6 @@
-/* DP MATH WORLD SSC Quantitative Aptitude bank — Batch 1+2 (2026-12-21)
- * Percentage, Ratio, Profit-Loss & Discount, Time & Work — 100 each (400 total).
+/* DP MATH WORLD SSC Quantitative Aptitude bank — Batch 1+2+3 (2026-12-21)
+ * Percentage, Ratio, Profit-Loss & Discount, Time & Work, Average/Mixture,
+ * Time-Speed-Distance — 100 each (600 total).
  * Each topic: 30 Easy + 40 Moderate + 30 Difficult. Original questions,
  * answers recomputed programmatically at generation time. */
 const SSC_TOPICS = {
@@ -5209,6 +5210,2610 @@ const SSC_TOPICS = {
   "difficulty": "difficult",
   "explanation": "Hour 1 (A alone) fills 1/8; hour 2 (A + B) fills 1/8 + 1/12; together 1/3 is filled in 2 hours. The remaining 2/3 at the combined rate 1/8 + 1/12 + 1/24 = 1/4 per hour takes 2 2/3 hours, so total time = 4 2/3 hours. Shortcut: account for each phase separately — the rate changes every hour.",
   "topic": "Time & Work"
+ }
+],
+ "average": [
+ {
+  "question": "What is the average of 12, 16, 20, 24, 28?",
+  "options": [
+   "20",
+   "18",
+   "22",
+   "24"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Shortcut: the numbers are in AP, so the average is the middle term, 20.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "What is the average of 18, 22, 26, 30, 34?",
+  "options": [
+   "24",
+   "26",
+   "28",
+   "30"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Shortcut: the numbers are in AP, so the average is the middle term, 26.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "What is the average of 24, 28, 32, 36, 40?",
+  "options": [
+   "30",
+   "34",
+   "32",
+   "36"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Shortcut: the numbers are in AP, so the average is the middle term, 32.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "What is the average of 30, 34, 38, 42, 46?",
+  "options": [
+   "36",
+   "40",
+   "42",
+   "38"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Shortcut: the numbers are in AP, so the average is the middle term, 38.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "What is the average of 36, 40, 44, 48, 52?",
+  "options": [
+   "44",
+   "42",
+   "46",
+   "48"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Shortcut: the numbers are in AP, so the average is the middle term, 44.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A student scored 54, 58, 64, 68, 66 marks in five subjects. What is the average mark per subject?",
+  "options": [
+   "60",
+   "62",
+   "64",
+   "66"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Shortcut: total = 310; average = 310/5 = 62.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A student scored 60, 64, 70, 74, 72 marks in five subjects. What is the average mark per subject?",
+  "options": [
+   "66",
+   "70",
+   "68",
+   "72"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Shortcut: total = 340; average = 340/5 = 68.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A student scored 66, 70, 76, 80, 78 marks in five subjects. What is the average mark per subject?",
+  "options": [
+   "72",
+   "76",
+   "78",
+   "74"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Shortcut: total = 370; average = 370/5 = 74.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A student scored 72, 76, 82, 86, 84 marks in five subjects. What is the average mark per subject?",
+  "options": [
+   "80",
+   "78",
+   "82",
+   "84"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Shortcut: total = 400; average = 400/5 = 80.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A student scored 78, 82, 88, 92, 90 marks in five subjects. What is the average mark per subject?",
+  "options": [
+   "84",
+   "86",
+   "88",
+   "90"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Shortcut: total = 430; average = 430/5 = 86.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "The average age of 4 persons is 20 years. A fifth person aged 30 years joins them. What is the new average age (in years)?",
+  "options": [
+   "20",
+   "21",
+   "22",
+   "24"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Shortcut: new total = 4x20 + 30 = 110; divide by 5 to get 22.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "The average age of 4 persons is 24 years. A fifth person aged 34 years joins them. What is the new average age (in years)?",
+  "options": [
+   "24",
+   "25",
+   "28",
+   "26"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Shortcut: new total = 4x24 + 34 = 130; divide by 5 to get 26.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "The average age of 4 persons is 28 years. A fifth person aged 38 years joins them. What is the new average age (in years)?",
+  "options": [
+   "30",
+   "28",
+   "29",
+   "32"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Shortcut: new total = 4x28 + 38 = 150; divide by 5 to get 30.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "The average age of 4 persons is 32 years. A fifth person aged 42 years joins them. What is the new average age (in years)?",
+  "options": [
+   "32",
+   "34",
+   "33",
+   "36"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Shortcut: new total = 4x32 + 42 = 170; divide by 5 to get 34.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "The average age of 4 persons is 36 years. A fifth person aged 46 years joins them. What is the new average age (in years)?",
+  "options": [
+   "36",
+   "37",
+   "38",
+   "40"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Shortcut: new total = 4x36 + 46 = 190; divide by 5 to get 38.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "The average of 10 numbers was calculated as 42. Later it was found that one number, 65, had been wrongly taken as 56. What is the correct average?",
+  "options": [
+   "41.1",
+   "42.45",
+   "43.8",
+   "42.9"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Shortcut: correction per number = (65 - 56)/10 = 0.9, so correct average = 42 + 0.9 = 42.9.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "The average of 10 numbers was calculated as 48. Later it was found that one number, 65, had been wrongly taken as 56. What is the correct average?",
+  "options": [
+   "48.9",
+   "47.1",
+   "48.45",
+   "49.8"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Shortcut: correction per number = (65 - 56)/10 = 0.9, so correct average = 48 + 0.9 = 48.9.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "The average of 10 numbers was calculated as 54. Later it was found that one number, 65, had been wrongly taken as 56. What is the correct average?",
+  "options": [
+   "53.1",
+   "54.9",
+   "54.45",
+   "55.8"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Shortcut: correction per number = (65 - 56)/10 = 0.9, so correct average = 54 + 0.9 = 54.9.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "The average of 10 numbers was calculated as 60. Later it was found that one number, 65, had been wrongly taken as 56. What is the correct average?",
+  "options": [
+   "59.1",
+   "60.45",
+   "60.9",
+   "61.8"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Shortcut: correction per number = (65 - 56)/10 = 0.9, so correct average = 60 + 0.9 = 60.9.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "The average of 10 numbers was calculated as 66. Later it was found that one number, 65, had been wrongly taken as 56. What is the correct average?",
+  "options": [
+   "65.1",
+   "66.45",
+   "67.8",
+   "66.9"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Shortcut: correction per number = (65 - 56)/10 = 0.9, so correct average = 66 + 0.9 = 66.9.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A class has two sections with 10 and 15 students whose average marks are 60 and 80 respectively. What is the average mark of the whole class?",
+  "options": [
+   "72",
+   "70",
+   "74",
+   "73"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Shortcut: weighted average = (10x60 + 15x80)/(10+15) = 72; do not simply average 60 and 80.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A class has two sections with 20 and 20 students whose average marks are 50 and 70 respectively. What is the average mark of the whole class?",
+  "options": [
+   "58",
+   "60",
+   "62",
+   "61"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Shortcut: weighted average = (20x50 + 20x70)/(20+20) = 60; do not simply average 50 and 70.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A class has two sections with 15 and 10 students whose average marks are 72 and 52 respectively. What is the average mark of the whole class?",
+  "options": [
+   "62",
+   "66",
+   "64",
+   "65"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Shortcut: weighted average = (15x72 + 10x52)/(15+10) = 64; do not simply average 72 and 52.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A class has two sections with 12 and 18 students whose average marks are 65 and 85 respectively. What is the average mark of the whole class?",
+  "options": [
+   "75",
+   "79",
+   "78",
+   "77"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Shortcut: weighted average = (12x65 + 18x85)/(12+18) = 77; do not simply average 65 and 85.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A class has two sections with 25 and 15 students whose average marks are 48 and 68 respectively. What is the average mark of the whole class?",
+  "options": [
+   "55.5",
+   "58",
+   "53.5",
+   "57.5"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Shortcut: weighted average = (25x48 + 15x68)/(25+15) = 55.5; do not simply average 48 and 68.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "Two varieties of rice costing Rs. 30 per kg and Rs. 50 per kg are mixed in the ratio 3 : 2. What is the cost price of 1 kg of the mixture (in Rs.)?",
+  "options": [
+   "40",
+   "38",
+   "36",
+   "39"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Shortcut: mixture price = (3x30 + 2x50)/(3+2) = Rs. 38.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "Two varieties of rice costing Rs. 40 per kg and Rs. 60 per kg are mixed in the ratio 1 : 1. What is the cost price of 1 kg of the mixture (in Rs.)?",
+  "options": [
+   "48",
+   "52",
+   "50",
+   "51"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Shortcut: mixture price = (1x40 + 1x60)/(1+1) = Rs. 50.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "Two varieties of rice costing Rs. 28 per kg and Rs. 44 per kg are mixed in the ratio 3 : 1. What is the cost price of 1 kg of the mixture (in Rs.)?",
+  "options": [
+   "36",
+   "30",
+   "34",
+   "32"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Shortcut: mixture price = (3x28 + 1x44)/(3+1) = Rs. 32.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "Two varieties of rice costing Rs. 36 per kg and Rs. 54 per kg are mixed in the ratio 2 : 1. What is the cost price of 1 kg of the mixture (in Rs.)?",
+  "options": [
+   "42",
+   "45",
+   "40",
+   "44"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Shortcut: mixture price = (2x36 + 1x54)/(2+1) = Rs. 42.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "Two varieties of rice costing Rs. 45 per kg and Rs. 65 per kg are mixed in the ratio 3 : 2. What is the cost price of 1 kg of the mixture (in Rs.)?",
+  "options": [
+   "55",
+   "53",
+   "51",
+   "54"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Shortcut: mixture price = (3x45 + 2x65)/(3+2) = Rs. 53.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "The average age of 8 persons increases by 2 years when one of them, aged 35 years, is replaced by a new person. What is the age (in years) of the new person?",
+  "options": [
+   "37",
+   "43",
+   "51",
+   "59"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: total age rises by 8x2 = 16 years, so the new person's age = 35 + 16 = 51 years.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "The average age of 8 persons increases by 1 year when one of them, aged 40 years, is replaced by a new person. What is the age (in years) of the new person?",
+  "options": [
+   "41",
+   "40",
+   "56",
+   "48"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: total age rises by 8x1 = 8 years, so the new person's age = 40 + 8 = 48 years.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "The average age of 8 persons increases by 3 years when one of them, aged 45 years, is replaced by a new person. What is the age (in years) of the new person?",
+  "options": [
+   "69",
+   "48",
+   "61",
+   "77"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: total age rises by 8x3 = 24 years, so the new person's age = 45 + 24 = 69 years.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "The average age of 8 persons increases by 2 years when one of them, aged 50 years, is replaced by a new person. What is the age (in years) of the new person?",
+  "options": [
+   "52",
+   "66",
+   "58",
+   "74"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: total age rises by 8x2 = 16 years, so the new person's age = 50 + 16 = 66 years.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "The average age of 8 persons increases by 1 year when one of them, aged 55 years, is replaced by a new person. What is the age (in years) of the new person?",
+  "options": [
+   "56",
+   "55",
+   "63",
+   "71"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: total age rises by 8x1 = 8 years, so the new person's age = 55 + 8 = 63 years.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A batsman's average score in 12 innings is 40 runs. How many runs must he score in the next innings to raise his average by 2 runs?",
+  "options": [
+   "42",
+   "64",
+   "68",
+   "66"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: he must cover the old average 40 plus 2 extra for all 13 innings: 40 + 2x13 = 66 runs.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A batsman's average score in 12 innings is 45 runs. How many runs must he score in the next innings to raise his average by 2 runs?",
+  "options": [
+   "71",
+   "47",
+   "69",
+   "73"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: he must cover the old average 45 plus 2 extra for all 13 innings: 45 + 2x13 = 71 runs.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A batsman's average score in 12 innings is 50 runs. How many runs must he score in the next innings to raise his average by 2 runs?",
+  "options": [
+   "52",
+   "76",
+   "74",
+   "78"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: he must cover the old average 50 plus 2 extra for all 13 innings: 50 + 2x13 = 76 runs.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A batsman's average score in 12 innings is 55 runs. How many runs must he score in the next innings to raise his average by 2 runs?",
+  "options": [
+   "57",
+   "79",
+   "81",
+   "83"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: he must cover the old average 55 plus 2 extra for all 13 innings: 55 + 2x13 = 81 runs.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A batsman's average score in 12 innings is 60 runs. How many runs must he score in the next innings to raise his average by 2 runs?",
+  "options": [
+   "62",
+   "84",
+   "88",
+   "86"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: he must cover the old average 60 plus 2 extra for all 13 innings: 60 + 2x13 = 86 runs.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "The average of 20 numbers was found to be 56. It was later noticed that 80 was wrongly recorded as 40 and 50 was wrongly recorded as 70. What is the correct average?",
+  "options": [
+   "57",
+   "56",
+   "55",
+   "58"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: net correction to the total = (80-40) + (50-70) = 20; per number 20/20 = 1, so correct average = 57.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "The average of 25 numbers was found to be 62. It was later noticed that 110 was wrongly recorded as 40 and 50 was wrongly recorded as 70. What is the correct average?",
+  "options": [
+   "62",
+   "64",
+   "60",
+   "66"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: net correction to the total = (110-40) + (50-70) = 50; per number 50/25 = 2, so correct average = 64.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "The average of 20 numbers was found to be 48. It was later noticed that 40 was wrongly recorded as 40 and 50 was wrongly recorded as 70. What is the correct average?",
+  "options": [
+   "48",
+   "49",
+   "47",
+   "46"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: net correction to the total = (40-40) + (50-70) = -20; per number -20/20 = -1, so correct average = 47.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "The average of 25 numbers was found to be 54. It was later noticed that 85 was wrongly recorded as 40 and 50 was wrongly recorded as 70. What is the correct average?",
+  "options": [
+   "54",
+   "53",
+   "56",
+   "55"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: net correction to the total = (85-40) + (50-70) = 25; per number 25/25 = 1, so correct average = 55.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "The average of 20 numbers was found to be 66. It was later noticed that 20 was wrongly recorded as 40 and 50 was wrongly recorded as 70. What is the correct average?",
+  "options": [
+   "64",
+   "66",
+   "68",
+   "62"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: net correction to the total = (20-40) + (50-70) = -40; per number -40/20 = -2, so correct average = 64.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A vessel contains 40 litres of milk and 10 litres of water. How many litres of water must be added so that milk and water are in the ratio 2 : 1?",
+  "options": [
+   "20",
+   "10",
+   "5",
+   "15"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: milk stays 40 L, so water must become 40x1/2 = 20 L; add 20 - 10 = 10 L.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A vessel contains 45 litres of milk and 15 litres of water. How many litres of water must be added so that milk and water are in the ratio 3 : 2?",
+  "options": [
+   "30",
+   "7.5",
+   "15",
+   "20"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: milk stays 45 L, so water must become 45x2/3 = 30 L; add 30 - 15 = 15 L.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A vessel contains 60 litres of milk and 20 litres of water. How many litres of water must be added so that milk and water are in the ratio 5 : 3?",
+  "options": [
+   "36",
+   "8",
+   "21",
+   "16"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: milk stays 60 L, so water must become 60x3/5 = 36 L; add 36 - 20 = 16 L.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A vessel contains 36 litres of milk and 18 litres of water. How many litres of water must be added so that milk and water are in the ratio 4 : 3?",
+  "options": [
+   "9",
+   "27",
+   "4.5",
+   "14"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: milk stays 36 L, so water must become 36x3/4 = 27 L; add 27 - 18 = 9 L.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A vessel contains 50 litres of milk and 20 litres of water. How many litres of water must be added so that milk and water are in the ratio 5 : 4?",
+  "options": [
+   "40",
+   "20",
+   "10",
+   "25"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: milk stays 50 L, so water must become 50x4/5 = 40 L; add 40 - 20 = 20 L.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "In what ratio must sugar costing Rs. 30 per kg be mixed with sugar costing Rs. 50 per kg so that the mixture costs Rs. 42 per kg?",
+  "options": [
+   "3 : 2",
+   "1 : 1",
+   "2 : 3",
+   "1 : 2"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: by alligation, cheaper : dearer = (50-42) : (42-30) = 2 : 3.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "In what ratio must sugar costing Rs. 28 per kg be mixed with sugar costing Rs. 46 per kg so that the mixture costs Rs. 34 per kg?",
+  "options": [
+   "1 : 2",
+   "3 : 1",
+   "1 : 1",
+   "2 : 1"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: by alligation, cheaper : dearer = (46-34) : (34-28) = 2 : 1.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "In what ratio must sugar costing Rs. 36 per kg be mixed with sugar costing Rs. 60 per kg so that the mixture costs Rs. 45 per kg?",
+  "options": [
+   "5 : 3",
+   "3 : 5",
+   "2 : 1",
+   "5 : 4"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: by alligation, cheaper : dearer = (60-45) : (45-36) = 5 : 3.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "In what ratio must sugar costing Rs. 45 per kg be mixed with sugar costing Rs. 72 per kg so that the mixture costs Rs. 54 per kg?",
+  "options": [
+   "1 : 2",
+   "2 : 1",
+   "3 : 1",
+   "1 : 1"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: by alligation, cheaper : dearer = (72-54) : (54-45) = 2 : 1.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "In what ratio must sugar costing Rs. 32 per kg be mixed with sugar costing Rs. 56 per kg so that the mixture costs Rs. 47 per kg?",
+  "options": [
+   "5 : 3",
+   "4 : 5",
+   "3 : 5",
+   "1 : 2"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: by alligation, cheaper : dearer = (56-47) : (47-32) = 3 : 5.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "10 kg of an alloy containing gold and silver in the ratio 3 : 2 is melted with 20 kg of another alloy containing gold and silver in the ratio 1 : 4. How many kg of gold does the resulting alloy contain?",
+  "options": [
+   "20",
+   "15",
+   "12",
+   "10"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: gold = 10x3/5 + 20x1/5 = 10 kg.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "15 kg of an alloy containing gold and silver in the ratio 4 : 1 is melted with 10 kg of another alloy containing gold and silver in the ratio 2 : 3. How many kg of gold does the resulting alloy contain?",
+  "options": [
+   "16",
+   "9",
+   "12.5",
+   "18"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: gold = 15x4/5 + 10x2/5 = 16 kg.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "16 kg of an alloy containing gold and silver in the ratio 5 : 3 is melted with 16 kg of another alloy containing gold and silver in the ratio 3 : 5. How many kg of gold does the resulting alloy contain?",
+  "options": [
+   "18",
+   "16",
+   "17",
+   "19"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: gold = 16x5/8 + 16x3/8 = 16 kg.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "20 kg of an alloy containing gold and silver in the ratio 7 : 3 is melted with 10 kg of another alloy containing gold and silver in the ratio 3 : 7. How many kg of gold does the resulting alloy contain?",
+  "options": [
+   "13",
+   "15",
+   "17",
+   "19"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: gold = 20x7/10 + 10x3/10 = 17 kg.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "25 kg of an alloy containing gold and silver in the ratio 2 : 3 is melted with 15 kg of another alloy containing gold and silver in the ratio 4 : 1. How many kg of gold does the resulting alloy contain?",
+  "options": [
+   "18",
+   "20",
+   "24",
+   "22"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: gold = 25x2/5 + 15x4/5 = 22 kg.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A person's average monthly income is Rs. 40000. He spends 75% of it every month. What are his savings in one year (in Rs.)?",
+  "options": [
+   "120000",
+   "10000",
+   "108000",
+   "132000"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: monthly saving = 25% of 40000 = Rs. 10000; annual saving = 12 x 10000 = Rs. 120000.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A person's average monthly income is Rs. 50000. He spends 80% of it every month. What are his savings in one year (in Rs.)?",
+  "options": [
+   "10000",
+   "120000",
+   "108000",
+   "132000"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: monthly saving = 20% of 50000 = Rs. 10000; annual saving = 12 x 10000 = Rs. 120000.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A person's average monthly income is Rs. 60000. He spends 70% of it every month. What are his savings in one year (in Rs.)?",
+  "options": [
+   "18000",
+   "204000",
+   "216000",
+   "228000"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: monthly saving = 30% of 60000 = Rs. 18000; annual saving = 12 x 18000 = Rs. 216000.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A person's average monthly income is Rs. 45000. He spends 60% of it every month. What are his savings in one year (in Rs.)?",
+  "options": [
+   "18000",
+   "204000",
+   "228000",
+   "216000"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: monthly saving = 40% of 45000 = Rs. 18000; annual saving = 12 x 18000 = Rs. 216000.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A person's average monthly income is Rs. 55000. He spends 90% of it every month. What are his savings in one year (in Rs.)?",
+  "options": [
+   "66000",
+   "5500",
+   "54000",
+   "78000"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: monthly saving = 10% of 55000 = Rs. 5500; annual saving = 12 x 5500 = Rs. 66000.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A class of 60 students is divided into sections A and B with average marks 70 and 50 respectively. If the average mark of the whole class is 62, how many students are in section A?",
+  "options": [
+   "24",
+   "36",
+   "30",
+   "42"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: by alligation, A : B = (62-50) : (70-62), so A = 60 x 12/20 = 36 students.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A class of 50 students is divided into sections A and B with average marks 80 and 60 respectively. If the average mark of the whole class is 72, how many students are in section A?",
+  "options": [
+   "20",
+   "24",
+   "30",
+   "36"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: by alligation, A : B = (72-60) : (80-72), so A = 50 x 12/20 = 30 students.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A class of 80 students is divided into sections A and B with average marks 65 and 45 respectively. If the average mark of the whole class is 55, how many students are in section A?",
+  "options": [
+   "34",
+   "46",
+   "41",
+   "40"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: by alligation, A : B = (55-45) : (65-55), so A = 80 x 10/20 = 40 students.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A class of 90 students is divided into sections A and B with average marks 75 and 55 respectively. If the average mark of the whole class is 67, how many students are in section A?",
+  "options": [
+   "54",
+   "36",
+   "48",
+   "60"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: by alligation, A : B = (67-55) : (75-67), so A = 90 x 12/20 = 54 students.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A class of 70 students is divided into sections A and B with average marks 68 and 48 respectively. If the average mark of the whole class is 60, how many students are in section A?",
+  "options": [
+   "28",
+   "42",
+   "36",
+   "48"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: by alligation, A : B = (60-48) : (68-60), so A = 70 x 12/20 = 42 students.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A vessel contains 64 litres of pure milk. 16 litres are taken out and replaced with water. This process is repeated 2 times in all. How many litres of milk remain in the vessel?",
+  "options": [
+   "48",
+   "32",
+   "36",
+   "40"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: milk left = 64 x (1 - 16/64)^2 = 36 litres; each replacement removes the same fraction, not the same amount.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A vessel contains 81 litres of pure milk. 27 litres are taken out and replaced with water. This process is repeated 2 times in all. How many litres of milk remain in the vessel?",
+  "options": [
+   "54",
+   "27",
+   "40",
+   "36"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: milk left = 81 x (1 - 27/81)^2 = 36 litres; each replacement removes the same fraction, not the same amount.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A vessel contains 100 litres of pure milk. 20 litres are taken out and replaced with water. This process is repeated 3 times in all. How many litres of milk remain in the vessel?",
+  "options": [
+   "51.2",
+   "80",
+   "40",
+   "55.2"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: milk left = 100 x (1 - 20/100)^3 = 51.2 litres; each replacement removes the same fraction, not the same amount.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A vessel contains 125 litres of pure milk. 25 litres are taken out and replaced with water. This process is repeated 2 times in all. How many litres of milk remain in the vessel?",
+  "options": [
+   "100",
+   "80",
+   "75",
+   "84"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: milk left = 125 x (1 - 25/125)^2 = 80 litres; each replacement removes the same fraction, not the same amount.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A vessel contains 80 litres of pure milk. 20 litres are taken out and replaced with water. This process is repeated 3 times in all. How many litres of milk remain in the vessel?",
+  "options": [
+   "60",
+   "20",
+   "33.75",
+   "37.75"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: milk left = 80 x (1 - 20/80)^3 = 33.75 litres; each replacement removes the same fraction, not the same amount.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "50 litres of a mixture containing milk and water in the ratio 3 : 2 is mixed with 25 litres of another mixture containing milk and water in the ratio 4 : 1. What is the ratio of milk to water in the final mixture?",
+  "options": [
+   "7 : 3",
+   "3 : 2",
+   "1 : 2",
+   "2 : 1"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: milk = 50x3/5 + 25x4/5 = 50 L and water = 25 L, so milk : water = 2 : 1.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "40 litres of a mixture containing milk and water in the ratio 5 : 3 is mixed with 50 litres of another mixture containing milk and water in the ratio 3 : 2. What is the ratio of milk to water in the final mixture?",
+  "options": [
+   "11 : 7",
+   "8 : 5",
+   "5 : 3",
+   "7 : 11"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: milk = 40x5/8 + 50x3/5 = 55 L and water = 35 L, so milk : water = 11 : 7.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "30 litres of a mixture containing milk and water in the ratio 7 : 3 is mixed with 50 litres of another mixture containing milk and water in the ratio 2 : 3. What is the ratio of milk to water in the final mixture?",
+  "options": [
+   "3 : 2",
+   "41 : 39",
+   "7 : 3",
+   "39 : 41"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: milk = 30x7/10 + 50x2/5 = 41 L and water = 39 L, so milk : water = 41 : 39.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "70 litres of a mixture containing milk and water in the ratio 4 : 3 is mixed with 35 litres of another mixture containing milk and water in the ratio 5 : 2. What is the ratio of milk to water in the final mixture?",
+  "options": [
+   "9 : 5",
+   "4 : 3",
+   "13 : 8",
+   "8 : 13"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: milk = 70x4/7 + 35x5/7 = 65 L and water = 40 L, so milk : water = 13 : 8.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "65 litres of a mixture containing milk and water in the ratio 8 : 5 is mixed with 70 litres of another mixture containing milk and water in the ratio 3 : 4. What is the ratio of milk to water in the final mixture?",
+  "options": [
+   "11 : 9",
+   "8 : 5",
+   "13 : 14",
+   "14 : 13"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: milk = 65x8/13 + 70x3/7 = 70 L and water = 65 L, so milk : water = 14 : 13.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A trader mixes rice costing Rs. 30 per kg with rice costing Rs. 50 per kg and sells the mixture at Rs. 45.6 per kg, earning a profit of 20%. In what ratio did he mix the cheaper rice with the dearer rice?",
+  "options": [
+   "3 : 2",
+   "2 : 3",
+   "2 : 1",
+   "1 : 1"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: cost price of mixture = 45.6 x 100/120 = Rs. 38; by alligation, cheaper : dearer = (50-38) : (38-30) = 3 : 2.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A trader mixes rice costing Rs. 36 per kg with rice costing Rs. 60 per kg and sells the mixture at Rs. 56.25 per kg, earning a profit of 25%. In what ratio did he mix the cheaper rice with the dearer rice?",
+  "options": [
+   "3 : 5",
+   "5 : 3",
+   "2 : 1",
+   "5 : 4"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: cost price of mixture = 56.25 x 100/125 = Rs. 45; by alligation, cheaper : dearer = (60-45) : (45-36) = 5 : 3.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A trader mixes rice costing Rs. 28 per kg with rice costing Rs. 48 per kg and sells the mixture at Rs. 43.2 per kg, earning a profit of 20%. In what ratio did he mix the cheaper rice with the dearer rice?",
+  "options": [
+   "2 : 3",
+   "2 : 1",
+   "3 : 2",
+   "1 : 1"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: cost price of mixture = 43.2 x 100/120 = Rs. 36; by alligation, cheaper : dearer = (48-36) : (36-28) = 3 : 2.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A trader mixes rice costing Rs. 40 per kg with rice costing Rs. 70 per kg and sells the mixture at Rs. 72.5 per kg, earning a profit of 25%. In what ratio did he mix the cheaper rice with the dearer rice?",
+  "options": [
+   "3 : 2",
+   "1 : 1",
+   "1 : 2",
+   "2 : 3"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: cost price of mixture = 72.5 x 100/125 = Rs. 58; by alligation, cheaper : dearer = (70-58) : (58-40) = 2 : 3.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A trader mixes rice costing Rs. 32 per kg with rice costing Rs. 56 per kg and sells the mixture at Rs. 49.2 per kg, earning a profit of 20%. In what ratio did he mix the cheaper rice with the dearer rice?",
+  "options": [
+   "5 : 3",
+   "3 : 5",
+   "2 : 1",
+   "5 : 4"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: cost price of mixture = 49.2 x 100/120 = Rs. 41; by alligation, cheaper : dearer = (56-41) : (41-32) = 5 : 3.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "5 years ago, the average age of a family of 4 members was 24 years. A child was born during this period, and now the average age of the family (including the child) is 24 years. What is the present age of the child (in years)?",
+  "options": [
+   "6",
+   "4",
+   "2",
+   "9"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: present total = 5 x 24 = 120; the original 4 members now total 4x(24+5) = 116, so the child is 120 - 116 = 4 years old.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "6 years ago, the average age of a family of 5 members was 30 years. A child was born during this period, and now the average age of the family (including the child) is 30.5 years. What is the present age of the child (in years)?",
+  "options": [
+   "5",
+   "1",
+   "3",
+   "8"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: present total = 6 x 30.5 = 183; the original 5 members now total 5x(30+6) = 180, so the child is 183 - 180 = 3 years old.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "8 years ago, the average age of a family of 3 members was 32 years. A child was born during this period, and now the average age of the family (including the child) is 31 years. What is the present age of the child (in years)?",
+  "options": [
+   "6",
+   "2",
+   "9",
+   "4"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: present total = 4 x 31 = 124; the original 3 members now total 3x(32+8) = 120, so the child is 124 - 120 = 4 years old.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "10 years ago, the average age of a family of 4 members was 28 years. A child was born during this period, and now the average age of the family (including the child) is 31.6 years. What is the present age of the child (in years)?",
+  "options": [
+   "6",
+   "8",
+   "4",
+   "11"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: present total = 5 x 31.6 = 158; the original 4 members now total 4x(28+10) = 152, so the child is 158 - 152 = 6 years old.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "6 years ago, the average age of a family of 5 members was 28 years. A child was born during this period, and now the average age of the family (including the child) is 29 years. What is the present age of the child (in years)?",
+  "options": [
+   "6",
+   "4",
+   "2",
+   "9"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: present total = 6 x 29 = 174; the original 5 members now total 5x(28+6) = 170, so the child is 174 - 170 = 4 years old.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A person's monthly income rises by 20%, while his expenditure, which was 75% of his original income, rises by 10%. If his monthly savings increase by Rs. 6250, what was his original monthly income (in Rs.)?",
+  "options": [
+   "45000",
+   "55000",
+   "50000",
+   "60000"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: taking original income as 100 units, savings change from 25 to 37.5 units, an increase of 12.5 units = Rs. 6250, so original income = Rs. 50000.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A person's monthly income rises by 25%, while his expenditure, which was 80% of his original income, rises by 15%. If his monthly savings increase by Rs. 7800, what was his original monthly income (in Rs.)?",
+  "options": [
+   "55000",
+   "65000",
+   "70000",
+   "60000"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: taking original income as 100 units, savings change from 20 to 33 units, an increase of 13 units = Rs. 7800, so original income = Rs. 60000.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A person's monthly income rises by 15%, while his expenditure, which was 70% of his original income, rises by 5%. If his monthly savings increase by Rs. 4600, what was his original monthly income (in Rs.)?",
+  "options": [
+   "40000",
+   "35000",
+   "45000",
+   "50000"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: taking original income as 100 units, savings change from 30 to 41.5 units, an increase of 11.5 units = Rs. 4600, so original income = Rs. 40000.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A person's monthly income rises by 10%, while his expenditure, which was 60% of his original income, rises by 20%. If his monthly savings decrease by Rs. 1600, what was his original monthly income (in Rs.)?",
+  "options": [
+   "75000",
+   "80000",
+   "85000",
+   "90000"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: taking original income as 100 units, savings change from 40 to 38 units, a decrease of 2 units = Rs. 1600, so original income = Rs. 80000.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A person's monthly income rises by 20%, while his expenditure, which was 80% of his original income, rises by 5%. If his monthly savings increase by Rs. 7200, what was his original monthly income (in Rs.)?",
+  "options": [
+   "40000",
+   "50000",
+   "45000",
+   "55000"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: taking original income as 100 units, savings change from 20 to 36 units, an increase of 16 units = Rs. 7200, so original income = Rs. 45000.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A vessel contains 60 litres of a mixture of milk and water in the ratio 3 : 2. 20 litres of the mixture are taken out and the vessel is filled up with water. What is the ratio of milk to water in the vessel now?",
+  "options": [
+   "3 : 2",
+   "1 : 1",
+   "1 : 2",
+   "2 : 3"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: milk left = 36 x (1 - 20/60) = 24 L and water = 60 - 24 = 36 L, so milk : water = 2 : 3.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A vessel contains 80 litres of a mixture of milk and water in the ratio 5 : 3. 16 litres of the mixture are taken out and the vessel is filled up with water. What is the ratio of milk to water in the vessel now?",
+  "options": [
+   "1 : 1",
+   "5 : 3",
+   "5 : 4",
+   "2 : 1"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: milk left = 50 x (1 - 16/80) = 40 L and water = 80 - 40 = 40 L, so milk : water = 1 : 1.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A vessel contains 90 litres of a mixture of milk and water in the ratio 7 : 2. 18 litres of the mixture are taken out and the vessel is filled up with water. What is the ratio of milk to water in the vessel now?",
+  "options": [
+   "7 : 2",
+   "28 : 17",
+   "7 : 3",
+   "17 : 28"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: milk left = 70 x (1 - 18/90) = 56 L and water = 90 - 56 = 34 L, so milk : water = 28 : 17.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A vessel contains 100 litres of a mixture of milk and water in the ratio 4 : 1. 25 litres of the mixture are taken out and the vessel is filled up with water. What is the ratio of milk to water in the vessel now?",
+  "options": [
+   "4 : 1",
+   "2 : 1",
+   "3 : 2",
+   "2 : 3"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: milk left = 80 x (1 - 25/100) = 60 L and water = 100 - 60 = 40 L, so milk : water = 3 : 2.",
+  "topic": "Average, Mixture & Alligation"
+ },
+ {
+  "question": "A vessel contains 72 litres of a mixture of milk and water in the ratio 5 : 4. 18 litres of the mixture are taken out and the vessel is filled up with water. What is the ratio of milk to water in the vessel now?",
+  "options": [
+   "5 : 4",
+   "1 : 1",
+   "7 : 5",
+   "5 : 7"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: milk left = 40 x (1 - 18/72) = 30 L and water = 72 - 30 = 42 L, so milk : water = 5 : 7.",
+  "topic": "Average, Mixture & Alligation"
+ }
+],
+ "speed": [
+ {
+  "question": "A vehicle moves at 36 km/h. What is this speed in metres per second?",
+  "options": [
+   "12 m/s",
+   "11 m/s",
+   "10 m/s",
+   "9 m/s"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Shortcut: km/h to m/s means multiply by 5/18. 36 x 5/18 = 10 m/s.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A vehicle moves at 54 km/h. What is this speed in metres per second?",
+  "options": [
+   "19 m/s",
+   "15 m/s",
+   "17 m/s",
+   "13 m/s"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Shortcut: km/h to m/s means multiply by 5/18. 54 x 5/18 = 15 m/s.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A vehicle moves at 72 km/h. What is this speed in metres per second?",
+  "options": [
+   "18 m/s",
+   "24 m/s",
+   "22 m/s",
+   "20 m/s"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Shortcut: km/h to m/s means multiply by 5/18. 72 x 5/18 = 20 m/s.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A vehicle moves at 90 km/h. What is this speed in metres per second?",
+  "options": [
+   "29 m/s",
+   "25 m/s",
+   "27 m/s",
+   "23 m/s"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Shortcut: km/h to m/s means multiply by 5/18. 90 x 5/18 = 25 m/s.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A vehicle moves at 18 km/h. What is this speed in metres per second?",
+  "options": [
+   "4 m/s",
+   "5 m/s",
+   "6 m/s",
+   "7 m/s"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Shortcut: km/h to m/s means multiply by 5/18. 18 x 5/18 = 5 m/s.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A vehicle moves at 108 km/h. What is this speed in metres per second?",
+  "options": [
+   "27 m/s",
+   "36 m/s",
+   "30 m/s",
+   "33 m/s"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Shortcut: km/h to m/s means multiply by 5/18. 108 x 5/18 = 30 m/s.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A drone flies at 5 m/s. Express this speed in km/h.",
+  "options": [
+   "20 km/h",
+   "18 km/h",
+   "22 km/h",
+   "16 km/h"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Shortcut: m/s to km/h means multiply by 18/5. 5 x 18/5 = 18 km/h.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A drone flies at 15 m/s. Express this speed in km/h.",
+  "options": [
+   "49 km/h",
+   "64 km/h",
+   "54 km/h",
+   "59 km/h"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Shortcut: m/s to km/h means multiply by 18/5. 15 x 18/5 = 54 km/h.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A drone flies at 20 m/s. Express this speed in km/h.",
+  "options": [
+   "86 km/h",
+   "65 km/h",
+   "79 km/h",
+   "72 km/h"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Shortcut: m/s to km/h means multiply by 18/5. 20 x 18/5 = 72 km/h.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A drone flies at 25 m/s. Express this speed in km/h.",
+  "options": [
+   "81 km/h",
+   "108 km/h",
+   "90 km/h",
+   "99 km/h"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Shortcut: m/s to km/h means multiply by 18/5. 25 x 18/5 = 90 km/h.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A bus travels at a steady 40 km/h for 3 hours. How far does it go?",
+  "options": [
+   "108 km",
+   "120 km",
+   "144 km",
+   "132 km"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Shortcut: Distance = Speed x Time = 40 x 3 = 120 km.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A bus travels at a steady 60 km/h for 2 hours. How far does it go?",
+  "options": [
+   "132 km",
+   "108 km",
+   "120 km",
+   "144 km"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Shortcut: Distance = Speed x Time = 60 x 2 = 120 km.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A bus travels at a steady 45 km/h for 4 hours. How far does it go?",
+  "options": [
+   "162 km",
+   "216 km",
+   "198 km",
+   "180 km"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Shortcut: Distance = Speed x Time = 45 x 4 = 180 km.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A bus travels at a steady 80 km/h for 3 hours. How far does it go?",
+  "options": [
+   "240 km",
+   "216 km",
+   "288 km",
+   "264 km"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Shortcut: Distance = Speed x Time = 80 x 3 = 240 km.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A bus travels at a steady 50 km/h for 5 hours. How far does it go?",
+  "options": [
+   "250 km",
+   "275 km",
+   "300 km",
+   "225 km"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Shortcut: Distance = Speed x Time = 50 x 5 = 250 km.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "How many hours will a car moving at 40 km/h take to cover 120 km?",
+  "options": [
+   "2 hours",
+   "3 hours",
+   "5 hours",
+   "4 hours"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Shortcut: Time = Distance / Speed = 120/40 = 3 hours.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "How many hours will a car moving at 45 km/h take to cover 180 km?",
+  "options": [
+   "4 hours",
+   "5 hours",
+   "3 hours",
+   "6 hours"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Shortcut: Time = Distance / Speed = 180/45 = 4 hours.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "How many hours will a car moving at 40 km/h take to cover 200 km?",
+  "options": [
+   "5 hours",
+   "4 hours",
+   "6 hours",
+   "7 hours"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Shortcut: Time = Distance / Speed = 200/40 = 5 hours.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "How many hours will a car moving at 45 km/h take to cover 90 km?",
+  "options": [
+   "2 hours",
+   "1 hours",
+   "4 hours",
+   "3 hours"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Shortcut: Time = Distance / Speed = 90/45 = 2 hours.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "How many hours will a car moving at 40 km/h take to cover 240 km?",
+  "options": [
+   "8 hours",
+   "6 hours",
+   "7 hours",
+   "5 hours"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Shortcut: Time = Distance / Speed = 240/40 = 6 hours.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A train covers 150 km in 3 hours at a uniform speed. Find its speed.",
+  "options": [
+   "45 km/h",
+   "55 km/h",
+   "50 km/h",
+   "60 km/h"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Shortcut: Speed = Distance / Time = 150/3 = 50 km/h.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A train covers 240 km in 4 hours at a uniform speed. Find its speed.",
+  "options": [
+   "54 km/h",
+   "60 km/h",
+   "66 km/h",
+   "72 km/h"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Shortcut: Speed = Distance / Time = 240/4 = 60 km/h.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A train covers 180 km in 3 hours at a uniform speed. Find its speed.",
+  "options": [
+   "60 km/h",
+   "54 km/h",
+   "66 km/h",
+   "72 km/h"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Shortcut: Speed = Distance / Time = 180/3 = 60 km/h.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A train covers 200 km in 5 hours at a uniform speed. Find its speed.",
+  "options": [
+   "40 km/h",
+   "44 km/h",
+   "48 km/h",
+   "36 km/h"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Shortcut: Speed = Distance / Time = 200/5 = 40 km/h.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A train covers 270 km in 3 hours at a uniform speed. Find its speed.",
+  "options": [
+   "90 km/h",
+   "99 km/h",
+   "108 km/h",
+   "81 km/h"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Shortcut: Speed = Distance / Time = 270/3 = 90 km/h.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "Two cyclists ride towards each other at 40 km/h and 60 km/h. At what rate is the gap between them closing?",
+  "options": [
+   "110 km/h",
+   "100 km/h",
+   "90 km/h",
+   "120 km/h"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Shortcut: Opposite directions - add speeds. 40 + 60 = 100 km/h.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "Two cyclists ride towards each other at 50 km/h and 70 km/h. At what rate is the gap between them closing?",
+  "options": [
+   "132 km/h",
+   "144 km/h",
+   "108 km/h",
+   "120 km/h"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Shortcut: Opposite directions - add speeds. 50 + 70 = 120 km/h.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A car at 70 km/h chases a scooter at 40 km/h moving the same way. At what rate does the car gain on the scooter?",
+  "options": [
+   "27 km/h",
+   "36 km/h",
+   "30 km/h",
+   "33 km/h"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Shortcut: Same direction - subtract speeds. 70 - 40 = 30 km/h.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A boat rows at 12 km/h in still water and the stream flows at 3 km/h. What is its speed downstream?",
+  "options": [
+   "13 km/h",
+   "17 km/h",
+   "19 km/h",
+   "15 km/h"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Shortcut: Downstream speed = boat + stream = 12 + 3 = 15 km/h.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A boat rows at 15 km/h in still water and the stream flows at 5 km/h. What is its speed upstream?",
+  "options": [
+   "12 km/h",
+   "10 km/h",
+   "9 km/h",
+   "11 km/h"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Shortcut: Upstream speed = boat - stream = 15 - 5 = 10 km/h.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A man covers half of a journey at 40 km/h and the remaining half at 60 km/h. What is his average speed for the whole journey?",
+  "options": [
+   "48 km/h",
+   "53 km/h",
+   "43 km/h",
+   "58 km/h"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Equal distances - average = 2ab/(a+b) = 2x40x60/(40+60) = 48 km/h (never the plain mean of the speeds).",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A man covers half of a journey at 30 km/h and the remaining half at 60 km/h. What is his average speed for the whole journey?",
+  "options": [
+   "44 km/h",
+   "48 km/h",
+   "36 km/h",
+   "40 km/h"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Equal distances - average = 2ab/(a+b) = 2x30x60/(30+60) = 40 km/h (never the plain mean of the speeds).",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A man covers half of a journey at 20 km/h and the remaining half at 30 km/h. What is his average speed for the whole journey?",
+  "options": [
+   "28 km/h",
+   "26 km/h",
+   "22 km/h",
+   "24 km/h"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Equal distances - average = 2ab/(a+b) = 2x20x30/(20+30) = 24 km/h (never the plain mean of the speeds).",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A man covers half of a journey at 60 km/h and the remaining half at 90 km/h. What is his average speed for the whole journey?",
+  "options": [
+   "86 km/h",
+   "65 km/h",
+   "79 km/h",
+   "72 km/h"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Equal distances - average = 2ab/(a+b) = 2x60x90/(60+90) = 72 km/h (never the plain mean of the speeds).",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A man covers half of a journey at 36 km/h and the remaining half at 45 km/h. What is his average speed for the whole journey?",
+  "options": [
+   "48 km/h",
+   "36 km/h",
+   "40 km/h",
+   "44 km/h"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Equal distances - average = 2ab/(a+b) = 2x36x45/(36+45) = 40 km/h (never the plain mean of the speeds).",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A delivery van covers 100 km in 2 hours and then 150 km in 3 hours. Find its average speed over the entire trip.",
+  "options": [
+   "50 km/h",
+   "60 km/h",
+   "45 km/h",
+   "55 km/h"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Average speed = total distance / total time = (100+150)/(2+3) = 50 km/h.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A delivery van covers 120 km in 3 hours and then 80 km in 2 hours. Find its average speed over the entire trip.",
+  "options": [
+   "48 km/h",
+   "44 km/h",
+   "40 km/h",
+   "36 km/h"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Average speed = total distance / total time = (120+80)/(3+2) = 40 km/h.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A delivery van covers 180 km in 3 hours and then 120 km in 2 hours. Find its average speed over the entire trip.",
+  "options": [
+   "60 km/h",
+   "54 km/h",
+   "66 km/h",
+   "72 km/h"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Average speed = total distance / total time = (180+120)/(3+2) = 60 km/h.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A delivery van covers 90 km in 2 hours and then 110 km in 2 hours. Find its average speed over the entire trip.",
+  "options": [
+   "55 km/h",
+   "50 km/h",
+   "45 km/h",
+   "60 km/h"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Average speed = total distance / total time = (90+110)/(2+2) = 50 km/h.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A train 180 m long runs at 54 km/h. How long does it take to pass a signal pole?",
+  "options": [
+   "12 seconds",
+   "13 seconds",
+   "14 seconds",
+   "11 seconds"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Passing a pole means covering its own length. Speed = 54 x 5/18 = 15 m/s, so time = 180/15 = 12 seconds.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A train 240 m long runs at 72 km/h. How long does it take to pass a signal pole?",
+  "options": [
+   "12 seconds",
+   "13 seconds",
+   "11 seconds",
+   "14 seconds"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Passing a pole means covering its own length. Speed = 72 x 5/18 = 20 m/s, so time = 240/20 = 12 seconds.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A train 150 m long runs at 36 km/h. How long does it take to pass a signal pole?",
+  "options": [
+   "17 seconds",
+   "13 seconds",
+   "19 seconds",
+   "15 seconds"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Passing a pole means covering its own length. Speed = 36 x 5/18 = 10 m/s, so time = 150/10 = 15 seconds.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A train 200 m long runs at 72 km/h. How long does it take to pass a signal pole?",
+  "options": [
+   "9 seconds",
+   "12 seconds",
+   "11 seconds",
+   "10 seconds"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Passing a pole means covering its own length. Speed = 72 x 5/18 = 20 m/s, so time = 200/20 = 10 seconds.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A train 300 m long runs at 90 km/h. How long does it take to pass a signal pole?",
+  "options": [
+   "12 seconds",
+   "13 seconds",
+   "14 seconds",
+   "11 seconds"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Passing a pole means covering its own length. Speed = 90 x 5/18 = 25 m/s, so time = 300/25 = 12 seconds.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A train 180 m long travelling at 54 km/h crosses a platform 270 m long. How many seconds does the crossing take?",
+  "options": [
+   "27 seconds",
+   "33 seconds",
+   "30 seconds",
+   "36 seconds"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Distance = train + platform = 180+270 = 450 m; speed = 15 m/s, so time = 450/15 = 30 seconds.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A train 200 m long travelling at 72 km/h crosses a platform 300 m long. How many seconds does the crossing take?",
+  "options": [
+   "29 seconds",
+   "23 seconds",
+   "25 seconds",
+   "27 seconds"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Distance = train + platform = 200+300 = 500 m; speed = 20 m/s, so time = 500/20 = 25 seconds.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A train 150 m long travelling at 90 km/h crosses a platform 350 m long. How many seconds does the crossing take?",
+  "options": [
+   "22 seconds",
+   "20 seconds",
+   "18 seconds",
+   "24 seconds"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Distance = train + platform = 150+350 = 500 m; speed = 25 m/s, so time = 500/25 = 20 seconds.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A train 240 m long travelling at 72 km/h crosses a platform 360 m long. How many seconds does the crossing take?",
+  "options": [
+   "30 seconds",
+   "33 seconds",
+   "36 seconds",
+   "27 seconds"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Distance = train + platform = 240+360 = 600 m; speed = 20 m/s, so time = 600/20 = 30 seconds.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A train 160 m long travelling at 36 km/h crosses a platform 240 m long. How many seconds does the crossing take?",
+  "options": [
+   "44 seconds",
+   "36 seconds",
+   "48 seconds",
+   "40 seconds"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Distance = train + platform = 160+240 = 400 m; speed = 10 m/s, so time = 400/10 = 40 seconds.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A boat goes downstream at 15 km/h and upstream at 9 km/h. Find the speed of the boat in still water.",
+  "options": [
+   "14 km/h",
+   "11 km/h",
+   "12 km/h",
+   "13 km/h"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Boat = (down+up)/2 and stream = (down-up)/2. Here it is (15+9)/2 = 12 km/h.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A boat goes downstream at 20 km/h and upstream at 12 km/h. Find the speed of the boat in still water.",
+  "options": [
+   "20 km/h",
+   "18 km/h",
+   "14 km/h",
+   "16 km/h"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Boat = (down+up)/2 and stream = (down-up)/2. Here it is (20+12)/2 = 16 km/h.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A boat goes downstream at 18 km/h and upstream at 10 km/h. Find the speed of the stream.",
+  "options": [
+   "3 km/h",
+   "5 km/h",
+   "4 km/h",
+   "6 km/h"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Boat = (down+up)/2 and stream = (down-up)/2. Here it is (18-10)/2 = 4 km/h.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A boat goes downstream at 26 km/h and upstream at 14 km/h. Find the speed of the stream.",
+  "options": [
+   "8 km/h",
+   "7 km/h",
+   "6 km/h",
+   "5 km/h"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Boat = (down+up)/2 and stream = (down-up)/2. Here it is (26-14)/2 = 6 km/h.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A boat whose still-water speed is 12 km/h travels 60 km downstream with a stream of 3 km/h. How many hours does it take?",
+  "options": [
+   "6 hours",
+   "3 hours",
+   "5 hours",
+   "4 hours"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Effective speed = 12 + 3 = 15 km/h; time = 60/15 = 4 hours.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A boat whose still-water speed is 15 km/h travels 60 km upstream against a stream of 5 km/h. How many hours does it take?",
+  "options": [
+   "6 hours",
+   "5 hours",
+   "8 hours",
+   "7 hours"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Effective speed = 15 - 5 = 10 km/h; time = 60/10 = 6 hours.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A boat whose still-water speed is 18 km/h travels 80 km downstream with a stream of 2 km/h. How many hours does it take?",
+  "options": [
+   "5 hours",
+   "6 hours",
+   "4 hours",
+   "3 hours"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Effective speed = 18 + 2 = 20 km/h; time = 80/20 = 4 hours.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A boat whose still-water speed is 20 km/h travels 90 km upstream against a stream of 5 km/h. How many hours does it take?",
+  "options": [
+   "8 hours",
+   "7 hours",
+   "6 hours",
+   "5 hours"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Effective speed = 20 - 5 = 15 km/h; time = 90/15 = 6 hours.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "Two towns are 300 km apart. Cars leave them towards each other at 40 km/h and 60 km/h. After how many hours do they meet?",
+  "options": [
+   "3 hours",
+   "5 hours",
+   "2 hours",
+   "4 hours"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Closing speed = 40+60 = 100 km/h; meeting time = 300/100 = 3 hours.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "Two towns are 240 km apart. Cars leave them towards each other at 50 km/h and 30 km/h. After how many hours do they meet?",
+  "options": [
+   "4 hours",
+   "5 hours",
+   "3 hours",
+   "2 hours"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Closing speed = 50+30 = 80 km/h; meeting time = 240/80 = 3 hours.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "Two towns are 400 km apart. Cars leave them towards each other at 70 km/h and 30 km/h. After how many hours do they meet?",
+  "options": [
+   "6 hours",
+   "3 hours",
+   "4 hours",
+   "5 hours"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Closing speed = 70+30 = 100 km/h; meeting time = 400/100 = 4 hours.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "Two towns are 180 km apart. Cars leave them towards each other at 40 km/h and 50 km/h. After how many hours do they meet?",
+  "options": [
+   "2 hours",
+   "3 hours",
+   "1 hours",
+   "4 hours"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Closing speed = 40+50 = 90 km/h; meeting time = 180/90 = 2 hours.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A truck is 60 km ahead of a car. The truck moves at 40 km/h and the car at 70 km/h in the same direction. In how many hours will the car catch up?",
+  "options": [
+   "3 hours",
+   "2 hours",
+   "1 hours",
+   "4 hours"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Gain rate = 70-40 = 30 km/h; time = 60/30 = 2 hours.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A truck is 90 km ahead of a car. The truck moves at 50 km/h and the car at 80 km/h in the same direction. In how many hours will the car catch up?",
+  "options": [
+   "4 hours",
+   "5 hours",
+   "3 hours",
+   "2 hours"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Gain rate = 80-50 = 30 km/h; time = 90/30 = 3 hours.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A truck is 40 km ahead of a car. The truck moves at 40 km/h and the car at 60 km/h in the same direction. In how many hours will the car catch up?",
+  "options": [
+   "1 hours",
+   "4 hours",
+   "3 hours",
+   "2 hours"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Gain rate = 60-40 = 20 km/h; time = 40/20 = 2 hours.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "By raising his speed from 40 km/h to 50 km/h, a driver saves 1 hour on a trip. What is the length of the trip?",
+  "options": [
+   "180 km",
+   "240 km",
+   "200 km",
+   "220 km"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Distance = saved time / (1/40 - 1/50) = 1/(0.005) = 200 km.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "By raising his speed from 30 km/h to 40 km/h, a driver saves 1 hour on a trip. What is the length of the trip?",
+  "options": [
+   "108 km",
+   "144 km",
+   "132 km",
+   "120 km"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Distance = saved time / (1/30 - 1/40) = 1/(1/120) = 120 km.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "By raising his speed from 60 km/h to 80 km/h, a driver saves 1 hour on a trip. What is the length of the trip?",
+  "options": [
+   "216 km",
+   "264 km",
+   "288 km",
+   "240 km"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Distance = saved time / (1/60 - 1/80) = 1/(1/240) = 240 km.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "Excluding stoppages a bus averages 60 km/h, but including stoppages it averages 45 km/h. For how many minutes does it stop per hour?",
+  "options": [
+   "19 minutes",
+   "13 minutes",
+   "17 minutes",
+   "15 minutes"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Stoppage per hour = (speed lost / running speed) x 60 = (60-45)/60 x 60 = 15 minutes.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "Excluding stoppages a bus averages 72 km/h, but including stoppages it averages 54 km/h. For how many minutes does it stop per hour?",
+  "options": [
+   "13 minutes",
+   "17 minutes",
+   "15 minutes",
+   "19 minutes"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Stoppage per hour = (speed lost / running speed) x 60 = (72-54)/72 x 60 = 15 minutes.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "Excluding stoppages a bus averages 50 km/h, but including stoppages it averages 45 km/h. For how many minutes does it stop per hour?",
+  "options": [
+   "6 minutes",
+   "7 minutes",
+   "8 minutes",
+   "5 minutes"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Stoppage per hour = (speed lost / running speed) x 60 = (50-45)/50 x 60 = 6 minutes.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "Two trains 180 m and 270 m long run in opposite directions at 54 km/h and 36 km/h. How long do they take to cross each other completely?",
+  "options": [
+   "18 seconds",
+   "16 seconds",
+   "22 seconds",
+   "20 seconds"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Distance = 180+270 = 450 m; relative speed = (54+36) x 5/18 = 25 m/s; time = 450/25 = 18 seconds.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "Two trains 240 m and 360 m long run in opposite directions at 72 km/h and 36 km/h. How long do they take to cross each other completely?",
+  "options": [
+   "22 seconds",
+   "24 seconds",
+   "18 seconds",
+   "20 seconds"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Distance = 240+360 = 600 m; relative speed = (72+36) x 5/18 = 30 m/s; time = 600/30 = 20 seconds.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "Two trains 200 m and 400 m long run in opposite directions at 90 km/h and 54 km/h. How long do they take to cross each other completely?",
+  "options": [
+   "17 seconds",
+   "15 seconds",
+   "13 seconds",
+   "19 seconds"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Distance = 200+400 = 600 m; relative speed = (90+54) x 5/18 = 40 m/s; time = 600/40 = 15 seconds.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "Two trains 150 m and 250 m long run in opposite directions at 54 km/h and 18 km/h. How long do they take to cross each other completely?",
+  "options": [
+   "18 seconds",
+   "20 seconds",
+   "24 seconds",
+   "22 seconds"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Distance = 150+250 = 400 m; relative speed = (54+18) x 5/18 = 20 m/s; time = 400/20 = 20 seconds.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A train 180 m long running at 72 km/h overtakes another train 270 m long running at 36 km/h in the same direction. How many seconds does the overtaking take?",
+  "options": [
+   "49 seconds",
+   "45 seconds",
+   "53 seconds",
+   "41 seconds"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Distance = 180+270 = 450 m; relative speed = (72-36) x 5/18 = 10 m/s; time = 450/10 = 45 seconds.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A train 200 m long running at 90 km/h overtakes another train 300 m long running at 54 km/h in the same direction. How many seconds does the overtaking take?",
+  "options": [
+   "55 seconds",
+   "50 seconds",
+   "60 seconds",
+   "45 seconds"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Distance = 200+300 = 500 m; relative speed = (90-54) x 5/18 = 10 m/s; time = 500/10 = 50 seconds.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A train 160 m long running at 72 km/h overtakes another train 240 m long running at 54 km/h in the same direction. How many seconds does the overtaking take?",
+  "options": [
+   "96 seconds",
+   "80 seconds",
+   "88 seconds",
+   "72 seconds"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Distance = 160+240 = 400 m; relative speed = (72-54) x 5/18 = 5 m/s; time = 400/5 = 80 seconds.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "Travelling to his office at 40 km/h, a man is 10 minutes late, but at 60 km/h he reaches 10 minutes early. How far is his office?",
+  "options": [
+   "44 km",
+   "48 km",
+   "36 km",
+   "40 km"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Distance = (product of speeds x total time gap in hours) / speed difference = 40x60 x 20/60 / (60-40) = 40 km.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "Travelling to his office at 30 km/h, a man is 15 minutes late, but at 40 km/h he reaches 15 minutes early. How far is his office?",
+  "options": [
+   "60 km",
+   "54 km",
+   "72 km",
+   "66 km"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Distance = (product of speeds x total time gap in hours) / speed difference = 30x40 x 30/60 / (40-30) = 60 km.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "Travelling to his office at 50 km/h, a man is 12 minutes late, but at 60 km/h he reaches 18 minutes early. How far is his office?",
+  "options": [
+   "135 km",
+   "150 km",
+   "180 km",
+   "165 km"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Distance = (product of speeds x total time gap in hours) / speed difference = 50x60 x 30/60 / (60-50) = 150 km.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "Travelling to his office at 36 km/h, a man is 10 minutes late, but at 45 km/h he reaches 20 minutes early. How far is his office?",
+  "options": [
+   "90 km",
+   "108 km",
+   "99 km",
+   "81 km"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Distance = (product of speeds x total time gap in hours) / speed difference = 36x45 x 30/60 / (45-36) = 90 km.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "In a 400 m race, A runs at 8 m/s and B at 7 m/s. By how many metres does A beat B?",
+  "options": [
+   "60 m",
+   "50 m",
+   "45 m",
+   "55 m"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: When A finishes, B has covered 400 x 7/8 = 350 m, so the margin is 400 - 350 = 50 m.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "In a 600 m race, A runs at 12 m/s and B at 10 m/s. By how many metres does A beat B?",
+  "options": [
+   "90 m",
+   "110 m",
+   "120 m",
+   "100 m"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: When A finishes, B has covered 600 x 10/12 = 500 m, so the margin is 600 - 500 = 100 m.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "In a 900 m race, A runs at 9 m/s and B at 8 m/s. By how many metres does A beat B?",
+  "options": [
+   "100 m",
+   "90 m",
+   "120 m",
+   "110 m"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: When A finishes, B has covered 900 x 8/9 = 800 m, so the margin is 900 - 800 = 100 m.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "In a 1000 m race, A runs at 8 m/s and B at 6 m/s. By how many metres does A beat B?",
+  "options": [
+   "225 m",
+   "250 m",
+   "275 m",
+   "300 m"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: When A finishes, B has covered 1000 x 6/8 = 750 m, so the margin is 1000 - 750 = 250 m.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "Two runners start together on a circular track 600 m round, running in opposite directions at 5 m/s and 7 m/s. After how many seconds do they first meet?",
+  "options": [
+   "50 seconds",
+   "45 seconds",
+   "55 seconds",
+   "60 seconds"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Together they must cover one lap; closing speed = 5+7 = 12 m/s, so time = 600/12 = 50 seconds.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "Two runners start together on a circular track 800 m round, running in opposite directions at 6 m/s and 10 m/s. After how many seconds do they first meet?",
+  "options": [
+   "60 seconds",
+   "55 seconds",
+   "50 seconds",
+   "45 seconds"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Together they must cover one lap; closing speed = 6+10 = 16 m/s, so time = 800/16 = 50 seconds.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "Two runners start together on a circular track 1200 m round, running in opposite directions at 7 m/s and 5 m/s. After how many seconds do they first meet?",
+  "options": [
+   "90 seconds",
+   "120 seconds",
+   "110 seconds",
+   "100 seconds"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Together they must cover one lap; closing speed = 7+5 = 12 m/s, so time = 1200/12 = 100 seconds.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "On a circular track 600 m round, two cyclists ride the same way at 8 m/s and 5 m/s, starting together. After how many seconds does the faster first lap the slower?",
+  "options": [
+   "220 seconds",
+   "180 seconds",
+   "240 seconds",
+   "200 seconds"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Lapping needs one full lap gained; gain rate = 8-5 = 3 m/s, so time = 600/3 = 200 seconds.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "On a circular track 800 m round, two cyclists ride the same way at 10 m/s and 6 m/s, starting together. After how many seconds does the faster first lap the slower?",
+  "options": [
+   "240 seconds",
+   "200 seconds",
+   "180 seconds",
+   "220 seconds"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Lapping needs one full lap gained; gain rate = 10-6 = 4 m/s, so time = 800/4 = 200 seconds.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "On a circular track 720 m round, two cyclists ride the same way at 10 m/s and 6 m/s, starting together. After how many seconds does the faster first lap the slower?",
+  "options": [
+   "198 seconds",
+   "216 seconds",
+   "180 seconds",
+   "162 seconds"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Lapping needs one full lap gained; gain rate = 10-6 = 4 m/s, so time = 720/4 = 180 seconds.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A boat with still-water speed 15 km/h goes 60 km downstream and returns the same way, the stream flowing at 5 km/h. What is the total time for the round trip?",
+  "options": [
+   "11 hours",
+   "9 hours",
+   "10 hours",
+   "8 hours"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Add the two legs separately: downstream 60/(15+5) = 3 h and upstream 60/(15-5) = 6 h, total 9 hours.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A boat with still-water speed 18 km/h goes 80 km downstream and returns the same way, the stream flowing at 2 km/h. What is the total time for the round trip?",
+  "options": [
+   "11 hours",
+   "9 hours",
+   "8 hours",
+   "10 hours"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Add the two legs separately: downstream 80/(18+2) = 4 h and upstream 80/(18-2) = 5 h, total 9 hours.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A boat with still-water speed 15 km/h goes 72 km downstream and returns the same way, the stream flowing at 3 km/h. What is the total time for the round trip?",
+  "options": [
+   "10 hours",
+   "11 hours",
+   "12 hours",
+   "9 hours"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Add the two legs separately: downstream 72/(15+3) = 4 h and upstream 72/(15-3) = 6 h, total 10 hours.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A traveller covers 1/3 of a journey at 30 km/h and the rest at 60 km/h. What is the average speed for the whole journey?",
+  "options": [
+   "49 km/h",
+   "53 km/h",
+   "41 km/h",
+   "45 km/h"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Take total distance as 1 unit; time = 1/3/30 + 2/3/60, so average = 1 / that time = 45 km/h.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A traveller covers 0.5 of a journey at 40 km/h and the rest at 60 km/h. What is the average speed for the whole journey?",
+  "options": [
+   "43 km/h",
+   "58 km/h",
+   "53 km/h",
+   "48 km/h"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Take total distance as 1 unit; time = 0.5/40 + 0.5/60, so average = 1 / that time = 48 km/h.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "A traveller covers 0.5 of a journey at 24 km/h and the rest at 40 km/h. What is the average speed for the whole journey?",
+  "options": [
+   "36 km/h",
+   "27 km/h",
+   "30 km/h",
+   "33 km/h"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Take total distance as 1 unit; time = 0.5/24 + 0.5/40, so average = 1 / that time = 30 km/h.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "If a train increases its speed by 25%, it reaches its destination 1 hour(s) earlier than usual. What is its usual travelling time?",
+  "options": [
+   "6 hours",
+   "4 hours",
+   "7 hours",
+   "5 hours"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: New time = usual / 1.25, so the saving is usual x 0.2 = 1 hour(s), giving usual time = 5 hours.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "If a train increases its speed by 20%, it reaches its destination 1 hour(s) earlier than usual. What is its usual travelling time?",
+  "options": [
+   "8 hours",
+   "7 hours",
+   "6 hours",
+   "5 hours"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: New time = usual / 1.2, so the saving is usual x 1/6 = 1 hour(s), giving usual time = 6 hours.",
+  "topic": "Time, Speed & Distance"
+ },
+ {
+  "question": "If a train increases its speed by 50%, it reaches its destination 2 hour(s) earlier than usual. What is its usual travelling time?",
+  "options": [
+   "5 hours",
+   "6 hours",
+   "7 hours",
+   "8 hours"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: New time = usual / 1.5, so the saving is usual x 1/3 = 2 hour(s), giving usual time = 6 hours.",
+  "topic": "Time, Speed & Distance"
  }
 ]
 };
