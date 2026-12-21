@@ -7,7 +7,7 @@
 <meta property="og:title" content="DP MATH WORLD" />
 <meta property="og:site_name" content="DP MATH WORLD" />
 <meta property="og:description" content="Interactive Mathematics Quiz & Learning Portal" />
-  <meta name="description" content="DP MATH WORLD — Maths practice for Classes 5–10 and competitive exams. Chapter-wise tests, instant scores, explanations and weak-area reports. Try a free test, no PIN needed. Every pack is just Rs 99/month." />
+  <meta name="description" id="metaDescription" content="DP MATH WORLD — Maths practice for Classes 5–10 and competitive exams. Chapter-wise tests, instant scores, explanations and weak-area reports. Try a free test, no PIN needed. Every pack is just Rs 99/month." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dp-math-quiz.github.io/dp-math-world/" />
   <link rel="icon" type="image/svg+xml" sizes="any" href="icon.svg?v=bold2" />
@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://dpmathworld.in/images/dp-logo.svg" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:image" content="https://dpmathworld.in/images/dp-logo.svg" />
-  <link rel="stylesheet" href="style.css?v=20261221-portaltrack" />
+  <link rel="stylesheet" href="style.css?v=20261221-paymentmode" />
   <style>
     :root {
       --india-saffron: #FF9933;
@@ -1306,7 +1306,7 @@
     if(b&&(b.classList.contains('focus-mode')||b.classList.contains('quiz-clean-mode')))return false;
     return true;
   };</script>
-  <link rel="stylesheet" href="polish.css?v=20261221-portaltrack" />
+  <link rel="stylesheet" href="polish.css?v=20261221-paymentmode" />
 </head>
 <body class="legends-visible">
 
@@ -1374,7 +1374,7 @@
   <!-- Navigation Header -->
   <header class="portal-header">
     <div class="brand-wrapper" style="cursor: pointer;" onclick="lpShowView('home')">
-      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261221-portaltrack" alt="DP MATH WORLD logo" width="46" height="46" /></div>
+      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261221-paymentmode" alt="DP MATH WORLD logo" width="46" height="46" /></div>
       <div class="portal-brand">
         <h1 id="headerPortalName">DP_MATH_QUIZ</h1>
         <p id="headerTagline">Maths Made Easy</p>
@@ -1402,6 +1402,7 @@
       <p class="lp-sub">Chapter-wise tests • Instant scores • Explanations • Weak-area reports</p>
       <p class="lp-lead">Practice maths at home, without tuition timings. Login and try a free 10-question test for your class or exam, and see your score and weak areas instantly.</p>
       <p class="lp-trust">By Dibin P Haridasan, Mathematics Teacher</p>
+      <p id="freeModeBanner" style="display:none; background:#dcfce7; border:1.5px solid #86efac; color:#14532d; border-radius:12px; padding:0.7rem 1rem; font-weight:800; text-align:center;">🎉 Launch Offer: All packs are FREE for registered members right now — login and practice!</p>
       <div class="lp-cta-row">
         <a class="lp-btn lp-btn-primary" href="#free-test">▶ Try Free</a>
         <a class="lp-btn lp-btn-ghost" href="#schoolMaths">Explore Classes 5–10</a>
@@ -1445,7 +1446,7 @@
 
     <section class="lp-section lp-card sb-card" id="foundationMaths">
       <div class="sb-wrap">
-        <img class="sb-img" src="images/strong-base-maths.svg?v=20261221-portaltrack" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
+        <img class="sb-img" src="images/strong-base-maths.svg?v=20261221-paymentmode" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
         <div class="sb-copy">
           <span class="sb-badge">LKG – CLASS 8</span>
           <h3 class="sb-title">STRONG BASE <span>MATHS</span></h3>
@@ -1505,7 +1506,7 @@
       </div>
       <div class="lp-faq" style="margin-top:1rem;">
         <details><summary>Is the free test really free? Do I need a PIN?</summary><p>Yes. Login, and you get one free 10-question test for the class/exam in your profile. Your score and explanations appear instantly and the score is saved in your profile.</p></details>
-        <details><summary>How much is each pack, and how do I join?</summary><p>Every pack is ₹99/month for now — Classes 5–10 and SSC, CTET, RRB, Banking, UPSC CSAT and Kerala PSC. Tap the pack's WhatsApp button above (or “Join a Pack on WhatsApp”), tell us the pack name, and we will confirm the pack, share UPI payment details, and activate your access manually after payment. Coming Soon packs launch at ₹99/month too; the waitlist only reserves your intimation, it does not unlock unfinished content. Please ask on WhatsApp for the current activation time.</p></details>
+        <details><summary>How much is each pack, and how do I join?</summary><p id="faqPackPriceAnswer">Every pack is ₹99/month for now — Classes 5–10 and SSC, CTET, RRB, Banking, UPSC CSAT and Kerala PSC. Tap the pack's WhatsApp button above (or “Join a Pack on WhatsApp”), tell us the pack name, and we will confirm the pack, share UPI payment details, and activate your access manually after payment. Coming Soon packs launch at ₹99/month too; the waitlist only reserves your intimation, it does not unlock unfinished content. Please ask on WhatsApp for the current activation time.</p></details>
         <details><summary>Which classes and exams are ready today?</summary><p>
           ✅ Class 5 — Maths Mela, 15 chapters, 2,250 questions<br>
           ✅ Class 6 — Ganita Prakash, 10 chapters, 1,500 questions<br>
@@ -1565,9 +1566,10 @@
       <div class="lp-back-row"><button type="button" class="lp-back-btn" onclick="lpShowView('home')">← Back to Home</button></div>
       <section class="lp-section lp-card" id="legalTerms" style="display:none;">
         <h3 class="lp-h">Terms of Use — DP MATH WORLD</h3>
-        <p class="lp-note">Last updated: 20 December 2026. DP MATH WORLD (dpmathworld.in) is a maths practice platform run by Dibin P, Mathematics Teacher. By creating an account or buying a pack you agree to these terms.</p>
+        <p class="lp-note">Last updated: 21 December 2026. DP MATH WORLD (dpmathworld.in) is a maths practice platform run by Dibin P, Mathematics Teacher. By creating an account or buying a pack you agree to these terms.</p>
         <p class="lp-note"><strong>Service.</strong> Chapter-wise maths practice tests with instant scores and explanations for Classes 5–10, Strong Base Maths (LKG–Class 8), and competitive exams (SSC, CTET, and others as they launch). Content is added in phases; only sections marked Available have a live question bank.</p>
         <p class="lp-note"><strong>Packs and price.</strong> Every class/exam pack is ₹99/month (30 days). Strong Base Maths Bundle is ₹299/year (365 days). Prices are shown before you pay and may change for future purchases; a change never shortens a pack you already paid for.</p>
+        <p class="lp-note"><strong>Free-access / launch offer.</strong> From time to time we may open packs free for registered members for a limited period. Free access can end at any time; after it ends, the paid pricing above applies, and a pack you already paid for keeps working until its expiry. No refund is due for a free period.</p>
         <p class="lp-note"><strong>Payment and activation.</strong> Payment is manual: you pay by UPI after contacting us on WhatsApp, and we activate your pack after verifying that the payment was actually received. Activation is normally done the same day. A payment screenshot alone is not proof of payment.</p>
         <p class="lp-note"><strong>Expiry and renewal.</strong> A pack stops working when its period ends. Renewal is a fresh payment for a fresh period; there is no automatic charge or auto-renewal.</p>
         <p class="lp-note"><strong>Your account.</strong> One mobile number = one account. Your name, class/exam and mobile number are locked at registration and cannot be changed by you. Do not share your account; access is for one student/aspirant. We may block accounts that misuse the service (for example, trying to access packs without paying or abusing the message facility).</p>
@@ -1578,22 +1580,23 @@
       </section>
       <section class="lp-section lp-card" id="legalPrivacy" style="display:none;">
         <h3 class="lp-h">Privacy Policy — DP MATH WORLD</h3>
-        <p class="lp-note">Last updated: 20 December 2026.</p>
+        <p class="lp-note">Last updated: 21 December 2026.</p>
         <p class="lp-note"><strong>What we collect.</strong> Name, mobile number, class/exam, school/place, Google account email (for login), test scores and weak-topic statistics, pack activation/expiry dates, and messages you send to the admin. School PIN students: name, class and division given by the teacher.</p>
         <p class="lp-note"><strong>Why.</strong> To run your account, show your private score card and progress, activate packs you paid for, prevent duplicate accounts, and reply to your messages. We send WhatsApp pack reminders/offers only if you ticked the optional consent box at registration.</p>
         <p class="lp-note"><strong>Children.</strong> If the student is under 18, a parent/guardian must give consent at registration. We do not show ads, do not do targeted advertising or behavioural tracking of children, and do not sell personal data to anyone.</p>
         <p class="lp-note"><strong>Who can see it.</strong> Your scores and profile are visible only to you and the admin/teacher. Data is stored with Google Firebase (Firestore/Auth). Payment is made directly by UPI; we never see or store your card, bank, or UPI PIN details.</p>
-        <p class="lp-note"><strong>Your rights.</strong> You may ask us to correct your details, withdraw marketing consent, or delete your account and data. Members with an active pack can use the Message Admin facility in their profile; anyone can email dibinstars@gmail.com or message on WhatsApp. We will act on verified requests within a reasonable time, normally within one month.</p>
+        <p class="lp-note"><strong>Your rights.</strong> You may ask us to correct your details, withdraw marketing consent, or delete your account and data. Members with an active pack (or any registered member during a free-access launch offer) can use the Message Admin facility in their profile; anyone can email dibinstars@gmail.com or message on WhatsApp. We will act on verified requests within a reasonable time, normally within one month.</p>
         <p class="lp-note"><strong>Retention.</strong> Account and score data is kept while your account exists so your progress history remains available. Deleted accounts are removed from our database; payment records may be kept longer where tax/accounting law requires.</p>
         <p class="lp-note"><strong>Contact.</strong> Email: dibinstars@gmail.com · <a target="_blank" rel="noopener" href="https://wa.me/919747955576">WhatsApp</a>.</p>
       </section>
       <section class="lp-section lp-card" id="legalRefund" style="display:none;">
         <h3 class="lp-h">Refund Policy — DP MATH WORLD</h3>
-        <p class="lp-note">Last updated: 20 December 2026.</p>
+        <p class="lp-note">Last updated: 21 December 2026.</p>
         <p class="lp-note"><strong>Pack not activated.</strong> If you paid and your pack was not activated within 2 working days, you may choose activation or a full refund of the amount paid.</p>
         <p class="lp-note"><strong>Service deficient or not as described.</strong> If the pack you bought does not work, or is materially different from what was described when you paid, tell us within 7 days of activation. We will first try to fix it; if we cannot, we will refund the amount paid for that pack.</p>
         <p class="lp-note"><strong>Change of mind.</strong> Because a free 10-question test is available before buying, refunds are not given for change of mind after the pack has been activated and used.</p>
         <p class="lp-note"><strong>Wrong pack / duplicate payment.</strong> If you paid for the wrong pack or paid twice by mistake, contact us within 7 days; we will move the payment to the correct pack or refund the duplicate.</p>
+        <p class="lp-note"><strong>Free-access period.</strong> No payment is taken during free access, so no refund arises when it ends; packs paid for before or after keep the refund terms above.</p>
         <p class="lp-note"><strong>How refunds are paid.</strong> Approved refunds are sent back by UPI to the number/account you paid from, normally within 7 working days of approval.</p>
         <p class="lp-note"><strong>Contact.</strong> WhatsApp: <a target="_blank" rel="noopener" href="https://wa.me/919747955576">Message us on WhatsApp</a> · Email: dibinstars@gmail.com. Please share your registered mobile number and payment date so we can find your payment.</p>
       </section>
@@ -2206,6 +2209,21 @@
           </div>
         </div>
 
+        <div id="paymentModeCard" style="border:1.5px solid #fed7aa; background:#fff7ed; border-radius:12px; padding:1rem 1.1rem; margin-bottom:1rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+            <div>
+              <div style="font-weight:800; color:var(--india-navy); font-size:1rem;">💳 Payment Mode / 🎉 Free Mode</div>
+              <div style="font-size:0.86rem; color:#475569; margin-top:0.25rem;">
+                Current mode: <strong id="paymentModeCurrent">Checking…</strong>
+                <span id="paymentModeLastChanged" style="color:#94a3b8;"></span>
+              </div>
+              <div style="font-size:0.82rem; color:#9a3412; margin-top:0.25rem;">⚠️ Free Mode opens <strong>all packs free</strong> to registered members (login still required). Paid packs and expiry dates are not changed — switching back to Payment Mode restores them exactly.</div>
+            </div>
+            <button type="button" class="btn-saffron-primary" id="paymentModeToggleBtn" style="padding:0.6rem 1.1rem !important; font-size:0.88rem !important; width:auto;" onclick="togglePaymentMode()">Switch Mode</button>
+          </div>
+          <p id="paymentModeStatus" style="display:none; font-size:0.86rem; margin:0.7rem 0 0;"></p>
+        </div>
+
         <div class="grade-tab-nav">
           <button class="grade-tab-btn" onclick="setAdminActiveGrade(5)">Grade 5</button>
           <button class="grade-tab-btn" onclick="setAdminActiveGrade(6)">Grade 6</button>
@@ -2398,7 +2416,7 @@
     <div class="footer-layout">
       
       <div class="teacher-profile-dock">
-        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261221-portaltrack" alt="DP MATH WORLD logo" width="64" height="46" /></div>
+        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261221-paymentmode" alt="DP MATH WORLD logo" width="64" height="46" /></div>
         <div class="dock-info">
           <div class="dock-name" id="dockTeacherName"></div>
           <div class="dock-subline">
@@ -2441,12 +2459,12 @@
   </footer>
 
   <!-- Existing Configuration & Question Banks -->
-  <script src="config.js?v=20261221-portaltrack"></script>
-  <script src="questions.js?v=20261221-portaltrack"></script>
-  <script src="class5-questions.js?v=20261221-portaltrack"></script>
-  <script src="class6-questions.js?v=20261221-portaltrack"></script>
-  <script src="ssc-questions.js?v=20261221-portaltrack"></script>
-  <script src="ssc-reasoning-questions.js?v=20261221-portaltrack"></script>
+  <script src="config.js?v=20261221-paymentmode"></script>
+  <script src="questions.js?v=20261221-paymentmode"></script>
+  <script src="class5-questions.js?v=20261221-paymentmode"></script>
+  <script src="class6-questions.js?v=20261221-paymentmode"></script>
+  <script src="ssc-questions.js?v=20261221-paymentmode"></script>
+  <script src="ssc-reasoning-questions.js?v=20261221-paymentmode"></script>
 
   <!-- Firebase SDK Module (Firestore + Google Auth + Unique Mobile Lock) -->
   <script type="module">
@@ -2518,6 +2536,29 @@
         updatedAt: serverTimestamp()
       });
     };
+
+    // 1b2. Payment Mode / Free Mode setting (Admin toggle, 2026-12-21).
+    // Single doc app_settings/payment_mode:
+    // { freeMode: boolean, updatedAt, updatedBy }. Public get of THIS
+    // doc only (landing labels + member locks must read it before
+    // login); writes are admin-only in firestore.rules. Missing doc
+    // or read error = Payment Mode (fail-closed, never accidentally
+    // free). The toggle write fails until Dibin publishes the updated
+    // rules; the Admin UI says so clearly.
+    window.firebaseGetPaymentMode = async function () {
+      const snap = await getDoc(doc(db, "app_settings", "payment_mode"));
+      return snap.exists() ? snap.data() : null;
+    };
+    window.firebaseSavePaymentMode = async function (freeMode, updatedBy) {
+      await setDoc(doc(db, "app_settings", "payment_mode"), {
+        freeMode: freeMode === true,
+        updatedAt: serverTimestamp(),
+        updatedBy: String(updatedBy || "admin").slice(0, 200)
+      });
+    };
+    // Module scripts run after the classic scripts: start the mode
+    // load now so landing labels settle before the visitor acts.
+    if (typeof window.dpInitPaymentMode === "function") window.dpInitPaymentMode();
 
     // 2. Save Score to Firestore.
     // Profile extension (2026-12-20): payload may carry uid/subject/
@@ -4445,6 +4486,251 @@
     let memberEntitlementLoading = false;
     let memberEntitlementError = false;
 
+    // --- Payment Mode / Free Mode (Admin toggle, 2026-12-21) ---
+    // Dibin can switch the whole site from the Admin panel: Payment
+    // Mode = today's paid lock; Free Mode = every pack open free to
+    // registered members (login/track lock unchanged, entitlements
+    // untouched, so switching back restores paid states exactly).
+    // Setting: Firestore app_settings/payment_mode. Default on
+    // missing doc / read error is Payment Mode (fail-closed).
+    let paymentModeFree = false;
+    let paymentModeLoaded = false;
+    let paymentModeLoading = false;
+    let paymentModeError = false;
+    let paymentModeUpdatedAt = null;
+    let paymentModeUpdatedBy = "";
+    function isFreeMode() { return paymentModeFree === true; }
+    function paymentModeUpdatedLabel() {
+      if (!paymentModeUpdatedAt) return "";
+      const d = paymentModeUpdatedAt instanceof Date ? paymentModeUpdatedAt : new Date(paymentModeUpdatedAt);
+      if (isNaN(d.getTime())) return "";
+      return "Last changed " + d.toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" }) +
+        (paymentModeUpdatedBy ? " by " + paymentModeUpdatedBy : "");
+    }
+    async function ensurePaymentModeLoaded(force) {
+      if (paymentModeLoading || (paymentModeLoaded && !force)) return;
+      if (typeof window.firebaseGetPaymentMode !== "function") return; // module not ready; dpInitPaymentMode retries
+      paymentModeLoading = true;
+      try {
+        const data = await window.firebaseGetPaymentMode();
+        paymentModeFree = !!(data && data.freeMode === true);
+        paymentModeUpdatedBy = data && data.updatedBy ? String(data.updatedBy) : "";
+        const ua = data && data.updatedAt;
+        paymentModeUpdatedAt = !ua ? null
+          : (typeof ua.toDate === "function" ? ua.toDate()
+            : (typeof ua.seconds === "number" ? new Date(ua.seconds * 1000) : ua));
+        paymentModeError = false;
+      } catch (err) {
+        console.warn("Payment mode load failed; staying in Payment Mode.", err);
+        paymentModeFree = false;
+        paymentModeError = true;
+      } finally {
+        paymentModeLoading = false;
+        paymentModeLoaded = true;
+      }
+      applyPaymentModeUI();
+    }
+    window.dpInitPaymentMode = function () { ensurePaymentModeLoaded(true); };
+    function applyPaymentModeUI() {
+      applyLandingPaymentLabels();
+      renderAdminPaymentMode();
+      const banner = document.getElementById("freeModeBanner");
+      if (banner) banner.style.display = isFreeMode() ? "block" : "none";
+      const fmNote = document.getElementById("fmBundleNote");
+      if (fmNote) {
+        if (!fmNote.dataset.pmOriginal) fmNote.dataset.pmOriginal = fmNote.innerHTML;
+        fmNote.innerHTML = isFreeMode()
+          ? "🎉 <strong>Free Mode:</strong> all levels + 60-second challenge are open free for logged-in members. Level 1 preview needs no login. Best scores stay on this device only."
+          : fmNote.dataset.pmOriginal;
+      }
+      if (typeof fmRenderSetup === "function") fmRenderSetup();
+      const packBox = document.getElementById("profilePackStatusBox");
+      if (packBox && activeStudent && activeStudent.studentType === "EXTERNAL") {
+        packBox.outerHTML = profilePackStatusHTML();
+      }
+      if (typeof renderMessageAdminBox === "function") renderMessageAdminBox();
+      const card = document.getElementById("chapterSelectionCard");
+      if (card && card.style.display !== "none" && activeStudent) renderChaptersList();
+    }
+    // Landing/public price labels: capture originals once, swap in
+    // Free Mode, restore exactly in Payment Mode. Legal pages keep
+    // their paid terms (launch-offer clause covers free periods);
+    // the Admin panel is never relabelled.
+    let pmLabelNodes = null;
+    let pmLabelAnchors = null;
+    function pmFreeText(original) {
+      let t = original;
+      const swaps = [
+        ["Member login with an active SSC pack needed.", "Free for registered members — login to practice."],
+        ["Member login with an active RRB pack needed.", "Free for registered members — login to practice."],
+        ["Member login needed for the full bank.", "Free for registered members — login to practice."],
+        ["💳 Pricing — Every Pack ₹99/month", "🎉 Launch Offer — Every Pack FREE"],
+        ["One simple price for now: ", "Launch offer: "],
+        ["every class/exam pack is ₹99/month", "every class/exam pack is FREE for registered members"],
+        ["The Strong Base Maths Bundle for LKG–Class 8 is ₹299 for one year (free Level 1 preview).",
+         "Strong Base Maths (LKG–Class 8) is also FREE for registered members (Level 1 preview needs no login)."],
+        ["Coming Soon packs will also launch at ₹99/month", "Coming Soon packs are free for members when they launch during the offer"],
+        ["Joining is through WhatsApp: message us with the pack name, pay by UPI, and your access is activated manually — it is not instant/automatic yet.",
+         "Just login/register — your pack opens free. No payment, no activation wait."],
+        ["Each will launch at ₹99/month", "Each is free for members at launch during the offer"],
+        ["Every pack is ₹99/month", "Every pack is FREE for registered members right now"],
+        ["every pack is ₹99/month", "every pack is FREE right now"],
+        ["The SSC pack is ₹99/month and covers", "The SSC pack is FREE for registered members right now and covers"],
+        ["The RRB pack is ₹99/month", "The RRB pack is FREE for registered members right now"],
+        ["The CTET pack is ₹99/month", "The CTET pack is FREE for registered members right now"],
+        ["SSC Pack ₹99/month covers", "SSC Pack is FREE for members and covers"],
+        ["CTET Pack ₹99/month.", "CTET Pack is FREE for members 🎉."],
+        ["RRB Pack ₹99/month.", "RRB Pack is FREE for members 🎉."],
+        ["same SSC pack ₹99/month when live", "free for members when live"],
+        ["same SSC pack ₹99/month as Quant", "free for members, like Quant"],
+        ["Pack ₹99/month at launch", "FREE for members at launch"],
+        ["₹99/month at launch", "FREE at launch"],
+        ["Pack ₹99/month.", "FREE for members 🎉."],
+        ["₹99/MONTH", "FREE 🎉"],
+        ["₹99/month", "FREE"],
+        ["₹299/year", "FREE 🎉"],
+        ["₹299 for one year", "FREE for members"],
+        ["₹299", "FREE"],
+        ["₹99", "FREE"],
+        ["/ month per pack", "launch offer"]
+      ];
+      swaps.forEach(function (pair) { t = t.split(pair[0]).join(pair[1]); });
+      return t;
+    }
+    function pmCaptureLabels() {
+      if (pmLabelNodes) return;
+      pmLabelNodes = [];
+      pmLabelAnchors = [];
+      ["landingView", "sscView", "rrbView", "ctetView", "foundationView", "externalLoginPane"].forEach(function (id) {
+        const root = document.getElementById(id);
+        if (!root) return;
+        root.querySelectorAll("a[href*='wa.me']").forEach(function (a) {
+          const href = a.getAttribute("href") || "";
+          const text = a.textContent || "";
+          if (/Rs%20(99|299)|₹(99|299)/.test(href + text)) {
+            pmLabelAnchors.push({ el: a, href: href, target: a.getAttribute("target"), text: text });
+          }
+        });
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        let node;
+        while ((node = walker.nextNode())) {
+          const parent = node.parentElement;
+          if (!parent || parent.closest("script, style")) continue;
+          if (parent.id === "fmBundleNote" || parent.id === "faqPackPriceAnswer") continue;
+          if (parent.closest("a[href*='wa.me']") &&
+              pmLabelAnchors.some(function (r) { return r.el === parent.closest("a"); })) continue;
+          if (/₹(99|299)|active (SSC|RRB) pack needed|Member login needed for the full bank/.test(node.nodeValue)) {
+            pmLabelNodes.push({ node: node, original: node.nodeValue });
+          }
+        }
+      });
+      const faq = document.getElementById("faqPackPriceAnswer");
+      if (faq && !faq.dataset.pmOriginal) faq.dataset.pmOriginal = faq.innerHTML;
+      const meta = document.getElementById("metaDescription");
+      if (meta && !meta.dataset.pmOriginal) meta.dataset.pmOriginal = meta.getAttribute("content") || "";
+    }
+    function applyLandingPaymentLabels() {
+      pmCaptureLabels();
+      const free = isFreeMode();
+      pmLabelNodes.forEach(function (r) {
+        r.node.nodeValue = free ? pmFreeText(r.original) : r.original;
+      });
+      pmLabelAnchors.forEach(function (r) {
+        if (!free) {
+          r.el.setAttribute("href", r.href);
+          if (r.target) r.el.setAttribute("target", r.target); else r.el.removeAttribute("target");
+          r.el.textContent = r.text;
+          return;
+        }
+        if (/waitlist/i.test(r.text)) {
+          // Waitlist stays on WhatsApp; strip the price from text + message.
+          r.el.textContent = "Join Waitlist — FREE at Launch";
+          try {
+            const u = new URL(r.href);
+            const msg = (u.searchParams.get("text") || "")
+              .replace(/ at Rs 99\/month( at launch)?/g, "")
+              .replace(/ for the pack at Rs 99\/month/g, " for the pack");
+            r.el.setAttribute("href", "https://wa.me/919747955576?text=" + encodeURIComponent(msg));
+          } catch (e) { /* keep original href */ }
+        } else if (r.el.classList.contains("sb-price")) {
+          r.el.textContent = "🎉 FREE for Members";
+          r.el.setAttribute("href", "#foundation");
+          r.el.removeAttribute("target");
+        } else {
+          r.el.textContent = "🎉 FREE — Login to Practice";
+          r.el.setAttribute("href", "#member-login");
+          r.el.removeAttribute("target");
+        }
+      });
+      const faq = document.getElementById("faqPackPriceAnswer");
+      if (faq && faq.dataset.pmOriginal) {
+        faq.innerHTML = free
+          ? "Right now every pack is <strong>FREE for registered members</strong> (launch offer) — Classes 5–10, SSC, CTET, RRB and Strong Base Maths. Just login/register and practice; no payment or activation wait. When the free period ends, packs return to ₹99/month (Strong Base ₹299/year). Coming Soon packs are free for members when they launch during the offer; the waitlist only reserves your intimation."
+          : faq.dataset.pmOriginal;
+      }
+      const meta = document.getElementById("metaDescription");
+      if (meta && meta.dataset.pmOriginal) {
+        meta.setAttribute("content", free
+          ? "DP MATH WORLD — Maths practice for Classes 5–10 and competitive exams. Launch offer: all packs FREE for registered members. Chapter-wise tests, instant scores and explanations."
+          : meta.dataset.pmOriginal);
+      }
+    }
+    function renderAdminPaymentMode() {
+      const cur = document.getElementById("paymentModeCurrent");
+      const btn = document.getElementById("paymentModeToggleBtn");
+      const last = document.getElementById("paymentModeLastChanged");
+      if (!cur || !btn) return;
+      if (!paymentModeLoaded) {
+        cur.textContent = "Checking…";
+        btn.disabled = true;
+        btn.textContent = "Checking…";
+        return;
+      }
+      cur.textContent = isFreeMode() ? "🎉 FREE Mode (all packs open to members)" : "💳 Payment Mode (paid lock on)";
+      btn.disabled = false;
+      btn.textContent = isFreeMode() ? "Switch to PAYMENT Mode" : "Switch to FREE Mode";
+      if (last) {
+        const label = paymentModeUpdatedLabel();
+        last.textContent = label ? "• " + label : (paymentModeError ? "• Could not read the setting; showing Payment Mode." : "");
+      }
+    }
+    async function togglePaymentMode() {
+      const btn = document.getElementById("paymentModeToggleBtn");
+      const status = document.getElementById("paymentModeStatus");
+      const nextFree = !isFreeMode();
+      status.style.display = "block";
+      if (typeof window.firebaseSavePaymentMode !== "function") {
+        status.style.color = "#b91c1c";
+        status.textContent = "⚠️ Firebase not ready yet. Wait a few seconds and try again.";
+        return;
+      }
+      btn.disabled = true;
+      status.style.color = "#475569";
+      status.textContent = "⏳ Switching to " + (nextFree ? "FREE" : "PAYMENT") + " Mode…";
+      try {
+        await window.firebaseSavePaymentMode(nextFree, "admin");
+        paymentModeFree = nextFree;
+        paymentModeLoaded = true;
+        paymentModeError = false;
+        paymentModeUpdatedAt = new Date();
+        paymentModeUpdatedBy = "admin";
+        applyPaymentModeUI();
+        status.style.color = "#15803d";
+        status.textContent = nextFree
+          ? "✅ FREE Mode is ON. Registered members can now open all their pack tests free. Landing prices show FREE."
+          : "✅ PAYMENT Mode is ON. Paid lock is back; active packs keep working till expiry, others show ₹99/month again.";
+      } catch (err) {
+        console.error("Payment mode toggle error:", err);
+        status.style.color = "#b91c1c";
+        status.textContent = (err && err.code === "permission-denied")
+          ? "⚠️ Switch denied. Publish the updated firestore.rules first (Firebase console → Firestore Database → Rules → paste the repo firestore.rules → Publish), then tap the switch again. Nothing changed."
+          : "⚠️ Could not switch. Check internet and try again. Nothing changed.";
+      } finally {
+        btn.disabled = false;
+        renderAdminPaymentMode();
+      }
+    }
+
     function packLabel(packId) {
       const found = PACK_CATALOG.find(p => p.id === packId);
       return found ? found.label : packId;
@@ -4477,7 +4763,15 @@
       return packStatusFromPacks(packs, packId);
     }
     function isPackActiveForMember(packId) {
+      if (isFreeMode() && activeStudent && activeStudent.studentType === "EXTERNAL") return true;
       return memberPackStatus(packId) === "active";
+    }
+    // Card/badge status: Free Mode opens every pack for members;
+    // memberPackStatus stays the pure entitlement status (portal
+    // track filter + admin activation keep using it unchanged).
+    function effectivePackStatus(packId) {
+      if (isFreeMode() && activeStudent && activeStudent.studentType === "EXTERNAL") return "active";
+      return memberPackStatus(packId);
     }
     // Portal track filter (Dibin's decision, 2026-12-21): after Member
     // Login a member sees ONLY their registered class/exam track, plus
@@ -4501,7 +4795,7 @@
     }
     function packWaitlistWaLink(packId) {
       const msg = "Namaste, I want to join the DP MATH WORLD " + trackLabel(packId, 0) +
-        " waitlist for the pack at Rs 99/month at launch.";
+        (isFreeMode() ? " waitlist." : " waitlist for the pack at Rs 99/month at launch.");
       return "https://wa.me/919747955576?text=" + encodeURIComponent(msg);
     }
     function memberOwnPackWaLink() {
@@ -4720,6 +5014,12 @@
         });
       }
       const isMember = !!(activeStudent && activeStudent.studentType === "EXTERNAL");
+      if (!paymentModeLoaded && !paymentModeLoading) {
+        ensurePaymentModeLoaded().then(() => {
+          const card = document.getElementById("chapterSelectionCard");
+          if (card && card.style.display !== "none" && activeStudent) renderChaptersList();
+        });
+      }
       if (isMember && !memberEntitlementLoaded && !memberEntitlementLoading) {
         ensureMemberEntitlementLoaded().then(() => {
           const card = document.getElementById("chapterSelectionCard");
@@ -4732,8 +5032,10 @@
         const activePacks = PACK_CATALOG.filter(p => memberPackStatus(p.id) === "active");
         const expiredPacks = PACK_CATALOG.filter(p => memberPackStatus(p.id) === "expired");
         banner.style.cssText = "padding:0.9rem 1.1rem; border-radius:12px; margin-bottom:1rem; font-size:0.88rem; line-height:1.55; " +
-          (activePacks.length ? "background:#dcfce7; border:1.5px solid #86efac; color:#14532d;" : "background:#fff7ed; border:1.5px solid #fed7aa; color:#9a3412;");
-        if (!memberEntitlementLoaded) {
+          ((isFreeMode() || activePacks.length) ? "background:#dcfce7; border:1.5px solid #86efac; color:#14532d;" : "background:#fff7ed; border:1.5px solid #fed7aa; color:#9a3412;");
+        if (isFreeMode()) {
+          banner.innerHTML = "🎉 <strong>Free Mode — Launch Offer:</strong> your pack tests are open <strong>free</strong> right now. No payment needed — just practice!";
+        } else if (!memberEntitlementLoaded) {
           banner.innerHTML = "⏳ Checking your pack access…";
         } else if (activePacks.length) {
           banner.innerHTML = "✅ <strong>Your active pack(s):</strong> " + activePacks.map(p =>
@@ -4801,7 +5103,7 @@
         const lockedByTeacher = schoolControlsApply && ch.active && !isChapterEnabledForSchool(group.grade, ch.id);
         const examFocus = schoolControlsApply && ch.active && !lockedByTeacher && isChapterHighlightedForSchool(group.grade, ch.id);
         const packId = chapterPackId(ch, group.grade);
-        const packStatus = isMember && ch.active ? memberPackStatus(packId) : "active";
+        const packStatus = isMember && ch.active ? effectivePackStatus(packId) : "active";
         const paidLocked = packStatus !== "active";
         const packExpired = packStatus === "expired";
         const openable = ch.active && !lockedByTeacher && !paidLocked;
@@ -4849,7 +5151,7 @@
         sscHeading.textContent = "🏆 SSC — Quantitative Aptitude";
         sscHeading.style.cssText = "font-weight:800; color:#0a194e; font-size:1.05rem; margin:1.1rem 0 0.7rem;";
         container.appendChild(sscHeading);
-        const sscStatus = memberPackStatus("ssc");
+        const sscStatus = effectivePackStatus("ssc");
         const sscLocked = sscStatus !== "active";
         const sscExpired = sscStatus === "expired";
         const sscBadge = sscLocked
@@ -4884,7 +5186,7 @@
         rsHeading.textContent = "🧠 SSC — Reasoning (8 topics live, 2 topics coming soon)";
         rsHeading.style.cssText = "font-weight:800; color:#0a194e; font-size:1.05rem; margin:1.1rem 0 0.7rem;";
         container.appendChild(rsHeading);
-        const rsStatus = memberPackStatus("ssc");
+        const rsStatus = effectivePackStatus("ssc");
         const rsLocked = rsStatus !== "active";
         const rsExpired = rsStatus === "expired";
         const rsBadge = rsLocked
@@ -4920,7 +5222,7 @@
         rrbHeading.textContent = "🚆 RRB / Railways — Mathematics";
         rrbHeading.style.cssText = "font-weight:800; color:#0a194e; font-size:1.05rem; margin:1.1rem 0 0.7rem;";
         container.appendChild(rrbHeading);
-        const rrbStatus = memberPackStatus("rrb");
+        const rrbStatus = effectivePackStatus("rrb");
         const rrbLocked = rrbStatus !== "active";
         const rrbExpired = rrbStatus === "expired";
         const rrbBadge = rrbLocked
@@ -4954,7 +5256,7 @@
         heading.textContent = "🎓 CTET — Paper II (Classes 6–8)";
         heading.style.cssText = "font-weight:800; color:#0a194e; font-size:1.05rem; margin:1.1rem 0 0.7rem;";
         container.appendChild(heading);
-        const ctetStatus = memberPackStatus("ctet");
+        const ctetStatus = effectivePackStatus("ctet");
         const ctetLocked = ctetStatus !== "active";
         const ctetExpired = ctetStatus === "expired";
         const ctetBadge = ctetLocked
@@ -4994,7 +5296,7 @@
         sbHeading.textContent = "🌱 Strong Base Maths (LKG–Class 8)";
         sbHeading.style.cssText = "font-weight:800; color:#0a194e; font-size:1.05rem; margin:1.1rem 0 0.7rem;";
         container.appendChild(sbHeading);
-        const sbStatus = memberPackStatus("foundation");
+        const sbStatus = effectivePackStatus("foundation");
         const sbLocked = sbStatus !== "active";
         const sbExpired = sbStatus === "expired";
         const sbCard = document.createElement("div");
@@ -5003,7 +5305,7 @@
         sbCard.innerHTML = `
           <div>
             <div style="font-weight: 700; color: #0a194e; font-size: 1rem;">Strong Base Maths — Addition, Subtraction, Multiplication, Division &amp; Integers</div>
-            <div style="font-size: 0.8rem; color: #64748b; margin-top: 0.2rem;">${sbLocked ? (sbExpired ? 'Bundle expired — renew ₹299/year to continue. Free Level 1 preview stays free.' : 'Free Level 1 preview • Full bundle ₹299/year — WhatsApp to activate') : 'Strong base. Easy maths. Tap to practise.'}</div>
+            <div style="font-size: 0.8rem; color: #64748b; margin-top: 0.2rem;">${sbLocked ? (sbExpired ? 'Bundle expired — renew ₹299/year to continue. Free Level 1 preview stays free.' : 'Free Level 1 preview • Full bundle ₹299/year — WhatsApp to activate') : (isFreeMode() && memberPackStatus("foundation") !== "active" ? '🎉 Free Mode: all levels open free. Tap to practise.' : 'Strong base. Easy maths. Tap to practise.')}</div>
             ${sbLocked ? '<a href="' + packWaLink("foundation", sbExpired) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="display:inline-block; margin-top:0.45rem; background:#16a34a; color:#fff; font-weight:700; font-size:0.8rem; padding:0.4rem 0.85rem; border-radius:999px; text-decoration:none;">' + (sbExpired ? 'Renew on WhatsApp — ₹299/year' : 'Activate on WhatsApp — ₹299/year') + '</a>' : ''}
           </div>
           <div><span style="font-size: 0.75rem; font-weight: 700; padding: 0.35rem 0.8rem; border-radius: 999px; white-space: nowrap; ${sbLocked ? 'background:#fee2e2; color:#b91c1c; border:1px solid #fecaca;' : 'background:#dcfce7; color:#138808; border:1px solid #86efac;'}">${sbExpired ? 'Expired — Renew ₹299/year' : sbLocked ? '▶ Free Preview' : 'Available ➔'}</span></div>`;
@@ -5029,8 +5331,8 @@
           csCard.innerHTML = `
           <div>
             <div style="font-weight: 700; color: #0a194e; font-size: 1rem;">${trackLabel(packId, 0)} — Question Bank</div>
-            <div style="font-size: 0.8rem; color: #64748b; margin-top: 0.2rem;">Question bank under preparation. Pack ₹99/month at launch — join the waitlist and we will inform you on WhatsApp.</div>
-            <a href="${packWaitlistWaLink(packId)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="display:inline-block; margin-top:0.45rem; background:#16a34a; color:#fff; font-weight:700; font-size:0.8rem; padding:0.4rem 0.85rem; border-radius:999px; text-decoration:none;">Join Waitlist — Pack ₹99/month</a>
+            <div style="font-size: 0.8rem; color: #64748b; margin-top: 0.2rem;">${isFreeMode() ? 'Question bank under preparation. Free for registered members when it launches during the offer — join the waitlist and we will inform you on WhatsApp.' : 'Question bank under preparation. Pack ₹99/month at launch — join the waitlist and we will inform you on WhatsApp.'}</div>
+            <a href="${packWaitlistWaLink(packId)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="display:inline-block; margin-top:0.45rem; background:#16a34a; color:#fff; font-weight:700; font-size:0.8rem; padding:0.4rem 0.85rem; border-radius:999px; text-decoration:none;">${isFreeMode() ? 'Join Waitlist — FREE at Launch' : 'Join Waitlist — Pack ₹99/month'}</a>
           </div>
           <div><span style="font-size: 0.75rem; font-weight: 700; padding: 0.35rem 0.8rem; border-radius: 999px; white-space: nowrap; background:#f1f5f9; color:#94a3b8; border:1px solid #e2e8f0;">Coming Soon</span></div>`;
           container.appendChild(csCard);
@@ -5646,7 +5948,12 @@
       const active = PACK_CATALOG.filter(p => memberPackStatus(p.id) === "active");
       const expired = PACK_CATALOG.filter(p => memberPackStatus(p.id) === "expired");
       let inner = "";
-      if (!memberEntitlementLoaded) {
+      if (isFreeMode()) {
+        inner = "🎉 <strong>Free Mode (Launch Offer)</strong> — your pack tests are open free right now. No payment needed." +
+          (active.length ? "<br>✅ Paid pack(s) still active: " + active.map(p =>
+            "<strong>" + profileEsc(p.label) + "</strong> till " +
+            profileEsc(formatPackExpiry(memberEntitlement.packs[p.id]))).join(", ") : "");
+      } else if (!memberEntitlementLoaded) {
         inner = "⏳ Checking your pack access…";
       } else if (active.length) {
         inner = active.map(p => "✅ <strong>" + profileEsc(p.label) + "</strong> — active till " +
@@ -5654,13 +5961,13 @@
       } else {
         inner = "🔒 No active pack. Class/exam packs are ₹99/month; Strong Base Maths Bundle is ₹299/year.";
       }
-      if (expired.length) {
+      if (!isFreeMode() && expired.length) {
         inner += "<br>⏰ Expired: " + expired.map(p => profileEsc(p.label)).join(", ") +
           ' — <a href="' + packWaLink(expired[0].id, true) + '" target="_blank" rel="noopener" style="font-weight:700; color:#15803d;">Renew on WhatsApp</a>';
-      } else if (memberEntitlementLoaded && !active.length) {
+      } else if (!isFreeMode() && memberEntitlementLoaded && !active.length) {
         inner += ' <a href="' + memberOwnPackWaLink() + '" target="_blank" rel="noopener" style="font-weight:700; color:#15803d;">Activate your pack on WhatsApp</a>';
       }
-      return `<div style="background:#fff7ed; border:1.5px solid #fed7aa; border-radius:12px; padding:1rem 1.25rem; margin-top:0.85rem;">
+      return `<div id="profilePackStatusBox" style="background:#fff7ed; border:1.5px solid #fed7aa; border-radius:12px; padding:1rem 1.25rem; margin-top:0.85rem;">
         <div style="font-weight:800; color:var(--india-navy); margin-bottom:0.4rem;">💳 My Packs</div>
         <div style="font-size:0.9rem; color:#334155; line-height:1.6;">${inner}</div></div>`;
     }
@@ -5852,6 +6159,8 @@
       document.getElementById("adminRankingsCard").style.display = "block";
       setAdminActiveGrade(7);
       fetchCloudScores();
+      ensurePaymentModeLoaded(true).then(renderAdminPaymentMode);
+      renderAdminPaymentMode();
     }
 
     async function handleAdminGoogleLogin() {
@@ -7220,8 +7529,11 @@ if (typeof module !== "undefined" && module.exports) {
           score: st.score, total: st.questions.length, topicStats: topicStats });
       }
     }
-    // --- Message Admin (active pack only, 1/day, 20–500 chars) ---
+    // --- Message Admin (active pack, or any member in Free Mode;
+    // 1/day, 20–500 chars) ---
     function memberHasActivePack() {
+      if (typeof isFreeMode === "function" && isFreeMode() &&
+          activeStudent && activeStudent.studentType === "EXTERNAL") return true;
       if (typeof PACK_CATALOG === "undefined") return false;
       return PACK_CATALOG.some(function (p) { return memberPackStatus(p.id) === "active"; });
     }
@@ -7230,7 +7542,8 @@ if (typeof module !== "undefined" && module.exports) {
       if (!box) return;
       box.innerHTML = "";
       if (!activeStudent || activeStudent.studentType !== "EXTERNAL") return;
-      if (typeof memberEntitlementLoaded !== "undefined" && !memberEntitlementLoaded) return;
+      if (typeof memberEntitlementLoaded !== "undefined" && !memberEntitlementLoaded &&
+          !(typeof isFreeMode === "function" && isFreeMode())) return;
       if (!memberHasActivePack()) return;
       box.innerHTML =
         '<div style="background:#f5f3ff; border:1.5px solid #ddd6fe; border-radius:12px; padding:1rem 1.25rem; margin-top:0.85rem;">' +
@@ -7379,10 +7692,12 @@ if (typeof module !== "undefined" && module.exports) {
       });
       var packId = st.track || "class7";
       var price = packId === "foundation" ? "₹299/year" : "₹99/month";
-      var cta = '<a class="lp-btn lp-btn-wa" target="_blank" rel="noopener" href="' +
-        lpWaLink("Namaste, I scored " + st.score + "/10 in the free DP MATH WORLD " + st.label +
-          " test. I want details of the " + st.label + " pack at " + price.replace("₹", "Rs ") + ".") +
-        '">Get the ' + lpEsc(st.label) + ' Pack @ ' + price + '</a>';
+      var cta = (typeof isFreeMode === "function" && isFreeMode())
+        ? '<button type="button" class="lp-btn lp-btn-primary" onclick="continuePersistentSession()">🎉 Continue Practising Free — ' + lpEsc(st.label) + '</button>'
+        : '<a class="lp-btn lp-btn-wa" target="_blank" rel="noopener" href="' +
+          lpWaLink("Namaste, I scored " + st.score + "/10 in the free DP MATH WORLD " + st.label +
+            " test. I want details of the " + st.label + " pack at " + price.replace("₹", "Rs ") + ".") +
+          '">Get the ' + lpEsc(st.label) + ' Pack @ ' + price + '</a>';
       var review = st.questions.map(function (q, i) {
         var ok = st.answers[i] === q.correct;
         return '<div class="lp-review-item"><strong>' + (i + 1) + ". " + lpEsc(q.question) + "</strong><br/>" +
@@ -7427,6 +7742,7 @@ if (typeof module !== "undefined" && module.exports) {
       if (fmIsSchoolStudent()) return "active"; // school concession
       if (typeof activeStudent === "undefined" || !activeStudent ||
           activeStudent.studentType !== "EXTERNAL") return "guest";
+      if (typeof isFreeMode === "function" && isFreeMode()) return "active"; // Free Mode
       return typeof memberPackStatus === "function" ? memberPackStatus("foundation") : "locked";
     }
     function fmHasFullAccess() { return fmBundleStatus() === "active"; }
@@ -7562,7 +7878,10 @@ if (typeof module !== "undefined" && module.exports) {
       if (note) note.textContent = full
         ? (fmIsSchoolStudent()
             ? "Pick a game. Full Strong Base Maths is free for our school students. 🌟"
-            : "Pick a game. Your Strong Base Maths Bundle is active — all levels open! 🌟")
+            : (typeof isFreeMode === "function" && isFreeMode() &&
+               typeof memberPackStatus === "function" && memberPackStatus("foundation") !== "active")
+              ? "Pick a game. 🎉 Free Mode — all levels open free for members! 🌟"
+              : "Pick a game. Your Strong Base Maths Bundle is active — all levels open! 🌟")
         : status === "expired"
           ? "Your Strong Base Maths Bundle has expired. Level 1 preview is still free — renew ₹299/year to unlock everything. 🌟"
           : "Free preview: Level 1 practice. Levels 2–3 and the challenge are in the ₹299/year bundle. 🌟";
@@ -7578,6 +7897,23 @@ if (typeof module !== "undefined" && module.exports) {
     var FM_PRAISE = ["Well done! 🌟", "Super! 🎉", "You got it! ⭐", "Great thinking! 🌈", "Brilliant! ✨"];
     function fmShowLocked() {
       var status = fmBundleStatus();
+      if (status === "guest" && typeof isFreeMode === "function" && isFreeMode()) {
+        // Free Mode: guests just need to login/register — no payment.
+        document.getElementById("fmSetup").style.display = "none";
+        var guestPlayer = document.getElementById("fmPlayer");
+        guestPlayer.style.display = "block";
+        guestPlayer.innerHTML =
+          '<div class="fm-stars" aria-hidden="true">🎉</div>' +
+          '<p class="fm-result-msg"><strong>Free for registered members!</strong>' +
+          "<br/>Levels 2–3 and the 60-second challenge are open free right now — just login/register first." +
+          "<br/>Level 1 practice stays as a free preview. 🌱</p>" +
+          '<div class="fm-result-btns">' +
+          '<button type="button" class="lp-btn lp-btn-primary" onclick="lpGoPortalLogin(\'external\', false, \'foundation\')">Member Login — Free</button>' +
+          '<button type="button" class="lp-btn lp-btn-ghost" style="color:#0a194e;border-color:#94a3b8;" onclick="fmQuit()">Back to Free Preview</button>' +
+          "</div>";
+        window.scrollTo(0, 0);
+        return;
+      }
       var expired = status === "expired";
       var wa = typeof packWaLink === "function" ? packWaLink("foundation", expired)
         : "https://wa.me/919747955576?text=" + encodeURIComponent("Namaste, I want the DP MATH WORLD Strong Base Maths Bundle at Rs 299 for one year. Please share payment details.");
@@ -7601,7 +7937,11 @@ if (typeof module !== "undefined" && module.exports) {
       window.scrollTo(0, 0);
     }
     async function fmStart() {
-      // Member entitlement may still be loading; check before gating.
+      // Member entitlement / payment mode may still be loading;
+      // check both before gating.
+      if (typeof ensurePaymentModeLoaded === "function") {
+        try { await ensurePaymentModeLoaded(); } catch (e) {}
+      }
       if (typeof ensureMemberEntitlementLoaded === "function") {
         try { await ensureMemberEntitlementLoaded(); } catch (e) {}
       }
@@ -7763,6 +8103,9 @@ if (typeof module !== "undefined" && module.exports) {
       window.scrollTo(0, 0);
     }
     fmRenderSetup();
+    // Payment/Free mode: load now if Firebase module is ready;
+    // otherwise the module calls dpInitPaymentMode when it loads.
+    if (typeof ensurePaymentModeLoaded === "function") ensurePaymentModeLoaded();
     // Initial route: shareable hashes open the right view; default landing.
     lpRouteFromHash();
     // Persistent login restore (member Firebase session / school
@@ -7771,7 +8114,7 @@ if (typeof module !== "undefined" && module.exports) {
     // guard inside makes double-calls harmless.
     if (typeof restorePersistentSession === "function") restorePersistentSession();
   </script>
-  <script src="polish.js?v=20261221-portaltrack" defer></script>
-  <script src="pwa-register.js?v=20261221-portaltrack" defer></script>
+  <script src="polish.js?v=20261221-paymentmode" defer></script>
+  <script src="pwa-register.js?v=20261221-paymentmode" defer></script>
 </body>
 </html>
