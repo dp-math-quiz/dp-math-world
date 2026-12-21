@@ -1,7 +1,8 @@
-/* DP MATH WORLD SSC Quantitative Aptitude bank — Batch 1+2+3+4+5 (2026-12-21)
+/* DP MATH WORLD SSC Quantitative Aptitude bank — Batch 1+2+3+4+5+6 (2026-12-21)
  * Percentage, Ratio, Profit-Loss & Discount, Time & Work, Average/Mixture,
  * Time-Speed-Distance, Simple & Compound Interest, Number System,
- * Algebra & Surds, Geometry: Triangles — 100 each (1000 total).
+ * Algebra & Surds, Geometry: Triangles, Geometry: Circles & Quadrilaterals,
+ * Mensuration 2D — 100 each (1200 total).
  * Each topic: 30 Easy + 40 Moderate + 30 Difficult. Original questions,
  * answers recomputed programmatically at generation time. */
 const SSC_TOPICS = {
@@ -13023,6 +13024,2610 @@ const SSC_TOPICS = {
   "difficulty": "difficult",
   "explanation": "Median in isosceles triangle is also altitude; BD = 8 cm, so AD = √(17² − 8²) = √225 = 15 cm.",
   "topic": "Geometry: Triangles"
+ }
+],
+ "circles": [
+ {
+  "question": "A circle has radius 5 cm. What is its diameter?",
+  "options": [
+   "10 cm",
+   "5 cm",
+   "20 cm",
+   "7 cm"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Diameter = 2 × radius = 2 × 5 = 10 cm.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "A circle has radius 9 cm. What is its diameter?",
+  "options": [
+   "9 cm",
+   "18 cm",
+   "36 cm",
+   "11 cm"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Diameter = 2 × radius = 2 × 9 = 18 cm.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "A circle has radius 12 cm. What is its diameter?",
+  "options": [
+   "12 cm",
+   "48 cm",
+   "24 cm",
+   "14 cm"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Diameter = 2 × radius = 2 × 12 = 24 cm.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "A circle has diameter 18 cm. What is its radius?",
+  "options": [
+   "18 cm",
+   "36 cm",
+   "16 cm",
+   "9 cm"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Radius = diameter ÷ 2 = 18 ÷ 2 = 9 cm.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "A circle has diameter 26 cm. What is its radius?",
+  "options": [
+   "13 cm",
+   "26 cm",
+   "52 cm",
+   "24 cm"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Radius = diameter ÷ 2 = 26 ÷ 2 = 13 cm.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "A circle has diameter 34 cm. What is its radius?",
+  "options": [
+   "34 cm",
+   "17 cm",
+   "68 cm",
+   "32 cm"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Radius = diameter ÷ 2 = 34 ÷ 2 = 17 cm.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "What is the circumference of a circle of radius 7 cm? (Take π = 22/7)",
+  "options": [
+   "22 cm",
+   "154 cm",
+   "44 cm",
+   "88 cm"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Circumference = 2πr = 2 × (22/7) × 7 = 44 cm.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "What is the circumference of a circle of radius 14 cm? (Take π = 22/7)",
+  "options": [
+   "44 cm",
+   "616 cm",
+   "176 cm",
+   "88 cm"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Circumference = 2πr = 2 × (22/7) × 14 = 88 cm.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "What is the circumference of a circle of radius 21 cm? (Take π = 22/7)",
+  "options": [
+   "132 cm",
+   "66 cm",
+   "1386 cm",
+   "264 cm"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Circumference = 2πr = 2 × (22/7) × 21 = 132 cm.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "What is the area of a circle of radius 7 cm? (Take π = 22/7)",
+  "options": [
+   "44 cm²",
+   "154 cm²",
+   "22 cm²",
+   "308 cm²"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Area = πr² = (22/7) × 7² = (22/7) × 49 = 154 cm².",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "What is the area of a circle of radius 14 cm? (Take π = 22/7)",
+  "options": [
+   "88 cm²",
+   "44 cm²",
+   "616 cm²",
+   "1232 cm²"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Area = πr² = (22/7) × 14² = (22/7) × 196 = 616 cm².",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "What is the area of a circle of radius 21 cm? (Take π = 22/7)",
+  "options": [
+   "132 cm²",
+   "66 cm²",
+   "2772 cm²",
+   "1386 cm²"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Area = πr² = (22/7) × 21² = (22/7) × 441 = 1386 cm².",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "In parallelogram ABCD, ∠A = 65°. What is ∠C?",
+  "options": [
+   "65°",
+   "115°",
+   "90°",
+   "85°"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Opposite angles of a parallelogram are equal, so ∠C = ∠A = 65°.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "In parallelogram ABCD, ∠A = 110°. What is ∠C?",
+  "options": [
+   "70°",
+   "110°",
+   "90°",
+   "130°"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Opposite angles of a parallelogram are equal, so ∠C = ∠A = 110°.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "In parallelogram ABCD, ∠A = 85°. What is ∠C?",
+  "options": [
+   "95°",
+   "90°",
+   "85°",
+   "105°"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Opposite angles of a parallelogram are equal, so ∠C = ∠A = 85°.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "In parallelogram PQRS, ∠P = 70°. What is ∠Q, the adjacent angle?",
+  "options": [
+   "70°",
+   "90°",
+   "130°",
+   "110°"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Adjacent angles of a parallelogram are supplementary: ∠Q = 180° − 70° = 110°.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "In parallelogram PQRS, ∠P = 115°. What is ∠Q, the adjacent angle?",
+  "options": [
+   "65°",
+   "115°",
+   "90°",
+   "85°"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Adjacent angles of a parallelogram are supplementary: ∠Q = 180° − 115° = 65°.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "A rectangle is 8 cm long and 5 cm wide. What is its area?",
+  "options": [
+   "26 cm²",
+   "40 cm²",
+   "13 cm²",
+   "80 cm²"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Area of rectangle = length × breadth = 8 × 5 = 40 cm².",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "A rectangle is 12 cm long and 7 cm wide. What is its area?",
+  "options": [
+   "38 cm²",
+   "19 cm²",
+   "84 cm²",
+   "168 cm²"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Area of rectangle = length × breadth = 12 × 7 = 84 cm².",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "A rectangle is 15 cm long and 4 cm wide. What is its area?",
+  "options": [
+   "38 cm²",
+   "19 cm²",
+   "120 cm²",
+   "60 cm²"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Area of rectangle = length × breadth = 15 × 4 = 60 cm².",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "Each side of a square is 9 cm. What is its perimeter?",
+  "options": [
+   "36 cm",
+   "81 cm",
+   "18 cm",
+   "27 cm"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Perimeter of square = 4 × side = 4 × 9 = 36 cm.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "Each side of a square is 13 cm. What is its perimeter?",
+  "options": [
+   "169 cm",
+   "52 cm",
+   "26 cm",
+   "39 cm"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Perimeter of square = 4 × side = 4 × 13 = 52 cm.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "Each side of a square is 11 cm. What is its area?",
+  "options": [
+   "44 cm²",
+   "22 cm²",
+   "121 cm²",
+   "132 cm²"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Area of square = side² = 11² = 121 cm².",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "Each side of a square is 16 cm. What is its area?",
+  "options": [
+   "64 cm²",
+   "32 cm²",
+   "272 cm²",
+   "256 cm²"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Area of square = side² = 16² = 256 cm².",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "ABCD is a cyclic quadrilateral with ∠A = 95°. What is ∠C?",
+  "options": [
+   "85°",
+   "95°",
+   "90°",
+   "100°"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Opposite angles of a cyclic quadrilateral are supplementary: ∠C = 180° − 95° = 85°.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "ABCD is a cyclic quadrilateral with ∠A = 80°. What is ∠C?",
+  "options": [
+   "80°",
+   "100°",
+   "90°",
+   "115°"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Opposite angles of a cyclic quadrilateral are supplementary: ∠C = 180° − 80° = 100°.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "AB is a diameter of a circle and C is a point on the circle. What is ∠ACB?",
+  "options": [
+   "45°",
+   "60°",
+   "90°",
+   "180°"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "The angle in a semicircle is a right angle, so ∠ACB = 90°.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "O is the centre of a circle and PT is a tangent touching the circle at T. What is ∠OTP?",
+  "options": [
+   "45°",
+   "60°",
+   "180°",
+   "90°"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "The radius to the point of contact is perpendicular to the tangent, so ∠OTP = 90°.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "What is each exterior angle of a regular pentagon?",
+  "options": [
+   "72°",
+   "108°",
+   "60°",
+   "36°"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Exterior angles sum to 360°, so each = 360° ÷ 5 = 72°.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "What is each exterior angle of a regular hexagon?",
+  "options": [
+   "120°",
+   "60°",
+   "51.43°",
+   "30°"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Exterior angles sum to 360°, so each = 360° ÷ 6 = 60°.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "A chord of a circle of radius 13 cm is at a distance of 5 cm from the centre. What is the length of the chord?",
+  "options": [
+   "12 cm",
+   "18 cm",
+   "24 cm",
+   "26 cm"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "The perpendicular from the centre bisects the chord. Half-chord = √(13² − 5²) = √144 = 12 cm, so chord = 2 × 12 = 24 cm.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "A chord of a circle of radius 10 cm is at a distance of 6 cm from the centre. What is the length of the chord?",
+  "options": [
+   "8 cm",
+   "20 cm",
+   "26 cm",
+   "16 cm"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "The perpendicular from the centre bisects the chord. Half-chord = √(10² − 6²) = √64 = 8 cm, so chord = 2 × 8 = 16 cm.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "A chord of a circle of radius 25 cm is at a distance of 7 cm from the centre. What is the length of the chord?",
+  "options": [
+   "48 cm",
+   "24 cm",
+   "32 cm",
+   "50 cm"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "The perpendicular from the centre bisects the chord. Half-chord = √(25² − 7²) = √576 = 24 cm, so chord = 2 × 24 = 48 cm.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "A chord of a circle of radius 17 cm is at a distance of 8 cm from the centre. What is the length of the chord?",
+  "options": [
+   "15 cm",
+   "30 cm",
+   "25 cm",
+   "34 cm"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "The perpendicular from the centre bisects the chord. Half-chord = √(17² − 8²) = √225 = 15 cm, so chord = 2 × 15 = 30 cm.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "From a point 13 cm from the centre of a circle of radius 5 cm, a tangent is drawn to the circle. What is the length of the tangent?",
+  "options": [
+   "8 cm",
+   "18 cm",
+   "12 cm",
+   "5 cm"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Radius to the point of contact is perpendicular to the tangent, so tangent = √(13² − 5²) = √144 = 12 cm.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "From a point 10 cm from the centre of a circle of radius 6 cm, a tangent is drawn to the circle. What is the length of the tangent?",
+  "options": [
+   "4 cm",
+   "16 cm",
+   "6 cm",
+   "8 cm"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Radius to the point of contact is perpendicular to the tangent, so tangent = √(10² − 6²) = √64 = 8 cm.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "From a point 25 cm from the centre of a circle of radius 24 cm, a tangent is drawn to the circle. What is the length of the tangent?",
+  "options": [
+   "7 cm",
+   "1 cm",
+   "49 cm",
+   "24 cm"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Radius to the point of contact is perpendicular to the tangent, so tangent = √(25² − 24²) = √49 = 7 cm.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "From a point 17 cm from the centre of a circle of radius 15 cm, a tangent is drawn to the circle. What is the length of the tangent?",
+  "options": [
+   "2 cm",
+   "8 cm",
+   "32 cm",
+   "15 cm"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Radius to the point of contact is perpendicular to the tangent, so tangent = √(17² − 15²) = √64 = 8 cm.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "O is the centre of a circle. Chord AB subtends ∠AOB = 80° at the centre and ∠ACB at a point C on the major arc. What is ∠ACB?",
+  "options": [
+   "80°",
+   "100°",
+   "40°",
+   "90°"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "The angle at the centre is twice the angle at the circumference: ∠ACB = 80° ÷ 2 = 40°.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "O is the centre of a circle. Chord AB subtends ∠AOB = 110° at the centre and ∠ACB at a point C on the major arc. What is ∠ACB?",
+  "options": [
+   "110°",
+   "70°",
+   "90°",
+   "55°"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "The angle at the centre is twice the angle at the circumference: ∠ACB = 110° ÷ 2 = 55°.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "O is the centre of a circle. Chord AB subtends ∠AOB = 140° at the centre and ∠ACB at a point C on the major arc. What is ∠ACB?",
+  "options": [
+   "70°",
+   "140°",
+   "40°",
+   "90°"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "The angle at the centre is twice the angle at the circumference: ∠ACB = 140° ÷ 2 = 70°.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "O is the centre of a circle and C is a point on the major arc AB. If ∠ACB = 35°, what is ∠AOB?",
+  "options": [
+   "35°",
+   "70°",
+   "145°",
+   "90°"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "The angle at the centre is twice the angle at the circumference: ∠AOB = 2 × 35° = 70°.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "O is the centre of a circle and C is a point on the major arc AB. If ∠ACB = 48°, what is ∠AOB?",
+  "options": [
+   "48°",
+   "132°",
+   "96°",
+   "90°"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "The angle at the centre is twice the angle at the circumference: ∠AOB = 2 × 48° = 96°.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "O is the centre of a circle and C is a point on the major arc AB. If ∠ACB = 62°, what is ∠AOB?",
+  "options": [
+   "62°",
+   "118°",
+   "90°",
+   "124°"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "The angle at the centre is twice the angle at the circumference: ∠AOB = 2 × 62° = 124°.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "What is the length of an arc of a circle of radius 7 cm subtending 90° at the centre? (Take π = 22/7)",
+  "options": [
+   "11 cm",
+   "44 cm",
+   "22 cm",
+   "21 cm"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Arc length = (90/360) × 2πr = (90/360) × 2 × (22/7) × 7 = 11 cm.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "What is the length of an arc of a circle of radius 14 cm subtending 90° at the centre? (Take π = 22/7)",
+  "options": [
+   "88 cm",
+   "22 cm",
+   "44 cm",
+   "32 cm"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Arc length = (90/360) × 2πr = (90/360) × 2 × (22/7) × 14 = 22 cm.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "What is the length of an arc of a circle of radius 21 cm subtending 120° at the centre? (Take π = 22/7)",
+  "options": [
+   "132 cm",
+   "88 cm",
+   "44 cm",
+   "66 cm"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Arc length = (120/360) × 2πr = (120/360) × 2 × (22/7) × 21 = 44 cm.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "What is the area of a sector of a circle of radius 7 cm with central angle 90°? (Take π = 22/7)",
+  "options": [
+   "154 cm²",
+   "77 cm²",
+   "11 cm²",
+   "38.5 cm²"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Sector area = (90/360) × πr² = (90/360) × (22/7) × 7² = 38.5 cm².",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "What is the area of a sector of a circle of radius 14 cm with central angle 90°? (Take π = 22/7)",
+  "options": [
+   "154 cm²",
+   "616 cm²",
+   "308 cm²",
+   "22 cm²"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Sector area = (90/360) × πr² = (90/360) × (22/7) × 14² = 154 cm².",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "What is the area of a sector of a circle of radius 21 cm with central angle 60°? (Take π = 22/7)",
+  "options": [
+   "1386 cm²",
+   "231 cm²",
+   "462 cm²",
+   "22 cm²"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Sector area = (60/360) × πr² = (60/360) × (22/7) × 21² = 231 cm².",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "What is the area of a sector of a circle of radius 14 cm with central angle 180°? (Take π = 22/7)",
+  "options": [
+   "616 cm²",
+   "44 cm²",
+   "308 cm²",
+   "318 cm²"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Sector area = (180/360) × πr² = (180/360) × (22/7) × 14² = 308 cm².",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "PQRS is a cyclic quadrilateral with ∠P = 105°. What is ∠R?",
+  "options": [
+   "105°",
+   "90°",
+   "85°",
+   "75°"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Opposite angles of a cyclic quadrilateral sum to 180°: ∠R = 180° − 105° = 75°.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "PQRS is a cyclic quadrilateral with ∠P = 75°. What is ∠R?",
+  "options": [
+   "105°",
+   "75°",
+   "90°",
+   "45°"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Opposite angles of a cyclic quadrilateral sum to 180°: ∠R = 180° − 75° = 105°.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "PQRS is a cyclic quadrilateral with ∠P = 120°. What is ∠R?",
+  "options": [
+   "120°",
+   "60°",
+   "90°",
+   "70°"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Opposite angles of a cyclic quadrilateral sum to 180°: ∠R = 180° − 120° = 60°.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "The diagonals of a rhombus are 12 cm and 16 cm. What is its area?",
+  "options": [
+   "192 cm²",
+   "28 cm²",
+   "96 cm²",
+   "56 cm²"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Area of rhombus = ½ × product of diagonals = ½ × 12 × 16 = 96 cm².",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "The diagonals of a rhombus are 10 cm and 24 cm. What is its area?",
+  "options": [
+   "240 cm²",
+   "34 cm²",
+   "68 cm²",
+   "120 cm²"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Area of rhombus = ½ × product of diagonals = ½ × 10 × 24 = 120 cm².",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "A trapezium has parallel sides of 10 cm and 16 cm, and the distance between them is 6 cm. What is its area?",
+  "options": [
+   "78 cm²",
+   "156 cm²",
+   "60 cm²",
+   "96 cm²"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Area of trapezium = ½ × (sum of parallel sides) × height = ½ × (10 + 16) × 6 = 78 cm².",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "A trapezium has parallel sides of 8 cm and 14 cm, and the distance between them is 5 cm. What is its area?",
+  "options": [
+   "110 cm²",
+   "55 cm²",
+   "40 cm²",
+   "70 cm²"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Area of trapezium = ½ × (sum of parallel sides) × height = ½ × (8 + 14) × 5 = 55 cm².",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "A trapezium has parallel sides of 12 cm and 20 cm, and the distance between them is 7 cm. What is its area?",
+  "options": [
+   "224 cm²",
+   "84 cm²",
+   "112 cm²",
+   "140 cm²"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Area of trapezium = ½ × (sum of parallel sides) × height = ½ × (12 + 20) × 7 = 112 cm².",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "ABCD is a trapezium with AB parallel to CD, vertices in order. If ∠A = 115°, what is ∠D?",
+  "options": [
+   "115°",
+   "90°",
+   "75°",
+   "65°"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "∠A and ∠D are co-interior angles between the parallel sides AB and CD, so they are supplementary: ∠D = 180° − 115° = 65°.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "A rectangle is 6 cm by 8 cm. What is the length of its diagonal?",
+  "options": [
+   "10 cm",
+   "14 cm",
+   "28 cm",
+   "7 cm"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Diagonal = √(6² + 8²) = √100 = 10 cm.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "A rectangle is 9 cm by 12 cm. What is the length of its diagonal?",
+  "options": [
+   "21 cm",
+   "15 cm",
+   "42 cm",
+   "8 cm"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Diagonal = √(9² + 12²) = √225 = 15 cm.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "The diagonals of parallelogram ABCD intersect at O. If AO = 7 cm, what is AC?",
+  "options": [
+   "7 cm",
+   "28 cm",
+   "14 cm",
+   "9 cm"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "The diagonals of a parallelogram bisect each other, so AC = 2 × AO = 2 × 7 = 14 cm.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "The diagonal of a square is 10 cm. What is its area?",
+  "options": [
+   "100 cm²",
+   "40 cm²",
+   "25 cm²",
+   "50 cm²"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Area of square = ½ × diagonal² = ½ × 10² = 50 cm².",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "The diagonal of a square is 14 cm. What is its area?",
+  "options": [
+   "98 cm²",
+   "196 cm²",
+   "56 cm²",
+   "49 cm²"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Area of square = ½ × diagonal² = ½ × 14² = 98 cm².",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "What is each interior angle of a regular polygon with 8 sides?",
+  "options": [
+   "45°",
+   "135°",
+   "120°",
+   "140°"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Each interior angle = (n − 2) × 180° ÷ n = (8 − 2) × 180° ÷ 8 = 135°.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "What is each interior angle of a regular polygon with 9 sides?",
+  "options": [
+   "40°",
+   "125°",
+   "140°",
+   "145°"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Each interior angle = (n − 2) × 180° ÷ n = (9 − 2) × 180° ÷ 9 = 140°.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "What is each interior angle of a regular polygon with 10 sides?",
+  "options": [
+   "36°",
+   "129°",
+   "149°",
+   "144°"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Each interior angle = (n − 2) × 180° ÷ n = (10 − 2) × 180° ÷ 10 = 144°.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "A parallelogram has base 14 cm and corresponding height 9 cm. What is its area?",
+  "options": [
+   "126 cm²",
+   "46 cm²",
+   "23 cm²",
+   "63 cm²"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Area of parallelogram = base × height = 14 × 9 = 126 cm².",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "A parallelogram has base 18 cm and corresponding height 7 cm. What is its area?",
+  "options": [
+   "50 cm²",
+   "126 cm²",
+   "25 cm²",
+   "63 cm²"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Area of parallelogram = base × height = 18 × 7 = 126 cm².",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "Two tangents PA and PB are drawn from an external point P to a circle with centre O. If ∠AOB = 110°, what is ∠APB?",
+  "options": [
+   "110°",
+   "55°",
+   "70°",
+   "90°"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "OA ⊥ PA and OB ⊥ PB, so in quadrilateral OAPB, ∠APB = 360° − 90° − 90° − 110° = 70°.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "Two tangents PA and PB are drawn from an external point P to a circle with centre O. If ∠AOB = 70°, what is ∠APB?",
+  "options": [
+   "70°",
+   "35°",
+   "90°",
+   "110°"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "OA ⊥ PA and OB ⊥ PB, so in quadrilateral OAPB, ∠APB = 360° − 90° − 90° − 70° = 110°.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "Two tangents PA and PB are drawn from an external point P to a circle with centre O. If ∠AOB = 130°, what is ∠APB?",
+  "options": [
+   "50°",
+   "130°",
+   "65°",
+   "90°"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "OA ⊥ PA and OB ⊥ PB, so in quadrilateral OAPB, ∠APB = 360° − 90° − 90° − 130° = 50°.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "ABCD is a cyclic quadrilateral with ∠A = 3x° and ∠C = (1x + 40)°. What is ∠A?",
+  "options": [
+   "35°",
+   "105°",
+   "75°",
+   "145°"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Opposite angles are supplementary: 3x + 1x + 40 = 180, so 4x = 140 and x = 35. Hence ∠A = 3 × 35 = 105°.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "ABCD is a cyclic quadrilateral with ∠A = 2x° and ∠C = (1x + 30)°. What is ∠A?",
+  "options": [
+   "50°",
+   "80°",
+   "100°",
+   "130°"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Opposite angles are supplementary: 2x + 1x + 30 = 180, so 3x = 150 and x = 50. Hence ∠A = 2 × 50 = 100°.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "ABCD is a cyclic quadrilateral with ∠A = 4x° and ∠C = (1x + 30)°. What is ∠A?",
+  "options": [
+   "30°",
+   "60°",
+   "150°",
+   "120°"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Opposite angles are supplementary: 4x + 1x + 30 = 180, so 5x = 150 and x = 30. Hence ∠A = 4 × 30 = 120°.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "O is the centre of a circle and chord AB subtends ∠AOB = 120° at the centre. What is the angle in the minor segment made by chord AB?",
+  "options": [
+   "120°",
+   "60°",
+   "130°",
+   "110°"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "The angle in the minor segment is half the reflex angle at the centre: ½ × (360° − 120°) = ½ × 240° = 120°.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "O is the centre of a circle and chord AB subtends ∠AOB = 100° at the centre. What is the angle in the minor segment made by chord AB?",
+  "options": [
+   "50°",
+   "130°",
+   "100°",
+   "80°"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "The angle in the minor segment is half the reflex angle at the centre: ½ × (360° − 100°) = ½ × 260° = 130°.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "O is the centre of a circle and chord AB subtends ∠AOB = 140° at the centre. What is the angle in the minor segment made by chord AB?",
+  "options": [
+   "70°",
+   "140°",
+   "110°",
+   "40°"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "The angle in the minor segment is half the reflex angle at the centre: ½ × (360° − 140°) = ½ × 220° = 110°.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "A ring is formed by two concentric circles of radii 14 cm and 7 cm. What is the area of the ring? (Take π = 22/7)",
+  "options": [
+   "616 cm²",
+   "154 cm²",
+   "472 cm²",
+   "462 cm²"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Area of ring = π(R² − r²) = (22/7) × (14² − 7²) = (22/7) × 147 = 462 cm².",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "A ring is formed by two concentric circles of radii 21 cm and 14 cm. What is the area of the ring? (Take π = 22/7)",
+  "options": [
+   "770 cm²",
+   "1386 cm²",
+   "616 cm²",
+   "154 cm²"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Area of ring = π(R² − r²) = (22/7) × (21² − 14²) = (22/7) × 245 = 770 cm².",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "The diagonals of a rhombus are 12 cm and 16 cm. What is the length of each side?",
+  "options": [
+   "14 cm",
+   "10 cm",
+   "12 cm",
+   "16 cm"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "The diagonals bisect each other at right angles, so side = √((12/2)² + (16/2)²) = √(36 + 64) = 10 cm.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "The diagonals of a rhombus are 10 cm and 24 cm. What is the length of each side?",
+  "options": [
+   "17 cm",
+   "10 cm",
+   "13 cm",
+   "24 cm"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "The diagonals bisect each other at right angles, so side = √((10/2)² + (24/2)²) = √(25 + 144) = 13 cm.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "The diagonals of a rhombus are 18 cm and 24 cm. What is the length of each side?",
+  "options": [
+   "21 cm",
+   "18 cm",
+   "24 cm",
+   "15 cm"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "The diagonals bisect each other at right angles, so side = √((18/2)² + (24/2)²) = √(81 + 144) = 15 cm.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "Each interior angle of a regular polygon is 150°. How many sides does it have?",
+  "options": [
+   "12",
+   "30",
+   "14",
+   "10"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Each exterior angle = 180° − 150° = 30°, so number of sides = 360° ÷ 30° = 12.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "Each interior angle of a regular polygon is 156°. How many sides does it have?",
+  "options": [
+   "24",
+   "15",
+   "17",
+   "13"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Each exterior angle = 180° − 156° = 24°, so number of sides = 360° ÷ 24° = 15.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "Each interior angle of a regular polygon is 160°. How many sides does it have?",
+  "options": [
+   "20",
+   "16",
+   "18",
+   "28"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Each exterior angle = 180° − 160° = 20°, so number of sides = 360° ÷ 20° = 18.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "How many diagonals does a polygon with 8 sides have?",
+  "options": [
+   "40",
+   "28",
+   "24",
+   "20"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Number of diagonals = n(n − 3)/2 = 8 × 5 ÷ 2 = 20.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "How many diagonals does a polygon with 10 sides have?",
+  "options": [
+   "35",
+   "70",
+   "45",
+   "30"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Number of diagonals = n(n − 3)/2 = 10 × 7 ÷ 2 = 35.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "How many diagonals does a polygon with 12 sides have?",
+  "options": [
+   "108",
+   "54",
+   "66",
+   "36"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Number of diagonals = n(n − 3)/2 = 12 × 9 ÷ 2 = 54.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "In a parallelogram, two adjacent angles are (2x + 10)° and (3x − 20)°. What is the larger of the two angles?",
+  "options": [
+   "86°",
+   "38°",
+   "94°",
+   "90°"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Adjacent angles are supplementary: 2x + 10 + 3x − 20 = 180, so x = 38. The angles are 86° and 94°, so the larger is 94°.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "In a parallelogram, two adjacent angles are (3x + 5)° and (2x + 25)°. What is the larger of the two angles?",
+  "options": [
+   "85°",
+   "30°",
+   "90°",
+   "95°"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Adjacent angles are supplementary: 3x + 5 + 2x + 25 = 180, so x = 30. The angles are 95° and 85°, so the larger is 95°.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "A tangent to a circle touches it at A and AB is a chord. The angle between the tangent and chord AB is 65°. What is the angle in the alternate segment made by chord AB?",
+  "options": [
+   "65°",
+   "115°",
+   "25°",
+   "130°"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "By the alternate segment theorem, the angle between tangent and chord equals the angle in the alternate segment, so it is 65°.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "A tangent to a circle touches it at A and AB is a chord. The angle between the tangent and chord AB is 55°. What is the angle in the alternate segment made by chord AB?",
+  "options": [
+   "125°",
+   "55°",
+   "35°",
+   "110°"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "By the alternate segment theorem, the angle between tangent and chord equals the angle in the alternate segment, so it is 55°.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "What is the perimeter of a sector of a circle of radius 14 cm with central angle 90°? (Take π = 22/7)",
+  "options": [
+   "22 cm",
+   "88 cm",
+   "50 cm",
+   "36 cm"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Arc length = (90/360) × 2 × (22/7) × 14 = 22 cm. Perimeter = arc + 2 × radius = 22 + 28 = 50 cm.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "What is the perimeter of a sector of a circle of radius 21 cm with central angle 60°? (Take π = 22/7)",
+  "options": [
+   "22 cm",
+   "132 cm",
+   "43 cm",
+   "64 cm"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Arc length = (60/360) × 2 × (22/7) × 21 = 22 cm. Perimeter = arc + 2 × radius = 22 + 42 = 64 cm.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "What is the perimeter of a sector of a circle of radius 7 cm with central angle 180°? (Take π = 22/7)",
+  "options": [
+   "36 cm",
+   "22 cm",
+   "44 cm",
+   "29 cm"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Arc length = (180/360) × 2 × (22/7) × 7 = 22 cm. Perimeter = arc + 2 × radius = 22 + 14 = 36 cm.",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "The circumference of a circle is 88 cm. What is its area? (Take π = 22/7)",
+  "options": [
+   "276.57 cm²",
+   "616 cm²",
+   "176 cm²",
+   "308 cm²"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "2πr = 88 gives r = 88 ÷ (2 × 22/7) = 14 cm. Area = πr² = (22/7) × 14² = 616 cm².",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "The circumference of a circle is 44 cm. What is its area? (Take π = 22/7)",
+  "options": [
+   "138.29 cm²",
+   "88 cm²",
+   "154 cm²",
+   "77 cm²"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "2πr = 44 gives r = 44 ÷ (2 × 22/7) = 7 cm. Area = πr² = (22/7) × 7² = 154 cm².",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ },
+ {
+  "question": "The circumference of a circle is 132 cm. What is its area? (Take π = 22/7)",
+  "options": [
+   "414.86 cm²",
+   "264 cm²",
+   "693 cm²",
+   "1386 cm²"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "2πr = 132 gives r = 132 ÷ (2 × 22/7) = 21 cm. Area = πr² = (22/7) × 21² = 1386 cm².",
+  "topic": "Geometry: Circles & Quadrilaterals"
+ }
+],
+ "mensuration2d": [
+ {
+  "question": "What is the area of a square of side 9 cm?",
+  "options": [
+   "36 cm²",
+   "90 cm²",
+   "100 cm²",
+   "81 cm²"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Area of a square = side² = 9² = 81 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "What is the area of a square of side 13 cm?",
+  "options": [
+   "52 cm²",
+   "182 cm²",
+   "196 cm²",
+   "169 cm²"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Area of a square = side² = 13² = 169 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "What is the area of a square of side 16 cm?",
+  "options": [
+   "64 cm²",
+   "272 cm²",
+   "289 cm²",
+   "256 cm²"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Area of a square = side² = 16² = 256 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "What is the perimeter of a square of side 14 cm?",
+  "options": [
+   "56 cm",
+   "28 cm",
+   "196 cm",
+   "60 cm"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Perimeter of a square = 4 × side = 4 × 14 = 56 cm.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "What is the perimeter of a square of side 21 cm?",
+  "options": [
+   "42 cm",
+   "84 cm",
+   "441 cm",
+   "88 cm"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Perimeter of a square = 4 × side = 4 × 21 = 84 cm.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "A rectangle is 12 cm long and 8 cm wide. What is its area?",
+  "options": [
+   "40 cm²",
+   "108 cm²",
+   "96 cm²",
+   "104 cm²"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Area of a rectangle = length × breadth = 12 × 8 = 96 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "A rectangle is 15 cm long and 9 cm wide. What is its area?",
+  "options": [
+   "135 cm²",
+   "48 cm²",
+   "150 cm²",
+   "144 cm²"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Area of a rectangle = length × breadth = 15 × 9 = 135 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "A rectangle is 20 cm long and 7 cm wide. What is its area?",
+  "options": [
+   "54 cm²",
+   "160 cm²",
+   "140 cm²",
+   "147 cm²"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Area of a rectangle = length × breadth = 20 × 7 = 140 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "A rectangle is 18 m long and 11 m wide. What is its perimeter?",
+  "options": [
+   "29 m",
+   "198 m",
+   "47 m",
+   "58 m"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Perimeter = 2(length + breadth) = 2(18 + 11) = 58 m.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "A rectangle is 25 m long and 14 m wide. What is its perimeter?",
+  "options": [
+   "39 m",
+   "350 m",
+   "78 m",
+   "64 m"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Perimeter = 2(length + breadth) = 2(25 + 14) = 78 m.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "What is the area of a triangle with base 16 cm and height 9 cm?",
+  "options": [
+   "144 cm²",
+   "72 cm²",
+   "88 cm²",
+   "81 cm²"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Area = ½ × base × height = ½ × 16 × 9 = 72 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "What is the area of a triangle with base 24 cm and height 15 cm?",
+  "options": [
+   "360 cm²",
+   "204 cm²",
+   "195 cm²",
+   "180 cm²"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Area = ½ × base × height = ½ × 24 × 15 = 180 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "The sides of a triangle are 9 cm, 12 cm and 15 cm. What is its perimeter?",
+  "options": [
+   "21 cm",
+   "41 cm",
+   "30 cm",
+   "36 cm"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Perimeter = 9 + 12 + 15 = 36 cm.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "The sides of a triangle are 13 cm, 14 cm and 15 cm. What is its perimeter?",
+  "options": [
+   "42 cm",
+   "27 cm",
+   "47 cm",
+   "30 cm"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Perimeter = 13 + 14 + 15 = 42 cm.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "A parallelogram has base 18 cm and corresponding height 7 cm. What is its area?",
+  "options": [
+   "126 cm²",
+   "63 cm²",
+   "50 cm²",
+   "144 cm²"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Area of a parallelogram = base × height = 18 × 7 = 126 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "A parallelogram has base 22 cm and corresponding height 9 cm. What is its area?",
+  "options": [
+   "99 cm²",
+   "62 cm²",
+   "198 cm²",
+   "220 cm²"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Area of a parallelogram = base × height = 22 × 9 = 198 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "The diagonals of a rhombus are 16 cm and 12 cm. What is its area?",
+  "options": [
+   "192 cm²",
+   "96 cm²",
+   "28 cm²",
+   "106 cm²"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Area of a rhombus = ½ × d₁ × d₂ = ½ × 16 × 12 = 96 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "The diagonals of a rhombus are 20 cm and 18 cm. What is its area?",
+  "options": [
+   "360 cm²",
+   "180 cm²",
+   "38 cm²",
+   "190 cm²"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Area of a rhombus = ½ × d₁ × d₂ = ½ × 20 × 18 = 180 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "A trapezium has parallel sides 14 cm and 10 cm, and the distance between them is 8 cm. What is its area?",
+  "options": [
+   "192 cm²",
+   "96 cm²",
+   "104 cm²",
+   "112 cm²"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Area = ½ × (sum of parallel sides) × height = ½ × (14 + 10) × 8 = 96 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "A trapezium has parallel sides 22 cm and 16 cm, and the distance between them is 9 cm. What is its area?",
+  "options": [
+   "342 cm²",
+   "171 cm²",
+   "180 cm²",
+   "198 cm²"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Area = ½ × (sum of parallel sides) × height = ½ × (22 + 16) × 9 = 171 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "Taking π = 22/7, what is the area of a circle of radius 7 cm?",
+  "options": [
+   "44 cm²",
+   "176 cm²",
+   "616 cm²",
+   "154 cm²"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Area = πr² = (22/7) × 7² = 154 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "Taking π = 22/7, what is the area of a circle of radius 14 cm?",
+  "options": [
+   "88 cm²",
+   "638 cm²",
+   "1386 cm²",
+   "616 cm²"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Area = πr² = (22/7) × 14² = 616 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "Taking π = 22/7, what is the circumference of a circle of radius 7 cm?",
+  "options": [
+   "22 cm",
+   "154 cm",
+   "66 cm",
+   "44 cm"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Circumference = 2πr = 2 × (22/7) × 7 = 44 cm.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "Taking π = 22/7, what is the circumference of a circle of radius 21 cm?",
+  "options": [
+   "66 cm",
+   "132 cm",
+   "1386 cm",
+   "154 cm"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Circumference = 2πr = 2 × (22/7) × 21 = 132 cm.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "Taking π = 22/7, what is the area of a sector of a circle of radius 14 cm with central angle 90°?",
+  "options": [
+   "154 cm²",
+   "616 cm²",
+   "308 cm²",
+   "231 cm²"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Sector area = (θ/360°)πr² = (90/360) × (22/7) × 14² = 154 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "Taking π = 22/7, what is the area of a semicircle of radius 7 cm?",
+  "options": [
+   "77 cm²",
+   "154 cm²",
+   "22 cm²",
+   "99 cm²"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Area of a semicircle = ½πr² = ½ × (22/7) × 7² = 77 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "The area of a square is 225 cm². What is the length of its side?",
+  "options": [
+   "25 cm",
+   "15 cm",
+   "20 cm",
+   "12 cm"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Side = √area = √225 = 15 cm.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "A rectangle has area 240 cm² and breadth 12 cm. What is its length?",
+  "options": [
+   "12 cm",
+   "20 cm",
+   "24 cm",
+   "18 cm"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Length = area ÷ breadth = 240 ÷ 12 = 20 cm.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "A triangle has area 90 cm² and base 15 cm. What is its height?",
+  "options": [
+   "6 cm",
+   "15 cm",
+   "10 cm",
+   "12 cm"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Height = 2 × area ÷ base = 2 × 90 ÷ 15 = 12 cm.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "Taking π = 22/7, a circle has circumference 88 cm. What is its radius?",
+  "options": [
+   "7 cm",
+   "14 cm",
+   "28 cm",
+   "11 cm"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "2πr = 88, so r = 88 ÷ (2 × 22/7) = 14 cm.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "A path 3 m wide is built inside a rectangular park 50 m long and 30 m wide, running along all four sides. What is the area of the path?",
+  "options": [
+   "480 m²",
+   "231 m²",
+   "444 m²",
+   "1056 m²"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Inner rectangle = (50 − 6) × (30 − 6) = 44 × 24 = 1056 m². Path area = 1500 − 1056 = 444 m².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "A path 2 m wide is built inside a rectangular park 40 m long and 26 m wide, running along all four sides. What is the area of the path?",
+  "options": [
+   "264 m²",
+   "128 m²",
+   "792 m²",
+   "248 m²"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Inner rectangle = (40 − 4) × (26 − 4) = 36 × 22 = 792 m². Path area = 1040 − 792 = 248 m².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "A path 2 m wide runs outside around a square garden of side 30 m. What is the area of the path?",
+  "options": [
+   "240 m²",
+   "124 m²",
+   "256 m²",
+   "1156 m²"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Outer square side = 30 + 4 = 34 m. Path area = 34² − 30² = 1156 − 900 = 256 m².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "A path 3 m wide runs outside around a rectangular field 36 m by 24 m. What is the area of the path?",
+  "options": [
+   "396 m²",
+   "360 m²",
+   "189 m²",
+   "1260 m²"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Outer rectangle = 42 × 30 = 1260 m². Path area = 1260 − 864 = 396 m².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "A rectangular field 45 m long and 30 m wide is fenced once all around at ₹60 per metre. What is the total cost?",
+  "options": [
+   "₹9000",
+   "₹8100",
+   "₹4500",
+   "₹9600"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Perimeter = 2(45 + 30) = 150 m. Cost = 150 × ₹60 = ₹9000.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "A square plot of side 25 m is fenced with 3 rounds of wire costing ₹40 per metre. What is the total cost of the wire?",
+  "options": [
+   "₹4000",
+   "₹5000",
+   "₹13000",
+   "₹12000"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "One round = 4 × 25 = 100 m; 3 rounds = 300 m. Cost = 300 × ₹40 = ₹12000.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "A floor 9 m long and 6 m wide is tiled with square tiles of side 50 cm. How many tiles are needed?",
+  "options": [
+   "108 tiles",
+   "162 tiles",
+   "216 tiles",
+   "240 tiles"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Floor area = 9 × 6 = 54 m². One tile = 0.5 × 0.5 = 0.25 m². Tiles = 54 ÷ 0.25 = 216.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "A floor 12 m by 8 m is covered with rectangular tiles 40 cm by 20 cm, each costing ₹25. What is the total cost of the tiles?",
+  "options": [
+   "₹15000",
+   "₹30000",
+   "₹27500",
+   "₹32500"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Floor area = 96 m²; one tile = 0.4 × 0.2 = 0.08 m², so 1200 tiles are needed. Cost = 1200 × ₹25 = ₹30000.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "Taking π = 22/7, a circle of diameter 14 cm is cut out from a square sheet of side 14 cm. What is the area of the remaining (shaded) part of the sheet?",
+  "options": [
+   "42 cm²",
+   "154 cm²",
+   "64 cm²",
+   "196 cm²"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Square area = 14² = 196 cm²; circle radius = 7 cm, area = (22/7) × 49 = 154 cm². Remaining area = 196 − 154 = 42 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "Taking π = 22/7, a semicircular piece of radius 7 cm is cut out from a rectangular sheet 20 cm by 14 cm. What is the area of the remaining part?",
+  "options": [
+   "126 cm²",
+   "77 cm²",
+   "203 cm²",
+   "210 cm²"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Rectangle area = 280 cm²; semicircle area = ½ × (22/7) × 7² = 77 cm². Remaining = 280 − 77 = 203 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "Using Heron's formula, what is the area of a triangle with sides 13 cm, 14 cm and 15 cm?",
+  "options": [
+   "84 cm²",
+   "96 cm²",
+   "91 cm²",
+   "70 cm²"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "s = (13 + 14 + 15)/2 = 21. Area = √[s(s−a)(s−b)(s−c)] = √[21 × 8 × 7 × 6] = 84 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "Using Heron's formula, what is the area of a triangle with sides 10 cm, 17 cm and 21 cm?",
+  "options": [
+   "96 cm²",
+   "85 cm²",
+   "70 cm²",
+   "84 cm²"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "s = (10 + 17 + 21)/2 = 24. Area = √[s(s−a)(s−b)(s−c)] = √[24 × 14 × 7 × 3] = 84 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "What is the area of an equilateral triangle of side 12 cm?",
+  "options": [
+   "18√3 cm²",
+   "36√3 cm²",
+   "48√3 cm²",
+   "72√3 cm²"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Area of an equilateral triangle = (√3/4) × side² = (√3/4) × 12² = 36√3 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "What is the area of an equilateral triangle of side 16 cm?",
+  "options": [
+   "32√3 cm²",
+   "64√3 cm²",
+   "76√3 cm²",
+   "128√3 cm²"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Area of an equilateral triangle = (√3/4) × side² = (√3/4) × 16² = 64√3 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "Taking π = 22/7, what is the length of the arc of a sector of radius 21 cm and central angle 120°?",
+  "options": [
+   "44 cm",
+   "132 cm",
+   "462 cm",
+   "66 cm"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Arc length = (θ/360°) × 2πr = (120/360) × 2 × (22/7) × 21 = 44 cm.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "Taking π = 22/7, what is the area of a sector of radius 14 cm and central angle 135°?",
+  "options": [
+   "308 cm²",
+   "616 cm²",
+   "385 cm²",
+   "231 cm²"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Sector area = (135/360) × (22/7) × 14² = 231 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "Taking π = 22/7, what is the area of an annulus (ring) with outer radius 14 cm and inner radius 7 cm?",
+  "options": [
+   "616 cm²",
+   "154 cm²",
+   "770 cm²",
+   "462 cm²"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Annulus area = π(R² − r²) = (22/7) × (196 − 49) = (22/7) × 147 = 462 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "Taking π = 22/7, what is the area of an annulus (ring) with outer radius 21 cm and inner radius 14 cm?",
+  "options": [
+   "1386 cm²",
+   "154 cm²",
+   "770 cm²",
+   "1078 cm²"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Annulus area = π(R² − r²) = (22/7) × (441 − 196) = (22/7) × 245 = 770 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "A rectangle is 9 cm long and 12 cm wide. What is the length of its diagonal?",
+  "options": [
+   "21 cm",
+   "13 cm",
+   "15 cm",
+   "18 cm"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Diagonal = √(9² + 12²) = √(81 + 144) = √225 = 15 cm.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "What is the diagonal of a square of side 10 cm?",
+  "options": [
+   "10√2 cm",
+   "20 cm",
+   "10 cm",
+   "5√2 cm"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Diagonal of a square = side × √2 = 10√2 cm.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "The diagonals of a rhombus are 16 cm and 12 cm. What is the length of each side?",
+  "options": [
+   "14 cm",
+   "20 cm",
+   "10 cm",
+   "8 cm"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Diagonals bisect each other at right angles, so side = √(8² + 6²) = √100 = 10 cm.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "Taking π = 22/7, the circumference of a circle is 132 cm. What is its area?",
+  "options": [
+   "1386 cm²",
+   "616 cm²",
+   "924 cm²",
+   "1232 cm²"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "2πr = 132 gives r = 21 cm. Area = (22/7) × 21² = 1386 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "Taking π = 22/7, the area of a circle is 616 cm². What is its circumference?",
+  "options": [
+   "44 cm",
+   "88 cm",
+   "176 cm",
+   "66 cm"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "πr² = 616 gives r² = 196, so r = 14 cm. Circumference = 2 × (22/7) × 14 = 88 cm.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "The diagonal of a square is 12 cm. What is its area?",
+  "options": [
+   "144 cm²",
+   "36 cm²",
+   "60 cm²",
+   "72 cm²"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Area of a square = diagonal²/2 = 144/2 = 72 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "The area of a square is 200 cm². What is the length of its diagonal?",
+  "options": [
+   "10 cm",
+   "40 cm",
+   "20 cm",
+   "14 cm"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Diagonal² = 2 × area = 400, so diagonal = 20 cm.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "The length and breadth of a rectangle are in the ratio 5 : 3 and its perimeter is 64 cm. What is its area?",
+  "options": [
+   "135 cm²",
+   "240 cm²",
+   "375 cm²",
+   "256 cm²"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Let length = 5x, breadth = 3x. Perimeter 2(5x + 3x) = 64 gives x = 4, so length = 20 cm, breadth = 12 cm. Area = 240 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "The length and breadth of a rectangle are in the ratio 5 : 3 and its area is 540 cm². What is its perimeter?",
+  "options": [
+   "96 cm",
+   "80 cm",
+   "108 cm",
+   "84 cm"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Let length = 5x, breadth = 3x. Area 15x² = 540 gives x = 6, so length = 30 cm, breadth = 18 cm. Perimeter = 2(30 + 18) = 96 cm.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "A parallelogram has adjacent sides 15 cm and 9 cm, and the height on the 15 cm side is 6 cm. What is its perimeter?",
+  "options": [
+   "90 cm",
+   "30 cm",
+   "48 cm",
+   "54 cm"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Perimeter = 2 × (15 + 9) = 48 cm. (The height is needed for area, not perimeter.)",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "A rhombus has area 240 cm² and one diagonal of 20 cm. What is the length of the other diagonal?",
+  "options": [
+   "12 cm",
+   "24 cm",
+   "20 cm",
+   "30 cm"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "½ × 20 × d = 240, so d = 480 ÷ 20 = 24 cm.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "An isosceles trapezium has parallel sides 20 cm and 12 cm and each non-parallel side is 5 cm. What is its perimeter?",
+  "options": [
+   "37 cm",
+   "47 cm",
+   "42 cm",
+   "32 cm"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Perimeter = 20 + 12 + 5 + 5 = 42 cm.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "A trapezium has area 140 cm² and the distance between its parallel sides is 10 cm. What is the sum of the lengths of the parallel sides?",
+  "options": [
+   "14 cm",
+   "20 cm",
+   "35 cm",
+   "28 cm"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "½ × (sum of parallel sides) × 10 = 140, so sum = 280 ÷ 10 = 28 cm.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "Taking π = 22/7, what is the perimeter of a semicircular region of radius 14 cm?",
+  "options": [
+   "72 cm",
+   "88 cm",
+   "44 cm",
+   "58 cm"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Perimeter = semicircular arc + diameter = πr + 2r = (22/7) × 14 + 28 = 44 + 28 = 72 cm.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "Taking π = 22/7, what is the perimeter of a quadrant (quarter circle) of radius 14 cm?",
+  "options": [
+   "50 cm",
+   "72 cm",
+   "22 cm",
+   "88 cm"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Perimeter = quarter arc + 2 radii = ½ × (22/7) × 14 + 28 = 22 + 28 = 50 cm.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "Taking π = 22/7, a circular garden of radius 14 m has a path 7 m wide around it on the outside. What is the area of the path?",
+  "options": [
+   "770 m²",
+   "1386 m²",
+   "154 m²",
+   "924 m²"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Outer radius = 21 m. Path area = π(21² − 14²) = (22/7) × 245 = 770 m².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "Taking π = 22/7, a circular garden of radius 21 m has a path 7 m wide around it on the outside. What is the area of the path?",
+  "options": [
+   "2464 m²",
+   "154 m²",
+   "1078 m²",
+   "1232 m²"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Outer radius = 28 m. Path area = π(28² − 21²) = (22/7) × 343 = 1078 m².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "Two paths, each 4 m wide, cross at right angles through the centre of a rectangular park 50 m long and 30 m wide, one along the length and one along the breadth. What is the total area of the paths?",
+  "options": [
+   "304 m²",
+   "320 m²",
+   "288 m²",
+   "1196 m²"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Path area = 50 × 4 + 30 × 4 − 4 × 4 (the crossing counted twice) = 200 + 120 − 16 = 304 m².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "Two paths, each 5 m wide, cross at right angles through the centre of a rectangular park 60 m long and 40 m wide, one along the length and one along the breadth. What is the total area of the paths?",
+  "options": [
+   "500 m²",
+   "450 m²",
+   "475 m²",
+   "1925 m²"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Path area = 60 × 5 + 40 × 5 − 5 × 5 (the crossing counted twice) = 300 + 200 − 25 = 475 m².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "A wire in the shape of a square of side 15 cm is bent into a rectangle of length 20 cm. What is the breadth of the rectangle?",
+  "options": [
+   "10 cm",
+   "15 cm",
+   "5 cm",
+   "20 cm"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Wire length = 4 × 15 = 60 cm. For the rectangle, 2(20 + breadth) = 60, so breadth = 10 cm.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "A wire in the shape of a rectangle 18 cm by 12 cm is bent into a square. What is the area of the square?",
+  "options": [
+   "225 cm²",
+   "216 cm²",
+   "240 cm²",
+   "196 cm²"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Wire length = 2(18 + 12) = 60 cm, so the square's side = 60 ÷ 4 = 15 cm and its area = 225 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "An isosceles triangle has equal sides of 13 cm each and a base of 10 cm. What is its area?",
+  "options": [
+   "65 cm²",
+   "60 cm²",
+   "130 cm²",
+   "50 cm²"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Height = √(13² − 5²) = √(169 − 25) = 12 cm. Area = ½ × 10 × 12 = 60 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "Taking π = 22/7, four quadrants of radius 14 cm are cut out from the four corners of a square sheet of side 28 cm. What is the area of the remaining part?",
+  "options": [
+   "476 cm²",
+   "616 cm²",
+   "168 cm²",
+   "322 cm²"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "The four quadrants together make one circle of radius 14 cm, area (22/7) × 14² = 616 cm². Remaining area = 28² − 616 = 784 − 616 = 168 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "Taking π = 22/7, two semicircular regions of radius 7 cm are cut out from a rectangular sheet 28 cm by 14 cm. What is the area of the remaining part?",
+  "options": [
+   "315 cm²",
+   "238 cm²",
+   "154 cm²",
+   "252 cm²"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "The two semicircles make one circle of radius 7 cm, area 154 cm². Remaining area = 392 − 154 = 238 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "A square is inscribed in a circle of diameter 28 cm. What is the area of the square?",
+  "options": [
+   "784 cm²",
+   "196 cm²",
+   "448 cm²",
+   "392 cm²"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "The circle's diameter is the square's diagonal, so area = diagonal²/2 = 28²/2 = 392 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "Taking π = 22/7, a square of area 200 cm² is inscribed in a circle. What is the area of the circle, approximately?",
+  "options": [
+   "1257.14 cm²",
+   "200 cm²",
+   "157.14 cm²",
+   "314.29 cm²"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Diagonal of the square = √(2 × 200) = 20 cm, so the circle's radius = 10 cm. Area = (22/7) × 100 = 314.29 cm² (approx.).",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "A rectangular field 60 m by 40 m is fenced with 3 rounds of wire at ₹45 per metre, leaving a gate 4 m wide unfenced in each round. What is the total cost?",
+  "options": [
+   "₹27000",
+   "₹26460",
+   "₹25460",
+   "₹8820"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Perimeter = 2(60 + 40) = 200 m; per round wire = 200 − 4 = 196 m. Total wire = 3 × 196 = 588 m. Cost = 588 × ₹45 = ₹26460.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "Fencing a square plot with 2 rounds of wire at ₹30 per metre costs ₹7200 in total. What is the area of the plot?",
+  "options": [
+   "3600 m²",
+   "1440 m²",
+   "900 m²",
+   "600 m²"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Total wire = 7200 ÷ 30 = 240 m, so one round (perimeter) = 120 m and side = 30 m. Area = 900 m².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "A floor 12 m by 9 m is tiled with square tiles of side 60 cm. If 10% extra tiles are bought for breakage, how many tiles are bought in all?",
+  "options": [
+   "300 tiles",
+   "310 tiles",
+   "330 tiles",
+   "360 tiles"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Floor area = 108 m²; one tile = 0.36 m², so 300 tiles are needed. With 10% extra: 300 × 1.1 = 330 tiles.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "A floor 10 m by 8 m has a border 1 m wide all around it which alone is tiled with square tiles of side 50 cm. How many tiles are needed for the border?",
+  "options": [
+   "320 tiles",
+   "64 tiles",
+   "160 tiles",
+   "128 tiles"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Border area = 80 − 8 × 6 = 80 − 48 = 32 m². One tile = 0.25 m², so tiles = 32 ÷ 0.25 = 128.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "Taking π = 22/7, the difference between the outer and inner circumferences of a circular ring is 44 cm. What is the width of the ring?",
+  "options": [
+   "14 cm",
+   "7 cm",
+   "3.5 cm",
+   "11 cm"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "2π(R − r) = 44, so width R − r = 44 ÷ (2 × 22/7) = 7 cm.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "Taking π = 22/7, an annulus has area 462 cm² and outer radius 14 cm. What is its inner radius?",
+  "options": [
+   "10 cm",
+   "5 cm",
+   "12 cm",
+   "7 cm"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "π(14² − r²) = 462 gives 196 − r² = 147, so r² = 49 and r = 7 cm.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "Taking π = 22/7, what is the perimeter of a sector of radius 21 cm and central angle 120°?",
+  "options": [
+   "44 cm",
+   "86 cm",
+   "132 cm",
+   "65 cm"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Arc length = (120/360) × 2 × (22/7) × 21 = 44 cm. Perimeter = arc + 2 radii = 44 + 42 = 86 cm.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "Taking π = 22/7, a sector of radius 14 cm has area 154 cm². What is its central angle?",
+  "options": [
+   "45 degrees",
+   "120 degrees",
+   "90 degrees",
+   "60 degrees"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "(θ/360) × (22/7) × 14² = 154, i.e. (θ/360) × 616 = 154, so θ = 90 degrees.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "The diagonals of a rhombus are in the ratio 3 : 4 and its area is 216 cm². What is the length of each side?",
+  "options": [
+   "12 cm",
+   "18 cm",
+   "10 cm",
+   "15 cm"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Let the diagonals be 3x and 4x. Area = ½ × 3x × 4x = 6x² = 216, so x = 6 and the diagonals are 18 cm and 24 cm. Side = √(9² + 12²) = 15 cm.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "The diagonals of a rhombus add up to 28 cm and its area is 96 cm². What is the length of each side?",
+  "options": [
+   "14 cm",
+   "12 cm",
+   "10 cm",
+   "8 cm"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "d₁ + d₂ = 28 and ½d₁d₂ = 96, so d₁d₂ = 192; hence the diagonals are 12 cm and 16 cm. Side = √(6² + 8²) = 10 cm.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "The length of a rectangle exceeds its breadth by 5 cm and its area is 300 cm². What is its perimeter?",
+  "options": [
+   "70 cm",
+   "60 cm",
+   "80 cm",
+   "55 cm"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Let breadth = x; x(x + 5) = 300 gives x = 15, so length = 20 cm. Perimeter = 2(20 + 15) = 70 cm.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "A rectangle has perimeter 56 cm and its length exceeds its breadth by 8 cm. What is its area?",
+  "options": [
+   "180 cm²",
+   "196 cm²",
+   "160 cm²",
+   "168 cm²"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Length + breadth = 28 and length − breadth = 8, so length = 18 cm, breadth = 10 cm. Area = 180 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "The sides of a triangle are in the ratio 3 : 4 : 5 and its perimeter is 60 cm. What is its area?",
+  "options": [
+   "300 cm²",
+   "120 cm²",
+   "150 cm²",
+   "180 cm²"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Sides are 15 cm, 20 cm and 25 cm (3x + 4x + 5x = 60 gives x = 5). Since 15² + 20² = 25² it is right-angled, so area = ½ × 15 × 20 = 150 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "An isosceles triangle has perimeter 50 cm and base 16 cm. What is its area?",
+  "options": [
+   "136 cm²",
+   "120 cm²",
+   "240 cm²",
+   "100 cm²"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Each equal side = (50 − 16)/2 = 17 cm. Height = √(17² − 8²) = √(289 − 64) = 15 cm. Area = ½ × 16 × 15 = 120 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "A path of uniform width built inside a rectangular park 50 m by 30 m, along all four sides, has area 444 m². What is the width of the path?",
+  "options": [
+   "3 m",
+   "2 m",
+   "4 m",
+   "6 m"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Inner area = 1500 − 444 = 1056 m². With width w, (50 − 2w)(30 − 2w) = 1056, which gives w = 3 m (check: 44 × 24 = 1056).",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "A path of uniform width built outside around a square garden of side 20 m has area 176 m². What is the width of the path?",
+  "options": [
+   "4 m",
+   "1 m",
+   "3 m",
+   "2 m"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Outer area = 400 + 176 = 576 m², so the outer side = 24 m. Width = (24 − 20)/2 = 2 m.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "Taking π = 22/7, a wire in the shape of a square of side 22 cm is bent into a circle. What is the area enclosed by the circle?",
+  "options": [
+   "616 cm²",
+   "484 cm²",
+   "154 cm²",
+   "528 cm²"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Wire length = 4 × 22 = 88 cm = 2πr, so r = 14 cm. Area = (22/7) × 14² = 616 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "Taking π = 22/7, a wire in the shape of a circle of radius 14 cm is bent into a square. What is the area enclosed by the square?",
+  "options": [
+   "616 cm²",
+   "400 cm²",
+   "484 cm²",
+   "352 cm²"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Wire length = 2 × (22/7) × 14 = 88 cm, so the square's side = 88 ÷ 4 = 22 cm and its area = 484 cm².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "Taking π = 22/7, a wheel of diameter 70 cm rolls along the ground. How many revolutions does it make to cover 440 m?",
+  "options": [
+   "100 revolutions",
+   "200 revolutions",
+   "220 revolutions",
+   "440 revolutions"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Circumference = (22/7) × 70 = 220 cm = 2.2 m. Revolutions = 440 ÷ 2.2 = 200.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "Taking π = 22/7, a wheel of diameter 56 cm makes 500 revolutions. What distance does it cover?",
+  "options": [
+   "880 m",
+   "440 m",
+   "1760 m",
+   "800 m"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Circumference = (22/7) × 56 = 176 cm = 1.76 m. Distance = 500 × 1.76 = 880 m.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "Taking π = 22/7, a cow is tied by a rope 14 m long at a corner of a square field, so it can graze inside the field. What area can it graze?",
+  "options": [
+   "308 m²",
+   "616 m²",
+   "231 m²",
+   "154 m²"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "At a corner the cow grazes a quadrant of radius 14 m: area = ¼ × (22/7) × 14² = 154 m².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "Taking π = 22/7, a cow is tied by a rope 21 m long at a corner of a square field, so it can graze inside the field. What area can it graze?",
+  "options": [
+   "693 m²",
+   "346.5 m²",
+   "1386 m²",
+   "423.5 m²"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "At a corner the cow grazes a quadrant of radius 21 m: area = ¼ × (22/7) × 21² = 346.5 m².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "An L-shaped plot has corners, in metres, at (0, 0), (12, 0), (12, 5), (7, 5), (7, 10) and (0, 10), taken in order. What is its area?",
+  "options": [
+   "120 m²",
+   "85 m²",
+   "70 m²",
+   "95 m²"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Split it into a 12 m by 5 m rectangle (60 m²) and a 7 m by 5 m rectangle above it (35 m²). Total area = 60 + 35 = 95 m².",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "A staircase-shaped plot has corners, in metres, at (0, 0), (15, 0), (15, 4), (10, 4), (10, 8), (5, 8), (5, 12) and (0, 12), taken in order. What is its perimeter?",
+  "options": [
+   "42 m",
+   "54 m",
+   "66 m",
+   "48 m"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Adding the side lengths in order: 15 + 4 + 5 + 4 + 5 + 4 + 5 + 12 = 54 m.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "An isosceles trapezium has parallel sides 26 cm and 10 cm and height 6 cm. What is its perimeter?",
+  "options": [
+   "46 cm",
+   "48 cm",
+   "56 cm",
+   "66 cm"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Each non-parallel side overhangs by (26 − 10)/2 = 8 cm, so its length = √(8² + 6²) = 10 cm. Perimeter = 26 + 10 + 10 + 10 = 56 cm.",
+  "topic": "Mensuration 2D"
+ },
+ {
+  "question": "A rhombus has side 13 cm and one diagonal of 10 cm. What is its area?",
+  "options": [
+   "130 cm²",
+   "60 cm²",
+   "120 cm²",
+   "240 cm²"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Half the other diagonal = √(13² − 5²) = √(169 − 25) = 12 cm, so the other diagonal is 24 cm. Area = ½ × 10 × 24 = 120 cm².",
+  "topic": "Mensuration 2D"
  }
 ]
 };
