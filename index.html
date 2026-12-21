@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://dpmathworld.in/images/dp-logo.svg" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:image" content="https://dpmathworld.in/images/dp-logo.svg" />
-  <link rel="stylesheet" href="style.css?v=20261221-ramanujanquiz" />
+  <link rel="stylesheet" href="style.css?v=20261221-ramanujantricky" />
   <style>
     :root {
       --india-saffron: #FF9933;
@@ -1306,7 +1306,7 @@
     if(b&&(b.classList.contains('focus-mode')||b.classList.contains('quiz-clean-mode')))return false;
     return true;
   };</script>
-  <link rel="stylesheet" href="polish.css?v=20261221-ramanujanquiz" />
+  <link rel="stylesheet" href="polish.css?v=20261221-ramanujantricky" />
 
   <style>
     /* Sanjivani Ramanujan Quiz (Maths Day house competition, temporary) */
@@ -1342,6 +1342,11 @@
     .rq-option:disabled { cursor:default; opacity:.92; }
     .rq-option.rq-correct { background:#dcfce7; border-color:#16a34a; color:#14532d; }
     .rq-option.rq-wrong { background:#fee2e2; border-color:#dc2626; color:#7f1d1d; }
+    .rq-clue-btn { font-size:1.05rem; font-weight:900; padding:.7rem 1.6rem; border-radius:999px;
+      border:2.5px solid #d97706; background:#fef3c7; color:#92400e; cursor:pointer; margin-bottom:1rem; }
+    .rq-clue-btn:disabled { opacity:.65; cursor:default; }
+    .rq-clue-box { background:#fffbeb; border:1.5px dashed #d97706; border-radius:14px;
+      padding:.9rem 1.2rem; font-size:1.1rem; line-height:1.5; margin-bottom:1.1rem; color:#78350f; }
     .rq-feedback { border-radius:14px; padding:1rem 1.2rem; font-size:1.1rem; line-height:1.55; margin-top:1.1rem; }
     .rq-feedback.rq-good { background:#dcfce7; border:1.5px solid #86efac; color:#14532d; }
     .rq-feedback.rq-bad { background:#fef2f2; border:1.5px solid #fecaca; color:#7f1d1d; }
@@ -1426,7 +1431,7 @@
   <!-- Navigation Header -->
   <header class="portal-header">
     <div class="brand-wrapper" style="cursor: pointer;" onclick="lpShowView('home')">
-      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261221-ramanujanquiz" alt="DP MATH WORLD logo" width="46" height="46" /></div>
+      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261221-ramanujantricky" alt="DP MATH WORLD logo" width="46" height="46" /></div>
       <div class="portal-brand">
         <h1 id="headerPortalName">DP_MATH_QUIZ</h1>
         <p id="headerTagline">Maths Made Easy</p>
@@ -1498,7 +1503,7 @@
 
     <section class="lp-section lp-card sb-card" id="foundationMaths">
       <div class="sb-wrap">
-        <img class="sb-img" src="images/strong-base-maths.svg?v=20261221-ramanujanquiz" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
+        <img class="sb-img" src="images/strong-base-maths.svg?v=20261221-ramanujantricky" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
         <div class="sb-copy">
           <span class="sb-badge">LKG – CLASS 8</span>
           <h3 class="sb-title">STRONG BASE <span>MATHS</span></h3>
@@ -2474,7 +2479,7 @@
     <div class="footer-layout">
       
       <div class="teacher-profile-dock">
-        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261221-ramanujanquiz" alt="DP MATH WORLD logo" width="64" height="46" /></div>
+        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261221-ramanujantricky" alt="DP MATH WORLD logo" width="64" height="46" /></div>
         <div class="dock-info">
           <div class="dock-name" id="dockTeacherName"></div>
           <div class="dock-subline">
@@ -2517,12 +2522,12 @@
   </footer>
 
   <!-- Existing Configuration & Question Banks -->
-  <script src="config.js?v=20261221-ramanujanquiz"></script>
-  <script src="questions.js?v=20261221-ramanujanquiz"></script>
-  <script src="class5-questions.js?v=20261221-ramanujanquiz"></script>
-  <script src="class6-questions.js?v=20261221-ramanujanquiz"></script>
-  <script src="ssc-questions.js?v=20261221-ramanujanquiz"></script>
-  <script src="ssc-reasoning-questions.js?v=20261221-ramanujanquiz"></script>
+  <script src="config.js?v=20261221-ramanujantricky"></script>
+  <script src="questions.js?v=20261221-ramanujantricky"></script>
+  <script src="class5-questions.js?v=20261221-ramanujantricky"></script>
+  <script src="class6-questions.js?v=20261221-ramanujantricky"></script>
+  <script src="ssc-questions.js?v=20261221-ramanujantricky"></script>
+  <script src="ssc-reasoning-questions.js?v=20261221-ramanujantricky"></script>
 
   <!-- Firebase SDK Module (Firestore + Google Auth + Unique Mobile Lock) -->
   <script type="module">
@@ -8193,14 +8198,14 @@ if (typeof module !== "undefined" && module.exports) {
       { id: "yellow", name: "Takshila",     colour: "#a16207", tint: "#fef9c3" },
       { id: "green",  name: "Vikramshila",  colour: "#16a34a", tint: "#dcfce7" }
     ];
-    var RQ_QUESTIONS = {"red": [{"level": "easy", "q": "I am a number. Double me and add 6, and you get 26. Who am I?", "options": ["10", "8", "12", "16"], "correct": 0, "why": "Double the number is 26 − 6 = 20, so the number is 10."}, {"level": "easy", "q": "What comes next? 3, 6, 11, 18, 27, ?", "options": ["34", "38", "36", "40"], "correct": 1, "why": "The gaps grow: +3, +5, +7, +9, so next add 11 → 38."}, {"level": "moderate", "q": "What is 3/4 of 48, minus 1/3 of 30?", "options": ["16", "22", "26", "30"], "correct": 2, "why": "3/4 of 48 is 36 and 1/3 of 30 is 10, so 36 − 10 = 26."}, {"level": "moderate", "q": "A square has perimeter 36 cm. What is its area?", "options": ["36", "72", "108", "81"], "correct": 3, "why": "Each side is 36 ÷ 4 = 9 cm, so area = 9 × 9 = 81 cm²."}, {"level": "tricky", "q": "4 printers print 4 posters in 4 minutes. How long do 12 printers take to print 12 posters?", "options": ["12", "4", "3", "16"], "correct": 1, "why": "Each printer prints 1 poster in 4 minutes, so 12 printers print 12 posters in 4 minutes."}, {"level": "easy", "q": "Half of a quarter of 80 is…?", "options": ["20", "5", "10", "40"], "correct": 2, "why": "A quarter of 80 is 20, and half of 20 is 10."}, {"level": "easy", "q": "Two angles of a triangle are 50° and 60°. The third angle is…?", "options": ["60", "80", "90", "70"], "correct": 3, "why": "Angles of a triangle add to 180°, so 180 − 50 − 60 = 70°."}, {"level": "moderate", "q": "If x + x/2 = 36, what is x?", "options": ["24", "18", "12", "27"], "correct": 0, "why": "x + x/2 = 3x/2 = 36, so x = 36 × 2/3 = 24."}, {"level": "moderate", "q": "What is the value of −7 + 12 − 5?", "options": ["10", "0", "-10", "4"], "correct": 1, "why": "−7 + 12 = 5, and 5 − 5 = 0."}, {"level": "tricky", "q": "At 3:15, what is the smaller angle between the hands of a clock?", "options": ["0", "15", "7.5°", "30"], "correct": 2, "why": "Minute hand is at 90°; hour hand has moved 97.5°, so the gap is 7.5°."}], "blue": [{"level": "easy", "q": "I am a number. Triple me and subtract 4, and you get 20. Who am I?", "options": ["6", "8", "9", "12"], "correct": 1, "why": "Triple the number is 20 + 4 = 24, so the number is 8."}, {"level": "easy", "q": "What comes next? 2, 5, 10, 17, 26, ?", "options": ["35", "36", "37", "39"], "correct": 2, "why": "The gaps are +3, +5, +7, +9, so next add 11 → 37."}, {"level": "moderate", "q": "What is 5/6 of 54, minus 2/3 of 21?", "options": ["27", "35", "41", "31"], "correct": 3, "why": "5/6 of 54 is 45 and 2/3 of 21 is 14, so 45 − 14 = 31."}, {"level": "moderate", "q": "A rectangle is 9 cm long and 5 cm wide. What is its perimeter?", "options": ["28", "45", "14", "32"], "correct": 0, "why": "Perimeter = 2 × (9 + 5) = 28 cm. (45 cm² would be the area.)"}, {"level": "tricky", "q": "What is the sum of the first 10 odd numbers: 1 + 3 + 5 + … + 19?", "options": ["90", "110", "100", "95"], "correct": 2, "why": "The sum of the first n odd numbers is n², so 10² = 100."}, {"level": "easy", "q": "What is 25% of 160?", "options": ["25", "60", "80", "40"], "correct": 3, "why": "25% is one quarter, and 160 ÷ 4 = 40."}, {"level": "easy", "q": "Two angles are complementary. One is 35°. The other is…?", "options": ["55", "65", "45", "145"], "correct": 0, "why": "Complementary angles add to 90°, so 90 − 35 = 55°."}, {"level": "moderate", "q": "If 2(x − 3) = 18, what is x?", "options": ["9", "12", "15", "6"], "correct": 1, "why": "x − 3 = 9, so x = 12."}, {"level": "moderate", "q": "What is the value of (−6) × (−4) − 10?", "options": ["-34", "34", "14", "4"], "correct": 2, "why": "(−6) × (−4) = 24, and 24 − 10 = 14."}, {"level": "tricky", "q": "A frog is in a 10 m deep well. Each day it climbs 3 m, then slips back 2 m at night. On which day does it get out?", "options": ["10", "7", "5", "8"], "correct": 3, "why": "It gains 1 m a day; after 7 days it is at 7 m, and on day 8 it climbs 3 m to reach the top."}], "yellow": [{"level": "easy", "q": "I am a number. Seven more than double me is 23. Who am I?", "options": ["15", "10", "8", "6"], "correct": 2, "why": "Double the number is 23 − 7 = 16, so the number is 8."}, {"level": "easy", "q": "What comes next? 100, 95, 85, 70, 50, ?", "options": ["30", "35", "20", "25"], "correct": 3, "why": "Subtract 5, 10, 15, 20, so next subtract 25 → 25."}, {"level": "moderate", "q": "What is 7/8 of 64, plus 1/4 of 36?", "options": ["65", "56", "61", "72"], "correct": 0, "why": "7/8 of 64 is 56 and 1/4 of 36 is 9, so 56 + 9 = 65."}, {"level": "moderate", "q": "A circle has diameter 14 cm. Its circumference is…? (Take π = 22/7)", "options": ["154", "44", "22", "88"], "correct": 1, "why": "Circumference = π × diameter = 22/7 × 14 = 44 cm."}, {"level": "tricky", "q": "What is 1 + 2 + 3 + … + 20?", "options": ["200", "220", "190", "210"], "correct": 3, "why": "Pair 1+20, 2+19, … : 10 pairs of 21 give 210."}, {"level": "easy", "q": "What is 3/5 of 75?", "options": ["45", "25", "50", "60"], "correct": 0, "why": "75 ÷ 5 = 15, and 15 × 3 = 45."}, {"level": "easy", "q": "Angles on a straight line: one angle is 125°. The other is…?", "options": ["65", "55", "45", "75"], "correct": 1, "why": "Angles on a straight line add to 180°, so 180 − 125 = 55°."}, {"level": "moderate", "q": "If 3x − 7 = 2x + 5, what is x?", "options": ["2", "-2", "12", "18"], "correct": 2, "why": "3x − 2x = 5 + 7, so x = 12."}, {"level": "moderate", "q": "What is the value of −15 − (−9) + 4?", "options": ["-20", "2", "-10", "-2"], "correct": 3, "why": "−15 + 9 + 4 = −2."}, {"level": "tricky", "q": "A father's age is 3 times his son's age. Together they are 48 years old. How old is the son?", "options": ["12", "16", "24", "10"], "correct": 0, "why": "Son + 3 × son = 4 × son = 48, so the son is 12 years old."}], "green": [{"level": "easy", "q": "I am a number. A quarter of me is 9. Who am I?", "options": ["18", "27", "45", "36"], "correct": 3, "why": "If a quarter is 9, the whole number is 9 × 4 = 36."}, {"level": "easy", "q": "What comes next? 2, 3, 5, 8, 13, ?", "options": ["21", "18", "20", "26"], "correct": 0, "why": "Each number is the sum of the two before it: 8 + 13 = 21."}, {"level": "moderate", "q": "What is 2/3 of 90, minus 3/5 of 50?", "options": ["20", "30", "40", "90"], "correct": 1, "why": "2/3 of 90 is 60 and 3/5 of 50 is 30, so 60 − 30 = 30."}, {"level": "moderate", "q": "A square has area 121 cm². What is its perimeter?", "options": ["121", "22", "44", "33"], "correct": 2, "why": "Each side is √121 = 11 cm, so perimeter = 4 × 11 = 44 cm."}, {"level": "tricky", "q": "8 friends meet and each pair shakes hands exactly once. How many handshakes are there?", "options": ["28", "64", "56", "16"], "correct": 0, "why": "Each of 8 people shakes 7 hands, counted twice: 8 × 7 ÷ 2 = 28."}, {"level": "easy", "q": "What is 60% of 50?", "options": ["20", "30", "35", "40"], "correct": 1, "why": "10% of 50 is 5, so 60% is 6 × 5 = 30."}, {"level": "easy", "q": "A triangle has perimeter 40 cm. Two sides are 12 cm and 15 cm. The third side is…?", "options": ["27", "17", "13", "23"], "correct": 2, "why": "40 − 12 − 15 = 13 cm."}, {"level": "moderate", "q": "If x/4 + 5 = 14, what is x?", "options": ["9", "19", "24", "36"], "correct": 3, "why": "x/4 = 9, so x = 36."}, {"level": "moderate", "q": "What is the value of (−8) + (−6) − (−10)?", "options": ["-4", "-24", "4", "-14"], "correct": 0, "why": "−8 − 6 + 10 = −4."}, {"level": "tricky", "q": "Ramanujan's famous number 1729 is the smallest number that can be written as a sum of two cubes in two ways. Which pair of cubes gives 1729?", "options": ["2³ + 11³ and 9³ + 10³", "1³ + 12³ and 9³ + 10³", "1³ + 12³ and 8³ + 10³", "3³ + 12³ and 9³ + 10³"], "correct": 1, "why": "1 + 1728 = 1729 and 729 + 1000 = 1729."}]};
+    var RQ_QUESTIONS = {"red": [{"level": "easy", "q": "I am an odd number. Take away one letter from my name and I become even. Who am I?", "options": ["Five", "Seven", "Nine", "Eleven"], "correct": 1, "why": "Trick: SEVEN without the S becomes EVEN!", "clue": "Think about how the number is spelt in English."}, {"level": "easy", "q": "What comes next? 2, 3, 5, 9, 17, ?", "options": ["25", "26", "33", "34"], "correct": 2, "why": "Trick: double the number and subtract 1 each time: 17 × 2 − 1 = 33.", "clue": "Compare each number with the one before it — is there a doubling trick?"}, {"level": "moderate", "q": "In a yard there are hens and goats. Together they have 10 heads and 28 legs. How many goats are there?", "options": ["4", "6", "5", "3"], "correct": 0, "why": "Trick: if all 10 were hens there would be 20 legs. The extra 8 legs mean 4 goats.", "clue": "Pretend all 10 animals are hens first, then count the legs."}, {"level": "moderate", "q": "A square is drawn with both its diagonals. How many triangles are there in the figure in total?", "options": ["4", "6", "12", "8"], "correct": 3, "why": "Trick: 4 small triangles plus 4 bigger ones made by joining pairs = 8.", "clue": "Count the small triangles, then the bigger ones made by joining them."}, {"level": "tricky", "q": "4 printers print 4 posters in 4 minutes. How long will 12 printers take to print 12 posters?", "options": ["12 minutes", "3 minutes", "4 minutes", "16 minutes"], "correct": 2, "why": "Trick: each printer prints 1 poster in 4 minutes, so 12 printers print 12 posters in 4 minutes.", "clue": "How many posters does ONE printer print in 4 minutes?"}, {"level": "easy", "q": "How many months of the year have 28 days?", "options": ["All 12 months", "Only 1 month", "Only 2 months", "No month"], "correct": 0, "why": "Trick: every month has at least 28 days — February just stops there!", "clue": "February is the shortest month — what about the others?"}, {"level": "easy", "q": "Today is Wednesday. What day of the week will it be after exactly 100 days?", "options": ["Thursday", "Saturday", "Wednesday", "Friday"], "correct": 3, "why": "Trick: 100 = 14 weeks + 2 days, so move 2 days forward from Wednesday → Friday.", "clue": "Whole weeks never change the day of the week."}, {"level": "moderate", "q": "A bat and a ball together cost ₹110. The bat costs ₹100 more than the ball. How much does the ball cost?", "options": ["₹10", "₹5", "₹15", "₹1"], "correct": 1, "why": "Trick: if the ball were ₹10, the bat would be ₹110 and the total ₹120. So ball = ₹5, bat = ₹105.", "clue": "Try ball = ₹10 and see what total you get. Then adjust."}, {"level": "moderate", "q": "A shirt costs ₹1,000. Its price is first increased by 10%, then decreased by 10%. What is the final price?", "options": ["₹1,000", "₹1,010", "₹990", "₹900"], "correct": 2, "why": "Trick: up 10% makes ₹1,100; down 10% of 1,100 is ₹110, so final price is ₹990 — not back to ₹1,000!", "clue": "The second 10% is taken from the NEW price, not the old one."}, {"level": "tricky", "q": "At 3:15, what is the smaller angle between the hands of a clock?", "options": ["7.5°", "0°", "15°", "30°"], "correct": 0, "why": "Trick: the hour hand does not stay on 3 — it moves a quarter of the way to 4, leaving a 7.5° gap.", "clue": "The hour hand also moves — it does not stay exactly on 3."}], "blue": [{"level": "easy", "q": "Look at the pattern: ONE = 3, TWO = 3, THREE = 5, FOUR = 4. Then FIVE = ?", "options": ["3", "5", "4", "6"], "correct": 2, "why": "Trick: the numbers are just the count of letters in each word. FIVE has 4 letters.", "clue": "Count something about each word, not its meaning."}, {"level": "easy", "q": "What comes next? 1, 2, 4, 7, 11, 16, ?", "options": ["20", "21", "23", "22"], "correct": 3, "why": "Trick: the gaps grow +1, +2, +3, +4, +5, so next add 6 → 22.", "clue": "Look at the gaps between the numbers."}, {"level": "moderate", "q": "A father is 36 years old and his son is 6. After how many years will the father be exactly twice as old as the son?", "options": ["18 years", "24 years", "30 years", "12 years"], "correct": 1, "why": "Trick: the age gap stays 30 forever. Father is double when the son is 30, i.e. after 24 years.", "clue": "The age difference between father and son never changes."}, {"level": "moderate", "q": "How many squares are there in total in a 3 × 3 grid of small squares?", "options": ["14", "9", "10", "13"], "correct": 0, "why": "Trick: count every size — 9 small + 4 medium (2×2) + 1 big = 14.", "clue": "Count squares of every size, not only the smallest."}, {"level": "tricky", "q": "A frog is in a 10 m deep well. Each day it climbs 3 m, but at night it slips back 2 m. On which day does it climb out? (It is out as soon as it reaches the top.)", "options": ["Day 10", "Day 7", "Day 5", "Day 8"], "correct": 3, "why": "Trick: it gains only 1 m a day, so after 7 days it is at 7 m — on day 8 it climbs 3 m and reaches the top.", "clue": "On the last day, the frog does not slip back after climbing out."}, {"level": "easy", "q": "A farmer has 17 sheep. All but 9 run away. How many sheep are left with the farmer?", "options": ["8", "9", "17", "26"], "correct": 1, "why": "Trick: 'all but 9' means 9 stay — the answer is hiding in the question!", "clue": "Read the words 'all but 9' very carefully."}, {"level": "easy", "q": "100 sweets are shared equally among 6 children, as many as possible each. How many sweets are left over?", "options": ["4", "16", "2", "10"], "correct": 0, "why": "Trick: 6 × 16 = 96, so 100 − 96 = 4 sweets remain.", "clue": "Make groups of 6 and see what is left."}, {"level": "moderate", "q": "8 friends meet and every pair of friends shakes hands exactly once. How many handshakes happen in total?", "options": ["16", "32", "28", "64"], "correct": 2, "why": "Trick: each of the 8 shakes 7 hands, but every handshake is counted twice: 8 × 7 ÷ 2 = 28.", "clue": "Each handshake gets counted twice if you multiply carelessly."}, {"level": "moderate", "q": "A rope is cut into two equal parts. One of those parts is cut into two equal parts again. If the smallest piece is 3 m long, how long was the original rope?", "options": ["6 m", "9 m", "18 m", "12 m"], "correct": 3, "why": "Trick: the smallest piece is one quarter of the rope, so the rope was 3 × 4 = 12 m.", "clue": "What fraction of the whole rope is the smallest piece?"}, {"level": "tricky", "q": "Ramanujan's famous number 1729 is special because it can be written as a sum of two cubes in two different ways. Which of these is one of those ways?", "options": ["8³ + 11³", "9³ + 10³", "7³ + 12³", "6³ + 13³"], "correct": 1, "why": "Trick: 1729 = 1³ + 12³ and also 9³ + 10³ — that is why Ramanujan called it interesting!", "clue": "10³ = 1000. What is left from 1729, and is it a cube?"}], "yellow": [{"level": "easy", "q": "Which of these numbers has its letters in alphabetical order when spelt in English?", "options": ["Twenty", "Sixty", "Eighty", "Forty"], "correct": 3, "why": "Trick: F-O-R-T-Y — check it: the letters really are in alphabetical order!", "clue": "Write out the spellings and check the letter order."}, {"level": "easy", "q": "What comes next? 2, 6, 12, 20, 30, ?", "options": ["42", "36", "40", "44"], "correct": 0, "why": "Trick: the gaps grow +4, +6, +8, +10, so next add 12 → 42.", "clue": "Look at how the gaps between numbers are growing."}, {"level": "moderate", "q": "I am a two-digit number. My digits add up to 11. If you reverse my digits, the new number is 27 less than me. Who am I?", "options": ["65", "83", "74", "47"], "correct": 2, "why": "Trick: try digit pairs adding to 11 — 74 reversed is 47, and 74 − 47 = 27. ✓", "clue": "List digit pairs that add to 11 and test reversing each."}, {"level": "moderate", "q": "A grid is made of 2 rows and 3 columns of small rectangles. How many rectangles are there in total, counting every size?", "options": ["6", "18", "11", "12"], "correct": 1, "why": "Trick: choose 2 of the 3 horizontal lines and 2 of the 4 vertical lines: 3 × 6 = 18.", "clue": "A rectangle is fixed by choosing its top/bottom and left/right lines."}, {"level": "tricky", "q": "In 12 hours, how many times do the hour hand and minute hand of a clock exactly overlap? (Count 12 o'clock only once.)", "options": ["11", "12", "24", "10"], "correct": 0, "why": "Trick: not 12! The hands meet every 65 minutes and a bit, so only 11 times in 12 hours.", "clue": "The hands meet a little more than one hour apart, not exactly every hour."}, {"level": "easy", "q": "A drawer has socks of 3 colours mixed together. In the dark, how many socks must you take out to be sure of getting a matching pair?", "options": ["2", "4", "3", "6"], "correct": 2, "why": "Trick: with only 3 colours, the 3rd sock must match one of the first two.", "clue": "Think of the worst luck: the first socks are all different colours."}, {"level": "easy", "q": "If 1 January is a Monday, what day of the week is 29 January?", "options": ["Tuesday", "Monday", "Sunday", "Wednesday"], "correct": 1, "why": "Trick: 29 January is exactly 4 weeks after 1 January, so it is the same day — Monday.", "clue": "Count how many whole weeks are in 28 days."}, {"level": "moderate", "q": "Asha can finish a job in 6 days and Bala can finish the same job in 3 days. Working together, in how many days will they finish it?", "options": ["4.5 days", "3 days", "9 days", "2 days"], "correct": 3, "why": "Trick: together they do 1/6 + 1/3 = 1/2 of the job per day, so they need 2 days.", "clue": "Add the fraction of the job each person does in one day."}, {"level": "moderate", "q": "In a class, half the students play football and one quarter play cricket. The remaining 12 students play neither. How many students are in the class?", "options": ["48", "24", "36", "60"], "correct": 0, "why": "Trick: half + quarter = three quarters, so the remaining quarter is 12 students → total 48.", "clue": "First find what fraction of the class is left over."}, {"level": "tricky", "q": "9 team captains meet before a tournament and every pair shakes hands exactly once. How many handshakes are there?", "options": ["18", "45", "36", "81"], "correct": 2, "why": "Trick: 9 × 8 ÷ 2 = 36 — divide by 2 because each handshake is counted twice.", "clue": "Divide by 2 — each handshake is being counted twice."}], "green": [{"level": "easy", "q": "Which three numbers give the same answer whether you add them or multiply them?", "options": ["1, 2 and 3", "2, 3 and 4", "1, 3 and 5", "0, 1 and 2"], "correct": 0, "why": "Trick: 1 + 2 + 3 = 6 and 1 × 2 × 3 = 6. Magic!", "clue": "Try the smallest counting numbers first."}, {"level": "easy", "q": "What comes next? 1, 1, 2, 3, 5, 8, 13, ?", "options": ["18", "21", "20", "26"], "correct": 1, "why": "Trick: each number is the sum of the two before it: 8 + 13 = 21.", "clue": "Each number is made from the two numbers before it."}, {"level": "moderate", "q": "A purse has 20 coins, some of ₹2 and some of ₹5. The total value is ₹70. How many ₹5 coins are there?", "options": ["14", "7", "12", "10"], "correct": 3, "why": "Trick: if all 20 were ₹2 coins the total would be ₹40. The extra ₹30 means 10 coins are ₹5 instead.", "clue": "Pretend all 20 coins are ₹2 coins first, then compare totals."}, {"level": "moderate", "q": "What is the maximum number of pieces you can cut a round cake into using only 3 straight cuts?", "options": ["6", "8", "7", "9"], "correct": 2, "why": "Trick: not 8! The third cut must cross the first two inside the cake, giving 7 pieces.", "clue": "Make the third cut cross both earlier cuts inside the cake."}, {"level": "tricky", "q": "A patch of lily leaves doubles in size every day. It covers the whole pond on day 48. On which day was the pond exactly half covered?", "options": ["Day 24", "Day 47", "Day 46", "Day 12"], "correct": 1, "why": "Trick: it doubles daily, so the day before it is full, it must have been half full — day 47.", "clue": "Think backwards: what was it the day before it became full?"}, {"level": "easy", "q": "How many eggs are there in a dozen dozen?", "options": ["24", "12", "120", "144"], "correct": 3, "why": "Trick: a dozen dozen is 12 × 12 = 144, not 24!", "clue": "A dozen means 12 — and it is mentioned twice!"}, {"level": "easy", "q": "What is 12345679 × 9? (Notice: the number has no digit 8!)", "options": ["11111111", "99999999", "111111111", "123456791"], "correct": 2, "why": "Trick: this magic number times 9 gives all ones: 111111111.", "clue": "This is a famous magic number — the answer is made of one repeated digit."}, {"level": "moderate", "q": "What letter comes next in this series? J, F, M, A, M, J, J, A, S, O, ?", "options": ["N", "D", "M", "J"], "correct": 0, "why": "Trick: they are the first letters of the months — January, February, March… so next is November: N.", "clue": "Think of the twelve months of the year in order."}, {"level": "moderate", "q": "Arun is 25% taller than Bala. By what percent is Bala shorter than Arun?", "options": ["25%", "20%", "15%", "30%"], "correct": 1, "why": "Trick: if Bala is 100 cm, Arun is 125 cm. Bala is 25 cm shorter out of 125, which is 20%.", "clue": "Take Bala's height as 100 cm and work from there."}, {"level": "tricky", "q": "What is the sum of all numbers from 1 to 100: 1 + 2 + 3 + … + 100?", "options": ["5000", "4950", "5100", "5050"], "correct": 3, "why": "Trick (young Gauss): pair 1+100, 2+99, … — 50 pairs of 101, so 50 × 101 = 5050.", "clue": "Pair the smallest number with the largest: 1 + 100, 2 + 99, …"}]};
     var RQ_SECONDS = 60;
     var RQ_FIRST_ROUNDS = 5;
     var RQ_TOTAL_ROUNDS = 10;
     function rqNewState() {
       var scores = {};
       RQ_HOUSES.forEach(function (h) { scores[h.id] = { correct: 0, wrong: 0, points: 0 }; });
-      return { turn: 0, phase: "playing", answered: false, chosen: -1, outcome: "", scores: scores, endedEarly: false };
+      return { turn: 0, phase: "playing", answered: false, chosen: -1, outcome: "", scores: scores, endedEarly: false, clueUsed: false, clueEnabled: false };
     }
     function rqHouseAtTurn(turn) { return RQ_HOUSES[turn % RQ_HOUSES.length]; }
     function rqRoundAtTurn(turn) { return Math.floor(turn / RQ_HOUSES.length) + 1; }
@@ -8208,9 +8213,9 @@ if (typeof module !== "undefined" && module.exports) {
       var house = rqHouseAtTurn(turn);
       return RQ_QUESTIONS[house.id][rqRoundAtTurn(turn) - 1];
     }
-    function rqScoreAnswer(state, houseId, outcome) {
+    function rqScoreAnswer(state, houseId, outcome, clueUsed) {
       var s = state.scores[houseId];
-      if (outcome === "correct") { s.correct += 1; s.points += 5; }
+      if (outcome === "correct") { s.correct += 1; s.points += clueUsed ? 3 : 5; }
       else { s.wrong += 1; s.points -= 1; } /* wrong or timeout */
       return s;
     }
@@ -8286,6 +8291,7 @@ if (typeof module !== "undefined" && module.exports) {
         '<div class="rq-rules"><strong>How to play:</strong> Houses take turns — ' +
         "Indraprastha → Nalanda → Takshila → Vikramshila. Each house gets its own questions.<br/>" +
         "✅ Correct answer: <strong>+5 points</strong> &nbsp;•&nbsp; ❌ Wrong / time out: <strong>−1 point</strong><br/>" +
+        "💡 <strong>Clue from Round 2 only if all houses score zero in Round 1</strong> (correct answer with clue = <strong>+3 points</strong>).<br/>" +
         "⏱️ <strong>" + RQ_SECONDS + " seconds</strong> per question &nbsp;•&nbsp; " +
         "First <strong>" + RQ_FIRST_ROUNDS + " rounds</strong>, then extra questions if time permits.</div>" +
         '<div class="rq-btn-row"><button type="button" class="rq-big-btn" onclick="rqStart()">▶ Start Competition</button></div>';
@@ -8300,7 +8306,7 @@ if (typeof module !== "undefined" && module.exports) {
       var house = rqHouseAtTurn(rqState.turn);
       var round = rqRoundAtTurn(rqState.turn);
       var q = rqQuestionAtTurn(rqState.turn);
-      rqState.answered = false; rqState.chosen = -1; rqState.outcome = "";
+      rqState.answered = false; rqState.chosen = -1; rqState.outcome = ""; rqState.clueUsed = false;
       var letters = ["A", "B", "C", "D"];
       var opts = q.options.map(function (opt, i) {
         return '<button type="button" class="rq-option" id="rqOpt' + i + '" onclick="rqAnswer(' + i + ')">' +
@@ -8314,6 +8320,10 @@ if (typeof module !== "undefined" && module.exports) {
         '<div class="rq-timer-row"><div class="rq-timer-num" id="rqTimerNum">' + RQ_SECONDS +
         '</div><div class="rq-timer-track"><div class="rq-timer-bar" id="rqTimerBar" style="width:100%"></div></div></div>' +
         '<div class="rq-question">' + rqEsc(q.q) + "</div>" +
+        ((round >= 2 && rqState.clueEnabled)
+          ? '<button type="button" class="rq-clue-btn" id="rqClueBtn" onclick="rqShowClue()">💡 Clue (+3 if correct)</button>' +
+            '<div class="rq-clue-box" id="rqClueBox" style="display:none"></div>'
+          : "") +
         '<div class="rq-options">' + opts + "</div>" +
         '<div id="rqFeedback"></div>' +
         '<div class="rq-btn-row" id="rqNextRow" style="display:none"></div>' +
@@ -8321,6 +8331,16 @@ if (typeof module !== "undefined" && module.exports) {
         "</div></div>";
       window.scrollTo(0, 0);
       rqStartTimer();
+    }
+    function rqShowClue() {
+      if (!rqState || rqState.answered || rqState.clueUsed) return;
+      if (!rqState.clueEnabled || rqRoundAtTurn(rqState.turn) < 2) return;
+      rqState.clueUsed = true;
+      var q = rqQuestionAtTurn(rqState.turn);
+      var box = document.getElementById("rqClueBox");
+      if (box) { box.style.display = "block"; box.innerHTML = "💡 <strong>Clue:</strong> " + rqEsc(q.clue || ""); }
+      var btn = document.getElementById("rqClueBtn");
+      if (btn) { btn.disabled = true; btn.textContent = "💡 Clue used (+3 if correct)"; }
     }
     function rqStartTimer() {
       rqStopTimer();
@@ -8347,7 +8367,9 @@ if (typeof module !== "undefined" && module.exports) {
       var q = rqQuestionAtTurn(rqState.turn);
       var outcome = choice === -1 ? "timeout" : (choice === q.correct ? "correct" : "wrong");
       rqState.outcome = outcome;
-      rqScoreAnswer(rqState, house.id, outcome);
+      rqScoreAnswer(rqState, house.id, outcome, rqState.clueUsed);
+      var clueBtn = document.getElementById("rqClueBtn");
+      if (clueBtn) clueBtn.disabled = true;
       /* Refresh score table in place */
       var layout = rqRoot().querySelector(".rq-layout");
       if (layout && layout.firstChild) layout.firstChild.innerHTML = rqScoreTableHTML(house.id);
@@ -8361,7 +8383,7 @@ if (typeof module !== "undefined" && module.exports) {
       var letters = ["A", "B", "C", "D"];
       var fb = document.getElementById("rqFeedback");
       if (fb) {
-        var head = outcome === "correct" ? "✅ Correct! +5 points for " + house.name + "!"
+        var head = outcome === "correct" ? "✅ Correct! +" + (rqState.clueUsed ? 3 : 5) + " points for " + house.name + "!"
           : outcome === "timeout" ? "⏰ Time out! −1 point for " + house.name + "."
           : "❌ Wrong! −1 point for " + house.name + ".";
         fb.innerHTML = '<div class="rq-feedback ' + (outcome === "correct" ? "rq-good" : "rq-bad") + '">' +
@@ -8378,6 +8400,9 @@ if (typeof module !== "undefined" && module.exports) {
     function rqNext() {
       if (!rqState || !rqState.answered) return;
       rqState.turn += 1;
+      if (rqState.turn === RQ_HOUSES.length) {
+        rqState.clueEnabled = RQ_HOUSES.every(function (h) { return rqState.scores[h.id].correct === 0; });
+      }
       if (rqState.turn === RQ_FIRST_ROUNDS * RQ_HOUSES.length && rqState.phase === "playing") {
         rqState.phase = "break";
         rqRenderBreak();
@@ -8443,7 +8468,7 @@ if (typeof module !== "undefined" && module.exports) {
     }
     rqRenderStart();
   </script>
-  <script src="polish.js?v=20261221-ramanujanquiz" defer></script>
-  <script src="pwa-register.js?v=20261221-ramanujanquiz" defer></script>
+  <script src="polish.js?v=20261221-ramanujantricky" defer></script>
+  <script src="pwa-register.js?v=20261221-ramanujantricky" defer></script>
 </body>
 </html>
