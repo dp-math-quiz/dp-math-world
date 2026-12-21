@@ -1,6 +1,7 @@
-/* DP MATH WORLD SSC Quantitative Aptitude bank — Batch 1+2+3+4 (2026-12-21)
+/* DP MATH WORLD SSC Quantitative Aptitude bank — Batch 1+2+3+4+5 (2026-12-21)
  * Percentage, Ratio, Profit-Loss & Discount, Time & Work, Average/Mixture,
- * Time-Speed-Distance, Simple & Compound Interest, Number System — 100 each (800 total).
+ * Time-Speed-Distance, Simple & Compound Interest, Number System,
+ * Algebra & Surds, Geometry: Triangles — 100 each (1000 total).
  * Each topic: 30 Easy + 40 Moderate + 30 Difficult. Original questions,
  * answers recomputed programmatically at generation time. */
 const SSC_TOPICS = {
@@ -10418,6 +10419,2610 @@ const SSC_TOPICS = {
   "difficulty": "difficult",
   "explanation": "Shortcut: by cyclicity 4^33 ends in 4 and 7^46 ends in 9, so the sum ends in (4 + 9) mod 10 = 3.",
   "topic": "Number System, Fractions & Decimals"
+ }
+],
+ "algebra": [
+ {
+  "question": "If x + 1/x = 4, then x² + 1/x² = ?",
+  "options": [
+   "20",
+   "14",
+   "18",
+   "11"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Square both sides: x² + 1/x² + 2 = 4², so x² + 1/x² = 16 - 2 = 14.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "The sum of the roots of x³ - 13x² + 16x - 15 = 0 is:",
+  "options": [
+   "15",
+   "13",
+   "16",
+   "7"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "For x³ + ax² + bx + c = 0, sum of roots = -a = 13.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "The larger root of x² - 14x + 40 = 0 is:",
+  "options": [
+   "10",
+   "8",
+   "14",
+   "12"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "x² - 14x + 40 = (x - 4)(x - 10), so the roots are 4 and 10; the larger is 10.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "The difference between the roots of x² - 11x + 28 = 0 is:",
+  "options": [
+   "4",
+   "6",
+   "2",
+   "3"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "(α - β)² = (α + β)² - 4αβ = 11² - 4×28 = 9, so |α - β| = 3.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If 5^(2x - 2) = 5¹⁸, then x = ?",
+  "options": [
+   "13",
+   "8",
+   "11",
+   "10"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Equal bases give equal exponents: 2x - 2 = 18, so 2x = 20 and x = 10.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If x + 1/x = 6, then x³ + 1/x³ = ?",
+  "options": [
+   "236",
+   "216",
+   "179",
+   "198"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "x³ + 1/x³ = (x + 1/x)³ - 3(x + 1/x) = 6³ - 3×6 = 198.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If 2x + 2y = 34 and x - 5y = -25, then y = ?",
+  "options": [
+   "5",
+   "8",
+   "7",
+   "3"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Eliminating the other variable (or checking the pair x = 10, y = 7 in both equations) gives y = 7.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If 3x - 6 = 2x - 10, then x = ?",
+  "options": [
+   "-4",
+   "-2",
+   "-8",
+   "-6"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Bring x terms together: 1x = -4, so x = -4.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "On rationalising the denominator, 1/(√10 + √5) becomes:",
+  "options": [
+   "(√5 - √10)/5",
+   "(√10 - √5)/15",
+   "(√10 - √5)/5",
+   "(√10 + √5)/5"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Multiply numerator and denominator by (√10 - √5): denominator becomes 10 - 5 = 5, giving (√10 - √5)/5.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If a - b = 3 and ab = 10, then a³ - b³ = ?",
+  "options": [
+   "137",
+   "106",
+   "139",
+   "117"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "a³ - b³ = (a - b)³ + 3ab(a - b) = 3³ + 3×10×3 = 117.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If α and β are the roots of x² - 19x + 90 = 0, then α³ + β³ = ?",
+  "options": [
+   "1672",
+   "1615",
+   "1729",
+   "1786"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "α + β = 19, αβ = 90; α³ + β³ = (α + β)³ - 3αβ(α + β) = 19³ - 3×90×19 = 1729.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "(√3 + √7)² = ?",
+  "options": [
+   "4 + 2√21",
+   "10 + √21",
+   "10 + 2√10",
+   "10 + 2√21"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "(√3 + √7)² = 3 + 7 + 2√(3×7) = 10 + 2√21.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If √x + 1/√x = 7, then x² + 1/x² = ?",
+  "options": [
+   "2112",
+   "2113",
+   "2301",
+   "2207"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Squaring gives x + 1/x = 7² - 2 = 47; squaring again, x² + 1/x² = 47² - 2 = 2207.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If x - 1/x = 4, then x² + 1/x² = ?",
+  "options": [
+   "18",
+   "14",
+   "12",
+   "15"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Square both sides: x² + 1/x² - 2 = 4², so x² + 1/x² = 16 + 2 = 18.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If (x - 5) is a factor of x³ + kx² + 6x - 55, then k = ?",
+  "options": [
+   "-4",
+   "-6",
+   "-1",
+   "0"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "x = 5 must satisfy the equation: 5³ + 25k + 30 - 55 = 0, so 25k = -100 and k = -4.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If x + 1/x = 3, then x⁵ + 1/x⁵ = ?",
+  "options": [
+   "141",
+   "161",
+   "177",
+   "123"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "x² + 1/x² = 7 and x³ + 1/x³ = 18. Their product is (x⁵ + 1/x⁵) + (x + 1/x), so x⁵ + 1/x⁵ = 7×18 - 3 = 123.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If a + b = 5 and ab = 6, then a³ + b³ = ?",
+  "options": [
+   "71",
+   "35",
+   "89",
+   "54"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "a³ + b³ = (a + b)³ - 3ab(a + b) = 5³ - 3×6×5 = 35.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If a + b = 10 and ab = 25, then a⁴ + b⁴ = ?",
+  "options": [
+   "1199",
+   "1400",
+   "1301",
+   "1250"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "a² + b² = 10² - 2×25 = 50; then a⁴ + b⁴ = (a² + b²)² - 2(ab)² = 50² - 2×25² = 1250.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If x + y = 20 and x - y = 10, then x² + y² = ?",
+  "options": [
+   "292",
+   "271",
+   "250",
+   "230"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "x² + y² = [(x + y)² + (x - y)²]/2 = [20² + 10²]/2 = 250.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "(6 + √2)(6 - √2) = ?",
+  "options": [
+   "30",
+   "34",
+   "40",
+   "37"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "(a + b)(a - b) = a² - b², so the product is 6² - 2 = 34.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If (x - 4) is a factor of x² + kx - 44, then k = ?",
+  "options": [
+   "5",
+   "3",
+   "7",
+   "10"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "x = 4 is a root: 4² + 4k - 44 = 0 gives 4k = 28, so k = 7.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If √x + 1/√x = 6, then x² + 1/x² = ?",
+  "options": [
+   "1290",
+   "1154",
+   "1292",
+   "950"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Squaring gives x + 1/x = 6² - 2 = 34; squaring again, x² + 1/x² = 34² - 2 = 1154.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "When x³ + kx² + 9x - 9 is divided by (x - 3), the remainder is 81. Then k = ?",
+  "options": [
+   "6",
+   "4",
+   "0",
+   "3"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "By the remainder theorem, substituting x = 3 gives 81: 3³ + 9k + 27 - 9 = 81, so k = 4.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If α and β are the roots of x² - 12x + 32 = 0, then α² + β² = ?",
+  "options": [
+   "68",
+   "44",
+   "80",
+   "54"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "α + β = 12 and αβ = 32, so α² + β² = (α + β)² - 2αβ = 12² - 2×32 = 80.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "(81)^(3/2) = ?",
+  "options": [
+   "647",
+   "729",
+   "565",
+   "811"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "(81)^(3/2) = (√81)³ = 9³ = 729.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If α and β are the roots of x² - 5x + 6 = 0, then α³ + β³ = ?",
+  "options": [
+   "35",
+   "3",
+   "80",
+   "19"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "α + β = 5, αβ = 6; α³ + β³ = (α + β)³ - 3αβ(α + β) = 5³ - 3×6×5 = 35.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If a + b = 27 and ab = 182, then a² + b² = ?",
+  "options": [
+   "365",
+   "509",
+   "292",
+   "219"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "a² + b² = (a + b)² - 2ab = 27² - 2×182 = 365.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "The remainder when x³ + 3x² + 5x + 3 is divided by (x + 4) is:",
+  "options": [
+   "1",
+   "-33",
+   "-16",
+   "-67"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Remainder theorem: substitute x = -4: (-4)³ + 3×4² - 20 + 3 = -33.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "On rationalising the denominator, 1/(√5 + √3) becomes:",
+  "options": [
+   "(√5 - √3)/8",
+   "(√5 - √3)/2",
+   "(√3 - √5)/2",
+   "(√5 + √3)/2"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Multiply numerator and denominator by (√5 - √3): denominator becomes 5 - 3 = 2, giving (√5 - √3)/2.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If a/b + b/a = 7, then a²/b² + b²/a² = ?",
+  "options": [
+   "45",
+   "47",
+   "44",
+   "53"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Let t = a/b. Then t + 1/t = 7, so t² + 1/t² = 7² - 2 = 47.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "The remainder when x³ + 4x² - 6x + 11 is divided by (x + 3) is:",
+  "options": [
+   "11",
+   "38",
+   "48",
+   "20"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Remainder theorem: substitute x = -3: (-3)³ + 4×3² + 18 + 11 = 38.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If a + b = 19 and ab = 88, then a³ + b³ = ?",
+  "options": [
+   "2014",
+   "1957",
+   "1843",
+   "1672"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "a³ + b³ = (a + b)³ - 3ab(a + b) = 19³ - 3×88×19 = 1843.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "The simplest form of √567 is:",
+  "options": [
+   "8√7",
+   "9√8",
+   "9√7",
+   "10√7"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "√567 = √(9² × 7) = 9√7.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If a - b = 5 and ab = 36, then a³ - b³ = ?",
+  "options": [
+   "680",
+   "681",
+   "665",
+   "695"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "a³ - b³ = (a - b)³ + 3ab(a - b) = 5³ + 3×36×5 = 665.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If xy = 52, then (x + y)² - (x - y)² = ?",
+  "options": [
+   "182",
+   "208",
+   "181",
+   "156"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "(x + y)² - (x - y)² = 4xy = 4 × 52 = 208.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If α and β are the roots of x² - 14x + 45 = 0, then 1/α + 1/β = ?",
+  "options": [
+   "14/59",
+   "45/14",
+   "1/3",
+   "14/45"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "1/α + 1/β = (α + β)/(αβ) = 14/45 = 14/45.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If x + y = 19 and x - y = 9, then x² + y² = ?",
+  "options": [
+   "241",
+   "221",
+   "259",
+   "183"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "x² + y² = [(x + y)² + (x - y)²]/2 = [19² + 9²]/2 = 221.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "√(13 + 2√22) simplifies to:",
+  "options": [
+   "(√11 + √2)/2",
+   "√13 + √22",
+   "√11 + √2",
+   "√11 - √2"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "13 = 11 + 2 and 22 = 11 × 2, so 13 + 2√22 = (√11 + √2)² and its square root is √11 + √2.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If α, β and γ are the roots of x³ - 8x² + 33x - 24 = 0, then αβ + βγ + γα = ?",
+  "options": [
+   "42",
+   "49",
+   "25",
+   "33"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "For x³ + ax² + bx + c = 0, αβ + βγ + γα = b = 33.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If (x - 7) is a factor of x² + kx - 14, then k = ?",
+  "options": [
+   "-1",
+   "-3",
+   "-8",
+   "-5"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "x = 7 is a root: 7² + 7k - 14 = 0 gives 7k = -35, so k = -5.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If x + 1/x = 7, then x⁴ + 1/x⁴ = ?",
+  "options": [
+   "2207",
+   "2301",
+   "2302",
+   "2019"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "x² + 1/x² = 7² - 2 = 47; squaring again, x⁴ + 1/x⁴ = 47² - 2 = 2207.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "√1014 ÷ √6 = ?",
+  "options": [
+   "15",
+   "10",
+   "13",
+   "14"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "√1014 ÷ √6 = √(1014/6) = √169 = 13.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If a/b + b/a = 3, then a²/b² + b²/a² = ?",
+  "options": [
+   "4",
+   "7",
+   "9",
+   "1"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Let t = a/b. Then t + 1/t = 3, so t² + 1/t² = 3² - 2 = 7.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "√98 ÷ √2 = ?",
+  "options": [
+   "7",
+   "8",
+   "4",
+   "5"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "√98 ÷ √2 = √(98/2) = √49 = 7.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "(12 + √2)(12 - √2) = ?",
+  "options": [
+   "139",
+   "150",
+   "142",
+   "146"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "(a + b)(a - b) = a² - b², so the product is 12² - 2 = 142.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If a + b + c = 0 and abc = 26, then a³ + b³ + c³ = ?",
+  "options": [
+   "78",
+   "64",
+   "52",
+   "39"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "When a + b + c = 0, a³ + b³ + c³ = 3abc = 3 × 26 = 78.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If a + b = 17 and ab = 70, then a² + b² = ?",
+  "options": [
+   "149",
+   "205",
+   "120",
+   "93"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "a² + b² = (a + b)² - 2ab = 17² - 2×70 = 149.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "(36)^(3/2) = ?",
+  "options": [
+   "216",
+   "252",
+   "180",
+   "290"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "(36)^(3/2) = (√36)³ = 6³ = 216.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "The sum of the roots of x³ - 9x² + 8x - 16 = 0 is:",
+  "options": [
+   "5",
+   "15",
+   "9",
+   "13"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "For x³ + ax² + bx + c = 0, sum of roots = -a = 9.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If x + y = 13 and x - y = 1, then x² + y² = ?",
+  "options": [
+   "57",
+   "99",
+   "124",
+   "85"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "x² + y² = [(x + y)² + (x - y)²]/2 = [13² + 1²]/2 = 85.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If (x - 4) is a factor of x² + kx - 4, then k = ?",
+  "options": [
+   "-4",
+   "-7",
+   "-5",
+   "-3"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "x = 4 is a root: 4² + 4k - 4 = 0 gives 4k = -12, so k = -3.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "1/(√13 + √11) + 1/(√13 - √11) = ?",
+  "options": [
+   "√11",
+   "2√11",
+   "2√13",
+   "√13"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Common denominator is 13 - 11 = 2; numerator is (√13 - √11) + (√13 + √11) = 2√13, so the value is √13.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If x + 1/x = 6, then x⁴ + 1/x⁴ = ?",
+  "options": [
+   "1290",
+   "1086",
+   "1154",
+   "1292"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "x² + 1/x² = 6² - 2 = 34; squaring again, x⁴ + 1/x⁴ = 34² - 2 = 1154.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "(√7 + √2)² = ?",
+  "options": [
+   "5 + 2√14",
+   "9 + √14",
+   "9 + 2√9",
+   "9 + 2√14"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "(√7 + √2)² = 7 + 2 + 2√(7×2) = 9 + 2√14.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If α and β are the roots of x² - 21x + 108 = 0, then 1/α + 1/β = ?",
+  "options": [
+   "7/43",
+   "36/7",
+   "7/36",
+   "11/54"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "1/α + 1/β = (α + β)/(αβ) = 21/108 = 7/36.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "The simplest form of √245 is:",
+  "options": [
+   "8√5",
+   "7√6",
+   "7√5",
+   "6√5"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "√245 = √(7² × 5) = 7√5.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "√(12 + 2√20) simplifies to:",
+  "options": [
+   "(√10 + √2)/2",
+   "√10 - √2",
+   "√10 + √2",
+   "√12 + √20"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "12 = 10 + 2 and 20 = 10 × 2, so 12 + 2√20 = (√10 + √2)² and its square root is √10 + √2.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "The discriminant of 3x² + 12x + 6 = 0 is:",
+  "options": [
+   "72",
+   "0",
+   "-2",
+   "180"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Discriminant = b² - 4ac = 12² - 4×3×6 = 72.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "The sum of the roots of x² - 14x + 33 = 0 is:",
+  "options": [
+   "14",
+   "10",
+   "20",
+   "12"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "For ax² + bx + c = 0, sum of roots = -b/a = 14.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If x = 9 + √80, then x² + 1/x² = ?",
+  "options": [
+   "268",
+   "358",
+   "340",
+   "322"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Since (9 + √80)(9 - √80) = 81 - 80 = 1, we have 1/x = 9 - √80. Thus x + 1/x = 18 and x² + 1/x² = 18² - 2 = 322.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "The remainder when x² + 5x + 9 is divided by (x - 5) is:",
+  "options": [
+   "54",
+   "47",
+   "59",
+   "44"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Remainder theorem: substitute x = 5: 5² + 25 + 9 = 59.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "1/(√7 - √6) - 1/(√7 + √6) = ?",
+  "options": [
+   "2√7",
+   "2√6",
+   "√7",
+   "√6"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Common denominator is 7 - 6 = 1; numerator is (√7 + √6) - (√7 - √6) = 2√6, so the value is 2√6.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If x - 1/x = 5, then x² + 1/x² = ?",
+  "options": [
+   "29",
+   "27",
+   "25",
+   "21"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Square both sides: x² + 1/x² - 2 = 5², so x² + 1/x² = 25 + 2 = 27.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If 7^(2x - 3) = 7⁷, then x = ?",
+  "options": [
+   "5",
+   "2",
+   "8",
+   "3"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Equal bases give equal exponents: 2x - 3 = 7, so 2x = 10 and x = 5.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If a + b = 4 and ab = 4, then a³ + b³ = ?",
+  "options": [
+   "-10",
+   "4",
+   "16",
+   "-20"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "a³ + b³ = (a + b)³ - 3ab(a + b) = 4³ - 3×4×4 = 16.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If x - 1/x = 7, then x³ - 1/x³ = ?",
+  "options": [
+   "427",
+   "406",
+   "301",
+   "364"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "x³ - 1/x³ = (x - 1/x)³ + 3(x - 1/x) = 7³ + 3×7 = 364.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If a + b + c = 20 and a² + b² + c² = 154, then a³ + b³ + c³ - 3abc = ?",
+  "options": [
+   "620",
+   "702",
+   "540",
+   "500"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "a³ + b³ + c³ - 3abc = (a + b + c)(a² + b² + c² - ab - bc - ca). Here ab + bc + ca = (20² - 154)/2 = 123, so the value is 20 × (154 - 123) = 620.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If p(x) = x³ + 2x + 3, then p(3) = ?",
+  "options": [
+   "18",
+   "26",
+   "36",
+   "46"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "p(3) = 3³ + 6 + 3 = 36.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If 4^(x + 5) = 8^(x - 5), then x = ?",
+  "options": [
+   "24",
+   "26",
+   "22",
+   "25"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Write both sides with base 2: 2^(2x + 10) = 2^(3x - 15). Equating exponents, 2x + 10 = 3x - 15, so x = 25.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "The sum of the roots of x² - 22x + 105 = 0 is:",
+  "options": [
+   "18",
+   "22",
+   "26",
+   "19"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "For ax² + bx + c = 0, sum of roots = -b/a = 22.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If (x - 5) is a factor of x³ + kx² - 4x + 20, then k = ?",
+  "options": [
+   "-9",
+   "-5",
+   "-3",
+   "-8"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "x = 5 must satisfy the equation: 5³ + 25k - 20 + 20 = 0, so 25k = -125 and k = -5.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If 4x + 15 = 2x + 41, then x = ?",
+  "options": [
+   "13",
+   "15",
+   "11",
+   "12"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Bring x terms together: 2x = 26, so x = 13.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "The remainder when x² - 5x + 1 is divided by (x - 7) is:",
+  "options": [
+   "-1",
+   "31",
+   "8",
+   "15"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Remainder theorem: substitute x = 7: 7² - 35 + 1 = 15.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "(√15 + √13)/(√15 - √13) simplifies to:",
+  "options": [
+   "14 - √195",
+   "14 + 2√195",
+   "14 + √195",
+   "16 + √195"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Multiply numerator and denominator by (√15 + √13): numerator becomes 28 + 2√195 and denominator 15 - 13 = 2, giving 14 + √195.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If a + b + c = 17 and ab + bc + ca = 94, then a² + b² + c² = ?",
+  "options": [
+   "101",
+   "37",
+   "69",
+   "70"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "a² + b² + c² = (a + b + c)² - 2(ab + bc + ca) = 17² - 2×94 = 101.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If 3x + y = 47 and 3x - 3y = 3, then y = ?",
+  "options": [
+   "9",
+   "11",
+   "7",
+   "13"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Eliminating the other variable (or checking the pair x = 12, y = 11 in both equations) gives y = 11.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "1/(√14 + √12) + 1/(√14 - √12) = ?",
+  "options": [
+   "√14",
+   "2√14",
+   "2√12",
+   "√12"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Common denominator is 14 - 12 = 2; numerator is (√14 - √12) + (√14 + √12) = 2√14, so the value is √14.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If 2^x = 3 and 2^y = 8, then 4^(x - y) = ?",
+  "options": [
+   "9/64",
+   "64/9",
+   "3/8",
+   "9/8"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "4^(x - y) = (2^x / 2^y)² = (3/8)² = 9/64.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If 4x + 4y = 36 and 3x - 5y = 11, then y = ?",
+  "options": [
+   "1",
+   "5",
+   "0",
+   "2"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Eliminating the other variable (or checking the pair x = 7, y = 2 in both equations) gives y = 2.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If x + 1/x = 7, then x³ + 1/x³ = ?",
+  "options": [
+   "322",
+   "344",
+   "366",
+   "259"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "x³ + 1/x³ = (x + 1/x)³ - 3(x + 1/x) = 7³ - 3×7 = 322.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "The discriminant of 2x² + 5x + 1 = 0 is:",
+  "options": [
+   "7",
+   "17",
+   "22",
+   "27"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Discriminant = b² - 4ac = 5² - 4×2×1 = 17.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If 2^(2x - 2) = 2¹⁴, then x = ?",
+  "options": [
+   "12",
+   "10",
+   "6",
+   "8"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Equal bases give equal exponents: 2x - 2 = 14, so 2x = 16 and x = 8.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If α and β are the roots of x² - 17x + 72 = 0, then α² + β² = ?",
+  "options": [
+   "174",
+   "87",
+   "173",
+   "145"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "α + β = 17 and αβ = 72, so α² + β² = (α + β)² - 2αβ = 17² - 2×72 = 145.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If p(x) = x³ + 3x + 2, then p(3) = ?",
+  "options": [
+   "65",
+   "18",
+   "38",
+   "47"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "p(3) = 3³ + 9 + 2 = 38.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If xy = 156, then (x + y)² - (x - y)² = ?",
+  "options": [
+   "545",
+   "703",
+   "624",
+   "858"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "(x + y)² - (x - y)² = 4xy = 4 × 156 = 624.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If x + 1/x = 6, then x⁵ + 1/x⁵ = ?",
+  "options": [
+   "6330",
+   "6726",
+   "6527",
+   "7122"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "x² + 1/x² = 34 and x³ + 1/x³ = 198. Their product is (x⁵ + 1/x⁵) + (x + 1/x), so x⁵ + 1/x⁵ = 34×198 - 6 = 6726.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If a + b + c = 0 and abc = 55, then a³ + b³ + c³ = ?",
+  "options": [
+   "246",
+   "137",
+   "221",
+   "165"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "When a + b + c = 0, a³ + b³ + c³ = 3abc = 3 × 55 = 165.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "1/(√12 - √10) - 1/(√12 + √10) = ?",
+  "options": [
+   "√10",
+   "2√10",
+   "√12",
+   "(√10)/2"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Common denominator is 12 - 10 = 2; numerator is (√12 + √10) - (√12 - √10) = 2√10, so the value is √10.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "The difference between the roots of x² - 27x + 162 = 0 is:",
+  "options": [
+   "6",
+   "9",
+   "8",
+   "7"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "(α - β)² = (α + β)² - 4αβ = 27² - 4×162 = 81, so |α - β| = 9.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "The larger root of x² - 15x + 54 = 0 is:",
+  "options": [
+   "10",
+   "13",
+   "12",
+   "9"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "x² - 15x + 54 = (x - 6)(x - 9), so the roots are 6 and 9; the larger is 9.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If x + 1/x = 6, then x² + 1/x² = ?",
+  "options": [
+   "40",
+   "37",
+   "28",
+   "34"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Square both sides: x² + 1/x² + 2 = 6², so x² + 1/x² = 36 - 2 = 34.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If a + b = 17 and ab = 42, then (a - b)² = ?",
+  "options": [
+   "121",
+   "117",
+   "116",
+   "133"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "(a - b)² = (a + b)² - 4ab = 17² - 4×42 = 121.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If a + b + c = 17 and a² + b² + c² = 125, then a³ + b³ + c³ - 3abc = ?",
+  "options": [
+   "765",
+   "629",
+   "731",
+   "661"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "a³ + b³ + c³ - 3abc = (a + b + c)(a² + b² + c² - ab - bc - ca). Here ab + bc + ca = (17² - 125)/2 = 82, so the value is 17 × (125 - 82) = 731.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If 4^(x + 5) = 8^(x - 2), then x = ?",
+  "options": [
+   "16",
+   "18",
+   "12",
+   "14"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Write both sides with base 2: 2^(2x + 10) = 2^(3x - 6). Equating exponents, 2x + 10 = 3x - 6, so x = 16.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "2⁶ × 2⁵ ÷ 2⁵ = ?",
+  "options": [
+   "64",
+   "97",
+   "128",
+   "96"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Add exponents on multiplication, subtract on division: 2⁶⁺⁵⁻⁵ = 2⁶ = 64.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If x - 1/x = 3, then x³ - 1/x³ = ?",
+  "options": [
+   "45",
+   "36",
+   "18",
+   "9"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "x³ - 1/x³ = (x - 1/x)³ + 3(x - 1/x) = 3³ + 3×3 = 36.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If a + b = 11 and ab = 24, then a⁴ + b⁴ = ?",
+  "options": [
+   "4275",
+   "4177",
+   "4321",
+   "4226"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "a² + b² = 11² - 2×24 = 73; then a⁴ + b⁴ = (a² + b²)² - 2(ab)² = 73² - 2×24² = 4177.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If a + b = 12 and ab = 36, then a³ + b³ = ?",
+  "options": [
+   "360",
+   "506",
+   "432",
+   "468"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "a³ + b³ = (a + b)³ - 3ab(a + b) = 12³ - 3×36×12 = 432.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If a + b + c = 18 and ab + bc + ca = 95, then a² + b² + c² = ?",
+  "options": [
+   "134",
+   "198",
+   "166",
+   "70"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "a² + b² + c² = (a + b + c)² - 2(ab + bc + ca) = 18² - 2×95 = 134.",
+  "topic": "Algebra & Surds"
+ },
+ {
+  "question": "If x - 1/x = 4, then x⁴ + 1/x⁴ = ?",
+  "options": [
+   "250",
+   "322",
+   "286",
+   "285"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "x² + 1/x² = 4² + 2 = 18; squaring, x⁴ + 1/x⁴ = 18² - 2 = 322.",
+  "topic": "Algebra & Surds"
+ }
+],
+ "triangles": [
+ {
+  "question": "In triangle ABC, ∠A = 50° and ∠B = 60°. What is ∠C?",
+  "options": [
+   "70°",
+   "80°",
+   "60°",
+   "130°"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Angle sum: ∠C = 180° − 50° − 60° = 70°.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In triangle ABC, ∠A = 35° and ∠B = 75°. What is ∠C?",
+  "options": [
+   "80°",
+   "70°",
+   "60°",
+   "145°"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Angle sum: ∠C = 180° − 35° − 75° = 70°.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In triangle ABC, ∠A = 80° and ∠B = 45°. What is ∠C?",
+  "options": [
+   "65°",
+   "45°",
+   "55°",
+   "100°"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Angle sum: ∠C = 180° − 80° − 45° = 55°.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In triangle ABC, ∠A = 25° and ∠B = 90°. What is ∠C?",
+  "options": [
+   "75°",
+   "55°",
+   "155°",
+   "65°"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Angle sum: ∠C = 180° − 25° − 90° = 65°.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In triangle ABC, ∠A = 65° and ∠B = 55°. What is ∠C?",
+  "options": [
+   "60°",
+   "70°",
+   "50°",
+   "115°"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Angle sum: ∠C = 180° − 65° − 55° = 60°.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In triangle ABC, ∠A = 40° and ∠B = 40°. What is ∠C?",
+  "options": [
+   "110°",
+   "100°",
+   "90°",
+   "140°"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Angle sum: ∠C = 180° − 40° − 40° = 100°.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In triangle ABC, ∠A = 70° and ∠B = 30°. What is ∠C?",
+  "options": [
+   "90°",
+   "70°",
+   "80°",
+   "110°"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Angle sum: ∠C = 180° − 70° − 30° = 80°.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In triangle ABC, ∠A = 55° and ∠B = 85°. What is ∠C?",
+  "options": [
+   "50°",
+   "30°",
+   "125°",
+   "40°"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Angle sum: ∠C = 180° − 55° − 85° = 40°.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In triangle ABC, ∠A = 20° and ∠B = 110°. What is ∠C?",
+  "options": [
+   "50°",
+   "60°",
+   "40°",
+   "160°"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Angle sum: ∠C = 180° − 20° − 110° = 50°.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In triangle ABC, ∠A = 95° and ∠B = 35°. What is ∠C?",
+  "options": [
+   "60°",
+   "50°",
+   "40°",
+   "85°"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Angle sum: ∠C = 180° − 95° − 35° = 50°.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In triangle ABC, side BC is extended to D. If ∠A = 40° and ∠B = 70°, what is the exterior angle ∠ACD?",
+  "options": [
+   "70°",
+   "90°",
+   "110°",
+   "40°"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Exterior angle = sum of remote interiors = 40° + 70° = 110°.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In triangle ABC, side BC is extended to D. If ∠A = 55° and ∠B = 35°, what is the exterior angle ∠ACD?",
+  "options": [
+   "70°",
+   "55°",
+   "91°",
+   "90°"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Exterior angle = sum of remote interiors = 55° + 35° = 90°.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In triangle ABC, side BC is extended to D. If ∠A = 30° and ∠B = 80°, what is the exterior angle ∠ACD?",
+  "options": [
+   "110°",
+   "70°",
+   "90°",
+   "30°"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Exterior angle = sum of remote interiors = 30° + 80° = 110°.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In triangle ABC, side BC is extended to D. If ∠A = 65° and ∠B = 45°, what is the exterior angle ∠ACD?",
+  "options": [
+   "70°",
+   "110°",
+   "90°",
+   "65°"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Exterior angle = sum of remote interiors = 65° + 45° = 110°.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In triangle ABC, side BC is extended to D. If ∠A = 25° and ∠B = 60°, what is the exterior angle ∠ACD?",
+  "options": [
+   "95°",
+   "65°",
+   "85°",
+   "25°"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Exterior angle = sum of remote interiors = 25° + 60° = 85°.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In isosceles triangle ABC, AB = AC and vertex angle ∠A = 40°. What is each base angle?",
+  "options": [
+   "140°",
+   "80°",
+   "40°",
+   "70°"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Base angles are equal: (180° − 40°) ÷ 2 = 70°.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In isosceles triangle ABC, AB = AC and vertex angle ∠A = 50°. What is each base angle?",
+  "options": [
+   "65°",
+   "130°",
+   "75°",
+   "50°"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Base angles are equal: (180° − 50°) ÷ 2 = 65°.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In isosceles triangle ABC, AB = AC and vertex angle ∠A = 80°. What is each base angle?",
+  "options": [
+   "100°",
+   "50°",
+   "60°",
+   "80°"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Base angles are equal: (180° − 80°) ÷ 2 = 50°.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In isosceles triangle ABC, AB = AC and vertex angle ∠A = 100°. What is each base angle?",
+  "options": [
+   "80°",
+   "50°",
+   "40°",
+   "100°"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Base angles are equal: (180° − 100°) ÷ 2 = 40°.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In isosceles triangle ABC, AB = AC and vertex angle ∠A = 30°. What is each base angle?",
+  "options": [
+   "150°",
+   "85°",
+   "30°",
+   "75°"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Base angles are equal: (180° − 30°) ÷ 2 = 75°.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "An equilateral triangle has each side 7 cm. What is its perimeter?",
+  "options": [
+   "21 cm",
+   "14 cm",
+   "28 cm",
+   "24 cm"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Perimeter = 3 × 7 = 21 cm.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "An equilateral triangle has each side 12 cm. What is its perimeter?",
+  "options": [
+   "24 cm",
+   "36 cm",
+   "48 cm",
+   "39 cm"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Perimeter = 3 × 12 = 36 cm.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "The perimeter of an equilateral triangle is 27 cm. What is the length of each side?",
+  "options": [
+   "13 cm",
+   "12 cm",
+   "9 cm",
+   "7 cm"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Each side = 27 ÷ 3 = 9 cm.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "The perimeter of an equilateral triangle is 45 cm. What is the length of each side?",
+  "options": [
+   "22 cm",
+   "18 cm",
+   "13 cm",
+   "15 cm"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Each side = 45 ÷ 3 = 15 cm.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "An equilateral triangle has each side 11 cm. What is its perimeter?",
+  "options": [
+   "33 cm",
+   "22 cm",
+   "44 cm",
+   "36 cm"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Perimeter = 3 × 11 = 33 cm.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In right-angled triangle ABC, right-angled at B, AB = 3 cm and BC = 4 cm. What is AC?",
+  "options": [
+   "7 cm",
+   "5 cm",
+   "6 cm",
+   "4 cm"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Pythagoras: AC = √(3² + 4²) = √25 = 5 cm.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In right-angled triangle ABC, right-angled at B, AB = 6 cm and BC = 8 cm. What is AC?",
+  "options": [
+   "14 cm",
+   "12 cm",
+   "10 cm",
+   "6 cm"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Pythagoras: AC = √(6² + 8²) = √100 = 10 cm.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In right-angled triangle ABC, right-angled at B, AB = 5 cm and BC = 12 cm. What is AC?",
+  "options": [
+   "17 cm",
+   "15 cm",
+   "11 cm",
+   "13 cm"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Pythagoras: AC = √(5² + 12²) = √169 = 13 cm.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In right-angled triangle ABC, right-angled at B, AB = 9 cm and BC = 12 cm. What is AC?",
+  "options": [
+   "15 cm",
+   "21 cm",
+   "17 cm",
+   "7 cm"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Pythagoras: AC = √(9² + 12²) = √225 = 15 cm.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In right-angled triangle ABC, right-angled at B, AB = 8 cm and BC = 15 cm. What is AC?",
+  "options": [
+   "23 cm",
+   "17 cm",
+   "19 cm",
+   "11 cm"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Pythagoras: AC = √(8² + 15²) = √289 = 17 cm.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In isosceles triangle ABC, AB = AC and base angle ∠B = 50°. What is vertex angle ∠A?",
+  "options": [
+   "130°",
+   "50°",
+   "80°",
+   "100°"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "∠C = ∠B = 50°, so ∠A = 180° − 2×50° = 80°.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In isosceles triangle ABC, AB = AC and base angle ∠B = 65°. What is vertex angle ∠A?",
+  "options": [
+   "115°",
+   "65°",
+   "70°",
+   "50°"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "∠C = ∠B = 65°, so ∠A = 180° − 2×65° = 50°.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In isosceles triangle ABC, AB = AC and base angle ∠B = 35°. What is vertex angle ∠A?",
+  "options": [
+   "110°",
+   "145°",
+   "35°",
+   "130°"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "∠C = ∠B = 35°, so ∠A = 180° − 2×35° = 110°.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In isosceles triangle ABC, AB = AC and base angle ∠B = 72°. What is vertex angle ∠A?",
+  "options": [
+   "108°",
+   "36°",
+   "72°",
+   "56°"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "∠C = ∠B = 72°, so ∠A = 180° − 2×72° = 36°.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In isosceles triangle ABC, AB = AC and base angle ∠B = 48°. What is vertex angle ∠A?",
+  "options": [
+   "132°",
+   "48°",
+   "84°",
+   "104°"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "∠C = ∠B = 48°, so ∠A = 180° − 2×48° = 84°.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "Triangles ABC and PQR are similar with AB : PQ = 2 : 3. If area of △ABC is 20 cm², what is the area of △PQR?",
+  "options": [
+   "30 cm²",
+   "55 cm²",
+   "25 cm²",
+   "45 cm²"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Areas are in square of side ratio 2²:3², so area = 20 × 9/4 = 45 cm².",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "Triangles ABC and PQR are similar with AB : PQ = 3 : 4. If area of △ABC is 27 cm², what is the area of △PQR?",
+  "options": [
+   "48 cm²",
+   "36 cm²",
+   "58 cm²",
+   "34 cm²"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Areas are in square of side ratio 3²:4², so area = 27 × 16/9 = 48 cm².",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "Triangles ABC and PQR are similar with AB : PQ = 1 : 2. If area of △ABC is 15 cm², what is the area of △PQR?",
+  "options": [
+   "30 cm²",
+   "60 cm²",
+   "70 cm²",
+   "18 cm²"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Areas are in square of side ratio 1²:2², so area = 15 × 4/1 = 60 cm².",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "Triangles ABC and PQR are similar with AB : PQ = 4 : 5. If area of △ABC is 32 cm², what is the area of △PQR?",
+  "options": [
+   "40 cm²",
+   "60 cm²",
+   "50 cm²",
+   "41 cm²"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Areas are in square of side ratio 4²:5², so area = 32 × 25/16 = 50 cm².",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "Triangles ABC and PQR are similar with AB : PQ = 2 : 5. If area of △ABC is 12 cm², what is the area of △PQR?",
+  "options": [
+   "30 cm²",
+   "85 cm²",
+   "19 cm²",
+   "75 cm²"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Areas are in square of side ratio 2²:5², so area = 12 × 25/4 = 75 cm².",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In triangle ABC, AD is a median and G is the centroid. If GD = 4 cm, what is AG?",
+  "options": [
+   "8 cm",
+   "4 cm",
+   "12 cm",
+   "10 cm"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Centroid divides median in 2:1, so AG = 2 × 4 = 8 cm.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In triangle ABC, AD is a median and G is the centroid. If GD = 6 cm, what is AG?",
+  "options": [
+   "6 cm",
+   "12 cm",
+   "18 cm",
+   "14 cm"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Centroid divides median in 2:1, so AG = 2 × 6 = 12 cm.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In triangle ABC, AD is a median of length 9 cm and G is the centroid. What is GD?",
+  "options": [
+   "6 cm",
+   "4 cm",
+   "3 cm",
+   "5 cm"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "GD is one-third of median: 9 ÷ 3 = 3 cm (AG:GD = 2:1).",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In triangle ABC, AD is a median of length 12 cm and G is the centroid. What is GD?",
+  "options": [
+   "8 cm",
+   "6 cm",
+   "5 cm",
+   "4 cm"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "GD is one-third of median: 12 ÷ 3 = 4 cm (AG:GD = 2:1).",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In triangle ABC, AD is a median and G is the centroid. If GD = 5 cm, what is AG?",
+  "options": [
+   "10 cm",
+   "5 cm",
+   "15 cm",
+   "12 cm"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Centroid divides median in 2:1, so AG = 2 × 5 = 10 cm.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In triangle ABC, D and E are midpoints of AB and AC respectively. If BC = 14 cm, what is DE?",
+  "options": [
+   "14 cm",
+   "7 cm",
+   "11 cm",
+   "5 cm"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Mid-point theorem: DE = ½ × BC = ½ × 14 = 7 cm.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In triangle ABC, D and E are midpoints of AB and AC respectively. If BC = 18 cm, what is DE?",
+  "options": [
+   "18 cm",
+   "13 cm",
+   "9 cm",
+   "7 cm"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Mid-point theorem: DE = ½ × BC = ½ × 18 = 9 cm.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In triangle ABC, D and E are midpoints of AB and AC respectively. If BC = 22 cm, what is DE?",
+  "options": [
+   "22 cm",
+   "15 cm",
+   "9 cm",
+   "11 cm"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Mid-point theorem: DE = ½ × BC = ½ × 22 = 11 cm.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In triangle ABC, D and E are midpoints of AB and AC respectively. If BC = 26 cm, what is DE?",
+  "options": [
+   "13 cm",
+   "26 cm",
+   "17 cm",
+   "11 cm"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Mid-point theorem: DE = ½ × BC = ½ × 26 = 13 cm.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In triangle ABC, D and E are midpoints of AB and AC respectively. If BC = 30 cm, what is DE?",
+  "options": [
+   "30 cm",
+   "15 cm",
+   "19 cm",
+   "13 cm"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Mid-point theorem: DE = ½ × BC = ½ × 30 = 15 cm.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In triangle ABC, AD bisects ∠A and meets BC at D. If AB = 6 cm, AC = 9 cm and BD = 4 cm, what is DC?",
+  "options": [
+   "4 cm",
+   "8 cm",
+   "6 cm",
+   "7 cm"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Angle bisector theorem: BD/DC = AB/AC = 6/9, so DC = 4 × 9/6 = 6 cm.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In triangle ABC, AD bisects ∠A and meets BC at D. If AB = 8 cm, AC = 12 cm and BD = 6 cm, what is DC?",
+  "options": [
+   "6 cm",
+   "11 cm",
+   "8 cm",
+   "9 cm"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Angle bisector theorem: BD/DC = AB/AC = 8/12, so DC = 6 × 12/8 = 9 cm.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In triangle ABC, AD bisects ∠A and meets BC at D. If AB = 5 cm, AC = 10 cm and BD = 3 cm, what is DC?",
+  "options": [
+   "6 cm",
+   "3 cm",
+   "8 cm",
+   "5 cm"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Angle bisector theorem: BD/DC = AB/AC = 5/10, so DC = 3 × 10/5 = 6 cm.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In triangle ABC, AD bisects ∠A and meets BC at D. If AB = 9 cm, AC = 12 cm and BD = 6 cm, what is DC?",
+  "options": [
+   "6 cm",
+   "8 cm",
+   "10 cm",
+   "9 cm"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Angle bisector theorem: BD/DC = AB/AC = 9/12, so DC = 6 × 12/9 = 8 cm.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In triangle ABC, AD bisects ∠A and meets BC at D. If AB = 10 cm, AC = 15 cm and BD = 8 cm, what is DC?",
+  "options": [
+   "8 cm",
+   "14 cm",
+   "12 cm",
+   "10 cm"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Angle bisector theorem: BD/DC = AB/AC = 10/15, so DC = 8 × 15/10 = 12 cm.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "A triangle has base 10 cm and corresponding altitude 6 cm. What is its area?",
+  "options": [
+   "60 cm²",
+   "36 cm²",
+   "16 cm²",
+   "30 cm²"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Area = ½ × base × height = ½ × 10 × 6 = 30 cm².",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "A triangle has base 14 cm and corresponding altitude 5 cm. What is its area?",
+  "options": [
+   "35 cm²",
+   "70 cm²",
+   "41 cm²",
+   "19 cm²"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Area = ½ × base × height = ½ × 14 × 5 = 35 cm².",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "A triangle has base 12 cm and corresponding altitude 9 cm. What is its area?",
+  "options": [
+   "108 cm²",
+   "54 cm²",
+   "60 cm²",
+   "21 cm²"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Area = ½ × base × height = ½ × 12 × 9 = 54 cm².",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "A triangle has base 16 cm and corresponding altitude 7 cm. What is its area?",
+  "options": [
+   "112 cm²",
+   "62 cm²",
+   "56 cm²",
+   "23 cm²"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Area = ½ × base × height = ½ × 16 × 7 = 56 cm².",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "A triangle has base 18 cm and corresponding altitude 4 cm. What is its area?",
+  "options": [
+   "72 cm²",
+   "42 cm²",
+   "22 cm²",
+   "36 cm²"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Area = ½ × base × height = ½ × 18 × 4 = 36 cm².",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "What is the area of a triangle with sides 13 cm, 14 cm and 15 cm?",
+  "options": [
+   "84 cm²",
+   "96 cm²",
+   "76 cm²",
+   "85 cm²"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Heron: s = 21 cm, area = √[s(s−13)(s−14)(s−15)] = 84 cm².",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "What is the area of a triangle with sides 6 cm, 8 cm and 10 cm?",
+  "options": [
+   "36 cm²",
+   "24 cm²",
+   "48 cm²",
+   "16 cm²"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Heron: s = 12 cm, area = √[s(s−6)(s−8)(s−10)] = 24 cm².",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "What is the area of a triangle with sides 9 cm, 12 cm and 15 cm?",
+  "options": [
+   "66 cm²",
+   "72 cm²",
+   "54 cm²",
+   "46 cm²"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Heron: s = 18 cm, area = √[s(s−9)(s−12)(s−15)] = 54 cm².",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "What is the area of a triangle with sides 5 cm, 12 cm and 13 cm?",
+  "options": [
+   "42 cm²",
+   "60 cm²",
+   "22 cm²",
+   "30 cm²"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Heron: s = 15 cm, area = √[s(s−5)(s−12)(s−13)] = 30 cm².",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "What is the area of a triangle with sides 10 cm, 24 cm and 26 cm?",
+  "options": [
+   "120 cm²",
+   "132 cm²",
+   "112 cm²",
+   "121 cm²"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Heron: s = 30 cm, area = √[s(s−10)(s−24)(s−26)] = 120 cm².",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "Two sides of a triangle are 5 cm and 8 cm. If the third side is x cm, which range is correct?",
+  "options": [
+   "3 cm < x < 17 cm",
+   "3 cm < x < 13 cm",
+   "5 cm < x < 13 cm",
+   "0 cm < x < 13 cm"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Third side lies between difference and sum: |5−8| < x < 5+8, i.e. 3 < x < 13.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "Two sides of a triangle are 7 cm and 10 cm. If the third side is x cm, which range is correct?",
+  "options": [
+   "3 cm < x < 21 cm",
+   "5 cm < x < 17 cm",
+   "3 cm < x < 17 cm",
+   "0 cm < x < 17 cm"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Third side lies between difference and sum: |7−10| < x < 7+10, i.e. 3 < x < 17.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "Two sides of a triangle are 4 cm and 9 cm. If the third side is x cm, which range is correct?",
+  "options": [
+   "5 cm < x < 17 cm",
+   "7 cm < x < 13 cm",
+   "0 cm < x < 13 cm",
+   "5 cm < x < 13 cm"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Third side lies between difference and sum: |4−9| < x < 4+9, i.e. 5 < x < 13.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "Two sides of a triangle are 11 cm and 6 cm. If the third side is x cm, which range is correct?",
+  "options": [
+   "5 cm < x < 17 cm",
+   "5 cm < x < 21 cm",
+   "7 cm < x < 17 cm",
+   "0 cm < x < 17 cm"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Third side lies between difference and sum: |11−6| < x < 11+6, i.e. 5 < x < 17.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "Two sides of a triangle are 9 cm and 13 cm. If the third side is x cm, which range is correct?",
+  "options": [
+   "4 cm < x < 26 cm",
+   "4 cm < x < 22 cm",
+   "6 cm < x < 22 cm",
+   "0 cm < x < 22 cm"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Third side lies between difference and sum: |9−13| < x < 9+13, i.e. 4 < x < 22.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In triangle ABC, I is the incentre and ∠A = 40°. What is ∠BIC?",
+  "options": [
+   "140°",
+   "130°",
+   "110°",
+   "90°"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "∠BIC = 90° + ∠A/2 = 90° + 20° = 110°.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In triangle ABC, I is the incentre and ∠A = 60°. What is ∠BIC?",
+  "options": [
+   "150°",
+   "100°",
+   "121°",
+   "120°"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "∠BIC = 90° + ∠A/2 = 90° + 30° = 120°.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In triangle ABC, I is the incentre and ∠A = 80°. What is ∠BIC?",
+  "options": [
+   "130°",
+   "100°",
+   "170°",
+   "110°"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "∠BIC = 90° + ∠A/2 = 90° + 40° = 130°.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In triangle ABC, I is the incentre and ∠A = 50°. What is ∠BIC?",
+  "options": [
+   "130°",
+   "115°",
+   "140°",
+   "95°"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "∠BIC = 90° + ∠A/2 = 90° + 25° = 115°.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In triangle ABC, I is the incentre and ∠A = 70°. What is ∠BIC?",
+  "options": [
+   "110°",
+   "160°",
+   "125°",
+   "105°"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "∠BIC = 90° + ∠A/2 = 90° + 35° = 125°.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In triangle ABC, O is the circumcentre and ∠A = 35°. What is the central angle ∠BOC (the minor angle subtending BC)?",
+  "options": [
+   "145°",
+   "75°",
+   "107°",
+   "70°"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Central angle is double the angle at circumference: ∠BOC = 2 × 35° = 70°.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In triangle ABC, O is the circumcentre and ∠A = 50°. What is the central angle ∠BOC (the minor angle subtending BC)?",
+  "options": [
+   "100°",
+   "130°",
+   "90°",
+   "115°"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Central angle is double the angle at circumference: ∠BOC = 2 × 50° = 100°.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In triangle ABC, O is the circumcentre and ∠A = 65°. What is the central angle ∠BOC (the minor angle subtending BC)?",
+  "options": [
+   "115°",
+   "130°",
+   "105°",
+   "122°"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Central angle is double the angle at circumference: ∠BOC = 2 × 65° = 130°.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In triangle ABC, O is the circumcentre and ∠A = 42°. What is the central angle ∠BOC (the minor angle subtending BC)?",
+  "options": [
+   "138°",
+   "82°",
+   "84°",
+   "111°"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Central angle is double the angle at circumference: ∠BOC = 2 × 42° = 84°.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In triangle ABC, O is the circumcentre and ∠A = 58°. What is the central angle ∠BOC (the minor angle subtending BC)?",
+  "options": [
+   "122°",
+   "98°",
+   "119°",
+   "116°"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Central angle is double the angle at circumference: ∠BOC = 2 × 58° = 116°.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "Triangles ABC and PQR are similar and their areas are in ratio 9 : 25. If perimeter of △ABC is 24 cm, what is perimeter of △PQR?",
+  "options": [
+   "40 cm",
+   "66 cm",
+   "46 cm",
+   "26 cm"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Side/perimeter ratio = √(9:25) = 3:5, so perimeter = 24 × 5/3 = 40 cm.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "Triangles ABC and PQR are similar and their areas are in ratio 4 : 9. If perimeter of △ABC is 20 cm, what is perimeter of △PQR?",
+  "options": [
+   "45 cm",
+   "30 cm",
+   "36 cm",
+   "21 cm"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Side/perimeter ratio = √(4:9) = 2:3, so perimeter = 20 × 3/2 = 30 cm.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "Triangles ABC and PQR are similar and their areas are in ratio 16 : 49. If perimeter of △ABC is 32 cm, what is perimeter of △PQR?",
+  "options": [
+   "98 cm",
+   "62 cm",
+   "56 cm",
+   "35 cm"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Side/perimeter ratio = √(16:49) = 4:7, so perimeter = 32 × 7/4 = 56 cm.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "Triangles ABC and PQR are similar and their areas are in ratio 25 : 64. If perimeter of △ABC is 40 cm, what is perimeter of △PQR?",
+  "options": [
+   "102 cm",
+   "70 cm",
+   "43 cm",
+   "64 cm"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Side/perimeter ratio = √(25:64) = 5:8, so perimeter = 40 × 8/5 = 64 cm.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "Triangles ABC and PQR are similar and their areas are in ratio 9 : 16. If perimeter of △ABC is 27 cm, what is perimeter of △PQR?",
+  "options": [
+   "36 cm",
+   "48 cm",
+   "42 cm",
+   "28 cm"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Side/perimeter ratio = √(9:16) = 3:4, so perimeter = 27 × 4/3 = 36 cm.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In right-angled triangle ABC, right-angled at A, AD is perpendicular to hypotenuse BC. If BD = 4 cm and DC = 9 cm, what is AD?",
+  "options": [
+   "13 cm",
+   "6 cm",
+   "9 cm",
+   "5 cm"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Altitude theorem: AD² = BD × DC = 4 × 9 = 36, so AD = √36 = 6 cm.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In right-angled triangle ABC, right-angled at A, AD is perpendicular to hypotenuse BC. If BD = 9 cm and DC = 16 cm, what is AD?",
+  "options": [
+   "25 cm",
+   "15 cm",
+   "12 cm",
+   "7 cm"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Altitude theorem: AD² = BD × DC = 9 × 16 = 144, so AD = √144 = 12 cm.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In right-angled triangle ABC, right-angled at A, AD is perpendicular to hypotenuse BC. If BD = 2 cm and DC = 8 cm, what is AD?",
+  "options": [
+   "10 cm",
+   "7 cm",
+   "6 cm",
+   "4 cm"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Altitude theorem: AD² = BD × DC = 2 × 8 = 16, so AD = √16 = 4 cm.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In right-angled triangle ABC, right-angled at A, AD is perpendicular to hypotenuse BC. If BD = 3 cm and DC = 12 cm, what is AD?",
+  "options": [
+   "6 cm",
+   "15 cm",
+   "9 cm",
+   "7 cm"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Altitude theorem: AD² = BD × DC = 3 × 12 = 36, so AD = √36 = 6 cm.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In right-angled triangle ABC, right-angled at A, AD is perpendicular to hypotenuse BC. If BD = 8 cm and DC = 18 cm, what is AD?",
+  "options": [
+   "26 cm",
+   "12 cm",
+   "15 cm",
+   "10 cm"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Altitude theorem: AD² = BD × DC = 8 × 18 = 144, so AD = √144 = 12 cm.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In right-angled triangle ABC, right-angled at B, ∠A = 30° and hypotenuse AC = 10 cm. What is side BC opposite the 30° angle?",
+  "options": [
+   "10 cm",
+   "8 cm",
+   "5 cm",
+   "6 cm"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Side opposite 30° is half the hypotenuse: 10 ÷ 2 = 5 cm (other leg = 5√3 cm).",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In right-angled triangle ABC, right-angled at B, ∠A = 30° and hypotenuse AC = 14 cm. What is side BC opposite the 30° angle?",
+  "options": [
+   "14 cm",
+   "10 cm",
+   "8 cm",
+   "7 cm"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Side opposite 30° is half the hypotenuse: 14 ÷ 2 = 7 cm (other leg = 7√3 cm).",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In right-angled triangle ABC, right-angled at B, ∠A = 30° and hypotenuse AC = 18 cm. What is side BC opposite the 30° angle?",
+  "options": [
+   "9 cm",
+   "18 cm",
+   "12 cm",
+   "14 cm"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Side opposite 30° is half the hypotenuse: 18 ÷ 2 = 9 cm (other leg = 9√3 cm).",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In right-angled triangle ABC, right-angled at B, ∠A = 30° and hypotenuse AC = 22 cm. What is side BC opposite the 30° angle?",
+  "options": [
+   "22 cm",
+   "11 cm",
+   "14 cm",
+   "18 cm"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Side opposite 30° is half the hypotenuse: 22 ÷ 2 = 11 cm (other leg = 11√3 cm).",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In right-angled triangle ABC, right-angled at B, ∠A = 30° and hypotenuse AC = 26 cm. What is side BC opposite the 30° angle?",
+  "options": [
+   "26 cm",
+   "16 cm",
+   "13 cm",
+   "22 cm"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Side opposite 30° is half the hypotenuse: 26 ÷ 2 = 13 cm (other leg = 13√3 cm).",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In isosceles triangle ABC with AB = AC = 5 cm and BC = 6 cm, AD is the median to BC. What is AD?",
+  "options": [
+   "5 cm",
+   "7 cm",
+   "6 cm",
+   "4 cm"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Median in isosceles triangle is also altitude; BD = 3 cm, so AD = √(5² − 3²) = √16 = 4 cm.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In isosceles triangle ABC with AB = AC = 10 cm and BC = 12 cm, AD is the median to BC. What is AD?",
+  "options": [
+   "8 cm",
+   "10 cm",
+   "11 cm",
+   "12 cm"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Median in isosceles triangle is also altitude; BD = 6 cm, so AD = √(10² − 6²) = √64 = 8 cm.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In isosceles triangle ABC with AB = AC = 13 cm and BC = 10 cm, AD is the median to BC. What is AD?",
+  "options": [
+   "13 cm",
+   "12 cm",
+   "15 cm",
+   "10 cm"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Median in isosceles triangle is also altitude; BD = 5 cm, so AD = √(13² − 5²) = √144 = 12 cm.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In isosceles triangle ABC with AB = AC = 15 cm and BC = 18 cm, AD is the median to BC. What is AD?",
+  "options": [
+   "15 cm",
+   "18 cm",
+   "12 cm",
+   "13 cm"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Median in isosceles triangle is also altitude; BD = 9 cm, so AD = √(15² − 9²) = √144 = 12 cm.",
+  "topic": "Geometry: Triangles"
+ },
+ {
+  "question": "In isosceles triangle ABC with AB = AC = 17 cm and BC = 16 cm, AD is the median to BC. What is AD?",
+  "options": [
+   "17 cm",
+   "18 cm",
+   "16 cm",
+   "15 cm"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Median in isosceles triangle is also altitude; BD = 8 cm, so AD = √(17² − 8²) = √225 = 15 cm.",
+  "topic": "Geometry: Triangles"
  }
 ]
 };
