@@ -1,5 +1,5 @@
-/* DP MATH WORLD SSC Quantitative Aptitude bank — Batch 1 (2026-12-21)
- * Percentage 100 + Ratio, Proportion & Partnership 100.
+/* DP MATH WORLD SSC Quantitative Aptitude bank — Batch 1+2 (2026-12-21)
+ * Percentage, Ratio, Profit-Loss & Discount, Time & Work — 100 each (400 total).
  * Each topic: 30 Easy + 40 Moderate + 30 Difficult. Original questions,
  * answers recomputed programmatically at generation time. */
 const SSC_TOPICS = {
@@ -2606,5 +2606,2609 @@ const SSC_TOPICS = {
    "explanation": "By componendo and dividendo, a:b = (7+3):(7−3) = 10:4 = 5:2.",
    "topic": "Ratio, Proportion & Partnership"
   }
- ]
+ ],
+ "profitloss": [
+ {
+  "question": "An article is bought for ₹400 and sold at a profit of 25%. What is its selling price?",
+  "options": [
+   "₹550",
+   "₹300",
+   "₹425",
+   "₹500"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "SP = CP × (100 + profit%)/100 = ₹400 × 125/100 = ₹500. Shortcut: add 25% of CP (₹100) directly to CP.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "An article is bought for ₹800 and sold at a profit of 15%. What is its selling price?",
+  "options": [
+   "₹815",
+   "₹680",
+   "₹980",
+   "₹920"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "SP = CP × (100 + profit%)/100 = ₹800 × 115/100 = ₹920. Shortcut: add 15% of CP (₹120) directly to CP.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "An article is bought for ₹1,200 and sold at a profit of 20%. What is its selling price?",
+  "options": [
+   "₹1,560",
+   "₹1,220",
+   "₹960",
+   "₹1,440"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "SP = CP × (100 + profit%)/100 = ₹1,200 × 120/100 = ₹1,440. Shortcut: add 20% of CP (₹240) directly to CP.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "An article is bought for ₹2,500 and sold at a profit of 12%. What is its selling price?",
+  "options": [
+   "₹2,800",
+   "₹2,950",
+   "₹2,512",
+   "₹2,200"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "SP = CP × (100 + profit%)/100 = ₹2,500 × 112/100 = ₹2,800. Shortcut: add 12% of CP (₹300) directly to CP.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "An article is bought for ₹600 and sold at a profit of 35%. What is its selling price?",
+  "options": [
+   "₹390",
+   "₹810",
+   "₹635",
+   "₹915"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "SP = CP × (100 + profit%)/100 = ₹600 × 135/100 = ₹810. Shortcut: add 35% of CP (₹210) directly to CP.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "An article is bought for ₹1,500 and sold at a profit of 18%. What is its selling price?",
+  "options": [
+   "₹1,905",
+   "₹1,230",
+   "₹1,770",
+   "₹1,518"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "SP = CP × (100 + profit%)/100 = ₹1,500 × 118/100 = ₹1,770. Shortcut: add 18% of CP (₹270) directly to CP.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A shopkeeper buys a chair for ₹500 and sells it at a loss of 10%. Find the selling price.",
+  "options": [
+   "₹450",
+   "₹490",
+   "₹550",
+   "₹425"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "SP = CP × (100 − loss%)/100 = ₹500 × 90/100 = ₹450. Shortcut: subtract 10% of CP (₹50) from CP.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A shopkeeper buys a chair for ₹900 and sells it at a loss of 20%. Find the selling price.",
+  "options": [
+   "₹880",
+   "₹630",
+   "₹720",
+   "₹1,080"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "SP = CP × (100 − loss%)/100 = ₹900 × 80/100 = ₹720. Shortcut: subtract 20% of CP (₹180) from CP.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A shopkeeper buys a chair for ₹2,000 and sells it at a loss of 15%. Find the selling price.",
+  "options": [
+   "₹1,550",
+   "₹1,985",
+   "₹2,300",
+   "₹1,700"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "SP = CP × (100 − loss%)/100 = ₹2,000 × 85/100 = ₹1,700. Shortcut: subtract 15% of CP (₹300) from CP.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A shopkeeper buys a chair for ₹750 and sells it at a loss of 12%. Find the selling price.",
+  "options": [
+   "₹738",
+   "₹840",
+   "₹660",
+   "₹615"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "SP = CP × (100 − loss%)/100 = ₹750 × 88/100 = ₹660. Shortcut: subtract 12% of CP (₹90) from CP.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A shopkeeper buys a chair for ₹1,600 and sells it at a loss of 25%. Find the selling price.",
+  "options": [
+   "₹1,575",
+   "₹1,200",
+   "₹2,000",
+   "₹1,000"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "SP = CP × (100 − loss%)/100 = ₹1,600 × 75/100 = ₹1,200. Shortcut: subtract 25% of CP (₹400) from CP.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A shopkeeper buys a chair for ₹3,000 and sells it at a loss of 8%. Find the selling price.",
+  "options": [
+   "₹2,992",
+   "₹2,640",
+   "₹3,240",
+   "₹2,760"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "SP = CP × (100 − loss%)/100 = ₹3,000 × 92/100 = ₹2,760. Shortcut: subtract 8% of CP (₹240) from CP.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "By selling an item for ₹500, a trader gains ₹100 over its cost price of ₹400. What is the profit percentage?",
+  "options": [
+   "22.5%",
+   "30%",
+   "20%",
+   "25%"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Profit% = (SP − CP)/CP × 100 = ₹100/₹400 × 100 = 25%. Shortcut: profit% is always reckoned on CP, never on SP.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "By selling an item for ₹920, a trader gains ₹120 over its cost price of ₹800. What is the profit percentage?",
+  "options": [
+   "15%",
+   "10%",
+   "13.04%",
+   "20%"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Profit% = (SP − CP)/CP × 100 = ₹120/₹800 × 100 = 15%. Shortcut: profit% is always reckoned on CP, never on SP.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "By selling an item for ₹1,500, a trader gains ₹250 over its cost price of ₹1,250. What is the profit percentage?",
+  "options": [
+   "20%",
+   "25%",
+   "15%",
+   "16.67%"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Profit% = (SP − CP)/CP × 100 = ₹250/₹1,250 × 100 = 20%. Shortcut: profit% is always reckoned on CP, never on SP.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "By selling an item for ₹720, a trader gains ₹120 over its cost price of ₹600. What is the profit percentage?",
+  "options": [
+   "15%",
+   "16.67%",
+   "20%",
+   "25%"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Profit% = (SP − CP)/CP × 100 = ₹120/₹600 × 100 = 20%. Shortcut: profit% is always reckoned on CP, never on SP.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "By selling an item for ₹2,300, a trader gains ₹300 over its cost price of ₹2,000. What is the profit percentage?",
+  "options": [
+   "20%",
+   "15%",
+   "10%",
+   "13.04%"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Profit% = (SP − CP)/CP × 100 = ₹300/₹2,000 × 100 = 15%. Shortcut: profit% is always reckoned on CP, never on SP.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "An article costing ₹1,000 is sold for ₹850. What is the loss percentage?",
+  "options": [
+   "20%",
+   "15%",
+   "17.65%",
+   "7.5%"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Loss% = (CP − SP)/CP × 100 = ₹150/₹1,000 × 100 = 15%. Shortcut: divide the loss amount by CP, not by SP.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "An article costing ₹640 is sold for ₹512. What is the loss percentage?",
+  "options": [
+   "25%",
+   "20%",
+   "27.5%",
+   "10%"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Loss% = (CP − SP)/CP × 100 = ₹128/₹640 × 100 = 20%. Shortcut: divide the loss amount by CP, not by SP.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "An article costing ₹1,500 is sold for ₹1,200. What is the loss percentage?",
+  "options": [
+   "27.5%",
+   "20%",
+   "10%",
+   "25%"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Loss% = (CP − SP)/CP × 100 = ₹300/₹1,500 × 100 = 20%. Shortcut: divide the loss amount by CP, not by SP.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "An article costing ₹900 is sold for ₹810. What is the loss percentage?",
+  "options": [
+   "11.11%",
+   "5%",
+   "15%",
+   "10%"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Loss% = (CP − SP)/CP × 100 = ₹90/₹900 × 100 = 10%. Shortcut: divide the loss amount by CP, not by SP.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "The marked price of a jacket is ₹2,000. If a discount of 20% is offered, what is the selling price?",
+  "options": [
+   "₹2,400",
+   "₹1,980",
+   "₹1,800",
+   "₹1,600"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "SP = MP × (100 − discount%)/100 = ₹2,000 × 80/100 = ₹1,600. Shortcut: discount is always calculated on the marked price.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "The marked price of a jacket is ₹1,500. If a discount of 10% is offered, what is the selling price?",
+  "options": [
+   "₹1,490",
+   "₹1,650",
+   "₹1,425",
+   "₹1,350"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "SP = MP × (100 − discount%)/100 = ₹1,500 × 90/100 = ₹1,350. Shortcut: discount is always calculated on the marked price.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "The marked price of a jacket is ₹800. If a discount of 25% is offered, what is the selling price?",
+  "options": [
+   "₹775",
+   "₹600",
+   "₹700",
+   "₹1,000"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "SP = MP × (100 − discount%)/100 = ₹800 × 75/100 = ₹600. Shortcut: discount is always calculated on the marked price.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "The marked price of a jacket is ₹1,200. If a discount of 15% is offered, what is the selling price?",
+  "options": [
+   "₹1,020",
+   "₹1,380",
+   "₹1,110",
+   "₹1,185"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "SP = MP × (100 − discount%)/100 = ₹1,200 × 85/100 = ₹1,020. Shortcut: discount is always calculated on the marked price.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A bag marked at ₹1,000 is sold for ₹800. What is the discount percentage?",
+  "options": [
+   "20%",
+   "25%",
+   "15%",
+   "27.5%"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Discount% = (MP − SP)/MP × 100 = ₹200/₹1,000 × 100 = 20%. Shortcut: discount% uses MP as the base.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A bag marked at ₹2,500 is sold for ₹2,000. What is the discount percentage?",
+  "options": [
+   "15%",
+   "20%",
+   "25%",
+   "27.5%"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Discount% = (MP − SP)/MP × 100 = ₹500/₹2,500 × 100 = 20%. Shortcut: discount% uses MP as the base.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A bag marked at ₹600 is sold for ₹510. What is the discount percentage?",
+  "options": [
+   "10%",
+   "15%",
+   "17.65%",
+   "20%"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Discount% = (MP − SP)/MP × 100 = ₹90/₹600 × 100 = 15%. Shortcut: discount% uses MP as the base.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "An item is sold for ₹1,320 at a profit of 20%. What was its cost price?",
+  "options": [
+   "₹1,066",
+   "₹1,200",
+   "₹1,056",
+   "₹1,100"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "CP = SP × 100/(100 + profit%) = ₹1,320 × 100/120 = ₹1,100. Shortcut: reverse the multiplier — divide by (100+p)/100 instead of subtracting 20% of SP.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "An item is sold for ₹920 at a profit of 15%. What was its cost price?",
+  "options": [
+   "₹792",
+   "₹800",
+   "₹900",
+   "₹782"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "CP = SP × 100/(100 + profit%) = ₹920 × 100/115 = ₹800. Shortcut: reverse the multiplier — divide by (100+p)/100 instead of subtracting 15% of SP.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "An article marked at ₹2,000 is sold after two successive discounts of 20% and 10%. What is the selling price?",
+  "options": [
+   "₹1,600",
+   "₹1,340",
+   "₹1,440",
+   "₹1,400"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "SP = ₹2,000 × 80/100 × 90/100 = ₹1,440. Shortcut: equivalent single discount = 20 + 10 − 20×10/100 = 28%, not 30%.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "An article marked at ₹1,500 is sold after two successive discounts of 10% and 10%. What is the selling price?",
+  "options": [
+   "₹1,350",
+   "₹1,200",
+   "₹1,140",
+   "₹1,215"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "SP = ₹1,500 × 90/100 × 90/100 = ₹1,215. Shortcut: equivalent single discount = 10 + 10 − 10×10/100 = 19%, not 20%.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "An article marked at ₹5,000 is sold after two successive discounts of 25% and 20%. What is the selling price?",
+  "options": [
+   "₹2,750",
+   "₹3,750",
+   "₹3,000",
+   "₹2,500"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "SP = ₹5,000 × 75/100 × 80/100 = ₹3,000. Shortcut: equivalent single discount = 25 + 20 − 25×20/100 = 40%, not 45%.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "An article marked at ₹1,000 is sold after two successive discounts of 30% and 10%. What is the selling price?",
+  "options": [
+   "₹630",
+   "₹600",
+   "₹580",
+   "₹700"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "SP = ₹1,000 × 70/100 × 90/100 = ₹630. Shortcut: equivalent single discount = 30 + 10 − 30×10/100 = 37%, not 40%.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "An article marked at ₹4,000 is sold after two successive discounts of 15% and 10%. What is the selling price?",
+  "options": [
+   "₹3,060",
+   "₹3,000",
+   "₹2,860",
+   "₹3,400"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "SP = ₹4,000 × 85/100 × 90/100 = ₹3,060. Shortcut: equivalent single discount = 15 + 10 − 15×10/100 = 23.5%, not 25%.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "An article marked at ₹2,500 is sold after two successive discounts of 20% and 20%. What is the selling price?",
+  "options": [
+   "₹1,500",
+   "₹2,000",
+   "₹1,350",
+   "₹1,600"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "SP = ₹2,500 × 80/100 × 80/100 = ₹1,600. Shortcut: equivalent single discount = 20 + 20 − 20×20/100 = 36%, not 40%.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A trader marks his goods 40% above the cost price and then allows a discount of 20% on the marked price. What is his net profit percentage?",
+  "options": [
+   "14.5%",
+   "20%",
+   "12%",
+   "17%"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Take CP = ₹100. MP = ₹140; SP = ₹140 × 80/100 = ₹112, so profit = 12%. Shortcut: net% = m − d − m×d/100 = 40 − 20 − 8 = 12%.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A trader marks his goods 50% above the cost price and then allows a discount of 20% on the marked price. What is his net profit percentage?",
+  "options": [
+   "30%",
+   "20%",
+   "25%",
+   "22.5%"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Take CP = ₹100. MP = ₹150; SP = ₹150 × 80/100 = ₹120, so profit = 20%. Shortcut: net% = m − d − m×d/100 = 50 − 20 − 10 = 20%.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A trader marks his goods 25% above the cost price and then allows a discount of 10% on the marked price. What is his net profit percentage?",
+  "options": [
+   "12.5%",
+   "17.5%",
+   "20%",
+   "15%"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Take CP = ₹100. MP = ₹125; SP = ₹125 × 90/100 = ₹112.5, so profit = 12.5%. Shortcut: net% = m − d − m×d/100 = 25 − 10 − 2.5 = 12.5%.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A trader marks his goods 60% above the cost price and then allows a discount of 25% on the marked price. What is his net profit percentage?",
+  "options": [
+   "22.5%",
+   "35%",
+   "20%",
+   "25%"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Take CP = ₹100. MP = ₹160; SP = ₹160 × 75/100 = ₹120, so profit = 20%. Shortcut: net% = m − d − m×d/100 = 60 − 25 − 15 = 20%.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A trader marks his goods 30% above the cost price and then allows a discount of 10% on the marked price. What is his net profit percentage?",
+  "options": [
+   "17%",
+   "19.5%",
+   "20%",
+   "22%"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Take CP = ₹100. MP = ₹130; SP = ₹130 × 90/100 = ₹117, so profit = 17%. Shortcut: net% = m − d − m×d/100 = 30 − 10 − 3 = 17%.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A trader marks his goods 100% above the cost price and then allows a discount of 40% on the marked price. What is his net profit percentage?",
+  "options": [
+   "22.5%",
+   "25%",
+   "60%",
+   "20%"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Take CP = ₹100. MP = ₹200; SP = ₹200 × 60/100 = ₹120, so profit = 20%. Shortcut: net% = m − d − m×d/100 = 100 − 40 − 40 = 20%.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A store offers 'buy 3 get 1 free' on shirts of equal price. What is the effective discount percentage?",
+  "options": [
+   "30%",
+   "25%",
+   "27.5%",
+   "33.33%"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Paying for 3 shirts but receiving 4, the free share is 1/4 of the total value = 25%. Shortcut: effective discount = free/(paid + free) × 100.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A store offers 'buy 4 get 1 free' on shirts of equal price. What is the effective discount percentage?",
+  "options": [
+   "22.5%",
+   "20%",
+   "25%",
+   "27.5%"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Paying for 4 shirts but receiving 5, the free share is 1/5 of the total value = 20%. Shortcut: effective discount = free/(paid + free) × 100.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A store offers 'buy 1 get 1 free' on shirts of equal price. What is the effective discount percentage?",
+  "options": [
+   "50%",
+   "100%",
+   "55%",
+   "52.5%"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Paying for 1 shirts but receiving 2, the free share is 1/2 of the total value = 50%. Shortcut: effective discount = free/(paid + free) × 100.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A store offers 'buy 3 get 2 free' on shirts of equal price. What is the effective discount percentage?",
+  "options": [
+   "66.67%",
+   "45%",
+   "20%",
+   "40%"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Paying for 3 shirts but receiving 5, the free share is 2/5 of the total value = 40%. Shortcut: effective discount = free/(paid + free) × 100.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A store offers 'buy 7 get 3 free' on shirts of equal price. What is the effective discount percentage?",
+  "options": [
+   "42.86%",
+   "35%",
+   "10%",
+   "30%"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Paying for 7 shirts but receiving 10, the free share is 3/10 of the total value = 30%. Shortcut: effective discount = free/(paid + free) × 100.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A dishonest dealer professes to sell goods at cost price but gives only 800 g instead of 1000 g. What is his profit percentage?",
+  "options": [
+   "22.5%",
+   "30%",
+   "25%",
+   "20%"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "He charges for 1000 g but gives 800 g, gaining on 200 g over an actual outlay of 800 g: profit% = 200/800 × 100 = 25%. Shortcut: profit% = error/(delivered weight) × 100, with the delivered weight as base.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A dishonest dealer professes to sell goods at cost price but gives only 1000 g instead of 1100 g. What is his profit percentage?",
+  "options": [
+   "9.09%",
+   "15%",
+   "10%",
+   "12.5%"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "He charges for 1100 g but gives 1000 g, gaining on 100 g over an actual outlay of 1000 g: profit% = 100/1000 × 100 = 10%. Shortcut: profit% = error/(delivered weight) × 100, with the delivered weight as base.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A dishonest dealer professes to sell goods at cost price but gives only 1000 g instead of 1125 g. What is his profit percentage?",
+  "options": [
+   "12.5%",
+   "17.5%",
+   "11.11%",
+   "15%"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "He charges for 1125 g but gives 1000 g, gaining on 125 g over an actual outlay of 1000 g: profit% = 125/1000 × 100 = 12.5%. Shortcut: profit% = error/(delivered weight) × 100, with the delivered weight as base.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A dishonest dealer professes to sell goods at cost price but gives only 1000 g instead of 1200 g. What is his profit percentage?",
+  "options": [
+   "16.67%",
+   "22.5%",
+   "20%",
+   "25%"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "He charges for 1200 g but gives 1000 g, gaining on 200 g over an actual outlay of 1000 g: profit% = 200/1000 × 100 = 20%. Shortcut: profit% = error/(delivered weight) × 100, with the delivered weight as base.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A dishonest dealer professes to sell goods at cost price but gives only 1000 g instead of 1050 g. What is his profit percentage?",
+  "options": [
+   "5%",
+   "7.5%",
+   "4.76%",
+   "10%"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "He charges for 1050 g but gives 1000 g, gaining on 50 g over an actual outlay of 1000 g: profit% = 50/1000 × 100 = 5%. Shortcut: profit% = error/(delivered weight) × 100, with the delivered weight as base.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "Two articles are sold at the same selling price, one at a gain of 10% and the other at a loss of 10%. What is the net result?",
+  "options": [
+   "5%",
+   "1%",
+   "0%",
+   "2%"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "When SPs are equal and gain% = loss% = 10%, there is always a net loss of (10/10)² = 1%. Shortcut: net loss% = (common %/10)² — it is never zero.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "Two articles are sold at the same selling price, one at a gain of 20% and the other at a loss of 20%. What is the net result?",
+  "options": [
+   "8%",
+   "0%",
+   "10%",
+   "4%"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "When SPs are equal and gain% = loss% = 20%, there is always a net loss of (20/10)² = 4%. Shortcut: net loss% = (common %/10)² — it is never zero.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "Two articles are sold at the same selling price, one at a gain of 25% and the other at a loss of 25%. What is the net result?",
+  "options": [
+   "13.5%",
+   "12.5%",
+   "6.25%",
+   "0%"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "When SPs are equal and gain% = loss% = 25%, there is always a net loss of (25/10)² = 6.25%. Shortcut: net loss% = (common %/10)² — it is never zero.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "Two articles are sold at the same selling price, one at a gain of 30% and the other at a loss of 30%. What is the net result?",
+  "options": [
+   "18%",
+   "9%",
+   "0%",
+   "15%"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "When SPs are equal and gain% = loss% = 30%, there is always a net loss of (30/10)² = 9%. Shortcut: net loss% = (common %/10)² — it is never zero.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "Two articles are sold at the same selling price, one at a gain of 15% and the other at a loss of 15%. What is the net result?",
+  "options": [
+   "2.25%",
+   "4.5%",
+   "7.5%",
+   "0%"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "When SPs are equal and gain% = loss% = 15%, there is always a net loss of (15/10)² = 2.25%. Shortcut: net loss% = (common %/10)² — it is never zero.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A dealer buys an article for ₹800. At what price should he mark it so that after allowing a discount of 20%, he still earns a profit of 25%?",
+  "options": [
+   "₹1,160",
+   "₹1,350",
+   "₹1,250",
+   "₹1,000"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Required SP = ₹800 × 125/100 = ₹1,000. MP = SP × 100/(100 − 20) = ₹1,250. Shortcut: MP = CP × (100+profit%)/(100−discount%).",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A dealer buys an article for ₹1,200. At what price should he mark it so that after allowing a discount of 10%, he still earns a profit of 20%?",
+  "options": [
+   "₹1,560",
+   "₹1,600",
+   "₹1,700",
+   "₹1,440"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Required SP = ₹1,200 × 120/100 = ₹1,440. MP = SP × 100/(100 − 10) = ₹1,600. Shortcut: MP = CP × (100+profit%)/(100−discount%).",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A dealer buys an article for ₹1,500. At what price should he mark it so that after allowing a discount of 25%, he still earns a profit of 30%?",
+  "options": [
+   "₹1,950",
+   "₹2,325",
+   "₹2,600",
+   "₹2,700"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Required SP = ₹1,500 × 130/100 = ₹1,950. MP = SP × 100/(100 − 25) = ₹2,600. Shortcut: MP = CP × (100+profit%)/(100−discount%).",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A dealer buys an article for ₹600. At what price should he mark it so that after allowing a discount of 30%, he still earns a profit of 40%?",
+  "options": [
+   "₹1,020",
+   "₹1,300",
+   "₹840",
+   "₹1,200"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Required SP = ₹600 × 140/100 = ₹840. MP = SP × 100/(100 − 30) = ₹1,200. Shortcut: MP = CP × (100+profit%)/(100−discount%).",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A dealer buys an article for ₹2,000. At what price should he mark it so that after allowing a discount of 8%, he still earns a profit of 15%?",
+  "options": [
+   "₹2,500",
+   "₹2,460",
+   "₹2,600",
+   "₹2,300"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Required SP = ₹2,000 × 115/100 = ₹2,300. MP = SP × 100/(100 − 8) = ₹2,500. Shortcut: MP = CP × (100+profit%)/(100−discount%).",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A trader buys two articles for ₹500 and ₹1,000 and sells them for ₹600 and ₹1,050 respectively. What is his overall profit percentage?",
+  "options": [
+   "10%",
+   "12.5%",
+   "14%",
+   "6%"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Total CP = ₹1,500, total SP = ₹1,650, profit = ₹150; profit% = ₹150/₹1,500 × 100 = 10%. Shortcut: combine totals first — never average the two percentages.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A trader buys two articles for ₹800 and ₹1,200 and sells them for ₹720 and ₹1,500 respectively. What is his overall profit percentage?",
+  "options": [
+   "11%",
+   "7%",
+   "7.5%",
+   "15%"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Total CP = ₹2,000, total SP = ₹2,220, profit = ₹220; profit% = ₹220/₹2,000 × 100 = 11%. Shortcut: combine totals first — never average the two percentages.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A trader buys two articles for ₹400 and ₹600 and sells them for ₹460 and ₹660 respectively. What is his overall profit percentage?",
+  "options": [
+   "16%",
+   "12.5%",
+   "12%",
+   "8%"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Total CP = ₹1,000, total SP = ₹1,120, profit = ₹120; profit% = ₹120/₹1,000 × 100 = 12%. Shortcut: combine totals first — never average the two percentages.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A trader buys two articles for ₹1,500 and ₹500 and sells them for ₹1,800 and ₹450 respectively. What is his overall profit percentage?",
+  "options": [
+   "12.5%",
+   "5%",
+   "16.5%",
+   "8.5%"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Total CP = ₹2,000, total SP = ₹2,250, profit = ₹250; profit% = ₹250/₹2,000 × 100 = 12.5%. Shortcut: combine totals first — never average the two percentages.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "By selling an article for ₹1,100 a man gains 10%. If he sells it for ₹200 more, his gain becomes 30%. What is the cost price of the article?",
+  "options": [
+   "₹1,100",
+   "₹900",
+   "₹1,000",
+   "₹666.67"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "The extra ₹200 equals (30 − 10)% = 20% of CP, so CP = ₹200 × 100/20 = ₹1,000. Shortcut: difference in SP ÷ difference in profit% gives CP directly.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "By selling an article for ₹1,050 a man gains 5%. If he sells it for ₹150 more, his gain becomes 20%. What is the cost price of the article?",
+  "options": [
+   "₹1,000",
+   "₹750",
+   "₹900",
+   "₹1,100"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "The extra ₹150 equals (20 − 5)% = 15% of CP, so CP = ₹150 × 100/15 = ₹1,000. Shortcut: difference in SP ÷ difference in profit% gives CP directly.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "By selling an article for ₹1,725 a man gains 15%. If he sells it for ₹300 more, his gain becomes 35%. What is the cost price of the article?",
+  "options": [
+   "₹1,500",
+   "₹1,600",
+   "₹1,400",
+   "₹857.14"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "The extra ₹300 equals (35 − 15)% = 20% of CP, so CP = ₹300 × 100/20 = ₹1,500. Shortcut: difference in SP ÷ difference in profit% gives CP directly.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "By selling an article for ₹1,080 a man gains 8%. If he sells it for ₹120 more, his gain becomes 20%. What is the cost price of the article?",
+  "options": [
+   "₹900",
+   "₹1,000",
+   "₹1,100",
+   "₹600"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "The extra ₹120 equals (20 − 8)% = 12% of CP, so CP = ₹120 × 100/12 = ₹1,000. Shortcut: difference in SP ÷ difference in profit% gives CP directly.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A dishonest shopkeeper claims to give a discount of 10% on the marked price (equal to cost price for 1 kg) but uses a weight of 800 g instead of 1 kg. What is his actual profit percentage?",
+  "options": [
+   "25%",
+   "15%",
+   "12.5%",
+   "17.5%"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "For goods actually worth ₹800 (taking CP of 1 kg as ₹1,000), he receives ₹900 after the claimed discount. Profit% = (900 − 800)/800 × 100 = 12.5%. Shortcut: multiply the two effects — (100−10)/100 × 1000/800 − 1, times 100.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A dishonest shopkeeper claims to give a discount of 10% on the marked price (equal to cost price for 1 kg) but uses a weight of 750 g instead of 1 kg. What is his actual profit percentage?",
+  "options": [
+   "23.33%",
+   "20%",
+   "25%",
+   "33.33%"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "For goods actually worth ₹750 (taking CP of 1 kg as ₹1,000), he receives ₹900 after the claimed discount. Profit% = (900 − 750)/750 × 100 = 20%. Shortcut: multiply the two effects — (100−10)/100 × 1000/750 − 1, times 100.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A dishonest shopkeeper claims to give a discount of 25% on the marked price (equal to cost price for 1 kg) but uses a weight of 600 g instead of 1 kg. What is his actual profit percentage?",
+  "options": [
+   "30%",
+   "66.67%",
+   "41.67%",
+   "25%"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "For goods actually worth ₹600 (taking CP of 1 kg as ₹1,000), he receives ₹750 after the claimed discount. Profit% = (750 − 600)/600 × 100 = 25%. Shortcut: multiply the two effects — (100−25)/100 × 1000/600 − 1, times 100.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A dishonest shopkeeper claims to give a discount of 16% on the marked price (equal to cost price for 1 kg) but uses a weight of 700 g instead of 1 kg. What is his actual profit percentage?",
+  "options": [
+   "26.86%",
+   "25%",
+   "42.86%",
+   "20%"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "For goods actually worth ₹700 (taking CP of 1 kg as ₹1,000), he receives ₹840 after the claimed discount. Profit% = (840 − 700)/700 × 100 = 20%. Shortcut: multiply the two effects — (100−16)/100 × 1000/700 − 1, times 100.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A dishonest shopkeeper claims to give a discount of 20% on the marked price (equal to cost price for 1 kg) but uses a weight of 640 g instead of 1 kg. What is his actual profit percentage?",
+  "options": [
+   "36.25%",
+   "25%",
+   "30%",
+   "56.25%"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "For goods actually worth ₹640 (taking CP of 1 kg as ₹1,000), he receives ₹800 after the claimed discount. Profit% = (800 − 640)/640 × 100 = 25%. Shortcut: multiply the two effects — (100−20)/100 × 1000/640 − 1, times 100.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A sells an article to B at a profit of 10%, and B sells it to C at a profit of 20%. If C pays ₹1,584 for it, what was the cost price for A?",
+  "options": [
+   "₹1,218.46",
+   "₹1,108.8",
+   "₹1,200",
+   "₹1,300"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "CP for A = ₹1,584 × 100/110 × 100/120 = ₹1,200. Shortcut: undo each profit multiplier in reverse; do not subtract 30% of the final price.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A sells an article to B at a profit of 20%, and B sells it to C at a profit of 10%. If C pays ₹1,848 for it, what was the cost price for A?",
+  "options": [
+   "₹1,421.54",
+   "₹1,500",
+   "₹1,400",
+   "₹1,293.6"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "CP for A = ₹1,848 × 100/120 × 100/110 = ₹1,400. Shortcut: undo each profit multiplier in reverse; do not subtract 30% of the final price.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A sells an article to B at a profit of 20%, and B sells it to C at a profit of 10%. If C pays ₹2,640 for it, what was the cost price for A?",
+  "options": [
+   "₹1,848",
+   "₹2,030.77",
+   "₹2,100",
+   "₹2,000"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "CP for A = ₹2,640 × 100/120 × 100/110 = ₹2,000. Shortcut: undo each profit multiplier in reverse; do not subtract 30% of the final price.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A sells an article to B at a profit of 10%, and B sells it to C at a profit of 20%. If C pays ₹1,320 for it, what was the cost price for A?",
+  "options": [
+   "₹924",
+   "₹1,000",
+   "₹1,100",
+   "₹1,015.38"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "CP for A = ₹1,320 × 100/110 × 100/120 = ₹1,000. Shortcut: undo each profit multiplier in reverse; do not subtract 30% of the final price.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A sells an article to B at a profit of 20%, and B sells it to C at a profit of 20%. If C pays ₹2,160 for it, what was the cost price for A?",
+  "options": [
+   "₹1,542.86",
+   "₹1,600",
+   "₹1,296",
+   "₹1,500"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "CP for A = ₹2,160 × 100/120 × 100/120 = ₹1,500. Shortcut: undo each profit multiplier in reverse; do not subtract 40% of the final price.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "On an article marked at ₹2,000, one scheme offers a single discount of 35%, while another offers successive discounts of 25% and 20%. By how much is the cheaper scheme better for the buyer?",
+  "options": [
+   "₹210",
+   "₹100",
+   "₹200",
+   "₹0"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Single discount: SP = ₹1,300. Successive: SP = ₹2,000 × 75/100 × 80/100 = ₹1,200. Difference = ₹100. Shortcut: compare equivalent discounts — 35% vs 25+20−25×20/100 = 40%.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "On an article marked at ₹5,000, one scheme offers a single discount of 50%, while another offers successive discounts of 30% and 25%. By how much is the cheaper scheme better for the buyer?",
+  "options": [
+   "₹375",
+   "₹0",
+   "₹125",
+   "₹250"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Single discount: SP = ₹2,500. Successive: SP = ₹5,000 × 70/100 × 75/100 = ₹2,625. Difference = ₹125. Shortcut: compare equivalent discounts — 50% vs 30+25−30×25/100 = 47.5%.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "On an article marked at ₹1,000, one scheme offers a single discount of 35%, while another offers successive discounts of 20% and 20%. By how much is the cheaper scheme better for the buyer?",
+  "options": [
+   "₹50",
+   "₹60",
+   "₹0",
+   "₹10"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Single discount: SP = ₹650. Successive: SP = ₹1,000 × 80/100 × 80/100 = ₹640. Difference = ₹10. Shortcut: compare equivalent discounts — 35% vs 20+20−20×20/100 = 36%.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "On an article marked at ₹4,000, one scheme offers a single discount of 45%, while another offers successive discounts of 30% and 20%. By how much is the cheaper scheme better for the buyer?",
+  "options": [
+   "₹240",
+   "₹0",
+   "₹40",
+   "₹200"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Single discount: SP = ₹2,200. Successive: SP = ₹4,000 × 70/100 × 80/100 = ₹2,240. Difference = ₹40. Shortcut: compare equivalent discounts — 45% vs 30+20−30×20/100 = 44%.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "On an article marked at ₹3,000, one scheme offers a single discount of 30%, while another offers successive discounts of 20% and 15%. By how much is the cheaper scheme better for the buyer?",
+  "options": [
+   "₹60",
+   "₹150",
+   "₹210",
+   "₹0"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Single discount: SP = ₹2,100. Successive: SP = ₹3,000 × 80/100 × 85/100 = ₹2,040. Difference = ₹60. Shortcut: compare equivalent discounts — 30% vs 20+15−20×15/100 = 32%.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A vendor buys oranges at ₹240 per dozen and sells them at ₹30 each. What is his profit percentage?",
+  "options": [
+   "50%",
+   "40%",
+   "33.33%",
+   "60%"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "CP of 12 oranges = ₹240; SP of 12 = 12 × ₹30 = ₹360. Profit% = ₹120/₹240 × 100 = 50%. Shortcut: convert both rates to the same quantity (12 pieces) before comparing.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A vendor buys oranges at ₹300 per dozen and sells them at ₹35 each. What is his profit percentage?",
+  "options": [
+   "28.57%",
+   "50%",
+   "40%",
+   "30%"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "CP of 12 oranges = ₹300; SP of 12 = 12 × ₹35 = ₹420. Profit% = ₹120/₹300 × 100 = 40%. Shortcut: convert both rates to the same quantity (12 pieces) before comparing.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A vendor buys oranges at ₹480 per dozen and sells them at ₹50 each. What is his profit percentage?",
+  "options": [
+   "35%",
+   "25%",
+   "20%",
+   "15%"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "CP of 12 oranges = ₹480; SP of 12 = 12 × ₹50 = ₹600. Profit% = ₹120/₹480 × 100 = 25%. Shortcut: convert both rates to the same quantity (12 pieces) before comparing.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A vendor buys oranges at ₹600 per dozen and sells them at ₹60 each. What is his profit percentage?",
+  "options": [
+   "20%",
+   "30%",
+   "16.67%",
+   "10%"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "CP of 12 oranges = ₹600; SP of 12 = 12 × ₹60 = ₹720. Profit% = ₹120/₹600 × 100 = 20%. Shortcut: convert both rates to the same quantity (12 pieces) before comparing.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A vendor buys oranges at ₹720 per dozen and sells them at ₹66 each. What is his profit percentage?",
+  "options": [
+   "0%",
+   "20%",
+   "9.09%",
+   "10%"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "CP of 12 oranges = ₹720; SP of 12 = 12 × ₹66 = ₹792. Profit% = ₹72/₹720 × 100 = 10%. Shortcut: convert both rates to the same quantity (12 pieces) before comparing.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "An article sold for ₹1,200 gives a profit of 20%, while if sold for ₹900 it would give a loss of 10%. What is the cost price of the article?",
+  "options": [
+   "₹1,000",
+   "₹3,000",
+   "₹1,050",
+   "₹1,100"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "The difference ₹300 corresponds to (20 + 10)% = 30% of CP, so CP = ₹300 × 100/30 = ₹1,000. Shortcut: when one case is profit and the other loss, add the percentages.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "An article sold for ₹1,650 gives a profit of 10%, while if sold for ₹1,350 it would give a loss of 10%. What is the cost price of the article?",
+  "options": [
+   "₹1,510",
+   "₹1,600",
+   "₹1,500",
+   "₹1,700"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "The difference ₹300 corresponds to (10 + 10)% = 20% of CP, so CP = ₹300 × 100/20 = ₹1,500. Shortcut: when one case is profit and the other loss, add the percentages.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "An article sold for ₹1,000 gives a profit of 25%, while if sold for ₹760 it would give a loss of 5%. What is the cost price of the article?",
+  "options": [
+   "₹880",
+   "₹800",
+   "₹900",
+   "₹1,200"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "The difference ₹240 corresponds to (25 + 5)% = 30% of CP, so CP = ₹240 × 100/30 = ₹800. Shortcut: when one case is profit and the other loss, add the percentages.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "An article sold for ₹2,300 gives a profit of 15%, while if sold for ₹1,900 it would give a loss of 5%. What is the cost price of the article?",
+  "options": [
+   "₹2,000",
+   "₹2,110",
+   "₹2,100",
+   "₹4,000"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "The difference ₹400 corresponds to (15 + 5)% = 20% of CP, so CP = ₹400 × 100/20 = ₹2,000. Shortcut: when one case is profit and the other loss, add the percentages.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "An article sold for ₹1,560 gives a profit of 30%, while if sold for ₹1,080 it would give a loss of 10%. What is the cost price of the article?",
+  "options": [
+   "₹1,300",
+   "₹1,320",
+   "₹2,400",
+   "₹1,200"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "The difference ₹480 corresponds to (30 + 10)% = 40% of CP, so CP = ₹480 × 100/40 = ₹1,200. Shortcut: when one case is profit and the other loss, add the percentages.",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A man sells a watch for ₹900 at a loss of 10%. Had he sold it for ₹200 more, he would have gained 10%. What is the cost price of the watch?",
+  "options": [
+   "₹1,100",
+   "₹1,000",
+   "₹2,000",
+   "₹900"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "The extra ₹200 spans from −10% to +10%, i.e. 20% of CP. CP = ₹200 × 100/20 = ₹1,000. Shortcut: CP = extra amount × 100/(loss% + gain%).",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A man sells a watch for ₹1,360 at a loss of 15%. Had he sold it for ₹400 more, he would have gained 10%. What is the cost price of the watch?",
+  "options": [
+   "₹1,500",
+   "₹4,000",
+   "₹1,700",
+   "₹1,600"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "The extra ₹400 spans from −15% to +10%, i.e. 25% of CP. CP = ₹400 × 100/25 = ₹1,600. Shortcut: CP = extra amount × 100/(loss% + gain%).",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A man sells a watch for ₹640 at a loss of 20%. Had he sold it for ₹200 more, he would have gained 5%. What is the cost price of the watch?",
+  "options": [
+   "₹900",
+   "₹800",
+   "₹4,000",
+   "₹700"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "The extra ₹200 spans from −20% to +5%, i.e. 25% of CP. CP = ₹200 × 100/25 = ₹800. Shortcut: CP = extra amount × 100/(loss% + gain%).",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A man sells a watch for ₹2,300 at a loss of 8%. Had he sold it for ₹500 more, he would have gained 12%. What is the cost price of the watch?",
+  "options": [
+   "₹2,600",
+   "₹2,400",
+   "₹2,500",
+   "₹4,166.67"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "The extra ₹500 spans from −8% to +12%, i.e. 20% of CP. CP = ₹500 × 100/20 = ₹2,500. Shortcut: CP = extra amount × 100/(loss% + gain%).",
+  "topic": "Profit, Loss & Discount"
+ },
+ {
+  "question": "A man sells a watch for ₹900 at a loss of 25%. Had he sold it for ₹480 more, he would have gained 15%. What is the cost price of the watch?",
+  "options": [
+   "₹1,100",
+   "₹1,300",
+   "₹1,200",
+   "₹3,200"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "The extra ₹480 spans from −25% to +15%, i.e. 40% of CP. CP = ₹480 × 100/40 = ₹1,200. Shortcut: CP = extra amount × 100/(loss% + gain%).",
+  "topic": "Profit, Loss & Discount"
+ }
+],
+ "timework": [
+ {
+  "question": "Asha can complete a piece of work in 6 days and Biren can complete the same work in 12 days. Working together, in how many days will they finish the work?",
+  "options": [
+   "9 days",
+   "3 days",
+   "6 days",
+   "4 days"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Combined rate = 1/6 + 1/12 = 1/4 of the work per day, so time = 4 days. Shortcut: together-time = (a × b)/(a + b) = (6 × 12)/18 = 4 days.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Ravi can complete a piece of work in 10 days and Sana can complete the same work in 15 days. Working together, in how many days will they finish the work?",
+  "options": [
+   "8 days",
+   "5 days",
+   "12 1/2 days",
+   "6 days"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Combined rate = 1/10 + 1/15 = 1/6 of the work per day, so time = 6 days. Shortcut: together-time = (a × b)/(a + b) = (10 × 15)/25 = 6 days.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Kiran can complete a piece of work in 15 days and Meera can complete the same work in 30 days. Working together, in how many days will they finish the work?",
+  "options": [
+   "22 1/2 days",
+   "12 days",
+   "9 days",
+   "10 days"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Combined rate = 1/15 + 1/30 = 1/10 of the work per day, so time = 10 days. Shortcut: together-time = (a × b)/(a + b) = (15 × 30)/45 = 10 days.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Arun alone can finish a job in 12 days. What fraction of the job will Arun complete in 3 days?",
+  "options": [
+   "1/4",
+   "1/5",
+   "3/8",
+   "3/4"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Daily rate = 1/12, so in 3 days the work done = 3/12 = 1/4. Shortcut: fraction done = days worked ÷ total days.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Nikhil alone can finish a job in 18 days. What fraction of the job will Nikhil complete in 6 days?",
+  "options": [
+   "2/3",
+   "1/3",
+   "11/24",
+   "1/4"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Daily rate = 1/18, so in 6 days the work done = 6/18 = 1/3. Shortcut: fraction done = days worked ÷ total days.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Vijay alone can finish a job in 24 days. What fraction of the job will Vijay complete in 9 days?",
+  "options": [
+   "3/11",
+   "5/8",
+   "3/8",
+   "1/2"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Daily rate = 1/24, so in 9 days the work done = 9/24 = 3/8. Shortcut: fraction done = days worked ÷ total days.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "12 workers can build a wall in 10 days. In how many days can 15 workers build the same wall, working at the same rate?",
+  "options": [
+   "8 days",
+   "6 days",
+   "10 days",
+   "12 days"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Total work = 12 × 10 = 120 worker-days. With 15 workers, time = 120/15 = 8 days. Shortcut: workers × days stays constant.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "20 workers can build a wall in 15 days. In how many days can 25 workers build the same wall, working at the same rate?",
+  "options": [
+   "10 days",
+   "16 days",
+   "12 days",
+   "14 days"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Total work = 20 × 15 = 300 worker-days. With 25 workers, time = 300/25 = 12 days. Shortcut: workers × days stays constant.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "18 workers can build a wall in 20 days. In how many days can 12 workers build the same wall, working at the same rate?",
+  "options": [
+   "34 days",
+   "28 days",
+   "32 days",
+   "30 days"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Total work = 18 × 20 = 360 worker-days. With 12 workers, time = 360/12 = 30 days. Shortcut: workers × days stays constant.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Rohan is 2 times as efficient as Kavita. If Kavita alone takes 18 days to finish a task, how many days will Rohan alone take?",
+  "options": [
+   "7 days",
+   "11 days",
+   "9 days",
+   "13 days"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Rohan's daily rate is 2 times Kavita's, so Rohan needs 18/2 = 9 days. Shortcut: efficiency × time is constant — multiply efficiency by 2, divide time by 2.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Manoj is 3 times as efficient as Reena. If Reena alone takes 24 days to finish a task, how many days will Manoj alone take?",
+  "options": [
+   "6 days",
+   "8 days",
+   "10 days",
+   "12 days"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Manoj's daily rate is 3 times Reena's, so Manoj needs 24/3 = 8 days. Shortcut: efficiency × time is constant — multiply efficiency by 3, divide time by 3.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Suresh is 4 times as efficient as Latha. If Latha alone takes 36 days to finish a task, how many days will Suresh alone take?",
+  "options": [
+   "7 days",
+   "13 days",
+   "11 days",
+   "9 days"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Suresh's daily rate is 4 times Latha's, so Suresh needs 36/4 = 9 days. Shortcut: efficiency × time is constant — multiply efficiency by 4, divide time by 4.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Pipe P can fill a tank in 6 hours and pipe Q can fill it in 12 hours. If both pipes are opened together, in how many hours will the tank be filled?",
+  "options": [
+   "9 hours",
+   "6 hours",
+   "3 hours",
+   "4 hours"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Combined rate = 1/6 + 1/12 per hour, so time = (6 × 12)/18 = 4 hours. Shortcut: treat pipes exactly like workers — together-time = product ÷ sum.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Pipe P can fill a tank in 10 hours and pipe Q can fill it in 15 hours. If both pipes are opened together, in how many hours will the tank be filled?",
+  "options": [
+   "6 hours",
+   "12 1/2 hours",
+   "5 hours",
+   "8 hours"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Combined rate = 1/10 + 1/15 per hour, so time = (10 × 15)/25 = 6 hours. Shortcut: treat pipes exactly like workers — together-time = product ÷ sum.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Pipe P can fill a tank in 8 hours and pipe Q can fill it in 24 hours. If both pipes are opened together, in how many hours will the tank be filled?",
+  "options": [
+   "6 hours",
+   "8 hours",
+   "16 hours",
+   "5 hours"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Combined rate = 1/8 + 1/24 per hour, so time = (8 × 24)/32 = 6 hours. Shortcut: treat pipes exactly like workers — together-time = product ÷ sum.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Asha can complete a work in 15 days. After working for 5 days, what fraction of the work is still left?",
+  "options": [
+   "1/2",
+   "1/3",
+   "2/3",
+   "17/30"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Work done in 5 days = 5/15 = 1/3, so work left = 1 − 1/3 = 2/3. Shortcut: left = (total days − days worked)/total days.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Ravi can complete a work in 20 days. After working for 8 days, what fraction of the work is still left?",
+  "options": [
+   "1/2",
+   "3/5",
+   "3/7",
+   "2/5"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Work done in 8 days = 8/20 = 2/5, so work left = 1 − 2/5 = 3/5. Shortcut: left = (total days − days worked)/total days.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Kiran can complete a work in 12 days. After working for 3 days, what fraction of the work is still left?",
+  "options": [
+   "13/20",
+   "3/4",
+   "1/4",
+   "3/5"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Work done in 3 days = 3/12 = 1/4, so work left = 1 − 1/4 = 3/4. Shortcut: left = (total days − days worked)/total days.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Two workers have efficiencies in the ratio 2 : 3 and together earn ₹2,500 for a job. What is the second worker's share?",
+  "options": [
+   "₹1,600",
+   "₹1,500",
+   "₹1,400",
+   "₹1,700"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Wages split in the efficiency ratio 2 : 3, so the second worker gets 3/5 × ₹2,500 = ₹1,500. Shortcut: divide the total into 5 equal parts first.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Two workers have efficiencies in the ratio 3 : 4 and together earn ₹1,400 for a job. What is the first worker's share?",
+  "options": [
+   "₹500",
+   "₹600",
+   "₹800",
+   "₹700"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Wages split in the efficiency ratio 3 : 4, so the first worker gets 3/7 × ₹1,400 = ₹600. Shortcut: divide the total into 7 equal parts first.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Two workers have efficiencies in the ratio 5 : 3 and together earn ₹3,200 for a job. What is the first worker's share?",
+  "options": [
+   "₹2,200",
+   "₹2,400",
+   "₹1,800",
+   "₹2,000"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Wages split in the efficiency ratio 5 : 3, so the first worker gets 5/8 × ₹3,200 = ₹2,000. Shortcut: divide the total into 8 equal parts first.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Kiran and Meera together can finish a work in 6 days. Kiran alone can finish it in 10 days. In how many days can Meera alone finish it?",
+  "options": [
+   "18 days",
+   "12 days",
+   "21 days",
+   "15 days"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Meera's rate = 1/6 − 1/10 = 1/15 per day, so Meera alone needs 15 days. Shortcut: subtract daily rates, then take the reciprocal.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Arun and Divya together can finish a work in 8 days. Arun alone can finish it in 12 days. In how many days can Divya alone finish it?",
+  "options": [
+   "21 days",
+   "27 days",
+   "30 days",
+   "24 days"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Divya's rate = 1/8 − 1/12 = 1/24 per day, so Divya alone needs 24 days. Shortcut: subtract daily rates, then take the reciprocal.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Nikhil and Priya together can finish a work in 12 days. Nikhil alone can finish it in 20 days. In how many days can Priya alone finish it?",
+  "options": [
+   "27 days",
+   "30 days",
+   "36 days",
+   "33 days"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Priya's rate = 1/12 − 1/20 = 1/30 per day, so Priya alone needs 30 days. Shortcut: subtract daily rates, then take the reciprocal.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "10 men working 6 hours a day can complete a work in 12 days. In how many days will 15 men working 8 hours a day complete the same work?",
+  "options": [
+   "6 days",
+   "8 days",
+   "10 days",
+   "4 days"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Total work = 10 × 12 × 6 = 720 man-hours. New daily input = 15 × 8 = 120 man-hours, so days = 720/120 = 6. Shortcut: men × days × hours is constant.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "12 men working 8 hours a day can complete a work in 10 days. In how many days will 16 men working 6 hours a day complete the same work?",
+  "options": [
+   "10 days",
+   "12 days",
+   "14 days",
+   "8 days"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Total work = 12 × 10 × 8 = 960 man-hours. New daily input = 16 × 6 = 96 man-hours, so days = 960/96 = 10. Shortcut: men × days × hours is constant.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "20 men working 6 hours a day can complete a work in 15 days. In how many days will 25 men working 9 hours a day complete the same work?",
+  "options": [
+   "12 days",
+   "8 days",
+   "10 days",
+   "6 days"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Total work = 20 × 15 × 6 = 1800 man-hours. New daily input = 25 × 9 = 225 man-hours, so days = 1800/225 = 8. Shortcut: men × days × hours is constant.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Vijay can do a work in 9 days and Anita in 18 days. What fraction of the work do they complete together in one day?",
+  "options": [
+   "1/9",
+   "1/6",
+   "1/27",
+   "2/27"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Together in one day: 1/9 + 1/18 = 1/6. Shortcut: add the reciprocals — never add the days.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Rohan can do a work in 12 days and Kavita in 24 days. What fraction of the work do they complete together in one day?",
+  "options": [
+   "1/18",
+   "1/12",
+   "1/36",
+   "1/8"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Together in one day: 1/12 + 1/24 = 1/8. Shortcut: add the reciprocals — never add the days.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Manoj can do a work in 10 days and Reena in 15 days. What fraction of the work do they complete together in one day?",
+  "options": [
+   "2/25",
+   "1/6",
+   "1/5",
+   "1/25"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Together in one day: 1/10 + 1/15 = 1/6. Shortcut: add the reciprocals — never add the days.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "A can do a work in 12 days, B in 18 days and C in 36 days. Working together, in how many days will they finish the work?",
+  "options": [
+   "5 days",
+   "8 days",
+   "6 days",
+   "7 days"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Combined rate = 1/12 + 1/18 + 1/36 = 1/6 per day, so time = 6 days. Shortcut: take the LCM of the days as total work units and add each person's units per day.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "A can do a work in 15 days, B in 20 days and C in 30 days. Working together, in how many days will they finish the work?",
+  "options": [
+   "5 2/3 days",
+   "7 2/3 days",
+   "8 2/3 days",
+   "6 2/3 days"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Combined rate = 1/15 + 1/20 + 1/30 = 3/20 per day, so time = 6 2/3 days. Shortcut: take the LCM of the days as total work units and add each person's units per day.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "A can do a work in 8 days, B in 12 days and C in 24 days. Working together, in how many days will they finish the work?",
+  "options": [
+   "5 days",
+   "3 days",
+   "4 days",
+   "6 days"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Combined rate = 1/8 + 1/12 + 1/24 = 1/4 per day, so time = 4 days. Shortcut: take the LCM of the days as total work units and add each person's units per day.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "A can do a work in 20 days, B in 30 days and C in 60 days. Working together, in how many days will they finish the work?",
+  "options": [
+   "10 days",
+   "11 days",
+   "12 days",
+   "9 days"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Combined rate = 1/20 + 1/30 + 1/60 = 1/10 per day, so time = 10 days. Shortcut: take the LCM of the days as total work units and add each person's units per day.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "The efficiencies of A and B are in the ratio 3 : 2. Together they finish a work in 12 days. In how many days can A alone finish it?",
+  "options": [
+   "20 days",
+   "22 days",
+   "24 days",
+   "18 days"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "A does 3/5 of the combined daily work, so A's rate = 3/5 × 1/12 and A alone needs 12 × 5/3 = 20 days. Shortcut: alone-time = together-time × (total ratio parts ÷ own parts).",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "The efficiencies of A and B are in the ratio 5 : 3. Together they finish a work in 20 days. In how many days can A alone finish it?",
+  "options": [
+   "34 days",
+   "30 days",
+   "36 days",
+   "32 days"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "A does 5/8 of the combined daily work, so A's rate = 5/8 × 1/20 and A alone needs 20 × 8/5 = 32 days. Shortcut: alone-time = together-time × (total ratio parts ÷ own parts).",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "The efficiencies of A and B are in the ratio 4 : 3. Together they finish a work in 12 days. In how many days can A alone finish it?",
+  "options": [
+   "19 days",
+   "23 days",
+   "21 days",
+   "25 days"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "A does 4/7 of the combined daily work, so A's rate = 4/7 × 1/12 and A alone needs 12 × 7/4 = 21 days. Shortcut: alone-time = together-time × (total ratio parts ÷ own parts).",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "The efficiencies of A and B are in the ratio 2 : 1. Together they finish a work in 12 days. In how many days can A alone finish it?",
+  "options": [
+   "20 days",
+   "18 days",
+   "22 days",
+   "16 days"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "A does 2/3 of the combined daily work, so A's rate = 2/3 × 1/12 and A alone needs 12 × 3/2 = 18 days. Shortcut: alone-time = together-time × (total ratio parts ÷ own parts).",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Ravi can finish a work in 10 days and Sana in 15 days. They work on alternate days, with Ravi starting. In how many days will the work be completed?",
+  "options": [
+   "12 days",
+   "13 days",
+   "11 days",
+   "10 days"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "One 2-day cycle completes 1/10 + 1/15 = 1/6 of the work. Counting full cycles and then the final partial day gives 12 days. Shortcut: finish whole cycles first; check who works the last day before dividing.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Kiran can finish a work in 12 days and Meera in 18 days. They work on alternate days, with Kiran starting. In how many days will the work be completed?",
+  "options": [
+   "15 1/3 days",
+   "12 2/5 days",
+   "14 1/3 days",
+   "13 1/3 days"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "One 2-day cycle completes 1/12 + 1/18 = 5/36 of the work. Counting full cycles and then the final partial day gives 14 1/3 days. Shortcut: finish whole cycles first; check who works the last day before dividing.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Arun can finish a work in 8 days and Divya in 12 days. They work on alternate days, with Arun starting. In how many days will the work be completed?",
+  "options": [
+   "9 1/2 days",
+   "10 1/2 days",
+   "7 3/5 days",
+   "8 1/2 days"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "One 2-day cycle completes 1/8 + 1/12 = 5/24 of the work. Counting full cycles and then the final partial day gives 9 1/2 days. Shortcut: finish whole cycles first; check who works the last day before dividing.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Nikhil can finish a work in 20 days and Priya in 30 days. They work on alternate days, with Nikhil starting. In how many days will the work be completed?",
+  "options": [
+   "25 days",
+   "23 days",
+   "22 days",
+   "24 days"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "One 2-day cycle completes 1/20 + 1/30 = 1/12 of the work. Counting full cycles and then the final partial day gives 24 days. Shortcut: finish whole cycles first; check who works the last day before dividing.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "A pipe can fill a tank in 6 hours, but a leak at the bottom can empty the full tank in 12 hours. If the pipe is opened with the leak present, in how many hours will the empty tank be filled?",
+  "options": [
+   "10 hours",
+   "12 hours",
+   "16 hours",
+   "14 hours"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Net rate = 1/6 − 1/12 = 1/12 of the tank per hour, so time = 12 hours. Shortcut: filling rate minus leaking rate, then reciprocate.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "A pipe can fill a tank in 8 hours, but a leak at the bottom can empty the full tank in 24 hours. If the pipe is opened with the leak present, in how many hours will the empty tank be filled?",
+  "options": [
+   "16 hours",
+   "12 hours",
+   "14 hours",
+   "10 hours"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Net rate = 1/8 − 1/24 = 1/12 of the tank per hour, so time = 12 hours. Shortcut: filling rate minus leaking rate, then reciprocate.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "A pipe can fill a tank in 10 hours, but a leak at the bottom can empty the full tank in 15 hours. If the pipe is opened with the leak present, in how many hours will the empty tank be filled?",
+  "options": [
+   "30 hours",
+   "32 hours",
+   "28 hours",
+   "34 hours"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Net rate = 1/10 − 1/15 = 1/30 of the tank per hour, so time = 30 hours. Shortcut: filling rate minus leaking rate, then reciprocate.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "A pipe can fill a tank in 9 hours, but a leak at the bottom can empty the full tank in 18 hours. If the pipe is opened with the leak present, in how many hours will the empty tank be filled?",
+  "options": [
+   "20 hours",
+   "16 hours",
+   "22 hours",
+   "18 hours"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Net rate = 1/9 − 1/18 = 1/18 of the tank per hour, so time = 18 hours. Shortcut: filling rate minus leaking rate, then reciprocate.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "6 men or 8 women can complete a work in 12 days. In how many days will 3 men and 4 women together complete the same work?",
+  "options": [
+   "14 days",
+   "10 days",
+   "16 days",
+   "12 days"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "8 women = 6 men, so 4 women = 3 men and the crew equals 6 men. Time = (6 × 12)/6 = 12 days. Shortcut: convert everyone into one unit (men) first.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "10 men or 15 women can complete a work in 18 days. In how many days will 6 men and 9 women together complete the same work?",
+  "options": [
+   "19 days",
+   "13 days",
+   "15 days",
+   "17 days"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "15 women = 10 men, so 9 women = 6 men and the crew equals 12 men. Time = (10 × 18)/12 = 15 days. Shortcut: convert everyone into one unit (men) first.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "8 men or 12 women can complete a work in 24 days. In how many days will 6 men and 9 women together complete the same work?",
+  "options": [
+   "18 days",
+   "14 days",
+   "16 days",
+   "20 days"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "12 women = 8 men, so 9 women = 6 men and the crew equals 12 men. Time = (8 × 24)/12 = 16 days. Shortcut: convert everyone into one unit (men) first.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "12 men or 16 women can complete a work in 20 days. In how many days will 9 men and 8 women together complete the same work?",
+  "options": [
+   "16 days",
+   "14 days",
+   "18 days",
+   "20 days"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "16 women = 12 men, so 8 women = 6 men and the crew equals 15 men. Time = (12 × 20)/15 = 16 days. Shortcut: convert everyone into one unit (men) first.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Nikhil can do a work in 12 days and Priya in 18 days. They work together for 4 days, after which Nikhil leaves. In how many more days will Priya finish the remaining work?",
+  "options": [
+   "9 days",
+   "10 days",
+   "8 days",
+   "7 days"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "In 4 days together they complete 4 × (1/12 + 1/18) = 5/9. Remaining 4/9 at Priya's rate 1/18 takes 4/9 × 18 = 8 days. Shortcut: remaining fraction × the finisher's alone-days.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Vijay can do a work in 10 days and Anita in 15 days. They work together for 3 days, after which Vijay leaves. In how many more days will Anita finish the remaining work?",
+  "options": [
+   "7 1/2 days",
+   "9 1/2 days",
+   "8 1/2 days",
+   "6 1/2 days"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "In 3 days together they complete 3 × (1/10 + 1/15) = 1/2. Remaining 1/2 at Anita's rate 1/15 takes 1/2 × 15 = 7 1/2 days. Shortcut: remaining fraction × the finisher's alone-days.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Rohan can do a work in 20 days and Kavita in 30 days. They work together for 6 days, after which Rohan leaves. In how many more days will Kavita finish the remaining work?",
+  "options": [
+   "14 days",
+   "15 days",
+   "16 days",
+   "17 days"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "In 6 days together they complete 6 × (1/20 + 1/30) = 1/2. Remaining 1/2 at Kavita's rate 1/30 takes 1/2 × 30 = 15 days. Shortcut: remaining fraction × the finisher's alone-days.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Manoj can do a work in 15 days and Reena in 20 days. They work together for 5 days, after which Manoj leaves. In how many more days will Reena finish the remaining work?",
+  "options": [
+   "10 1/3 days",
+   "9 1/3 days",
+   "7 1/3 days",
+   "8 1/3 days"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "In 5 days together they complete 5 × (1/15 + 1/20) = 7/12. Remaining 5/12 at Reena's rate 1/20 takes 5/12 × 20 = 8 1/3 days. Shortcut: remaining fraction × the finisher's alone-days.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Asha alone can do a work in 10 days and Biren alone in 15 days. They work together till the work is finished and receive ₹5,000 in all. What is Asha's share?",
+  "options": [
+   "₹3,400",
+   "₹2,800",
+   "₹3,000",
+   "₹3,200"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shares are in the ratio of rates 1/10 : 1/15 = 15 : 10, so Asha gets 15/25 × ₹5,000 = ₹3,000. Shortcut: wage ratio is the reverse ratio of alone-days.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Ravi alone can do a work in 12 days and Sana alone in 18 days. They work together till the work is finished and receive ₹6,000 in all. What is Ravi's share?",
+  "options": [
+   "₹4,000",
+   "₹3,600",
+   "₹3,800",
+   "₹3,400"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Shares are in the ratio of rates 1/12 : 1/18 = 18 : 12, so Ravi gets 18/30 × ₹6,000 = ₹3,600. Shortcut: wage ratio is the reverse ratio of alone-days.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Kiran alone can do a work in 8 days and Meera alone in 24 days. They work together till the work is finished and receive ₹4,800 in all. What is Kiran's share?",
+  "options": [
+   "₹3,600",
+   "₹4,000",
+   "₹3,400",
+   "₹3,800"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shares are in the ratio of rates 1/8 : 1/24 = 24 : 8, so Kiran gets 24/32 × ₹4,800 = ₹3,600. Shortcut: wage ratio is the reverse ratio of alone-days.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Arun alone can do a work in 20 days and Divya alone in 30 days. They work together till the work is finished and receive ₹7,500 in all. What is Arun's share?",
+  "options": [
+   "₹4,700",
+   "₹4,900",
+   "₹4,500",
+   "₹4,300"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shares are in the ratio of rates 1/20 : 1/30 = 30 : 20, so Arun gets 30/50 × ₹7,500 = ₹4,500. Shortcut: wage ratio is the reverse ratio of alone-days.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "15 men working 8 hours a day finish a work in 12 days. How many men working 6 hours a day are needed to finish the same work in 10 days?",
+  "options": [
+   "26 men",
+   "24 men",
+   "28 men",
+   "22 men"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Total work = 15 × 8 × 12 = 1440 man-hours. Men needed = 1440/(6 × 10) = 24. Shortcut: men × hours × days is constant.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "20 men working 6 hours a day finish a work in 16 days. How many men working 8 hours a day are needed to finish the same work in 10 days?",
+  "options": [
+   "22 men",
+   "26 men",
+   "24 men",
+   "28 men"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Total work = 20 × 6 × 16 = 1920 man-hours. Men needed = 1920/(8 × 10) = 24. Shortcut: men × hours × days is constant.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "12 men working 9 hours a day finish a work in 20 days. How many men working 6 hours a day are needed to finish the same work in 18 days?",
+  "options": [
+   "22 men",
+   "24 men",
+   "18 men",
+   "20 men"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Total work = 12 × 9 × 20 = 2160 man-hours. Men needed = 2160/(6 × 18) = 20. Shortcut: men × hours × days is constant.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "18 men working 10 hours a day finish a work in 12 days. How many men working 9 hours a day are needed to finish the same work in 8 days?",
+  "options": [
+   "30 men",
+   "32 men",
+   "34 men",
+   "28 men"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Total work = 18 × 10 × 12 = 2160 man-hours. Men needed = 2160/(9 × 8) = 30. Shortcut: men × hours × days is constant.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Manoj is 25% more efficient than Reena. If Reena alone takes 20 days to complete a work, how many days will Manoj alone take?",
+  "options": [
+   "16 days",
+   "18 days",
+   "14 days",
+   "20 days"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Manoj's efficiency is 125% of Reena's, so Manoj's time = 20 × 100/125 = 16 days. Shortcut: time scales by 100/(100 + p) when efficiency rises by p%.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Suresh is 50% more efficient than Latha. If Latha alone takes 18 days to complete a work, how many days will Suresh alone take?",
+  "options": [
+   "12 days",
+   "16 days",
+   "14 days",
+   "10 days"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Suresh's efficiency is 150% of Latha's, so Suresh's time = 18 × 100/150 = 12 days. Shortcut: time scales by 100/(100 + p) when efficiency rises by p%.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Imran is 20% more efficient than Geeta. If Geeta alone takes 24 days to complete a work, how many days will Imran alone take?",
+  "options": [
+   "18 days",
+   "22 days",
+   "20 days",
+   "24 days"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Imran's efficiency is 120% of Geeta's, so Imran's time = 24 × 100/120 = 20 days. Shortcut: time scales by 100/(100 + p) when efficiency rises by p%.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Asha is 60% more efficient than Biren. If Biren alone takes 32 days to complete a work, how many days will Asha alone take?",
+  "options": [
+   "20 days",
+   "22 days",
+   "18 days",
+   "24 days"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Asha's efficiency is 160% of Biren's, so Asha's time = 32 × 100/160 = 20 days. Shortcut: time scales by 100/(100 + p) when efficiency rises by p%.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Arun can do a work in 15 days and Divya in 10 days. Arun starts alone and works for 5 days, then Divya joins Arun. In how many days in all will the work be completed?",
+  "options": [
+   "8 days",
+   "11 days",
+   "9 days",
+   "10 days"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Arun completes 5/15 = 1/3 alone, leaving 2/3. Together at rate 1/15 + 1/10 this takes 4 days, so total = 5 + 4 = 9 days. Shortcut: split the timeline at the day Divya joins.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Nikhil can do a work in 12 days and Priya in 6 days. Nikhil starts alone and works for 3 days, then Priya joins Nikhil. In how many days in all will the work be completed?",
+  "options": [
+   "6 days",
+   "7 days",
+   "8 days",
+   "5 days"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Nikhil completes 3/12 = 1/4 alone, leaving 3/4. Together at rate 1/12 + 1/6 this takes 3 days, so total = 3 + 3 = 6 days. Shortcut: split the timeline at the day Priya joins.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Vijay can do a work in 20 days and Anita in 30 days. Vijay starts alone and works for 10 days, then Anita joins Vijay. In how many days in all will the work be completed?",
+  "options": [
+   "16 days",
+   "15 days",
+   "18 days",
+   "17 days"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Vijay completes 10/20 = 1/2 alone, leaving 1/2. Together at rate 1/20 + 1/30 this takes 6 days, so total = 10 + 6 = 16 days. Shortcut: split the timeline at the day Anita joins.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Rohan can do a work in 18 days and Kavita in 9 days. Rohan starts alone and works for 6 days, then Kavita joins Rohan. In how many days in all will the work be completed?",
+  "options": [
+   "12 days",
+   "10 days",
+   "9 days",
+   "11 days"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Rohan completes 6/18 = 1/3 alone, leaving 2/3. Together at rate 1/18 + 1/9 this takes 4 days, so total = 6 + 4 = 10 days. Shortcut: split the timeline at the day Kavita joins.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "A, B and C can complete a work alone in 6, 12 and 18 days respectively. They work on alternate days in the order A, B, C, A, B, C, … In how many days will the work be finished?",
+  "options": [
+   "8 1/2 days",
+   "10 1/2 days",
+   "9 1/2 days",
+   "9 9/11 days"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Each 3-day cycle completes 1/6 + 1/12 + 1/18 = 11/36 of the work. After the last full cycle, the remaining work is checked day by day in the A-B-C order, giving 9 1/2 days in total. Shortcut: cycles first, then never assume the last day is a full day.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "A, B and C can complete a work alone in 9, 18 and 36 days respectively. They work on alternate days in the order A, B, C, A, B, C, … In how many days will the work be finished?",
+  "options": [
+   "16 1/4 days",
+   "15 1/4 days",
+   "15 3/7 days",
+   "14 1/4 days"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Each 3-day cycle completes 1/9 + 1/18 + 1/36 = 7/36 of the work. After the last full cycle, the remaining work is checked day by day in the A-B-C order, giving 15 1/4 days in total. Shortcut: cycles first, then never assume the last day is a full day.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "A, B and C can complete a work alone in 10, 15 and 30 days respectively. They work on alternate days in the order A, B, C, A, B, C, … In how many days will the work be finished?",
+  "options": [
+   "18 days",
+   "14 days",
+   "16 days",
+   "15 days"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Each 3-day cycle completes 1/10 + 1/15 + 1/30 = 1/5 of the work. After the last full cycle, the remaining work is checked day by day in the A-B-C order, giving 15 days in total. Shortcut: cycles first, then never assume the last day is a full day.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "A and B together can do a work in 6 days, B and C together in 10 days, and C and A together in 7 1/2 days. In how many days will A, B and C finish the work working together?",
+  "options": [
+   "6 days",
+   "7 days",
+   "4 days",
+   "5 days"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Adding the three pair-rates: 2(A + B + C) rate = 1/6 + 1/10 + 1/7 1/2 = 2/5, hence the combined rate of A, B and C is 1/5 per day, so together they need 5 days. Shortcut: add all pair-rates and halve.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "A and B together can do a work in 7 1/5 days, B and C together in 12 days, and C and A together in 9 days. In how many days will A, B and C finish the work working together?",
+  "options": [
+   "7 days",
+   "6 days",
+   "8 days",
+   "5 days"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Adding the three pair-rates: 2(A + B + C) rate = 1/7 1/5 + 1/12 + 1/9 = 1/3, hence the combined rate of A, B and C is 1/6 per day, so together they need 6 days. Shortcut: add all pair-rates and halve.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "A and B together can do a work in 12 days, B and C together in 20 days, and C and A together in 15 days. In how many days can A alone finish the work?",
+  "options": [
+   "21 days",
+   "19 days",
+   "20 days",
+   "22 days"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Adding the three pair-rates: 2(A + B + C) rate = 1/12 + 1/20 + 1/15 = 1/5, hence the combined rate of A, B and C is 1/10 per day, so A's rate = 1/10 − 1/20 = 1/20 and A alone needs 20 days. Shortcut: add all pair-rates and halve.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Pipe P can fill a tank in 6 hours and pipe Q can empty it in 9 hours. Starting with an empty tank, P and Q are opened on alternate hours, P first, each for one hour at a time. In how many hours will the tank be filled?",
+  "options": [
+   "33 hours",
+   "35 hours",
+   "31 hours",
+   "29 hours"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Each 2-hour P-then-Q cycle adds 1/6 − 1/9 = 1/18 to the tank. The tank actually fills during a P-hour before Q can drain it again; tracking the level cycle by cycle gives 31 hours. Shortcut: stop the cycles as soon as one P-hour can finish the tank — do not run the final drain.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Pipe P can fill a tank in 8 hours and pipe Q can empty it in 12 hours. Starting with an empty tank, P and Q are opened on alternate hours, P first, each for one hour at a time. In how many hours will the tank be filled?",
+  "options": [
+   "41 hours",
+   "45 hours",
+   "47 hours",
+   "43 hours"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Each 2-hour P-then-Q cycle adds 1/8 − 1/12 = 1/24 to the tank. The tank actually fills during a P-hour before Q can drain it again; tracking the level cycle by cycle gives 43 hours. Shortcut: stop the cycles as soon as one P-hour can finish the tank — do not run the final drain.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Pipe P can fill a tank in 10 hours and pipe Q can empty it in 15 hours. Starting with an empty tank, P and Q are opened on alternate hours, P first, each for one hour at a time. In how many hours will the tank be filled?",
+  "options": [
+   "53 hours",
+   "55 hours",
+   "59 hours",
+   "57 hours"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Each 2-hour P-then-Q cycle adds 1/10 − 1/15 = 1/30 to the tank. The tank actually fills during a P-hour before Q can drain it again; tracking the level cycle by cycle gives 55 hours. Shortcut: stop the cycles as soon as one P-hour can finish the tank — do not run the final drain.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "6 men or 9 women or 18 children can complete a work in 12 days. In how many days will 3 men, 6 women and 6 children together complete the same work?",
+  "options": [
+   "9 days",
+   "10 days",
+   "7 days",
+   "8 days"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Convert to men: 6 women = 4 men and 6 children = 2 men, so the crew = 9 men. Time = (6 × 12)/9 = 8 days. Shortcut: one common unit for the whole crew before using men × days.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "8 men or 12 women or 24 children can complete a work in 15 days. In how many days will 4 men, 6 women and 12 children together complete the same work?",
+  "options": [
+   "12 days",
+   "10 days",
+   "9 days",
+   "11 days"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Convert to men: 6 women = 4 men and 12 children = 4 men, so the crew = 12 men. Time = (8 × 15)/12 = 10 days. Shortcut: one common unit for the whole crew before using men × days.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "10 men or 15 women or 30 children can complete a work in 16 days. In how many days will 10 men, 9 women and 12 children together complete the same work?",
+  "options": [
+   "7 days",
+   "9 days",
+   "8 days",
+   "10 days"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Convert to men: 9 women = 6 men and 12 children = 4 men, so the crew = 20 men. Time = (10 × 16)/20 = 8 days. Shortcut: one common unit for the whole crew before using men × days.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "The efficiencies of A and B are in the ratio 3 : 2, and those of B and C are in the ratio 4 : 3. A, B and C together finish a work in 6 days. In how many days can C alone finish it?",
+  "options": [
+   "30 days",
+   "24 days",
+   "28 days",
+   "26 days"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Chaining the ratios, A : B : C = 12 : 8 : 6 (total 26 parts). C does 6/26 of the combined work, so C alone needs 6 × 26/6 = 26 days. Shortcut: make B's parts equal in both ratios before combining.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "The efficiencies of A and B are in the ratio 2 : 1, and those of B and C are in the ratio 3 : 2. A, B and C together finish a work in 6 days. In how many days can C alone finish it?",
+  "options": [
+   "31 days",
+   "35 days",
+   "33 days",
+   "37 days"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Chaining the ratios, A : B : C = 6 : 3 : 2 (total 11 parts). C does 2/11 of the combined work, so C alone needs 6 × 11/2 = 33 days. Shortcut: make B's parts equal in both ratios before combining.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "The efficiencies of A and B are in the ratio 4 : 3, and those of B and C are in the ratio 2 : 1. A, B and C together finish a work in 6 days. In how many days can C alone finish it?",
+  "options": [
+   "34 days",
+   "38 days",
+   "32 days",
+   "36 days"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Chaining the ratios, A : B : C = 8 : 6 : 3 (total 17 parts). C does 3/17 of the combined work, so C alone needs 6 × 17/3 = 34 days. Shortcut: make B's parts equal in both ratios before combining.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "A can do a work in 10 days, B in 15 days and C in 30 days. A and B work together for 3 days, then A leaves and C joins B. In how many more days will B and C finish the remaining work?",
+  "options": [
+   "5 days",
+   "7 days",
+   "6 days",
+   "4 days"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "A and B complete 3 × (1/10 + 1/15) = 1/2 in 3 days, leaving 1/2. B and C together work at rate 1/15 + 1/30 = 1/10 per day, needing 5 more days. Shortcut: recompute the team rate at every change of team.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "A can do a work in 20 days, B in 30 days and C in 60 days. A and B work together for 6 days, then A leaves and C joins B. In how many more days will B and C finish the remaining work?",
+  "options": [
+   "11 days",
+   "9 days",
+   "10 days",
+   "12 days"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "A and B complete 6 × (1/20 + 1/30) = 1/2 in 6 days, leaving 1/2. B and C together work at rate 1/30 + 1/60 = 1/20 per day, needing 10 more days. Shortcut: recompute the team rate at every change of team.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "A can do a work in 8 days, B in 24 days and C in 12 days. A and B work together for 3 days, then A leaves and C joins B. In how many more days will B and C finish the remaining work?",
+  "options": [
+   "3 days",
+   "4 days",
+   "5 days",
+   "6 days"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "A and B complete 3 × (1/8 + 1/24) = 1/2 in 3 days, leaving 1/2. B and C together work at rate 1/24 + 1/12 = 1/8 per day, needing 4 more days. Shortcut: recompute the team rate at every change of team.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "A, B and C can do a work alone in 12, 18 and 36 days respectively. A and B start together; after 4 days C also joins them and all three finish the work. If the total payment is ₹5,400, what is C's share?",
+  "options": [
+   "₹400",
+   "₹300",
+   "₹500",
+   "₹600"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "A and B do 5/9 of the work in 4 days; the remaining 4/9 takes all three 2 2/3 days. C's contribution = 2 2/3 × 1/36 = 2/27 of the work, so C gets 2/27 × ₹5,400 = ₹400. Shortcut: pay each person for the fraction of work actually done, not for days present.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "A, B and C can do a work alone in 10, 15 and 30 days respectively. A and B start together; after 3 days C also joins them and all three finish the work. If the total payment is ₹6,000, what is C's share?",
+  "options": [
+   "₹700",
+   "₹400",
+   "₹600",
+   "₹500"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "A and B do 1/2 of the work in 3 days; the remaining 1/2 takes all three 2 1/2 days. C's contribution = 2 1/2 × 1/30 = 1/12 of the work, so C gets 1/12 × ₹6,000 = ₹500. Shortcut: pay each person for the fraction of work actually done, not for days present.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "A, B and C can do a work alone in 8, 24 and 12 days respectively. A and B start together; after 3 days C also joins them and all three finish the work. If the total payment is ₹4,800, what is C's share?",
+  "options": [
+   "₹800",
+   "₹700",
+   "₹900",
+   "₹1,000"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "A and B do 1/2 of the work in 3 days; the remaining 1/2 takes all three 2 days. C's contribution = 2 × 1/12 = 1/6 of the work, so C gets 1/6 × ₹4,800 = ₹800. Shortcut: pay each person for the fraction of work actually done, not for days present.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "A fort has food enough for 60 men for 30 days. After 10 days, 20 more men join the fort. For how many more days will the remaining food last?",
+  "options": [
+   "17 days",
+   "19 days",
+   "15 days",
+   "13 days"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "After 10 days the food left is 60 × 20 = 1200 man-days. With 80 men it lasts 1200/80 = 15 more days. Shortcut: convert leftover food into man-days, then divide by the new strength.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "A fort has food enough for 50 men for 40 days. After 10 days, 25 more men join the fort. For how many more days will the remaining food last?",
+  "options": [
+   "22 days",
+   "20 days",
+   "24 days",
+   "18 days"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "After 10 days the food left is 50 × 30 = 1500 man-days. With 75 men it lasts 1500/75 = 20 more days. Shortcut: convert leftover food into man-days, then divide by the new strength.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "A fort has food enough for 80 men for 25 days. After 5 days, 20 more men join the fort. For how many more days will the remaining food last?",
+  "options": [
+   "16 days",
+   "20 days",
+   "18 days",
+   "14 days"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "After 5 days the food left is 80 × 20 = 1600 man-days. With 100 men it lasts 1600/100 = 16 more days. Shortcut: convert leftover food into man-days, then divide by the new strength.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "A takes 5 days more than B to complete a work. Working together, A and B finish the work in 6 days. In how many days can B alone complete the work?",
+  "options": [
+   "14 days",
+   "12 days",
+   "8 days",
+   "10 days"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Let B alone take x days; then A takes x + 5 days and together-time = x(x + 5)/(2x + 5) = 6. Solving gives x = 10 (the negative root is rejected), so B alone needs 10 days. Shortcut: try factor pairs of the together-time formula — alone-times straddling 6 days with difference 5 give 10 and 15.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "A takes 8 days more than B to complete a work. Working together, A and B finish the work in 7 1/2 days. In how many days can B alone complete the work?",
+  "options": [
+   "14 days",
+   "12 days",
+   "10 days",
+   "16 days"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Let B alone take x days; then A takes x + 8 days and together-time = x(x + 8)/(2x + 8) = 7 1/2. Solving gives x = 12 (the negative root is rejected), so B alone needs 12 days. Shortcut: try factor pairs of the together-time formula — alone-times straddling 7 1/2 days with difference 8 give 12 and 20.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "A takes 15 days more than B to complete a work. Working together, A and B finish the work in 10 days. In how many days can B alone complete the work?",
+  "options": [
+   "19 days",
+   "13 days",
+   "17 days",
+   "15 days"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Let B alone take x days; then A takes x + 15 days and together-time = x(x + 15)/(2x + 15) = 10. Solving gives x = 15 (the negative root is rejected), so B alone needs 15 days. Shortcut: try factor pairs of the together-time formula — alone-times straddling 10 days with difference 15 give 15 and 30.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Pipes A, B and C can fill a tank alone in 12, 18 and 36 hours respectively. A is opened first; after 1 hour B is also opened, and after one more hour C is also opened. All three then run together. In how many hours in all will the tank be filled?",
+  "options": [
+   "7 2/3 hours",
+   "6 2/3 hours",
+   "5 2/3 hours",
+   "8 2/3 hours"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Hour 1 (A alone) fills 1/12; hour 2 (A + B) fills 1/12 + 1/18; together 2/9 is filled in 2 hours. The remaining 7/9 at the combined rate 1/12 + 1/18 + 1/36 = 1/6 per hour takes 4 2/3 hours, so total time = 6 2/3 hours. Shortcut: account for each phase separately — the rate changes every hour.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Pipes A, B and C can fill a tank alone in 10, 15 and 30 hours respectively. A is opened first; after 1 hour B is also opened, and after one more hour C is also opened. All three then run together. In how many hours in all will the tank be filled?",
+  "options": [
+   "6 2/3 hours",
+   "7 2/3 hours",
+   "5 2/3 hours",
+   "4 2/3 hours"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Hour 1 (A alone) fills 1/10; hour 2 (A + B) fills 1/10 + 1/15; together 4/15 is filled in 2 hours. The remaining 11/15 at the combined rate 1/10 + 1/15 + 1/30 = 1/5 per hour takes 3 2/3 hours, so total time = 5 2/3 hours. Shortcut: account for each phase separately — the rate changes every hour.",
+  "topic": "Time & Work"
+ },
+ {
+  "question": "Pipes A, B and C can fill a tank alone in 8, 12 and 24 hours respectively. A is opened first; after 1 hour B is also opened, and after one more hour C is also opened. All three then run together. In how many hours in all will the tank be filled?",
+  "options": [
+   "6 2/3 hours",
+   "5 2/3 hours",
+   "4 2/3 hours",
+   "3 2/3 hours"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Hour 1 (A alone) fills 1/8; hour 2 (A + B) fills 1/8 + 1/12; together 1/3 is filled in 2 hours. The remaining 2/3 at the combined rate 1/8 + 1/12 + 1/24 = 1/4 per hour takes 2 2/3 hours, so total time = 4 2/3 hours. Shortcut: account for each phase separately — the rate changes every hour.",
+  "topic": "Time & Work"
+ }
+]
 };
