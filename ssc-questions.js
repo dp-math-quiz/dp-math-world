@@ -1,6 +1,6 @@
-/* DP MATH WORLD SSC Quantitative Aptitude bank — Batch 1+2+3 (2026-12-21)
+/* DP MATH WORLD SSC Quantitative Aptitude bank — Batch 1+2+3+4 (2026-12-21)
  * Percentage, Ratio, Profit-Loss & Discount, Time & Work, Average/Mixture,
- * Time-Speed-Distance — 100 each (600 total).
+ * Time-Speed-Distance, Simple & Compound Interest, Number System — 100 each (800 total).
  * Each topic: 30 Easy + 40 Moderate + 30 Difficult. Original questions,
  * answers recomputed programmatically at generation time. */
 const SSC_TOPICS = {
@@ -7814,6 +7814,2610 @@ const SSC_TOPICS = {
   "difficulty": "difficult",
   "explanation": "Shortcut: New time = usual / 1.5, so the saving is usual x 1/3 = 2 hour(s), giving usual time = 6 hours.",
   "topic": "Time, Speed & Distance"
+ }
+],
+ "interest": [
+ {
+  "question": "What is the simple interest on ₹5,000 at 8% per annum for 3 years?",
+  "options": [
+   "₹1,400",
+   "₹1,300",
+   "₹1,200",
+   "₹1,100"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Shortcut: SI = PRT/100 = 5,000x8x3/100 = ₹1,200.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "What is the simple interest on ₹4,000 at 10% per annum for 2 years?",
+  "options": [
+   "₹1,000",
+   "₹800",
+   "₹900",
+   "₹700"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Shortcut: SI = PRT/100 = 4,000x10x2/100 = ₹800.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "What is the simple interest on ₹15,000 at 6% per annum for 3 years?",
+  "options": [
+   "₹2,500",
+   "₹3,100",
+   "₹2,900",
+   "₹2,700"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Shortcut: SI = PRT/100 = 15,000x6x3/100 = ₹2,700.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "What is the simple interest on ₹8,000 at 12% per annum for 2 years?",
+  "options": [
+   "₹2,320",
+   "₹1,920",
+   "₹2,120",
+   "₹1,720"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Shortcut: SI = PRT/100 = 8,000x12x2/100 = ₹1,920.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "What is the simple interest on ₹20,000 at 7% per annum for 4 years?",
+  "options": [
+   "₹5,100",
+   "₹5,600",
+   "₹6,100",
+   "₹6,600"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Shortcut: SI = PRT/100 = 20,000x7x4/100 = ₹5,600.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "What is the simple interest on ₹6,000 at 9% per annum for 3 years?",
+  "options": [
+   "₹1,420",
+   "₹2,020",
+   "₹1,620",
+   "₹1,820"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Shortcut: SI = PRT/100 = 6,000x9x3/100 = ₹1,620.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "A sum of ₹10,000 is lent at 10% simple interest per annum. What amount is repaid after 2 years?",
+  "options": [
+   "₹13,000",
+   "₹12,000",
+   "₹14,000",
+   "₹11,000"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Shortcut: SI = 10,000x10x2/100 = ₹2,000; amount = ₹10,000 + ₹2,000 = ₹12,000.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "A sum of ₹5,000 is lent at 8% simple interest per annum. What amount is repaid after 5 years?",
+  "options": [
+   "₹6,500",
+   "₹8,000",
+   "₹7,000",
+   "₹7,500"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Shortcut: SI = 5,000x8x5/100 = ₹2,000; amount = ₹5,000 + ₹2,000 = ₹7,000.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "A sum of ₹12,000 is lent at 5% simple interest per annum. What amount is repaid after 3 years?",
+  "options": [
+   "₹15,800",
+   "₹12,800",
+   "₹14,800",
+   "₹13,800"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Shortcut: SI = 12,000x5x3/100 = ₹1,800; amount = ₹12,000 + ₹1,800 = ₹13,800.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "A sum of ₹7,500 is lent at 8% simple interest per annum. What amount is repaid after 2 years?",
+  "options": [
+   "₹7,700",
+   "₹10,700",
+   "₹8,700",
+   "₹9,700"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Shortcut: SI = 7,500x8x2/100 = ₹1,200; amount = ₹7,500 + ₹1,200 = ₹8,700.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "The simple interest on ₹9,000 for 4 years is ₹1,800. Find the rate of interest per annum.",
+  "options": [
+   "4%",
+   "5%",
+   "7%",
+   "6%"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Shortcut: R = SIx100/(PxT) = 1,800x100/(9,000x4) = 5%.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "The simple interest on ₹8,000 for 3 years is ₹2,400. Find the rate of interest per annum.",
+  "options": [
+   "11%",
+   "9%",
+   "10%",
+   "12%"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Shortcut: R = SIx100/(PxT) = 2,400x100/(8,000x3) = 10%.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "The simple interest on ₹5,000 for 5 years is ₹1,500. Find the rate of interest per annum.",
+  "options": [
+   "5%",
+   "8%",
+   "7%",
+   "6%"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Shortcut: R = SIx100/(PxT) = 1,500x100/(5,000x5) = 6%.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "The simple interest on ₹14,000 for 3 years is ₹3,360. Find the rate of interest per annum.",
+  "options": [
+   "8%",
+   "7%",
+   "10%",
+   "9%"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Shortcut: R = SIx100/(PxT) = 3,360x100/(14,000x3) = 8%.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "At 10% simple interest per annum, in how many years will ₹10,000 earn an interest of ₹2,000?",
+  "options": [
+   "2 years",
+   "3 years",
+   "4 years",
+   "1 years"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Shortcut: T = SIx100/(PxR) = 2,000x100/(10,000x10) = 2 years.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "At 5% simple interest per annum, in how many years will ₹9,000 earn an interest of ₹1,350?",
+  "options": [
+   "2 years",
+   "3 years",
+   "5 years",
+   "4 years"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Shortcut: T = SIx100/(PxR) = 1,350x100/(9,000x5) = 3 years.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "At 8% simple interest per annum, in how many years will ₹12,000 earn an interest of ₹3,840?",
+  "options": [
+   "4 years",
+   "5 years",
+   "3 years",
+   "6 years"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Shortcut: T = SIx100/(PxR) = 3,840x100/(12,000x8) = 4 years.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "At 6% simple interest per annum, in how many years will ₹7,000 earn an interest of ₹2,100?",
+  "options": [
+   "5 years",
+   "4 years",
+   "6 years",
+   "7 years"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Shortcut: T = SIx100/(PxR) = 2,100x100/(7,000x6) = 5 years.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "A sum earns ₹1,200 as simple interest in 3 years at 8% per annum. What is the sum?",
+  "options": [
+   "₹5,000",
+   "₹4,500",
+   "₹6,000",
+   "₹5,500"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Shortcut: P = SIx100/(RxT) = 1,200x100/(8x3) = ₹5,000.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "A sum earns ₹1,800 as simple interest in 3 years at 6% per annum. What is the sum?",
+  "options": [
+   "₹12,000",
+   "₹10,000",
+   "₹11,000",
+   "₹9,000"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Shortcut: P = SIx100/(RxT) = 1,800x100/(6x3) = ₹10,000.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "A sum earns ₹2,240 as simple interest in 2 years at 8% per annum. What is the sum?",
+  "options": [
+   "₹13,000",
+   "₹15,000",
+   "₹14,000",
+   "₹16,000"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Shortcut: P = SIx100/(RxT) = 2,240x100/(8x2) = ₹14,000.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "A sum earns ₹3,150 as simple interest in 3 years at 7% per annum. What is the sum?",
+  "options": [
+   "₹14,000",
+   "₹15,000",
+   "₹16,000",
+   "₹17,000"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Shortcut: P = SIx100/(RxT) = 3,150x100/(7x3) = ₹15,000.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "Find the compound interest on ₹10,000 at 10% per annum for 2 years, compounded annually.",
+  "options": [
+   "₹2,100",
+   "₹1,900",
+   "₹2,300",
+   "₹2,500"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Shortcut: Amount = 10,000x(1+10/100)^2 = ₹12,100; CI = amount - principal = ₹2,100.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "Find the compound interest on ₹5,000 at 20% per annum for 2 years, compounded annually.",
+  "options": [
+   "₹2,200",
+   "₹2,400",
+   "₹2,600",
+   "₹2,000"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Shortcut: Amount = 5,000x(1+20/100)^2 = ₹7,200; CI = amount - principal = ₹2,200.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "Find the compound interest on ₹20,000 at 5% per annum for 2 years, compounded annually.",
+  "options": [
+   "₹2,050",
+   "₹2,250",
+   "₹2,450",
+   "₹1,850"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Shortcut: Amount = 20,000x(1+5/100)^2 = ₹22,050; CI = amount - principal = ₹2,050.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "Find the compound interest on ₹8,000 at 10% per annum for 2 years, compounded annually.",
+  "options": [
+   "₹1,880",
+   "₹1,680",
+   "₹1,480",
+   "₹2,080"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Shortcut: Amount = 8,000x(1+10/100)^2 = ₹9,680; CI = amount - principal = ₹1,680.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "At what rate of simple interest per annum will a sum double itself in 10 years?",
+  "options": [
+   "11%",
+   "12%",
+   "9%",
+   "10%"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Shortcut: To double, interest must be 1 times the principal, so R = 1x100/10 = 10%.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "In how many years will a sum triple itself at 10% simple interest per annum?",
+  "options": [
+   "18 years",
+   "24 years",
+   "20 years",
+   "22 years"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Shortcut: To triple, interest must be 2 times the principal, so T = 2x100/10 = 20 years.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "In how many years will a sum double itself at 8% simple interest per annum?",
+  "options": [
+   "11.5 years",
+   "13.5 years",
+   "14.5 years",
+   "12.5 years"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Shortcut: To double, interest must be 1 times the principal, so T = 1x100/8 = 12.5 years.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "At what rate of simple interest per annum will a sum triple itself in 8 years?",
+  "options": [
+   "29%",
+   "25%",
+   "23%",
+   "27%"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Shortcut: To triple, interest must be 2 times the principal, so R = 2x100/8 = 25%.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "Find the amount when ₹10,000 is invested at 10% per annum for 3 years, interest compounded annually.",
+  "options": [
+   "₹13,310",
+   "₹14,310",
+   "₹12,310",
+   "₹15,310"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: A = P(1+R/100)^T = 10,000x(1.1)^3; amount = ₹13,310.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "Find the compound interest when ₹8,000 is invested at 10% per annum for 3 years, interest compounded annually.",
+  "options": [
+   "₹2,848",
+   "₹3,048",
+   "₹2,448",
+   "₹2,648"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: A = P(1+R/100)^T = 8,000x(1.1)^3; amount = ₹10,648, so CI = ₹10,648 - ₹8,000 = ₹2,648.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "Find the amount when ₹20,000 is invested at 5% per annum for 2 years, interest compounded annually.",
+  "options": [
+   "₹26,050",
+   "₹24,050",
+   "₹20,050",
+   "₹22,050"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: A = P(1+R/100)^T = 20,000x(1.05)^2; amount = ₹22,050.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "Find the compound interest when ₹15,000 is invested at 8% per annum for 2 years, interest compounded annually.",
+  "options": [
+   "₹2,896",
+   "₹2,296",
+   "₹2,696",
+   "₹2,496"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: A = P(1+R/100)^T = 15,000x(1.08)^2; amount = ₹17,496, so CI = ₹17,496 - ₹15,000 = ₹2,496.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "Find the amount when ₹12,000 is invested at 10% per annum for 2 years, interest compounded annually.",
+  "options": [
+   "₹16,520",
+   "₹13,520",
+   "₹14,520",
+   "₹15,520"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: A = P(1+R/100)^T = 12,000x(1.1)^2; amount = ₹14,520.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "Find the compound interest when ₹25,000 is invested at 4% per annum for 2 years, interest compounded annually.",
+  "options": [
+   "₹2,040",
+   "₹2,440",
+   "₹1,840",
+   "₹2,240"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: A = P(1+R/100)^T = 25,000x(1.04)^2; amount = ₹27,040, so CI = ₹27,040 - ₹25,000 = ₹2,040.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "Find the compound interest on ₹10,000 at 10% per annum for 1 year, compounded half-yearly.",
+  "options": [
+   "₹1,225",
+   "₹1,125",
+   "₹1,025",
+   "₹925"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Half-yearly means rate 5% for 2 half-years: A = 10,000x(1.05)^2; amount = ₹11,025, so CI = ₹1,025.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "Find the compound interest on ₹16,000 at 10% per annum for 1.5 years, compounded half-yearly.",
+  "options": [
+   "₹2,522",
+   "₹2,322",
+   "₹2,722",
+   "₹2,922"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Half-yearly means rate 5% for 3 half-years: A = 16,000x(1.05)^3; amount = ₹18,522, so CI = ₹2,522.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "Find the compound interest on ₹20,000 at 8% per annum for 1 year, compounded half-yearly.",
+  "options": [
+   "₹1,832",
+   "₹1,632",
+   "₹1,432",
+   "₹2,032"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Half-yearly means rate 4% for 2 half-years: A = 20,000x(1.04)^2; amount = ₹21,632, so CI = ₹1,632.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "Find the amount on ₹5,000 at 20% per annum for 1 year, compounded half-yearly.",
+  "options": [
+   "₹6,050",
+   "₹6,550",
+   "₹7,050",
+   "₹5,550"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Half-yearly means rate 10% for 2 half-years: A = 5,000x(1.1)^2; amount = ₹6,050.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "Find the compound interest on ₹8,000 at 10% per annum for 1 year, compounded half-yearly.",
+  "options": [
+   "₹820",
+   "₹920",
+   "₹720",
+   "₹1,020"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Half-yearly means rate 5% for 2 half-years: A = 8,000x(1.05)^2; amount = ₹8,820, so CI = ₹820.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "Find the amount on ₹16,000 at 20% per annum for 1 year, compounded quarterly.",
+  "options": [
+   "₹21,448.10",
+   "₹17,448.10",
+   "₹23,448.10",
+   "₹19,448.10"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Quarterly means rate 5% for 4 quarters: A = 16,000x(1.05)^4; amount = ₹19,448.10.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "Find the amount on ₹20,000 at 10% per annum for 6 months, compounded quarterly.",
+  "options": [
+   "₹19,012.50",
+   "₹25,012.50",
+   "₹23,012.50",
+   "₹21,012.50"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Quarterly means rate 2.5% for 2 quarters: A = 20,000x(1.025)^2; amount = ₹21,012.50.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "Find the compound interest on ₹8,000 at 20% per annum for 6 months, compounded quarterly.",
+  "options": [
+   "₹820",
+   "₹920",
+   "₹1,020",
+   "₹720"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Quarterly means rate 5% for 2 quarters: A = 8,000x(1.05)^2; amount = ₹8,820, so CI = ₹820.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "What is the difference between the compound interest and the simple interest on ₹10,000 at 10% per annum for 2 years?",
+  "options": [
+   "₹90",
+   "₹110",
+   "₹100",
+   "₹120"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: For 2 years, CI - SI = P(R/100)^2 = 10,000x(10/100)^2 = ₹100.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "What is the difference between the compound interest and the simple interest on ₹20,000 at 5% per annum for 2 years?",
+  "options": [
+   "₹60",
+   "₹45",
+   "₹50",
+   "₹55"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: For 2 years, CI - SI = P(R/100)^2 = 20,000x(5/100)^2 = ₹50.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "What is the difference between the compound interest and the simple interest on ₹15,000 at 8% per annum for 2 years?",
+  "options": [
+   "₹106",
+   "₹96",
+   "₹86",
+   "₹116"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: For 2 years, CI - SI = P(R/100)^2 = 15,000x(8/100)^2 = ₹96.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "What is the difference between the compound interest and the simple interest on ₹50,000 at 6% per annum for 2 years?",
+  "options": [
+   "₹180",
+   "₹200",
+   "₹220",
+   "₹160"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: For 2 years, CI - SI = P(R/100)^2 = 50,000x(6/100)^2 = ₹180.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "What is the difference between the compound interest and the simple interest on ₹12,000 at 10% per annum for 2 years?",
+  "options": [
+   "₹130",
+   "₹110",
+   "₹140",
+   "₹120"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: For 2 years, CI - SI = P(R/100)^2 = 12,000x(10/100)^2 = ₹120.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "What is the difference between the compound interest and the simple interest on ₹10,000 at 10% per annum for 3 years?",
+  "options": [
+   "₹350",
+   "₹290",
+   "₹310",
+   "₹330"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: For 3 years, CI - SI = PR^2(300+R)/100^3 = 10,000x10^2x310/100^3 = ₹310.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "What is the difference between the compound interest and the simple interest on ₹20,000 at 10% per annum for 3 years?",
+  "options": [
+   "₹720",
+   "₹670",
+   "₹570",
+   "₹620"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: For 3 years, CI - SI = PR^2(300+R)/100^3 = 20,000x10^2x310/100^3 = ₹620.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "What is the difference between the compound interest and the simple interest on ₹8,000 at 5% per annum for 3 years?",
+  "options": [
+   "₹56",
+   "₹66",
+   "₹61",
+   "₹71"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: For 3 years, CI - SI = PR^2(300+R)/100^3 = 8,000x5^2x305/100^3 = ₹61.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "What is the difference between the compound interest and the simple interest on ₹50,000 at 4% per annum for 3 years?",
+  "options": [
+   "₹283.20",
+   "₹263.20",
+   "₹243.20",
+   "₹223.20"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: For 3 years, CI - SI = PR^2(300+R)/100^3 = 50,000x4^2x304/100^3 = ₹243.20.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "A sum of ₹10,000 amounts to ₹12,100 in 2 years at compound interest, compounded annually. Find the rate of interest per annum.",
+  "options": [
+   "12%",
+   "9%",
+   "11%",
+   "10%"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: (1+R/100)^2 = 12,100/10,000 = 1.21 = (1.1)^2, so R = 10%.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "A sum of ₹8,000 amounts to ₹9,261 in 3 years at compound interest, compounded annually. Find the rate of interest per annum.",
+  "options": [
+   "5%",
+   "4%",
+   "7%",
+   "6%"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: (1+R/100)^3 = 9,261/8,000 = 1.157625 = (1.05)^3, so R = 5%.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "A sum of ₹12,500 amounts to ₹14,580 in 2 years at compound interest, compounded annually. Find the rate of interest per annum.",
+  "options": [
+   "9%",
+   "10%",
+   "8%",
+   "7%"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: (1+R/100)^2 = 14,580/12,500 = 1.1664 = (1.08)^2, so R = 8%.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "A sum of ₹10,000 amounts to ₹14,400 in 2 years at compound interest, compounded annually. Find the rate of interest per annum.",
+  "options": [
+   "24%",
+   "22%",
+   "20%",
+   "18%"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: (1+R/100)^2 = 14,400/10,000 = 1.44 = (1.2)^2, so R = 20%.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "The difference between compound interest and simple interest on a sum at 10% per annum for 2 years is ₹100. Find the sum.",
+  "options": [
+   "₹10,000",
+   "₹12,000",
+   "₹9,000",
+   "₹11,000"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: CI - SI = P(R/100)^2, so P = 100/(10/100)^2 = ₹10,000.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "The difference between compound interest and simple interest on a sum at 12% per annum for 2 years is ₹72. Find the sum.",
+  "options": [
+   "₹5,500",
+   "₹6,000",
+   "₹5,000",
+   "₹4,500"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: CI - SI = P(R/100)^2, so P = 72/(12/100)^2 = ₹5,000.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "A sum lent at simple interest amounts to ₹11,200 in 3 years and to ₹13,600 in 5 years. Find the sum lent.",
+  "options": [
+   "₹9,600",
+   "₹6,600",
+   "₹7,600",
+   "₹8,600"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Interest for 2 years = ₹2,400, so yearly interest = ₹1,200; principal = ₹11,200 - 3x₹1,200 = ₹7,600.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "A sum lent at simple interest amounts to ₹10,600 in 2 years and to ₹12,400 in 4 years. Find the sum lent.",
+  "options": [
+   "₹8,800",
+   "₹9,800",
+   "₹7,800",
+   "₹10,800"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Interest for 2 years = ₹1,800, so yearly interest = ₹900; principal = ₹10,600 - 2x₹900 = ₹8,800.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "The population of a town is 50,000. It increases by 10% every year. What will the population be after 2 years?",
+  "options": [
+   "65,500",
+   "60,500",
+   "55,500",
+   "70,500"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Growth compounds: 50,000x(1.1)^2 = 60,500.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "The population of a town is 80,000. It increases by 5% every year. What will the population be after 2 years?",
+  "options": [
+   "98,200",
+   "1,08,200",
+   "88,200",
+   "78,200"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Growth compounds: 80,000x(1.05)^2 = 88,200.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "A machine worth ₹60,000 depreciates by 10% every year. What is its value after 2 years?",
+  "options": [
+   "₹43,600",
+   "₹58,600",
+   "₹53,600",
+   "₹48,600"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Depreciation compounds downwards: 60,000x(0.9)^2 = ₹48,600.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "A car worth ₹4,00,000 depreciates by 20% every year. What is its value after 2 years?",
+  "options": [
+   "₹2,36,000",
+   "₹2,96,000",
+   "₹2,56,000",
+   "₹2,76,000"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Depreciation compounds downwards: 4,00,000x(0.8)^2 = ₹2,56,000.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "A village has 20,000 residents and its population grows at 10% per year. How many residents will it have after 3 years?",
+  "options": [
+   "24,620",
+   "30,620",
+   "28,620",
+   "26,620"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Growth compounds: 20,000x(1.1)^3 = 26,620.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "A sum of ₹10,000 is invested at compound interest with rates of 10% and 20% in successive years. What is the amount at the end?",
+  "options": [
+   "₹12,200",
+   "₹14,200",
+   "₹15,200",
+   "₹13,200"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Multiply the yearly growth factors: 10,000x1.1x1.2 = ₹13,200.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "A sum of ₹20,000 is invested at compound interest with rates of 5% and 10% in successive years. What is the amount at the end?",
+  "options": [
+   "₹27,100",
+   "₹21,100",
+   "₹25,100",
+   "₹23,100"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Multiply the yearly growth factors: 20,000x1.05x1.1 = ₹23,100.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "A sum of ₹5,000 is invested at compound interest with rates of 10%, 10% and 20% in successive years. What is the amount at the end?",
+  "options": [
+   "₹6,760",
+   "₹7,760",
+   "₹7,260",
+   "₹8,260"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Multiply the yearly growth factors: 5,000x1.1x1.1x1.2 = ₹7,260.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "A sum of ₹15,000 is invested at compound interest with rates of 8% and 10% in successive years. What is the amount at the end?",
+  "options": [
+   "₹17,820",
+   "₹19,820",
+   "₹21,820",
+   "₹15,820"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: Multiply the yearly growth factors: 15,000x1.08x1.1 = ₹17,820.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "A loan of ₹9,900 at 10% simple interest per annum is to be repaid in 3 equal annual instalments. Find each instalment.",
+  "options": [
+   "₹3,900",
+   "₹3,400",
+   "₹4,900",
+   "₹4,400"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Amount due = ₹9,900x1.3 = ₹12,870; instalments with their interest total x[3 + 10x3x2/200] = 3.3x, so x = ₹12,870/3.3 = ₹3,900.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "A loan of ₹8,600 at 5% simple interest per annum is to be repaid in 4 equal annual instalments. Find each instalment.",
+  "options": [
+   "₹2,600",
+   "₹2,800",
+   "₹2,200",
+   "₹2,400"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Amount due = ₹8,600x1.2 = ₹10,320; instalments with their interest total x[4 + 5x4x3/200] = 4.3x, so x = ₹10,320/4.3 = ₹2,400.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "A loan of ₹7,350 at 10% simple interest per annum is to be repaid in 2 equal annual instalments. Find each instalment.",
+  "options": [
+   "₹4,700",
+   "₹4,200",
+   "₹3,700",
+   "₹5,200"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Amount due = ₹7,350x1.2 = ₹8,820; instalments with their interest total x[2 + 10x2x1/200] = 2.1x, so x = ₹8,820/2.1 = ₹4,200.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "A loan of ₹21,000 at 10% compound interest per annum is repaid in 2 equal annual instalments. Find each instalment.",
+  "options": [
+   "₹11,100",
+   "₹12,100",
+   "₹14,100",
+   "₹13,100"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Present value of instalments = x[1/1.1 + 1/1.1^2] = 210/121x = ₹21,000, so x = ₹12,100.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "A loan of ₹11,000 at 20% compound interest per annum is repaid in 2 equal annual instalments. Find each instalment.",
+  "options": [
+   "₹7,700",
+   "₹7,200",
+   "₹8,200",
+   "₹6,700"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Present value of instalments = x[1/1.2 + 1/1.2^2] = 55/36x = ₹11,000, so x = ₹7,200.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "A borrower repays a loan in 3 equal annual instalments of ₹13,310 each at 10% compound interest per annum. How much did he borrow?",
+  "options": [
+   "₹35,100",
+   "₹33,100",
+   "₹37,100",
+   "₹31,100"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Loan = present value of instalments = 13,310x[1/1.1 + 1/1.1^2 + 1/1.1^3] = ₹33,100.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "A sum of ₹41,000 is divided into two parts. The simple interest on the first part at 10% per annum for 2 years equals the compound interest on the second part at 10% per annum for 2 years. Find the first part.",
+  "options": [
+   "₹25,000",
+   "₹21,000",
+   "₹23,000",
+   "₹19,000"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: SI is 20% of part 1 and CI is 21% of part 2, so the parts are in ratio 21:20; first part = 41,000x21/41 = ₹21,000.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "A sum of ₹48,000 is divided into two parts. The simple interest on the first part at 5% per annum for 3 years equals the compound interest on the second part at 10% per annum for 2 years. Find the first part.",
+  "options": [
+   "₹30,000",
+   "₹32,000",
+   "₹26,000",
+   "₹28,000"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: SI is 15% of part 1 and CI is 21% of part 2, so the parts are in ratio 21:15; first part = 48,000x21/36 = ₹28,000.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "On a certain sum, the simple interest for 2 years is ₹2,000 and the compound interest exceeds the simple interest by ₹100. Find the rate per annum.",
+  "options": [
+   "10%",
+   "9%",
+   "12%",
+   "11%"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: For 2 years, (CI - SI)/SI = R/200, so R = 100x200/2,000 = 10%.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "₹12,100 invested at 10% simple interest per annum for 2 years grows to the same amount as another sum invested at 10% compound interest per annum for 2 years. Find the second sum.",
+  "options": [
+   "₹11,000",
+   "₹12,000",
+   "₹14,000",
+   "₹13,000"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Common amount = 12,100x1.2 = ₹14,520; CI principal = 14,520/(1.1)^2 = ₹12,000.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "Find the amount of ₹10,000 at 10% compound interest per annum for 1.5 years, compounded annually (interest for the fractional part taken as simple interest).",
+  "options": [
+   "₹11,550",
+   "₹13,550",
+   "₹12,550",
+   "₹10,550"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Compound for 1 full year(s) then add half a year's simple interest: 10,000x(1.1)^1x1.05 = ₹11,550.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "Find the amount of ₹20,000 at 10% compound interest per annum for 2.5 years, compounded annually (interest for the fractional part taken as simple interest).",
+  "options": [
+   "₹29,410",
+   "₹25,410",
+   "₹23,410",
+   "₹27,410"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Compound for 2 full year(s) then add half a year's simple interest: 20,000x(1.1)^2x1.05 = ₹25,410.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "The population of a town is now 60,500. If it has been growing at 10% per year, what was the population 2 years ago?",
+  "options": [
+   "45,000",
+   "55,000",
+   "60,000",
+   "50,000"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Divide back by the growth factor: 60,500/(1.1)^2 = 50,000.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "After depreciating at 10% per year for 2 years, a machine is now worth ₹48,600. What was its original value?",
+  "options": [
+   "₹60,000",
+   "₹55,000",
+   "₹70,000",
+   "₹65,000"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Divide back by the depreciation factor: 48,600/(0.9)^2 = ₹60,000.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "Scheme A pays compound interest and scheme B pays simple interest, both at 10% per annum. How much more interest does ₹20,000 earn in scheme A than in scheme B in 2 years?",
+  "options": [
+   "₹180",
+   "₹200",
+   "₹220",
+   "₹240"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: The excess is exactly CI - SI = P(R/100)^2 for 2 years = 20,000x(10/100)^2 = ₹200.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "How much more interest does ₹10,000 earn in 1 year at 20% per annum compounded half-yearly than compounded annually?",
+  "options": [
+   "₹100",
+   "₹90",
+   "₹110",
+   "₹120"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Half-yearly amount = 10,000x(1.1)^2 = ₹12,100; annually it is ₹12,000; difference = ₹100.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "Bank X offers 12% simple interest per annum and bank Y offers 10% compound interest per annum. On a deposit of ₹20,000 for 2 years, how much more interest does bank X pay than bank Y?",
+  "options": [
+   "₹700",
+   "₹650",
+   "₹600",
+   "₹550"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: X pays 20,000x12x2/100 = ₹4,800; Y pays ₹4,200; difference = ₹600.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "On ₹15,000, how much more is the simple interest at 8% per annum for 3 years than the compound interest at 10% per annum for 2 years?",
+  "options": [
+   "₹400",
+   "₹550",
+   "₹500",
+   "₹450"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: SI = 15,000x8x3/100 = ₹3,600; CI = ₹3,150; difference = ₹450.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "A sum at compound interest amounts to ₹12,100 after 2 years and to ₹13,310 after 3 years. Find the rate of interest per annum.",
+  "options": [
+   "11%",
+   "9%",
+   "12%",
+   "10%"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: One year's growth factor = 13,310/12,100 = 1.1, so the rate is 10%.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "A sum at compound interest amounts to ₹14,580 after 2 years and to ₹15,746.40 after 3 years. Find the rate of interest per annum.",
+  "options": [
+   "10%",
+   "8%",
+   "7%",
+   "9%"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: One year's growth factor = 15,746.4/14,580 = 1.08, so the rate is 8%.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "The compound interest earned in the second year alone on a sum invested at 20% per annum is ₹1,320. Find the sum invested.",
+  "options": [
+   "₹6,000",
+   "₹6,500",
+   "₹5,500",
+   "₹5,000"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Second-year interest = P(1.2)^1x20/100 = ₹1,320, so P = ₹5,500.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "The compound interest earned in the third year alone on a sum invested at 10% per annum is ₹605. Find the sum invested.",
+  "options": [
+   "₹6,000",
+   "₹5,000",
+   "₹5,500",
+   "₹4,500"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Third-year interest = P(1.1)^2x10/100 = ₹605, so P = ₹5,000.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "A loan of ₹10,000 carries simple interest at 5% per annum for the first 2 years and at 10% per annum for the next 3 years. What total interest is paid over the 5 years?",
+  "options": [
+   "₹5,000",
+   "₹4,000",
+   "₹3,500",
+   "₹4,500"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Add the two stretches: 10,000x5x2/100 + 10,000x10x3/100 = ₹1,000 + ₹3,000 = ₹4,000.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "A loan of ₹15,000 carries simple interest at 6% per annum for the first 2 years and at 8% per annum for the next 2 years. What total interest is paid over the 4 years?",
+  "options": [
+   "₹4,200",
+   "₹4,700",
+   "₹5,200",
+   "₹3,700"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Add the two stretches: 15,000x6x2/100 + 15,000x8x2/100 = ₹1,800 + ₹2,400 = ₹4,200.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "₹30,000 is split in the ratio 2:1. The larger part earns 10% simple interest per annum and the smaller part 6% per annum. What is the total interest after 2 years?",
+  "options": [
+   "₹5,700",
+   "₹6,200",
+   "₹4,700",
+   "₹5,200"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Parts are ₹20,000 and ₹10,000; interest = ₹4,000 + ₹1,200 = ₹5,200.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "₹10,000 is lent at 8% simple interest per annum and ₹15,000 at 12% per annum. What single average rate on the total sum gives the same interest in one year?",
+  "options": [
+   "9.4%",
+   "12.4%",
+   "11.4%",
+   "10.4%"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Total yearly interest = ₹800 + ₹1,800 = ₹2,600 on ₹25,000, so average rate = 2,600x100/25,000 = 10.4%.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "A sum doubles itself in 5 years at compound interest. In how many years will it become 8 times itself at the same rate?",
+  "options": [
+   "17 years",
+   "14 years",
+   "15 years",
+   "16 years"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: 8 times means 3 doublings (2x2x2 = 8), taking 3x5 = 15 years.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "A sum doubles itself in 4 years at compound interest. In how many years will it become 16 times itself at the same rate?",
+  "options": [
+   "18 years",
+   "14 years",
+   "20 years",
+   "16 years"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: 16 times means 4 doublings (2x2x2x2 = 16), taking 4x4 = 16 years.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "What is the effective annual rate of interest corresponding to a nominal rate of 10% per annum compounded half-yearly?",
+  "options": [
+   "12.25%",
+   "11.25%",
+   "10.25%",
+   "9.25%"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Effective rate = [(1+10/200)^2 - 1]x100 = 10.25%.",
+  "topic": "Simple & Compound Interest"
+ },
+ {
+  "question": "What is the effective annual rate of interest corresponding to a nominal rate of 20% per annum compounded half-yearly?",
+  "options": [
+   "19%",
+   "21%",
+   "23%",
+   "25%"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: Effective rate = [(1+20/200)^2 - 1]x100 = 21%.",
+  "topic": "Simple & Compound Interest"
+ }
+],
+ "number": [
+ {
+  "question": "What is the least number that must be added to 247 to make it exactly divisible by 9?",
+  "options": [
+   "5",
+   "4",
+   "6",
+   "14"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Shortcut: 247 leaves remainder 4 on division by 9, so add 9 - 4 = 5.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the least number that must be added to 356 to make it exactly divisible by 8?",
+  "options": [
+   "5",
+   "4",
+   "12",
+   "6"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Shortcut: 356 leaves remainder 4 on division by 8, so add 8 - 4 = 4.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the least number that must be added to 489 to make it exactly divisible by 11?",
+  "options": [
+   "5",
+   "7",
+   "6",
+   "17"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Shortcut: 489 leaves remainder 5 on division by 11, so add 11 - 5 = 6.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the least number that must be added to 573 to make it exactly divisible by 7?",
+  "options": [
+   "6",
+   "2",
+   "8",
+   "1"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Shortcut: 573 leaves remainder 6 on division by 7, so add 7 - 6 = 1.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the least number that must be added to 698 to make it exactly divisible by 12?",
+  "options": [
+   "10",
+   "2",
+   "11",
+   "22"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Shortcut: 698 leaves remainder 2 on division by 12, so add 12 - 2 = 10.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the HCF of 36 and 48?",
+  "options": [
+   "6",
+   "12",
+   "18",
+   "24"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Shortcut: 36 = 2^2 × 3^2 and 48 = 2^4 × 3; taking the common prime factors with the smaller powers gives HCF = 12.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the HCF of 54 and 72?",
+  "options": [
+   "12",
+   "24",
+   "18",
+   "36"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Shortcut: 54 = 2 × 3^3 and 72 = 2^3 × 3^2; taking the common prime factors with the smaller powers gives HCF = 18.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the HCF of 45 and 75?",
+  "options": [
+   "9",
+   "21",
+   "30",
+   "15"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Shortcut: 45 = 3^2 × 5 and 75 = 3 × 5^2; taking the common prime factors with the smaller powers gives HCF = 15.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the HCF of 56 and 84?",
+  "options": [
+   "28",
+   "22",
+   "34",
+   "56"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Shortcut: 56 = 2^3 × 7 and 84 = 2^2 × 3 × 7; taking the common prime factors with the smaller powers gives HCF = 28.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the HCF of 66 and 99?",
+  "options": [
+   "27",
+   "33",
+   "39",
+   "66"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Shortcut: 66 = 2 × 3 × 11 and 99 = 3^2 × 11; taking the common prime factors with the smaller powers gives HCF = 33.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the unit digit of 7^23?",
+  "options": [
+   "4",
+   "6",
+   "3",
+   "0"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Shortcut: unit digits of powers of 7 cycle as 7, 9, 3, 1 (length 4); 23 gives position 3 in the cycle, so the unit digit is 3.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the unit digit of 3^47?",
+  "options": [
+   "8",
+   "0",
+   "4",
+   "7"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Shortcut: unit digits of powers of 3 cycle as 3, 9, 7, 1 (length 4); 47 gives position 3 in the cycle, so the unit digit is 7.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the unit digit of 9^31?",
+  "options": [
+   "9",
+   "0",
+   "2",
+   "6"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Shortcut: unit digits of powers of 9 cycle as 9, 1 (length 2); 31 gives position 1 in the cycle, so the unit digit is 9.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the unit digit of 8^26?",
+  "options": [
+   "5",
+   "4",
+   "7",
+   "1"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Shortcut: unit digits of powers of 8 cycle as 8, 4, 2, 6 (length 4); 26 gives position 2 in the cycle, so the unit digit is 4.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the unit digit of 6^58?",
+  "options": [
+   "7",
+   "9",
+   "6",
+   "3"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Shortcut: unit digits of powers of 6 cycle as 6 (length 1); 58 gives position 1 in the cycle, so the unit digit is 6.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the value of 3/8 + 5/12?",
+  "options": [
+   "2/5",
+   "17/24",
+   "19/12",
+   "19/24"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Shortcut: use the common denominator 24: 3/8 + 5/12 = 19/24.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the value of 5/6 - 3/8?",
+  "options": [
+   "11/24",
+   "1/7",
+   "3/8",
+   "11/12"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Shortcut: use the common denominator 24: 5/6 - 3/8 = 11/24.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the value of 7/12 + 5/18?",
+  "options": [
+   "2/5",
+   "31/36",
+   "29/36",
+   "31/18"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Shortcut: use the common denominator 36: 7/12 + 5/18 = 31/36.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the value of 9/10 - 4/15?",
+  "options": [
+   "1/5",
+   "17/30",
+   "19/30",
+   "19/15"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Shortcut: use the common denominator 30: 9/10 - 4/15 = 19/30.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the value of 11/15 + 2/9?",
+  "options": [
+   "13/24",
+   "41/45",
+   "86/45",
+   "43/45"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Shortcut: use the common denominator 45: 11/15 + 2/9 = 43/45.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "Simplify: 18 + 6 × 4 - 20 ÷ 5.",
+  "options": [
+   "38",
+   "30",
+   "44",
+   "50"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Shortcut: by BODMAS do multiplication and division first: 18 + 24 - 4 = 38.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "Simplify: 25 + 7 × 3 - 36 ÷ 6.",
+  "options": [
+   "32",
+   "40",
+   "46",
+   "52"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Shortcut: by BODMAS do multiplication and division first: 25 + 21 - 6 = 40.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "Simplify: 14 + 9 × 2 - 28 ÷ 7.",
+  "options": [
+   "20",
+   "34",
+   "28",
+   "40"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Shortcut: by BODMAS do multiplication and division first: 14 + 18 - 4 = 28.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "Simplify: 32 + 5 × 6 - 45 ÷ 9.",
+  "options": [
+   "49",
+   "63",
+   "69",
+   "57"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Shortcut: by BODMAS do multiplication and division first: 32 + 30 - 5 = 57.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "Simplify: 21 + 8 × 3 - 16 ÷ 4.",
+  "options": [
+   "41",
+   "33",
+   "47",
+   "53"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Shortcut: by BODMAS do multiplication and division first: 21 + 24 - 4 = 41.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the value of √144 + ∛27?",
+  "options": [
+   "13",
+   "15",
+   "17",
+   "19"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Shortcut: √144 = 12 and ∛27 = 3, so the sum is 12 + 3 = 15.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the value of √225 + ∛64?",
+  "options": [
+   "17",
+   "21",
+   "19",
+   "23"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Shortcut: √225 = 15 and ∛64 = 4, so the sum is 15 + 4 = 19.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the value of √196 + ∛125?",
+  "options": [
+   "17",
+   "21",
+   "23",
+   "19"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Shortcut: √196 = 14 and ∛125 = 5, so the sum is 14 + 5 = 19.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the value of √256 + ∛216?",
+  "options": [
+   "22",
+   "20",
+   "24",
+   "26"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Shortcut: √256 = 16 and ∛216 = 6, so the sum is 16 + 6 = 22.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the value of √324 + ∛343?",
+  "options": [
+   "23",
+   "25",
+   "27",
+   "29"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Shortcut: √324 = 18 and ∛343 = 7, so the sum is 18 + 7 = 25.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the remainder when 2^25 is divided by 7?",
+  "options": [
+   "3",
+   "4",
+   "2",
+   "6"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: remainders of powers of 2 on division by 7 cycle as 2, 4, 1 (length 3); exponent 25 gives position 1, so the remainder is 2.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the remainder when 3^20 is divided by 8?",
+  "options": [
+   "2",
+   "3",
+   "5",
+   "1"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: remainders of powers of 3 on division by 8 cycle as 3, 1 (length 2); exponent 20 gives position 2, so the remainder is 1.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the remainder when 5^17 is divided by 6?",
+  "options": [
+   "5",
+   "0",
+   "1",
+   "3"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: remainders of powers of 5 on division by 6 cycle as 5, 1 (length 2); exponent 17 gives position 1, so the remainder is 5.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the remainder when 7^22 is divided by 9?",
+  "options": [
+   "8",
+   "7",
+   "0",
+   "2"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: remainders of powers of 7 on division by 9 cycle as 7, 4, 1 (length 3); exponent 22 gives position 1, so the remainder is 7.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the remainder when 4^15 is divided by 7?",
+  "options": [
+   "2",
+   "3",
+   "1",
+   "5"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: remainders of powers of 4 on division by 7 cycle as 4, 2, 1 (length 3); exponent 15 gives position 3, so the remainder is 1.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the least number which, when divided by 12, 18, 24, leaves a remainder of 5 in each case?",
+  "options": [
+   "72",
+   "67",
+   "82",
+   "77"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: LCM of 12, 18, 24 is 72, so the least such number is 72 + 5 = 77.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the least number which, when divided by 15, 20, 25, leaves a remainder of 7 in each case?",
+  "options": [
+   "307",
+   "300",
+   "293",
+   "314"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: LCM of 15, 20, 25 is 300, so the least such number is 300 + 7 = 307.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the least number which, when divided by 16, 24, 36, leaves a remainder of 9 in each case?",
+  "options": [
+   "144",
+   "153",
+   "135",
+   "162"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: LCM of 16, 24, 36 is 144, so the least such number is 144 + 9 = 153.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the least number which, when divided by 18, 27, 36, leaves a remainder of 11 in each case?",
+  "options": [
+   "108",
+   "97",
+   "119",
+   "130"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: LCM of 18, 27, 36 is 108, so the least such number is 108 + 11 = 119.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the least number which, when divided by 20, 30, 45, leaves a remainder of 13 in each case?",
+  "options": [
+   "180",
+   "167",
+   "206",
+   "193"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: LCM of 20, 30, 45 is 180, so the least such number is 180 + 13 = 193.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "Which of the numbers 211, 221, 247, 289 is a prime number?",
+  "options": [
+   "211",
+   "221",
+   "247",
+   "289"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: test divisibility by primes up to the square root: 221 = 13 × 17; 247 = 13 × 19; 289 = 17^2, while 211 has no divisor other than 1 and itself.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "Which of the numbers 227, 253, 299, 323 is a prime number?",
+  "options": [
+   "253",
+   "227",
+   "299",
+   "323"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: test divisibility by primes up to the square root: 253 = 11 × 23; 299 = 13 × 23; 323 = 17 × 19, while 227 has no divisor other than 1 and itself.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "Which of the numbers 239, 259, 287, 341 is a prime number?",
+  "options": [
+   "259",
+   "287",
+   "239",
+   "341"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: test divisibility by primes up to the square root: 259 = 7 × 37; 287 = 7 × 41; 341 = 11 × 31, while 239 has no divisor other than 1 and itself.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "Which of the numbers 271, 301, 319, 361 is a prime number?",
+  "options": [
+   "301",
+   "319",
+   "361",
+   "271"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: test divisibility by primes up to the square root: 301 = 7 × 43; 319 = 11 × 29; 361 = 19^2, while 271 has no divisor other than 1 and itself.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "Which of the numbers 307, 377, 391, 403 is a prime number?",
+  "options": [
+   "307",
+   "377",
+   "391",
+   "403"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: test divisibility by primes up to the square root: 377 = 13 × 29; 391 = 17 × 23; 403 = 13 × 31, while 307 has no divisor other than 1 and itself.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "Which of the fractions 5/8, 7/12, 3/5, 11/18 is the largest?",
+  "options": [
+   "7/12",
+   "5/8",
+   "3/5",
+   "11/18"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: compare decimal values (or cross-multiply): 5/8 ≈ 0.625, 7/12 ≈ 0.583, 3/5 ≈ 0.600, 11/18 ≈ 0.611; the largest is 5/8.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "Which of the fractions 7/9, 5/7, 9/13, 11/15 is the largest?",
+  "options": [
+   "5/7",
+   "9/13",
+   "7/9",
+   "11/15"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: compare decimal values (or cross-multiply): 7/9 ≈ 0.778, 5/7 ≈ 0.714, 9/13 ≈ 0.692, 11/15 ≈ 0.733; the largest is 7/9.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "Which of the fractions 13/16, 7/9, 11/14, 17/21 is the largest?",
+  "options": [
+   "7/9",
+   "11/14",
+   "17/21",
+   "13/16"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: compare decimal values (or cross-multiply): 13/16 ≈ 0.812, 7/9 ≈ 0.778, 11/14 ≈ 0.786, 17/21 ≈ 0.810; the largest is 13/16.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "Which of the fractions 9/11, 13/17, 7/9, 15/19 is the largest?",
+  "options": [
+   "9/11",
+   "13/17",
+   "7/9",
+   "15/19"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: compare decimal values (or cross-multiply): 9/11 ≈ 0.818, 13/17 ≈ 0.765, 7/9 ≈ 0.778, 15/19 ≈ 0.789; the largest is 9/11.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "Which of the fractions 11/13, 17/21, 13/16, 19/23 is the largest?",
+  "options": [
+   "17/21",
+   "11/13",
+   "13/16",
+   "19/23"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: compare decimal values (or cross-multiply): 11/13 ≈ 0.846, 17/21 ≈ 0.810, 13/16 ≈ 0.812, 19/23 ≈ 0.826; the largest is 11/13.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "The recurring decimal 0.2727... (the digits 27 repeat forever) is equal to which fraction?",
+  "options": [
+   "27/100",
+   "1/4",
+   "3/11",
+   "2/7"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: a 2-digit repeat goes over 2 nines: 27/99 = 3/11.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "The recurring decimal 0.3636... (the digits 36 repeat forever) is equal to which fraction?",
+  "options": [
+   "9/25",
+   "1/3",
+   "4/9",
+   "4/11"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: a 2-digit repeat goes over 2 nines: 36/99 = 4/11.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "The recurring decimal 0.123123... (the digits 123 repeat forever) is equal to which fraction?",
+  "options": [
+   "41/333",
+   "123/1000",
+   "1/8",
+   "41/330"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: a 3-digit repeat goes over 3 nines: 123/999 = 41/333.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "The recurring decimal 0.4545... (the digits 45 repeat forever) is equal to which fraction?",
+  "options": [
+   "9/20",
+   "5/11",
+   "4/9",
+   "1/2"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: a 2-digit repeat goes over 2 nines: 45/99 = 5/11.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "The recurring decimal 0.216216... (the digits 216 repeat forever) is equal to which fraction?",
+  "options": [
+   "27/125",
+   "1/5",
+   "8/37",
+   "8/33"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: a 3-digit repeat goes over 3 nines: 216/999 = 8/37.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "The sum of 5 consecutive natural numbers is 145. What is the largest of these numbers?",
+  "options": [
+   "29",
+   "30",
+   "32",
+   "31"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: the middle number is the average, 145/5 = 29; stepping up by 1 for 2 terms gives the largest, 31.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "The sum of 5 consecutive odd numbers is 185. What is the largest of these numbers?",
+  "options": [
+   "41",
+   "37",
+   "39",
+   "43"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: the middle number is the average, 185/5 = 37; stepping up by 2 for 2 terms gives the largest, 41.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "The sum of 5 consecutive even numbers is 210. What is the largest of these numbers?",
+  "options": [
+   "42",
+   "46",
+   "44",
+   "48"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: the middle number is the average, 210/5 = 42; stepping up by 2 for 2 terms gives the largest, 46.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "The sum of 7 consecutive natural numbers is 196. What is the largest of these numbers?",
+  "options": [
+   "28",
+   "30",
+   "31",
+   "32"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: the middle number is the average, 196/7 = 28; stepping up by 1 for 3 terms gives the largest, 31.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "The sum of 7 consecutive odd numbers is 259. What is the largest of these numbers?",
+  "options": [
+   "37",
+   "41",
+   "45",
+   "43"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: the middle number is the average, 259/7 = 37; stepping up by 2 for 3 terms gives the largest, 43.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "The sum of the digits of a two-digit number is 10. When the digits are reversed, the new number is 36 more than the original number. What is the original number?",
+  "options": [
+   "37",
+   "73",
+   "28",
+   "46"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: reversal changes the number by 9 × (units - tens), so units - tens = 36/9 = 4; with digit sum 10 this gives tens = 3, units = 7, i.e. 37.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "The sum of the digits of a two-digit number is 12. When the digits are reversed, the new number is 36 more than the original number. What is the original number?",
+  "options": [
+   "84",
+   "48",
+   "39",
+   "57"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: reversal changes the number by 9 × (units - tens), so units - tens = 36/9 = 4; with digit sum 12 this gives tens = 4, units = 8, i.e. 48.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "The sum of the digits of a two-digit number is 11. When the digits are reversed, the new number is 63 more than the original number. What is the original number?",
+  "options": [
+   "92",
+   "20",
+   "29",
+   "38"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: reversal changes the number by 9 × (units - tens), so units - tens = 63/9 = 7; with digit sum 11 this gives tens = 2, units = 9, i.e. 29.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "The sum of the digits of a two-digit number is 13. When the digits are reversed, the new number is 27 more than the original number. What is the original number?",
+  "options": [
+   "85",
+   "49",
+   "67",
+   "58"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: reversal changes the number by 9 × (units - tens), so units - tens = 27/9 = 3; with digit sum 13 this gives tens = 5, units = 8, i.e. 58.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "The sum of the digits of a two-digit number is 15. When the digits are reversed, the new number is 27 more than the original number. What is the original number?",
+  "options": [
+   "69",
+   "96",
+   "60",
+   "78"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: reversal changes the number by 9 × (units - tens), so units - tens = 27/9 = 3; with digit sum 15 this gives tens = 6, units = 9, i.e. 69.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "If the number 8x35 is exactly divisible by 11, what is the value of the digit x?",
+  "options": [
+   "7",
+   "6",
+   "9",
+   "3"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: for divisibility by 11 the difference between the sums of digits in alternate places must be 0 or a multiple of 11; this holds only for x = 6, giving 8635.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "If the number 7x42 is exactly divisible by 11, what is the value of the digit x?",
+  "options": [
+   "0",
+   "2",
+   "9",
+   "6"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: for divisibility by 11 the difference between the sums of digits in alternate places must be 0 or a multiple of 11; this holds only for x = 9, giving 7942.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "If the number 9x18 is exactly divisible by 11, what is the value of the digit x?",
+  "options": [
+   "3",
+   "5",
+   "9",
+   "2"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: for divisibility by 11 the difference between the sums of digits in alternate places must be 0 or a multiple of 11; this holds only for x = 2, giving 9218.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "If the number 5x64 is exactly divisible by 11, what is the value of the digit x?",
+  "options": [
+   "7",
+   "8",
+   "0",
+   "4"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: for divisibility by 11 the difference between the sums of digits in alternate places must be 0 or a multiple of 11; this holds only for x = 7, giving 5764.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "If the number 73x5 is exactly divisible by 11, what is the value of the digit x?",
+  "options": [
+   "2",
+   "1",
+   "4",
+   "8"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Shortcut: for divisibility by 11 the difference between the sums of digits in alternate places must be 0 or a multiple of 11; this holds only for x = 1, giving 7315.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the remainder when 2^30 + 3^20 is divided by 7?",
+  "options": [
+   "4",
+   "5",
+   "3",
+   "0"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: reduce each power modulo 7 using cyclicity: 2^30 leaves 1 and 3^20 leaves 2, so the sum leaves (1 + 2) mod 7 = 3.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the remainder when 5^25 + 7^15 is divided by 8?",
+  "options": [
+   "5",
+   "6",
+   "0",
+   "4"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: reduce each power modulo 8 using cyclicity: 5^25 leaves 5 and 7^15 leaves 7, so the sum leaves (5 + 7) mod 8 = 4.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the remainder when 3^26 + 5^18 is divided by 7?",
+  "options": [
+   "3",
+   "4",
+   "5",
+   "0"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: reduce each power modulo 7 using cyclicity: 3^26 leaves 2 and 5^18 leaves 1, so the sum leaves (2 + 1) mod 7 = 3.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the remainder when 4^20 + 6^14 is divided by 9?",
+  "options": [
+   "8",
+   "7",
+   "0",
+   "2"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: reduce each power modulo 9 using cyclicity: 4^20 leaves 7 and 6^14 leaves 0, so the sum leaves (7 + 0) mod 9 = 7.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the remainder when 7^31 + 8^20 is divided by 9?",
+  "options": [
+   "0",
+   "1",
+   "8",
+   "3"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: reduce each power modulo 9 using cyclicity: 7^31 leaves 7 and 8^20 leaves 1, so the sum leaves (7 + 1) mod 9 = 8.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the largest number which divides 257, 405 and 481 leaving remainders 5, 9 and 13 respectively?",
+  "options": [
+   "18",
+   "30",
+   "42",
+   "36"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: subtract the remainders and take the HCF: HCF(252, 396, 468) = 36.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the largest number which divides 258, 374 and 491 leaving remainders 6, 10 and 15 respectively?",
+  "options": [
+   "28",
+   "14",
+   "22",
+   "34"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: subtract the remainders and take the HCF: HCF(252, 364, 476) = 28.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the largest number which divides 218, 476 and 692 leaving remainders 8, 14 and 20 respectively?",
+  "options": [
+   "21",
+   "42",
+   "36",
+   "48"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: subtract the remainders and take the HCF: HCF(210, 462, 672) = 42.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the largest number which divides 326, 557 and 878 leaving remainders 11, 17 and 23 respectively?",
+  "options": [
+   "22",
+   "39",
+   "45",
+   "51"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: subtract the remainders and take the HCF: HCF(315, 540, 855) = 45.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the largest number which divides 283, 613 and 781 leaving remainders 13, 19 and 25 respectively?",
+  "options": [
+   "27",
+   "48",
+   "60",
+   "54"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: subtract the remainders and take the HCF: HCF(270, 594, 756) = 54.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "How many even positive factors does 288 have?",
+  "options": [
+   "15",
+   "18",
+   "12",
+   "19"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: 288 = 2^5 × 3^2, so it has 18 factors in all, of which 3 are odd; even factors = 18 - 3 = 15.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "How many even positive factors does 504 have?",
+  "options": [
+   "24",
+   "18",
+   "15",
+   "22"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: 504 = 2^3 × 3^2 × 7, so it has 24 factors in all, of which 6 are odd; even factors = 24 - 6 = 18.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "How many even positive factors does 840 have?",
+  "options": [
+   "32",
+   "21",
+   "24",
+   "28"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: 840 = 2^3 × 3 × 5 × 7, so it has 32 factors in all, of which 8 are odd; even factors = 32 - 8 = 24.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "How many even positive factors does 1152 have?",
+  "options": [
+   "24",
+   "18",
+   "25",
+   "21"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: 1152 = 2^7 × 3^2, so it has 24 factors in all, of which 3 are odd; even factors = 24 - 3 = 21.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "How many even positive factors does 1680 have?",
+  "options": [
+   "32",
+   "40",
+   "29",
+   "36"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: 1680 = 2^4 × 3 × 5 × 7, so it has 40 factors in all, of which 8 are odd; even factors = 40 - 8 = 32.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "Simplify: 1 + 1/[2 + 1/(3 + 1/4)].",
+  "options": [
+   "30/43",
+   "43/30",
+   "19/15",
+   "8/5"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: work from the innermost bracket outwards: 3 + 1/4 = 13/4, then 2 + 4/13 = 30/13, so the value is 1 + 13/30 = 43/30.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "Simplify: 2 + 1/[1 + 1/(4 + 1/3)].",
+  "options": [
+   "16/45",
+   "127/48",
+   "45/16",
+   "143/48"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: work from the innermost bracket outwards: 4 + 1/3 = 13/3, then 1 + 3/13 = 16/13, so the value is 2 + 13/16 = 45/16.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "Simplify: 1 + 1/[3 + 1/(2 + 1/5)].",
+  "options": [
+   "38/49",
+   "64/57",
+   "83/57",
+   "49/38"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: work from the innermost bracket outwards: 2 + 1/5 = 11/5, then 3 + 5/11 = 38/11, so the value is 1 + 11/38 = 49/38.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "Simplify: 3 + 1/[2 + 1/(1 + 1/4)].",
+  "options": [
+   "47/14",
+   "14/47",
+   "67/21",
+   "74/21"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: work from the innermost bracket outwards: 1 + 1/4 = 5/4, then 2 + 4/5 = 14/5, so the value is 3 + 5/14 = 47/14.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "Simplify: 2 + 1/[3 + 1/(1 + 1/6)].",
+  "options": [
+   "27/61",
+   "61/27",
+   "113/54",
+   "131/54"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: work from the innermost bracket outwards: 1 + 1/6 = 7/6, then 3 + 6/7 = 27/7, so the value is 2 + 7/27 = 61/27.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the smallest natural number by which 72 must be multiplied so that the product is a perfect cube?",
+  "options": [
+   "2",
+   "6",
+   "3",
+   "9"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: 72 = 2^3 × 3^2; raise every exponent to the next multiple of 3, which needs a multiplier of 3.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the smallest natural number by which 180 must be multiplied so that the product is a perfect cube?",
+  "options": [
+   "30",
+   "50",
+   "75",
+   "150"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: 180 = 2^2 × 3^2 × 5; raise every exponent to the next multiple of 3, which needs a multiplier of 150.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the smallest natural number by which 392 must be multiplied so that the product is a perfect cube?",
+  "options": [
+   "7",
+   "2",
+   "14",
+   "49"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: 392 = 2^3 × 7^2; raise every exponent to the next multiple of 3, which needs a multiplier of 7.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the smallest natural number by which 675 must be multiplied so that the product is a perfect cube?",
+  "options": [
+   "3",
+   "5",
+   "15",
+   "25"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: 675 = 3^3 × 5^2; raise every exponent to the next multiple of 3, which needs a multiplier of 5.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the smallest natural number by which 1029 must be multiplied so that the product is a perfect cube?",
+  "options": [
+   "3",
+   "27",
+   "9",
+   "81"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: 1029 = 3 × 7^3; raise every exponent to the next multiple of 3, which needs a multiplier of 9.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the unit digit of 7^45 + 8^32?",
+  "options": [
+   "4",
+   "6",
+   "0",
+   "3"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: by cyclicity 7^45 ends in 7 and 8^32 ends in 6, so the sum ends in (7 + 6) mod 10 = 3.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the unit digit of 3^57 + 9^24?",
+  "options": [
+   "4",
+   "5",
+   "7",
+   "1"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: by cyclicity 3^57 ends in 3 and 9^24 ends in 1, so the sum ends in (3 + 1) mod 10 = 4.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the unit digit of 6^38 + 7^29?",
+  "options": [
+   "4",
+   "3",
+   "6",
+   "0"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: by cyclicity 6^38 ends in 6 and 7^29 ends in 7, so the sum ends in (6 + 7) mod 10 = 3.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the unit digit of 8^41 + 9^35?",
+  "options": [
+   "8",
+   "0",
+   "7",
+   "4"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: by cyclicity 8^41 ends in 8 and 9^35 ends in 9, so the sum ends in (8 + 9) mod 10 = 7.",
+  "topic": "Number System, Fractions & Decimals"
+ },
+ {
+  "question": "What is the unit digit of 4^33 + 7^46?",
+  "options": [
+   "4",
+   "6",
+   "0",
+   "3"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Shortcut: by cyclicity 4^33 ends in 4 and 7^46 ends in 9, so the sum ends in (4 + 9) mod 10 = 3.",
+  "topic": "Number System, Fractions & Decimals"
  }
 ]
 };
