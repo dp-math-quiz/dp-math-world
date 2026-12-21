@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://dpmathworld.in/images/dp-logo.svg" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:image" content="https://dpmathworld.in/images/dp-logo.svg" />
-  <link rel="stylesheet" href="style.css?v=20261221-sscenglish5" />
+  <link rel="stylesheet" href="style.css?v=20261221-aboutcontact" />
   <style>
     :root {
       --india-saffron: #FF9933;
@@ -1155,6 +1155,11 @@
     .lp-faq details { border-top:1px solid #e2e8f0; padding:.7rem 0; }
     .lp-faq summary { cursor:pointer; font-weight:800; color:#0a194e; font-size:.95rem; }
     .lp-faq p { color:#475569; font-size:.9rem; line-height:1.55; margin:.45rem 0 0; }
+    /* About & Contact (2026-12-21): equal tiles + contact buttons */
+    .about-btn-row { display:flex; flex-wrap:wrap; gap:.55rem; margin:.2rem 0 1rem; }
+    .about-btn-row .lp-btn { flex:1 1 150px; text-align:center; justify-content:center; }
+    .about-links { text-align:center; font-size:.88rem; font-weight:700; margin:.4rem 0 0; }
+    .about-links a { color:#0a194e; }
     /* Free test player */
     .lp-test-head { display:flex; justify-content:space-between; align-items:center; gap:.6rem; flex-wrap:wrap; }
     .lp-progress { height:8px; background:#e2e8f0; border-radius:99px; overflow:hidden; margin:.7rem 0 1rem; }
@@ -1391,7 +1396,7 @@
     if(b&&(b.classList.contains('focus-mode')||b.classList.contains('quiz-clean-mode')))return false;
     return true;
   };</script>
-  <link rel="stylesheet" href="polish.css?v=20261221-sscenglish5" />
+  <link rel="stylesheet" href="polish.css?v=20261221-aboutcontact" />
 
   <style>
     /* Sanjivani Ramanujan Quiz — premium board stage (Maths Day house competition, temporary) */
@@ -1559,7 +1564,7 @@
   <!-- Navigation Header -->
   <header class="portal-header">
     <div class="brand-wrapper" style="cursor: pointer;" onclick="lpShowView('home')">
-      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261221-sscenglish5" alt="DP MATH WORLD logo" width="46" height="46" /></div>
+      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261221-aboutcontact" alt="DP MATH WORLD logo" width="46" height="46" /></div>
       <div class="portal-brand">
         <h1 id="headerPortalName">DP_MATH_QUIZ</h1>
         <p id="headerTagline">Maths Made Easy</p>
@@ -1632,7 +1637,7 @@
 
     <section class="lp-section lp-card sb-card" id="foundationMaths">
       <div class="sb-wrap">
-        <img class="sb-img" src="images/strong-base-maths.svg?v=20261221-sscenglish5" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
+        <img class="sb-img" src="images/strong-base-maths.svg?v=20261221-aboutcontact" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
         <div class="sb-copy">
           <span class="sb-badge">LKG – CLASS 8</span>
           <h3 class="sb-title">STRONG BASE <span>MATHS</span></h3>
@@ -1748,9 +1753,36 @@
     </section>
     </div><!-- /freeTestView -->
 
-    <!-- ===== Legal views: Terms / Privacy / Refund (2026-12-20) ===== -->
+    <!-- ===== Legal views: About & Contact / Terms / Privacy / Refund ===== -->
     <div id="legalView" style="display:none;">
       <div class="lp-back-row"><button type="button" class="lp-back-btn" onclick="lpShowView('home')">← Back to Home</button></div>
+      <section class="lp-section lp-card" id="legalAbout" style="display:none;">
+        <h3 class="lp-h">About &amp; Contact — DP MATH WORLD</h3>
+        <p class="lp-note"><strong>Maths Made Easy.</strong> DP MATH WORLD (dpmathworld.in) is an online maths practice platform for <strong>Classes 5–10</strong>, <strong>Strong Base Maths (LKG–Class 8)</strong> and competitive exam aspirants (<strong>SSC, RRB, CTET</strong> and more). Chapter-wise practice with <strong>Easy / Moderate / Difficult</strong> levels, instant scores and explanations for every question.</p>
+        <div class="lp-grid">
+          <div class="lp-tile">
+            <h4>Who runs DP MATH WORLD</h4>
+            <p><strong>Dibin P</strong>, Mathematics Teacher (TGT Mathematics).<br>Malappuram, Kerala, India.</p>
+          </div>
+          <div class="lp-tile">
+            <h4>Free &amp; Premium</h4>
+            <p><strong>Free:</strong> first 2 chapters/topics of your class/exam, 1 quiz of 10 questions per day.<br><strong>Premium:</strong> ₹99/month per pack — all chapters/topics, unlimited 20-question quizzes. Strong Base Maths Premium Bundle: ₹299/year.</p>
+          </div>
+          <div class="lp-tile">
+            <h4>Contact us</h4>
+            <p>Email: <a href="mailto:dibinstars@gmail.com">dibinstars@gmail.com</a><br>WhatsApp: <a target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20want%20details%20about%20DP%20MATH%20WORLD%20packs.">Message us on WhatsApp</a><br>Instagram: <a target="_blank" rel="noopener" href="https://www.instagram.com/dp_math_world">@dp_math_world</a><br>YouTube: <a target="_blank" rel="noopener" href="https://www.youtube.com/@dpworldofficial">@dpworldofficial</a></p>
+          </div>
+          <div class="lp-tile">
+            <h4>Grievance contact</h4>
+            <p><strong>Dibin P</strong> · <a href="mailto:dibinstars@gmail.com">dibinstars@gmail.com</a><br>Complaints are acknowledged within <strong>48 hours</strong> and resolved within <strong>one month</strong>.</p>
+          </div>
+        </div>
+        <div class="about-btn-row" style="margin-top:1rem;">
+          <a class="lp-btn lp-btn-wa" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20want%20details%20about%20DP%20MATH%20WORLD%20packs.">💬 WhatsApp Enquiry</a>
+          <a class="lp-btn lp-btn-primary" href="mailto:dibinstars@gmail.com">✉️ Email Us</a>
+        </div>
+        <p class="about-links"><a href="#pricing">Pricing</a> · <a href="#terms">Terms</a> · <a href="#privacy">Privacy</a> · <a href="#refund">Refund</a></p>
+      </section>
       <section class="lp-section lp-card" id="legalTerms" style="display:none;">
         <h3 class="lp-h">Terms of Use — DP MATH WORLD</h3>
         <p class="lp-note">Last updated: 21 December 2026. DP MATH WORLD (dpmathworld.in) is a maths practice platform run by Dibin P, Mathematics Teacher. By creating an account or buying a pack you agree to these terms.</p>
@@ -2618,7 +2650,7 @@
     <div class="footer-layout">
       
       <div class="teacher-profile-dock">
-        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261221-sscenglish5" alt="DP MATH WORLD logo" width="64" height="46" /></div>
+        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261221-aboutcontact" alt="DP MATH WORLD logo" width="64" height="46" /></div>
         <div class="dock-info">
           <div class="dock-name" id="dockTeacherName"></div>
           <div class="dock-subline">
@@ -2653,7 +2685,7 @@
         <strong style="color: var(--india-navy); display: block; font-size: 0.85rem;">DP_MATH_QUIZ</strong>
         <span>Maths Made Easy</span>
         <span style="display:block; margin-top:0.35rem; font-size:0.78rem;">
-          <a href="#terms">Terms</a> · <a href="#privacy">Privacy</a> · <a href="#refund">Refund</a>
+          <a href="#about">About &amp; Contact</a> · <a href="#terms">Terms</a> · <a href="#privacy">Privacy</a> · <a href="#refund">Refund</a>
         </span>
       </div>
 
@@ -2661,13 +2693,13 @@
   </footer>
 
   <!-- Existing Configuration & Question Banks -->
-  <script src="config.js?v=20261221-sscenglish5"></script>
-  <script src="questions.js?v=20261221-sscenglish5"></script>
-  <script src="class5-questions.js?v=20261221-sscenglish5"></script>
-  <script src="class6-questions.js?v=20261221-sscenglish5"></script>
-  <script src="ssc-questions.js?v=20261221-sscenglish5"></script>
-  <script src="ssc-reasoning-questions.js?v=20261221-sscenglish5"></script>
-  <script src="ssc-english-questions.js?v=20261221-sscenglish5"></script>
+  <script src="config.js?v=20261221-aboutcontact"></script>
+  <script src="questions.js?v=20261221-aboutcontact"></script>
+  <script src="class5-questions.js?v=20261221-aboutcontact"></script>
+  <script src="class6-questions.js?v=20261221-aboutcontact"></script>
+  <script src="ssc-questions.js?v=20261221-aboutcontact"></script>
+  <script src="ssc-reasoning-questions.js?v=20261221-aboutcontact"></script>
+  <script src="ssc-english-questions.js?v=20261221-aboutcontact"></script>
 
   <!-- Firebase SDK Module (Firestore + Google Auth + Unique Mobile Lock) -->
   <script type="module">
@@ -7488,7 +7520,7 @@ if (typeof module !== "undefined" && module.exports) {
       return "https://wa.me/" + LP_WA_NUMBER + "?text=" + encodeURIComponent(message);
     }
     // --- View router: landing / portal / free-test as separate page-like views ---
-    var LP_VIEWS = ["home", "free-test", "ssc", "rrb", "ctet", "foundation", "school-login", "member-login", "portal", "gk", "admin", "profile", "terms", "privacy", "refund", "ramanujan-quiz"];
+    var LP_VIEWS = ["home", "free-test", "ssc", "rrb", "ctet", "foundation", "school-login", "member-login", "portal", "gk", "admin", "profile", "about", "terms", "privacy", "refund", "ramanujan-quiz"];
     var LP_LANDING_ANCHORS = ["landingTop", "foundationMaths", "schoolMaths", "competitiveExams", "pricing", "exam-rrb", "exam-banking", "exam-upsc", "exam-kerala-psc"];
     function lpApplyView(view) {
       var landing = document.getElementById("landingView");
@@ -7507,14 +7539,14 @@ if (typeof module !== "undefined" && module.exports) {
       var isRrb = view === "rrb";
       var isFoundation = view === "foundation";
       var isPortal = ["school-login", "member-login", "portal", "gk", "admin", "profile"].indexOf(view) !== -1;
-      var isLegal = ["terms", "privacy", "refund"].indexOf(view) !== -1;
+      var isLegal = ["about", "terms", "privacy", "refund"].indexOf(view) !== -1;
       var isRamanujan = view === "ramanujan-quiz";
       landing.style.display = (!isFree && !isSsc && !isRrb && !isCtet && !isFoundation && !isPortal && !isLegal && !isRamanujan) ? "block" : "none";
       if (ramanujan) ramanujan.style.display = isRamanujan ? "block" : "none";
       if (!isRamanujan && typeof rqStopTimer === "function") rqStopTimer();
       if (legal) {
         legal.style.display = isLegal ? "block" : "none";
-        ["terms", "privacy", "refund"].forEach(function (k) {
+        ["about", "terms", "privacy", "refund"].forEach(function (k) {
           var el = document.getElementById("legal" + k.charAt(0).toUpperCase() + k.slice(1));
           if (el) el.style.display = view === k ? "block" : "none";
         });
@@ -8840,7 +8872,7 @@ if (typeof module !== "undefined" && module.exports) {
     }
     rqRenderStart();
   </script>
-  <script src="polish.js?v=20261221-sscenglish5" defer></script>
-  <script src="pwa-register.js?v=20261221-sscenglish5" defer></script>
+  <script src="polish.js?v=20261221-aboutcontact" defer></script>
+  <script src="pwa-register.js?v=20261221-aboutcontact" defer></script>
 </body>
 </html>
