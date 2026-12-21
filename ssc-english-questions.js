@@ -3,10 +3,9 @@
  * Batch 2 (2026-12-21): One Word Substitution, Idioms and Phrases — 100 each.
  * Batch 3 (2026-12-21): Spelling, Error Spotting — 100 each.
  * Batch 4 (2026-12-21): Sentence Improvement, Fill in the Blanks — 100 each.
- * Plan: 10 topics x 100 = 1000 (Synonyms, Antonyms, One Word Substitution,
- * Idioms and Phrases, Spelling, Error Spotting, Sentence Improvement,
- * Fill in the Blanks, Active-Passive and Direct-Indirect, Para Jumbles
- * and Cloze). Each topic 30 Easy + 40 Moderate + 30 Difficult.
+ * Batch 5 (2026-12-21): Active-Passive and Direct-Indirect, Para Jumbles
+ * and Cloze — 100 each. English complete: 10 topics x 100 = 1000.
+ * Each topic 30 Easy + 40 Moderate + 30 Difficult.
  * Original questions with explanations; exactly one correct option each.
  * Gated by SSC Premium (same pack as Quant and Reasoning); free tier
  * covers only the first 2 SSC Quant topics.
@@ -9626,6 +9625,2410 @@ const SSC_ENGLISH_TOPICS = {
    "correct": 3,
    "difficulty": "moderate",
    "explanation": "Reducing taxes helps businesses, so the policy will 'benefit' them."
+  }
+ ],
+ "voice": [
+  {
+   "question": "Change to indirect speech: They said, \"We are going home.\"",
+   "options": [
+    "They said that they were going home.",
+    "They said that they are going home.",
+    "They said that they was going home.",
+    "They said that we are going home."
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Present continuous backshifts to past continuous. Correct: They said that they were going home."
+  },
+  {
+   "question": "Change to indirect speech: He asked me, \"Did you finish the work yesterday?\"",
+   "options": [
+    "He asked me that I had finished the work yesterday.",
+    "He asked me if I had finished the work the previous day.",
+    "He asked me if I did finish the work yesterday.",
+    "He asked me if you had finished the work the previous day."
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Past simple questions use if + past perfect; yesterday changes. Correct: He asked me if I had finished the work the previous day."
+  },
+  {
+   "question": "Change to passive voice: Will you post this letter?",
+   "options": [
+    "Would this letter be posted by you yesterday?",
+    "Will this letter posted by you?",
+    "Will this letter be posted by you?",
+    "Will this letter be post by you?"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Future question passive: will + subject + be + participle. Correct: Will this letter be posted by you?"
+  },
+  {
+   "question": "Change to direct speech: The teacher ordered the students to be quiet.",
+   "options": [
+    "The teacher said to the students, \"You were quiet.\"",
+    "The teacher ordered the students, \"Be quiet.\"",
+    "The teacher said to the students, \"To be quiet.\"",
+    "The teacher said to the students, \"Be quiet.\""
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Ordered + infinitive returns to a direct imperative. Correct: The teacher said to the students, \"Be quiet.\""
+  },
+  {
+   "question": "Change to passive voice: Someone has stolen my bag.",
+   "options": [
+    "My bag has been stolen.",
+    "My bag have been stolen.",
+    "My bag is been stolen by someone.",
+    "My bag has stolen by someone."
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Indefinite someone is dropped; use has been + past participle. Correct: My bag has been stolen."
+  },
+  {
+   "question": "Change to indirect speech: He said, \"Honesty is the best policy.\"",
+   "options": [
+    "He told that honesty is the best policy.",
+    "He said that honesty is the best policy.",
+    "He said that honesty was the best policy.",
+    "He said that honesty is best policy yesterday."
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Proverbs and universal truths do not backshift. Correct: He said that honesty is the best policy."
+  },
+  {
+   "question": "Change to indirect speech: He said to her, \"Please sit down.\"",
+   "options": [
+    "He requested her sit down please.",
+    "He said her to please sit down.",
+    "He requested her to sit down.",
+    "He requested her that sit down."
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Please requests use requested + object + to-infinitive. Correct: He requested her to sit down."
+  },
+  {
+   "question": "Change to indirect speech: He asked me, \"Can you lend me your pen?\"",
+   "options": [
+    "He asked me if I can lend me your pen.",
+    "He asked me that I could lend him my pen.",
+    "He asked me if you could lend him your pen.",
+    "He asked me if I could lend him my pen."
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Can becomes could; pronouns shift to the reporter's view. Correct: He asked me if I could lend him my pen."
+  },
+  {
+   "question": "Change to passive voice: Did they win the match?",
+   "options": [
+    "Was the match won by them?",
+    "Did the match won by them?",
+    "Was the match win by them?",
+    "Is the match won by them?"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Past simple question passive begins with was/were. Correct: Was the match won by them?"
+  },
+  {
+   "question": "Change to passive voice: He might win the prize.",
+   "options": [
+    "The prize might be win by him.",
+    "The prize might be won by him.",
+    "The prize might won by him.",
+    "The prize may be won by him yesterday might."
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Modal might takes be + past participle. Correct: The prize might be won by him."
+  },
+  {
+   "question": "Change to indirect speech: He said, \"I saw her here yesterday.\"",
+   "options": [
+    "He said that he saw her here yesterday.",
+    "He said that he had seen her here the previous day.",
+    "He said that he had seen her there the previous day.",
+    "He said that I had seen her there yesterday."
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Here becomes there; yesterday becomes the previous day. Correct: He said that he had seen her there the previous day."
+  },
+  {
+   "question": "Change to indirect speech: The boy said to the teacher, \"Let me go home.\"",
+   "options": [
+    "The boy requested the teacher to let me went home.",
+    "The boy requested the teacher that let me go home.",
+    "The boy said the teacher to let me go home.",
+    "The boy requested the teacher to let him go home."
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Let me requests use requested + object + to let him. Correct: The boy requested the teacher to let him go home."
+  },
+  {
+   "question": "Change to active voice: The work must be done by you today.",
+   "options": [
+    "You must do the work today.",
+    "You must done the work today.",
+    "You are must do the work today.",
+    "You must be do the work today."
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Modal passive must be done becomes must do in active. Correct: You must do the work today."
+  },
+  {
+   "question": "Change to passive voice: You should respect your elders.",
+   "options": [
+    "Your elders should be respect by you.",
+    "Your elders should be respected by you.",
+    "Your elders are should respected by you.",
+    "Your elders should respected by you."
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Modal should takes be + past participle in passive. Correct: Your elders should be respected by you."
+  },
+  {
+   "question": "Change to passive voice: They will build a bridge.",
+   "options": [
+    "A bridge will built by them.",
+    "A bridge will be build by them.",
+    "A bridge will be built by them.",
+    "A bridge is built by them."
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Future simple passive uses will be + past participle. Correct: A bridge will be built by them."
+  },
+  {
+   "question": "Change to indirect speech: She asked me, \"Have you seen this film?\"",
+   "options": [
+    "She asked me if I have seen this film.",
+    "She asked me if you had seen that film.",
+    "She asked me that I had seen that film.",
+    "She asked me if I had seen that film."
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Present perfect questions use if + past perfect; this becomes that. Correct: She asked me if I had seen that film."
+  },
+  {
+   "question": "Change to passive voice: She wrote a letter.",
+   "options": [
+    "A letter was written by her.",
+    "A letter was wrote by her.",
+    "A letter is written by her.",
+    "A letter has written by her."
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Past simple passive uses was/were + past participle. Correct: A letter was written by her."
+  },
+  {
+   "question": "Change to direct speech: She told me that she was tired.",
+   "options": [
+    "She told me, \"I am tired.\"",
+    "She said to me, \"I am tired.\"",
+    "She said to me, \"I was tired.\"",
+    "She said to me, \"She was tired.\""
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Reverse backshift and pronoun changes for direct speech. Correct: She said to me, \"I am tired.\""
+  },
+  {
+   "question": "Change to passive voice: Make him the captain.",
+   "options": [
+    "Let the captain be made him.",
+    "Let him made the captain.",
+    "Let him be made the captain.",
+    "Let him be make the captain."
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Imperative with object complement uses let + object + be made + complement. Correct: Let him be made the captain."
+  },
+  {
+   "question": "Change to indirect speech: She said to him, \"Please help me with this box.\"",
+   "options": [
+    "She said him please to help her with that box.",
+    "She requested him to help me with this box.",
+    "She requested him that help her with that box.",
+    "She requested him to help her with that box."
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Requests use requested; me becomes her and this becomes that. Correct: She requested him to help her with that box."
+  },
+  {
+   "question": "Change to passive voice: The students read the books in the library.",
+   "options": [
+    "The books are read by the students in the library.",
+    "The books were read by the students in the library.",
+    "The books is read by the students in the library.",
+    "The books are reading by the students in the library."
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Plural subject takes are + past participle in present simple passive. Correct: The books are read by the students in the library."
+  },
+  {
+   "question": "Change to passive voice: Who wrote this poem?",
+   "options": [
+    "By who was this poem wrote?",
+    "By whom was this poem written?",
+    "By whom is this poem written yesterday?",
+    "Who was this poem written?"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Who as subject becomes by whom in passive questions. Correct: By whom was this poem written?"
+  },
+  {
+   "question": "Change to indirect speech: She asked me, \"Will you come here tomorrow?\"",
+   "options": [
+    "She asked me if I would come here the next day.",
+    "She asked me if I will come here tomorrow.",
+    "She asked me if I would go there the next day.",
+    "She asked me that I would go there the next day."
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Come here becomes go there; will and tomorrow also change. Correct: She asked me if I would go there the next day."
+  },
+  {
+   "question": "Change to indirect speech: He said, \"I have finished my work.\"",
+   "options": [
+    "He said that I had finished my work.",
+    "He said that he had finish his work.",
+    "He said that he has finished his work.",
+    "He said that he had finished his work."
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Present perfect backshifts to past perfect. Correct: He said that he had finished his work."
+  },
+  {
+   "question": "Change to passive voice: Please help the poor man.",
+   "options": [
+    "You are requested to help the poor man.",
+    "You are request to help the poor man.",
+    "The poor man is helped please by you.",
+    "Let the poor man please helped."
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Please requests use you are requested to + base verb. Correct: You are requested to help the poor man."
+  },
+  {
+   "question": "Change to passive voice: Do not touch the painting.",
+   "options": [
+    "Let the painting not touched.",
+    "Let the painting not be touched.",
+    "The painting does not touch.",
+    "Let not the painting be touch."
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Negative imperative let-passive: let + object + not be + past participle. Correct: Let the painting not be touched."
+  },
+  {
+   "question": "Change to passive voice: Have you finished your homework?",
+   "options": [
+    "Has your homework finished by you?",
+    "Is your homework been finished by you?",
+    "Has your homework been finished by you?",
+    "Have your homework been finished by you?"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Present perfect question passive uses has/have + subject + been + participle. Correct: Has your homework been finished by you?"
+  },
+  {
+   "question": "Change to passive voice: The manager ordered the staff to complete the work.",
+   "options": [
+    "The staff were order by the manager to complete the work.",
+    "The work were ordered by the manager to complete the staff.",
+    "The staff were ordered by the manager complete the work.",
+    "The staff were ordered by the manager to complete the work."
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Object + to-infinitive keeps the infinitive after the passive verb. Correct: The staff were ordered by the manager to complete the work."
+  },
+  {
+   "question": "Change to active voice: Let the work be started at once.",
+   "options": [
+    "Start the work at once.",
+    "Let start the work at once by you.",
+    "You are started the work at once.",
+    "Started the work at once."
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Let-passive imperatives return to the base verb in active voice. Correct: Start the work at once."
+  },
+  {
+   "question": "Change to indirect speech: She said to me, \"May God bless you!\"",
+   "options": [
+    "She prayed that God may bless you.",
+    "She prayed that God might bless me.",
+    "She said that may God bless me.",
+    "She prayed me that God might bless you."
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Prayers use prayed that + might; you becomes me. Correct: She prayed that God might bless me."
+  },
+  {
+   "question": "Change to passive voice: We have finished the work.",
+   "options": [
+    "The work is been finished by us.",
+    "The work have been finished by us.",
+    "The work has been finished by us.",
+    "The work has finished by us."
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Present perfect passive uses has been + past participle. Correct: The work has been finished by us."
+  },
+  {
+   "question": "Change to passive voice: The chef cooks the meal.",
+   "options": [
+    "The meal was cooked by the chef.",
+    "The meal cooks by the chef.",
+    "The meal is cook by the chef.",
+    "The meal is cooked by the chef."
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Present simple passive uses is/are + past participle. Correct: The meal is cooked by the chef."
+  },
+  {
+   "question": "Change to indirect speech: She said to Ravi, \"Your brother helped me.\"",
+   "options": [
+    "She told Ravi that his brother had helped her.",
+    "She told Ravi that his brother helped her yesterday had.",
+    "She said Ravi that his brother had helped her.",
+    "She told Ravi that your brother helped me."
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Your becomes his; me becomes her; past backshifts to past perfect. Correct: She told Ravi that his brother had helped her."
+  },
+  {
+   "question": "Change to passive voice: People believe that he is honest.",
+   "options": [
+    "He is believe to be honest.",
+    "He is believed to be honest.",
+    "He was believed to be honest by people yesterday is.",
+    "He is believed that honest."
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Believe that-clauses become subject + is believed + to-infinitive. Correct: He is believed to be honest."
+  },
+  {
+   "question": "Change to direct speech: He said that he would come the next day.",
+   "options": [
+    "He said, \"He will come the next day.\"",
+    "He said, \"I will come the next day.\"",
+    "He said, \"I will come tomorrow.\"",
+    "He said, \"I would come tomorrow.\""
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Would returns to will; the next day returns to tomorrow. Correct: He said, \"I will come tomorrow.\""
+  },
+  {
+   "question": "Change to indirect speech: He asked me, \"Why are you late?\"",
+   "options": [
+    "He asked me why was I late.",
+    "He asked me why I am late.",
+    "He asked me that why I was late.",
+    "He asked me why I was late."
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Wh-questions use statement order after the wh-word. Correct: He asked me why I was late."
+  },
+  {
+   "question": "Change to indirect speech: She said, \"I had already eaten.\"",
+   "options": [
+    "She said that she had already eaten.",
+    "She said that she has already eaten.",
+    "She said that I had already eaten.",
+    "She said that she had already ate."
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Past perfect stays unchanged in indirect speech. Correct: She said that she had already eaten."
+  },
+  {
+   "question": "Change to passive voice: She will have submitted the report by Friday.",
+   "options": [
+    "The report will be submit by her by Friday.",
+    "The report will have been submitted by her by Friday.",
+    "The report will have submitted by her by Friday.",
+    "The report has been submitted by her by Friday will."
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Future perfect passive uses will have been + past participle. Correct: The report will have been submitted by her by Friday."
+  },
+  {
+   "question": "Change to passive voice: They have cleaned the rooms.",
+   "options": [
+    "The rooms have cleaned by them.",
+    "The rooms has been cleaned by them.",
+    "The rooms have been cleaned by them.",
+    "The rooms are been cleaned by them."
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Plural subject takes have been + past participle. Correct: The rooms have been cleaned by them."
+  },
+  {
+   "question": "Change to passive voice: We must listen to his advice.",
+   "options": [
+    "His advice must listened to by us.",
+    "His advice must be listened by us.",
+    "His advice must be listen to by us.",
+    "His advice must be listened to by us."
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Keep to after listened in the passive of listen to. Correct: His advice must be listened to by us."
+  },
+  {
+   "question": "Change to indirect speech: He said, \"How clever she is!\"",
+   "options": [
+    "He exclaimed that she was very clever.",
+    "He exclaimed that she is very clever.",
+    "He exclaimed that how clever she was.",
+    "He said how clever she was that."
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "How + adjective exclamations become exclaimed that + very. Correct: He exclaimed that she was very clever."
+  },
+  {
+   "question": "Change to indirect speech: The officer said to the soldiers, \"March forward.\"",
+   "options": [
+    "The officer ordered the soldiers march forward.",
+    "The officer ordered the soldiers to march forward.",
+    "The officer said the soldiers to march forward.",
+    "The officer ordered the soldiers that march forward."
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Commands use ordered + object + to-infinitive. Correct: The officer ordered the soldiers to march forward."
+  },
+  {
+   "question": "Change to passive voice: Does she play the piano?",
+   "options": [
+    "Does the piano played by her?",
+    "Was the piano played by her?",
+    "Is the piano played by her?",
+    "Is the piano play by her?"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Present simple question passive begins with is/are + subject + past participle. Correct: Is the piano played by her?"
+  },
+  {
+   "question": "Change to indirect speech: She said, \"I can swim.\"",
+   "options": [
+    "She said that she could swam.",
+    "She told that she could swim.",
+    "She said that she can swim.",
+    "She said that she could swim."
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Can backshifts to could. Correct: She said that she could swim."
+  },
+  {
+   "question": "Change to indirect speech: She said, \"I am reading a novel now.\"",
+   "options": [
+    "She said that she was reading a novel then.",
+    "She said that she was reading a novel now.",
+    "She said that she is reading a novel now.",
+    "She said that I was reading a novel then."
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Now becomes then; present continuous backshifts. Correct: She said that she was reading a novel then."
+  },
+  {
+   "question": "Change to passive voice: She has offered him a job.",
+   "options": [
+    "Him has been offered a job by her.",
+    "He has been offered a job by her.",
+    "He have been offered a job by her.",
+    "He has offered a job by her."
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Ditransitive present perfect passive: has been + participle with indirect object as subject. Correct: He has been offered a job by her."
+  },
+  {
+   "question": "Change to indirect speech: Ram said, \"I will come tomorrow.\"",
+   "options": [
+    "Ram said that he will come tomorrow.",
+    "Ram said that I would come the next day.",
+    "Ram said that he would come the next day.",
+    "Ram said that he would come tomorrow."
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Will becomes would; tomorrow becomes the next day. Correct: Ram said that he would come the next day."
+  },
+  {
+   "question": "Change to active voice: The bridge has been repaired by the engineers.",
+   "options": [
+    "The engineers has repaired the bridge.",
+    "The engineers repaired the bridge has been.",
+    "The engineers are repaired the bridge.",
+    "The engineers have repaired the bridge."
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Present perfect passive becomes present perfect active. Correct: The engineers have repaired the bridge."
+  },
+  {
+   "question": "Change to passive voice: Let him finish the task.",
+   "options": [
+    "Let the task be finished by him.",
+    "Let the task be finish by him.",
+    "Let the task finished by him.",
+    "Let him be finished the task."
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Let + object + verb becomes let + new object + be + participle + by him. Correct: Let the task be finished by him."
+  },
+  {
+   "question": "Change to direct speech: She exclaimed with joy that she had won the prize.",
+   "options": [
+    "She exclaimed, \"I had won the prize.\"",
+    "She said, \"Hurrah! I have won the prize.\"",
+    "She said, \"Hurrah! She had won the prize.\"",
+    "She said, \"Alas! I have won the prize.\""
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Joy exclamations restore Hurrah and present perfect. Correct: She said, \"Hurrah! I have won the prize.\""
+  },
+  {
+   "question": "Change to indirect speech: The captain said to the team, \"Bravo! You have played well.\"",
+   "options": [
+    "The captain applauded the team, saying that you have played well.",
+    "The captain said bravo that they had played well.",
+    "The captain applauded the team, saying that they had played well.",
+    "The captain applauded the team, saying that they has played well."
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Bravo shows applause; present perfect backshifts. Correct: The captain applauded the team, saying that they had played well."
+  },
+  {
+   "question": "Change to indirect speech: He said to me, \"Where do you live?\"",
+   "options": [
+    "He asked me that where I lived.",
+    "He asked me where I live.",
+    "He asked me where did I live.",
+    "He asked me where I lived."
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Wh-questions keep the wh-word with statement order and backshift. Correct: He asked me where I lived."
+  },
+  {
+   "question": "Change to active voice: The meal had been cooked by my mother before the guests arrived.",
+   "options": [
+    "My mother had cooked the meal before the guests arrived.",
+    "My mother had been cooked the meal before the guests arrived.",
+    "My mother cooks the meal before the guests arrived.",
+    "My mother has cooked the meal before the guests arrived."
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Past perfect passive becomes past perfect active. Correct: My mother had cooked the meal before the guests arrived."
+  },
+  {
+   "question": "Change to passive voice: Someone must have taken the keys.",
+   "options": [
+    "The keys must have be taken by someone.",
+    "The keys must have been taken by someone.",
+    "The keys must been taken by someone.",
+    "The keys must have taken by someone."
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Modal perfect passive: must have been + past participle. Correct: The keys must have been taken by someone."
+  },
+  {
+   "question": "Change to passive voice: Open the door.",
+   "options": [
+    "The door is opened by open.",
+    "Let the door be open by you.",
+    "Let the door be opened.",
+    "Let the door opened."
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Imperatives form the let-passive: let + object + be + past participle. Correct: Let the door be opened."
+  },
+  {
+   "question": "Change to passive voice: We must follow the rules.",
+   "options": [
+    "The rules are must followed by us.",
+    "The rules must followed by us.",
+    "The rules must be follow by us.",
+    "The rules must be followed by us."
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Modal must takes be + past participle in passive. Correct: The rules must be followed by us."
+  },
+  {
+   "question": "Change to indirect speech: He said, \"I like mangoes.\"",
+   "options": [
+    "He said that he liked mangoes.",
+    "He said that I liked mangoes.",
+    "He told that he liked mangoes.",
+    "He said that he likes mangoes."
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Present simple backshifts to past simple; I becomes he. Correct: He said that he liked mangoes."
+  },
+  {
+   "question": "Change to passive voice: People say that honesty is the best policy.",
+   "options": [
+    "Honesty is said that it is the best policy by people.",
+    "It is said that honesty is the best policy.",
+    "It was said that honesty is the best policy yesterday people.",
+    "It is say that honesty is the best policy."
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Reporting verbs like say take it is said that in passive. Correct: It is said that honesty is the best policy."
+  },
+  {
+   "question": "Change to active voice: Why was such a decision taken by the committee?",
+   "options": [
+    "Why did the committee took such a decision?",
+    "Why does the committee take such a decision yesterday?",
+    "Why did the committee take such a decision?",
+    "Why was the committee take such a decision?"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Past passive wh-question becomes why did + subject + base verb. Correct: Why did the committee take such a decision?"
+  },
+  {
+   "question": "Change to passive voice: They have looked after the child well.",
+   "options": [
+    "The child has been looked well by them.",
+    "The child have been looked after well by them.",
+    "The child has looked after well by them.",
+    "The child has been looked after well by them."
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Prepositional phrasal verb look after keeps after; use has been. Correct: The child has been looked after well by them."
+  },
+  {
+   "question": "Change to passive voice: She will invite us to the party.",
+   "options": [
+    "We will be invited by her to the party.",
+    "We will invited by her to the party.",
+    "Us will be invited by her to the party.",
+    "We are invited by her to the party tomorrow will."
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Object pronoun us becomes subject we; use will be + past participle. Correct: We will be invited by her to the party."
+  },
+  {
+   "question": "Change to indirect speech: She said to me, \"May you live long!\"",
+   "options": [
+    "She said that may I live long.",
+    "She wished that I might live long.",
+    "She wished that you may live long.",
+    "She wished me that I may live long."
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Optative may becomes might after wished that. Correct: She wished that I might live long."
+  },
+  {
+   "question": "Change to passive voice: He was repairing the car.",
+   "options": [
+    "The car was being repair by him.",
+    "The car was repaired by him being.",
+    "The car was being repaired by him.",
+    "The car is being repaired by him."
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Past continuous passive uses was being + past participle. Correct: The car was being repaired by him."
+  },
+  {
+   "question": "Change to indirect speech: He said, \"These books are mine.\"",
+   "options": [
+    "He said that these books were mine.",
+    "He said that those books are his.",
+    "He said that those books were mine.",
+    "He said that those books were his."
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "These becomes those; mine becomes his. Correct: He said that those books were his."
+  },
+  {
+   "question": "Change to active voice: The song is sung by the choir.",
+   "options": [
+    "The choir sings the song.",
+    "The choir sing the song.",
+    "The choir sang the song.",
+    "The choir is singing the song."
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Present simple passive becomes present simple active. Correct: The choir sings the song."
+  },
+  {
+   "question": "Change to indirect speech: The teacher said, \"The sun rises in the east.\"",
+   "options": [
+    "The teacher told that the sun rises in the east.",
+    "The teacher said that the sun rises in the east.",
+    "The teacher said that the sun rose in the east.",
+    "The teacher said that the sun rises in the east yesterday."
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Universal truths do not backshift. Correct: The teacher said that the sun rises in the east."
+  },
+  {
+   "question": "Change to indirect speech: He said to me, \"I was sleeping when you called.\"",
+   "options": [
+    "He told me that I had been sleeping when he called.",
+    "He told me that he had been sleeping when you had call.",
+    "He told me that he had been sleeping when I called.",
+    "He told me that he was sleeping when you called."
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Past continuous backshifts to past perfect continuous; you becomes I. Correct: He told me that he had been sleeping when I called."
+  },
+  {
+   "question": "Change to indirect speech: She said, \"I am busy today.\"",
+   "options": [
+    "She said that she is busy today.",
+    "She said that she was busy today.",
+    "She said that I was busy that day.",
+    "She said that she was busy that day."
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Present becomes past; today becomes that day. Correct: She said that she was busy that day."
+  },
+  {
+   "question": "Change to indirect speech: She asked me, \"Are you ready?\"",
+   "options": [
+    "She asked me if I was ready.",
+    "She asked me if I am ready.",
+    "She asked me that I was ready.",
+    "She asked me if you were ready."
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Yes/no questions use if and statement word order. Correct: She asked me if I was ready."
+  },
+  {
+   "question": "Change to passive voice: The doctor advised him to rest.",
+   "options": [
+    "He is advised by the doctor to rest yesterday.",
+    "He was advised by the doctor to rest.",
+    "Him was advised by the doctor to rest.",
+    "He was advise by the doctor to rest."
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Advise + object + infinitive keeps to rest after passive. Correct: He was advised by the doctor to rest."
+  },
+  {
+   "question": "Change to indirect speech: She said to me, \"You need not come tomorrow.\"",
+   "options": [
+    "She told me that I need not came the next day.",
+    "She said me that I need not come the next day.",
+    "She told me that I need not come the next day.",
+    "She told me that you need not come tomorrow."
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Need not stays unchanged; tomorrow becomes the next day. Correct: She told me that I need not come the next day."
+  },
+  {
+   "question": "Change to passive voice: The dog chased the cat.",
+   "options": [
+    "The cat is chased by the dog.",
+    "The cat was chase by the dog.",
+    "The cat has chased by the dog.",
+    "The cat was chased by the dog."
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Past simple passive uses was + past participle. Correct: The cat was chased by the dog."
+  },
+  {
+   "question": "Change to indirect speech: He said to me, \"If I were rich, I would help you.\"",
+   "options": [
+    "He told me that if he were rich, he would help me.",
+    "He told me that if he was rich, he will help me.",
+    "He told me that if I were rich, he would help you.",
+    "He said me that if he were rich, he would help me."
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Hypothetical were and would do not backshift further. Correct: He told me that if he were rich, he would help me."
+  },
+  {
+   "question": "Change to indirect speech: He said, \"I must go now.\"",
+   "options": [
+    "He told that he had to go then.",
+    "He said that he had to go then.",
+    "He said that he had to go now.",
+    "He said that he must go now."
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Must for obligation backshifts to had to; now becomes then. Correct: He said that he had to go then."
+  },
+  {
+   "question": "Change to passive voice: What can we do to help them?",
+   "options": [
+    "What can we be done to help them?",
+    "What could be do by us to help them?",
+    "What can be done by us to help them?",
+    "What can done by us to help them?"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Wh-question with modal: what + modal + be + participle. Correct: What can be done by us to help them?"
+  },
+  {
+   "question": "Change to indirect speech: She said to me, \"You are my friend.\"",
+   "options": [
+    "She said me that I was her friend.",
+    "She told me that you were my friend.",
+    "She told me that I am her friend.",
+    "She told me that I was her friend."
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Said to becomes told; you becomes I and my becomes her. Correct: She told me that I was her friend."
+  },
+  {
+   "question": "Change to passive voice: Nobody has used this room for years.",
+   "options": [
+    "This room has not been used for years.",
+    "This room have not been used for years.",
+    "This room is not been used for years.",
+    "This room has not used for years by nobody."
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Negative subject nobody becomes has not been + participle. Correct: This room has not been used for years."
+  },
+  {
+   "question": "Change to direct speech: The teacher said that the earth moves round the sun.",
+   "options": [
+    "The teacher said that, \"The earth moves round the sun.\"",
+    "The teacher said, \"The earth moves round the sun.\"",
+    "The teacher said, \"The earth moved round the sun.\"",
+    "The teacher told, \"The earth moves round the sun.\""
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Universal truths keep present tense in direct speech too. Correct: The teacher said, \"The earth moves round the sun.\""
+  },
+  {
+   "question": "Change to indirect speech: Mother said to the child, \"Do not run.\"",
+   "options": [
+    "Mother told the child to not run do.",
+    "Mother told the child that do not run.",
+    "Mother told the child not to run.",
+    "Mother said the child not run."
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Negative commands use told + object + not to + verb. Correct: Mother told the child not to run."
+  },
+  {
+   "question": "Change to active voice: The work should have been completed by them yesterday.",
+   "options": [
+    "They should have complete the work yesterday.",
+    "They should have been completed the work yesterday.",
+    "They should completed the work yesterday.",
+    "They should have completed the work yesterday."
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Modal perfect passive becomes should have + participle in active. Correct: They should have completed the work yesterday."
+  },
+  {
+   "question": "Change to direct speech: He asked me where I lived.",
+   "options": [
+    "He said to me, \"Where do you live?\"",
+    "He said to me, \"Where did you live?\"",
+    "He asked me, \"Where do you live.\"",
+    "He said to me, \"Where I lived?\""
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Direct questions restore do-support and question order. Correct: He said to me, \"Where do you live?\""
+  },
+  {
+   "question": "Change to active voice: The house was painted by the workers.",
+   "options": [
+    "The workers have painted the house.",
+    "The workers painted the house.",
+    "The workers paint the house.",
+    "The workers were painted the house."
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Past simple passive becomes past simple active. Correct: The workers painted the house."
+  },
+  {
+   "question": "Change to passive voice: You can solve this puzzle.",
+   "options": [
+    "This puzzle can solved by you.",
+    "This puzzle can be solve by you.",
+    "This puzzle can be solved by you.",
+    "This puzzle could be solve by you."
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Modal passive uses modal + be + past participle. Correct: This puzzle can be solved by you."
+  },
+  {
+   "question": "Change to indirect speech: The teacher said, \"Water boils at 100 degrees Celsius.\"",
+   "options": [
+    "The teacher said that water boil at 100 degrees Celsius.",
+    "The teacher said that water boiled at 100 degrees Celsius.",
+    "The teacher told that water boils at 100 degrees Celsius.",
+    "The teacher said that water boils at 100 degrees Celsius."
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Scientific facts do not backshift. Correct: The teacher said that water boils at 100 degrees Celsius."
+  },
+  {
+   "question": "Change to passive voice: The teacher gave the students a test.",
+   "options": [
+    "The students were given a test by the teacher.",
+    "The students was given a test by the teacher.",
+    "The students are given a test by the teacher yesterday.",
+    "The students were give a test by the teacher."
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Ditransitive verbs can make the indirect object the passive subject. Correct: The students were given a test by the teacher."
+  },
+  {
+   "question": "Change to indirect speech: They said, \"We won the match yesterday.\"",
+   "options": [
+    "They said that they won the match yesterday.",
+    "They said that they had won the match the previous day.",
+    "They said that they had won the match yesterday.",
+    "They said that we had won the match the previous day."
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Past simple backshifts to past perfect; yesterday becomes the previous day. Correct: They said that they had won the match the previous day."
+  },
+  {
+   "question": "Change to indirect speech: They said, \"We will be travelling next week.\"",
+   "options": [
+    "They said that they would be travelling next week.",
+    "They said that we would be travelling the following week.",
+    "They said that they would be travelling the following week.",
+    "They said that they will be travelling next week."
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Will becomes would; next week becomes the following week. Correct: They said that they would be travelling the following week."
+  },
+  {
+   "question": "Change to passive voice: The gardener is watering the plants.",
+   "options": [
+    "The plants are watered by the gardener yesterday.",
+    "The plants are being watering by the gardener.",
+    "The plants is being watered by the gardener.",
+    "The plants are being watered by the gardener."
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Present continuous passive uses are being + past participle. Correct: The plants are being watered by the gardener."
+  },
+  {
+   "question": "Change to passive voice: He had completed the project before noon.",
+   "options": [
+    "The project had been completed by him before noon.",
+    "The project has been completed by him before noon.",
+    "The project was been completed by him before noon.",
+    "The project had completed by him before noon."
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Past perfect passive uses had been + past participle. Correct: The project had been completed by him before noon."
+  },
+  {
+   "question": "Change to indirect speech: He said, \"Alas! I have lost my wallet.\"",
+   "options": [
+    "He said alas that he had lost my wallet.",
+    "He exclaimed with sorrow that he had lost his wallet.",
+    "He exclaimed with sorrow that he has lost his wallet.",
+    "He exclaimed with joy that he had lost his wallet."
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Alas shows sorrow; present perfect backshifts to past perfect. Correct: He exclaimed with sorrow that he had lost his wallet."
+  },
+  {
+   "question": "Change to indirect speech: He said, \"I shall return soon.\"",
+   "options": [
+    "He told that he would return soon.",
+    "He said that he should returns soon.",
+    "He said that he would return soon.",
+    "He said that he shall return soon."
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Shall for future backshifts to would. Correct: He said that he would return soon."
+  },
+  {
+   "question": "Change to indirect speech: He said, \"I met her two days ago.\"",
+   "options": [
+    "He said that he had met her two days ago.",
+    "He said that I had met her two days before.",
+    "He said that he met her two days ago.",
+    "He said that he had met her two days before."
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Ago becomes before; past simple backshifts to past perfect. Correct: He said that he had met her two days before."
+  },
+  {
+   "question": "Change to passive voice: They laughed at the clown.",
+   "options": [
+    "The clown was laughed at by them.",
+    "The clown is laughed at by them yesterday.",
+    "The clown was laughed by them.",
+    "The clown was laugh at by them."
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Prepositional verbs keep the preposition after the participle. Correct: The clown was laughed at by them."
+  },
+  {
+   "question": "Change to indirect speech: He said, \"What a beautiful flower!\"",
+   "options": [
+    "He said that it is a very beautiful flower.",
+    "He exclaimed that it was a very beautiful flower.",
+    "He exclaimed that it was a beautiful flower what.",
+    "He exclaimed that what a beautiful flower it was."
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "What a... exclamations become exclaimed that it was a very... Correct: He exclaimed that it was a very beautiful flower."
+  },
+  {
+   "question": "Change to indirect speech: Mother said to me, \"Finish your homework before dinner today.\"",
+   "options": [
+    "Mother told me to finish your homework before dinner today.",
+    "Mother told me that finish my homework before dinner that day.",
+    "Mother told me to finish my homework before dinner that day.",
+    "Mother said me finish my homework before dinner that day."
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Commands use told + to-infinitive; today becomes that day. Correct: Mother told me to finish my homework before dinner that day."
+  },
+  {
+   "question": "Change to passive voice: She sent me a gift.",
+   "options": [
+    "I was send a gift by her.",
+    "I am sent a gift by her yesterday.",
+    "Me was sent a gift by her.",
+    "I was sent a gift by her."
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Indirect object me becomes subject I in passive. Correct: I was sent a gift by her."
+  },
+  {
+   "question": "Change to active voice: He was made to apologise by the teacher.",
+   "options": [
+    "The teacher made him apologise.",
+    "The teacher was made him apologise.",
+    "The teacher made him to apologise.",
+    "The teacher makes him apologise yesterday was."
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Make takes bare infinitive in active but to-infinitive in passive. Correct: The teacher made him apologise."
+  },
+  {
+   "question": "Change to passive voice: Is she writing an essay?",
+   "options": [
+    "Is an essay written by her being?",
+    "Is an essay being written by her?",
+    "Does an essay being written by her?",
+    "Was an essay being written by her?"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Present continuous question passive uses is + subject + being + participle. Correct: Is an essay being written by her?"
+  },
+  {
+   "question": "Change to indirect speech: Father said to me, \"Do not waste time.\"",
+   "options": [
+    "Father advised me that do not waste time.",
+    "Father said me not to waste time.",
+    "Father advised me not to waste time.",
+    "Father advised me to not waste time do."
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Advice with negative imperative uses advised + object + not to. Correct: Father advised me not to waste time."
+  },
+  {
+   "question": "Change to indirect speech: He said to me, \"Let us go for a walk.\"",
+   "options": [
+    "He suggested that we shall go for a walk yesterday.",
+    "He said me to let us go for a walk.",
+    "He suggested that let us go for a walk.",
+    "He suggested that we should go for a walk."
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Let us suggestions use suggested that we should + verb. Correct: He suggested that we should go for a walk."
+  }
+ ],
+ "parajumble": [
+  {
+   "question": "Choose the word that best fills the blank: He speaks English very ____. Everyone understands him easily.",
+   "options": [
+    "well",
+    "nice",
+    "quick",
+    "good"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Well is the adverb modifying speaks."
+  },
+  {
+   "question": "Choose the word that best fills the blank: He apologised ____ his mistake. His teacher accepted the apology.",
+   "options": [
+    "by",
+    "for",
+    "at",
+    "with"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Apologise for something."
+  },
+  {
+   "question": "Choose the word that best fills the blank: Please switch ____ the light. The room is very dark.",
+   "options": [
+    "across",
+    "up",
+    "on",
+    "over"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Switch on means turn the light on."
+  },
+  {
+   "question": "Arrange in correct order: P: Reducing single-use plastic is therefore urgent. Q: Many of them die as a result. R: Plastic waste pollutes rivers and oceans. S: Sea animals often swallow small plastic pieces.",
+   "options": [
+    "QSPR",
+    "SRPQ",
+    "PSQR",
+    "RSQP"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Correct order is RSQP. Pollution, animals swallowing, death 'as a result', urgency."
+  },
+  {
+   "question": "Arrange in correct order: P: He bought a ticket for Pune. Q: Finally, his train arrived and he boarded it. R: Ravi reached the railway station early. S: Then he waited on platform two.",
+   "options": [
+    "RPSQ",
+    "QPRS",
+    "SPQR",
+    "PQRS"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Correct order is RPSQ. Reaching the station precedes buying the ticket, waiting, and boarding."
+  },
+  {
+   "question": "Arrange in correct order: P: Teachers encourage this habit from an early age. Q: Reading newspapers widens our knowledge of the world. R: Students who read daily therefore write better essays. S: It also improves vocabulary and language skills.",
+   "options": [
+    "SRPQ",
+    "QSRP",
+    "RSPQ",
+    "PSQR"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Correct order is QSRP. Two benefits, the result for students, then teachers' encouragement of 'this habit'."
+  },
+  {
+   "question": "Choose the word that best fills the blank: The train was late, ____ we waited at the station. It arrived after an hour.",
+   "options": [
+    "unless",
+    "or",
+    "so",
+    "but"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Lateness caused the waiting, so 'so' fits."
+  },
+  {
+   "question": "Choose the word that best fills the blank: He is senior ____ me in the office. He joined five years before I did.",
+   "options": [
+    "from",
+    "than",
+    "with",
+    "to"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Senior takes to, not than."
+  },
+  {
+   "question": "Choose the word that best fills the blank: The results were ____ than expected. Everyone was pleasantly surprised.",
+   "options": [
+    "better",
+    "good",
+    "well",
+    "best"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Than requires comparative better."
+  },
+  {
+   "question": "Arrange in correct order: P: Rain helped the young plants grow. Q: By March, the fields had turned golden. R: He harvested the crop in April. S: The farmer sowed wheat seeds in November.",
+   "options": [
+    "PSRQ",
+    "SPQR",
+    "QSRP",
+    "SRQP"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Correct order is SPQR. Sowing, growth, ripening, harvesting."
+  },
+  {
+   "question": "Arrange in correct order: P: After an hour, the rain stopped completely. Q: Soon, heavy rain began to fall. R: The sky turned dark in the afternoon. S: People on the road opened their umbrellas.",
+   "options": [
+    "QRPS",
+    "SQPR",
+    "RQSP",
+    "PRQS"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Correct order is RQSP. Dark sky, rain, umbrellas, then rain stopping is the time order."
+  },
+  {
+   "question": "Choose the word that best fills the blank: She gave a ____ account of the accident. She described every small detail.",
+   "options": [
+    "vague",
+    "brief",
+    "silent",
+    "detailed"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Every detail means detailed account."
+  },
+  {
+   "question": "Arrange in correct order: P: At last, it flew to a nearby branch. Q: The baby bird was learning to fly. R: It stood at the edge of the nest. S: Then it spread its small wings.",
+   "options": [
+    "QRSP",
+    "RQPS",
+    "PRQS",
+    "SQPR"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Correct order is QRSP. Learning, standing, spreading wings, flying."
+  },
+  {
+   "question": "Choose the word that best fills the blank: He insisted ____ paying the bill himself. He refused to let us share it.",
+   "options": [
+    "to",
+    "on",
+    "at",
+    "in"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Insist on doing something."
+  },
+  {
+   "question": "Arrange in correct order: P: They allowed students to learn from home safely. Q: Schools have since returned to regular classrooms. R: Online classes became common during the pandemic. S: However, many children missed their friends and teachers.",
+   "options": [
+    "QPRS",
+    "PQRS",
+    "RPSQ",
+    "SPQR"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Correct order is RPSQ. Rise of online classes, benefit, 'However' drawback, return to classrooms."
+  },
+  {
+   "question": "Arrange in correct order: P: The ancient trade routes linked distant civilisations. Q: Trade thus spread culture as well as wealth. R: Merchants carried silk, spices and glass along them. S: Ideas and technologies travelled with these goods.",
+   "options": [
+    "QRPS",
+    "RQPS",
+    "SQPR",
+    "PRSQ"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Correct order is PRSQ. Routes introduced, goods 'along them', ideas with 'these goods', conclusion."
+  },
+  {
+   "question": "Arrange in correct order: P: Cutting them down harms both climate and health. Q: They also release oxygen that we breathe. R: Trees absorb carbon dioxide from the air. S: Forests therefore act as the lungs of the earth.",
+   "options": [
+    "RQSP",
+    "SQPR",
+    "PRQS",
+    "QRPS"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Correct order is RQSP. Two functions of trees lead to the conclusion; harm from cutting closes."
+  },
+  {
+   "question": "Arrange in correct order: P: Saving money regularly builds financial security. Q: It is therefore wise to start saving early. R: Even small amounts grow over time with interest. S: This habit helps families face emergencies calmly.",
+   "options": [
+    "QRPS",
+    "PRSQ",
+    "RQPS",
+    "SQPR"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Correct order is PRSQ. Saving claim, growth, 'This habit' benefit, conclusion."
+  },
+  {
+   "question": "Arrange in correct order: P: The teacher wrote a question on the board. Q: Finally, the teacher discussed the answer. R: Students copied it into their notebooks. S: Then they solved it on their own.",
+   "options": [
+    "QRPS",
+    "SQPR",
+    "PRSQ",
+    "RQPS"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Correct order is PRSQ. Writing, copying, solving, discussing."
+  },
+  {
+   "question": "Choose the word that best fills the blank: The two brothers resemble ____ other closely. People often confuse them.",
+   "options": [
+    "themselves",
+    "every",
+    "one another's",
+    "each"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Resemble each other is the fixed phrase."
+  },
+  {
+   "question": "Arrange in correct order: P: The government, however, insisted that results would take time. Q: Although the policy promised cheaper housing, rents continued to rise. R: Whether ordinary families will gain remains uncertain. S: Critics argued that the scheme mainly benefited builders.",
+   "options": [
+    "QSPR",
+    "SQRP",
+    "PRSQ",
+    "RQSP"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Correct order is QSPR. Concession opens, critics respond, government counters with 'however', uncertainty closes."
+  },
+  {
+   "question": "Choose the word that best fills the blank: If he ____ earlier, he would have caught the bus. He reached the stop ten minutes late.",
+   "options": [
+    "leave",
+    "had left",
+    "will leave",
+    "leaves"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Third conditional: had left."
+  },
+  {
+   "question": "Arrange in correct order: P: Each species supports others through food and shelter. Q: Conservation is therefore not a luxury but a necessity. R: Losing even one can disturb the whole balance. S: Biodiversity keeps ecosystems stable and resilient.",
+   "options": [
+    "RPQS",
+    "QPRS",
+    "SPRQ",
+    "PQRS"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Correct order is SPRQ. Stability claim, species support, loss effect, conclusion."
+  },
+  {
+   "question": "Choose the word that best fills the blank: The novel's plot is ____ and unpredictable. Readers cannot guess the ending.",
+   "options": [
+    "predictable",
+    "simple",
+    "dull",
+    "intricate"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Unpredictable plot is intricate."
+  },
+  {
+   "question": "Arrange in correct order: P: As they melt, sea levels rise across the globe. Q: Slowing warming is thus a matter of survival for them. R: Glaciers store most of the world's fresh water. S: Coastal cities consequently face greater flood risk.",
+   "options": [
+    "RPSQ",
+    "QPRS",
+    "PQRS",
+    "SPQR"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Correct order is RPSQ. Storage, melting effect, flood risk, survival for 'them' (coastal cities)."
+  },
+  {
+   "question": "Arrange in correct order: P: Regulators thus watch markets to protect consumers. Q: Competition, in contrast, forces firms to improve quality. R: Monopolies remove that choice and can raise prices freely. S: Markets work best when buyers have real choices.",
+   "options": [
+    "PSQR",
+    "SRQP",
+    "RSPQ",
+    "QSPR"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Correct order is SRQP. Choice condition, monopoly removing 'that choice', 'in contrast' competition, regulation."
+  },
+  {
+   "question": "Choose the word that best fills the blank: She finished her homework ____ dinner so that she could relax while eating. Then she watched television.",
+   "options": [
+    "between",
+    "after",
+    "before",
+    "since"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Relaxing while eating shows the homework was finished before dinner."
+  },
+  {
+   "question": "Arrange in correct order: P: Lightning flashed above the hills. Q: A cold wind began to blow in the evening. R: A few minutes later, thunder rumbled loudly. S: Dark clouds covered the whole sky.",
+   "options": [
+    "RQSP",
+    "PRSQ",
+    "SQRP",
+    "QSPR"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Correct order is QSPR. Wind, clouds, lightning, thunder."
+  },
+  {
+   "question": "Choose the word that best fills the blank: The witness gave ____ testimony, answering every question clearly and honestly. The judge thanked him for his candour.",
+   "options": [
+    "truthful",
+    "evasive",
+    "confused",
+    "hostile"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Clear, honest answers and candour indicate truthful testimony."
+  },
+  {
+   "question": "Arrange in correct order: P: Trust is built slowly through consistent actions. Q: Rebuilding it afterwards demands honesty and time. R: Wise people therefore guard their credibility carefully. S: A single betrayal, by contrast, can destroy it quickly.",
+   "options": [
+    "RQSP",
+    "PSQR",
+    "QRSP",
+    "SQRP"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Correct order is PSQR. Slow building, 'by contrast' destruction, rebuilding 'it', conclusion."
+  },
+  {
+   "question": "Choose the word that best fills the blank: He was ____ from duty after the inquiry. The charges against him were proved.",
+   "options": [
+    "rewarded",
+    "honoured",
+    "dismissed",
+    "promoted"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Proved charges lead to dismissal."
+  },
+  {
+   "question": "Arrange in correct order: P: Construction of the new bridge took three years. Q: It was finally opened to traffic last week. R: Engineers then designed a wider replacement. S: The old bridge was declared unsafe in 2020.",
+   "options": [
+    "PRSQ",
+    "RQSP",
+    "QRSP",
+    "SRPQ"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Correct order is SRPQ. Unsafe declaration, design, construction, opening."
+  },
+  {
+   "question": "Choose the word that best fills the blank: The medicine had a bitter ____. The child made a face while drinking it.",
+   "options": [
+    "taste",
+    "shape",
+    "colour",
+    "sound"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Bitter describes taste."
+  },
+  {
+   "question": "Choose the word that best fills the blank: The sun rises in the ____ every morning. It sets in the west in the evening.",
+   "options": [
+    "west",
+    "east",
+    "south",
+    "north"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "The sun rises in the east."
+  },
+  {
+   "question": "Choose the word that best fills the blank: The baby was hungry, so mother gave her some ____. She ate it happily.",
+   "options": [
+    "sand",
+    "stone",
+    "milk",
+    "paper"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Milk is food for a hungry baby."
+  },
+  {
+   "question": "Arrange in correct order: P: Machines still struggle with context, humour and common sense. Q: Human judgement therefore remains essential. R: Speed alone, however, does not amount to understanding. S: Artificial intelligence can process data faster than humans.",
+   "options": [
+    "PRSQ",
+    "RQSP",
+    "QRSP",
+    "SRPQ"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Correct order is SRPQ. Capability, 'however' limit, examples of struggle, conclusion."
+  },
+  {
+   "question": "Choose the word that best fills the blank: She speaks three languages ____ Hindi. English and Malayalam are the other two.",
+   "options": [
+    "besides",
+    "beside",
+    "between",
+    "among"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Besides means in addition to."
+  },
+  {
+   "question": "Choose the word that best fills the blank: Rohan was thirsty after the long walk. He drank a ____ of water.",
+   "options": [
+    "chair",
+    "glass",
+    "spoon",
+    "plate"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "A glass holds water for drinking."
+  },
+  {
+   "question": "Choose the word that best fills the blank: I saw ____ elephant at the zoo yesterday. It was the largest animal there.",
+   "options": [
+    "many",
+    "some",
+    "an",
+    "a"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "An is used before a vowel sound in elephant, for a first mention."
+  },
+  {
+   "question": "Choose the word that best fills the blank: The audience listened ____ silence. Nobody wanted to miss a word.",
+   "options": [
+    "by",
+    "at",
+    "with noise",
+    "in"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Listened in silence is the phrase."
+  },
+  {
+   "question": "Arrange in correct order: P: He kept his clothes and a torch inside. Q: After that, he walked to the bus stop. R: Then he locked the house carefully. S: Suresh packed his bag for the trip.",
+   "options": [
+    "SPRQ",
+    "RPQS",
+    "QPRS",
+    "PQRS"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Correct order is SPRQ. Packing, keeping items, locking, leaving."
+  },
+  {
+   "question": "Arrange in correct order: P: Yet overuse has now made some bacteria resistant. Q: Diseases that once killed millions became treatable. R: Doctors consequently warn against taking them unnecessarily. S: The discovery of antibiotics transformed modern medicine.",
+   "options": [
+    "QPSR",
+    "SQPR",
+    "PQSR",
+    "RPSQ"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Correct order is SQPR. Transformation, effect, 'Yet' problem, warning about 'them'."
+  },
+  {
+   "question": "Arrange in correct order: P: Food and medicine were distributed to the families. Q: Low-lying villages were cut off from the town. R: Rescue teams reached them by boat. S: The river flooded after three days of rain.",
+   "options": [
+    "QRPS",
+    "PRQS",
+    "SQRP",
+    "RQPS"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Correct order is SQRP. Flood, villages cut off, rescue reaching 'them', distribution."
+  },
+  {
+   "question": "Arrange in correct order: P: This is why students should avoid late-night phone use. Q: As a result, they often feel tired in class. R: Good sleep improves memory and concentration. S: Such habits disturb the natural sleep cycle.",
+   "options": [
+    "QPRS",
+    "SPQR",
+    "PQRS",
+    "RPSQ"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Correct order is RPSQ. The claim opens; 'This is why' and 'Such habits' link the next sentences, and the result closes."
+  },
+  {
+   "question": "Arrange in correct order: P: At first, she fell down twice. Q: Soon, she could ride without any help. R: Nila bought a new bicycle on Sunday. S: She practised riding it in the park.",
+   "options": [
+    "RSPQ",
+    "PRSQ",
+    "QRSP",
+    "SQRP"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Correct order is RSPQ. Buying, practising, falling, then succeeding."
+  },
+  {
+   "question": "Arrange in correct order: P: After two weeks, a small green shoot appeared. Q: Meena planted a mango seed in a pot. R: She smiled when she saw the new leaves. S: She watered it every morning.",
+   "options": [
+    "PRSQ",
+    "QSPR",
+    "RQSP",
+    "SQRP"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Correct order is QSPR. Planting comes first, watering follows, the shoot appears next, and her reaction is last."
+  },
+  {
+   "question": "Arrange in correct order: P: Passengers say the buses are clean and punctual. Q: The city introduced a new bus service last month. R: Therefore, more people are leaving their cars at home. S: It connects the suburbs with the main market.",
+   "options": [
+    "RQSP",
+    "PRSQ",
+    "QSPR",
+    "SQRP"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Correct order is QSPR. Introduction first, 'It' refers to the service, passenger view next, result last."
+  },
+  {
+   "question": "Choose the word that best fills the blank: They ____ playing football yesterday evening. It was raining then.",
+   "options": [
+    "is",
+    "has",
+    "am",
+    "were"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Were playing fits plural subject and past time."
+  },
+  {
+   "question": "Arrange in correct order: P: Their coach focused on fitness and teamwork. Q: This preparation paid off in the final match. R: They won the trophy by a narrow margin. S: The team practised hard throughout the season.",
+   "options": [
+    "SPQR",
+    "PSRQ",
+    "QSRP",
+    "SRQP"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Correct order is SPQR. Practice, coach's focus, 'This preparation', victory."
+  },
+  {
+   "question": "Choose the word that best fills the blank: Her voice was barely ____ in the noisy hall. We had to lean closer to hear.",
+   "options": [
+    "edible",
+    "audible",
+    "portable",
+    "visible"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Audible means able to be heard."
+  },
+  {
+   "question": "Choose the word that best fills the blank: His argument was ____ by solid evidence. Even critics found it hard to refute.",
+   "options": [
+    "ignored",
+    "fabricated",
+    "substantiated",
+    "undermined"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Evidence substantiates an argument."
+  },
+  {
+   "question": "Arrange in correct order: P: It also preserves the lives of ordinary people. Q: Their letters, tools and songs reveal how they lived. R: History is not merely a record of kings and wars. S: Ignoring such sources gives an incomplete picture.",
+   "options": [
+    "RSQP",
+    "SRQP",
+    "PSRQ",
+    "RPQS"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Correct order is RPQS. Rejection, 'It also', 'Their' sources, ignoring 'such sources'."
+  },
+  {
+   "question": "Arrange in correct order: P: He sold vegetables throughout the day. Q: In the evening, he closed the shop. R: Customers soon started coming in. S: The shopkeeper opened his shop at nine.",
+   "options": [
+    "SRPQ",
+    "PRSQ",
+    "QRSP",
+    "RQSP"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Correct order is SRPQ. Opening, customers, selling, closing."
+  },
+  {
+   "question": "Choose the word that best fills the blank: The company plans to ____ its operations abroad. New offices will open in three countries.",
+   "options": [
+    "suspend",
+    "expand",
+    "close",
+    "shrink"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "New offices abroad mean expand."
+  },
+  {
+   "question": "Choose the word that best fills the blank: He spoke in a ____ tone throughout the meeting. Nobody could tell whether he was pleased.",
+   "options": [
+    "enthusiastic",
+    "furious",
+    "noncommittal",
+    "delighted"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Noncommittal reveals no clear opinion."
+  },
+  {
+   "question": "Choose the word that best fills the blank: The flowers smell ____. Everyone in the garden likes them.",
+   "options": [
+    "sweetness",
+    "sweetly",
+    "sweeten",
+    "sweet"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Smell is a linking verb here, taking adjective sweet."
+  },
+  {
+   "question": "Arrange in correct order: P: They carry pollen from flower to flower. Q: Honeybees play a vital role in farming. R: This helps crops produce fruits and seeds. S: Farmers thus depend heavily on these insects.",
+   "options": [
+    "QPRS",
+    "SRQP",
+    "QSRP",
+    "RSQP"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Correct order is QPRS. Role claim, 'They' pollinate, 'This' helps crops, dependence conclusion."
+  },
+  {
+   "question": "Arrange in correct order: P: But the butterfly flew over the fence. Q: The little puppy saw a butterfly in the garden. R: The puppy sat down and watched it go. S: It ran after the butterfly happily.",
+   "options": [
+    "RQSP",
+    "QSPR",
+    "PRSQ",
+    "SQRP"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Correct order is QSPR. Seeing, chasing, escaping, then watching."
+  },
+  {
+   "question": "Choose the word that best fills the blank: The manager appreciated her ____ work. She always completed tasks carefully and on time.",
+   "options": [
+    "careless",
+    "vague",
+    "diligent",
+    "lazy"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Careful, on-time work is diligent."
+  },
+  {
+   "question": "Arrange in correct order: P: Visitors can also see old weapons and pottery there. Q: Some of these coins are over two thousand years old. R: Together, these objects tell the story of the region. S: The museum displays coins from ancient kingdoms.",
+   "options": [
+    "RPSQ",
+    "PQSR",
+    "QPSR",
+    "SQPR"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Correct order is SQPR. Coins introduced, 'these coins' next, other objects, then summary."
+  },
+  {
+   "question": "Arrange in correct order: P: After that, he left for school. Q: He brushed his teeth and took a bath. R: Kiran woke up at six in the morning. S: Then he ate his breakfast quickly.",
+   "options": [
+    "RQSP",
+    "QRPS",
+    "PRQS",
+    "SQPR"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Correct order is RQSP. Morning routine in time order."
+  },
+  {
+   "question": "Arrange in correct order: P: It also keeps weight under control. Q: Doctors thus recommend thirty minutes of activity daily. R: Even a brisk walk can meet this need. S: Regular exercise strengthens the heart.",
+   "options": [
+    "QSRP",
+    "SPQR",
+    "PSRQ",
+    "SRQP"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Correct order is SPQR. Benefits first, recommendation with 'thus', then an example of 'this need'."
+  },
+  {
+   "question": "Arrange in correct order: P: The novel opens in a small coastal town. Q: He dreams of owning his own boat one day. R: The story follows his struggle to achieve this dream. S: Its hero is a young fisherman named Arun.",
+   "options": [
+    "QRSP",
+    "SQRP",
+    "PSQR",
+    "RQSP"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Correct order is PSQR. Setting, hero introduced, 'He' dreams, story follows 'this dream'."
+  },
+  {
+   "question": "Choose the word that best fills the blank: ____ the heavy rain, the match continued. Players were completely drenched.",
+   "options": [
+    "Because",
+    "Instead",
+    "Unless",
+    "Despite"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Despite shows contrast with continuing match."
+  },
+  {
+   "question": "Arrange in correct order: P: We reconstruct events each time we recall them. Q: Memory is not a perfect recording of the past. R: Emotions can colour these reconstructions without our noticing. S: Eyewitness accounts must therefore be treated with caution.",
+   "options": [
+    "QPRS",
+    "RSQP",
+    "QSRP",
+    "SRQP"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Correct order is QPRS. Imperfection claim, reconstruction, colouring 'these reconstructions', caution."
+  },
+  {
+   "question": "Arrange in correct order: P: Sustainable cities must therefore grow with foresight. Q: Cities attract people with jobs and opportunities. R: But rapid growth strains housing, water and transport. S: Planning that ignores these pressures creates slums.",
+   "options": [
+    "PRQS",
+    "QRSP",
+    "SQPR",
+    "RQPS"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Correct order is QRSP. Attraction, 'But' strain, ignoring 'these pressures', conclusion."
+  },
+  {
+   "question": "Choose the word that best fills the blank: She put the book ____ the table and placed a cup on top of it. Then she sat down to read.",
+   "options": [
+    "in",
+    "through",
+    "on",
+    "under"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "The cup on top of the book shows the book is on the table."
+  },
+  {
+   "question": "Choose the word that best fills the blank: The medicine may ____ drowsiness. Patients should not drive after taking it.",
+   "options": [
+    "cure",
+    "prevent",
+    "avoid",
+    "cause"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Warning not to drive implies it causes drowsiness."
+  },
+  {
+   "question": "Choose the word that best fills the blank: The negotiations reached an ____ after weeks of talks. Neither side would compromise further.",
+   "options": [
+    "impasse",
+    "opening",
+    "celebration",
+    "agreement"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "No compromise means an impasse."
+  },
+  {
+   "question": "Arrange in correct order: P: Next, put it in a pot with fresh water. Q: Finally, serve the hot rice with curry. R: First, wash the rice in clean water. S: Cook it on a low flame for fifteen minutes.",
+   "options": [
+    "SPQR",
+    "RPSQ",
+    "QPRS",
+    "PQRS"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Correct order is RPSQ. The sequence words first, next and finally fix the order."
+  },
+  {
+   "question": "Arrange in correct order: P: The librarian issued the book to her. Q: Asha went to the library after lunch. R: She began reading it on her way home. S: She chose a storybook from the shelf.",
+   "options": [
+    "SQRP",
+    "RQSP",
+    "QSPR",
+    "PRSQ"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Correct order is QSPR. Going, choosing, issuing, then reading."
+  },
+  {
+   "question": "Arrange in correct order: P: The results were the same each time. Q: The scientist noticed an unusual pattern in the data. R: She then published her findings in a journal. S: She repeated the experiment to confirm it.",
+   "options": [
+    "RQSP",
+    "SQRP",
+    "PRSQ",
+    "QSPR"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Correct order is QSPR. Noticing, repeating to confirm 'it', same results, publishing."
+  },
+  {
+   "question": "Choose the word that best fills the blank: The shop deals ____ electronic goods. Televisions and phones fill its shelves.",
+   "options": [
+    "in",
+    "with yesterday",
+    "on",
+    "at"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Deal in means trade in goods."
+  },
+  {
+   "question": "Arrange in correct order: P: Writers should therefore support every major point. Q: Evidence allows others to test the claim being made. R: Without it, even a true conclusion may fail to persuade. S: A good argument needs evidence, not merely opinion.",
+   "options": [
+    "PRQS",
+    "SQRP",
+    "QRPS",
+    "RQPS"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Correct order is SQRP. Evidence need, its function, 'Without it', recommendation."
+  },
+  {
+   "question": "Choose the word that best fills the blank: We go to school ____ Monday to Friday. Saturday is a holiday for us.",
+   "options": [
+    "among",
+    "against",
+    "from",
+    "between"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "From Monday to Friday is the correct pair."
+  },
+  {
+   "question": "Choose the word that best fills the blank: The cat hid ____ the bed, with only its tail sticking out below the frame. We could barely see it.",
+   "options": [
+    "across",
+    "on",
+    "above",
+    "under"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "A tail sticking out below the frame shows the cat is under the bed."
+  },
+  {
+   "question": "Arrange in correct order: P: Words for colours, for instance, differ widely across cultures. Q: Language and perception are therefore deeply connected. R: Such differences can affect how people describe the same scene. S: Language shapes the way we think about the world.",
+   "options": [
+    "SPRQ",
+    "RPQS",
+    "QPRS",
+    "PQRS"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Correct order is SPRQ. Claim, 'for instance' example, 'Such differences', conclusion."
+  },
+  {
+   "question": "Choose the word that best fills the blank: He is afraid ____ dogs. He runs away when he sees one.",
+   "options": [
+    "by",
+    "of",
+    "with",
+    "at"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Afraid takes the preposition of."
+  },
+  {
+   "question": "Choose the word that best fills the blank: Water ____ at 100 degrees Celsius. Steam rises from the kettle then.",
+   "options": [
+    "freezes",
+    "condenses",
+    "boils",
+    "melts"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Water boils at 100 degrees Celsius."
+  },
+  {
+   "question": "Arrange in correct order: P: Governments should therefore invest in buses and metros. Q: It also increases air pollution in cities. R: Traffic congestion wastes time and fuel. S: Better public transport can reduce both problems.",
+   "options": [
+    "QRPS",
+    "SQPR",
+    "PRQS",
+    "RQSP"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Correct order is RQSP. Two harms, solution for 'both problems', recommendation."
+  },
+  {
+   "question": "Arrange in correct order: P: Literacy consequently spread among ordinary people. Q: The printing press made books cheaper and more common. R: This change helped prepare the way for modern science. S: Knowledge was no longer confined to a small elite.",
+   "options": [
+    "QSPR",
+    "RQSP",
+    "PRSQ",
+    "SQRP"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Correct order is QSPR. Cheaper books, knowledge spread, literacy 'consequently', 'This change' effect."
+  },
+  {
+   "question": "Choose the word that best fills the blank: Her explanation was so ____ that everyone understood instantly. She avoided all unnecessary jargon.",
+   "options": [
+    "technical",
+    "lucid",
+    "rambling",
+    "obscure"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Clear explanation is lucid."
+  },
+  {
+   "question": "Choose the word that best fills the blank: The library remains open ____ 9 p.m. Students can study there late.",
+   "options": [
+    "from yesterday",
+    "during",
+    "until",
+    "since"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Open until 9 p.m. marks closing time."
+  },
+  {
+   "question": "Choose the word that best fills the blank: She ____ her success to hard work. She never credited luck alone.",
+   "options": [
+    "concealed",
+    "regretted",
+    "denied",
+    "attributed"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Attribute success to hard work."
+  },
+  {
+   "question": "Arrange in correct order: P: Misinformation therefore threatens democratic choice itself. Q: Democracy depends on informed citizens. R: Protecting a free and responsible press is vital. S: Without reliable information, voters cannot judge policies.",
+   "options": [
+    "QSPR",
+    "SQRP",
+    "RQSP",
+    "PRSQ"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Correct order is QSPR. Dependence, information need, 'therefore' threat, protection."
+  },
+  {
+   "question": "Arrange in correct order: P: Children find storybooks and study space there. Q: Such libraries thus strengthen the whole community. R: Older readers enjoy newspapers and magazines. S: Public libraries serve people of all ages.",
+   "options": [
+    "QPRS",
+    "SPRQ",
+    "RPQS",
+    "PQRS"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Correct order is SPRQ. General claim, children, older readers, 'Such libraries' conclusion."
+  },
+  {
+   "question": "Arrange in correct order: P: She opened the envelope eagerly. Q: Inside was an invitation to a birthday party. R: Priya received a letter from her friend. S: She decided to attend the party happily.",
+   "options": [
+    "PSRQ",
+    "SRQP",
+    "RPQS",
+    "RSQP"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Correct order is RPQS. Receiving, opening, reading invitation, deciding."
+  },
+  {
+   "question": "Choose the word that best fills the blank: She is interested ____ classical music. She attends concerts every month.",
+   "options": [
+    "at",
+    "for",
+    "on",
+    "in"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Interested in is the collocation."
+  },
+  {
+   "question": "Choose the word that best fills the blank: His remarks were ____ to the discussion. They had nothing to do with the topic.",
+   "options": [
+    "irrelevant",
+    "central",
+    "essential",
+    "pertinent"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Nothing to do with topic means irrelevant."
+  },
+  {
+   "question": "Choose the word that best fills the blank: The committee reached a ____ after long discussion. All members agreed to it.",
+   "options": [
+    "decide",
+    "decision",
+    "decidingly",
+    "decisive"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Reached a decision is the noun collocation."
+  },
+  {
+   "question": "Choose the word that best fills the blank: My sister is taller ____ me. She is the tallest in our family.",
+   "options": [
+    "then",
+    "to",
+    "than",
+    "from"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Comparative taller takes than."
+  },
+  {
+   "question": "Choose the word that best fills the blank: The old law became ____ after the new act was passed. It no longer had any legal force.",
+   "options": [
+    "effective",
+    "binding",
+    "popular",
+    "obsolete"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "No legal force means obsolete."
+  },
+  {
+   "question": "Arrange in correct order: P: Wells dry up earlier every summer now. Q: Water scarcity is rising in many villages. R: Rainwater harvesting could ease this problem. S: Farmers consequently depend more on tanker supply.",
+   "options": [
+    "QPSR",
+    "RPQS",
+    "SPQR",
+    "PQRS"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Correct order is QPSR. Problem, evidence, consequence, solution for 'this problem'."
+  },
+  {
+   "question": "Choose the word that best fills the blank: She has a ____ for languages. She picked up French within a few months.",
+   "options": [
+    "flaw",
+    "flair",
+    "fault",
+    "fear"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "A flair for means natural talent."
+  },
+  {
+   "question": "Arrange in correct order: P: Homes using them also save on power bills. Q: Solar energy is thus clean and economical. R: Solar panels convert sunlight into electricity. S: They produce no smoke or harmful gases.",
+   "options": [
+    "SQRP",
+    "PRSQ",
+    "RSPQ",
+    "QRSP"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Correct order is RSPQ. Working, no pollution, savings, 'thus' conclusion."
+  },
+  {
+   "question": "Choose the word that best fills the blank: The report's findings were ____ with earlier studies. Both pointed to the same conclusion.",
+   "options": [
+    "unrelated",
+    "contradictory",
+    "incompatible",
+    "consistent"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Same conclusion means consistent."
+  },
+  {
+   "question": "Choose the word that best fills the blank: He was accused ____ stealing the money. The court later found him innocent.",
+   "options": [
+    "of",
+    "for",
+    "about",
+    "with"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Accused of an offence."
+  },
+  {
+   "question": "Choose the word that best fills the blank: The new bridge will ____ travel time greatly. Commuters will save an hour daily.",
+   "options": [
+    "delay",
+    "reduce",
+    "waste",
+    "increase"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Saving time means reduce travel time."
+  },
+  {
+   "question": "Arrange in correct order: P: They protect the body from many diseases. Q: A healthy diet should include fruits and vegetables. R: Hence, doctors advise eating them every day. S: These foods provide vitamins and fibre.",
+   "options": [
+    "PRSQ",
+    "RQSP",
+    "QSPR",
+    "SQRP"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Correct order is QSPR. Diet claim, 'These foods', protection, 'Hence' advice."
+  },
+  {
+   "question": "Choose the word that best fills the blank: Resources are ____ in the drought-hit region. Families queue for hours for water.",
+   "options": [
+    "abundant",
+    "surplus",
+    "plentiful",
+    "scarce"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Queuing for water shows scarcity."
   }
  ]
 };
