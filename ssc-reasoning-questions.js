@@ -3,9 +3,11 @@
  * Batch 2 (2026-12-21): Coding-Decoding, Blood Relations — 100 each.
  * Batch 3 (2026-12-21): Direction Sense, Classification / Odd One Out — 100 each.
  * Batch 4 (2026-12-21): Syllogism & Statements, Ranking/Order & Seating — 100 each.
- * Each topic 30 Easy + 40 Moderate + 30 Difficult; 800 total. Original
- * questions with explanations; answers verified at generation. Remaining 2 topics
- * of the 10-topic / 1000-question Reasoning plan are Coming Soon.
+ * Final batch (2026-12-21): Venn Diagrams & Mathematical Operations,
+ * Non-Verbal Reasoning (described in text) — 100 each.
+ * Each topic 30 Easy + 40 Moderate + 30 Difficult; 1000 total. Original
+ * questions with explanations; answers verified at generation. All 10 topics
+ * of the 1000-question Reasoning plan are now live.
  * Gated by the SSC pack (same pack as Quantitative Aptitude).
  */
 const SSC_REASONING_TOPICS = {
@@ -9623,6 +9625,2410 @@ const SSC_REASONING_TOPICS = {
   "correct": 0,
   "difficulty": "easy",
   "explanation": "The clues give a unique order (highest to lowest marks): Ananya > Gauri > Aditi > Malini. Hence the answer is Ananya."
+ }
+],
+ "venn": [
+ {
+  "question": "Among some participants in a camp, 90 like trekking and 80 like camping. Those who do neither are 20% of the group and number 36. How many do both?",
+  "options": [
+   "36",
+   "16",
+   "31",
+   "26"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Total = 36 ÷ 20% = 180; both = 90 + 80 - (180 - 36) = 26. Shortcut: recover total, then both = A + B - union."
+ },
+ {
+  "question": "Only one equation in Rohan's worksheet is correct. Which one?",
+  "options": [
+   "15 - 4 × 2 = 7",
+   "15 - 4 + 2 = 7",
+   "15 + 4 × 2 = 7",
+   "15 × 4 - 2 = 7"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "15 - 4 × 2 = 7 by BODMAS; the other options do not give 7. Shortcut: evaluate ×/÷ parts before +/− in each option."
+ },
+ {
+  "question": "Among some students, 31 like cricket, 28 like football and 23 like basketball; 9 like cricket and football, 8 like football and basketball, 7 like basketball and cricket (these pair counts include those who like all three), and 3 like all three. How many like at least one of the three?",
+  "options": [
+   "58",
+   "61",
+   "82",
+   "71"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "At least one = 82 - 24 + 3 = 61. Shortcut: union = singles - pairs + triple."
+ },
+ {
+  "question": "Suppose '-' means '÷', '×' means '+'. Find the value of 18 - 6 × 2, using BODMAS after substitution.",
+  "options": [
+   "-5",
+   "5",
+   "15",
+   "6"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "After substitution: 18 ÷ 6 + 2 = 5. Shortcut: substitute, then ×/÷ before +/− (BODMAS)."
+ },
+ {
+  "question": "Interchanging which pair of signs on the left side makes 7 + 20 × 6 × 12 - 13 = 145 correct?",
+  "options": [
+   "+ and ×",
+   "+ and -",
+   "× and ÷",
+   "- and ×"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Swap + and ×: 7 × 20 + 6 + 12 - 13 = 145. Shortcut: test swaps involving ×/÷ first; they change BODMAS order."
+ },
+ {
+  "question": "If '%' means '≥'; '@' means '>'; '#' means '='; '$' means '<', and P % Q, Q @ R, R # S, which conclusion definitely follows?",
+  "options": [
+   "P = S",
+   "P < S",
+   "P > S",
+   "Relationship between P and S cannot be determined"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "P ≥ Q > R = S, so P > S; one strict link makes the chain strict. Shortcut: ≥ followed by > still gives >."
+ },
+ {
+  "question": "Pick the Venn relation that matches Singers and Dancers.",
+  "options": [
+   "Separate circles (no overlap)",
+   "Identical circles (exactly the same set)",
+   "One circle completely inside the other",
+   "Overlapping circles (some common part)"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Some people both sing and dance; others do only one. Shortcut: ask 'all, some, or none in common?' before drawing."
+ },
+ {
+  "question": "Suppose '÷' means '+', '×' means '-', '-' means '×'. Find the value of 28 ÷ 7 × 5 - 6, using BODMAS after substitution.",
+  "options": [
+   "15",
+   "180",
+   "14",
+   "5"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "After substitution: 28 + 7 - 5 × 6 = 5. Shortcut: substitute, then ×/÷ before +/− (BODMAS)."
+ },
+ {
+  "question": "In a group of students in a hostel, 29 drink tea, 27 drink coffee, 12 do both and 20 do neither. How many are in the group?",
+  "options": [
+   "44",
+   "64",
+   "76",
+   "56"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Total = 29 + 27 - 12 + 20 = 64. Shortcut: total = A + B - both + neither."
+ },
+ {
+  "question": "Let '÷' means '×', '+' means '-'. What does 9 ÷ 3 + 4 equal under BODMAS after substitution?",
+  "options": [
+   "13",
+   "23",
+   "7",
+   "33"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "After substitution: 9 × 3 - 4 = 23. Shortcut: substitute, then ×/÷ before +/− (BODMAS)."
+ },
+ {
+  "question": "If '×' means '+', '÷' means '×', '+' means '-', what is the value of 9 × 4 ÷ 6 + 7? (Apply BODMAS after substitution.)",
+  "options": [
+   "36",
+   "26",
+   "13",
+   "71"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "After substitution: 9 + 4 × 6 - 7 = 26. Shortcut: substitute, then ×/÷ before +/− (BODMAS)."
+ },
+ {
+  "question": "Which pair of numbers on the left side must swap places so that 21 + 30 × 17 - 13 - 31 = 343 becomes correct?",
+  "options": [
+   "21 and 30",
+   "21 and 13",
+   "30 and 13",
+   "21 and 17"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Swap 21 and 30: 30 + 21 × 17 - 13 - 31 = 343. Shortcut: check pairs beside ×/÷ first; they move the value most."
+ },
+ {
+  "question": "In a survey of 93 students about French, German and Spanish, the three subject totals are 44, 36 and 35; 5 like all three and 12 like none. How many like at least two subjects?",
+  "options": [
+   "39",
+   "29",
+   "34",
+   "24"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "At least two = 115 - 81 - 5 = 29. Shortcut: singles - union counts extra memberships; remove one triple count."
+ },
+ {
+  "question": "In a group of members of a sports academy, 54% practise yoga and 42% do weight training. The 12% who do both number 30. How many do neither?",
+  "options": [
+   "30",
+   "45",
+   "50",
+   "40"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Total = 30 ÷ 12% = 250; neither % = 100 - (54 + 42 - 12) = 16%, giving 40. Shortcut: total from the both part, then neither percentage."
+ },
+ {
+  "question": "Only one equation in Ananya's worksheet is correct. Which one?",
+  "options": [
+   "(64 - 16) ÷ 8 × 5 - 9 = 39",
+   "(64 + 16) ÷ 8 × 5 + 9 = 39",
+   "(64 - 16) ÷ 8 × 5 + 9 = 39",
+   "64 - 16 ÷ 8 × 5 + 9 = 39"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "(64 - 16) ÷ 8 × 5 + 9 = 39 by BODMAS; the other options do not give 39. Shortcut: evaluate ×/÷ parts before +/− in each option."
+ },
+ {
+  "question": "Meera must select the equation that is mathematically correct. Which one should Meera choose?",
+  "options": [
+   "36 - 6 + 5 = 11",
+   "36 ÷ 6 × 5 = 11",
+   "36 ÷ 6 - 5 = 11",
+   "36 ÷ 6 + 5 = 11"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "36 ÷ 6 + 5 = 11 by BODMAS; the other options do not give 11. Shortcut: evaluate ×/÷ parts before +/− in each option."
+ },
+ {
+  "question": "Which two signs on the left side should be interchanged to make the equation correct? 9 - 17 × 20 - 8 + 7 = 350",
+  "options": [
+   "× and ÷",
+   "+ and ÷",
+   "- and ÷",
+   "+ and -"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Swap + and -: 9 + 17 × 20 + 8 - 7 = 350. Shortcut: test swaps involving ×/÷ first; they change BODMAS order."
+ },
+ {
+  "question": "With '+' means '-', '×' means '÷', '-' means '×', '÷' means '+', evaluate (20 + 12) × 4 - 6 ÷ 5. (Substitute first, then use BODMAS.)",
+  "options": [
+   "27",
+   "22",
+   "7",
+   "17"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "After substitution: (20 - 12) ÷ 4 × 6 + 5 = 17. Shortcut: substitute, then brackets first, then ×/÷ before +/− (BODMAS)."
+ },
+ {
+  "question": "Aarav checks four equations in a practice set. Which of the following equations is correct?",
+  "options": [
+   "8 × 6 + 2 = 20",
+   "8 + 6 + 2 = 20",
+   "8 × 6 - 2 = 20",
+   "8 + 6 × 2 = 20"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "8 + 6 × 2 = 20 by BODMAS; the other options do not give 20. Shortcut: evaluate ×/÷ parts before +/− in each option."
+ },
+ {
+  "question": "In a group of 50 students in the music club, 25 learn vocal music and 11 do both activities. How many learn vocal music only?",
+  "options": [
+   "14",
+   "4",
+   "25",
+   "24"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Only first = 25 - 11 = 14. Shortcut: 'only A' = A - both."
+ },
+ {
+  "question": "Among 45 members of a sports academy, 22 practise yoga, 25 do weight training and 12 do both. How many do at least one of the two?",
+  "options": [
+   "35",
+   "23",
+   "47",
+   "45"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "At least one = 22 + 25 - 12 = 35. Shortcut: add A and B, subtract the double-counted both."
+ },
+ {
+  "question": "Among 50 students in a computer course, 32 know Python and 28 know Java. What is the minimum possible number who do both?",
+  "options": [
+   "0",
+   "28",
+   "20",
+   "10"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Minimum both = 32 + 28 - 50 = 10. Shortcut: overlap forced = A + B - total (if positive)."
+ },
+ {
+  "question": "Given that '+' means '-', '×' means '÷', '-' means '+', calculate (12 + 6) × 3 - 9 following BODMAS after substitution.",
+  "options": [
+   "21",
+   "11",
+   "1",
+   "45"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "After substitution: (12 - 6) ÷ 3 + 9 = 11. Shortcut: substitute, then brackets first, then ×/÷ before +/− (BODMAS)."
+ },
+ {
+  "question": "Among students who like physics, chemistry or biology, 56 like exactly one subject. Of these, 18 like chemistry only and 15 like biology only. How many like physics only?",
+  "options": [
+   "43",
+   "56",
+   "23",
+   "28"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Only physics = 56 - 18 - 15 = 23. Shortcut: exactly-one splits into the three 'only' regions."
+ },
+ {
+  "question": "Among 200 students in Class 9B, 40% play chess, 30% play carrom and 10% do both. How many do both?",
+  "options": [
+   "20",
+   "60",
+   "30",
+   "80"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Both = 10% of 200 = 20. Shortcut: convert the asked percentage directly when it is given."
+ },
+ {
+  "question": "Only one equation in Priya's worksheet is correct. Which one?",
+  "options": [
+   "(18 + 6) × 3 ÷ 9 + 5 = 9",
+   "(18 - 6) × 3 ÷ 9 + 5 = 9",
+   "18 - 6 × 3 ÷ 9 + 5 = 9",
+   "(18 - 6) × 3 ÷ 9 - 5 = 9"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "(18 - 6) × 3 ÷ 9 + 5 = 9 by BODMAS; the other options do not give 9. Shortcut: evaluate ×/÷ parts before +/− in each option."
+ },
+ {
+  "question": "Among 80 members of a youth club, 45 play badminton and 38 play table tennis. What is the maximum possible number who do neither?",
+  "options": [
+   "45",
+   "42",
+   "35",
+   "25"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Neither is largest when overlap is largest (38): union = 45, so neither = 80 - 45 = 35. Shortcut: maximise overlap to minimise the union."
+ },
+ {
+  "question": "In a survey of children, 30 like mangoes, 9 like apples and mangoes, 11 like mangoes and bananas (pair counts include all-three) and 3 like all three. How many like mangoes only?",
+  "options": [
+   "21",
+   "13",
+   "16",
+   "30"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Only mangoes = 30 - 9 - 11 + 3 = 13. Shortcut: B - AB - BC + triple."
+ },
+ {
+  "question": "Which pair of signs on the left side must swap places so that 8 - 16 × 15 + 6 × 12 = 94 becomes correct?",
+  "options": [
+   "+ and -",
+   "+ and ×",
+   "- and ×",
+   "× and ÷"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Swap + and ×: 8 - 16 + 15 × 6 + 12 = 94. Shortcut: test swaps involving ×/÷ first; they change BODMAS order."
+ },
+ {
+  "question": "Among 240 members of a youth club, 132 play badminton, 96 play table tennis and 48 do both. What percentage do neither?",
+  "options": [
+   "20%",
+   "35%",
+   "25%",
+   "75%"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Neither = 240 - (132 + 96 - 48) = 60, which is 25% of 240. Shortcut: get the neither count first, then its percentage."
+ },
+ {
+  "question": "Two circles represent Even integers and Integers divisible by 2. How should the circles be drawn?",
+  "options": [
+   "Separate circles (no overlap)",
+   "Identical circles (exactly the same set)",
+   "Overlapping circles (some common part)",
+   "One circle completely inside the other"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "The two descriptions pick out exactly the same integers. Shortcut: ask 'all, some, or none in common?' before drawing."
+ },
+ {
+  "question": "Find the pair of signs on the left side whose interchange makes 21 - 11 × 14 + 20 + 28 = 265 a correct equation.",
+  "options": [
+   "- and ×",
+   "+ and ×",
+   "+ and -",
+   "- and ÷"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Swap - and ×: 21 × 11 - 14 + 20 + 28 = 265. Shortcut: test swaps involving ×/÷ first; they change BODMAS order."
+ },
+ {
+  "question": "In a group of 500 students in a language centre, 34% learn French only and 16% do both activities. How many learn French in all?",
+  "options": [
+   "170",
+   "260",
+   "250",
+   "80"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "All first = (34 + 16)% of 500 = 250. Shortcut: A = only A + both, in percentages too."
+ },
+ {
+  "question": "If '×' means '÷', '÷' means '×', '+' means '-', '-' means '+', what is the value of 96 × 8 ÷ 3 + 4 - 10? (Apply BODMAS after substitution.)",
+  "options": [
+   "52",
+   "250",
+   "42",
+   "32"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "After substitution: 96 ÷ 8 × 3 - 4 + 10 = 42. Shortcut: substitute, then ×/÷ before +/− (BODMAS)."
+ },
+ {
+  "question": "Interchanging which pair of numbers on the left side makes 8 - 3 + 14 × 9 = 83 correct?",
+  "options": [
+   "3 and 9",
+   "3 and 14",
+   "8 and 14",
+   "8 and 9"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Swap 8 and 14: 14 - 3 + 8 × 9 = 83. Shortcut: check pairs beside ×/÷ first; they move the value most."
+ },
+ {
+  "question": "In a Venn diagram, how are Squares and Rectangles related?",
+  "options": [
+   "Separate circles (no overlap)",
+   "Identical circles (exactly the same set)",
+   "One circle completely inside the other",
+   "Overlapping circles (some common part)"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Every square is a rectangle, but not every rectangle is a square. Shortcut: ask 'all, some, or none in common?' before drawing."
+ },
+ {
+  "question": "Interchanging which pair of signs on the left side makes 13 × 5 + 8 - 14 = 71 correct?",
+  "options": [
+   "+ and -",
+   "- and ×",
+   "+ and ÷",
+   "- and ÷"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Swap + and -: 13 × 5 - 8 + 14 = 71. Shortcut: test swaps involving ×/÷ first; they change BODMAS order."
+ },
+ {
+  "question": "For some members, the pair counts (including all-three) for music-dance, dance-painting and painting-music are 7, 9 and 5, and 2 like all three. How many like exactly two of the three?",
+  "options": [
+   "15",
+   "17",
+   "21",
+   "25"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Exactly two = 21 - 3×2 = 15. Shortcut: remove the triple from each of the 3 pair counts."
+ },
+ {
+  "question": "Let '-' means '÷', '÷' means '×', '+' means '-'. What does 45 - 15 ÷ 5 + 8 equal under BODMAS after substitution?",
+  "options": [
+   "-3",
+   "17",
+   "50",
+   "7"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "After substitution: 45 ÷ 15 × 5 - 8 = 7. Shortcut: substitute, then ×/÷ before +/− (BODMAS)."
+ },
+ {
+  "question": "With '-' means '÷', '+' means '×', '÷' means '-', '×' means '+', evaluate 84 - 7 + 2 ÷ 5 × 11. (Substitute first, then use BODMAS.)",
+  "options": [
+   "20",
+   "30",
+   "40",
+   "35"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "After substitution: 84 ÷ 7 × 2 - 5 + 11 = 30. Shortcut: substitute, then ×/÷ before +/− (BODMAS)."
+ },
+ {
+  "question": "Among some students in Class 7C, 58% like English and 47% like Malayalam. The 20% who do neither number 44. How many do both?",
+  "options": [
+   "65",
+   "110",
+   "55",
+   "44"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Total = 44 ÷ 20% = 220; both % = 58 + 47 + 20 - 100 = 25%, giving 55. Shortcut: recover the total from the neither part first."
+ },
+ {
+  "question": "Which description fits the Venn diagram for Positive multiples of 3 and Positive multiples of 5?",
+  "options": [
+   "Identical circles (exactly the same set)",
+   "Separate circles (no overlap)",
+   "One circle completely inside the other",
+   "Overlapping circles (some common part)"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Multiples of 15 lie in both sets, but many multiples lie in only one. Shortcut: ask 'all, some, or none in common?' before drawing."
+ },
+ {
+  "question": "Out of 55 residents of a housing block, 20 watch news online and 9 do both activities. How many watch news online but do not read a newspaper?",
+  "options": [
+   "20",
+   "11",
+   "35",
+   "21"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Only second = 20 - 9 = 11. Shortcut: 'B but not A' = B - both."
+ },
+ {
+  "question": "Suppose '-' means '÷', '+' means '×', '×' means '-', '÷' means '+'. Find the value of (36 - 12) + 8 × 3 ÷ 6, using BODMAS after substitution.",
+  "options": [
+   "37",
+   "27",
+   "28",
+   "17"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "After substitution: (36 ÷ 12) × 8 - 3 + 6 = 27. Shortcut: substitute, then brackets first, then ×/÷ before +/− (BODMAS)."
+ },
+ {
+  "question": "In a group of 60 members of a fitness centre, 35 do running and 20 do swimming. What is the maximum possible number who do both?",
+  "options": [
+   "25",
+   "35",
+   "20",
+   "30"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Both cannot exceed the smaller group, 20, and that is attainable. Shortcut: maximum overlap = min(A, B)."
+ },
+ {
+  "question": "Given '$' means '<'; '&' means '='; '*' means '>' and the statements A $ B, B & C, which conclusion is certain?",
+  "options": [
+   "Relationship between A and C cannot be determined",
+   "A = C",
+   "A > C",
+   "A < C"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "A < B and B = C, so A < C. Shortcut: replace B by C in the chain."
+ },
+ {
+  "question": "Which two numbers on the left side should be interchanged to make the equation correct? 11 - 15 + 10 × 9 = 104",
+  "options": [
+   "11 and 10",
+   "10 and 9",
+   "11 and 9",
+   "11 and 15"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Swap 11 and 9: 9 - 15 + 10 × 11 = 104. Shortcut: check pairs beside ×/÷ first; they move the value most."
+ },
+ {
+  "question": "Among 81 members, 31 like badminton, 30 like table tennis and 38 like volleyball; 4 like all three and 11 like none. How many like exactly two?",
+  "options": [
+   "29",
+   "31",
+   "25",
+   "21"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Singles sum 99 counts exactly-two twice and triple thrice; exactly two = 99 - 70 - 2×4 = 21. Shortcut: exactly two = singles - union - 2(triple)."
+ },
+ {
+  "question": "Find the pair of numbers on the left side whose interchange makes 11 + 9 × 21 - 35 + 4 = 231 a correct equation.",
+  "options": [
+   "11 and 21",
+   "35 and 4",
+   "9 and 21",
+   "21 and 35"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Swap 35 and 4: 11 + 9 × 21 - 4 + 35 = 231. Shortcut: check pairs beside ×/÷ first; they move the value most."
+ },
+ {
+  "question": "Among 200 residents, 92 like newspapers, 78 like magazines and 64 like novels. Pair counts (including all-three) are 34, 28 and 22, and 10 like all three. What percentage like none of the three?",
+  "options": [
+   "15%",
+   "20%",
+   "5%",
+   "80%"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Union = 234 - 84 + 10 = 160; none = 40, i.e. 20%. Shortcut: inclusion-exclusion first, percentage last."
+ },
+ {
+  "question": "Among some students in a hostel, 45% drink tea, 35% drink coffee and 12% do both. If 64 do neither, how many drink coffee only?",
+  "options": [
+   "56",
+   "70",
+   "64",
+   "46"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Neither % = 100 - (45 + 35 - 12) = 32%, so total = 200; only second = (35 - 12)% of 200 = 46. Shortcut: neither percentage unlocks the total."
+ },
+ {
+  "question": "Among 88 students, 40 like history, 31 like geography and 36 like civics; 11 like history and geography, 9 like geography and civics, 13 like civics and history (these pair counts include those who like all three), and 4 like all three. How many like none of the three?",
+  "options": [
+   "14",
+   "78",
+   "20",
+   "10"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Union = 107 - 33 + 4 = 78; none = 88 - 78 = 10. Shortcut: find the union first, then subtract from total."
+ },
+ {
+  "question": "Given that '÷' means '-', '-' means '×', calculate 20 ÷ 4 - 3 following BODMAS after substitution.",
+  "options": [
+   "8",
+   "18",
+   "2",
+   "48"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "After substitution: 20 - 4 × 3 = 8. Shortcut: substitute, then ×/÷ before +/− (BODMAS)."
+ },
+ {
+  "question": "Suppose '-' means '÷', '÷' means '+'. Find the value of 15 - 5 ÷ 2, using BODMAS after substitution.",
+  "options": [
+   "15",
+   "-5",
+   "5",
+   "10"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "After substitution: 15 ÷ 5 + 2 = 5. Shortcut: substitute, then ×/÷ before +/− (BODMAS)."
+ },
+ {
+  "question": "In a survey of 250 students in a seminar, 48% like history, 36% like geography and 12% do both. How many do neither?",
+  "options": [
+   "30",
+   "70",
+   "80",
+   "180"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Neither = 100 - (48 + 36 - 12) = 28%, which is 70 of 250. Shortcut: find the neither percentage before converting."
+ },
+ {
+  "question": "Among 250 students, 44% like algebra, 36% like geometry and 30% like trigonometry. The pair percentages (including all-three) are 16%, 12% and 10%, and 18% like none. How many like all three?",
+  "options": [
+   "35",
+   "45",
+   "25",
+   "40"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Triple % = 82 - 110 + 38 = 10%, so the count is 25. Shortcut: run inclusion-exclusion in percentages."
+ },
+ {
+  "question": "In a survey of 70 students in a coaching batch, 34 like mathematics, 30 like science and 14 do both. How many do exactly one of the two?",
+  "options": [
+   "20",
+   "46",
+   "36",
+   "50"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Exactly one = 34 + 30 - 2×14 = 36. Shortcut: exactly one = A + B - 2(both)."
+ },
+ {
+  "question": "Choose the correct Venn relation between Students who play cricket and Students who play football.",
+  "options": [
+   "Overlapping circles (some common part)",
+   "One circle completely inside the other",
+   "Separate circles (no overlap)",
+   "Identical circles (exactly the same set)"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Some students may play both games and others only one. Shortcut: ask 'all, some, or none in common?' before drawing."
+ },
+ {
+  "question": "Among some residents of a housing block, 86 watch news online and 30 do both activities. Those who read a newspaper only are 24% of the group and number 48. How many do neither?",
+  "options": [
+   "76",
+   "48",
+   "66",
+   "50"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Total = 48 ÷ 24% = 200; A = 48 + 30 = 78; neither = 200 - (78 + 86 - 30) = 66. Shortcut: rebuild A and total before finding neither."
+ },
+ {
+  "question": "Among 87 members surveyed on singing, dancing and acting, 10 like none, 15 like dancing only, 17 like acting only, 22 like exactly two and 4 like all three. How many like singing only?",
+  "options": [
+   "19",
+   "77",
+   "36",
+   "41"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Union = 87 - 10 = 77; only singing = 77 - 15 - 17 - 22 - 4 = 19. Shortcut: subtract every other union region."
+ },
+ {
+  "question": "Vikram must select the equation that is mathematically correct. Which one should Vikram choose?",
+  "options": [
+   "48 ÷ (8 - 3) + 7 = 25",
+   "48 - 8 × 3 + 7 = 25",
+   "48 ÷ 8 × 3 + 7 = 25",
+   "48 ÷ 8 + 3 × 7 = 25"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "48 ÷ 8 × 3 + 7 = 25 by BODMAS; the other options do not give 25. Shortcut: evaluate ×/÷ parts before +/− in each option."
+ },
+ {
+  "question": "Interchanging which pair of numbers on the left side makes 24 + 3 × 15 - 8 = 79 correct?",
+  "options": [
+   "24 and 3",
+   "24 and 8",
+   "3 and 15",
+   "24 and 15"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Swap 24 and 15: 15 + 3 × 24 - 8 = 79. Shortcut: check pairs beside ×/÷ first; they move the value most."
+ },
+ {
+  "question": "Of 72 participants, 30 like trekking, 31 like camping and 27 like photography; 11 like camping and photography, 7 like photography and trekking (pair counts include all-three), 3 like all three and 8 like none. How many like trekking and camping (including all-three)?",
+  "options": [
+   "24",
+   "9",
+   "6",
+   "18"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Union = 64; missing pair = 88 - 11 - 7 + 3 - 64 = 9. Shortcut: solve inclusion-exclusion for the unknown pair."
+ },
+ {
+  "question": "Among 60 students in Class 8A, 28 play cricket and 22 play football. If 20 do neither, how many do both?",
+  "options": [
+   "20",
+   "10",
+   "6",
+   "30"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Both = 28 + 22 - (60 - 20) = 10. Shortcut: both = A + B - (total - neither)."
+ },
+ {
+  "question": "Find the pair of signs on the left side whose interchange makes 11 + 10 + 5 - 15 × 8 = 88 a correct equation.",
+  "options": [
+   "× and ÷",
+   "- and ×",
+   "+ and -",
+   "+ and ÷"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Swap - and ×: 11 + 10 + 5 × 15 - 8 = 88. Shortcut: test swaps involving ×/÷ first; they change BODMAS order."
+ },
+ {
+  "question": "Which pair of signs on the left side must swap places so that 24 ÷ 6 + 27 × 12 + 17 = 312 becomes correct?",
+  "options": [
+   "+ and -",
+   "× and ÷",
+   "+ and ×",
+   "- and ÷"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Swap + and ×: 24 ÷ 6 × 27 + 12 × 17 = 312. Shortcut: test swaps involving ×/÷ first; they change BODMAS order."
+ },
+ {
+  "question": "Among students surveyed about tea, coffee and juice, the pair counts (including all-three) are 14, 13 and 11, and 5 like all three. How many like at least two?",
+  "options": [
+   "28",
+   "38",
+   "23",
+   "33"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "At least two = 38 - 2×5 = 28. Shortcut: pairs count the triple 3 times; keep it once."
+ },
+ {
+  "question": "With '×' means '+', '+' means '-', evaluate 8 × 3 + 4. (Substitute first, then use BODMAS.)",
+  "options": [
+   "7",
+   "-3",
+   "17",
+   "28"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "After substitution: 8 + 3 - 4 = 7. Shortcut: substitute, then ×/÷ before +/− (BODMAS)."
+ },
+ {
+  "question": "Given that '÷' means '-', '-' means '×', '×' means '+', calculate 50 ÷ 10 - 3 × 4 following BODMAS after substitution.",
+  "options": [
+   "34",
+   "-7",
+   "24",
+   "124"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "After substitution: 50 - 10 × 3 + 4 = 24. Shortcut: substitute, then ×/÷ before +/− (BODMAS)."
+ },
+ {
+  "question": "Find the pair of numbers on the left side whose interchange makes 5 × 8 + 6 - 11 = 42 a correct equation.",
+  "options": [
+   "8 and 11",
+   "5 and 11",
+   "5 and 6",
+   "5 and 8"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Swap 5 and 6: 6 × 8 + 5 - 11 = 42. Shortcut: check pairs beside ×/÷ first; they move the value most."
+ },
+ {
+  "question": "Among some members, 48 like yoga, 41 like running and 36 like swimming; 16 like yoga and running, 13 like running and swimming, 14 like swimming and yoga (these pair counts include those who like all three), and 6 like all three; 13 like none of the three. How many were surveyed in all?",
+  "options": [
+   "138",
+   "88",
+   "95",
+   "101"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Union = 125 - 43 + 6 = 88; total = 88 + 13 = 101. Shortcut: total = union + neither."
+ },
+ {
+  "question": "Dev is told to pick the correct equation using BODMAS. Which equation is it?",
+  "options": [
+   "90 ÷ 15 × 4 - 7 + 13 = 30",
+   "90 ÷ (15 - 5) × 4 - 7 + 13 = 30",
+   "90 - 15 × 4 - 7 + 13 = 30",
+   "90 ÷ 15 × 4 - 7 - 13 = 30"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "90 ÷ 15 × 4 - 7 + 13 = 30 by BODMAS; the other options do not give 30. Shortcut: evaluate ×/÷ parts before +/− in each option."
+ },
+ {
+  "question": "Among 400 workers in a factory unit, 55% work the morning shift, 40% work overtime and 18% do both. How many work the morning shift only?",
+  "options": [
+   "148",
+   "158",
+   "220",
+   "72"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Only first = (55 - 18)% of 400 = 148. Shortcut: work in percentages, convert at the end."
+ },
+ {
+  "question": "Among 80 students, 36 like Hindi, 33 like Malayalam and 28 like Tamil. The pair counts (including all-three) are 11, 10 and 9, and 9 like none. How many like all three?",
+  "options": [
+   "14",
+   "13",
+   "9",
+   "4"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Union = 80 - 9 = 71; triple = 71 - 97 + 30 = 4. Shortcut: rearrange union = singles - pairs + triple."
+ },
+ {
+  "question": "Kabir is told to pick the correct equation using BODMAS. Which equation is it?",
+  "options": [
+   "7 × (8 - 36) ÷ 6 + 4 = 54",
+   "7 × 8 - 36 ÷ 6 + 4 = 54",
+   "7 + 8 × 36 ÷ 6 + 4 = 54",
+   "7 × 8 - 36 ÷ 6 - 4 = 54"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "7 × 8 - 36 ÷ 6 + 4 = 54 by BODMAS; the other options do not give 54. Shortcut: evaluate ×/÷ parts before +/− in each option."
+ },
+ {
+  "question": "If '+' means '×', '×' means '-', what is the value of 6 + 4 × 3? (Apply BODMAS after substitution.)",
+  "options": [
+   "31",
+   "18",
+   "21",
+   "11"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "After substitution: 6 × 4 - 3 = 21. Shortcut: substitute, then ×/÷ before +/− (BODMAS)."
+ },
+ {
+  "question": "Of 80 employees in an office, 37 speak Hindi, 33 speak English and 15 do both. How many do neither?",
+  "options": [
+   "25",
+   "40",
+   "10",
+   "35"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "At least one = 37 + 33 - 15 = 55, so neither = 80 - 55 = 25. Shortcut: neither = total - (A + B - both)."
+ },
+ {
+  "question": "If '×' means '-', '-' means '+', what is the value of 7 × 5 - 10? (Apply BODMAS after substitution.)",
+  "options": [
+   "25",
+   "22",
+   "2",
+   "12"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "After substitution: 7 - 5 + 10 = 12. Shortcut: substitute, then ×/÷ before +/− (BODMAS)."
+ },
+ {
+  "question": "Suppose '+' means '×', '×' means '-', '-' means '+'. Find the value of 18 + 6 × 4 - 8, using BODMAS after substitution.",
+  "options": [
+   "122",
+   "34",
+   "102",
+   "112"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "After substitution: 18 × 6 - 4 + 8 = 112. Shortcut: substitute, then ×/÷ before +/− (BODMAS)."
+ },
+ {
+  "question": "Of some members, 25 like reading, 7 like reading and coding, 8 like chess and reading (pair counts include all-three) and 3 like all three. How many like reading only?",
+  "options": [
+   "13",
+   "25",
+   "16",
+   "10"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Only reading = 25 - 7 - 8 + 3 = 13. Shortcut: A - AB - CA + triple (triple was removed twice)."
+ },
+ {
+  "question": "Of 150 members of a fitness centre, 60% do running and 20% do both activities. How many do running only?",
+  "options": [
+   "60",
+   "70",
+   "90",
+   "30"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Only first = (60 - 20)% of 150 = 60. Shortcut: subtract percentages first, then convert to a count."
+ },
+ {
+  "question": "Which pair of numbers on the left side must swap places so that 22 + 15 × 4 - 25 = 78 becomes correct?",
+  "options": [
+   "15 and 4",
+   "22 and 25",
+   "4 and 25",
+   "22 and 15"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Swap 22 and 15: 15 + 22 × 4 - 25 = 78. Shortcut: check pairs beside ×/÷ first; they move the value most."
+ },
+ {
+  "question": "Among 200 residents of a village, 110 grow paddy, 45% grow vegetables and 30 do both. What percentage grow vegetables only?",
+  "options": [
+   "15%",
+   "45%",
+   "40%",
+   "30%"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Second group = 45% of 200 = 90; only second = 90 - 30 = 60 = 30%. Shortcut: convert B% to a count, subtract both, convert back."
+ },
+ {
+  "question": "With '÷' means '-', '+' means '×', '×' means '÷', evaluate 36 ÷ 6 + 4 × 3. (Substitute first, then use BODMAS.)",
+  "options": [
+   "28",
+   "38",
+   "18",
+   "40"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "After substitution: 36 - 6 × 4 ÷ 3 = 28. Shortcut: substitute, then ×/÷ before +/− (BODMAS)."
+ },
+ {
+  "question": "Sana is told to pick the correct equation using BODMAS. Which equation is it?",
+  "options": [
+   "12 + 6 ÷ 3 - 2 = 4",
+   "(12 - 6) ÷ 3 - 2 = 4",
+   "(12 + 6) ÷ 3 + 2 = 4",
+   "(12 + 6) ÷ 3 - 2 = 4"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "(12 + 6) ÷ 3 - 2 = 4 by BODMAS; the other options do not give 4. Shortcut: evaluate ×/÷ parts before +/− in each option."
+ },
+ {
+  "question": "Suppose '%' means '>'; '@' means '<'; '#' means '=', and X % Y, Z % Y. Which conclusion must be true?",
+  "options": [
+   "X < Z",
+   "Relationship between X and Z cannot be determined",
+   "X > Z",
+   "X = Z"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Both X and Z exceed Y, but nothing compares X with Z. Shortcut: a common smaller element gives no order between the two."
+ },
+ {
+  "question": "If '%' means '>'; '@' means '<'; '#' means '=', and P % Q, Q % R, which conclusion definitely follows?",
+  "options": [
+   "P > R",
+   "P = R",
+   "Relationship between P and R cannot be determined",
+   "P < R"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "P > Q and Q > R, so P > R. Shortcut: chain the inequalities in one direction."
+ },
+ {
+  "question": "Which Venn diagram relation best represents Roses and Tulips?",
+  "options": [
+   "Overlapping circles (some common part)",
+   "Identical circles (exactly the same set)",
+   "Separate circles (no overlap)",
+   "One circle completely inside the other"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "No flower is both a rose and a tulip. Shortcut: ask 'all, some, or none in common?' before drawing."
+ },
+ {
+  "question": "Of 300 students in an art class, 62% like sketching and 48% like painting. If 15% do neither, how many do both?",
+  "options": [
+   "30",
+   "85",
+   "75",
+   "45"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Both % = 62 + 48 + 15 - 100 = 25%, so both = 75. Shortcut: both% = A% + B% + neither% - 100."
+ },
+ {
+  "question": "Given '%' means '≥'; '@' means '≤'; '#' means '>'; '$' means '<' and the statements A % B, C @ B, which conclusion is certain?",
+  "options": [
+   "A = C",
+   "A < C",
+   "A > C",
+   "A ≥ C"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "A ≥ B ≥ C, so A ≥ C; equality is possible, so A > C is not certain. Shortcut: keep ≥ when no strict link forces >."
+ },
+ {
+  "question": "In a group of students, 41 like mathematics, 35 like science and 32 like English; 12 like mathematics and science, 10 like science and English, 11 like English and mathematics (these pair counts include those who like all three), and 4 like all three. How many like exactly one of the three?",
+  "options": [
+   "79",
+   "54",
+   "75",
+   "64"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Exactly one = 108 - 2×33 + 3×4 = 54. Shortcut: exactly one = singles - 2(pairs) + 3(triple)."
+ },
+ {
+  "question": "In a Venn diagram, how are Positive multiples of 4 and Positive multiples of 2 related?",
+  "options": [
+   "Overlapping circles (some common part)",
+   "Separate circles (no overlap)",
+   "Identical circles (exactly the same set)",
+   "One circle completely inside the other"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Every multiple of 4 is a multiple of 2, but not conversely. Shortcut: ask 'all, some, or none in common?' before drawing."
+ },
+ {
+  "question": "Choose the correct Venn relation between Mothers and Women.",
+  "options": [
+   "Identical circles (exactly the same set)",
+   "Separate circles (no overlap)",
+   "One circle completely inside the other",
+   "Overlapping circles (some common part)"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Every mother is a woman, but not every woman is a mother. Shortcut: ask 'all, some, or none in common?' before drawing."
+ },
+ {
+  "question": "Which Venn diagram relation best represents Dogs and Animals?",
+  "options": [
+   "Separate circles (no overlap)",
+   "One circle completely inside the other",
+   "Identical circles (exactly the same set)",
+   "Overlapping circles (some common part)"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Every dog is an animal, but not every animal is a dog. Shortcut: ask 'all, some, or none in common?' before drawing."
+ },
+ {
+  "question": "With '+' means '×', '÷' means '-', '×' means '+', evaluate 8 + 12 ÷ 3 × 2. (Substitute first, then use BODMAS.)",
+  "options": [
+   "16",
+   "85",
+   "95",
+   "105"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "After substitution: 8 × 12 - 3 + 2 = 95. Shortcut: substitute, then ×/÷ before +/− (BODMAS)."
+ },
+ {
+  "question": "Which two signs on the left side should be interchanged to make the equation correct? 11 - 5 × 10 + 7 = 76",
+  "options": [
+   "+ and ×",
+   "- and ÷",
+   "+ and ÷",
+   "× and ÷"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Swap + and ×: 11 - 5 + 10 × 7 = 76. Shortcut: test swaps involving ×/÷ first; they change BODMAS order."
+ },
+ {
+  "question": "Let '+' means '÷', '-' means '×', '×' means '-', '÷' means '+'. What does 60 + 20 - 5 × 3 ÷ 7 equal under BODMAS after substitution?",
+  "options": [
+   "9",
+   "19",
+   "29",
+   "24"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "After substitution: 60 ÷ 20 × 5 - 3 + 7 = 19. Shortcut: substitute, then ×/÷ before +/− (BODMAS)."
+ },
+ {
+  "question": "Two circles represent Cats and Dogs. How should the circles be drawn?",
+  "options": [
+   "Separate circles (no overlap)",
+   "Identical circles (exactly the same set)",
+   "One circle completely inside the other",
+   "Overlapping circles (some common part)"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "No animal is both a cat and a dog. Shortcut: ask 'all, some, or none in common?' before drawing."
+ },
+ {
+  "question": "Given that '÷' means '-', '+' means '×', '×' means '÷', '-' means '+', calculate 72 ÷ 8 + 6 × 3 - 10 following BODMAS after substitution.",
+  "options": [
+   "66",
+   "138",
+   "76",
+   "17"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "After substitution: 72 - 8 × 6 ÷ 3 + 10 = 66. Shortcut: substitute, then ×/÷ before +/− (BODMAS)."
+ },
+ {
+  "question": "Among 90 participants in a workshop, 48 use a laptop. How many do not use a laptop?",
+  "options": [
+   "42",
+   "20",
+   "48",
+   "22"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Not first = 90 - 48 = 42. Shortcut: 'not A' = total - A."
+ }
+],
+ "nonverbal": [
+ {
+  "question": "In a figure series the numbers of sides are 3, 4, 5, 6. How many sides does the next figure have?",
+  "options": [
+   "8",
+   "9",
+   "7",
+   "6"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "The side count rises by 1 each step: 6 + 1 = 7."
+ },
+ {
+  "question": "Figures in a series contain 2, 4, 6 and 8 dots respectively. How many dots are in the next figure?",
+  "options": [
+   "11",
+   "10",
+   "12",
+   "9"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Dots increase by 2 each time: 8 + 2 = 10."
+ },
+ {
+  "question": "A row of 8 squares is shaded progressively: 1, then 2, then 3, then 4 squares are shaded. How many are shaded in the next figure?",
+  "options": [
+   "6",
+   "7",
+   "4",
+   "5"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "One more square is shaded each step: 4 + 1 = 5."
+ },
+ {
+  "question": "An arrow points North, then East, then South, turning 90 degrees clockwise each time. Which way does it point next?",
+  "options": [
+   "North",
+   "West",
+   "East",
+   "South"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Clockwise quarter-turns run North, East, South, West."
+ },
+ {
+  "question": "Figures in a series contain 5, 4, 3 and 2 circles. How many circles are in the next figure?",
+  "options": [
+   "2",
+   "1",
+   "3",
+   "4"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "The count falls by 1 each step: 2 - 1 = 1."
+ },
+ {
+  "question": "A series alternates circle, square, circle, square. Which shape comes next?",
+  "options": [
+   "Square",
+   "Triangle",
+   "Circle",
+   "Pentagon"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "The two shapes alternate, so a circle follows the square."
+ },
+ {
+  "question": "Figures in a series contain 3, 6, 12 and 24 dots. How many dots are in the next figure?",
+  "options": [
+   "54",
+   "48",
+   "36",
+   "60"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "The dot count doubles each step: 24 x 2 = 48."
+ },
+ {
+  "question": "In a figure series the numbers of sides are 3, 5, 7 and 9. How many sides does the next figure have?",
+  "options": [
+   "12",
+   "13",
+   "11",
+   "10"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "The side count rises by 2 each step: 9 + 2 = 11."
+ },
+ {
+  "question": "A strip of 16 equal cells has 2, then 4, then 6, then 8 cells shaded. How many cells are shaded in the next figure?",
+  "options": [
+   "11",
+   "12",
+   "9",
+   "10"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Two more cells are shaded each step: 8 + 2 = 10."
+ },
+ {
+  "question": "An arrow points North, then North-East, then East, turning 45 degrees clockwise each time. Which way does it point next?",
+  "options": [
+   "South",
+   "North-East",
+   "South-East",
+   "West"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Another 45-degree clockwise turn from East gives South-East."
+ },
+ {
+  "question": "An arrow points East, then North, then West, turning 90 degrees anticlockwise each time. Which way does it point next?",
+  "options": [
+   "East",
+   "South",
+   "North",
+   "West"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Anticlockwise quarter-turns run East, North, West, South."
+ },
+ {
+  "question": "Figures in a series contain 2, 3, 5 and 8 dots. The increases grow by 1 each step. How many dots are in the next figure?",
+  "options": [
+   "13",
+   "14",
+   "12",
+   "11"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Increases are +1, +2, +3, so next is +4: 8 + 4 = 12."
+ },
+ {
+  "question": "Figures in a series contain 4, 8, 16 and 32 small squares. How many small squares are in the next figure?",
+  "options": [
+   "72",
+   "48",
+   "80",
+   "64"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "The count doubles each step: 32 x 2 = 64."
+ },
+ {
+  "question": "A series shows 1 triangle, 2 squares, 3 triangles, 4 squares, alternating shape while the count rises by 1. How many shapes are in the next figure?",
+  "options": [
+   "5",
+   "6",
+   "7",
+   "4"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Counts run 1, 2, 3, 4, so the next figure has 5 shapes."
+ },
+ {
+  "question": "Figures in a series contain 2, 6, 12 and 20 dots. How many dots are in the next figure?",
+  "options": [
+   "30",
+   "32",
+   "26",
+   "36"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Increases are +4, +6, +8, so next is +10: 20 + 10 = 30."
+ },
+ {
+  "question": "In a figure series the numbers of sides are the prime numbers 3, 5, 7 and 11 in order. How many sides does the next figure have?",
+  "options": [
+   "14",
+   "13",
+   "15",
+   "12"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "The next prime after 11 is 13."
+ },
+ {
+  "question": "An arrow starts pointing North. It turns 45 degrees clockwise, then 90 degrees clockwise, then 135 degrees clockwise. Which way does it finally point?",
+  "options": [
+   "West",
+   "East",
+   "South",
+   "North"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Total turn is 45 + 90 + 135 = 270 degrees clockwise from North, which is West."
+ },
+ {
+  "question": "Figures in a series contain 1, 3, 7 and 15 shaded squares. How many shaded squares are in the next figure?",
+  "options": [
+   "31",
+   "32",
+   "23",
+   "40"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Each term is double the previous plus 1: 15 x 2 + 1 = 31."
+ },
+ {
+  "question": "Figures in a series contain 1, 10, 2, 9, 3 and 8 dots, two interleaved sequences. How many dots are in the next figure?",
+  "options": [
+   "4",
+   "5",
+   "6",
+   "3"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Odd-position counts run 1, 2, 3, so the next is 4."
+ },
+ {
+  "question": "In a figure series the numbers of sides are 4, 6, 9 and 13. How many sides does the next figure have?",
+  "options": [
+   "19",
+   "18",
+   "20",
+   "17"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Increases are +2, +3, +4, so next is +5: 13 + 5 = 18."
+ },
+ {
+  "question": "A rectangular sheet is folded in half 1 time(s), and 1 hole(s) are punched through all layers, away from every fold. How many holes are there when it is unfolded?",
+  "options": [
+   "3",
+   "4",
+   "2",
+   "1"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "There are 2 layers, so 1 x 2 = 2 holes."
+ },
+ {
+  "question": "A square sheet is folded in half 2 time(s), and 1 hole(s) are punched through all layers, away from every fold. How many holes are there when it is unfolded?",
+  "options": [
+   "5",
+   "4",
+   "6",
+   "3"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "There are 4 layers, so 1 x 4 = 4 holes."
+ },
+ {
+  "question": "A rectangular sheet is folded in half 1 time(s), and 2 hole(s) are punched through all layers, away from every fold. How many holes are there when it is unfolded?",
+  "options": [
+   "4",
+   "5",
+   "6",
+   "3"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "There are 2 layers, so 2 x 2 = 4 holes."
+ },
+ {
+  "question": "A sheet is folded in half, then in half again, then in half a third time. How many layers thick is the folded sheet?",
+  "options": [
+   "8",
+   "9",
+   "10",
+   "7"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Each half-fold doubles the layers: 2 x 2 x 2 = 8."
+ },
+ {
+  "question": "A rectangular sheet is folded in half. A semicircle is cut out of the folded edge, away from the corners. What shape is the hole when the sheet is unfolded?",
+  "options": [
+   "A circle",
+   "A semicircle",
+   "A square",
+   "A triangle"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "The two semicircular cuts join across the fold to form one circle."
+ },
+ {
+  "question": "A square sheet is folded in half 3 times and 2 holes are punched through all layers, away from every fold and from each other. How many holes appear on unfolding?",
+  "options": [
+   "18",
+   "16",
+   "14",
+   "24"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Layers = 2^3 = 8; holes = 2 x 8 = 16."
+ },
+ {
+  "question": "A rectangular sheet is folded in half 2 times and 3 holes are punched through all layers, away from every fold and from each other. How many holes appear on unfolding?",
+  "options": [
+   "15",
+   "9",
+   "16",
+   "12"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Layers = 2^2 = 4; holes = 3 x 4 = 12."
+ },
+ {
+  "question": "A circular sheet is folded in half 4 times and 1 holes are punched through all layers, away from every fold and from each other. How many holes appear on unfolding?",
+  "options": [
+   "17",
+   "15",
+   "16",
+   "32"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Layers = 2^4 = 16; holes = 1 x 16 = 16."
+ },
+ {
+  "question": "A square sheet is folded in half 3 times and 3 holes are punched through all layers, away from every fold and from each other. How many holes appear on unfolding?",
+  "options": [
+   "27",
+   "21",
+   "32",
+   "24"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Layers = 2^3 = 8; holes = 3 x 8 = 24."
+ },
+ {
+  "question": "A sheet is folded into 3 equal parts so that 3 layers lie on top of each other, and 1 hole is punched through all layers away from the folds. How many holes are there on unfolding?",
+  "options": [
+   "4",
+   "3",
+   "5",
+   "2"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "One punch through 3 layers gives 3 holes."
+ },
+ {
+  "question": "A sheet is folded in half 4 times. How many layers thick is it before any cut is made?",
+  "options": [
+   "16",
+   "18",
+   "8",
+   "24"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Layers double each time: 2^4 = 16."
+ },
+ {
+  "question": "A square sheet is folded in half 4 times and 2 holes are punched through all layers, away from every fold. How many holes are there on unfolding?",
+  "options": [
+   "36",
+   "16",
+   "48",
+   "32"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Layers = 2^4 = 16; holes = 2 x 16 = 32."
+ },
+ {
+  "question": "A sheet is first folded in half, then the folded sheet is folded into 3 equal parts, giving 6 layers. Two holes are punched through all layers away from the folds. How many holes appear on unfolding?",
+  "options": [
+   "13",
+   "14",
+   "11",
+   "12"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Holes = 2 punches x 6 layers = 12."
+ },
+ {
+  "question": "A long strip is folded in half 5 times and 1 hole is punched through all layers away from every fold. How many holes are there on unfolding?",
+  "options": [
+   "34",
+   "16",
+   "48",
+   "32"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Layers = 2^5 = 32, so one punch gives 32 holes."
+ },
+ {
+  "question": "A square sheet is folded in half twice to make a smaller square. A small triangle is cut off the corner where the two folds meet, which is the centre of the original sheet. What is seen on unfolding?",
+  "options": [
+   "Four separate triangular holes",
+   "One triangular hole at a corner",
+   "One diamond-shaped hole at the centre",
+   "Two diamond-shaped holes"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "The cut removes the centre point, leaving a single diamond-shaped hole in the middle."
+ },
+ {
+  "question": "Which capital letter looks exactly the same in a vertical mirror placed beside it?",
+  "options": [
+   "A",
+   "B",
+   "F",
+   "G"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "A has vertical symmetry, so its mirror image is unchanged."
+ },
+ {
+  "question": "What is the mirror image of the lowercase letter b?",
+  "options": [
+   "b",
+   "p",
+   "d",
+   "q"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "A vertical mirror swaps left and right, turning b into d."
+ },
+ {
+  "question": "What is the mirror image of the lowercase letter p?",
+  "options": [
+   "q",
+   "p",
+   "b",
+   "d"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "A vertical mirror swaps left and right, turning p into q."
+ },
+ {
+  "question": "Which capital letter looks exactly the same in its water image (reflection in a horizontal surface below it)?",
+  "options": [
+   "A",
+   "H",
+   "F",
+   "G"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "H has horizontal symmetry, so its water image is unchanged."
+ },
+ {
+  "question": "Which word looks exactly the same in a vertical mirror placed beside it?",
+  "options": [
+   "MOM",
+   "CAT",
+   "DOG",
+   "PEN"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "M and O are mirror-symmetric and MOM reads the same reversed."
+ },
+ {
+  "question": "What is the mirror image of the lowercase letter d?",
+  "options": [
+   "b",
+   "d",
+   "p",
+   "q"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "A vertical mirror swaps left and right, turning d into b."
+ },
+ {
+  "question": "Which capital letter looks exactly the same in its water image?",
+  "options": [
+   "A",
+   "M",
+   "F",
+   "X"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "X has horizontal symmetry, so its water image is unchanged."
+ },
+ {
+  "question": "How many letters of the word MATH look exactly the same in a vertical mirror?",
+  "options": [
+   "5",
+   "6",
+   "3",
+   "4"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Mirror-symmetric letters in MATH number 4."
+ },
+ {
+  "question": "How many letters of the word BOOK look exactly the same in a vertical mirror?",
+  "options": [
+   "2",
+   "3",
+   "4",
+   "1"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Mirror-symmetric letters in BOOK number 2."
+ },
+ {
+  "question": "Which capital letter does NOT look the same in a vertical mirror?",
+  "options": [
+   "H",
+   "O",
+   "F",
+   "X"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "H, O and X have vertical symmetry; F does not."
+ },
+ {
+  "question": "Which capital letter does NOT look the same in its water image?",
+  "options": [
+   "C",
+   "D",
+   "A",
+   "E"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "C, D and E have horizontal symmetry; A does not."
+ },
+ {
+  "question": "What is the mirror image of the lowercase letter q?",
+  "options": [
+   "q",
+   "p",
+   "b",
+   "d"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "A vertical mirror swaps left and right, turning q into p."
+ },
+ {
+  "question": "In standard letter forms, the water image of the capital letter M looks like which capital letter?",
+  "options": [
+   "W",
+   "M",
+   "H",
+   "V"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Flipping M top-to-bottom gives a shape like W."
+ },
+ {
+  "question": "What is the mirror image of the word WOW, read left to right?",
+  "options": [
+   "MOM",
+   "WOM",
+   "OWW",
+   "WOW"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "W and O are mirror-symmetric and WOW reads the same reversed."
+ },
+ {
+  "question": "What is the mirror image of the letters TO, read left to right?",
+  "options": [
+   "TO",
+   "OA",
+   "OT",
+   "TA"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "T and O are mirror-symmetric, but their order reverses to OT."
+ },
+ {
+  "question": "How many letters of the word WAVY look exactly the same in a vertical mirror?",
+  "options": [
+   "5",
+   "6",
+   "3",
+   "4"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "All 4 letters of WAVY have the required symmetry."
+ },
+ {
+  "question": "How many letters of the word CODE look exactly the same in a water image?",
+  "options": [
+   "5",
+   "6",
+   "4",
+   "3"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "All 4 letters of CODE have the required symmetry."
+ },
+ {
+  "question": "What is the mirror image of the word OTTO, read left to right?",
+  "options": [
+   "OTOT",
+   "TOTO",
+   "OTTO",
+   "OTTA"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "O and T are mirror-symmetric and OTTO reads the same reversed."
+ },
+ {
+  "question": "A vertical mirror is placed beside the word CAT. The leftmost symbol in the mirror image is the mirror image of which original letter?",
+  "options": [
+   "C",
+   "A",
+   "None of the letters",
+   "T"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Mirror images reverse left-right order, so the last letter T appears first."
+ },
+ {
+  "question": "What is the water image of the word HIDE, read left to right?",
+  "options": [
+   "HIDE",
+   "EDIH",
+   "HIDF",
+   "DIHE"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "H, I, D and E each have horizontal symmetry and water reflection keeps left-right order."
+ },
+ {
+  "question": "A square is drawn with one diagonal. Which shape can be traced using the drawn lines?",
+  "options": [
+   "Circle",
+   "Pentagon",
+   "Triangle",
+   "Hexagon"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "The diagonal splits the square into two triangles."
+ },
+ {
+  "question": "A circle is drawn inside a square, touching all four sides. Which shape is present as a complete outline in the figure?",
+  "options": [
+   "Triangle",
+   "Pentagon",
+   "Circle",
+   "Hexagon"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "The circle itself is drawn inside the square."
+ },
+ {
+  "question": "A rectangle is divided by one vertical line into two equal parts. Which shape can be traced using the drawn lines?",
+  "options": [
+   "A smaller rectangle",
+   "Circle",
+   "Pentagon",
+   "Hexagon"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Each half of the divided rectangle is a smaller rectangle."
+ },
+ {
+  "question": "A square is drawn with both diagonals. Which shape can be traced using the drawn lines?",
+  "options": [
+   "Circle",
+   "Pentagon",
+   "Right-angled triangle",
+   "Hexagon"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Each diagonal half of the square is a right-angled triangle."
+ },
+ {
+  "question": "A house outline is drawn as a square with a triangle on top sharing the square's top side. Which shape can be traced using the drawn lines?",
+  "options": [
+   "Circle",
+   "Hexagon",
+   "Triangle",
+   "Octagon"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "The roof is a triangle sharing the top side of the square."
+ },
+ {
+  "question": "A 2 by 2 grid of four equal small squares is drawn. Which shape can be traced using the grid lines?",
+  "options": [
+   "A larger square made of the four small squares",
+   "Circle",
+   "Triangle",
+   "Pentagon"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "The outer boundary of the 2 by 2 grid is a larger square."
+ },
+ {
+  "question": "A regular hexagon is drawn with straight lines from its centre to all six vertices. Which shape can be traced using the drawn lines?",
+  "options": [
+   "Circle",
+   "Triangle",
+   "Square",
+   "Pentagon"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Two adjacent radii and one side of the hexagon form a triangle."
+ },
+ {
+  "question": "A triangle has the midpoints of its sides joined to each other. Which shape appears in the middle of the figure?",
+  "options": [
+   "A square",
+   "A circle",
+   "An upside-down triangle",
+   "A pentagon"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Joining the midpoints creates a central inverted triangle."
+ },
+ {
+  "question": "A square is drawn with both diagonals and both lines joining opposite midpoints. Which shape can be traced using the drawn lines?",
+  "options": [
+   "Circle",
+   "Pentagon",
+   "Hexagon",
+   "A smaller square in one corner"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "The two midlines divide the square into four smaller squares, one in each corner."
+ },
+ {
+  "question": "A circle is drawn with one diameter. Which shape can be traced using the drawn lines?",
+  "options": [
+   "Square",
+   "Triangle",
+   "Semicircle",
+   "Pentagon"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "The diameter and half the circumference bound a semicircle."
+ },
+ {
+  "question": "On a standard dice, opposite faces add up to 7. Which number is opposite 1?",
+  "options": [
+   "7",
+   "8",
+   "5",
+   "6"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Opposite faces sum to 7, so 1 is opposite 6."
+ },
+ {
+  "question": "On a standard dice, opposite faces add up to 7. Which number is opposite 2?",
+  "options": [
+   "6",
+   "7",
+   "4",
+   "5"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Opposite faces sum to 7, so 2 is opposite 5."
+ },
+ {
+  "question": "A stack of cubes has 3 cubes in the bottom layer, 2 in the middle layer and 1 on top. How many cubes are in the stack?",
+  "options": [
+   "7",
+   "8",
+   "5",
+   "6"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Total cubes = 3 + 2 + 1 = 6."
+ },
+ {
+  "question": "A 3 by 3 by 3 cube is painted on all outer faces and cut into unit cubes. How many unit cubes have paint on 3 faces?",
+  "options": [
+   "9",
+   "10",
+   "8",
+   "7"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Only the 8 corner cubes have 3 painted faces."
+ },
+ {
+  "question": "How many unit cubes make up a solid 2 by 2 by 2 cube?",
+  "options": [
+   "8",
+   "9",
+   "10",
+   "7"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Total = 2 x 2 x 2 = 8."
+ },
+ {
+  "question": "A 4 by 4 by 4 cube is painted on all outer faces and cut into unit cubes. How many unit cubes have paint on exactly 1 face?",
+  "options": [
+   "24",
+   "28",
+   "16",
+   "32"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Face-centre cubes: 6 x (4-2)^2 = 6 x 4 = 24."
+ },
+ {
+  "question": "A 4 by 4 by 4 cube is painted on all outer faces and cut into unit cubes. How many unit cubes have paint on exactly 2 faces?",
+  "options": [
+   "28",
+   "16",
+   "36",
+   "24"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Edge cubes excluding corners: 12 x (4-2) = 24."
+ },
+ {
+  "question": "A 4 by 4 by 4 cube is painted on all outer faces and cut into unit cubes. How many unit cubes have no paint at all?",
+  "options": [
+   "9",
+   "8",
+   "10",
+   "7"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Interior cubes: (4-2)^3 = 2^3 = 8."
+ },
+ {
+  "question": "A dice net has faces 1, 2, 3, 4 in a row from left to right, with 5 attached above 2 and 6 attached below 2. When folded, which number is opposite 1?",
+  "options": [
+   "4",
+   "3",
+   "5",
+   "2"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "In this net opposite pairs are 1-3, 2-4 and 5-6, so 1 is opposite 3."
+ },
+ {
+  "question": "A dice net has faces 2, 5, 4, 3 in a row from left to right, with 1 attached above 5 and 6 attached below 5. When folded, which number is opposite 5?",
+  "options": [
+   "4",
+   "3",
+   "5",
+   "2"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "In this net opposite pairs are 2-4, 5-3 and 1-6, so 5 is opposite 3."
+ },
+ {
+  "question": "A dice net has faces 6, 1, 2, 5 in a row from left to right, with 3 attached above 1 and 4 attached below 1. When folded, which number is opposite 3?",
+  "options": [
+   "5",
+   "4",
+   "6",
+   "3"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "In this net opposite pairs are 6-2, 1-5 and 3-4, so 3 is opposite 4."
+ },
+ {
+  "question": "A stack has four columns of cubes with heights 3, 2, 2 and 1, standing on separate squares. How many cubes are there in total?",
+  "options": [
+   "9",
+   "8",
+   "10",
+   "7"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Total cubes = 3 + 2 + 2 + 1 = 8."
+ },
+ {
+  "question": "On a standard dice, opposite faces add up to 7. If 3 is on top, which number is at the bottom?",
+  "options": [
+   "5",
+   "6",
+   "3",
+   "4"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Top and bottom are opposite: 7 - 3 = 4."
+ },
+ {
+  "question": "A 5 by 5 by 5 cube is painted on all outer faces and cut into unit cubes. How many unit cubes have paint on exactly 1 face?",
+  "options": [
+   "54",
+   "60",
+   "45",
+   "63"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Face-centre cubes: 6 x (5-2)^2 = 6 x 9 = 54."
+ },
+ {
+  "question": "A 5 by 5 by 5 cube is painted on all outer faces and cut into unit cubes. How many unit cubes have no paint at all?",
+  "options": [
+   "30",
+   "27",
+   "18",
+   "36"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Interior cubes: (5-2)^3 = 3^3 = 27."
+ },
+ {
+  "question": "A 6 by 6 by 6 cube is painted on all outer faces and cut into unit cubes. How many unit cubes have paint on exactly 2 faces?",
+  "options": [
+   "48",
+   "52",
+   "36",
+   "60"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Edge cubes excluding corners: 12 x (6-2) = 48."
+ },
+ {
+  "question": "Nine columns of cubes stand on a 3 by 3 base. Their heights, row by row, are 1, 2, 1, 2, 3, 2, 1, 2, 1. How many cubes are there in total?",
+  "options": [
+   "16",
+   "15",
+   "12",
+   "18"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Sum of heights = 1+2+1+2+3+2+1+2+1 = 15."
+ },
+ {
+  "question": "A dice net has faces 4, 1, 3, 6 in a row from left to right, with 2 attached above 1 and 5 attached below 1. When folded, what is the sum of the numbers opposite 4 and opposite 2?",
+  "options": [
+   "9",
+   "10",
+   "7",
+   "8"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Opposite pairs are 4-3, 1-6 and 2-5, so the required sum is 3 + 5 = 8."
+ },
+ {
+  "question": "On a standard dice, opposite faces add up to 7. The top face is 5 and the front face is 2. What is the sum of the bottom and back faces?",
+  "options": [
+   "7",
+   "8",
+   "9",
+   "6"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Bottom is opposite 5, so 2; back is opposite 2, so 5; sum = 2 + 5 = 7."
+ },
+ {
+  "question": "A solid cuboid is built from unit cubes, 5 cubes long, 4 cubes wide and 3 cubes high. How many unit cubes does it contain?",
+  "options": [
+   "65",
+   "60",
+   "50",
+   "70"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Total = 5 x 4 x 3 = 60."
+ },
+ {
+  "question": "A square is drawn with one diagonal. Counting the whole figure's parts, how many triangles are formed?",
+  "options": [
+   "2",
+   "3",
+   "4",
+   "1"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "One diagonal divides a square into exactly 2 triangles."
+ },
+ {
+  "question": "A 2 by 2 grid of unit squares is drawn. How many squares of all sizes are in the figure?",
+  "options": [
+   "6",
+   "7",
+   "5",
+   "4"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "There are 4 small squares plus 1 large square: 5 in total."
+ },
+ {
+  "question": "In a 3 by 3 number pattern, each row adds up to 15. The third row is 8, 3 and a missing number. What is the missing number?",
+  "options": [
+   "5",
+   "6",
+   "3",
+   "4"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Missing number = 15 - 8 - 3 = 4."
+ },
+ {
+  "question": "A triangle has one line drawn from a vertex to the opposite side. How many triangles are there in total, including the whole triangle?",
+  "options": [
+   "4",
+   "5",
+   "2",
+   "3"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "There are 2 small triangles plus the whole triangle: 3."
+ },
+ {
+  "question": "A square is drawn with both diagonals. How many triangles of all sizes are in the figure?",
+  "options": [
+   "9",
+   "8",
+   "10",
+   "7"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "4 small triangles at the centre plus 4 half-square triangles = 8."
+ },
+ {
+  "question": "A 3 by 3 grid of unit squares is drawn. How many squares of all sizes are in the figure?",
+  "options": [
+   "15",
+   "10",
+   "14",
+   "19"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Squares: 9 of size 1, 4 of size 2 and 1 of size 3; total 14."
+ },
+ {
+  "question": "A rectangle is divided by 3 vertical lines into 4 equal strips. How many rectangles of all widths are in the figure?",
+  "options": [
+   "11",
+   "10",
+   "12",
+   "9"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Rectangles spanning 1, 2, 3 or 4 strips: 4 + 3 + 2 + 1 = 10."
+ },
+ {
+  "question": "In a pattern, the numbers of black squares in three rows are 2, 4 and 6, and each row has 9 squares in total. How many white squares are in the third row?",
+  "options": [
+   "4",
+   "3",
+   "5",
+   "2"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Third row white squares = 9 - 6 = 3."
+ },
+ {
+  "question": "Five points lie in a row on a straight line. How many line segments have both endpoints among these points?",
+  "options": [
+   "10",
+   "11",
+   "12",
+   "9"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Segments = 4 + 3 + 2 + 1 = 10."
+ },
+ {
+  "question": "A rectangle is drawn with both diagonals. How many triangles of all sizes are in the figure?",
+  "options": [
+   "9",
+   "10",
+   "7",
+   "8"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "4 small triangles at the centre plus 4 half-rectangle triangles = 8."
+ },
+ {
+  "question": "A 4 by 4 grid of unit squares is drawn. How many squares of all sizes are in the figure?",
+  "options": [
+   "32",
+   "24",
+   "36",
+   "30"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Squares: 16 + 9 + 4 + 1 = 30."
+ },
+ {
+  "question": "An equilateral triangle has the midpoints of its sides joined, dividing it into 4 congruent small triangles. How many triangles of all sizes are in the figure?",
+  "options": [
+   "6",
+   "7",
+   "5",
+   "4"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "4 small triangles plus the whole triangle = 5."
+ },
+ {
+  "question": "A rectangle is divided by 4 vertical lines into 5 equal strips. How many rectangles of all widths are in the figure?",
+  "options": [
+   "16",
+   "10",
+   "20",
+   "15"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Rectangles spanning 1 to 5 strips: 5 + 4 + 3 + 2 + 1 = 15."
+ },
+ {
+  "question": "In a 3 by 3 pattern, each row and each column adds up to 18. The first row is 5, 7, 6 and the second row is 8, 4, 6. What is the middle number of the third row?",
+  "options": [
+   "8",
+   "9",
+   "7",
+   "6"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Middle column: 7 + 4 + missing = 18, so missing = 7."
+ },
+ {
+  "question": "Six points lie in a row on a straight line. How many line segments have both endpoints among these points?",
+  "options": [
+   "16",
+   "15",
+   "10",
+   "20"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Segments = 5 + 4 + 3 + 2 + 1 = 15."
  }
 ]
 };
