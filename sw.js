@@ -8,14 +8,14 @@
 'use strict';
 
 /* Bump this on each release: 'v2', 'v3', ... */
-const VERSION = '20261221-sscenglish1';
+const VERSION = '20261221-legendscompressed';
 const STATIC_CACHE = 'dp-math-world-static-' + VERSION;
 const RUNTIME_CACHE = 'dp-math-world-runtime-' + VERSION;
 const CURRENT_CACHES = [STATIC_CACHE, RUNTIME_CACHE];
 
 /* App shell only. Deliberately NOT precached:
  * - questions.js (large bank; network-first below, cached after first load)
- * - images/*.jpg Legends photos (~17.5 MB total; cached on first view)
+ * - images/*.svg Legends photos (compressed WebP in SVG, ~1.2 MB total; cached on first view)
  */
 const PRECACHE_URLS = [
   './',
