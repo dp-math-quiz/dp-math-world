@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://dpmathworld.in/images/dp-logo.svg" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:image" content="https://dpmathworld.in/images/dp-logo.svg" />
-  <link rel="stylesheet" href="style.css?v=20261221-paymentmode" />
+  <link rel="stylesheet" href="style.css?v=20261221-ramanujanquiz" />
   <style>
     :root {
       --india-saffron: #FF9933;
@@ -1306,7 +1306,59 @@
     if(b&&(b.classList.contains('focus-mode')||b.classList.contains('quiz-clean-mode')))return false;
     return true;
   };</script>
-  <link rel="stylesheet" href="polish.css?v=20261221-paymentmode" />
+  <link rel="stylesheet" href="polish.css?v=20261221-ramanujanquiz" />
+
+  <style>
+    /* Sanjivani Ramanujan Quiz (Maths Day house competition, temporary) */
+    .rq-card { background:#ffffff; color:#0a194e; border-radius:18px; padding:1.4rem 1.5rem 1.6rem;
+      box-shadow:0 18px 50px rgba(2,6,23,.45); border-top:6px solid #FF9933; margin-bottom:2rem; }
+    .rq-title { font-size:clamp(1.7rem,4vw,2.6rem); font-weight:900; text-align:center; margin:.2rem 0 .3rem; }
+    .rq-sub { text-align:center; color:#475569; font-size:1.05rem; margin:0 0 1.1rem; }
+    .rq-houses { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:.8rem; margin:1rem 0; }
+    .rq-house-chip { border-radius:14px; padding:1rem; text-align:center; font-weight:900; font-size:1.15rem; border:3px solid; }
+    .rq-rules { background:#fff7ed; border:1.5px solid #fed7aa; border-radius:14px; padding:1rem 1.2rem;
+      font-size:1.05rem; line-height:1.65; margin:1rem 0; }
+    .rq-layout { display:grid; grid-template-columns:300px 1fr; gap:1.4rem; align-items:start; }
+    .rq-score { border:2px solid #e2e8f0; border-radius:16px; overflow:hidden; }
+    .rq-score h3 { margin:0; padding:.7rem 1rem; background:#0a194e; color:#fff; font-size:1.05rem; }
+    .rq-score table { width:100%; border-collapse:collapse; font-size:1rem; }
+    .rq-score th, .rq-score td { padding:.65rem .6rem; text-align:center; border-top:1px solid #e2e8f0; }
+    .rq-score th { color:#64748b; font-size:.78rem; text-transform:uppercase; letter-spacing:.04em; }
+    .rq-score td.rq-house-name { text-align:left; font-weight:800; }
+    .rq-score tr.rq-turn { outline:3px solid #0a194e; outline-offset:-3px; background:#fef9c3; }
+    .rq-dot { display:inline-block; width:14px; height:14px; border-radius:50%; margin-right:.45rem; vertical-align:-2px; }
+    .rq-turn-banner { border-radius:14px; padding:.8rem 1.1rem; font-weight:900; font-size:clamp(1.15rem,2.6vw,1.6rem);
+      text-align:center; border:3px solid; margin-bottom:1rem; }
+    .rq-timer-row { display:flex; align-items:center; gap:.8rem; margin-bottom:1rem; }
+    .rq-timer-num { font-family:var(--font-mono,monospace); font-weight:900; font-size:1.5rem; min-width:3.2rem; text-align:center; }
+    .rq-timer-track { flex:1; height:14px; background:#e2e8f0; border-radius:999px; overflow:hidden; }
+    .rq-timer-bar { height:100%; background:#16a34a; border-radius:999px; transition:width .25s linear; }
+    .rq-timer-bar.rq-timer-low { background:#d97706; }
+    .rq-question { font-size:clamp(1.35rem,3.2vw,2.1rem); font-weight:800; line-height:1.4; margin:.4rem 0 1.2rem; }
+    .rq-options { display:grid; grid-template-columns:1fr 1fr; gap:.9rem; }
+    .rq-option { font-size:clamp(1.1rem,2.4vw,1.5rem); font-weight:800; padding:1.05rem 1rem; border-radius:14px;
+      border:2.5px solid #cbd5e1; background:#f8fafc; color:#0a194e; cursor:pointer; min-height:64px; }
+    .rq-option:hover:not(:disabled) { border-color:#FF9933; background:#fff7ed; }
+    .rq-option:disabled { cursor:default; opacity:.92; }
+    .rq-option.rq-correct { background:#dcfce7; border-color:#16a34a; color:#14532d; }
+    .rq-option.rq-wrong { background:#fee2e2; border-color:#dc2626; color:#7f1d1d; }
+    .rq-feedback { border-radius:14px; padding:1rem 1.2rem; font-size:1.1rem; line-height:1.55; margin-top:1.1rem; }
+    .rq-feedback.rq-good { background:#dcfce7; border:1.5px solid #86efac; color:#14532d; }
+    .rq-feedback.rq-bad { background:#fef2f2; border:1.5px solid #fecaca; color:#7f1d1d; }
+    .rq-btn-row { display:flex; gap:.8rem; flex-wrap:wrap; justify-content:center; margin-top:1.3rem; }
+    .rq-big-btn { font-size:1.2rem; font-weight:900; padding:1rem 2.2rem; border-radius:999px; border:none;
+      background:linear-gradient(135deg,#ea580c,#FF9933); color:#fff; cursor:pointer; box-shadow:0 8px 24px rgba(234,88,12,.35); }
+    .rq-ghost-btn { font-size:1.05rem; font-weight:800; padding:.95rem 1.8rem; border-radius:999px;
+      border:2px solid #94a3b8; background:#fff; color:#0a194e; cursor:pointer; }
+    .rq-end-btn { font-size:.85rem; font-weight:700; padding:.45rem 1rem; border-radius:999px;
+      border:1.5px solid #cbd5e1; background:#fff; color:#64748b; cursor:pointer; }
+    .rq-winner { text-align:center; font-size:clamp(1.5rem,3.6vw,2.4rem); font-weight:900; margin:1rem 0; }
+    @media (max-width:860px) {
+      .rq-layout { grid-template-columns:1fr; }
+      .rq-options { grid-template-columns:1fr; }
+      .rq-card { padding:1.1rem 1rem 1.3rem; }
+    }
+  </style>
 </head>
 <body class="legends-visible">
 
@@ -1374,7 +1426,7 @@
   <!-- Navigation Header -->
   <header class="portal-header">
     <div class="brand-wrapper" style="cursor: pointer;" onclick="lpShowView('home')">
-      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261221-paymentmode" alt="DP MATH WORLD logo" width="46" height="46" /></div>
+      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261221-ramanujanquiz" alt="DP MATH WORLD logo" width="46" height="46" /></div>
       <div class="portal-brand">
         <h1 id="headerPortalName">DP_MATH_QUIZ</h1>
         <p id="headerTagline">Maths Made Easy</p>
@@ -1382,7 +1434,7 @@
     </div>
 
     <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; justify-content: center;">
-      <button type="button" class="gk-header-btn" id="headerGkBtn" onclick="lpGoGk()">🌿 Monthly GK Quiz</button>
+      <button type="button" class="gk-header-btn" id="headerGkBtn" onclick="lpGoRamanujan()">🏆 Sanjivani Ramanujan Quiz</button>
       <div id="sessionBar" style="display:none; align-items:center; gap:0.45rem; flex-wrap:wrap; justify-content:center;">
         <button type="button" class="gk-header-btn" id="continueSessionBtn" onclick="continuePersistentSession()">Continue</button>
         <button type="button" class="gk-header-btn" onclick="openProfileFromSession()">👤 My Profile</button>
@@ -1446,7 +1498,7 @@
 
     <section class="lp-section lp-card sb-card" id="foundationMaths">
       <div class="sb-wrap">
-        <img class="sb-img" src="images/strong-base-maths.svg?v=20261221-paymentmode" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
+        <img class="sb-img" src="images/strong-base-maths.svg?v=20261221-ramanujanquiz" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
         <div class="sb-copy">
           <span class="sb-badge">LKG – CLASS 8</span>
           <h3 class="sb-title">STRONG BASE <span>MATHS</span></h3>
@@ -1725,6 +1777,12 @@
         <div id="fmPlayer" style="display:none;"></div>
       </section>
     </div><!-- /foundationView -->
+
+    <!-- ===== Sanjivani Ramanujan Quiz (Maths Day house competition; temporary, GK kept) ===== -->
+    <div id="ramanujanView" style="display:none;">
+      <div class="lp-back-row"><button type="button" class="lp-back-btn" onclick="rqExitToHome()">← Back to Home</button></div>
+      <section class="rq-card"><div id="rqRoot"></div></section>
+    </div>
 
     <!-- ===== Portal view: role tabs, logins, GK, admin (existing flows) ===== -->
     <div id="portalView" style="display:none;">
@@ -2416,7 +2474,7 @@
     <div class="footer-layout">
       
       <div class="teacher-profile-dock">
-        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261221-paymentmode" alt="DP MATH WORLD logo" width="64" height="46" /></div>
+        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261221-ramanujanquiz" alt="DP MATH WORLD logo" width="64" height="46" /></div>
         <div class="dock-info">
           <div class="dock-name" id="dockTeacherName"></div>
           <div class="dock-subline">
@@ -2459,12 +2517,12 @@
   </footer>
 
   <!-- Existing Configuration & Question Banks -->
-  <script src="config.js?v=20261221-paymentmode"></script>
-  <script src="questions.js?v=20261221-paymentmode"></script>
-  <script src="class5-questions.js?v=20261221-paymentmode"></script>
-  <script src="class6-questions.js?v=20261221-paymentmode"></script>
-  <script src="ssc-questions.js?v=20261221-paymentmode"></script>
-  <script src="ssc-reasoning-questions.js?v=20261221-paymentmode"></script>
+  <script src="config.js?v=20261221-ramanujanquiz"></script>
+  <script src="questions.js?v=20261221-ramanujanquiz"></script>
+  <script src="class5-questions.js?v=20261221-ramanujanquiz"></script>
+  <script src="class6-questions.js?v=20261221-ramanujanquiz"></script>
+  <script src="ssc-questions.js?v=20261221-ramanujanquiz"></script>
+  <script src="ssc-reasoning-questions.js?v=20261221-ramanujanquiz"></script>
 
   <!-- Firebase SDK Module (Firestore + Google Auth + Unique Mobile Lock) -->
   <script type="module">
@@ -7107,7 +7165,7 @@ if (typeof module !== "undefined" && module.exports) {
       return "https://wa.me/" + LP_WA_NUMBER + "?text=" + encodeURIComponent(message);
     }
     // --- View router: landing / portal / free-test as separate page-like views ---
-    var LP_VIEWS = ["home", "free-test", "ssc", "rrb", "ctet", "foundation", "school-login", "member-login", "portal", "gk", "admin", "profile", "terms", "privacy", "refund"];
+    var LP_VIEWS = ["home", "free-test", "ssc", "rrb", "ctet", "foundation", "school-login", "member-login", "portal", "gk", "admin", "profile", "terms", "privacy", "refund", "ramanujan-quiz"];
     var LP_LANDING_ANCHORS = ["landingTop", "foundationMaths", "schoolMaths", "competitiveExams", "pricing", "exam-rrb", "exam-banking", "exam-upsc", "exam-kerala-psc"];
     function lpApplyView(view) {
       var landing = document.getElementById("landingView");
@@ -7118,6 +7176,7 @@ if (typeof module !== "undefined" && module.exports) {
       var foundation = document.getElementById("foundationView");
       var legal = document.getElementById("legalView");
       var portal = document.getElementById("portalView");
+      var ramanujan = document.getElementById("ramanujanView");
       if (!landing || !free || !portal) return;
       var isFree = view === "free-test";
       var isCtet = view === "ctet";
@@ -7126,7 +7185,10 @@ if (typeof module !== "undefined" && module.exports) {
       var isFoundation = view === "foundation";
       var isPortal = ["school-login", "member-login", "portal", "gk", "admin", "profile"].indexOf(view) !== -1;
       var isLegal = ["terms", "privacy", "refund"].indexOf(view) !== -1;
-      landing.style.display = (!isFree && !isSsc && !isRrb && !isCtet && !isFoundation && !isPortal && !isLegal) ? "block" : "none";
+      var isRamanujan = view === "ramanujan-quiz";
+      landing.style.display = (!isFree && !isSsc && !isRrb && !isCtet && !isFoundation && !isPortal && !isLegal && !isRamanujan) ? "block" : "none";
+      if (ramanujan) ramanujan.style.display = isRamanujan ? "block" : "none";
+      if (!isRamanujan && typeof rqStopTimer === "function") rqStopTimer();
       if (legal) {
         legal.style.display = isLegal ? "block" : "none";
         ["terms", "privacy", "refund"].forEach(function (k) {
@@ -7156,6 +7218,10 @@ if (typeof module !== "undefined" && module.exports) {
       // Never leave the portal mid-assessment.
       if (typeof isQuizLocked !== "undefined" && isQuizLocked && view !== "portal") {
         alert("Action blocked: Assessment is currently in progress!");
+        return;
+      }
+      if (window.rqStatePlaying && view !== "ramanujan-quiz") {
+        alert("Ramanujan Quiz is in progress! Finish or end the quiz first.");
         return;
       }
       if ("#" + view !== window.location.hash) {
@@ -8114,7 +8180,270 @@ if (typeof module !== "undefined" && module.exports) {
     // guard inside makes double-calls harmless.
     if (typeof restorePersistentSession === "function") restorePersistentSession();
   </script>
-  <script src="polish.js?v=20261221-paymentmode" defer></script>
-  <script src="pwa-register.js?v=20261221-paymentmode" defer></script>
+
+  <script>
+    /* ===== Sanjivani Ramanujan Quiz — Maths Day house competition =====
+       Temporary replacement of the Monthly GK header entry (2026-12-21).
+       GK code/data/route untouched; revert = restore header button.
+       Scores are session-local only; nothing is written to Firestore. */
+    /* RQ-CORE-START */
+    var RQ_HOUSES = [
+      { id: "red",    name: "Indraprastha", colour: "#dc2626", tint: "#fee2e2" },
+      { id: "blue",   name: "Nalanda",      colour: "#2563eb", tint: "#dbeafe" },
+      { id: "yellow", name: "Takshila",     colour: "#a16207", tint: "#fef9c3" },
+      { id: "green",  name: "Vikramshila",  colour: "#16a34a", tint: "#dcfce7" }
+    ];
+    var RQ_QUESTIONS = {"red": [{"level": "easy", "q": "I am a number. Double me and add 6, and you get 26. Who am I?", "options": ["10", "8", "12", "16"], "correct": 0, "why": "Double the number is 26 − 6 = 20, so the number is 10."}, {"level": "easy", "q": "What comes next? 3, 6, 11, 18, 27, ?", "options": ["34", "38", "36", "40"], "correct": 1, "why": "The gaps grow: +3, +5, +7, +9, so next add 11 → 38."}, {"level": "moderate", "q": "What is 3/4 of 48, minus 1/3 of 30?", "options": ["16", "22", "26", "30"], "correct": 2, "why": "3/4 of 48 is 36 and 1/3 of 30 is 10, so 36 − 10 = 26."}, {"level": "moderate", "q": "A square has perimeter 36 cm. What is its area?", "options": ["36", "72", "108", "81"], "correct": 3, "why": "Each side is 36 ÷ 4 = 9 cm, so area = 9 × 9 = 81 cm²."}, {"level": "tricky", "q": "4 printers print 4 posters in 4 minutes. How long do 12 printers take to print 12 posters?", "options": ["12", "4", "3", "16"], "correct": 1, "why": "Each printer prints 1 poster in 4 minutes, so 12 printers print 12 posters in 4 minutes."}, {"level": "easy", "q": "Half of a quarter of 80 is…?", "options": ["20", "5", "10", "40"], "correct": 2, "why": "A quarter of 80 is 20, and half of 20 is 10."}, {"level": "easy", "q": "Two angles of a triangle are 50° and 60°. The third angle is…?", "options": ["60", "80", "90", "70"], "correct": 3, "why": "Angles of a triangle add to 180°, so 180 − 50 − 60 = 70°."}, {"level": "moderate", "q": "If x + x/2 = 36, what is x?", "options": ["24", "18", "12", "27"], "correct": 0, "why": "x + x/2 = 3x/2 = 36, so x = 36 × 2/3 = 24."}, {"level": "moderate", "q": "What is the value of −7 + 12 − 5?", "options": ["10", "0", "-10", "4"], "correct": 1, "why": "−7 + 12 = 5, and 5 − 5 = 0."}, {"level": "tricky", "q": "At 3:15, what is the smaller angle between the hands of a clock?", "options": ["0", "15", "7.5°", "30"], "correct": 2, "why": "Minute hand is at 90°; hour hand has moved 97.5°, so the gap is 7.5°."}], "blue": [{"level": "easy", "q": "I am a number. Triple me and subtract 4, and you get 20. Who am I?", "options": ["6", "8", "9", "12"], "correct": 1, "why": "Triple the number is 20 + 4 = 24, so the number is 8."}, {"level": "easy", "q": "What comes next? 2, 5, 10, 17, 26, ?", "options": ["35", "36", "37", "39"], "correct": 2, "why": "The gaps are +3, +5, +7, +9, so next add 11 → 37."}, {"level": "moderate", "q": "What is 5/6 of 54, minus 2/3 of 21?", "options": ["27", "35", "41", "31"], "correct": 3, "why": "5/6 of 54 is 45 and 2/3 of 21 is 14, so 45 − 14 = 31."}, {"level": "moderate", "q": "A rectangle is 9 cm long and 5 cm wide. What is its perimeter?", "options": ["28", "45", "14", "32"], "correct": 0, "why": "Perimeter = 2 × (9 + 5) = 28 cm. (45 cm² would be the area.)"}, {"level": "tricky", "q": "What is the sum of the first 10 odd numbers: 1 + 3 + 5 + … + 19?", "options": ["90", "110", "100", "95"], "correct": 2, "why": "The sum of the first n odd numbers is n², so 10² = 100."}, {"level": "easy", "q": "What is 25% of 160?", "options": ["25", "60", "80", "40"], "correct": 3, "why": "25% is one quarter, and 160 ÷ 4 = 40."}, {"level": "easy", "q": "Two angles are complementary. One is 35°. The other is…?", "options": ["55", "65", "45", "145"], "correct": 0, "why": "Complementary angles add to 90°, so 90 − 35 = 55°."}, {"level": "moderate", "q": "If 2(x − 3) = 18, what is x?", "options": ["9", "12", "15", "6"], "correct": 1, "why": "x − 3 = 9, so x = 12."}, {"level": "moderate", "q": "What is the value of (−6) × (−4) − 10?", "options": ["-34", "34", "14", "4"], "correct": 2, "why": "(−6) × (−4) = 24, and 24 − 10 = 14."}, {"level": "tricky", "q": "A frog is in a 10 m deep well. Each day it climbs 3 m, then slips back 2 m at night. On which day does it get out?", "options": ["10", "7", "5", "8"], "correct": 3, "why": "It gains 1 m a day; after 7 days it is at 7 m, and on day 8 it climbs 3 m to reach the top."}], "yellow": [{"level": "easy", "q": "I am a number. Seven more than double me is 23. Who am I?", "options": ["15", "10", "8", "6"], "correct": 2, "why": "Double the number is 23 − 7 = 16, so the number is 8."}, {"level": "easy", "q": "What comes next? 100, 95, 85, 70, 50, ?", "options": ["30", "35", "20", "25"], "correct": 3, "why": "Subtract 5, 10, 15, 20, so next subtract 25 → 25."}, {"level": "moderate", "q": "What is 7/8 of 64, plus 1/4 of 36?", "options": ["65", "56", "61", "72"], "correct": 0, "why": "7/8 of 64 is 56 and 1/4 of 36 is 9, so 56 + 9 = 65."}, {"level": "moderate", "q": "A circle has diameter 14 cm. Its circumference is…? (Take π = 22/7)", "options": ["154", "44", "22", "88"], "correct": 1, "why": "Circumference = π × diameter = 22/7 × 14 = 44 cm."}, {"level": "tricky", "q": "What is 1 + 2 + 3 + … + 20?", "options": ["200", "220", "190", "210"], "correct": 3, "why": "Pair 1+20, 2+19, … : 10 pairs of 21 give 210."}, {"level": "easy", "q": "What is 3/5 of 75?", "options": ["45", "25", "50", "60"], "correct": 0, "why": "75 ÷ 5 = 15, and 15 × 3 = 45."}, {"level": "easy", "q": "Angles on a straight line: one angle is 125°. The other is…?", "options": ["65", "55", "45", "75"], "correct": 1, "why": "Angles on a straight line add to 180°, so 180 − 125 = 55°."}, {"level": "moderate", "q": "If 3x − 7 = 2x + 5, what is x?", "options": ["2", "-2", "12", "18"], "correct": 2, "why": "3x − 2x = 5 + 7, so x = 12."}, {"level": "moderate", "q": "What is the value of −15 − (−9) + 4?", "options": ["-20", "2", "-10", "-2"], "correct": 3, "why": "−15 + 9 + 4 = −2."}, {"level": "tricky", "q": "A father's age is 3 times his son's age. Together they are 48 years old. How old is the son?", "options": ["12", "16", "24", "10"], "correct": 0, "why": "Son + 3 × son = 4 × son = 48, so the son is 12 years old."}], "green": [{"level": "easy", "q": "I am a number. A quarter of me is 9. Who am I?", "options": ["18", "27", "45", "36"], "correct": 3, "why": "If a quarter is 9, the whole number is 9 × 4 = 36."}, {"level": "easy", "q": "What comes next? 2, 3, 5, 8, 13, ?", "options": ["21", "18", "20", "26"], "correct": 0, "why": "Each number is the sum of the two before it: 8 + 13 = 21."}, {"level": "moderate", "q": "What is 2/3 of 90, minus 3/5 of 50?", "options": ["20", "30", "40", "90"], "correct": 1, "why": "2/3 of 90 is 60 and 3/5 of 50 is 30, so 60 − 30 = 30."}, {"level": "moderate", "q": "A square has area 121 cm². What is its perimeter?", "options": ["121", "22", "44", "33"], "correct": 2, "why": "Each side is √121 = 11 cm, so perimeter = 4 × 11 = 44 cm."}, {"level": "tricky", "q": "8 friends meet and each pair shakes hands exactly once. How many handshakes are there?", "options": ["28", "64", "56", "16"], "correct": 0, "why": "Each of 8 people shakes 7 hands, counted twice: 8 × 7 ÷ 2 = 28."}, {"level": "easy", "q": "What is 60% of 50?", "options": ["20", "30", "35", "40"], "correct": 1, "why": "10% of 50 is 5, so 60% is 6 × 5 = 30."}, {"level": "easy", "q": "A triangle has perimeter 40 cm. Two sides are 12 cm and 15 cm. The third side is…?", "options": ["27", "17", "13", "23"], "correct": 2, "why": "40 − 12 − 15 = 13 cm."}, {"level": "moderate", "q": "If x/4 + 5 = 14, what is x?", "options": ["9", "19", "24", "36"], "correct": 3, "why": "x/4 = 9, so x = 36."}, {"level": "moderate", "q": "What is the value of (−8) + (−6) − (−10)?", "options": ["-4", "-24", "4", "-14"], "correct": 0, "why": "−8 − 6 + 10 = −4."}, {"level": "tricky", "q": "Ramanujan's famous number 1729 is the smallest number that can be written as a sum of two cubes in two ways. Which pair of cubes gives 1729?", "options": ["2³ + 11³ and 9³ + 10³", "1³ + 12³ and 9³ + 10³", "1³ + 12³ and 8³ + 10³", "3³ + 12³ and 9³ + 10³"], "correct": 1, "why": "1 + 1728 = 1729 and 729 + 1000 = 1729."}]};
+    var RQ_SECONDS = 60;
+    var RQ_FIRST_ROUNDS = 5;
+    var RQ_TOTAL_ROUNDS = 10;
+    function rqNewState() {
+      var scores = {};
+      RQ_HOUSES.forEach(function (h) { scores[h.id] = { correct: 0, wrong: 0, points: 0 }; });
+      return { turn: 0, phase: "playing", answered: false, chosen: -1, outcome: "", scores: scores, endedEarly: false };
+    }
+    function rqHouseAtTurn(turn) { return RQ_HOUSES[turn % RQ_HOUSES.length]; }
+    function rqRoundAtTurn(turn) { return Math.floor(turn / RQ_HOUSES.length) + 1; }
+    function rqQuestionAtTurn(turn) {
+      var house = rqHouseAtTurn(turn);
+      return RQ_QUESTIONS[house.id][rqRoundAtTurn(turn) - 1];
+    }
+    function rqScoreAnswer(state, houseId, outcome) {
+      var s = state.scores[houseId];
+      if (outcome === "correct") { s.correct += 1; s.points += 5; }
+      else { s.wrong += 1; s.points -= 1; } /* wrong or timeout */
+      return s;
+    }
+    function rqStandings(state) {
+      return RQ_HOUSES.map(function (h) {
+        var s = state.scores[h.id];
+        return { id: h.id, name: h.name, colour: h.colour, tint: h.tint,
+                 correct: s.correct, wrong: s.wrong, points: s.points };
+      }).sort(function (a, b) { return (b.points - a.points) || (b.correct - a.correct); });
+    }
+    function rqWinners(state) {
+      var st = rqStandings(state);
+      return st.filter(function (r) { return r.points === st[0].points && r.correct === st[0].correct; });
+    }
+    /* RQ-CORE-END */
+
+    var rqState = null;
+    var rqTimer = null;
+    var rqDeadline = 0;
+    window.rqStatePlaying = false;
+
+    function rqEsc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+    function rqRoot() { return document.getElementById("rqRoot"); }
+    function rqStopTimer() { if (rqTimer) { clearInterval(rqTimer); rqTimer = null; } }
+    function rqSetPlaying(on) {
+      window.rqStatePlaying = !!on;
+      document.body.classList.toggle("focus-mode", !!on);
+      try { window.dispatchEvent(new CustomEvent("dp-visual-state")); } catch (e) {}
+    }
+    function lpGoRamanujan() {
+      lpShowView("ramanujan-quiz");
+      if (!rqState) rqRenderStart();
+    }
+    function rqExitToHome() {
+      if (rqState && (rqState.phase === "playing" || rqState.phase === "extra" || rqState.phase === "break")) {
+        alert("Ramanujan Quiz is in progress! Finish or end the quiz first.");
+        return;
+      }
+      rqStopTimer(); rqSetPlaying(false); rqState = null;
+      lpShowView("home");
+    }
+    function rqScoreTableHTML(currentHouseId) {
+      var st = rqState ? rqStandings(rqState) : RQ_HOUSES.map(function (h) {
+        return { id: h.id, name: h.name, colour: h.colour, correct: 0, wrong: 0, points: 0 };
+      });
+      var anyPlayed = st.some(function (r) { return r.correct + r.wrong > 0; });
+      var top = st[0].points;
+      var rows = RQ_HOUSES.map(function (h) {
+        var r = st.filter(function (x) { return x.id === h.id; })[0];
+        var crown = (anyPlayed && r.points === top) ? " 👑" : "";
+        return '<tr' + (h.id === currentHouseId ? ' class="rq-turn"' : "") + '>' +
+          '<td class="rq-house-name"><span class="rq-dot" style="background:' + h.colour + '"></span>' +
+          rqEsc(h.name) + crown + "</td><td>" + r.correct + "</td><td>" + r.wrong +
+          "</td><td><strong>" + r.points + "</strong></td></tr>";
+      }).join("");
+      return '<div class="rq-score"><h3>🏆 Score Table</h3><table>' +
+        "<tr><th style=\"text-align:left\">House</th><th>✓ Correct</th><th>✗ Wrong</th><th>Points</th></tr>" +
+        rows + "</table></div>";
+    }
+    function rqRenderStart() {
+      rqStopTimer(); rqSetPlaying(false); rqState = null;
+      var chips = RQ_HOUSES.map(function (h) {
+        return '<div class="rq-house-chip" style="background:' + h.tint + ";border-color:" + h.colour +
+          ";color:" + h.colour + '"><span class="rq-dot" style="background:' + h.colour + '"></span>' +
+          rqEsc(h.name) + "</div>";
+      }).join("");
+      rqRoot().innerHTML =
+        '<div class="rq-title">🏆 Sanjivani Ramanujan Quiz</div>' +
+        '<p class="rq-sub">Maths Day House Competition • Class 7 Riddles &amp; Trick Questions</p>' +
+        '<div class="rq-houses">' + chips + "</div>" +
+        '<div class="rq-rules"><strong>How to play:</strong> Houses take turns — ' +
+        "Indraprastha → Nalanda → Takshila → Vikramshila. Each house gets its own questions.<br/>" +
+        "✅ Correct answer: <strong>+5 points</strong> &nbsp;•&nbsp; ❌ Wrong / time out: <strong>−1 point</strong><br/>" +
+        "⏱️ <strong>" + RQ_SECONDS + " seconds</strong> per question &nbsp;•&nbsp; " +
+        "First <strong>" + RQ_FIRST_ROUNDS + " rounds</strong>, then extra questions if time permits.</div>" +
+        '<div class="rq-btn-row"><button type="button" class="rq-big-btn" onclick="rqStart()">▶ Start Competition</button></div>';
+      window.scrollTo(0, 0);
+    }
+    function rqStart() {
+      rqState = rqNewState();
+      rqSetPlaying(true);
+      rqRenderQuestion();
+    }
+    function rqRenderQuestion() {
+      var house = rqHouseAtTurn(rqState.turn);
+      var round = rqRoundAtTurn(rqState.turn);
+      var q = rqQuestionAtTurn(rqState.turn);
+      rqState.answered = false; rqState.chosen = -1; rqState.outcome = "";
+      var letters = ["A", "B", "C", "D"];
+      var opts = q.options.map(function (opt, i) {
+        return '<button type="button" class="rq-option" id="rqOpt' + i + '" onclick="rqAnswer(' + i + ')">' +
+          letters[i] + ". " + rqEsc(opt) + "</button>";
+      }).join("");
+      rqRoot().innerHTML =
+        '<div class="rq-layout"><div>' + rqScoreTableHTML(house.id) + "</div><div>" +
+        '<div class="rq-turn-banner" style="background:' + house.tint + ";border-color:" + house.colour +
+        ";color:" + house.colour + '">Round ' + round + " of " + RQ_TOTAL_ROUNDS + " • " +
+        rqEsc(house.name) + "'s Turn</div>" +
+        '<div class="rq-timer-row"><div class="rq-timer-num" id="rqTimerNum">' + RQ_SECONDS +
+        '</div><div class="rq-timer-track"><div class="rq-timer-bar" id="rqTimerBar" style="width:100%"></div></div></div>' +
+        '<div class="rq-question">' + rqEsc(q.q) + "</div>" +
+        '<div class="rq-options">' + opts + "</div>" +
+        '<div id="rqFeedback"></div>' +
+        '<div class="rq-btn-row" id="rqNextRow" style="display:none"></div>' +
+        '<div class="rq-btn-row"><button type="button" class="rq-end-btn" onclick="rqEndEarly()">End Quiz</button></div>' +
+        "</div></div>";
+      window.scrollTo(0, 0);
+      rqStartTimer();
+    }
+    function rqStartTimer() {
+      rqStopTimer();
+      rqDeadline = Date.now() + RQ_SECONDS * 1000;
+      rqTimer = setInterval(function () {
+        var leftMs = rqDeadline - Date.now();
+        var left = Math.max(0, Math.ceil(leftMs / 1000));
+        var num = document.getElementById("rqTimerNum");
+        var bar = document.getElementById("rqTimerBar");
+        if (num) num.textContent = left;
+        if (bar) {
+          bar.style.width = Math.max(0, (leftMs / (RQ_SECONDS * 1000)) * 100) + "%";
+          if (left <= 10) bar.classList.add("rq-timer-low");
+        }
+        if (leftMs <= 0) { rqStopTimer(); rqAnswer(-1); }
+      }, 200);
+    }
+    function rqAnswer(choice) {
+      if (!rqState || (rqState.phase !== "playing" && rqState.phase !== "extra") || rqState.answered) return;
+      rqStopTimer();
+      rqState.answered = true;
+      rqState.chosen = choice;
+      var house = rqHouseAtTurn(rqState.turn);
+      var q = rqQuestionAtTurn(rqState.turn);
+      var outcome = choice === -1 ? "timeout" : (choice === q.correct ? "correct" : "wrong");
+      rqState.outcome = outcome;
+      rqScoreAnswer(rqState, house.id, outcome);
+      /* Refresh score table in place */
+      var layout = rqRoot().querySelector(".rq-layout");
+      if (layout && layout.firstChild) layout.firstChild.innerHTML = rqScoreTableHTML(house.id);
+      q.options.forEach(function (opt, i) {
+        var btn = document.getElementById("rqOpt" + i);
+        if (!btn) return;
+        btn.disabled = true;
+        if (i === q.correct) btn.classList.add("rq-correct");
+        else if (i === choice) btn.classList.add("rq-wrong");
+      });
+      var letters = ["A", "B", "C", "D"];
+      var fb = document.getElementById("rqFeedback");
+      if (fb) {
+        var head = outcome === "correct" ? "✅ Correct! +5 points for " + house.name + "!"
+          : outcome === "timeout" ? "⏰ Time out! −1 point for " + house.name + "."
+          : "❌ Wrong! −1 point for " + house.name + ".";
+        fb.innerHTML = '<div class="rq-feedback ' + (outcome === "correct" ? "rq-good" : "rq-bad") + '">' +
+          "<strong>" + rqEsc(head) + "</strong><br/>Correct answer: <strong>" +
+          letters[q.correct] + ". " + rqEsc(q.options[q.correct]) + "</strong><br/>" +
+          rqEsc(q.why) + "</div>";
+      }
+      var nextRow = document.getElementById("rqNextRow");
+      if (nextRow) {
+        nextRow.style.display = "flex";
+        nextRow.innerHTML = '<button type="button" class="rq-big-btn" onclick="rqNext()">Next ▶</button>';
+      }
+    }
+    function rqNext() {
+      if (!rqState || !rqState.answered) return;
+      rqState.turn += 1;
+      if (rqState.turn === RQ_FIRST_ROUNDS * RQ_HOUSES.length && rqState.phase === "playing") {
+        rqState.phase = "break";
+        rqRenderBreak();
+        return;
+      }
+      if (rqState.turn >= RQ_TOTAL_ROUNDS * RQ_HOUSES.length) {
+        rqFinish();
+        return;
+      }
+      rqRenderQuestion();
+    }
+    function rqStandingsHTML() {
+      var medals = ["🥇", "🥈", "🥉", "4️⃣"];
+      return rqStandings(rqState).map(function (r, i) {
+        return '<div class="rq-house-chip" style="background:' + r.tint + ";border-color:" + r.colour +
+          ";color:" + r.colour + '">' + medals[i] + " " + rqEsc(r.name) + "<br/>" +
+          r.points + " points • ✓ " + r.correct + " • ✗ " + r.wrong + "</div>";
+      }).join("");
+    }
+    function rqRenderBreak() {
+      rqStopTimer();
+      rqRoot().innerHTML =
+        '<div class="rq-title">⏸️ After ' + RQ_FIRST_ROUNDS + " Rounds</div>" +
+        '<p class="rq-sub">Standings so far — continue with extra questions if time permits.</p>' +
+        '<div class="rq-layout"><div>' + rqScoreTableHTML(null) + '</div><div>' +
+        '<div class="rq-houses" style="grid-template-columns:1fr 1fr">' + rqStandingsHTML() + "</div>" +
+        '<div class="rq-btn-row">' +
+        '<button type="button" class="rq-big-btn" onclick="rqContinueExtra()">▶ Continue — Extra Questions (Rounds 6–10)</button>' +
+        '<button type="button" class="rq-ghost-btn" onclick="rqFinish()">Finish &amp; Show Winner</button>' +
+        "</div></div></div>";
+      window.scrollTo(0, 0);
+    }
+    function rqContinueExtra() {
+      if (!rqState || rqState.phase !== "break") return;
+      rqState.phase = "extra";
+      rqRenderQuestion();
+    }
+    function rqEndEarly() {
+      if (!rqState || (rqState.phase !== "playing" && rqState.phase !== "extra")) return;
+      if (!confirm("End the quiz now and show the final standings?")) return;
+      rqState.endedEarly = true;
+      rqFinish();
+    }
+    function rqFinish() {
+      rqStopTimer();
+      rqState.phase = "final";
+      rqSetPlaying(false);
+      var winners = rqWinners(rqState);
+      var winnerText = winners.length === 1
+        ? "🏆 Winner: " + winners[0].name + "!"
+        : "🤝 Tie between " + winners.map(function (w) { return w.name; }).join(" & ") + "!";
+      rqRoot().innerHTML =
+        '<div class="rq-title">🏆 Final Standings</div>' +
+        (rqState.endedEarly ? '<p class="rq-sub">(Quiz ended early)</p>' : "") +
+        '<div class="rq-winner">' + rqEsc(winnerText) + "</div>" +
+        '<div class="rq-layout"><div>' + rqScoreTableHTML(null) + '</div><div>' +
+        '<div class="rq-houses" style="grid-template-columns:1fr 1fr">' + rqStandingsHTML() + "</div>" +
+        '<div class="rq-btn-row">' +
+        '<button type="button" class="rq-big-btn" onclick="rqStart()">↻ Play Again</button>' +
+        '<button type="button" class="rq-ghost-btn" onclick="rqRenderStart()">Back to Quiz Home</button>' +
+        "</div></div></div>";
+      window.scrollTo(0, 0);
+    }
+    rqRenderStart();
+  </script>
+  <script src="polish.js?v=20261221-ramanujanquiz" defer></script>
+  <script src="pwa-register.js?v=20261221-ramanujanquiz" defer></script>
 </body>
 </html>
