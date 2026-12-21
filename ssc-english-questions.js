@@ -2,12 +2,14 @@
  * Batch 1 (2026-12-21): Synonyms, Antonyms — 100 each.
  * Batch 2 (2026-12-21): One Word Substitution, Idioms and Phrases — 100 each.
  * Batch 3 (2026-12-21): Spelling, Error Spotting — 100 each.
+ * Batch 4 (2026-12-21): Sentence Improvement, Fill in the Blanks — 100 each.
  * Plan: 10 topics x 100 = 1000 (Synonyms, Antonyms, One Word Substitution,
  * Idioms and Phrases, Spelling, Error Spotting, Sentence Improvement,
  * Fill in the Blanks, Active-Passive and Direct-Indirect, Para Jumbles
  * and Cloze). Each topic 30 Easy + 40 Moderate + 30 Difficult.
  * Original questions with explanations; exactly one correct option each.
- * Gated by the SSC pack (same pack as Quant and Reasoning).
+ * Gated by SSC Premium (same pack as Quant and Reasoning); free tier
+ * covers only the first 2 SSC Quant topics.
  */
 const SSC_ENGLISH_TOPICS = {
  "synonyms": [
@@ -7220,6 +7222,2410 @@ const SSC_ENGLISH_TOPICS = {
    "correct": 3,
    "difficulty": "easy",
    "explanation": "Tense: after 'did not', use the base form of the verb. Correction: 'go to school'."
+  }
+ ],
+ "improvement": [
+  {
+   "question": "Improve the bracketed part: She is [senior than] me in service.",
+   "options": [
+    "senior to",
+    "senior from",
+    "senior than",
+    "more senior than"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Rule: Latin comparatives like 'senior' take 'to'. Corrected: She is senior to me in service."
+  },
+  {
+   "question": "Improve the bracketed part: The committee [have] submitted its report.",
+   "options": [
+    "were",
+    "has",
+    "have",
+    "are"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Rule: Committee as a unit takes singular verb with 'its'. Corrected: The committee has submitted its report."
+  },
+  {
+   "question": "Improve the bracketed part: She [do not] like coffee in the morning.",
+   "options": [
+    "has not do",
+    "do not",
+    "does not",
+    "is not"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Rule: Third-person singular subject takes 'does not' + base verb. Corrected: She does not like coffee in the morning."
+  },
+  {
+   "question": "Improve the bracketed part: The furniture [are] made of teak wood.",
+   "options": [
+    "were",
+    "have",
+    "are",
+    "is"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Rule: 'furniture' is uncountable singular. Corrected: The furniture is made of teak wood."
+  },
+  {
+   "question": "Improve the bracketed part: He is taller [then] his brother.",
+   "options": [
+    "than",
+    "to",
+    "from",
+    "then"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Rule: Comparative 'taller' is followed by 'than'. Corrected: He is taller than his brother."
+  },
+  {
+   "question": "Improve the bracketed part: The patient was operated [by] the doctor yesterday.",
+   "options": [
+    "with by",
+    "on by",
+    "from by",
+    "by"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Rule: 'operate on' a patient; passive needs 'on'. Corrected: The patient was operated on by the doctor yesterday."
+  },
+  {
+   "question": "Improve the bracketed part: She is not only intelligent [but hardworking also].",
+   "options": [
+    "but hardworking also",
+    "but hardworking",
+    "but also hardworking",
+    "and also hardworking but"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Rule: 'not only...but also' is the correlative pair. Corrected: She is not only intelligent but also hardworking."
+  },
+  {
+   "question": "Improve the bracketed part: She prefers tea [than] coffee.",
+   "options": [
+    "over than",
+    "than",
+    "from",
+    "to"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Rule: 'prefer...to' is correct, not 'than'. Corrected: She prefers tea to coffee."
+  },
+  {
+   "question": "Improve the bracketed part: Each of the players [were] given a medal.",
+   "options": [
+    "was",
+    "were",
+    "are",
+    "have"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Rule: 'Each' is singular. Corrected: Each of the players was given a medal."
+  },
+  {
+   "question": "Improve the bracketed part: He succeeded [to win] the state-level sports medal.",
+   "options": [
+    "for win",
+    "in winning",
+    "win",
+    "to win"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Rule: 'succeed in' + gerund. Corrected: He succeeded in winning the state-level sports medal."
+  },
+  {
+   "question": "Improve the bracketed part: She speaks [as fluent as] her teacher.",
+   "options": [
+    "as fluency as",
+    "so fluent as",
+    "as fluently as",
+    "as fluent as"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Rule: Adverb 'fluently' modifies 'speaks' in 'as...as'. Corrected: She speaks as fluently as her teacher."
+  },
+  {
+   "question": "Improve the bracketed part: He is afraid [from] dogs.",
+   "options": [
+    "with",
+    "from",
+    "by",
+    "of"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Rule: 'afraid of' is correct. Corrected: He is afraid of dogs."
+  },
+  {
+   "question": "Improve the bracketed part: She [go] to the market every Sunday.",
+   "options": [
+    "goes",
+    "gone",
+    "going",
+    "go"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Rule: Third-person singular present simple ends in -s/-es. Corrected: She goes to the market every Sunday."
+  },
+  {
+   "question": "Improve the bracketed part: The criteria for selection [is] clearly mentioned in the notice.",
+   "options": [
+    "has",
+    "are",
+    "is",
+    "was"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Rule: 'criteria' is plural (singular: criterion), so it takes a plural verb. Corrected: The criteria for selection are clearly mentioned in the notice."
+  },
+  {
+   "question": "Improve the bracketed part: Ten kilometres [are] a long distance to walk.",
+   "options": [
+    "were",
+    "are",
+    "is",
+    "have"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Rule: Distance as a unit takes singular verb. Corrected: Ten kilometres is a long distance to walk."
+  },
+  {
+   "question": "Improve the bracketed part: I [am having] a new bicycle.",
+   "options": [
+    "am having",
+    "has",
+    "is having",
+    "have"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Rule: Possession 'have' is not used in continuous form here. Corrected: I have a new bicycle."
+  },
+  {
+   "question": "Improve the bracketed part: No sooner had the match started [when] rain interrupted play.",
+   "options": [
+    "than",
+    "then",
+    "when",
+    "that"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Rule: 'No sooner...than'. Corrected: No sooner had the match started than rain interrupted play."
+  },
+  {
+   "question": "Improve the bracketed part: He has [much] friends in school.",
+   "options": [
+    "more much",
+    "many",
+    "a much",
+    "much"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Rule: 'many' is used with countable plural 'friends'. Corrected: He has many friends in school."
+  },
+  {
+   "question": "Improve the bracketed part: The children are playing [in] the ground.",
+   "options": [
+    "inside of",
+    "in",
+    "on",
+    "at of"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Rule: 'on the ground' is correct for a surface. Corrected: The children are playing on the ground."
+  },
+  {
+   "question": "Improve the bracketed part: He insisted that she [was] present at the inquiry.",
+   "options": [
+    "were being",
+    "is being",
+    "was",
+    "be"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Rule: Mandative subjunctive after 'insist that' uses base form 'be'. Corrected: He insisted that she be present at the inquiry."
+  },
+  {
+   "question": "Improve the bracketed part: They [has finished] their homework already.",
+   "options": [
+    "have finished",
+    "has finish",
+    "is finished",
+    "has finished"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Rule: Plural subject 'they' takes 'have' in present perfect. Corrected: They have finished their homework already."
+  },
+  {
+   "question": "Improve the bracketed part: She would rather [to stay] home than travel in rain.",
+   "options": [
+    "to stay",
+    "stay",
+    "stayed",
+    "staying"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Rule: 'would rather' + bare infinitive. Corrected: She would rather stay home than travel in rain."
+  },
+  {
+   "question": "Improve the bracketed part: This book is [more better] than that one.",
+   "options": [
+    "more better",
+    "more good",
+    "better",
+    "best"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Rule: 'better' is already comparative; do not add 'more'. Corrected: This book is better than that one."
+  },
+  {
+   "question": "Improve the bracketed part: The students [was] present in the classroom yesterday.",
+   "options": [
+    "is",
+    "be",
+    "was",
+    "were"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Rule: Plural subject 'students' takes 'were' in past tense. Corrected: The students were present in the classroom yesterday."
+  },
+  {
+   "question": "Improve the bracketed part: He [scarcely] had finished eating when guests arrived.",
+   "options": [
+    "had scarcely",
+    "had scarcely had",
+    "scarcely has",
+    "scarcely had"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Rule: Inversion after 'scarcely' at start: 'Scarcely had he...'; here subject before verb needs 'had scarcely'. Corrected: He had scarcely finished eating when guests arrived."
+  },
+  {
+   "question": "Improve the bracketed part: I wish I [know] the answer to this question.",
+   "options": [
+    "know",
+    "knew",
+    "knows",
+    "known"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Rule: 'I wish' for present unreal uses past simple. Corrected: I wish I knew the answer to this question."
+  },
+  {
+   "question": "Improve the bracketed part: The news [are] not good today.",
+   "options": [
+    "were",
+    "are",
+    "is",
+    "have"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Rule: 'news' is uncountable singular. Corrected: The news is not good today."
+  },
+  {
+   "question": "Improve the bracketed part: She has a [five-years-old] daughter.",
+   "options": [
+    "five year olds",
+    "five-years-old",
+    "five-years old",
+    "five-year-old"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Rule: Compound adjective before noun uses singular 'year'. Corrected: She has a five-year-old daughter."
+  },
+  {
+   "question": "Improve the bracketed part: He is used [to get up] early in the morning.",
+   "options": [
+    "to getting up",
+    "to get up",
+    "get up",
+    "for get up"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Rule: 'be used to' + gerund. Corrected: He is used to getting up early in the morning."
+  },
+  {
+   "question": "Improve the bracketed part: He was charged [for] murder by the police.",
+   "options": [
+    "for",
+    "with",
+    "by with",
+    "of with"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Rule: 'charged with' an offence. Corrected: He was charged with murder by the police."
+  },
+  {
+   "question": "Improve the bracketed part: If I [was] you, I would accept the offer.",
+   "options": [
+    "was",
+    "am",
+    "were",
+    "had been being"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Rule: Unreal condition uses subjunctive 'were'. Corrected: If I were you, I would accept the offer."
+  },
+  {
+   "question": "Improve the bracketed part: She was [too tired that] she could not walk further.",
+   "options": [
+    "too tired than",
+    "very tired that",
+    "too tired that",
+    "so tired that"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Rule: 'so...that' shows result; 'too...to' is different. Corrected: She was so tired that she could not walk further."
+  },
+  {
+   "question": "Improve the bracketed part: The meeting starts [in] 10 o'clock.",
+   "options": [
+    "at",
+    "in",
+    "by of",
+    "on"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Rule: 'at' is used with clock time. Corrected: The meeting starts at 10 o'clock."
+  },
+  {
+   "question": "Improve the bracketed part: Please give [I] a glass of water.",
+   "options": [
+    "I",
+    "me",
+    "my",
+    "mine"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Rule: Object pronoun 'me' follows the verb 'give'. Corrected: Please give me a glass of water."
+  },
+  {
+   "question": "Improve the bracketed part: Please switch [of] the fan.",
+   "options": [
+    "out of",
+    "off of",
+    "off",
+    "of"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Rule: 'switch off' is the correct phrasal verb. Corrected: Please switch off the fan."
+  },
+  {
+   "question": "Improve the bracketed part: Not only [he is] talented, but he is also disciplined.",
+   "options": [
+    "does he is",
+    "he are",
+    "he is",
+    "is he"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Rule: Inversion after 'Not only' at sentence start. Corrected: Not only is he talented, but he is also disciplined."
+  },
+  {
+   "question": "Improve the bracketed part: He bought [a] umbrella from the shop.",
+   "options": [
+    "an",
+    "some an",
+    "the an",
+    "a"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Rule: 'umbrella' begins with a vowel sound, so use 'an'. Corrected: He bought an umbrella from the shop."
+  },
+  {
+   "question": "Improve the bracketed part: She speaks English [fluent].",
+   "options": [
+    "fluent",
+    "fluently",
+    "more fluent",
+    "fluency"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Rule: An adverb modifies the verb 'speaks'. Corrected: She speaks English fluently."
+  },
+  {
+   "question": "Improve the bracketed part: I have lived here [since five years].",
+   "options": [
+    "since five year",
+    "since five years",
+    "for five years",
+    "from five years"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Rule: 'for' is used with a duration, 'since' with a point of time. Corrected: I have lived here for five years."
+  },
+  {
+   "question": "Improve the bracketed part: There [is] many trees in the park.",
+   "options": [
+    "is",
+    "was",
+    "be",
+    "are"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Rule: 'many trees' is plural, so use 'are'. Corrected: There are many trees in the park."
+  },
+  {
+   "question": "Improve the bracketed part: He has [less] books than his sister.",
+   "options": [
+    "fewer",
+    "lesser",
+    "less",
+    "fewest"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Rule: 'fewer' for countable nouns, 'less' for uncountable. Corrected: He has fewer books than his sister."
+  },
+  {
+   "question": "Improve the bracketed part: If he [would have studied], he would have passed.",
+   "options": [
+    "has studied",
+    "had studied",
+    "studies",
+    "would have studied"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Rule: Third conditional uses past perfect in if-clause. Corrected: If he had studied, he would have passed."
+  },
+  {
+   "question": "Improve the bracketed part: The more you practise, [more confident] you become.",
+   "options": [
+    "the most confident",
+    "more confident",
+    "the more confident",
+    "most confident"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Rule: Parallel comparative: 'the more..., the more...'. Corrected: The more you practise, the more confident you become."
+  },
+  {
+   "question": "Improve the bracketed part: I look forward [to meet] you soon.",
+   "options": [
+    "to meet",
+    "meet",
+    "for meet",
+    "to meeting"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Rule: 'look forward to' + gerund. Corrected: I look forward to meeting you soon."
+  },
+  {
+   "question": "Improve the bracketed part: He is capable [to do] this difficult task.",
+   "options": [
+    "of doing",
+    "for doing",
+    "in do",
+    "to do"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Rule: 'capable of' + gerund. Corrected: He is capable of doing this difficult task."
+  },
+  {
+   "question": "Improve the bracketed part: She is [a honest] girl in our class.",
+   "options": [
+    "honest",
+    "an honest",
+    "the honestest",
+    "a honest"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Rule: 'honest' begins with a vowel sound, so use 'an'. Corrected: She is an honest girl in our class."
+  },
+  {
+   "question": "Improve the bracketed part: The manager, along with his staff, [were] present at the meeting.",
+   "options": [
+    "have been",
+    "are",
+    "was",
+    "were"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Rule: 'along with' does not make subject plural. Corrected: The manager, along with his staff, was present at the meeting."
+  },
+  {
+   "question": "Improve the bracketed part: The train [has left] before we reached the station.",
+   "options": [
+    "has left",
+    "is left",
+    "lefts",
+    "had left"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Rule: Earlier of two past actions uses past perfect. Corrected: The train had left before we reached the station."
+  },
+  {
+   "question": "Improve the bracketed part: She congratulated him [for] his success.",
+   "options": [
+    "on",
+    "with",
+    "about of",
+    "for"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Rule: 'congratulate on' is correct. Corrected: She congratulated him on his success."
+  },
+  {
+   "question": "Improve the bracketed part: He [is working] in this office since 2020.",
+   "options": [
+    "worked",
+    "has been working",
+    "works",
+    "is working"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Rule: 'since 2020' requires present perfect continuous. Corrected: He has been working in this office since 2020."
+  },
+  {
+   "question": "Improve the bracketed part: She denied [that she had not] taken the file.",
+   "options": [
+    "that she had not",
+    "that she did not had",
+    "that she had",
+    "that she has not had"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Rule: 'deny' already negative; avoid double negative. Corrected: She denied that she had taken the file."
+  },
+  {
+   "question": "Improve the bracketed part: The book [comprises of] ten chapters.",
+   "options": [
+    "comprises of",
+    "is comprise of",
+    "comprising of",
+    "comprises"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Rule: 'comprise' takes no 'of'. Corrected: The book comprises ten chapters."
+  },
+  {
+   "question": "Improve the bracketed part: She [resembles with] her mother in appearance.",
+   "options": [
+    "resembles",
+    "is resemble",
+    "resembles with",
+    "resembles to"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Rule: 'resemble' is transitive and takes no preposition. Corrected: She resembles her mother in appearance."
+  },
+  {
+   "question": "Improve the bracketed part: The cat is sitting [under of] the table.",
+   "options": [
+    "under of",
+    "under",
+    "below of",
+    "beneath of"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Rule: 'under' is a preposition and takes no 'of'. Corrected: The cat is sitting under the table."
+  },
+  {
+   "question": "Improve the bracketed part: He is one of those who [never complains] about work.",
+   "options": [
+    "never complaining",
+    "never complains",
+    "never complain",
+    "never to complain"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Rule: 'who' refers to plural 'those', so the verb is plural. Corrected: He is one of those who never complain about work."
+  },
+  {
+   "question": "Improve the bracketed part: He is the [most tallest] boy in the class.",
+   "options": [
+    "more tall",
+    "taller",
+    "most tallest",
+    "tallest"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Rule: Superlative 'tallest' is used for comparison within a group. Corrected: He is the tallest boy in the class."
+  },
+  {
+   "question": "Improve the bracketed part: The teacher [emphasised on] regular revision for exams.",
+   "options": [
+    "emphasised",
+    "is emphasised on",
+    "emphasised upon on",
+    "emphasised on"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Rule: 'emphasise' is transitive and takes no preposition. Corrected: The teacher emphasised regular revision for exams."
+  },
+  {
+   "question": "Improve the bracketed part: The reason he failed is [because] he did not revise.",
+   "options": [
+    "because",
+    "that",
+    "due to",
+    "owing to"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Rule: 'The reason...is that', not 'because'. Corrected: The reason he failed is that he did not revise."
+  },
+  {
+   "question": "Improve the bracketed part: Scarcely had she entered the hall [than] the programme began.",
+   "options": [
+    "then",
+    "than",
+    "when",
+    "that"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Rule: 'Scarcely...when' is correct. Corrected: Scarcely had she entered the hall when the programme began."
+  },
+  {
+   "question": "Improve the bracketed part: He was [accused for] stealing office funds.",
+   "options": [
+    "accused with",
+    "accused by of",
+    "accused for",
+    "accused of"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Rule: 'accused of' is correct. Corrected: He was accused of stealing office funds."
+  },
+  {
+   "question": "Improve the bracketed part: They enjoy [to play] football in the evening.",
+   "options": [
+    "playing",
+    "play",
+    "to play",
+    "played"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Rule: 'enjoy' is followed by gerund (-ing). Corrected: They enjoy playing football in the evening."
+  },
+  {
+   "question": "Improve the bracketed part: She asked me where [do I live].",
+   "options": [
+    "I live do",
+    "I lived",
+    "did I lived",
+    "do I live"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Rule: Indirect question: statement order and backshift. Corrected: She asked me where I lived."
+  },
+  {
+   "question": "Improve the bracketed part: Had he informed us earlier, we [would help] him.",
+   "options": [
+    "would help",
+    "helped would",
+    "would have helped",
+    "will help"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Rule: Inverted third conditional needs 'would have' + participle. Corrected: Had he informed us earlier, we would have helped him."
+  },
+  {
+   "question": "Improve the bracketed part: The teacher asked why [was I] late.",
+   "options": [
+    "am I",
+    "was I",
+    "I am",
+    "I was"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Rule: Indirect question uses statement word order. Corrected: The teacher asked why I was late."
+  },
+  {
+   "question": "Improve the bracketed part: The patient died [from] cancer last year.",
+   "options": [
+    "of",
+    "with of",
+    "from",
+    "by of"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Rule: 'die of' a disease. Corrected: The patient died of cancer last year."
+  },
+  {
+   "question": "Improve the bracketed part: He goes to school [by a bus] every day.",
+   "options": [
+    "in bus",
+    "by bus",
+    "on a bus daily",
+    "by a bus"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Rule: 'by' + transport without article for means of travel. Corrected: He goes to school by bus every day."
+  },
+  {
+   "question": "Improve the bracketed part: She made me [to wait] outside the office.",
+   "options": [
+    "waited",
+    "to wait",
+    "wait",
+    "waiting"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Rule: 'make' + object + bare infinitive. Corrected: She made me wait outside the office."
+  },
+  {
+   "question": "Improve the bracketed part: He behaves as if he [is] the owner.",
+   "options": [
+    "is",
+    "are",
+    "was being",
+    "were"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Rule: 'as if' for unreal situation takes subjunctive 'were'. Corrected: He behaves as if he were the owner."
+  },
+  {
+   "question": "Improve the bracketed part: He is [more wiser] than his elder brother.",
+   "options": [
+    "wiser",
+    "most wise",
+    "wisest",
+    "more wiser"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Rule: Do not use double comparative. Corrected: He is wiser than his elder brother."
+  },
+  {
+   "question": "Improve the bracketed part: He is [enough strong] to lift this box.",
+   "options": [
+    "enough strongly",
+    "strong enough",
+    "strongly enough",
+    "enough strong"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Rule: 'enough' follows the adjective. Corrected: He is strong enough to lift this box."
+  },
+  {
+   "question": "Improve the bracketed part: The doctor advised him [to not smoke].",
+   "options": [
+    "not smoke to",
+    "no smoke",
+    "not to smoke",
+    "to not smoke"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Rule: Negative infinitive is 'not to' + verb. Corrected: The doctor advised him not to smoke."
+  },
+  {
+   "question": "Improve the bracketed part: The police [is] investigating the theft at the bank.",
+   "options": [
+    "was",
+    "has",
+    "is",
+    "are"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Rule: 'police' is plural. Corrected: The police are investigating the theft at the bank."
+  },
+  {
+   "question": "Improve the bracketed part: She will call you when she [will reach] home.",
+   "options": [
+    "reaches",
+    "reach",
+    "reached",
+    "will reach"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Rule: After 'when' for future time, use present simple. Corrected: She will call you when she reaches home."
+  },
+  {
+   "question": "Improve the bracketed part: He prevented me [to go] to the market.",
+   "options": [
+    "to go",
+    "from going",
+    "for going",
+    "go"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Rule: 'prevent someone from' + gerund. Corrected: He prevented me from going to the market."
+  },
+  {
+   "question": "Improve the bracketed part: Bread and butter [are] his favourite breakfast.",
+   "options": [
+    "are",
+    "have",
+    "is",
+    "were"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Rule: 'Bread and butter' as one dish is singular. Corrected: Bread and butter is his favourite breakfast."
+  },
+  {
+   "question": "Improve the bracketed part: He denied [to steal] the money.",
+   "options": [
+    "to stealing",
+    "steal",
+    "to steal",
+    "stealing"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Rule: 'deny' is followed by gerund. Corrected: He denied stealing the money."
+  },
+  {
+   "question": "Improve the bracketed part: The software update, as well as new features, [were] released yesterday.",
+   "options": [
+    "was",
+    "were",
+    "have",
+    "are"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Rule: 'as well as' does not pluralise singular subject 'update'. Corrected: The software update, as well as new features, was released yesterday."
+  },
+  {
+   "question": "Improve the bracketed part: She was absent [of] school yesterday.",
+   "options": [
+    "to",
+    "from",
+    "of",
+    "with"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Rule: 'absent from' is the correct collocation. Corrected: She was absent from school yesterday."
+  },
+  {
+   "question": "Improve the bracketed part: Hardly had he reached the station [than] the train left.",
+   "options": [
+    "then",
+    "that",
+    "when",
+    "than"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Rule: 'Hardly...when' is the correct pair. Corrected: Hardly had he reached the station when the train left."
+  },
+  {
+   "question": "Improve the bracketed part: My sister is good [in] mathematics.",
+   "options": [
+    "in",
+    "for",
+    "with",
+    "at"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Rule: 'good at' is the correct collocation. Corrected: My sister is good at mathematics."
+  },
+  {
+   "question": "Improve the bracketed part: Walking in the park, [a snake bit him].",
+   "options": [
+    "he was bitten by a snake",
+    "biting a snake he",
+    "a snake bit him",
+    "a snake was biting him"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Rule: Dangling modifier: subject must be the person walking. Corrected: Walking in the park, he was bitten by a snake."
+  },
+  {
+   "question": "Improve the bracketed part: Neither the teacher nor the students [was] aware of the change.",
+   "options": [
+    "be",
+    "were",
+    "is",
+    "was"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Rule: Verb agrees with nearer subject 'students'. Corrected: Neither the teacher nor the students were aware of the change."
+  },
+  {
+   "question": "Improve the bracketed part: The athlete, together with her coaches, [have] arrived for practice.",
+   "options": [
+    "are",
+    "have",
+    "has",
+    "were"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Rule: 'together with' does not pluralise singular subject. Corrected: The athlete, together with her coaches, has arrived for practice."
+  },
+  {
+   "question": "Improve the bracketed part: Neither Ravi nor his friends [was] present.",
+   "options": [
+    "was",
+    "is",
+    "be",
+    "were"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Rule: With 'neither...nor', verb agrees with nearer subject 'friends'. Corrected: Neither Ravi nor his friends were present."
+  },
+  {
+   "question": "Improve the bracketed part: He has been ill [from] last Monday.",
+   "options": [
+    "since",
+    "for",
+    "by",
+    "from"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Rule: 'since' with point of time in perfect tense. Corrected: He has been ill since last Monday."
+  },
+  {
+   "question": "Improve the bracketed part: No sooner did the bell ring [when] students rushed out.",
+   "options": [
+    "that",
+    "than",
+    "then",
+    "when"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Rule: 'No sooner...than' is the correct pair. Corrected: No sooner did the bell ring than students rushed out."
+  },
+  {
+   "question": "Improve the bracketed part: Between you and [I], this plan will not work.",
+   "options": [
+    "I",
+    "myself I",
+    "me",
+    "mine"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Rule: Preposition 'between' takes object pronoun 'me'. Corrected: Between you and me, this plan will not work."
+  },
+  {
+   "question": "Improve the bracketed part: The quality of these mangoes [are] very good.",
+   "options": [
+    "were",
+    "are",
+    "have been",
+    "is"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Rule: Subject is singular 'quality', not 'mangoes'. Corrected: The quality of these mangoes is very good."
+  },
+  {
+   "question": "Improve the bracketed part: The committee members [disagrees] among themselves on the proposal.",
+   "options": [
+    "disagree",
+    "disagrees",
+    "has disagreed",
+    "is disagreeing"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Rule: Plural 'members' takes plural verb. Corrected: The committee members disagree among themselves on the proposal."
+  },
+  {
+   "question": "Improve the bracketed part: He did not [went] to office yesterday.",
+   "options": [
+    "goes",
+    "go",
+    "gone",
+    "went"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Rule: After 'did not', use base verb. Corrected: He did not go to office yesterday."
+  },
+  {
+   "question": "Improve the bracketed part: She insisted [to go] with us to the hospital.",
+   "options": [
+    "go",
+    "to go",
+    "on going",
+    "for go"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Rule: 'insist on' + gerund. Corrected: She insisted on going with us to the hospital."
+  },
+  {
+   "question": "Improve the bracketed part: She is [most intelligent than] her sister.",
+   "options": [
+    "intelligenter than",
+    "more intelligenter than",
+    "most intelligent than",
+    "more intelligent than"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Rule: Long adjectives form comparative with 'more...than'. Corrected: She is more intelligent than her sister."
+  },
+  {
+   "question": "Improve the bracketed part: He is one of the boys who [has] won a prize.",
+   "options": [
+    "have",
+    "is",
+    "has",
+    "was"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Rule: Relative pronoun 'who' refers to plural 'boys'. Corrected: He is one of the boys who have won a prize."
+  },
+  {
+   "question": "Improve the bracketed part: The sun rises [on] the east.",
+   "options": [
+    "at",
+    "in",
+    "from of",
+    "on"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Rule: 'in the east' is the fixed expression. Corrected: The sun rises in the east."
+  },
+  {
+   "question": "Improve the bracketed part: He is indifferent [for] praise and criticism alike.",
+   "options": [
+    "for",
+    "of",
+    "to",
+    "with"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Rule: 'indifferent to' is the correct collocation. Corrected: He is indifferent to praise and criticism alike."
+  },
+  {
+   "question": "Improve the bracketed part: Unless you [will work] hard, you will fail.",
+   "options": [
+    "worked",
+    "would work",
+    "will work",
+    "work"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Rule: After 'unless', use present simple for future condition. Corrected: Unless you work hard, you will fail."
+  },
+  {
+   "question": "Improve the bracketed part: This is [the most unique] design in the exhibition.",
+   "options": [
+    "a unique",
+    "the more unique",
+    "most unique",
+    "the most unique"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Rule: 'unique' is absolute and cannot be graded with most/more. Corrected: This is a unique design in the exhibition."
+  },
+  {
+   "question": "Improve the bracketed part: The train arrived [in] the station on time.",
+   "options": [
+    "on",
+    "at",
+    "to",
+    "in"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Rule: 'arrive at' is used for a station/place point. Corrected: The train arrived at the station on time."
+  },
+  {
+   "question": "Improve the bracketed part: We [was playing] cricket when it rained.",
+   "options": [
+    "is playing",
+    "was playing",
+    "were playing",
+    "plays"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Rule: Plural 'we' takes 'were' in past continuous. Corrected: We were playing cricket when it rained."
+  },
+  {
+   "question": "Improve the bracketed part: She avoided [to answer] questions about the environment project.",
+   "options": [
+    "answer",
+    "to answer",
+    "to answering",
+    "answering"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Rule: 'avoid' + gerund. Corrected: She avoided answering questions about the environment project."
+  }
+ ],
+ "blanks": [
+  {
+   "question": "He was very tired, so he went to ____ early.",
+   "options": [
+    "bed",
+    "school",
+    "market",
+    "office"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "A tired person goes to 'bed' to rest; the other places do not fit the reason given."
+  },
+  {
+   "question": "No sooner did the bell ring ____ the students rushed out.",
+   "options": [
+    "that",
+    "than",
+    "when",
+    "then"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "'No sooner...than' is the correct correlative pair."
+  },
+  {
+   "question": "Heavy rain caused the river to ____ its banks and flood nearby villages.",
+   "options": [
+    "dry",
+    "freeze",
+    "overflow",
+    "shrink"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "To 'overflow' its banks means the river water spreads beyond them, causing flooding."
+  },
+  {
+   "question": "The doctor advised him to take ____ for his fever.",
+   "options": [
+    "homework",
+    "ticket",
+    "photograph",
+    "medicine"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "'Medicine' is taken to treat an illness such as fever."
+  },
+  {
+   "question": "Neither he nor she ____ present yesterday.",
+   "options": [
+    "was",
+    "are",
+    "were",
+    "have"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "With 'neither...nor', the verb agrees with the nearer subject 'she', and 'yesterday' requires the past tense 'was'."
+  },
+  {
+   "question": "He said that he ____ busy the day before.",
+   "options": [
+    "be",
+    "had been",
+    "am",
+    "is"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "In reported speech referring to an earlier past time ('the day before'), the past perfect 'had been' is used."
+  },
+  {
+   "question": "She drank a glass of ____ because she was thirsty.",
+   "options": [
+    "sand",
+    "rice",
+    "water",
+    "bread"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "'Water' is a drink taken to quench thirst; the others are not drinks."
+  },
+  {
+   "question": "The old building was ____ and unsafe, so it was demolished.",
+   "options": [
+    "modern",
+    "sturdy",
+    "renovated",
+    "dilapidated"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "'Dilapidated' means in a state of disrepair, which fits an unsafe building."
+  },
+  {
+   "question": "By this time tomorrow, we ____ our journey.",
+   "options": [
+    "will have completed",
+    "completes",
+    "complete",
+    "completed"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "'By this time tomorrow' requires the future perfect tense for an action completed before that point."
+  },
+  {
+   "question": "It is high time we ____ for the station.",
+   "options": [
+    "leave",
+    "left",
+    "leaving",
+    "leaves"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "'It is high time' is followed by the past tense form 'left'."
+  },
+  {
+   "question": "The opposite of 'ancient' is ____.",
+   "options": [
+    "old",
+    "past",
+    "modern",
+    "antique"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "'Modern' means of the present time and is the opposite of 'ancient'."
+  },
+  {
+   "question": "He suggested that she ____ a doctor at once.",
+   "options": [
+    "consults",
+    "consulting",
+    "to consult",
+    "consult"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "After 'suggested that', the subjunctive base form 'consult' is used."
+  },
+  {
+   "question": "His speech was ____ with references to history.",
+   "options": [
+    "replete",
+    "lacking",
+    "devoid",
+    "empty"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "'Replete with' means filled with; the distractors do not collocate with 'with' in this sense."
+  },
+  {
+   "question": "The sun ____ in the east.",
+   "options": [
+    "falls",
+    "rises",
+    "sleeps",
+    "sets"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "The sun 'rises' in the east and sets in the west."
+  },
+  {
+   "question": "Were I rich, I ____ travel around the world.",
+   "options": [
+    "will",
+    "am",
+    "would",
+    "shall"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "An inverted unreal condition ('Were I rich') takes 'would' in the main clause."
+  },
+  {
+   "question": "He prefers tea ____ coffee.",
+   "options": [
+    "than",
+    "with",
+    "from",
+    "to"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "'Prefer' is followed by 'to' when comparing two things."
+  },
+  {
+   "question": "Despite ____ hard, he failed the examination.",
+   "options": [
+    "working",
+    "work",
+    "to work",
+    "worked"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "'Despite' is a preposition and is followed by a gerund."
+  },
+  {
+   "question": "She has been waiting ____ 9 o'clock.",
+   "options": [
+    "at",
+    "since",
+    "by",
+    "for"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "'Since' is used with a point of time (9 o'clock) in the present perfect continuous tense."
+  },
+  {
+   "question": "She gave a ____ explanation that left no doubts.",
+   "options": [
+    "vague",
+    "confusing",
+    "clear",
+    "incomplete"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "A 'clear' explanation removes doubts; the others would create doubts."
+  },
+  {
+   "question": "He was found ____ of the crime and sent to prison.",
+   "options": [
+    "proud",
+    "afraid",
+    "innocent",
+    "guilty"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "A person sent to prison after trial has been found 'guilty'."
+  },
+  {
+   "question": "She spoke ____, choosing every word carefully.",
+   "options": [
+    "deliberately",
+    "carelessly",
+    "thoughtlessly",
+    "hastily"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Choosing every word carefully means speaking 'deliberately'."
+  },
+  {
+   "question": "The manager, as well as the employees, ____ responsible for the delay.",
+   "options": [
+    "have",
+    "is",
+    "were",
+    "are"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "The subject is 'the manager' (singular); 'as well as the employees' does not change the verb."
+  },
+  {
+   "question": "She is good ____ mathematics.",
+   "options": [
+    "for",
+    "on",
+    "at",
+    "with"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "'Good at' is the correct collocation for ability in a subject."
+  },
+  {
+   "question": "The patient died ____ cancer.",
+   "options": [
+    "with",
+    "by",
+    "at",
+    "of"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "'Die of' is used for a disease as the cause of death."
+  },
+  {
+   "question": "He ____ the opportunity to study abroad and applied immediately.",
+   "options": [
+    "seized",
+    "wasted",
+    "ignored",
+    "missed"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "To 'seize an opportunity' means to take it eagerly, which fits applying immediately."
+  },
+  {
+   "question": "The medicine had no ____ on his pain.",
+   "options": [
+    "result",
+    "effect",
+    "effort",
+    "affect"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "'Effect' is the noun meaning influence; 'affect' is mainly a verb."
+  },
+  {
+   "question": "He opened the locked door with a ____.",
+   "options": [
+    "book",
+    "spoon",
+    "key",
+    "chair"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "A 'key' is used to open a locked door."
+  },
+  {
+   "question": "She remained ____ despite the criticism and continued calmly.",
+   "options": [
+    "furious",
+    "anxious",
+    "agitated",
+    "unperturbed"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "'Unperturbed' means not disturbed or worried, fitting her calm continuation."
+  },
+  {
+   "question": "He is one of those men who ____ always ready to help others.",
+   "options": [
+    "are",
+    "has",
+    "is",
+    "does"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "The relative pronoun 'who' refers to 'men' (plural), so the plural verb 'are' is used."
+  },
+  {
+   "question": "The evidence was ____; it could not be disputed.",
+   "options": [
+    "weak",
+    "incontrovertible",
+    "ambiguous",
+    "doubtful"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "'Incontrovertible' evidence cannot be denied or disputed."
+  },
+  {
+   "question": "The teacher made the students ____ the essay again.",
+   "options": [
+    "rewrote",
+    "to rewrite",
+    "rewrite",
+    "rewriting"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "'Make' in the active voice is followed by the bare infinitive."
+  },
+  {
+   "question": "She is senior ____ me in the office.",
+   "options": [
+    "from",
+    "over",
+    "than",
+    "to"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Adjectives such as 'senior' take 'to', not 'than'."
+  },
+  {
+   "question": "She ____ to Delhi last week.",
+   "options": [
+    "went",
+    "go",
+    "goes",
+    "going"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "'Last week' indicates past time, so the past tense 'went' is required."
+  },
+  {
+   "question": "She would rather ____ at home than go out in the rain.",
+   "options": [
+    "to stay",
+    "stay",
+    "stays",
+    "staying"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "'Would rather' is followed by the bare infinitive 'stay'."
+  },
+  {
+   "question": "The book, along with the notes, ____ on the desk.",
+   "options": [
+    "were",
+    "have",
+    "is",
+    "are"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "The subject is 'the book' (singular); 'along with the notes' does not change the verb."
+  },
+  {
+   "question": "He ____ his promise and arrived on time.",
+   "options": [
+    "broke",
+    "ignored",
+    "forgot",
+    "kept"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "To 'keep a promise' means to do what was promised."
+  },
+  {
+   "question": "He spoke as if he ____ everything, though he actually knew nothing.",
+   "options": [
+    "knew",
+    "knows",
+    "knowing",
+    "know"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "After 'as if' for an unreal situation, the past tense 'knew' is used."
+  },
+  {
+   "question": "He gave a ____ account of the incident, leaving out no detail.",
+   "options": [
+    "vague",
+    "comprehensive",
+    "incomplete",
+    "brief"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "A 'comprehensive' account covers everything and leaves out no detail."
+  },
+  {
+   "question": "He is ____ in his work; he checks every detail twice.",
+   "options": [
+    "hasty",
+    "negligent",
+    "meticulous",
+    "careless"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "'Meticulous' means very careful about details."
+  },
+  {
+   "question": "The book is ____ the table, not under it.",
+   "options": [
+    "at",
+    "between",
+    "in",
+    "on"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "'On' indicates position on a surface, contrasting with 'under'."
+  },
+  {
+   "question": "If it rains, we ____ at home.",
+   "options": [
+    "will stay",
+    "staying",
+    "stayed",
+    "stays"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "In a first conditional sentence, the main clause uses 'will' plus the base verb."
+  },
+  {
+   "question": "She wrote the letter with a ____ pen.",
+   "options": [
+    "carefully",
+    "blue",
+    "quickly",
+    "neatly"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "An adjective, 'blue', is needed before the noun 'pen'; the distractors are adverbs."
+  },
+  {
+   "question": "The problem is ____; it has many interconnected parts.",
+   "options": [
+    "straightforward",
+    "simple",
+    "complex",
+    "trivial"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "A problem with many interconnected parts is 'complex'."
+  },
+  {
+   "question": "She has a ____ memory; she never forgets a face.",
+   "options": [
+    "poor",
+    "dull",
+    "weak",
+    "sharp"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "A 'sharp' memory is a good memory that retains details well."
+  },
+  {
+   "question": "She ____ a mistake in the calculation.",
+   "options": [
+    "made",
+    "took",
+    "gave",
+    "did"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "'Make a mistake' is the correct collocation."
+  },
+  {
+   "question": "He is ____ honest man.",
+   "options": [
+    "many",
+    "an",
+    "some",
+    "a"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "'An' is used before a vowel sound; 'honest' begins with a vowel sound as the 'h' is silent."
+  },
+  {
+   "question": "Neither of the answers ____ correct.",
+   "options": [
+    "are",
+    "were",
+    "is",
+    "have"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "'Neither' is singular and takes the singular verb 'is'."
+  },
+  {
+   "question": "The train arrived ____ 6 p.m.",
+   "options": [
+    "in",
+    "for",
+    "on",
+    "at"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "'At' is used before a specific clock time."
+  },
+  {
+   "question": "She has a ____ understanding of the subject, knowing it in great depth.",
+   "options": [
+    "profound",
+    "shallow",
+    "superficial",
+    "limited"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "'Profound' means deep and thorough, fitting knowledge in great depth."
+  },
+  {
+   "question": "Scarcely had she entered the room ____ the phone rang.",
+   "options": [
+    "then",
+    "when",
+    "that",
+    "than"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "'Scarcely...when' is the correct correlative pair."
+  },
+  {
+   "question": "She has an ____ appetite for reading; she finishes a book every day.",
+   "options": [
+    "reluctant",
+    "weak",
+    "insatiable",
+    "limited"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "'Insatiable' means impossible to satisfy, fitting someone who reads a book daily."
+  },
+  {
+   "question": "Water ____ at 100 degrees Celsius at sea level.",
+   "options": [
+    "melts",
+    "condenses",
+    "freezes",
+    "boils"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Water 'boils' at 100 degrees Celsius at sea level."
+  },
+  {
+   "question": "She spoke in a ____ voice so as not to wake the baby.",
+   "options": [
+    "soft",
+    "loud",
+    "harsh",
+    "shrill"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "A 'soft' voice is quiet and would not wake a baby."
+  },
+  {
+   "question": "I ____ my homework yesterday.",
+   "options": [
+    "complete",
+    "completed",
+    "completes",
+    "completing"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "'Yesterday' indicates past time, so the simple past tense 'completed' is required."
+  },
+  {
+   "question": "I look forward ____ meeting you soon.",
+   "options": [
+    "for",
+    "at",
+    "to",
+    "on"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "'Look forward to' is followed by a gerund, here 'meeting'."
+  },
+  {
+   "question": "Her argument was ____, as it was based on false reasoning.",
+   "options": [
+    "logical",
+    "valid",
+    "sound",
+    "fallacious"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "'Fallacious' means based on false reasoning."
+  },
+  {
+   "question": "The two ideas are ____; they cannot both be true.",
+   "options": [
+    "incompatible",
+    "similar",
+    "complementary",
+    "identical"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "'Incompatible' ideas cannot exist together or both be true."
+  },
+  {
+   "question": "The new law will ____ into effect next month.",
+   "options": [
+    "make",
+    "come",
+    "take",
+    "get"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "'Come into effect' is the correct collocation meaning to start operating."
+  },
+  {
+   "question": "He speaks English ____.",
+   "options": [
+    "fluent",
+    "fluents",
+    "fluently",
+    "fluency"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "An adverb, 'fluently', is needed to modify the verb 'speaks'."
+  },
+  {
+   "question": "He goes to school ____ bus.",
+   "options": [
+    "with",
+    "upon",
+    "beside",
+    "by"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "'By' is used before a means of transport without an article, as in 'by bus'."
+  },
+  {
+   "question": "His argument was so ____ that everyone was convinced.",
+   "options": [
+    "persuasive",
+    "vague",
+    "weak",
+    "confusing"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "'Persuasive' means able to convince others, which fits the result stated."
+  },
+  {
+   "question": "His behaviour was ____; he showed no respect for others.",
+   "options": [
+    "humble",
+    "insolent",
+    "courteous",
+    "polite"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "'Insolent' means rudely disrespectful."
+  },
+  {
+   "question": "She denied ____ the money.",
+   "options": [
+    "take",
+    "to take",
+    "taking",
+    "took"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "'Deny' is followed by a gerund ('-ing' form)."
+  },
+  {
+   "question": "Rarely ____ such a fine performance.",
+   "options": [
+    "seen I have",
+    "I have seen",
+    "I seen",
+    "have I seen"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "After a negative adverb such as 'rarely' at the start, subject-auxiliary inversion is required: 'have I seen'."
+  },
+  {
+   "question": "She is taller ____ her sister.",
+   "options": [
+    "than",
+    "to",
+    "from",
+    "then"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "The comparative adjective 'taller' is followed by 'than'."
+  },
+  {
+   "question": "The instructions were ____; everyone understood them easily.",
+   "options": [
+    "ambiguous",
+    "straightforward",
+    "complicated",
+    "confusing"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "'Straightforward' instructions are simple and easy to understand."
+  },
+  {
+   "question": "I have lived here ____ five years.",
+   "options": [
+    "at",
+    "since",
+    "for",
+    "from"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "'For' is used with a duration of time, such as 'five years'."
+  },
+  {
+   "question": "She is afraid ____ dogs.",
+   "options": [
+    "from",
+    "with",
+    "by",
+    "of"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "'Afraid of' is the correct collocation."
+  },
+  {
+   "question": "The company plans to ____ its operations to other countries.",
+   "options": [
+    "expand",
+    "shrink",
+    "reduce",
+    "close"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Extending operations to other countries means to 'expand' them."
+  },
+  {
+   "question": "The more you practise, ____ you become.",
+   "options": [
+    "best",
+    "the better",
+    "more better",
+    "better"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "In the 'the more..., the...' structure, the second part needs 'the' plus a comparative: 'the better'."
+  },
+  {
+   "question": "Unless you ____ hard, you will not succeed.",
+   "options": [
+    "works",
+    "will work",
+    "work",
+    "worked"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "After 'unless', the present simple tense is used for a future condition."
+  },
+  {
+   "question": "A person who writes poems is a ____.",
+   "options": [
+    "actor",
+    "painter",
+    "singer",
+    "poet"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "A 'poet' is a person who writes poems."
+  },
+  {
+   "question": "She insisted that he ____ present at tomorrow's meeting.",
+   "options": [
+    "be",
+    "being",
+    "been",
+    "was"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "After 'insisted that' expressing a demand, the subjunctive base form 'be' is used."
+  },
+  {
+   "question": "Each of the boys ____ given a book.",
+   "options": [
+    "are",
+    "was",
+    "were",
+    "have"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "'Each' is singular, so the singular past passive 'was given' is used."
+  },
+  {
+   "question": "He is the only one of the students who ____ passed the test.",
+   "options": [
+    "are",
+    "have",
+    "has",
+    "were"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "'The only one' is singular, so the singular verb 'has' is used."
+  },
+  {
+   "question": "It was ____ a difficult question that nobody could answer it.",
+   "options": [
+    "so",
+    "too",
+    "very",
+    "such"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "'Such a' plus adjective plus noun plus 'that' is the correct structure."
+  },
+  {
+   "question": "My father is a teacher, ____ he works in a school.",
+   "options": [
+    "and",
+    "but",
+    "or",
+    "yet"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "'And' joins two related positive statements; there is no contrast or choice."
+  },
+  {
+   "question": "The two brothers are very ____; they look almost identical.",
+   "options": [
+    "opposite",
+    "similar",
+    "different",
+    "distant"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Looking almost identical means they are 'similar'."
+  },
+  {
+   "question": "She has been working here ____ she graduated.",
+   "options": [
+    "for",
+    "until",
+    "since",
+    "from"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "'Since' is used before a clause marking the starting point of an action continuing to the present."
+  },
+  {
+   "question": "He is accustomed ____ getting up early.",
+   "options": [
+    "for",
+    "with",
+    "at",
+    "to"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "'Accustomed to' is the correct collocation and is followed by a gerund."
+  },
+  {
+   "question": "The committee ____ submitted its report.",
+   "options": [
+    "has",
+    "are",
+    "were",
+    "have"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "'Committee' is treated as a singular unit here, as shown by 'its', so 'has' is used."
+  },
+  {
+   "question": "Either Ravi or his friends ____ coming to the function.",
+   "options": [
+    "has",
+    "are",
+    "does",
+    "is"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "With 'either...or', the verb agrees with the nearer subject, 'friends', which is plural, so 'are' is used."
+  },
+  {
+   "question": "He was ____ tired that he fell asleep immediately.",
+   "options": [
+    "very",
+    "such",
+    "so",
+    "too"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "'So' plus an adjective plus 'that' expresses result; 'such' needs a noun phrase."
+  },
+  {
+   "question": "He is very interested ____ music.",
+   "options": [
+    "at",
+    "on",
+    "for",
+    "in"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "'Interested' is followed by the preposition 'in'."
+  },
+  {
+   "question": "Birds use their ____ to fly.",
+   "options": [
+    "wings",
+    "tails",
+    "legs",
+    "beaks"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Birds fly using their 'wings'."
+  },
+  {
+   "question": "The room was ____ with people; there was no space to move.",
+   "options": [
+    "silent",
+    "crowded",
+    "empty",
+    "dark"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "'Crowded' means full of people, leaving no space to move."
+  },
+  {
+   "question": "Winter is the ____ season in this region, with temperatures below zero.",
+   "options": [
+    "brightest",
+    "hottest",
+    "coldest",
+    "driest"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Temperatures below zero show that winter is the 'coldest' season."
+  },
+  {
+   "question": "Hardly had he reached the station ____ the train left.",
+   "options": [
+    "than",
+    "that",
+    "then",
+    "when"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "'Hardly...when' is the correct correlative pair."
+  },
+  {
+   "question": "He was accused ____ theft.",
+   "options": [
+    "of",
+    "with",
+    "by",
+    "for"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "'Accused of' is the correct collocation before the offence."
+  },
+  {
+   "question": "This is the ____ book I have ever read.",
+   "options": [
+    "better",
+    "best",
+    "more good",
+    "good"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "'The' with 'ever' requires the superlative form 'best'."
+  },
+  {
+   "question": "He made a ____ decision after considering all the options carefully.",
+   "options": [
+    "random",
+    "hasty",
+    "wise",
+    "foolish"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Careful consideration leads to a 'wise' decision; the others contradict the clue."
+  },
+  {
+   "question": "He is known for his ____; he always tells the truth.",
+   "options": [
+    "dishonesty",
+    "rudeness",
+    "laziness",
+    "honesty"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Always telling the truth shows 'honesty'."
+  },
+  {
+   "question": "He ____ a decision after a long discussion.",
+   "options": [
+    "made",
+    "had",
+    "did",
+    "gave"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "'Make a decision' is the correct collocation."
+  },
+  {
+   "question": "The teacher asked the students to ____ attention in class.",
+   "options": [
+    "make",
+    "pay",
+    "do",
+    "take"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "'Pay attention' is the correct collocation."
+  },
+  {
+   "question": "If she ____ here now, she would help us.",
+   "options": [
+    "be",
+    "is",
+    "were",
+    "am"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "An unreal present condition uses 'were' for all subjects in formal English."
+  },
+  {
+   "question": "She bought ____ umbrella from the shop.",
+   "options": [
+    "a",
+    "many",
+    "some",
+    "an"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "'An' is used before the vowel sound at the start of 'umbrella'."
+  },
+  {
+   "question": "Such was his anger ____ he could not speak.",
+   "options": [
+    "that",
+    "than",
+    "which",
+    "what"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "'Such...that' is the correct structure expressing result."
+  },
+  {
+   "question": "She is ____ to peanuts; eating them makes her ill.",
+   "options": [
+    "resistant",
+    "allergic",
+    "immune",
+    "addicted"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Becoming ill after eating a food indicates being 'allergic' to it."
+  },
+  {
+   "question": "She congratulated him ____ his success.",
+   "options": [
+    "at",
+    "with",
+    "on",
+    "by"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "'Congratulate someone on something' is the correct collocation."
+  },
+  {
+   "question": "The new policy will ____ small businesses by reducing their taxes.",
+   "options": [
+    "ignore",
+    "burden",
+    "harm",
+    "benefit"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Reducing taxes helps businesses, so the policy will 'benefit' them."
   }
  ]
 };
