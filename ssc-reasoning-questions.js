@@ -2,8 +2,9 @@
  * Batch 1 (2026-12-21): Analogy, Number & Alphabet Series — 100 each.
  * Batch 2 (2026-12-21): Coding-Decoding, Blood Relations — 100 each.
  * Batch 3 (2026-12-21): Direction Sense, Classification / Odd One Out — 100 each.
- * Each topic 30 Easy + 40 Moderate + 30 Difficult; 600 total. Original
- * questions with explanations; answers verified at generation. Remaining 4 topics
+ * Batch 4 (2026-12-21): Syllogism & Statements, Ranking/Order & Seating — 100 each.
+ * Each topic 30 Easy + 40 Moderate + 30 Difficult; 800 total. Original
+ * questions with explanations; answers verified at generation. Remaining 2 topics
  * of the 10-topic / 1000-question Reasoning plan are Coming Soon.
  * Gated by the SSC pack (same pack as Quantitative Aptitude).
  */
@@ -7218,6 +7219,2410 @@ const SSC_REASONING_TOPICS = {
   "correct": 1,
   "difficulty": "easy",
   "explanation": "Shirt, Trousers and Jacket are garments, while Table is a piece of furniture."
+ }
+],
+ "syllogism": [
+ {
+  "question": "Statements: No poppies are lotuses. All lotuses are magnolias. Some petunias are poppies. Which of the following conclusions definitely follows from the statements?",
+  "options": [
+   "Some petunias are not lotuses.",
+   "Some poppies are not magnolias.",
+   "Some lotuses are not petunias.",
+   "No poppies are magnolias."
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "The correct conclusion follows: breaking it would need every member of petunias lying inside lotuses, which the statements rule out. The other three are not forced: each can fail in some picture that satisfies the statements."
+ },
+ {
+  "question": "Statements: All designers are speakers. Some designers are not visitors. Conclusions: I. Some visitors are speakers. II. Some speakers are not visitors. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion II follows",
+   "Only conclusion I follows",
+   "Both conclusions I and II follow",
+   "Neither conclusion I nor II follows"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Conclusion I does not follow: picture only these groups — visitors only; designers+speakers. Every statement holds there, yet \"Some visitors are speakers.\" is false, so it is not forced. Conclusion II follows: breaking it would need every member of speakers lying inside visitors, which the statements rule out."
+ },
+ {
+  "question": "Statements: All pilots are nurses. All nurses are miners. Some miners are drivers. No drivers are pilots. Which of the following is a possibility consistent with the statements?",
+  "options": [
+   "All miners are nurses.",
+   "No miners are drivers.",
+   "No nurses are pilots.",
+   "All drivers are pilots."
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "The correct option is possible: picture only these groups — nurses+miners+drivers; nurses+miners+pilots. Every statement holds there and \"All miners are nurses.\" is true. It is not forced, but nothing rules it out. Each of the other three contradicts the statements in every possible picture."
+ },
+ {
+  "question": "Statements: All bats are raccoons. All owls are bats. Some parrots are owls. Conclusions: I. All owls are raccoons. II. Some raccoons are not parrots. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion II follows",
+   "Both conclusions I and II follow",
+   "Neither conclusion I nor II follows",
+   "Only conclusion I follows"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Conclusion I follows: breaking it would need a member of owls that is outside raccoons, which the statements rule out. Conclusion II does not follow: picture only these groups — parrots+owls+bats+raccoons. Every statement holds there, yet \"Some raccoons are not parrots.\" is false, so it is not forced."
+ },
+ {
+  "question": "Statements: All beavers are tigers. No donkeys are beavers. Conclusions: I. All donkeys are tigers. II. Some tigers are not beavers. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Neither conclusion I nor II follows",
+   "Only conclusion I follows",
+   "Only conclusion II follows",
+   "Both conclusions I and II follow"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Conclusion I does not follow: picture only these groups — donkeys only; beavers+tigers. Every statement holds there, yet \"All donkeys are tigers.\" is false, so it is not forced. Conclusion II does not follow: picture only these groups — donkeys only; beavers+tigers. Every statement holds there, yet \"Some tigers are not beavers.\" is false, so it is not forced."
+ },
+ {
+  "question": "Statements: No tigers are beavers. All eagles are beavers. Some tigers are not eagles. Which of the following is a possibility consistent with the statements?",
+  "options": [
+   "All tigers are eagles.",
+   "Some beavers are not eagles.",
+   "Some tigers are beavers.",
+   "Some tigers are eagles."
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "The correct option is possible: picture only these groups — tigers only; beavers only; eagles+beavers. Every statement holds there and \"Some beavers are not eagles.\" is true. It is not forced, but nothing rules it out. Each of the other three contradicts the statements in every possible picture."
+ },
+ {
+  "question": "Statements: All porcupines are hippopotamuses. No porcupines are wolves. Some hippopotamuses are wolves. Conclusions: I. Some wolves are not hippopotamuses. II. All wolves are hippopotamuses. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion I follows",
+   "Only conclusion II follows",
+   "Neither conclusion I nor II follows",
+   "Both conclusions I and II follow"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Conclusion I does not follow: picture only these groups — porcupines+hippopotamuses; hippopotamuses+wolves. Every statement holds there, yet \"Some wolves are not hippopotamuses.\" is false, so it is not forced. Conclusion II does not follow: picture only these groups — porcupines+hippopotamuses; wolves only; hippopotamuses+wolves. Every statement holds there, yet \"All wolves are hippopotamuses.\" is false, so it is not forced."
+ },
+ {
+  "question": "Statements: All critics are mentors. Only critics are reviewers. Conclusions: I. Some reviewers are mentors. II. All reviewers are mentors. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion I follows",
+   "Both conclusions I and II follow",
+   "Only conclusion II follows",
+   "Neither conclusion I nor II follows"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Conclusion I follows: breaking it would need no member common to reviewers and mentors, which the statements rule out. Conclusion II follows: breaking it would need a member of reviewers that is outside mentors, which the statements rule out."
+ },
+ {
+  "question": "Statements: Some otters are cats. No otters are beavers. All cats are monkeys. Some monkeys are not beavers. Conclusions: I. It is possible that all otters are cats. II. It is possible that no monkeys are beavers. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Neither conclusion I nor II follows",
+   "Only conclusion II follows",
+   "Both conclusions I and II follow",
+   "Only conclusion I follows"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Conclusion I is possible: picture only these groups — otters+cats+monkeys; beavers only. Every statement holds there and \"All otters are cats.\" is true. It is not forced, but nothing rules it out. Conclusion II is possible: picture only these groups — otters+cats+monkeys; beavers only. Every statement holds there and \"No monkeys are beavers.\" is true. It is not forced, but nothing rules it out."
+ },
+ {
+  "question": "Statements: All students are guards. Some students are not engineers. Some guards are boxers. Which of the following conclusions definitely follows from the statements?",
+  "options": [
+   "Some students are boxers.",
+   "No engineers are boxers.",
+   "All guards are boxers.",
+   "Some guards are not engineers."
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "The correct conclusion follows: breaking it would need every member of guards lying inside engineers, which the statements rule out. The other three are not forced: each can fail in some picture that satisfies the statements."
+ },
+ {
+  "question": "Statements: Some thinkers are inventors. No dreamers are volunteers. All thinkers are volunteers. Which of the following conclusions definitely follows from the statements?",
+  "options": [
+   "Some volunteers are inventors.",
+   "No dreamers are inventors.",
+   "Some inventors are not thinkers.",
+   "All volunteers are inventors."
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "The correct conclusion follows: breaking it would need no member common to volunteers and inventors, which the statements rule out. The other three are not forced: each can fail in some picture that satisfies the statements."
+ },
+ {
+  "question": "Statements: Some listeners are delegates. All listeners are designers. Which of the following conclusions definitely follows from the statements?",
+  "options": [
+   "Some delegates are not listeners.",
+   "Some listeners are not delegates.",
+   "Some designers are delegates.",
+   "All delegates are listeners."
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "The correct conclusion follows: breaking it would need no member common to designers and delegates, which the statements rule out. The other three are not forced: each can fail in some picture that satisfies the statements."
+ },
+ {
+  "question": "Statements: Some judges are bankers. No bankers are runners. All mechanics are judges. All runners are mechanics. Which of the following conclusions definitely follows from the statements?",
+  "options": [
+   "All mechanics are runners.",
+   "Some mechanics are not runners.",
+   "Some bankers are not judges.",
+   "Some judges are not runners."
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "The correct conclusion follows: breaking it would need every member of judges lying inside runners, which the statements rule out. The other three are not forced: each can fail in some picture that satisfies the statements."
+ },
+ {
+  "question": "Statements: Some pens are bicycles. Some pillows are not beads. All pillows are pens. Which of the following conclusions definitely follows from the statements?",
+  "options": [
+   "All bicycles are pens.",
+   "No beads are bicycles.",
+   "No beads are pens.",
+   "Some pens are not beads."
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "The correct conclusion follows: breaking it would need every member of pens lying inside beads, which the statements rule out. The other three are not forced: each can fail in some picture that satisfies the statements."
+ },
+ {
+  "question": "Statements: All lilies are marigolds. No carnations are lilies. Conclusions: I. No carnations are marigolds. II. Some marigolds are not carnations. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion I follows",
+   "Only conclusion II follows",
+   "Both conclusions I and II follow",
+   "Neither conclusion I nor II follows"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Conclusion I does not follow: picture only these groups — carnations+marigolds; lilies+marigolds. Every statement holds there, yet \"No carnations are marigolds.\" is false, so it is not forced. Conclusion II follows: breaking it would need every member of marigolds lying inside carnations, which the statements rule out."
+ },
+ {
+  "question": "Statements: All artists are drivers. Some drivers are cooks. No cooks are cyclists. Some cyclists are not artists. Which of the following is a possibility consistent with the statements?",
+  "options": [
+   "Some drivers are cyclists.",
+   "Some artists are not drivers.",
+   "Some cooks are cyclists.",
+   "All drivers are cyclists."
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "The correct option is possible: picture only these groups — drivers+cyclists; drivers+cooks+artists. Every statement holds there and \"Some drivers are cyclists.\" is true. It is not forced, but nothing rules it out. Each of the other three contradicts the statements in every possible picture."
+ },
+ {
+  "question": "Statements: No supporters are presenters. Some speakers are critics. All speakers are presenters. Which of the following conclusions definitely follows from the statements?",
+  "options": [
+   "Some presenters are not speakers.",
+   "Some supporters are not critics.",
+   "Some speakers are not critics.",
+   "Some speakers are not supporters."
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "The correct conclusion follows: breaking it would need every member of speakers lying inside supporters, which the statements rule out. The other three are not forced: each can fail in some picture that satisfies the statements."
+ },
+ {
+  "question": "Statements: Some pens are shells. No shells are cups. Which of the following conclusions definitely follows from the statements?",
+  "options": [
+   "No pens are cups.",
+   "Some shells are not pens.",
+   "Some pens are not cups.",
+   "Some cups are not pens."
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "The correct conclusion follows: breaking it would need every member of pens lying inside cups, which the statements rule out. The other three are not forced: each can fail in some picture that satisfies the statements."
+ },
+ {
+  "question": "Statements: All knives are cameras. Some mirrors are coins. No knives are coins. All mirrors are cameras. Which of the following is a possibility consistent with the statements?",
+  "options": [
+   "Some knives are coins.",
+   "Some coins are not cameras.",
+   "No cameras are mirrors.",
+   "All knives are coins."
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "The correct option is possible: picture only these groups — knives+cameras; coins only; cameras+mirrors+coins. Every statement holds there and \"Some coins are not cameras.\" is true. It is not forced, but nothing rules it out. Each of the other three contradicts the statements in every possible picture."
+ },
+ {
+  "question": "Statements: All beginners are voters. Some mentors are voters. No mentors are collectors. Conclusions: I. Some collectors are not voters. II. All beginners are collectors. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion I follows",
+   "Only conclusion II follows",
+   "Neither conclusion I nor II follows",
+   "Both conclusions I and II follow"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Conclusion I does not follow: picture only these groups — beginners+voters+mentors; voters+collectors. Every statement holds there, yet \"Some collectors are not voters.\" is false, so it is not forced. Conclusion II does not follow: picture only these groups — beginners+voters+mentors; collectors only. Every statement holds there, yet \"All beginners are collectors.\" is false, so it is not forced."
+ },
+ {
+  "question": "Statements: All freesias are carnations. All freesias are violets. Some carnations are orchids. Conclusions: I. All orchids are carnations. II. Some freesias are not orchids. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion I follows",
+   "Only conclusion II follows",
+   "Both conclusions I and II follow",
+   "Neither conclusion I nor II follows"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Conclusion I does not follow: picture only these groups — orchids only; freesias+carnations+violets+orchids. Every statement holds there, yet \"All orchids are carnations.\" is false, so it is not forced. Conclusion II does not follow: picture only these groups — freesias+carnations+violets+orchids. Every statement holds there, yet \"Some freesias are not orchids.\" is false, so it is not forced."
+ },
+ {
+  "question": "Statements: Some pandas are dogs. All goats are pandas. Which of the following conclusions definitely follows from the statements?",
+  "options": [
+   "All pandas are goats.",
+   "All pandas are dogs.",
+   "No goats are dogs.",
+   "Some pandas are goats."
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "The correct conclusion follows: breaking it would need no member common to pandas and goats, which the statements rule out. The other three are not forced: each can fail in some picture that satisfies the statements."
+ },
+ {
+  "question": "Statements: All giraffes are otters. Some otters are rhinoceroses. No rhinoceroses are giraffes. Some sheep are not rhinoceroses. Conclusions: I. It is possible that all rhinoceroses are sheep. II. It is possible that no sheep are otters. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Neither conclusion I nor II follows",
+   "Only conclusion I follows",
+   "Only conclusion II follows",
+   "Both conclusions I and II follow"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Conclusion I is possible: picture only these groups — sheep+rhinoceroses+otters; sheep+giraffes+otters. Every statement holds there and \"All rhinoceroses are sheep.\" is true. It is not forced, but nothing rules it out. Conclusion II is possible: picture only these groups — sheep only; rhinoceroses+otters; giraffes+otters. Every statement holds there and \"No sheep are otters.\" is true. It is not forced, but nothing rules it out."
+ },
+ {
+  "question": "Statements: All geraniums are asters. Some geraniums are camellias. No peonies are asters. Which of the following conclusions definitely follows from the statements?",
+  "options": [
+   "Some geraniums are not peonies.",
+   "Some peonies are camellias.",
+   "All geraniums are camellias.",
+   "All asters are geraniums."
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "The correct conclusion follows: breaking it would need every member of geraniums lying inside peonies, which the statements rule out. The other three are not forced: each can fail in some picture that satisfies the statements."
+ },
+ {
+  "question": "Statements: Some drivers are lawyers. All judges are drivers. Conclusions: I. Some drivers are judges. II. Some judges are lawyers. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion I follows",
+   "Only conclusion II follows",
+   "Both conclusions I and II follow",
+   "Neither conclusion I nor II follows"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Conclusion I follows: breaking it would need no member common to drivers and judges, which the statements rule out. Conclusion II does not follow: picture only these groups — drivers+judges; drivers+lawyers. Every statement holds there, yet \"Some judges are lawyers.\" is false, so it is not forced."
+ },
+ {
+  "question": "Statements: Some designers are researchers. No candidates are designers. All researchers are designers. All inventors are candidates. Which of the following is a possibility consistent with the statements?",
+  "options": [
+   "Some inventors are not candidates.",
+   "All designers are researchers.",
+   "Some candidates are researchers.",
+   "All researchers are inventors."
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "The correct option is possible: picture only these groups — inventors+candidates; designers+researchers. Every statement holds there and \"All designers are researchers.\" is true. It is not forced, but nothing rules it out. Each of the other three contradicts the statements in every possible picture."
+ },
+ {
+  "question": "Statements: Some rings are not buckets. All lamps are rings. All pencils are lamps. Conclusions: I. Some lamps are not pencils. II. All lamps are pencils. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion I follows",
+   "Neither conclusion I nor II follows",
+   "Only conclusion II follows",
+   "Both conclusions I and II follow"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Conclusion I does not follow: picture only these groups — pencils+lamps+rings; buckets only. Every statement holds there, yet \"Some lamps are not pencils.\" is false, so it is not forced. Conclusion II does not follow: picture only these groups — pencils+lamps+rings; lamps+rings+buckets. Every statement holds there, yet \"All lamps are pencils.\" is false, so it is not forced."
+ },
+ {
+  "question": "Statements: Some speakers are not candidates. All speakers are beginners. Which of the following conclusions definitely follows from the statements?",
+  "options": [
+   "Some beginners are not candidates.",
+   "Some beginners are not speakers.",
+   "All candidates are beginners.",
+   "No speakers are candidates."
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "The correct conclusion follows: breaking it would need every member of beginners lying inside candidates, which the statements rule out. The other three are not forced: each can fail in some picture that satisfies the statements."
+ },
+ {
+  "question": "Statements: No thinkers are beginners. Some workers are organisers. No organisers are thinkers. All beginners are workers. Which of the following conclusions definitely follows from the statements?",
+  "options": [
+   "Some workers are not thinkers.",
+   "Some workers are not organisers.",
+   "Some workers are not beginners.",
+   "Some thinkers are not workers."
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "The correct conclusion follows: breaking it would need every member of workers lying inside thinkers, which the statements rule out. The other three are not forced: each can fail in some picture that satisfies the statements."
+ },
+ {
+  "question": "Statements: All researchers are mentors. No delegates are mentors. Some researchers are not delegates. Conclusions: I. Some mentors are not researchers. II. No researchers are delegates. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion II follows",
+   "Only conclusion I follows",
+   "Both conclusions I and II follow",
+   "Neither conclusion I nor II follows"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Conclusion I does not follow: picture only these groups — delegates only; researchers+mentors. Every statement holds there, yet \"Some mentors are not researchers.\" is false, so it is not forced. Conclusion II follows: breaking it would need a member belonging to both researchers and delegates, which the statements rule out."
+ },
+ {
+  "question": "Statements: All beavers are horses. All otters are horses. Some beavers are not otters. Conclusions: I. Some horses are not otters. II. Some otters are horses. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion I follows",
+   "Only conclusion II follows",
+   "Both conclusions I and II follow",
+   "Neither conclusion I nor II follows"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Conclusion I follows: breaking it would need every member of horses lying inside otters, which the statements rule out. Conclusion II follows: breaking it would need no member common to otters and horses, which the statements rule out."
+ },
+ {
+  "question": "Statements: Some shells are chairs. No hats are shells. Conclusions: I. Some chairs are not hats. II. Some hats are not chairs. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion I follows",
+   "Only conclusion II follows",
+   "Both conclusions I and II follow",
+   "Neither conclusion I nor II follows"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Conclusion I follows: breaking it would need every member of chairs lying inside hats, which the statements rule out. Conclusion II does not follow: picture only these groups — hats+chairs; shells+chairs. Every statement holds there, yet \"Some hats are not chairs.\" is false, so it is not forced."
+ },
+ {
+  "question": "Statements: All necklaces are blankets. No chairs are necklaces. Some coins are chairs. Some blankets are not coins. Conclusions: I. It is possible that some chairs are blankets. II. It is possible that all necklaces are coins. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Neither conclusion I nor II follows",
+   "Only conclusion II follows",
+   "Both conclusions I and II follow",
+   "Only conclusion I follows"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Conclusion I is possible: picture only these groups — necklaces+blankets; chairs+blankets+coins. Every statement holds there and \"Some chairs are blankets.\" is true. It is not forced, but nothing rules it out. Conclusion II is possible: picture only these groups — blankets only; chairs+coins; necklaces+blankets+coins. Every statement holds there and \"All necklaces are coins.\" is true. It is not forced, but nothing rules it out."
+ },
+ {
+  "question": "Statements: All squirrels are penguins. Some squirrels are bears. No bears are horses. Conclusions: I. Some horses are penguins. II. Some penguins are not squirrels. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion I follows",
+   "Only conclusion II follows",
+   "Neither conclusion I nor II follows",
+   "Both conclusions I and II follow"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Conclusion I does not follow: picture only these groups — horses only; bears+squirrels+penguins. Every statement holds there, yet \"Some horses are penguins.\" is false, so it is not forced. Conclusion II does not follow: picture only these groups — horses only; bears+squirrels+penguins. Every statement holds there, yet \"Some penguins are not squirrels.\" is false, so it is not forced."
+ },
+ {
+  "question": "Statements: No organisers are mentors. Some leaders are organisers. Which of the following conclusions definitely follows from the statements?",
+  "options": [
+   "Some leaders are not mentors.",
+   "All mentors are leaders.",
+   "All leaders are organisers.",
+   "No leaders are mentors."
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "The correct conclusion follows: breaking it would need every member of leaders lying inside mentors, which the statements rule out. The other three are not forced: each can fail in some picture that satisfies the statements."
+ },
+ {
+  "question": "Statements: Some leopards are sheep. Some hedgehogs are camels. Only sheep are hedgehogs. All camels are leopards. Conclusions: I. It is possible that some camels are not hedgehogs. II. It is possible that no camels are leopards. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Neither conclusion I nor II follows",
+   "Both conclusions I and II follow",
+   "Only conclusion I follows",
+   "Only conclusion II follows"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Conclusion I is possible: picture only these groups — camels+leopards; sheep+hedgehogs+camels+leopards. Every statement holds there and \"Some camels are not hedgehogs.\" is true. It is not forced, but nothing rules it out. Conclusion II is not possible: it would need no member belonging to both camels and leopards, which the statements rule out."
+ },
+ {
+  "question": "Statements: All lilies are freesias. Some asters are lilies. Some chrysanthemums are asters. Conclusions: I. Some asters are freesias. II. All freesias are lilies. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion II follows",
+   "Both conclusions I and II follow",
+   "Only conclusion I follows",
+   "Neither conclusion I nor II follows"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Conclusion I follows: breaking it would need no member common to asters and freesias, which the statements rule out. Conclusion II does not follow: picture only these groups — chrysanthemums+asters+freesias; asters+lilies+freesias. Every statement holds there, yet \"All freesias are lilies.\" is false, so it is not forced."
+ },
+ {
+  "question": "Statements: Some raccoons are moles. No moles are foxes. Which of the following conclusions definitely follows from the statements?",
+  "options": [
+   "All raccoons are moles.",
+   "Some moles are not raccoons.",
+   "No raccoons are foxes.",
+   "Some raccoons are not foxes."
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "The correct conclusion follows: breaking it would need every member of raccoons lying inside foxes, which the statements rule out. The other three are not forced: each can fail in some picture that satisfies the statements."
+ },
+ {
+  "question": "Statements: Some hyacinths are daisies. All freesias are hyacinths. No roses are daisies. Some roses are not freesias. Conclusions: I. Some hyacinths are not roses. II. All hyacinths are daisies. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion II follows",
+   "Both conclusions I and II follow",
+   "Only conclusion I follows",
+   "Neither conclusion I nor II follows"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Conclusion I follows: breaking it would need every member of hyacinths lying inside roses, which the statements rule out. Conclusion II does not follow: picture only these groups — roses+hyacinths; freesias+hyacinths+daisies. Every statement holds there, yet \"All hyacinths are daisies.\" is false, so it is not forced."
+ },
+ {
+  "question": "Statements: Some thinkers are not beginners. All thinkers are designers. Some designers are researchers. Which of the following conclusions definitely follows from the statements?",
+  "options": [
+   "Some designers are not beginners.",
+   "All beginners are designers.",
+   "All researchers are thinkers.",
+   "No thinkers are beginners."
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "The correct conclusion follows: breaking it would need every member of designers lying inside beginners, which the statements rule out. The other three are not forced: each can fail in some picture that satisfies the statements."
+ },
+ {
+  "question": "Statements: No explorers are trainees. All organisers are leaders. Some leaders are explorers. Conclusions: I. No organisers are explorers. II. All organisers are trainees. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion I follows",
+   "Only conclusion II follows",
+   "Both conclusions I and II follow",
+   "Neither conclusion I nor II follows"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Conclusion I does not follow: picture only these groups — organisers+leaders+explorers; trainees only. Every statement holds there, yet \"No organisers are explorers.\" is false, so it is not forced. Conclusion II does not follow: picture only these groups — organisers+leaders+explorers; trainees only. Every statement holds there, yet \"All organisers are trainees.\" is false, so it is not forced."
+ },
+ {
+  "question": "Statements: All owls are rhinoceroses. Some owls are bats. Which of the following conclusions definitely follows from the statements?",
+  "options": [
+   "Some rhinoceroses are bats.",
+   "All bats are owls.",
+   "All rhinoceroses are bats.",
+   "Some rhinoceroses are not owls."
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "The correct conclusion follows: breaking it would need no member common to rhinoceroses and bats, which the statements rule out. The other three are not forced: each can fail in some picture that satisfies the statements."
+ },
+ {
+  "question": "Statements: Some plumbers are not weavers. No plumbers are scholars. All weavers are scholars. Conclusions: I. It is possible that some scholars are not weavers. II. It is possible that all scholars are weavers. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion I follows",
+   "Both conclusions I and II follow",
+   "Only conclusion II follows",
+   "Neither conclusion I nor II follows"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Conclusion I is possible: picture only these groups — plumbers only; scholars only; weavers+scholars. Every statement holds there and \"Some scholars are not weavers.\" is true. It is not forced, but nothing rules it out. Conclusion II is possible: picture only these groups — plumbers only; weavers+scholars. Every statement holds there and \"All scholars are weavers.\" is true. It is not forced, but nothing rules it out."
+ },
+ {
+  "question": "Statements: All bracelets are pens. Some bracelets are pillows. No pillows are scarves. Conclusions: I. All pens are pillows. II. Some bracelets are not scarves. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion I follows",
+   "Only conclusion II follows",
+   "Both conclusions I and II follow",
+   "Neither conclusion I nor II follows"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Conclusion I does not follow: picture only these groups — scarves+pens; pillows+bracelets+pens. Every statement holds there, yet \"All pens are pillows.\" is false, so it is not forced. Conclusion II follows: breaking it would need every member of bracelets lying inside scarves, which the statements rule out."
+ },
+ {
+  "question": "Statements: All azaleas are poppies. No poppies are roses. Conclusions: I. All poppies are azaleas. II. No azaleas are roses. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion I follows",
+   "Only conclusion II follows",
+   "Both conclusions I and II follow",
+   "Neither conclusion I nor II follows"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Conclusion I does not follow: picture only these groups — poppies only; azaleas+poppies; roses only. Every statement holds there, yet \"All poppies are azaleas.\" is false, so it is not forced. Conclusion II follows: breaking it would need a member belonging to both azaleas and roses, which the statements rule out."
+ },
+ {
+  "question": "Statements: Some bats are bears. No penguins are bears. Some penguins are not horses. All horses are bats. Conclusions: I. It is possible that some penguins are bats. II. It is possible that all bears are penguins. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Both conclusions I and II follow",
+   "Neither conclusion I nor II follows",
+   "Only conclusion II follows",
+   "Only conclusion I follows"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Conclusion I is possible: picture only these groups — penguins+bats; horses+bats+bears. Every statement holds there and \"Some penguins are bats.\" is true. It is not forced, but nothing rules it out. Conclusion II is not possible: it would need every member of bears to lie inside penguins, which the statements rule out."
+ },
+ {
+  "question": "Statements: All raccoons are bats. No hippopotamuses are bats. Some raccoons are dogs. Conclusions: I. All dogs are bats. II. Some bats are not raccoons. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion I follows",
+   "Only conclusion II follows",
+   "Both conclusions I and II follow",
+   "Neither conclusion I nor II follows"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Conclusion I does not follow: picture only these groups — hippopotamuses+dogs; bats+raccoons+dogs. Every statement holds there, yet \"All dogs are bats.\" is false, so it is not forced. Conclusion II does not follow: picture only these groups — hippopotamuses only; bats+raccoons+dogs. Every statement holds there, yet \"Some bats are not raccoons.\" is false, so it is not forced."
+ },
+ {
+  "question": "Statements: All umbrellas are ropes. All umbrellas are books. Conclusions: I. All books are ropes. II. Some ropes are books. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion II follows",
+   "Only conclusion I follows",
+   "Both conclusions I and II follow",
+   "Neither conclusion I nor II follows"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Conclusion I does not follow: picture only these groups — books only; umbrellas+ropes+books. Every statement holds there, yet \"All books are ropes.\" is false, so it is not forced. Conclusion II follows: breaking it would need no member common to ropes and books, which the statements rule out."
+ },
+ {
+  "question": "Statements: Some shoes are curtains. Only plates are shoes. Some bottles are curtains. All plates are bottles. Conclusions: I. It is possible that some bottles are not shoes. II. It is possible that some shoes are not plates. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion II follows",
+   "Neither conclusion I nor II follows",
+   "Only conclusion I follows",
+   "Both conclusions I and II follow"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Conclusion I is possible: picture only these groups — bottles only; plates+shoes+bottles+curtains. Every statement holds there and \"Some bottles are not shoes.\" is true. It is not forced, but nothing rules it out. Conclusion II is not possible: it would need a member of shoes that is outside plates, which the statements rule out."
+ },
+ {
+  "question": "Statements: All travellers are winners. All supporters are travellers. Some researchers are supporters. Which of the following conclusions definitely follows from the statements?",
+  "options": [
+   "All winners are researchers.",
+   "All winners are travellers.",
+   "Some researchers are winners.",
+   "Some supporters are not researchers."
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "The correct conclusion follows: breaking it would need no member common to researchers and winners, which the statements rule out. The other three are not forced: each can fail in some picture that satisfies the statements."
+ },
+ {
+  "question": "Statements: No dancers are artists. Some gardeners are cooks. All artists are gardeners. Conclusions: I. All cooks are gardeners. II. Some cooks are not artists. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion I follows",
+   "Only conclusion II follows",
+   "Neither conclusion I nor II follows",
+   "Both conclusions I and II follow"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Conclusion I does not follow: picture only these groups — dancers+cooks; artists+gardeners+cooks. Every statement holds there, yet \"All cooks are gardeners.\" is false, so it is not forced. Conclusion II does not follow: picture only these groups — dancers only; artists+gardeners+cooks. Every statement holds there, yet \"Some cooks are not artists.\" is false, so it is not forced."
+ },
+ {
+  "question": "Statements: Only lions are cheetahs. All lions are monkeys. Conclusions: I. Some cheetahs are monkeys. II. All cheetahs are monkeys. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion I follows",
+   "Only conclusion II follows",
+   "Both conclusions I and II follow",
+   "Neither conclusion I nor II follows"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Conclusion I follows: breaking it would need no member common to cheetahs and monkeys, which the statements rule out. Conclusion II follows: breaking it would need a member of cheetahs that is outside monkeys, which the statements rule out."
+ },
+ {
+  "question": "Statements: No farmers are mechanics. All miners are judges. Some judges are farmers. Some mechanics are not miners. Which of the following conclusions definitely follows from the statements?",
+  "options": [
+   "Some miners are not farmers.",
+   "Some judges are not mechanics.",
+   "No farmers are miners.",
+   "Some farmers are not miners."
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "The correct conclusion follows: breaking it would need every member of judges lying inside mechanics, which the statements rule out. The other three are not forced: each can fail in some picture that satisfies the statements."
+ },
+ {
+  "question": "Statements: Some cyclists are not mechanics. All cooks are soldiers. All soldiers are cyclists. Conclusions: I. Some cooks are cyclists. II. All cooks are cyclists. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion I follows",
+   "Only conclusion II follows",
+   "Neither conclusion I nor II follows",
+   "Both conclusions I and II follow"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Conclusion I follows: breaking it would need no member common to cooks and cyclists, which the statements rule out. Conclusion II follows: breaking it would need a member of cooks that is outside cyclists, which the statements rule out."
+ },
+ {
+  "question": "Statements: No goats are horses. No foxes are goats. Conclusions: I. Some foxes are not goats. II. Some horses are not goats. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion I follows",
+   "Both conclusions I and II follow",
+   "Only conclusion II follows",
+   "Neither conclusion I nor II follows"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Conclusion I follows: breaking it would need every member of foxes lying inside goats, which the statements rule out. Conclusion II follows: breaking it would need every member of horses lying inside goats, which the statements rule out."
+ },
+ {
+  "question": "Statements: No rabbits are owls. All rabbits are donkeys. Some donkeys are foxes. Some foxes are owls. Which of the following is a possibility consistent with the statements?",
+  "options": [
+   "All owls are rabbits.",
+   "Some rabbits are not donkeys.",
+   "No rabbits are donkeys.",
+   "Some rabbits are foxes."
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "The correct option is possible: picture only these groups — rabbits+donkeys+foxes; foxes+owls. Every statement holds there and \"Some rabbits are foxes.\" is true. It is not forced, but nothing rules it out. Each of the other three contradicts the statements in every possible picture."
+ },
+ {
+  "question": "Statements: All carpenters are officers. Some writers are carpenters. All officers are poets. Which of the following conclusions definitely follows from the statements?",
+  "options": [
+   "Some writers are not officers.",
+   "All poets are writers.",
+   "All officers are carpenters.",
+   "Some writers are officers."
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "The correct conclusion follows: breaking it would need no member common to writers and officers, which the statements rule out. The other three are not forced: each can fail in some picture that satisfies the statements."
+ },
+ {
+  "question": "Statements: No trainees are experts. Some experts are researchers. Which of the following conclusions definitely follows from the statements?",
+  "options": [
+   "Some experts are not researchers.",
+   "Some researchers are not experts.",
+   "All experts are researchers.",
+   "Some researchers are not trainees."
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "The correct conclusion follows: breaking it would need every member of researchers lying inside trainees, which the statements rule out. The other three are not forced: each can fail in some picture that satisfies the statements."
+ },
+ {
+  "question": "Statements: All organisers are visitors. Some speakers are organisers. No speakers are researchers. Some visitors are not researchers. Conclusions: I. No visitors are researchers. II. Some speakers are visitors. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion I follows",
+   "Only conclusion II follows",
+   "Both conclusions I and II follow",
+   "Neither conclusion I nor II follows"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Conclusion I does not follow: picture only these groups — speakers+organisers+visitors; visitors+researchers. Every statement holds there, yet \"No visitors are researchers.\" is false, so it is not forced. Conclusion II follows: breaking it would need no member common to speakers and visitors, which the statements rule out."
+ },
+ {
+  "question": "Statements: Some scarves are umbrellas. All curtains are scarves. No umbrellas are books. Which of the following conclusions definitely follows from the statements?",
+  "options": [
+   "Some scarves are not books.",
+   "No scarves are books.",
+   "No curtains are books.",
+   "All scarves are umbrellas."
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "The correct conclusion follows: breaking it would need every member of scarves lying inside books, which the statements rule out. The other three are not forced: each can fail in some picture that satisfies the statements."
+ },
+ {
+  "question": "Statements: All candles are tables. No umbrellas are bicycles. All tables are umbrellas. Which of the following conclusions definitely follows from the statements?",
+  "options": [
+   "All umbrellas are tables.",
+   "All tables are candles.",
+   "Some candles are not bicycles.",
+   "All umbrellas are candles."
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "The correct conclusion follows: breaking it would need every member of candles lying inside bicycles, which the statements rule out. The other three are not forced: each can fail in some picture that satisfies the statements."
+ },
+ {
+  "question": "Statements: Only painters are guards. Some guards are swimmers. Conclusions: I. All painters are swimmers. II. Some painters are swimmers. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion I follows",
+   "Only conclusion II follows",
+   "Both conclusions I and II follow",
+   "Neither conclusion I nor II follows"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Conclusion I does not follow: picture only these groups — painters only; painters+guards+swimmers. Every statement holds there, yet \"All painters are swimmers.\" is false, so it is not forced. Conclusion II follows: breaking it would need no member common to painters and swimmers, which the statements rule out."
+ },
+ {
+  "question": "Statements: All kangaroos are giraffes. No giraffes are bears. All beavers are bears. Some bears are beavers. Conclusions: I. Some kangaroos are not bears. II. No kangaroos are bears. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion I follows",
+   "Both conclusions I and II follow",
+   "Only conclusion II follows",
+   "Neither conclusion I nor II follows"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Conclusion I follows: breaking it would need every member of kangaroos lying inside bears, which the statements rule out. Conclusion II follows: breaking it would need a member belonging to both kangaroos and bears, which the statements rule out."
+ },
+ {
+  "question": "Statements: Some delegates are editors. All finalists are delegates. No observers are finalists. Conclusions: I. All delegates are editors. II. Some delegates are not observers. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion I follows",
+   "Only conclusion II follows",
+   "Both conclusions I and II follow",
+   "Neither conclusion I nor II follows"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Conclusion I does not follow: picture only these groups — finalists+delegates; observers+delegates+editors. Every statement holds there, yet \"All delegates are editors.\" is false, so it is not forced. Conclusion II follows: breaking it would need every member of delegates lying inside observers, which the statements rule out."
+ },
+ {
+  "question": "Statements: Some potters are not teachers. All potters are bakers. Which of the following conclusions definitely follows from the statements?",
+  "options": [
+   "Some potters are teachers.",
+   "No teachers are bakers.",
+   "Some bakers are not teachers.",
+   "Some teachers are not bakers."
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "The correct conclusion follows: breaking it would need every member of bakers lying inside teachers, which the statements rule out. The other three are not forced: each can fail in some picture that satisfies the statements."
+ },
+ {
+  "question": "Statements: All camels are leopards. Some leopards are elephants. No beavers are camels. Some elephants are beavers. Conclusions: I. Some elephants are not leopards. II. All camels are elephants. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion I follows",
+   "Only conclusion II follows",
+   "Neither conclusion I nor II follows",
+   "Both conclusions I and II follow"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Conclusion I does not follow: picture only these groups — leopards+elephants+beavers; leopards+camels. Every statement holds there, yet \"Some elephants are not leopards.\" is false, so it is not forced. Conclusion II does not follow: picture only these groups — leopards+elephants+beavers; leopards+camels. Every statement holds there, yet \"All camels are elephants.\" is false, so it is not forced."
+ },
+ {
+  "question": "Statements: All visitors are thinkers. No thinkers are critics. Some critics are experts. Conclusions: I. All critics are experts. II. Some experts are not visitors. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion I follows",
+   "Both conclusions I and II follow",
+   "Only conclusion II follows",
+   "Neither conclusion I nor II follows"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Conclusion I does not follow: picture only these groups — visitors+thinkers; critics only; critics+experts. Every statement holds there, yet \"All critics are experts.\" is false, so it is not forced. Conclusion II follows: breaking it would need every member of experts lying inside visitors, which the statements rule out."
+ },
+ {
+  "question": "Statements: All magnolias are petunias. All petunias are marigolds. Conclusions: I. Some petunias are not magnolias. II. All magnolias are marigolds. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion II follows",
+   "Only conclusion I follows",
+   "Both conclusions I and II follow",
+   "Neither conclusion I nor II follows"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Conclusion I does not follow: picture only these groups — magnolias+petunias+marigolds. Every statement holds there, yet \"Some petunias are not magnolias.\" is false, so it is not forced. Conclusion II follows: breaking it would need a member of magnolias that is outside marigolds, which the statements rule out."
+ },
+ {
+  "question": "Statements: Some leopards are beavers. All leopards are moles. Some moles are goats. No beavers are goats. Conclusions: I. Some moles are not beavers. II. Some moles are not goats. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Both conclusions I and II follow",
+   "Only conclusion I follows",
+   "Only conclusion II follows",
+   "Neither conclusion I nor II follows"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Conclusion I follows: breaking it would need every member of moles lying inside beavers, which the statements rule out. Conclusion II follows: breaking it would need every member of moles lying inside goats, which the statements rule out."
+ },
+ {
+  "question": "Statements: No organisers are finalists. Some helpers are finalists. Only helpers are organisers. Conclusions: I. Some helpers are not finalists. II. Some helpers are not organisers. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion I follows",
+   "Only conclusion II follows",
+   "Both conclusions I and II follow",
+   "Neither conclusion I nor II follows"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Conclusion I follows: breaking it would need every member of helpers lying inside finalists, which the statements rule out. Conclusion II follows: breaking it would need every member of helpers lying inside organisers, which the statements rule out."
+ },
+ {
+  "question": "Statements: All painters are cyclists. Some cyclists are nurses. No judges are painters. Which of the following conclusions definitely follows from the statements?",
+  "options": [
+   "Some judges are nurses.",
+   "Some cyclists are not judges.",
+   "No judges are cyclists.",
+   "Some painters are not nurses."
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "The correct conclusion follows: breaking it would need every member of cyclists lying inside judges, which the statements rule out. The other three are not forced: each can fail in some picture that satisfies the statements."
+ },
+ {
+  "question": "Statements: Some elephants are cats. All sheep are elephants. Conclusions: I. All cats are sheep. II. Some elephants are sheep. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion I follows",
+   "Both conclusions I and II follow",
+   "Only conclusion II follows",
+   "Neither conclusion I nor II follows"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Conclusion I does not follow: picture only these groups — elephants+sheep; elephants+cats. Every statement holds there, yet \"All cats are sheep.\" is false, so it is not forced. Conclusion II follows: breaking it would need no member common to elephants and sheep, which the statements rule out."
+ },
+ {
+  "question": "Statements: Some clocks are coins. Some keys are watches. All watches are clocks. Only coins are keys. Conclusions: I. It is possible that no watches are clocks. II. It is possible that some watches are not keys. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Both conclusions I and II follow",
+   "Only conclusion II follows",
+   "Neither conclusion I nor II follows",
+   "Only conclusion I follows"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Conclusion I is not possible: it would need no member belonging to both watches and clocks, which the statements rule out. Conclusion II is possible: picture only these groups — watches+clocks; coins+keys+watches+clocks. Every statement holds there and \"Some watches are not keys.\" is true. It is not forced, but nothing rules it out."
+ },
+ {
+  "question": "Statements: All mechanics are weavers. Some swimmers are painters. Some painters are mechanics. Conclusions: I. Some painters are weavers. II. Some mechanics are not painters. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion II follows",
+   "Both conclusions I and II follow",
+   "Neither conclusion I nor II follows",
+   "Only conclusion I follows"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Conclusion I follows: breaking it would need no member common to painters and weavers, which the statements rule out. Conclusion II does not follow: picture only these groups — swimmers+painters+mechanics+weavers. Every statement holds there, yet \"Some mechanics are not painters.\" is false, so it is not forced."
+ },
+ {
+  "question": "Statements: No beginners are editors. Some collectors are not beginners. Which of the following conclusions definitely follows from the statements?",
+  "options": [
+   "All collectors are editors.",
+   "All beginners are collectors.",
+   "Some editors are not beginners.",
+   "All editors are collectors."
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "The correct conclusion follows: breaking it would need every member of editors lying inside beginners, which the statements rule out. The other three are not forced: each can fail in some picture that satisfies the statements."
+ },
+ {
+  "question": "Statements: No players are writers. Some sculptors are writers. All players are sculptors. Some writers are boxers. Which of the following is a possibility consistent with the statements?",
+  "options": [
+   "All players are writers.",
+   "All writers are sculptors.",
+   "All sculptors are writers.",
+   "All boxers are players."
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "The correct option is possible: picture only these groups — players+sculptors; sculptors+writers+boxers. Every statement holds there and \"All writers are sculptors.\" is true. It is not forced, but nothing rules it out. Each of the other three contradicts the statements in every possible picture."
+ },
+ {
+  "question": "Statements: Some bats are eagles. All eagles are zebras. Some buffaloes are bats. Which of the following conclusions definitely follows from the statements?",
+  "options": [
+   "Some eagles are not buffaloes.",
+   "All buffaloes are zebras.",
+   "Some bats are not buffaloes.",
+   "Some bats are zebras."
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "The correct conclusion follows: breaking it would need no member common to bats and zebras, which the statements rule out. The other three are not forced: each can fail in some picture that satisfies the statements."
+ },
+ {
+  "question": "Statements: Only hibiscuses are peonies. Some peonies are marigolds. Which of the following conclusions definitely follows from the statements?",
+  "options": [
+   "All hibiscuses are marigolds.",
+   "Some peonies are not marigolds.",
+   "Some hibiscuses are marigolds.",
+   "All hibiscuses are peonies."
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "The correct conclusion follows: breaking it would need no member common to hibiscuses and marigolds, which the statements rule out. The other three are not forced: each can fail in some picture that satisfies the statements."
+ },
+ {
+  "question": "Statements: Some presenters are leaders. Some leaders are editors. No participants are leaders. All participants are presenters. Which of the following is a possibility consistent with the statements?",
+  "options": [
+   "All presenters are leaders.",
+   "All leaders are participants.",
+   "All presenters are participants.",
+   "Some presenters are editors."
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "The correct option is possible: picture only these groups — participants+presenters; presenters+leaders+editors. Every statement holds there and \"Some presenters are editors.\" is true. It is not forced, but nothing rules it out. Each of the other three contradicts the statements in every possible picture."
+ },
+ {
+  "question": "Statements: Some cyclists are not tailors. All tailors are mechanics. All cyclists are mechanics. Which of the following conclusions definitely follows from the statements?",
+  "options": [
+   "No cyclists are tailors.",
+   "All mechanics are cyclists.",
+   "Some mechanics are not cyclists.",
+   "Some mechanics are not tailors."
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "The correct conclusion follows: breaking it would need every member of mechanics lying inside tailors, which the statements rule out. The other three are not forced: each can fail in some picture that satisfies the statements."
+ },
+ {
+  "question": "Statements: Some bats are leopards. All bats are monkeys. No leopards are wolves. Conclusions: I. All leopards are monkeys. II. Some leopards are monkeys. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion I follows",
+   "Both conclusions I and II follow",
+   "Neither conclusion I nor II follows",
+   "Only conclusion II follows"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Conclusion I does not follow: picture only these groups — leopards only; wolves only; leopards+bats+monkeys. Every statement holds there, yet \"All leopards are monkeys.\" is false, so it is not forced. Conclusion II follows: breaking it would need no member common to leopards and monkeys, which the statements rule out."
+ },
+ {
+  "question": "Statements: Some begonias are poppies. All geraniums are begonias. Which of the following conclusions definitely follows from the statements?",
+  "options": [
+   "All begonias are geraniums.",
+   "Some geraniums are begonias.",
+   "Some begonias are not geraniums.",
+   "Some geraniums are poppies."
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "The correct conclusion follows: breaking it would need no member common to geraniums and begonias, which the statements rule out. The other three are not forced: each can fail in some picture that satisfies the statements."
+ },
+ {
+  "question": "Statements: All helpers are readers. Some presenters are speakers. No speakers are helpers. All readers are presenters. Conclusions: I. No readers are speakers. II. Some presenters are not helpers. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion I follows",
+   "Both conclusions I and II follow",
+   "Neither conclusion I nor II follows",
+   "Only conclusion II follows"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Conclusion I does not follow: picture only these groups — readers+presenters+speakers; readers+presenters+helpers. Every statement holds there, yet \"No readers are speakers.\" is false, so it is not forced. Conclusion II follows: breaking it would need every member of presenters lying inside helpers, which the statements rule out."
+ },
+ {
+  "question": "Statements: All owls are monkeys. Some owls are not wolves. No wolves are monkeys. Conclusions: I. All monkeys are owls. II. Some monkeys are not owls. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion I follows",
+   "Neither conclusion I nor II follows",
+   "Only conclusion II follows",
+   "Both conclusions I and II follow"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Conclusion I does not follow: picture only these groups — wolves only; monkeys only; owls+monkeys. Every statement holds there, yet \"All monkeys are owls.\" is false, so it is not forced. Conclusion II does not follow: picture only these groups — wolves only; owls+monkeys. Every statement holds there, yet \"Some monkeys are not owls.\" is false, so it is not forced."
+ },
+ {
+  "question": "Statements: Some elephants are wolves. All horses are elephants. Conclusions: I. Some horses are elephants. II. Some elephants are not horses. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion I follows",
+   "Only conclusion II follows",
+   "Both conclusions I and II follow",
+   "Neither conclusion I nor II follows"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Conclusion I follows: breaking it would need no member common to horses and elephants, which the statements rule out. Conclusion II does not follow: picture only these groups — horses+elephants+wolves. Every statement holds there, yet \"Some elephants are not horses.\" is false, so it is not forced."
+ },
+ {
+  "question": "Statements: No eagles are donkeys. Some goats are not moles. Some moles are eagles. All donkeys are goats. Which of the following conclusions definitely follows from the statements?",
+  "options": [
+   "All moles are eagles.",
+   "Some goats are not donkeys.",
+   "Some moles are not donkeys.",
+   "No goats are moles."
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "The correct conclusion follows: breaking it would need every member of moles lying inside donkeys, which the statements rule out. The other three are not forced: each can fail in some picture that satisfies the statements."
+ },
+ {
+  "question": "Statements: Some buffaloes are leopards. All owls are dogs. All owls are buffaloes. Which of the following conclusions definitely follows from the statements?",
+  "options": [
+   "All leopards are owls.",
+   "Some buffaloes are dogs.",
+   "Some dogs are not owls.",
+   "All owls are leopards."
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "The correct conclusion follows: breaking it would need no member common to buffaloes and dogs, which the statements rule out. The other three are not forced: each can fail in some picture that satisfies the statements."
+ },
+ {
+  "question": "Statements: All hibiscuses are sunflowers. All sunflowers are petunias. Conclusions: I. Some petunias are not sunflowers. II. All hibiscuses are petunias. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion II follows",
+   "Only conclusion I follows",
+   "Both conclusions I and II follow",
+   "Neither conclusion I nor II follows"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Conclusion I does not follow: picture only these groups — hibiscuses+sunflowers+petunias. Every statement holds there, yet \"Some petunias are not sunflowers.\" is false, so it is not forced. Conclusion II follows: breaking it would need a member of hibiscuses that is outside petunias, which the statements rule out."
+ },
+ {
+  "question": "Statements: Some daffodils are camellias. All petunias are chrysanthemums. No camellias are petunias. Some chrysanthemums are daffodils. Which of the following conclusions definitely follows from the statements?",
+  "options": [
+   "Some chrysanthemums are not camellias.",
+   "Some chrysanthemums are not daffodils.",
+   "Some petunias are not daffodils.",
+   "All chrysanthemums are daffodils."
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "The correct conclusion follows: breaking it would need every member of chrysanthemums lying inside camellias, which the statements rule out. The other three are not forced: each can fail in some picture that satisfies the statements."
+ },
+ {
+  "question": "Statements: All bracelets are pens. Some scarves are curtains. All bracelets are scarves. Which of the following conclusions definitely follows from the statements?",
+  "options": [
+   "Some curtains are not scarves.",
+   "Some scarves are pens.",
+   "Some scarves are not curtains.",
+   "Some pens are not bracelets."
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "The correct conclusion follows: breaking it would need no member common to scarves and pens, which the statements rule out. The other three are not forced: each can fail in some picture that satisfies the statements."
+ },
+ {
+  "question": "Statements: Some lions are parrots. All buffaloes are penguins. No penguins are lions. Conclusions: I. All penguins are parrots. II. Some lions are not buffaloes. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion I follows",
+   "Both conclusions I and II follow",
+   "Neither conclusion I nor II follows",
+   "Only conclusion II follows"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Conclusion I does not follow: picture only these groups — buffaloes+penguins; lions+parrots. Every statement holds there, yet \"All penguins are parrots.\" is false, so it is not forced. Conclusion II follows: breaking it would need every member of lions lying inside buffaloes, which the statements rule out."
+ },
+ {
+  "question": "Statements: All poppies are orchids. No freesias are poppies. Conclusions: I. All orchids are poppies. II. Some orchids are not freesias. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion II follows",
+   "Only conclusion I follows",
+   "Both conclusions I and II follow",
+   "Neither conclusion I nor II follows"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Conclusion I does not follow: picture only these groups — freesias+orchids; poppies+orchids. Every statement holds there, yet \"All orchids are poppies.\" is false, so it is not forced. Conclusion II follows: breaking it would need every member of orchids lying inside freesias, which the statements rule out."
+ },
+ {
+  "question": "Statements: Some ropes are buckets. All forks are ropes. No boxes are forks. Some buckets are boxes. Conclusions: I. It is possible that some buckets are not ropes. II. It is possible that some forks are not ropes. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion II follows",
+   "Neither conclusion I nor II follows",
+   "Both conclusions I and II follow",
+   "Only conclusion I follows"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Conclusion I is possible: picture only these groups — buckets+boxes; ropes+buckets+forks. Every statement holds there and \"Some buckets are not ropes.\" is true. It is not forced, but nothing rules it out. Conclusion II is not possible: it would need a member of forks that is outside ropes, which the statements rule out."
+ },
+ {
+  "question": "Statements: All asters are violets. Some violets are not irises. All lotuses are asters. Which of the following conclusions definitely follows from the statements?",
+  "options": [
+   "No violets are irises.",
+   "Some lotuses are violets.",
+   "All irises are lotuses.",
+   "All violets are lotuses."
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "The correct conclusion follows: breaking it would need no member common to lotuses and violets, which the statements rule out. The other three are not forced: each can fail in some picture that satisfies the statements."
+ },
+ {
+  "question": "Statements: No wolves are giraffes. No foxes are wolves. Conclusions: I. Some wolves are not foxes. II. Some wolves are not giraffes. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion I follows",
+   "Both conclusions I and II follow",
+   "Only conclusion II follows",
+   "Neither conclusion I nor II follows"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Conclusion I follows: breaking it would need every member of wolves lying inside foxes, which the statements rule out. Conclusion II follows: breaking it would need every member of wolves lying inside giraffes, which the statements rule out."
+ },
+ {
+  "question": "Statements: No horses are goats. Some foxes are goats. All horses are foxes. Some goats are pandas. Which of the following conclusions definitely follows from the statements?",
+  "options": [
+   "Some foxes are not pandas.",
+   "All foxes are pandas.",
+   "Some pandas are not horses.",
+   "All horses are pandas."
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "The correct conclusion follows: breaking it would need every member of pandas lying inside horses, which the statements rule out. The other three are not forced: each can fail in some picture that satisfies the statements."
+ },
+ {
+  "question": "Statements: All petunias are tulips. Only daffodils are petunias. No tulips are gardenias. Which of the following conclusions definitely follows from the statements?",
+  "options": [
+   "Some petunias are not gardenias.",
+   "Some gardenias are not daffodils.",
+   "All daffodils are tulips.",
+   "All tulips are daffodils."
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "The correct conclusion follows: breaking it would need every member of petunias lying inside gardenias, which the statements rule out. The other three are not forced: each can fail in some picture that satisfies the statements."
+ },
+ {
+  "question": "Statements: Only lawyers are pilots. Some pilots are nurses. Conclusions: I. Some lawyers are nurses. II. Some lawyers are pilots. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion I follows",
+   "Both conclusions I and II follow",
+   "Only conclusion II follows",
+   "Neither conclusion I nor II follows"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Conclusion I follows: breaking it would need no member common to lawyers and nurses, which the statements rule out. Conclusion II follows: breaking it would need no member common to lawyers and pilots, which the statements rule out."
+ },
+ {
+  "question": "Statements: All helpers are experts. No helpers are dreamers. Some voters are dreamers. All voters are experts. Conclusions: I. It is possible that no helpers are experts. II. It is possible that no experts are voters. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Neither conclusion I nor II follows",
+   "Only conclusion I follows",
+   "Both conclusions I and II follow",
+   "Only conclusion II follows"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Conclusion I is not possible: it would need no member belonging to both helpers and experts, which the statements rule out. Conclusion II is not possible: it would need no member belonging to both experts and voters, which the statements rule out."
+ },
+ {
+  "question": "Statements: Only buckets are pens. All pens are necklaces. No necklaces are scarves. Conclusions: I. Some necklaces are not buckets. II. All necklaces are buckets. Which conclusion(s) follow(s) from the statements?",
+  "options": [
+   "Only conclusion I follows",
+   "Only conclusion II follows",
+   "Both conclusions I and II follow",
+   "Neither conclusion I nor II follows"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Conclusion I does not follow: picture only these groups — buckets+pens+necklaces; scarves only. Every statement holds there, yet \"Some necklaces are not buckets.\" is false, so it is not forced. Conclusion II does not follow: picture only these groups — necklaces only; buckets+pens+necklaces; scarves only. Every statement holds there, yet \"All necklaces are buckets.\" is false, so it is not forced."
+ }
+],
+ "ranking": [
+ {
+  "question": "Eight friends — George, Suresh, Janvi, Sneha, Indu, Varun, Bina and Asha — sit in a row facing north. Bina sits immediately to the right of Indu. Bina and Asha are neighbours. Sneha sits second to the right of Bina. Suresh sits second to the left of Indu. Sneha sits immediately to the left of Varun. Suresh and Janvi are neighbours. George sits immediately to the left of Suresh. Who sits immediately to the right of Suresh?",
+  "options": [
+   "Indu",
+   "Bina",
+   "Janvi",
+   "Asha"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "The clues give a unique arrangement. From left to right: George, Suresh, Janvi, Indu, Bina, Asha, Sneha, Varun. Hence the answer is Janvi."
+ },
+ {
+  "question": "Eight friends — Kamala, Seema, Fatima, Kunal, Revathi, Bina, Indu and Kirti — sit in a row facing north. Kirti sits immediately to the left of Kunal. Bina sits immediately to the right of Kamala. Seema sits immediately to the right of Indu. Revathi and Fatima are neighbours. Kunal and Kamala are neighbours. Seema sits second to the left of Fatima. Fatima sits at the right end of the row. Who sits second to the left of Seema?",
+  "options": [
+   "Bina",
+   "Indu",
+   "Kirti",
+   "Kamala"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "The clues give a unique arrangement. From left to right: Kirti, Kunal, Kamala, Bina, Indu, Seema, Revathi, Fatima. Hence the answer is Bina."
+ },
+ {
+  "question": "In a row of 50 persons, Pranav is 24th from the left end and Indu is 5th from the right end. If Pranav is to the left of Indu, how many persons stand between Pranav and Indu?",
+  "options": [
+   "23",
+   "20",
+   "22",
+   "21"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Indu's position from the left = 50 - 5 + 1 = 46. Persons between them = 46 - 24 - 1 = 21."
+ },
+ {
+  "question": "Eight friends — Rekha, Gaurav, Maya, Pavithra, Ritu, Nikita, Ishita and Aditya — sit around a circular table facing the centre. (Left and right mean each person's own left and right.) Ishita sits immediately to the left of Pavithra. Ritu sits immediately to the right of Pavithra. Rekha sits immediately to the left of Aditya. Maya and Nikita are neighbours. Aditya sits immediately to the left of Gaurav. Ritu and Nikita are neighbours. Who sits immediately to the right of Ritu?",
+  "options": [
+   "Ishita",
+   "Nikita",
+   "Pavithra",
+   "Maya"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "The clues give a unique arrangement. Going clockwise around the table: Rekha → Maya → Nikita → Ritu → Pavithra → Ishita → Gaurav → Aditya (and back to Rekha). Facing the centre, a person's left is the clockwise direction. Hence the answer is Nikita."
+ },
+ {
+  "question": "Seven students — Bina, Anita, Chitra, Shreya, Kiran, Neha and Suraj — have different heights. Kiran is immediately taller than Shreya. Chitra is immediately taller than Kiran. Neha is immediately taller than Bina. Anita and Chitra are consecutive in the height order. Shreya and Suraj are consecutive in the height order. Bina is 2 places below Suraj in the height order. How many persons are taller than Bina?",
+  "options": [
+   "8",
+   "7",
+   "6",
+   "5"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "The clues give a unique order (tallest to shortest): Anita > Chitra > Kiran > Shreya > Suraj > Neha > Bina. Hence the answer is 6."
+ },
+ {
+  "question": "In a merit list, Deepak is 15th from the top and 38th from the bottom. How many candidates are there in the list?",
+  "options": [
+   "53",
+   "52",
+   "51",
+   "54"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Total candidates = 15 + 38 - 1 = 52, subtracting 1 because Deepak is counted from both ends."
+ },
+ {
+  "question": "In a class of 26 students, Seema ranks 14th from the bottom. What is the rank of Seema from the top?",
+  "options": [
+   "14",
+   "15",
+   "12",
+   "13"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Rank from top = total - rank from bottom + 1 = 26 - 14 + 1 = 13."
+ },
+ {
+  "question": "Seven friends — Sunita, Zainab, Varun, Mohit, Priya, Jaya and Janvi — sit around a circular table facing the centre. (Left and right mean each person's own left and right.) Varun sits immediately to the right of Priya. Jaya sits immediately to the left of Sunita. Jaya sits third to the left of Varun. Mohit sits immediately to the right of Janvi. Mohit sits second to the right of Zainab. Who sits immediately to the right of Zainab?",
+  "options": [
+   "Janvi",
+   "Mohit",
+   "Jaya",
+   "Sunita"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "The clues give a unique arrangement. Going clockwise around the table: Zainab → Varun → Priya → Sunita → Jaya → Mohit → Janvi (and back to Zainab). Facing the centre, a person's left is the clockwise direction. Hence the answer is Janvi."
+ },
+ {
+  "question": "Four friends — Sunil, Ravi, Chitra and Rohan — have different ages. Ravi is immediately older than Rohan. Sunil and Chitra are consecutive in the age order. Sunil is 2 places below Ravi in the age order. Who is the youngest?",
+  "options": [
+   "Ravi",
+   "Chitra",
+   "Sunil",
+   "Rohan"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "The clues give a unique order (oldest to youngest): Ravi > Rohan > Sunil > Chitra. Hence the answer is Chitra."
+ },
+ {
+  "question": "Four friends — Rahul, Janvi, Bhavna and Vaishnavi — sit in a row facing north. Vaishnavi sits immediately to the right of Rahul. Vaishnavi sits immediately to the left of Janvi. Bhavna and Rahul are neighbours. Who sits at the left end of the row?",
+  "options": [
+   "Janvi",
+   "Vaishnavi",
+   "Rahul",
+   "Bhavna"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "The clues give a unique arrangement. From left to right: Bhavna, Rahul, Vaishnavi, Janvi. Hence the answer is Bhavna."
+ },
+ {
+  "question": "Seven students — Rohan, Fatima, Mukesh, Aditi, Sneha, Imran and Anand — have different heights. Anand is immediately taller than Imran. Aditi is immediately taller than Fatima. Imran is 2 places below Fatima in the height order. Rohan is immediately taller than Sneha. Rohan is 2 places below Anand in the height order. Fatima is 2 places below Mukesh in the height order. Who is the third tallest?",
+  "options": [
+   "Imran",
+   "Fatima",
+   "Rohan",
+   "Mukesh"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "The clues give a unique order (tallest to shortest): Mukesh > Aditi > Fatima > Anand > Imran > Rohan > Sneha. Hence the answer is Fatima."
+ },
+ {
+  "question": "Eight friends — Anita, Imran, Anil, Lakshmi, Shankar, Malini, Ashwin and Rani — sit around a circular table facing the centre. (Left and right mean each person's own left and right.) Anita sits immediately to the right of Anil. Anil and Rani are neighbours. Shankar sits immediately to the right of Lakshmi. Malini sits second to the right of Anita. Shankar sits immediately to the left of Rani. Anil and Ashwin sit opposite each other. Who sits second to the left of Ashwin?",
+  "options": [
+   "Imran",
+   "Anil",
+   "Rani",
+   "Anita"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "The clues give a unique arrangement. Going clockwise around the table: Imran → Anita → Anil → Rani → Shankar → Lakshmi → Ashwin → Malini (and back to Imran). Facing the centre, a person's left is the clockwise direction. Hence the answer is Imran."
+ },
+ {
+  "question": "Seven persons — Varun, Jyoti, Deepak, Vidya, Rajesh, Vimala and Thomas — have different weights. Thomas is immediately heavier than Vimala. Vimala is immediately heavier than Deepak. Deepak is immediately heavier than Jyoti. Vidya and Rajesh are consecutive in the weight order. Varun is the lightest. Rajesh is immediately heavier than Thomas. Who is the sixth heaviest?",
+  "options": [
+   "Jyoti",
+   "Deepak",
+   "Vimala",
+   "Varun"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "The clues give a unique order (heaviest to lightest): Vidya > Rajesh > Thomas > Vimala > Deepak > Jyoti > Varun. Hence the answer is Jyoti."
+ },
+ {
+  "question": "In a merit list, Hema is 9th from the top and 18th from the bottom. How many candidates are there in the list?",
+  "options": [
+   "25",
+   "26",
+   "28",
+   "27"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Total candidates = 9 + 18 - 1 = 26, subtracting 1 because Hema is counted from both ends."
+ },
+ {
+  "question": "Seven friends — Chitra, Ramesh, Yash, Deepa, Anand, Lakshmi and Ajay — sit in a row facing north. Deepa sits immediately to the right of Yash. Anand sits immediately to the right of Ramesh. Anand sits immediately to the left of Chitra. Ajay and Lakshmi are neighbours. Chitra sits second to the left of Lakshmi. Deepa sits second to the right of Lakshmi. Who sits immediately to the left of Yash?",
+  "options": [
+   "Deepa",
+   "Ajay",
+   "Lakshmi",
+   "Chitra"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "The clues give a unique arrangement. From left to right: Ramesh, Anand, Chitra, Ajay, Lakshmi, Yash, Deepa. Hence the answer is Lakshmi."
+ },
+ {
+  "question": "In a queue, Ashwin is 32nd from the left end and 15th from the right end. How many persons are there in the queue?",
+  "options": [
+   "48",
+   "46",
+   "45",
+   "47"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Total persons = position from left + position from right - 1 = 32 + 15 - 1 = 46."
+ },
+ {
+  "question": "In a queue, Antony is 16th from the left end and Gauri is 36th from the left end. How many persons stand between Antony and Gauri?",
+  "options": [
+   "19",
+   "18",
+   "21",
+   "20"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Persons between them = 36 - 16 - 1 = 19."
+ },
+ {
+  "question": "Five students — Mohan, Thomas, Arun, Sandhya and Mohit — have different heights. Arun is immediately taller than Mohan. Mohit is immediately taller than Sandhya. Exactly 1 person is between Mohan and Sandhya in the height order. Thomas is the shortest. Sandhya is immediately taller than Thomas. How many persons are taller than Sandhya?",
+  "options": [
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "The clues give a unique order (tallest to shortest): Arun > Mohan > Mohit > Sandhya > Thomas. Hence the answer is 3."
+ },
+ {
+  "question": "Six friends — Kabir, Salim, Arif, Ishaan, Naveen and Harsh — sit in a row facing north. Naveen sits immediately to the right of Ishaan. Kabir sits immediately to the left of Harsh. Arif sits immediately to the left of Salim. Arif sits second to the left of Kabir. Harsh sits fourth from the left end. Who sits immediately to the right of Harsh?",
+  "options": [
+   "Naveen",
+   "Kabir",
+   "Ishaan",
+   "Arif"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "The clues give a unique arrangement. From left to right: Arif, Salim, Kabir, Harsh, Ishaan, Naveen. Hence the answer is Ishaan."
+ },
+ {
+  "question": "Six persons — Lata, Hema, Dev, Pooja, Thomas and Bhavna — have different weights. Pooja is immediately heavier than Bhavna. Pooja is 2 places below Dev in the weight order. Hema is immediately heavier than Thomas. Thomas is 2 places below Bhavna in the weight order. Who is immediately lighter than Lata?",
+  "options": [
+   "Hema",
+   "Dev",
+   "Pooja",
+   "Thomas"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "The clues give a unique order (heaviest to lightest): Dev > Lata > Pooja > Bhavna > Hema > Thomas. Hence the answer is Pooja."
+ },
+ {
+  "question": "Five students — Shankar, Anil, Maya, Isha and Joseph — scored different marks in a test. Joseph is immediately above Shankar in marks. Shankar is immediately above Anil in marks. Isha is 2 places below Anil in the marks order. Who is immediately below Maya in marks?",
+  "options": [
+   "Joseph",
+   "Shankar",
+   "Anil",
+   "Isha"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "The clues give a unique order (highest to lowest marks): Joseph > Shankar > Anil > Maya > Isha. Hence the answer is Isha."
+ },
+ {
+  "question": "Seven friends — Varun, Shankar, Maya, Amit, Uma, Revathi and Meera — sit around a circular table facing the centre. (Left and right mean each person's own left and right.) Varun sits immediately to the right of Shankar. Shankar sits immediately to the right of Uma. Revathi sits immediately to the left of Amit. Revathi sits immediately to the right of Varun. Maya sits second to the left of Shankar. Who sits second to the left of Maya?",
+  "options": [
+   "Amit",
+   "Meera",
+   "Revathi",
+   "Shankar"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "The clues give a unique arrangement. Going clockwise around the table: Shankar → Uma → Maya → Meera → Amit → Revathi → Varun (and back to Shankar). Facing the centre, a person's left is the clockwise direction. Hence the answer is Amit."
+ },
+ {
+  "question": "In a queue, Charu is 16th from the left end and Karthik is 31st from the left end. How many persons stand between Charu and Karthik?",
+  "options": [
+   "15",
+   "16",
+   "13",
+   "14"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Persons between them = 31 - 16 - 1 = 14."
+ },
+ {
+  "question": "In a merit list, Arjun is 31st from the top and 38th from the bottom. How many candidates are there in the list?",
+  "options": [
+   "69",
+   "70",
+   "68",
+   "67"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Total candidates = 31 + 38 - 1 = 68, subtracting 1 because Arjun is counted from both ends."
+ },
+ {
+  "question": "Four persons — Sneha, Aditi, Prakash and Arif — have different weights. Aditi is immediately heavier than Arif. Prakash is immediately heavier than Sneha. Sneha is the lightest. Who is the third heaviest?",
+  "options": [
+   "Prakash",
+   "Aditi",
+   "Sneha",
+   "Arif"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "The clues give a unique order (heaviest to lightest): Aditi > Arif > Prakash > Sneha. Hence the answer is Prakash."
+ },
+ {
+  "question": "In a row of persons, Thomas is 11th from the left end and Kamala is 6th from the right end. When Thomas and Kamala interchange their positions, Thomas becomes 19th from the left end. How many persons are there in the row?",
+  "options": [
+   "24",
+   "23",
+   "25",
+   "26"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "After interchanging, Thomas stands at Kamala's old position, which is 19th from the left and 6th from the right. Total persons = 19 + 6 - 1 = 24."
+ },
+ {
+  "question": "Eight friends — Joseph, Vidya, Nandini, Parvati, Divya, Deepak, Isha and Hema — sit in a row facing north. Parvati sits immediately to the left of Divya. Vidya sits immediately to the right of Joseph. Vidya sits immediately to the left of Deepak. Hema sits immediately to the right of Divya. Vidya sits second to the left of Nandini. Joseph sits fourth to the right of Parvati. How many persons sit to the right of Deepak?",
+  "options": [
+   "0",
+   "3",
+   "1",
+   "2"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "The clues give a unique arrangement. From left to right: Parvati, Divya, Hema, Isha, Joseph, Vidya, Deepak, Nandini. Hence the answer is 1."
+ },
+ {
+  "question": "In a row of 37 persons, Vijay is 5th from the left end and Ananya is 19th from the right end. If Vijay is to the left of Ananya, how many persons stand between Vijay and Ananya?",
+  "options": [
+   "12",
+   "15",
+   "14",
+   "13"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Ananya's position from the left = 37 - 19 + 1 = 19. Persons between them = 19 - 5 - 1 = 13."
+ },
+ {
+  "question": "In a queue, Neha is 28th from the left end and Tara is 36th from the left end. How many persons stand between Neha and Tara?",
+  "options": [
+   "6",
+   "9",
+   "8",
+   "7"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Persons between them = 36 - 28 - 1 = 7."
+ },
+ {
+  "question": "Six friends — Hema, Yash, Sunita, Zainab, Aditi and Kabir — sit around a circular table facing the centre. (Left and right mean each person's own left and right.) Aditi sits immediately to the right of Kabir. Kabir sits second to the right of Sunita. Kabir sits second to the left of Zainab. Yash sits immediately to the right of Zainab. Who sits second to the right of Zainab?",
+  "options": [
+   "Hema",
+   "Aditi",
+   "Sunita",
+   "Kabir"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "The clues give a unique arrangement. Going clockwise around the table: Zainab → Aditi → Kabir → Hema → Sunita → Yash (and back to Zainab). Facing the centre, a person's left is the clockwise direction. Hence the answer is Sunita."
+ },
+ {
+  "question": "In a class, Aditya ranks 18th from the top and Dev ranks 5 places below Aditya. Exactly 3 students rank between Dev and Maya, Maya ranks below Dev, and Maya ranks 12th from the bottom. How many students are there in the class?",
+  "options": [
+   "39",
+   "37",
+   "40",
+   "38"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Dev's rank from the top = 18 + 5 = 23. Maya's rank from the top = 23 + 3 + 1 = 27. Total students = 27 + 12 - 1 = 38."
+ },
+ {
+  "question": "In a class of 53 students, Nikita ranks 18th from the top. Sameer ranks 7 places below Nikita. What is the rank of Sameer from the bottom?",
+  "options": [
+   "36",
+   "30",
+   "29",
+   "28"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Sameer's rank from the top = 18 + 7 = 25. Rank from the bottom = 53 - 25 + 1 = 29."
+ },
+ {
+  "question": "Seven friends — Manoj, Aarav, Joseph, Dev, Divya, Ritu and Sunita — sit in a row facing north. Manoj sits immediately to the left of Sunita. Manoj sits immediately to the right of Ritu. Sunita sits immediately to the left of Dev. Joseph sits immediately to the left of Aarav. Sunita sits second to the left of Joseph. Divya sits at the right end of the row. Who sits immediately to the left of Joseph?",
+  "options": [
+   "Dev",
+   "Ritu",
+   "Aarav",
+   "Manoj"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "The clues give a unique arrangement. From left to right: Ritu, Manoj, Sunita, Dev, Joseph, Aarav, Divya. Hence the answer is Dev."
+ },
+ {
+  "question": "In a queue, Radha is 38th from the left end and 19th from the right end. How many persons are there in the queue?",
+  "options": [
+   "55",
+   "56",
+   "58",
+   "57"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Total persons = position from left + position from right - 1 = 38 + 19 - 1 = 56."
+ },
+ {
+  "question": "Seven students — Thomas, Sneha, Kiran, Ajay, Kamala, Gaurav and Vihaan — scored different marks in a test. Kamala is immediately above Kiran in marks. Gaurav is immediately above Kamala in marks. Sneha is immediately above Thomas in marks. Ajay is immediately above Gaurav in marks. Kiran and Sneha are consecutive in the marks order. Vihaan scored the lowest marks. Who scored the fourth-highest marks?",
+  "options": [
+   "Ajay",
+   "Thomas",
+   "Sneha",
+   "Kiran"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "The clues give a unique order (highest to lowest marks): Ajay > Gaurav > Kamala > Kiran > Sneha > Thomas > Vihaan. Hence the answer is Kiran."
+ },
+ {
+  "question": "Five students — Harini, Sunita, Shreya, Jyoti and Parvati — scored different marks in a test. Sunita is immediately above Shreya in marks. Shreya is immediately above Harini in marks. Parvati is immediately above Jyoti in marks. Harini and Parvati are consecutive in the marks order. Who scored the lowest marks?",
+  "options": [
+   "Shreya",
+   "Parvati",
+   "Harini",
+   "Jyoti"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "The clues give a unique order (highest to lowest marks): Sunita > Shreya > Harini > Parvati > Jyoti. Hence the answer is Jyoti."
+ },
+ {
+  "question": "Five friends — Arun, Harsh, Nisha, Pavithra and Ashwin — have different ages. Pavithra is immediately older than Harsh. Nisha and Pavithra are consecutive in the age order. Harsh and Arun are consecutive in the age order. Ashwin is immediately older than Nisha. Who is the oldest?",
+  "options": [
+   "Ashwin",
+   "Nisha",
+   "Pavithra",
+   "Harsh"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "The clues give a unique order (oldest to youngest): Ashwin > Nisha > Pavithra > Harsh > Arun. Hence the answer is Ashwin."
+ },
+ {
+  "question": "Eight friends — Farah, Varun, Arif, Hema, Tanvi, Shankar, Meera and Kiran — sit in a row facing north. Meera sits immediately to the right of Kiran. Meera sits immediately to the left of Shankar. Varun sits immediately to the left of Farah. Farah and Kiran are neighbours. Tanvi and Arif are neighbours. Hema sits second to the right of Meera. Arif sits immediately to the left of Varun. What is the position of Shankar from the left end?",
+  "options": [
+   "9",
+   "6",
+   "8",
+   "7"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "The clues give a unique arrangement. From left to right: Tanvi, Arif, Varun, Farah, Kiran, Meera, Shankar, Hema. Hence the answer is 7."
+ },
+ {
+  "question": "In a row, Dev is 6th from the left end and Shanti is 14th from the right end. When Dev and Shanti interchange their positions, Dev becomes 16th from the left end. How many persons stood between Dev and Shanti originally?",
+  "options": [
+   "8",
+   "11",
+   "9",
+   "10"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Originally Shanti stood where Dev stands after the interchange, i.e. 16th from the left, while Dev was 6th from the left. Persons between them = 16 - 6 - 1 = 9."
+ },
+ {
+  "question": "In a class of 40 students, Charu ranks 32nd from the top and Nikita ranks 22nd from the bottom. How many students rank between Charu and Nikita?",
+  "options": [
+   "14",
+   "11",
+   "13",
+   "12"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Nikita's rank from the top = 40 - 22 + 1 = 19, which is above Charu's rank 32. Students between them = 32 - 19 - 1 = 12."
+ },
+ {
+  "question": "In a class of 32 students, Ashwin ranks 8th from the top and Madhu ranks 7th from the bottom. If Ashwin ranks above Madhu, how many students rank between Ashwin and Madhu?",
+  "options": [
+   "16",
+   "18",
+   "17",
+   "19"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Madhu's rank from the top = 32 - 7 + 1 = 26. Students between Ashwin and Madhu = 26 - 8 - 1 = 17."
+ },
+ {
+  "question": "Four friends — Antony, Nikita, Ritika and Lakshmi — sit in a row facing north. Lakshmi sits immediately to the left of Antony. Nikita sits immediately to the left of Ritika. Antony and Nikita are neighbours. Who sits third from the left end?",
+  "options": [
+   "Lakshmi",
+   "Antony",
+   "Nikita",
+   "Ritika"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "The clues give a unique arrangement. From left to right: Lakshmi, Antony, Nikita, Ritika. Hence the answer is Nikita."
+ },
+ {
+  "question": "49 persons stand in a row. Madhu is 44th from the left end. How many persons stand to the right of Madhu?",
+  "options": [
+   "4",
+   "7",
+   "6",
+   "5"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Persons to the right = total - position from left = 49 - 44 = 5."
+ },
+ {
+  "question": "Six friends — Thomas, Aarav, Ritu, Rajesh, Mohan and Jyoti — sit around a circular table facing the centre. (Left and right mean each person's own left and right.) Rajesh and Mohan are neighbours. Aarav and Jyoti are neighbours. Ritu sits immediately to the right of Thomas. Ritu sits second to the right of Aarav. Rajesh sits second to the right of Thomas. Who sits second to the right of Rajesh?",
+  "options": [
+   "Thomas",
+   "Mohan",
+   "Aarav",
+   "Jyoti"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "The clues give a unique arrangement. Going clockwise around the table: Aarav → Jyoti → Mohan → Rajesh → Ritu → Thomas (and back to Aarav). Facing the centre, a person's left is the clockwise direction. Hence the answer is Jyoti."
+ },
+ {
+  "question": "Four friends — Geeta, Radha, Ishaan and Isha — sit in a row facing north. Isha sits immediately to the right of Geeta. Isha and Radha are neighbours. Ishaan and Geeta are neighbours. Who sits at the right end of the row?",
+  "options": [
+   "Radha",
+   "Ishaan",
+   "Isha",
+   "Geeta"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "The clues give a unique arrangement. From left to right: Ishaan, Geeta, Isha, Radha. Hence the answer is Radha."
+ },
+ {
+  "question": "In a queue, Neha is 18th from the left end. Exactly 16 persons stand between Neha and Arjun, Arjun is to the right of Neha, and Arjun is 4th from the right end. How many persons are there in the queue?",
+  "options": [
+   "38",
+   "37",
+   "39",
+   "40"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Arjun's position from the left = 18 + 16 + 1 = 35. Total persons = 35 + 4 - 1 = 38."
+ },
+ {
+  "question": "In a class of 70 students, Kunal ranks 45th from the top. What is the rank of Kunal from the bottom?",
+  "options": [
+   "28",
+   "27",
+   "26",
+   "25"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Rank from bottom = total - rank from top + 1 = 70 - 45 + 1 = 26."
+ },
+ {
+  "question": "Six friends — Harini, Anita, Sunita, Nandini, Vimala and Aisha — sit in a row facing north. Aisha sits immediately to the left of Anita. Sunita sits immediately to the left of Nandini. Nandini sits immediately to the left of Harini. Anita and Vimala are neighbours. Harini sits fourth from the right end. Who sits second to the right of Nandini?",
+  "options": [
+   "Sunita",
+   "Vimala",
+   "Anita",
+   "Aisha"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "The clues give a unique arrangement. From left to right: Sunita, Nandini, Harini, Aisha, Anita, Vimala. Hence the answer is Aisha."
+ },
+ {
+  "question": "Eight friends — Lakshmi, Sunil, Bina, Rohan, Kavita, Sanjay, Mohit and Varun — sit around a circular table facing the centre. (Left and right mean each person's own left and right.) Mohit sits immediately to the right of Rohan. Kavita sits immediately to the left of Rohan. Sunil sits immediately to the right of Bina. Lakshmi sits immediately to the right of Mohit. Mohit sits second to the left of Bina. Sanjay and Mohit sit opposite each other. Who sits second to the right of Rohan?",
+  "options": [
+   "Lakshmi",
+   "Sanjay",
+   "Sunil",
+   "Bina"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "The clues give a unique arrangement. Going clockwise around the table: Sanjay → Sunil → Bina → Lakshmi → Mohit → Rohan → Kavita → Varun (and back to Sanjay). Facing the centre, a person's left is the clockwise direction. Hence the answer is Lakshmi."
+ },
+ {
+  "question": "Six friends — Amit, Salim, Indira, Pooja, Anand and Sachin — sit around a circular table facing the centre. (Left and right mean each person's own left and right.) Pooja sits immediately to the right of Salim. Anand sits second to the left of Pooja. Sachin sits second to the right of Pooja. Amit sits immediately to the left of Sachin. Who sits second to the left of Salim?",
+  "options": [
+   "Indira",
+   "Amit",
+   "Pooja",
+   "Anand"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "The clues give a unique arrangement. Going clockwise around the table: Indira → Sachin → Amit → Pooja → Salim → Anand (and back to Indira). Facing the centre, a person's left is the clockwise direction. Hence the answer is Indira."
+ },
+ {
+  "question": "In a class of 42 students, Jyoti ranks 14th from the top. What is the rank of Jyoti from the bottom?",
+  "options": [
+   "30",
+   "29",
+   "31",
+   "28"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Rank from bottom = total - rank from top + 1 = 42 - 14 + 1 = 29."
+ },
+ {
+  "question": "In a queue, Divya is 18th from the left end. Exactly 18 persons stand between Divya and Yamini, Yamini is to the right of Divya, and Yamini is 19th from the right end. How many persons are there in the queue?",
+  "options": [
+   "57",
+   "56",
+   "55",
+   "54"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Yamini's position from the left = 18 + 18 + 1 = 37. Total persons = 37 + 19 - 1 = 55."
+ },
+ {
+  "question": "In a row of persons, Ishita is 9th from the left end and Indu is 11th from the right end. When Ishita and Indu interchange their positions, Ishita becomes 14th from the left end. How many persons are there in the row?",
+  "options": [
+   "24",
+   "23",
+   "26",
+   "25"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "After interchanging, Ishita stands at Indu's old position, which is 14th from the left and 11th from the right. Total persons = 14 + 11 - 1 = 24."
+ },
+ {
+  "question": "In a row of 63 persons, Mukesh is 24th from the left end and Sandhya is 14th from the right end. If Mukesh is to the left of Sandhya, how many persons stand between Mukesh and Sandhya?",
+  "options": [
+   "25",
+   "24",
+   "26",
+   "27"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Sandhya's position from the left = 63 - 14 + 1 = 50. Persons between them = 50 - 24 - 1 = 25."
+ },
+ {
+  "question": "Seven friends — Farah, Gopal, Janvi, Arun, Malini, Oviya and Kamala — sit around a circular table facing the centre. (Left and right mean each person's own left and right.) Farah sits immediately to the left of Janvi. Gopal sits immediately to the right of Kamala. Oviya sits immediately to the right of Janvi. Farah and Arun are neighbours. Malini and Kamala are neighbours. Who sits second to the right of Oviya?",
+  "options": [
+   "Arun",
+   "Gopal",
+   "Kamala",
+   "Janvi"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "The clues give a unique arrangement. Going clockwise around the table: Janvi → Farah → Arun → Gopal → Kamala → Malini → Oviya (and back to Janvi). Facing the centre, a person's left is the clockwise direction. Hence the answer is Kamala."
+ },
+ {
+  "question": "In a row of persons, Amit is 4th from the left end and Oviya is 15th from the right end. When Amit and Oviya interchange their positions, Amit becomes 16th from the left end. How many persons are there in the row?",
+  "options": [
+   "31",
+   "32",
+   "29",
+   "30"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "After interchanging, Amit stands at Oviya's old position, which is 16th from the left and 15th from the right. Total persons = 16 + 15 - 1 = 30."
+ },
+ {
+  "question": "Six friends — Mohan, Pooja, Hema, Mukesh, Vidya and Kavita — sit in a row facing north. Vidya sits immediately to the right of Kavita. Mohan sits immediately to the right of Pooja. Mohan and Hema are neighbours. Mukesh sits second to the left of Vidya. Mohan sits fifth from the right end. Who sits immediately to the right of Hema?",
+  "options": [
+   "Mohan",
+   "Mukesh",
+   "Pooja",
+   "Kavita"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "The clues give a unique arrangement. From left to right: Pooja, Mohan, Hema, Mukesh, Kavita, Vidya. Hence the answer is Mukesh."
+ },
+ {
+  "question": "In a row of 74 persons, Sameer is 23rd from the left end and Nikhil is 26th from the right end. If Sameer is to the left of Nikhil, how many persons stand between Sameer and Nikhil?",
+  "options": [
+   "24",
+   "26",
+   "25",
+   "27"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Nikhil's position from the left = 74 - 26 + 1 = 49. Persons between them = 49 - 23 - 1 = 25."
+ },
+ {
+  "question": "In a queue of 43 persons, Anita is 17th from the left end. How many persons stand ahead of Anita in the queue?",
+  "options": [
+   "16",
+   "15",
+   "17",
+   "18"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Persons ahead of Anita = position from left - 1 = 17 - 1 = 16."
+ },
+ {
+  "question": "Seven friends — Sameer, Maya, Thomas, Farah, Shreya, Gaurav and Sandhya — sit in a row facing north. Sameer sits immediately to the right of Sandhya. Farah sits immediately to the right of Maya. Sameer sits immediately to the left of Thomas. Gaurav sits immediately to the left of Maya. Farah and Sandhya are neighbours. Maya sits fifth from the right end. Who sits at the left end of the row?",
+  "options": [
+   "Sandhya",
+   "Farah",
+   "Gaurav",
+   "Shreya"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "The clues give a unique arrangement. From left to right: Shreya, Gaurav, Maya, Farah, Sandhya, Sameer, Thomas. Hence the answer is Shreya."
+ },
+ {
+  "question": "In a class of 52 students, Bina ranks 15th from the top. Thomas ranks 10 places below Bina, and Imran ranks 5 places above Thomas. What is the rank of Imran from the bottom?",
+  "options": [
+   "34",
+   "33",
+   "38",
+   "32"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Thomas's rank from the top = 15 + 10 = 25. Imran's rank from the top = 25 - 5 = 20. Rank of Imran from the bottom = 52 - 20 + 1 = 33."
+ },
+ {
+  "question": "In a row of persons, Uma is 7th from the left end and Naveen is 8th from the right end. When Uma and Naveen interchange their positions, Uma becomes 15th from the left end. How many persons are there in the row?",
+  "options": [
+   "22",
+   "24",
+   "21",
+   "23"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "After interchanging, Uma stands at Naveen's old position, which is 15th from the left and 8th from the right. Total persons = 15 + 8 - 1 = 22."
+ },
+ {
+  "question": "In a class of 44 students, Sanjay ranks 16th from the top and Revathi ranks 10th from the bottom. If Sanjay ranks above Revathi, how many students rank between Sanjay and Revathi?",
+  "options": [
+   "19",
+   "18",
+   "20",
+   "17"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Revathi's rank from the top = 44 - 10 + 1 = 35. Students between Sanjay and Revathi = 35 - 16 - 1 = 18."
+ },
+ {
+  "question": "Five friends — Sanjay, Nitya, Zainab, Yamini and Ramesh — have different ages. Ramesh is immediately older than Sanjay. Sanjay is immediately older than Yamini. Yamini and Zainab are consecutive in the age order. Nitya and Ramesh are consecutive in the age order. How many persons are older than Zainab?",
+  "options": [
+   "5",
+   "6",
+   "4",
+   "3"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "The clues give a unique order (oldest to youngest): Nitya > Ramesh > Sanjay > Yamini > Zainab. Hence the answer is 4."
+ },
+ {
+  "question": "Seven friends — Farah, Fatima, Arun, Uma, Gaurav, Ajay and Sameer — have different ages. Uma is immediately older than Farah. Ajay is immediately older than Uma. Fatima is immediately older than Gaurav. Gaurav is immediately older than Arun. Sameer is 2 places below Gaurav in the age order. Exactly 2 persons are older than Arun. How many persons are older than Ajay?",
+  "options": [
+   "5",
+   "4",
+   "3",
+   "6"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "The clues give a unique order (oldest to youngest): Fatima > Gaurav > Arun > Sameer > Ajay > Uma > Farah. Hence the answer is 4."
+ },
+ {
+  "question": "Six friends — Farah, Arif, Karthik, Ishita, Suraj and Ritu — sit in a row facing north. Karthik sits immediately to the right of Ritu. Farah sits immediately to the right of Suraj. Ishita sits immediately to the left of Ritu. Karthik sits second to the left of Farah. Farah sits second from the right end. How many persons sit to the right of Ishita?",
+  "options": [
+   "5",
+   "6",
+   "4",
+   "7"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "The clues give a unique arrangement. From left to right: Ishita, Ritu, Karthik, Suraj, Farah, Arif. Hence the answer is 5."
+ },
+ {
+  "question": "Five friends — Mohan, Anand, Lakshmi, Indu and Vidya — sit around a circular table facing the centre. (Left and right mean each person's own left and right.) Lakshmi sits immediately to the right of Anand. Indu sits immediately to the left of Anand. Mohan sits immediately to the left of Vidya. Who sits immediately to the left of Mohan?",
+  "options": [
+   "Vidya",
+   "Indu",
+   "Anand",
+   "Lakshmi"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "The clues give a unique arrangement. Going clockwise around the table: Lakshmi → Anand → Indu → Vidya → Mohan (and back to Lakshmi). Facing the centre, a person's left is the clockwise direction. Hence the answer is Lakshmi."
+ },
+ {
+  "question": "Seven friends — Shankar, Shanti, Vidya, Ananya, Kunal, Pooja and Sandhya — sit around a circular table facing the centre. (Left and right mean each person's own left and right.) Sandhya sits immediately to the left of Vidya. Ananya sits immediately to the right of Pooja. Shankar sits immediately to the right of Shanti. Ananya sits second to the left of Shanti. Who sits immediately to the right of Shankar?",
+  "options": [
+   "Pooja",
+   "Sandhya",
+   "Ananya",
+   "Shanti"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "The clues give a unique arrangement. Going clockwise around the table: Shankar → Shanti → Kunal → Ananya → Pooja → Vidya → Sandhya (and back to Shankar). Facing the centre, a person's left is the clockwise direction. Hence the answer is Sandhya."
+ },
+ {
+  "question": "In a class of 41 students, Kiran ranks 11th from the top. Bhavna ranks 7 places below Kiran. What is the rank of Bhavna from the bottom?",
+  "options": [
+   "25",
+   "23",
+   "31",
+   "24"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Bhavna's rank from the top = 11 + 7 = 18. Rank from the bottom = 41 - 18 + 1 = 24."
+ },
+ {
+  "question": "50 persons stand in a row. Shanti is 10th from the left end. How many persons stand to the right of Shanti?",
+  "options": [
+   "39",
+   "42",
+   "41",
+   "40"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Persons to the right = total - position from left = 50 - 10 = 40."
+ },
+ {
+  "question": "Four students — Sarita, Vikram, Isha and Sameer — have different heights. Isha is immediately taller than Vikram. Sarita is immediately taller than Sameer. Vikram and Sarita are consecutive in the height order. Who is the tallest?",
+  "options": [
+   "Vikram",
+   "Sameer",
+   "Sarita",
+   "Isha"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "The clues give a unique order (tallest to shortest): Isha > Vikram > Sarita > Sameer. Hence the answer is Isha."
+ },
+ {
+  "question": "Five friends — Madhu, Anjali, Malini, Ananya and Sunil — sit in a row facing north. Madhu sits immediately to the left of Ananya. Anjali sits immediately to the right of Ananya. Malini sits immediately to the right of Anjali. Sunil and Madhu are neighbours. Who sits second to the left of Malini?",
+  "options": [
+   "Sunil",
+   "Ananya",
+   "Madhu",
+   "Anjali"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "The clues give a unique arrangement. From left to right: Sunil, Madhu, Ananya, Anjali, Malini. Hence the answer is Ananya."
+ },
+ {
+  "question": "Four friends — Pavithra, Yamini, Bina and Deepak — sit in a row facing north. Pavithra sits immediately to the right of Bina. Deepak and Bina are neighbours. Yamini sits immediately to the right of Pavithra. Who sits at the right end of the row?",
+  "options": [
+   "Pavithra",
+   "Bina",
+   "Deepak",
+   "Yamini"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "The clues give a unique arrangement. From left to right: Deepak, Bina, Pavithra, Yamini. Hence the answer is Yamini."
+ },
+ {
+  "question": "Five students — Hema, Prakash, Manoj, Anand and Radha — have different heights. Prakash is immediately taller than Hema. Manoj is immediately taller than Radha. Anand is immediately taller than Manoj. Anand is 2 places below Prakash in the height order. If they are arranged from tallest to shortest, what is the position of Radha?",
+  "options": [
+   "5",
+   "7",
+   "4",
+   "6"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "The clues give a unique order (tallest to shortest): Prakash > Hema > Anand > Manoj > Radha. Hence the answer is 5."
+ },
+ {
+  "question": "Four friends — Leela, Naveen, Ishaan and Shreya — have different ages. Naveen is immediately older than Ishaan. Ishaan is immediately older than Shreya. Leela is the oldest. Who is the third oldest?",
+  "options": [
+   "Leela",
+   "Shreya",
+   "Ishaan",
+   "Naveen"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "The clues give a unique order (oldest to youngest): Leela > Naveen > Ishaan > Shreya. Hence the answer is Ishaan."
+ },
+ {
+  "question": "Six friends — Rakesh, Vidya, Lata, Kavita, Zara and Joseph — sit around a circular table facing the centre. (Left and right mean each person's own left and right.) Zara sits immediately to the right of Joseph. Lata sits immediately to the right of Zara. Rakesh and Kavita are neighbours. Vidya sits second to the left of Rakesh. Who sits immediately to the right of Kavita?",
+  "options": [
+   "Vidya",
+   "Rakesh",
+   "Lata",
+   "Zara"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "The clues give a unique arrangement. Going clockwise around the table: Zara → Joseph → Rakesh → Kavita → Vidya → Lata (and back to Zara). Facing the centre, a person's left is the clockwise direction. Hence the answer is Rakesh."
+ },
+ {
+  "question": "Five friends — Imran, Radha, Amit, Kabir and Neha — sit around a circular table facing the centre. (Left and right mean each person's own left and right.) Kabir sits immediately to the left of Neha. Imran sits immediately to the right of Radha. Kabir sits immediately to the right of Amit. Who sits second to the right of Radha?",
+  "options": [
+   "Amit",
+   "Imran",
+   "Kabir",
+   "Neha"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "The clues give a unique arrangement. Going clockwise around the table: Radha → Neha → Kabir → Amit → Imran (and back to Radha). Facing the centre, a person's left is the clockwise direction. Hence the answer is Amit."
+ },
+ {
+  "question": "Five students — Mathew, Ravi, Arjun, Rohan and Tanvi — have different heights. Tanvi is immediately taller than Mathew. Rohan is immediately taller than Ravi. Arjun and Tanvi are consecutive in the height order. Arjun is the third tallest. How many persons are taller than Rohan?",
+  "options": [
+   "1",
+   "3",
+   "0",
+   "2"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "The clues give a unique order (tallest to shortest): Rohan > Ravi > Arjun > Tanvi > Mathew. Hence the answer is 0."
+ },
+ {
+  "question": "In a queue, Sandhya is 8th from the left end and Anand is 20th from the left end. How many persons stand between Sandhya and Anand?",
+  "options": [
+   "12",
+   "11",
+   "10",
+   "13"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Persons between them = 20 - 8 - 1 = 11."
+ },
+ {
+  "question": "In a queue, Ajay is 14th from the left end and Revathi is 25th from the left end. How many persons stand between Ajay and Revathi?",
+  "options": [
+   "10",
+   "11",
+   "12",
+   "9"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Persons between them = 25 - 14 - 1 = 10."
+ },
+ {
+  "question": "In a class of 39 students, Aarav ranks 25th from the top. Maya ranks 7 places below Aarav. What is the rank of Maya from the bottom?",
+  "options": [
+   "9",
+   "15",
+   "8",
+   "7"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Maya's rank from the top = 25 + 7 = 32. Rank from the bottom = 39 - 32 + 1 = 8."
+ },
+ {
+  "question": "Eight friends — Zara, Pranav, Ananya, Arif, Nandini, Kamala, Neha and Aarav — sit around a circular table facing the centre. (Left and right mean each person's own left and right.) Pranav sits immediately to the right of Neha. Nandini sits immediately to the left of Neha. Arif sits immediately to the right of Aarav. Neha and Aarav sit opposite each other. Ananya and Aarav are neighbours. Kamala sits immediately to the left of Nandini. Who sits second to the right of Kamala?",
+  "options": [
+   "Pranav",
+   "Arif",
+   "Neha",
+   "Ananya"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "The clues give a unique arrangement. Going clockwise around the table: Ananya → Zara → Pranav → Neha → Nandini → Kamala → Arif → Aarav (and back to Ananya). Facing the centre, a person's left is the clockwise direction. Hence the answer is Neha."
+ },
+ {
+  "question": "Five friends — Mukesh, Tara, Janvi, Radha and Malini — sit in a row facing north. Radha sits immediately to the left of Mukesh. Radha sits immediately to the right of Janvi. Malini sits second to the right of Mukesh. How many persons sit to the right of Mukesh?",
+  "options": [
+   "4",
+   "3",
+   "1",
+   "2"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "The clues give a unique arrangement. From left to right: Janvi, Radha, Mukesh, Tara, Malini. Hence the answer is 2."
+ },
+ {
+  "question": "Five persons — Sunita, Radha, Bhavna, Deepak and Ritu — have different weights. Ritu is immediately heavier than Deepak. Sunita and Ritu are consecutive in the weight order. Deepak is immediately heavier than Bhavna. Bhavna and Radha are consecutive in the weight order. How many persons are heavier than Radha?",
+  "options": [
+   "4",
+   "5",
+   "6",
+   "3"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "The clues give a unique order (heaviest to lightest): Sunita > Ritu > Deepak > Bhavna > Radha. Hence the answer is 4."
+ },
+ {
+  "question": "In a class, Mohit ranks 14th from the top and Pallavi ranks 15th from the bottom. Exactly 19 students rank between Mohit and Pallavi, and Pallavi ranks below Mohit. What is the rank of Pallavi from the top?",
+  "options": [
+   "33",
+   "34",
+   "35",
+   "36"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Pallavi's rank from the top = Mohit's rank + students between + 1 = 14 + 19 + 1 = 34. (The class has 34 + 15 - 1 = 48 students in all.)"
+ },
+ {
+  "question": "In a merit list, Ashwin is 10th from the top and 17th from the bottom. How many candidates are there in the list?",
+  "options": [
+   "25",
+   "26",
+   "28",
+   "27"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Total candidates = 10 + 17 - 1 = 26, subtracting 1 because Ashwin is counted from both ends."
+ },
+ {
+  "question": "Five friends — Aditya, Indira, Indu, Lavanya and Vihaan — have different ages. Aditya is immediately older than Indira. Indira is immediately older than Vihaan. Lavanya is immediately older than Aditya. Vihaan and Indu are consecutive in the age order. How many persons are older than Indu?",
+  "options": [
+   "3",
+   "5",
+   "6",
+   "4"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "The clues give a unique order (oldest to youngest): Lavanya > Aditya > Indira > Vihaan > Indu. Hence the answer is 4."
+ },
+ {
+  "question": "In a queue, Charu is 7th from the left end. Exactly 8 persons stand between Charu and Kunal, Kunal is to the right of Charu, and Kunal is 24th from the right end. How many persons are there in the queue?",
+  "options": [
+   "40",
+   "38",
+   "39",
+   "41"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Kunal's position from the left = 7 + 8 + 1 = 16. Total persons = 16 + 24 - 1 = 39."
+ },
+ {
+  "question": "Tanvi ranks 20th from the top and 20th from the bottom in a class. How many students are there in the class?",
+  "options": [
+   "40",
+   "41",
+   "39",
+   "38"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Total students = rank from top + rank from bottom - 1 (since Tanvi is counted twice) = 20 + 20 - 1 = 39."
+ },
+ {
+  "question": "Five friends — Joseph, Shanti, Tanvi, Parvati and Kirti — sit in a row facing north. Kirti sits immediately to the right of Joseph. Parvati sits immediately to the left of Tanvi. Shanti sits immediately to the left of Parvati. Exactly 1 person sits between Joseph and Shanti. Who sits at the left end of the row?",
+  "options": [
+   "Tanvi",
+   "Joseph",
+   "Shanti",
+   "Kirti"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "The clues give a unique arrangement. From left to right: Joseph, Kirti, Shanti, Parvati, Tanvi. Hence the answer is Joseph."
+ },
+ {
+  "question": "Six students — Mohan, Revathi, Ritu, Ananya, Vihaan and Karthik — scored different marks in a test. Karthik is immediately above Ananya in marks. Revathi is immediately above Mohan in marks. Mohan is 2 places below Ritu in the marks order. Revathi is 2 places below Vihaan in the marks order. Mohan and Karthik are consecutive in the marks order. Who scored the third-highest marks?",
+  "options": [
+   "Vihaan",
+   "Revathi",
+   "Mohan",
+   "Ananya"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "The clues give a unique order (highest to lowest marks): Vihaan > Ritu > Revathi > Mohan > Karthik > Ananya. Hence the answer is Revathi."
+ },
+ {
+  "question": "In a class of 28 students, Varun ranks 12th from the bottom. What is the rank of Varun from the top?",
+  "options": [
+   "16",
+   "18",
+   "17",
+   "19"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Rank from top = total - rank from bottom + 1 = 28 - 12 + 1 = 17."
+ },
+ {
+  "question": "Eight friends — Gopal, Manoj, Karthik, Imran, Prakash, Sunita, Nandini and Vaishnavi — sit in a row facing north. Gopal sits immediately to the left of Manoj. Sunita sits immediately to the right of Vaishnavi. Karthik and Vaishnavi are neighbours. Imran sits immediately to the right of Manoj. Prakash and Gopal are neighbours. Sunita and Nandini are neighbours. Karthik sits at the left end of the row. Who sits second to the right of Nandini?",
+  "options": [
+   "Manoj",
+   "Gopal",
+   "Imran",
+   "Sunita"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "The clues give a unique arrangement. From left to right: Karthik, Vaishnavi, Sunita, Nandini, Prakash, Gopal, Manoj, Imran. Hence the answer is Gopal."
+ },
+ {
+  "question": "Five persons — Chitra, Sunita, Suraj, Aarav and Nikita — have different weights. Suraj is immediately heavier than Chitra. Sunita is immediately heavier than Nikita. Chitra is immediately heavier than Aarav. Sunita is 2 places below Chitra in the weight order. Who is the lightest?",
+  "options": [
+   "Chitra",
+   "Suraj",
+   "Nikita",
+   "Aarav"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "The clues give a unique order (heaviest to lightest): Suraj > Chitra > Aarav > Sunita > Nikita. Hence the answer is Nikita."
+ },
+ {
+  "question": "In a class of 55 students, Harini ranks 33rd from the bottom. What is the rank of Harini from the top?",
+  "options": [
+   "24",
+   "25",
+   "22",
+   "23"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Rank from top = total - rank from bottom + 1 = 55 - 33 + 1 = 23."
+ },
+ {
+  "question": "41 persons stand in a row. Amit is 21st from the left end. How many persons stand to the right of Amit?",
+  "options": [
+   "21",
+   "20",
+   "22",
+   "19"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Persons to the right = total - position from left = 41 - 21 = 20."
+ },
+ {
+  "question": "Six friends — Ramesh, Mohit, Vihaan, Arjun, Jaya and Charu — have different ages. Ramesh is immediately older than Mohit. Arjun is immediately older than Vihaan. Jaya is immediately older than Arjun. Charu is immediately older than Jaya. Mohit and Charu are consecutive in the age order. Who is the oldest?",
+  "options": [
+   "Arjun",
+   "Ramesh",
+   "Vihaan",
+   "Charu"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "The clues give a unique order (oldest to youngest): Ramesh > Mohit > Charu > Jaya > Arjun > Vihaan. Hence the answer is Ramesh."
+ },
+ {
+  "question": "Five friends — Vihaan, Charu, Maya, Sunil and Rakesh — sit in a row facing north. Rakesh sits immediately to the right of Charu. Sunil sits immediately to the left of Vihaan. Maya sits immediately to the right of Vihaan. Charu sits second to the right of Vihaan. Who sits at the right end of the row?",
+  "options": [
+   "Charu",
+   "Rakesh",
+   "Vihaan",
+   "Maya"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "The clues give a unique arrangement. From left to right: Sunil, Vihaan, Maya, Charu, Rakesh. Hence the answer is Rakesh."
+ },
+ {
+  "question": "In a class of 44 students, Lavanya ranks 13th from the top. Then 7 new students join the class and all of them rank above Lavanya, while 12 students who ranked below Lavanya leave the class. What is the new rank of Lavanya from the bottom?",
+  "options": [
+   "20",
+   "27",
+   "21",
+   "19"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "New total = 44 + 7 - 12 = 39. New rank of Lavanya from the top = 13 + 7 = 20. New rank from the bottom = 39 - 20 + 1 = 20."
+ },
+ {
+  "question": "Four students — Malini, Aditi, Ananya and Gauri — scored different marks in a test. Ananya and Gauri are consecutive in the marks order. Aditi is 2 places below Ananya in the marks order. Aditi scored the third-highest marks. Who scored the highest marks?",
+  "options": [
+   "Ananya",
+   "Gauri",
+   "Aditi",
+   "Malini"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "The clues give a unique order (highest to lowest marks): Ananya > Gauri > Aditi > Malini. Hence the answer is Ananya."
  }
 ]
 };
