@@ -8,7 +8,7 @@
 'use strict';
 
 /* Bump this on each release: 'v2', 'v3', ... */
-const VERSION = '20261220-bold2';
+const VERSION = '20261221-sscbatch1';
 const STATIC_CACHE = 'dp-math-world-static-' + VERSION;
 const RUNTIME_CACHE = 'dp-math-world-runtime-' + VERSION;
 const CURRENT_CACHES = [STATIC_CACHE, RUNTIME_CACHE];
@@ -39,6 +39,7 @@ const NETWORK_FIRST_PATHS = [
   /\/questions\.js$/,
   /\/class5-questions\.js$/,
   /\/class6-questions\.js$/,
+  /\/ssc-questions\.js$/,
   /\/config\.js$/,
   /\/manifest\.webmanifest$/
 ];
