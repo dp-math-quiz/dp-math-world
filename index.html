@@ -1291,6 +1291,62 @@
     html[data-theme="light"] .fm-section-btn, html[data-theme="light"] .fm-pill,
     html[data-theme="light"] .fm-option, html[data-theme="light"] .fm-stop { background:#fff; }
 
+
+    /* Premium inside-portal (Dibin approved 2026-12-21):
+       dark = Midnight Glass, light = Clean Premium Light.
+       Scoped to the chapter-selection portal only; landing, header,
+       footer, test/Focus Mode and admin are untouched. */
+    #chapterSelectionCard { border-radius:24px !important; padding:1.1rem !important; }
+    #chapterSelectionCard .portal-hero { border-radius:24px; padding:1.25rem; margin-bottom:1rem; }
+    #chapterSelectionCard .portal-hero h3 { font-size:1.55rem; font-weight:900; margin:0; line-height:1.2; }
+    #chapterSelectionCard .portal-hero p { font-size:.9rem; margin:.35rem 0 0; }
+    #chapterSelectionCard .portal-hero-actions { display:flex; gap:.5rem; flex-wrap:wrap; margin-top:1rem; }
+    #chapterSelectionCard .portal-hero-actions button { border-radius:999px !important; font-weight:800; padding:.6rem 1.05rem; cursor:pointer; font-family:inherit; }
+    #chaptersContainer { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; align-items:stretch; }
+    #chaptersContainer > div:not(.chapter-card) { grid-column:1 / -1; }
+    #chaptersContainer .chapter-card { display:flex !important; flex-direction:column !important;
+      justify-content:flex-start !important; align-items:stretch !important; height:100%;
+      margin-bottom:0 !important; padding:1rem !important; border-radius:18px !important; }
+    #chaptersContainer .chapter-card > div:last-child { margin-top:auto; padding-top:.8rem; }
+    #chaptersContainer .chapter-card > div:last-child span { display:block !important; text-align:center;
+      padding:.65rem .8rem !important; border-radius:12px !important; font-size:.82rem !important; white-space:normal !important; }
+    #chaptersContainer .chapter-card a { border-radius:12px !important; }
+    @media (min-width:900px){ #chaptersContainer{ grid-template-columns:repeat(3,1fr); } }
+    @media (max-width:380px){ #chaptersContainer{ grid-template-columns:1fr; } }
+    /* Dark: Midnight Glass */
+    html:not([data-theme="light"]) #chapterSelectionCard {
+      background:linear-gradient(180deg,#071633,#0a2450 45%,#071633) !important; color:#fff !important;
+      border:1px solid rgba(255,255,255,.16) !important; }
+    html:not([data-theme="light"]) #chapterSelectionCard .portal-hero {
+      background:linear-gradient(135deg,rgba(245,158,11,.22),rgba(139,92,246,.25),rgba(34,197,94,.2));
+      border:1px solid rgba(255,255,255,.25); color:#fff; }
+    html:not([data-theme="light"]) #chapterSelectionCard .portal-hero p { color:rgba(255,255,255,.85); }
+    html:not([data-theme="light"]) #chapterSelectionCard .portal-hero-actions button {
+      background:rgba(255,255,255,.1); color:#fff; border:1px solid rgba(255,255,255,.3); }
+    html:not([data-theme="light"]) #chaptersContainer > div:not(.chapter-card) { color:#fff !important; }
+    html:not([data-theme="light"]) #chaptersContainer .chapter-card {
+      background:rgba(255,255,255,.07) !important; border:1px solid rgba(255,255,255,.14) !important; color:#fff; }
+    html:not([data-theme="light"]) #chaptersContainer .chapter-card > div:first-child > div:first-child { color:#fff !important; }
+    html:not([data-theme="light"]) #chaptersContainer .chapter-card > div:first-child > div:nth-child(2) { color:rgba(255,255,255,.75) !important; }
+    html:not([data-theme="light"]) #chaptersContainer .chapter-card.active-chapter > div:last-child span {
+      background:linear-gradient(90deg,#f97316,#f59e0b) !important; color:#fff !important; border:none !important; }
+    html:not([data-theme="light"]) #chaptersContainer .chapter-card.exam-focus-chapter {
+      background:linear-gradient(135deg,rgba(34,197,94,.28),rgba(245,197,66,.22)) !important;
+      border:2px solid #22c55e !important; }
+    /* Light: Clean Premium Light */
+    html[data-theme="light"] #chapterSelectionCard { background:#f4f7fb !important; color:#0a2450 !important; }
+    html[data-theme="light"] #chapterSelectionCard .portal-hero {
+      background:#fff; box-shadow:0 10px 30px rgba(10,36,80,.1); color:#0a2450; }
+    html[data-theme="light"] #chapterSelectionCard .portal-hero p { color:#64748b; }
+    html[data-theme="light"] #chapterSelectionCard .portal-hero-actions button {
+      background:#f4f7fb; color:#0a2450; border:1px solid #e2e8f0; }
+    html[data-theme="light"] #chaptersContainer .chapter-card {
+      background:#fff !important; border:1px solid #e8eef6 !important;
+      box-shadow:0 8px 24px rgba(10,36,80,.08); }
+    html[data-theme="light"] #chaptersContainer .chapter-card.active-chapter > div:last-child span {
+      background:#0a2450 !important; color:#fff !important; border:none !important; }
+    html[data-theme="light"] #chaptersContainer .chapter-card.exam-focus-chapter {
+      background:linear-gradient(135deg,#dcfce7,#fef9c3) !important; border:2px solid #16a34a !important; }
     /* Celebration effects (live quiz) */
     .rq-confetti-layer { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:6; }
     .rq-confetti-piece { position:absolute; top:-24px; width:11px; height:16px; opacity:0;
@@ -2106,16 +2162,10 @@
 
       <!-- STEP 2: Chapter Selection Hub -->
       <section id="chapterSelectionCard" class="app-card" style="display: none;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap;">
-          <div>
-            <h3 style="color: var(--india-navy); font-size: 1.35rem; font-weight: 800;">
-              Select Mathematics Chapter
-            </h3>
-            <p style="color: var(--text-muted); font-size: 0.88rem;">
-              Student: <strong id="chapterStudentName" style="color: var(--india-saffron-deep);"></strong>
-            </p>
-          </div>
-          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;"><button class="btn-secondary" onclick="openProfile()">👤 My Profile</button><button class="btn-secondary" onclick="returnToLogin()">Sign Out</button></div>
+        <div class="portal-hero">
+          <h3>Hi, <span id="chapterStudentName"></span> 👋</h3>
+          <p>Select Mathematics Chapter</p>
+          <div class="portal-hero-actions"><button type="button" onclick="lpShowView('home')">🏠 Home</button><button type="button" onclick="openProfile()">👤 My Profile</button><button type="button" onclick="returnToLogin()">🚪 Sign Out</button></div>
         </div>
 
         <div class="chapters-grid" id="chaptersContainer"></div>
