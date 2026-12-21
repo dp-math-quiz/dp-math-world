@@ -1,8 +1,9 @@
-/* DP MATH WORLD SSC Quantitative Aptitude bank — Batch 1+2+3+4+5+6 (2026-12-21)
+/* DP MATH WORLD SSC Quantitative Aptitude bank — Batch 1+2+3+4+5+6+Final (2026-12-21)
  * Percentage, Ratio, Profit-Loss & Discount, Time & Work, Average/Mixture,
  * Time-Speed-Distance, Simple & Compound Interest, Number System,
  * Algebra & Surds, Geometry: Triangles, Geometry: Circles & Quadrilaterals,
- * Mensuration 2D — 100 each (1200 total).
+ * Mensuration 2D, Mensuration 3D, Trigonometry & Heights and Distances,
+ * Data Interpretation, Statistics & Probability — 100 each (1500 total, complete).
  * Each topic: 30 Easy + 40 Moderate + 30 Difficult. Original questions,
  * answers recomputed programmatically at generation time. */
 const SSC_TOPICS = {
@@ -15628,6 +15629,3912 @@ const SSC_TOPICS = {
   "difficulty": "difficult",
   "explanation": "Half the other diagonal = √(13² − 5²) = √(169 − 25) = 12 cm, so the other diagonal is 24 cm. Area = ½ × 10 × 24 = 120 cm².",
   "topic": "Mensuration 2D"
+ }
+],
+ "mensuration3d": [
+ {
+  "question": "Find the curved surface area of a cylinder of radius 7 cm and height 10 cm. (Take π = 22/7.)",
+  "options": [
+   "748 cm²",
+   "440 cm²",
+   "220 cm²",
+   "154 cm²"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Curved surface area = 2πrh = 2 × (22/7) × 7 × 10 = 440 cm².",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A cuboid measures 5 cm × 4 cm × 3 cm. What is its volume?",
+  "options": [
+   "60 cm³",
+   "94 cm³",
+   "20 cm³",
+   "120 cm³"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Volume of a cuboid = l × b × h = 5 × 4 × 3 = 60 cm³.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "What is the volume of a cube whose edge is 6 cm?",
+  "options": [
+   "36 cm³",
+   "238.6 cm³",
+   "432 cm³",
+   "216 cm³"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Volume of a cube = edge³ = 6³ = 216 cm³.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "What is the volume of a cube whose edge is 10 cm?",
+  "options": [
+   "100 cm³",
+   "600 cm³",
+   "2000 cm³",
+   "1000 cm³"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Volume of a cube = edge³ = 10³ = 1000 cm³.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A cylindrical tank has radius 7 cm and height 10 cm. Find its volume. (Take π = 22/7.)",
+  "options": [
+   "440 cm³",
+   "1540 cm³",
+   "220 cm³",
+   "513.33 cm³"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Volume of a cylinder = πr²h = (22/7) × 7² × 10 = 1540 cm³.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "What is the surface area of a sphere of radius 7 cm? (Take π = 22/7.)",
+  "options": [
+   "616 cm²",
+   "308 cm²",
+   "154 cm²",
+   "462 cm²"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Surface area of a sphere = 4πr² = 4 × (22/7) × 7² = 616 cm².",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "The edge of a cube is 6 cm. What is the length of its space diagonal?",
+  "options": [
+   "6√2 cm",
+   "12 cm",
+   "18 cm",
+   "6√3 cm"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Space diagonal of a cube = edge × √3 = 6√3 cm.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A cuboid measures 3 cm × 4 cm × 12 cm. Find the length of its space diagonal.",
+  "options": [
+   "19 cm",
+   "12.5 cm",
+   "13 cm",
+   "15 cm"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Diagonal = √(l² + b² + h²) = √(3² + 4² + 12²) = √(9 + 16 + 144) = √169 = 13 cm.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "Find the total surface area of a cuboid of length 8 cm, breadth 3 cm and height 5 cm.",
+  "options": [
+   "79 cm²",
+   "110 cm²",
+   "78 cm²",
+   "158 cm²"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "TSA = 2(lb + bh + hl) = 2(8×3 + 3×5 + 5×8) = 2 × 79 = 158 cm².",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A cone has base radius 7 cm and height 12 cm. What is its volume? (Take π = 22/7.)",
+  "options": [
+   "1848 cm³",
+   "616 cm³",
+   "924 cm³",
+   "308 cm³"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Volume of a cone = (1/3)πr²h = (1/3) × (22/7) × 7² × 12 = 616 cm³.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A triangular prism has a triangular base of base 8 cm and height 3 cm, and its length is 5 cm. Find its volume.",
+  "options": [
+   "120 cm³",
+   "60 cm³",
+   "12 cm³",
+   "90 cm³"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Volume = area of triangular base × length = (1/2 × 8 × 3) × 5 = 60 cm³.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "The edge of a cubical box is 7 cm. Find its total surface area.",
+  "options": [
+   "196 cm²",
+   "245 cm²",
+   "392 cm²",
+   "294 cm²"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Total surface area of a cube = 6 × edge² = 6 × 7² = 294 cm².",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "The base radius of a cone is 14 cm and its slant height is 15 cm. Find its curved surface area. (Take π = 22/7.)",
+  "options": [
+   "660 cm²",
+   "1276 cm²",
+   "1320 cm²",
+   "616 cm²"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Curved surface area of a cone = πrl = (22/7) × 14 × 15 = 660 cm².",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A cylindrical tank has radius 7 cm and height 20 cm. Find its volume. (Take π = 22/7.)",
+  "options": [
+   "880 cm³",
+   "440 cm³",
+   "3080 cm³",
+   "1026.67 cm³"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Volume of a cylinder = πr²h = (22/7) × 7² × 20 = 3080 cm³.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "The edge of a cubical box is 5 cm. Find its total surface area.",
+  "options": [
+   "150 cm²",
+   "100 cm²",
+   "125 cm²",
+   "200 cm²"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Total surface area of a cube = 6 × edge² = 6 × 5² = 150 cm².",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "Find the total surface area of a cuboid of length 6 cm, breadth 4 cm and height 2 cm.",
+  "options": [
+   "88 cm²",
+   "44 cm²",
+   "40 cm²",
+   "64 cm²"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "TSA = 2(lb + bh + hl) = 2(6×4 + 4×2 + 2×6) = 2 × 44 = 88 cm².",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "What is the volume of a cube whose edge is 4 cm?",
+  "options": [
+   "16 cm³",
+   "64 cm³",
+   "96 cm³",
+   "128 cm³"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Volume of a cube = edge³ = 4³ = 64 cm³.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A cone has base radius 14 cm and height 9 cm. What is its volume? (Take π = 22/7.)",
+  "options": [
+   "5544 cm³",
+   "1848 cm³",
+   "2772 cm³",
+   "924 cm³"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Volume of a cone = (1/3)πr²h = (1/3) × (22/7) × 14² × 9 = 1848 cm³.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "What is the surface area of a sphere of radius 14 cm? (Take π = 22/7.)",
+  "options": [
+   "1232 cm²",
+   "616 cm²",
+   "2464 cm²",
+   "1848 cm²"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Surface area of a sphere = 4πr² = 4 × (22/7) × 14² = 2464 cm².",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "Find the total surface area of a solid hemisphere of radius 7 cm. (Take π = 22/7.)",
+  "options": [
+   "308 cm²",
+   "616 cm²",
+   "462 cm²",
+   "154 cm²"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "TSA of a solid hemisphere = 3πr² = 3 × (22/7) × 7² = 462 cm².",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "What is the volume of a cube whose edge is 8 cm?",
+  "options": [
+   "64 cm³",
+   "384 cm³",
+   "1024 cm³",
+   "512 cm³"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Volume of a cube = edge³ = 8³ = 512 cm³.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "The base radius of a cone is 7 cm and its slant height is 10 cm. Find its curved surface area. (Take π = 22/7.)",
+  "options": [
+   "374 cm²",
+   "440 cm²",
+   "154 cm²",
+   "220 cm²"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Curved surface area of a cone = πrl = (22/7) × 7 × 10 = 220 cm².",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A cylindrical tank has radius 14 cm and height 5 cm. Find its volume. (Take π = 22/7.)",
+  "options": [
+   "3080 cm³",
+   "440 cm³",
+   "220 cm³",
+   "1026.67 cm³"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Volume of a cylinder = πr²h = (22/7) × 14² × 5 = 3080 cm³.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A triangular prism has a triangular base of base 6 cm and height 4 cm, and its length is 10 cm. Find its volume.",
+  "options": [
+   "240 cm³",
+   "12 cm³",
+   "120 cm³",
+   "180 cm³"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Volume = area of triangular base × length = (1/2 × 6 × 4) × 10 = 120 cm³.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "What is the volume of a hemisphere of radius 21 cm? (Take π = 22/7.)",
+  "options": [
+   "19404 cm³",
+   "38808 cm³",
+   "9702 cm³",
+   "2772 cm³"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Volume of a hemisphere = (2/3)πr³ = (2/3) × (22/7) × 21³ = 19404 cm³.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "Find the curved surface area of a cylinder of radius 14 cm and height 10 cm. (Take π = 22/7.)",
+  "options": [
+   "2112 cm²",
+   "440 cm²",
+   "616 cm²",
+   "880 cm²"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Curved surface area = 2πrh = 2 × (22/7) × 14 × 10 = 880 cm².",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A square pyramid has base side 10 cm and vertical height 12 cm. What is its volume?",
+  "options": [
+   "1200 cm³",
+   "600 cm³",
+   "400 cm³",
+   "200 cm³"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Volume of a pyramid = (1/3) × base area × height = (1/3) × 10² × 12 = 400 cm³.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A cuboid measures 8 cm × 5 cm × 2 cm. What is its volume?",
+  "options": [
+   "132 cm³",
+   "40 cm³",
+   "80 cm³",
+   "160 cm³"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Volume of a cuboid = l × b × h = 8 × 5 × 2 = 80 cm³.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A cuboid measures 10 cm × 6 cm × 4 cm. What is its volume?",
+  "options": [
+   "248 cm³",
+   "60 cm³",
+   "240 cm³",
+   "480 cm³"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Volume of a cuboid = l × b × h = 10 × 6 × 4 = 240 cm³.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "The edge of a cubical box is 9 cm. Find its total surface area.",
+  "options": [
+   "324 cm²",
+   "486 cm²",
+   "405 cm²",
+   "648 cm²"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Total surface area of a cube = 6 × edge² = 6 × 9² = 486 cm².",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A cone of radius 7 cm and height 12 cm is melted and recast into a cylinder of the same radius. What is the cylinder's height?",
+  "options": [
+   "12 cm",
+   "4 cm",
+   "36 cm",
+   "6 cm"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Volumes are equal: (1/3)πr² × 12 = πr² × h, so h = 12 ÷ 3 = 4 cm.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A hollow hemisphere has outer radius 14 cm and inner radius 7 cm. Find the volume of material in it. (Take π = 22/7.)",
+  "options": [
+   "5030.67 cm³",
+   "5749.33 cm³",
+   "10061.33 cm³",
+   "718.67 cm³"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Volume = (2/3)π(R³ − r³) = (2/3) × (22/7) × (14³ − 7³) = 5030.67 cm³.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "The radius of a cylinder is increased by 10% while its height stays the same. By what percentage does its volume increase?",
+  "options": [
+   "21 %",
+   "10 %",
+   "20 %",
+   "33.1 %"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Volume ∝ r² (height fixed), so new volume ∝ (1.10)² = 1.21 times the old volume; increase = 21%.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A conical tent has base radius 7 m and vertical height 24 m. Find the area of canvas needed for its curved surface. (Take π = 22/7.)",
+  "options": [
+   "528 m²",
+   "704 m²",
+   "550 m²",
+   "1100 m²"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Slant height l = √(r² + h²) = √(7² + 24²) = 25 m. Canvas = πrl = (22/7) × 7 × 25 = 550 m².",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "Each edge of a cube is increased by 10%. By what percentage does its volume increase?",
+  "options": [
+   "30 %",
+   "21 %",
+   "33.1 %",
+   "10 %"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "New volume ∝ (1.10)³ = 1.331 times the old volume, so the increase is 33.1%.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A toy is made of a cylinder of radius 7 cm and height 10 cm surmounted by a cone of the same radius and height 12 cm. Find the volume of the toy. (Take π = 22/7.)",
+  "options": [
+   "2156 cm³",
+   "1540 cm³",
+   "3388 cm³",
+   "3234 cm³"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Volume = πr²h_cylinder + (1/3)πr²h_cone = (22/7) × 7² × 10 + (1/3) × (22/7) × 7² × 12 = 1540 + 616 = 2156 cm³.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A solid sphere of radius 10 cm is melted and recast into small solid spheres of radius 5 cm each. How many small spheres are formed?",
+  "options": [
+   "8",
+   "4",
+   "2",
+   "16"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Number = volume of big sphere ÷ volume of one small sphere = (10/5)³ = 8.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A cuboidal box 8 m × 6 m × 4 m is painted on all faces at ₹5 per m². What is the total cost?",
+  "options": [
+   "₹800",
+   "₹520",
+   "₹560",
+   "₹1040"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "TSA = 2(8×6 + 6×4 + 4×8) = 208 m². Cost = 208 × ₹5 = ₹1040.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A hemispherical bowl has inner radius 7 cm. How much water can it hold? (Take π = 22/7.)",
+  "options": [
+   "1437.33 cm³",
+   "359.33 cm³",
+   "718.67 cm³",
+   "308 cm³"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Capacity = volume of hemisphere = (2/3)πr³ = (2/3) × (22/7) × 7³ = 718.67 cm³.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A hollow sphere has outer radius 21 cm and inner radius 14 cm. Find the volume of material in it. (Take π = 22/7.)",
+  "options": [
+   "38808 cm³",
+   "1437.33 cm³",
+   "13654.67 cm³",
+   "27309.33 cm³"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Volume = (4/3)π(R³ − r³) = (4/3) × (22/7) × (21³ − 14³) = 27309.33 cm³.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A frustum of a cone has radii 14 cm and 7 cm and height 12 cm. Find its volume. (Take π = 22/7.)",
+  "options": [
+   "4312 cm³",
+   "3080 cm³",
+   "12936 cm³",
+   "2156 cm³"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Volume of frustum = (1/3)πh(R² + Rr + r²) = (1/3) × (22/7) × 12 × (14² + 14×7 + 7²) = (1/3) × (22/7) × 12 × 343 = 4312 cm³.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "How many cubes of edge 5 cm can be packed into a box measuring 30 cm × 20 cm × 10 cm?",
+  "options": [
+   "24",
+   "96",
+   "40",
+   "48"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Along the three sides fit 30÷5 = 6, 20÷5 = 4 and 10÷5 = 2 cubes, so total = 6 × 4 × 2 = 48 cubes.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A hollow cylindrical pipe has outer radius 21 cm, inner radius 14 cm and length 10 cm. Find the volume of metal in it. (Take π = 22/7.)",
+  "options": [
+   "13860 cm³",
+   "7700 cm³",
+   "1540 cm³",
+   "3850 cm³"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Volume = π(R² − r²)h = (22/7) × (21² − 14²) × 10 = (22/7) × 245 × 10 = 7700 cm³.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A triangular prism has a right-angled triangular base with sides 3 cm, 4 cm and 5 cm, and its length is 10 cm. Find its total surface area.",
+  "options": [
+   "120 cm²",
+   "144 cm²",
+   "132 cm²",
+   "60 cm²"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "TSA = 2 × area of triangle + perimeter of triangle × length = 2 × (1/2 × 3 × 4) + (3 + 4 + 5) × 10 = 12 + 120 = 132 cm².",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "Find the volume of a spherical ball of radius 7 cm. (Take π = 22/7.)",
+  "options": [
+   "718.67 cm³",
+   "616 cm³",
+   "1078 cm³",
+   "1437.33 cm³"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Volume of a sphere = (4/3)πr³ = (4/3) × (22/7) × 7³ = 1437.33 cm³.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A hollow sphere has outer radius 14 cm and inner radius 7 cm. Find the volume of material in it. (Take π = 22/7.)",
+  "options": [
+   "11498.67 cm³",
+   "1437.33 cm³",
+   "10061.33 cm³",
+   "5030.67 cm³"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Volume = (4/3)π(R³ − r³) = (4/3) × (22/7) × (14³ − 7³) = 10061.33 cm³.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "The edges of two cubes are in the ratio 3 : 5. What is the ratio of their total surface areas?",
+  "options": [
+   "9 : 25",
+   "3 : 5",
+   "27 : 125",
+   "25 : 9"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Surface areas are in the ratio of the squares of edges: 3² : 5² = 9 : 25.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A solid consists of a cylinder of radius 7 cm and height 10 cm with a hemisphere of the same radius on top. Find its volume. (Take π = 22/7.)",
+  "options": [
+   "1540 cm³",
+   "2977.33 cm³",
+   "2258.67 cm³",
+   "3080 cm³"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Volume = πr²h + (2/3)πr³ = (22/7) × 7² × 10 + (2/3) × (22/7) × 7³ = 1540 + 718.67 = 2258.67 cm³.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A closed cylindrical container has radius 14 cm and height 20 cm. How much sheet is needed to make it, ignoring wastage? (Take π = 22/7.)",
+  "options": [
+   "1760 cm²",
+   "2376 cm²",
+   "1496 cm²",
+   "2992 cm²"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Sheet needed = TSA = 2πr(r + h) = 2 × (22/7) × 14 × (14 + 20) = 2992 cm².",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A frustum of a cone has radii 21 cm and 7 cm and height 9 cm. Find its volume. (Take π = 22/7.)",
+  "options": [
+   "4620 cm³",
+   "18018 cm³",
+   "3003 cm³",
+   "6006 cm³"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Volume of frustum = (1/3)πh(R² + Rr + r²) = (1/3) × (22/7) × 9 × (21² + 21×7 + 7²) = (1/3) × (22/7) × 9 × 637 = 6006 cm³.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "Two cylinders have the same height and their radii are in the ratio 3 : 4. What is the ratio of their volumes?",
+  "options": [
+   "3 : 4",
+   "9 : 16",
+   "27 : 64",
+   "16 : 9"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "With equal heights, volumes are in the ratio of the squares of radii: 3² : 4² = 9 : 16.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A solid sphere of radius 6 cm is melted and recast into small solid spheres of radius 2 cm each. How many small spheres are formed?",
+  "options": [
+   "9",
+   "27",
+   "3",
+   "54"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Number = volume of big sphere ÷ volume of one small sphere = (6/2)³ = 27.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A solid sphere of radius 12 cm is melted and recast into small solid spheres of radius 3 cm each. How many small spheres are formed?",
+  "options": [
+   "16",
+   "64",
+   "4",
+   "128"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Number = volume of big sphere ÷ volume of one small sphere = (12/3)³ = 64.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A hemispherical dome of radius 14 m is painted on its outer curved surface at ₹2 per m². What is the cost? (Take π = 22/7.)",
+  "options": [
+   "₹2464",
+   "₹3696",
+   "₹1232",
+   "₹4928"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Curved surface area of a hemisphere = 2πr² = 2 × (22/7) × 14² = 1232 m². Cost = 1232 × ₹2 = ₹2464.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "The space diagonal of a cube is 10√3 cm. What is its total surface area?",
+  "options": [
+   "600 cm²",
+   "400 cm²",
+   "1000 cm²",
+   "300 cm²"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Diagonal = edge × √3, so edge = 10 cm. TSA = 6 × 10² = 600 cm².",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "The base of a square pyramid is 14 cm and its slant height is 10 cm. What is its lateral surface area?",
+  "options": [
+   "476 cm²",
+   "140 cm²",
+   "280 cm²",
+   "560 cm²"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Lateral area = 4 × (1/2 × base × slant height) = 4 × (1/2 × 14 × 10) = 280 cm².",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A solid cylinder of radius 7 cm and height 12 cm is melted and recast into a cone of radius 7 cm. What is the height of the cone?",
+  "options": [
+   "12 cm",
+   "24 cm",
+   "4 cm",
+   "36 cm"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Volumes are equal: πr² × 12 = (1/3)πr² × h, so h = 3 × 12 = 36 cm.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "The curved surface of a cylindrical pillar of radius 7 m and height 10 m is painted at ₹3 per m². Find the cost. (Take π = 22/7.)",
+  "options": [
+   "₹2244",
+   "₹660",
+   "₹727",
+   "₹1320"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Curved surface area = 2πrh = 2 × (22/7) × 7 × 10 = 440 m². Cost = 440 × ₹3 = ₹1320.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A solid cone of radius 14 cm and height 18 cm is melted and recast into a cylinder of radius 14 cm. Find the height of the cylinder.",
+  "options": [
+   "18 cm",
+   "6 cm",
+   "54 cm",
+   "9 cm"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Volumes are equal: (1/3)πr² × 18 = πr² × h, so h = 18 ÷ 3 = 6 cm.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A hollow cylindrical pipe has outer radius 14 cm, inner radius 7 cm and length 10 cm. Find the volume of metal in it. (Take π = 22/7.)",
+  "options": [
+   "6160 cm³",
+   "4620 cm³",
+   "1540 cm³",
+   "2310 cm³"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Volume = π(R² − r²)h = (22/7) × (14² − 7²) × 10 = (22/7) × 147 × 10 = 4620 cm³.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "The space diagonal of a cuboid is 13 cm and two of its edges are 3 cm and 4 cm. Find the third edge.",
+  "options": [
+   "6 cm",
+   "12 cm",
+   "10 cm",
+   "11 cm"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "13² = 3² + 4² + h², so h² = 169 − 9 − 16 = 144 and h = 12 cm.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "Find the volume of a spherical ball of radius 21 cm. (Take π = 22/7.)",
+  "options": [
+   "19404 cm³",
+   "5544 cm³",
+   "29106 cm³",
+   "38808 cm³"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Volume of a sphere = (4/3)πr³ = (4/3) × (22/7) × 21³ = 38808 cm³.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A square pyramid has base side 10 cm and vertical height 12 cm. Find its total surface area.",
+  "options": [
+   "260 cm²",
+   "400 cm²",
+   "360 cm²",
+   "320 cm²"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Slant height = √(5² + 12²) = 13 cm. Lateral area = 4 × (1/2 × 10 × 13) = 260 cm². TSA = 260 + base area 10² = 260 + 100 = 360 cm².",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "The radius of a sphere is increased by 20%. By what percentage does its surface area increase?",
+  "options": [
+   "40 %",
+   "20 %",
+   "44 %",
+   "72.8 %"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Surface area ∝ r², so new area ∝ (1.20)² = 1.44 times the old area; increase = 44%.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A cuboidal tank measuring 4 m × 3 m × 2 m is half filled with water. How many litres of water does it contain? (1 m³ = 1000 litres.)",
+  "options": [
+   "24000 litres",
+   "12000 litres",
+   "6000 litres",
+   "1200 litres"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Full volume = 4 × 3 × 2 = 24 m³. Half of it is 12 m³ = 12 × 1000 = 12000 litres.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A wall 5 m long, 2 m high and 0.2 m thick is built with bricks of size 20 cm × 10 cm × 5 cm. How many bricks are needed, ignoring mortar?",
+  "options": [
+   "200",
+   "1000",
+   "4000",
+   "2000"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Wall volume = 5 × 2 × 0.2 = 2 m³ = 2,000,000 cm³. One brick = 20 × 10 × 5 = 1000 cm³. Number of bricks = 2,000,000 ÷ 1000 = 2000.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A cuboidal water tank is 3 m long, 2 m wide and 1.5 m deep. How many litres of water can it hold when full? (1 m³ = 1000 litres.)",
+  "options": [
+   "9000 litres",
+   "900 litres",
+   "6000 litres",
+   "18000 litres"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Volume = 3 × 2 × 1.5 = 9 m³ = 9 × 1000 = 9000 litres.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A conical tent has base radius 21 m and vertical height 28 m. Find the area of canvas needed for its curved surface. (Take π = 22/7.)",
+  "options": [
+   "2310 m²",
+   "1848 m²",
+   "3696 m²",
+   "4620 m²"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Slant height l = √(r² + h²) = √(21² + 28²) = 35 m. Canvas = πrl = (22/7) × 21 × 35 = 2310 m².",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A closed cylindrical container has radius 7 cm and height 10 cm. How much sheet is needed to make it, ignoring wastage? (Take π = 22/7.)",
+  "options": [
+   "440 cm²",
+   "748 cm²",
+   "594 cm²",
+   "374 cm²"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Sheet needed = TSA = 2πr(r + h) = 2 × (22/7) × 7 × (7 + 10) = 748 cm².",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "The radii of two spheres are in the ratio 2 : 3. What is the ratio of their volumes?",
+  "options": [
+   "4 : 9",
+   "2 : 3",
+   "8 : 27",
+   "27 : 8"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Volumes are in the ratio of the cubes of radii: 2³ : 3³ = 8 : 27.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A hollow cylinder of outer radius 10 cm, inner radius 6 cm and height 4.5 cm is melted and recast into a solid sphere. Find the radius of the sphere.",
+  "options": [
+   "6 cm",
+   "4 cm",
+   "8 cm",
+   "9 cm"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Material volume = π(10² − 6²) × 4.5 = π × 64 × 4.5 = 288π. Sphere volume = (4/3)πr³. So (4/3)r³ = 288, r³ = 216 and r = 6 cm.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A cube of edge 12 cm is cut into small cubes of edge 3 cm each. By what percentage does the total surface area increase?",
+  "options": [
+   "400 %",
+   "200 %",
+   "64 %",
+   "300 %"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Number of small cubes = (12 ÷ 3)³ = 64. Original TSA = 6 × 12² = 864 cm². New total TSA = 64 × 6 × 3² = 3456 cm², which is 4 times the original, so the increase is 300%.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A frustum of a cone has radii 14 cm and 7 cm and height 24 cm. Find its curved surface area. (Take π = 22/7.)",
+  "options": [
+   "1650 cm²",
+   "1584 cm²",
+   "1100 cm²",
+   "2420 cm²"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Slant height l = √(h² + (R − r)²) = √(24² + 7²) = 25 cm. Curved surface area = π(R + r)l = (22/7) × (14 + 7) × 25 = 1650 cm².",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "Three solid spheres of radii 1 cm, 6 cm and 8 cm are melted and recast into a single sphere. Find its radius.",
+  "options": [
+   "15 cm",
+   "5 cm",
+   "12 cm",
+   "9 cm"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Volume conservation: R³ = 1³ + 6³ + 8³ = 1 + 216 + 512 = 729 = 9³, so R = 9 cm.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A hollow cylindrical pipe has outer radius 14 cm, inner radius 7 cm and length 10 cm. The metal weighs 8 g per cm³. Find the weight of the pipe in kg. (Take π = 22/7.)",
+  "options": [
+   "369.6 kg",
+   "49.28 kg",
+   "18.48 kg",
+   "36.96 kg"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Metal volume = π(R² − r²)h = (22/7) × (14² − 7²) × 10 = 4620 cm³. Weight = 4620 × 8 g = 36960 g = 36.96 kg.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A frustum of a square pyramid has lower base side 10 cm, upper base side 6 cm and height 9 cm. Find its volume.",
+  "options": [
+   "588 cm³",
+   "408 cm³",
+   "612 cm³",
+   "900 cm³"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Volume = (h/3)(A₁ + A₂ + √(A₁A₂)) where A₁ = 100 and A₂ = 36: = (9/3)(100 + 36 + √3600) = 3 × (136 + 60) = 588 cm³.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "The total surface area of a cube is 600 cm². What is the length of its space diagonal?",
+  "options": [
+   "10√2 cm",
+   "20 cm",
+   "30 cm",
+   "10√3 cm"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "6 × edge² = 600, so edge² = 100 and edge = 10 cm. Space diagonal = edge × √3 = 10√3 cm.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A cuboidal block measuring 50 cm × 28 cm × 11 cm is melted and recast into a cylindrical rod of radius 7 cm. Find the length of the rod. (Take π = 22/7.)",
+  "options": [
+   "50 cm",
+   "154 cm",
+   "100 cm",
+   "200 cm"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Block volume = 50 × 28 × 11 = 15400 cm³. Rod volume = π × 7² × L = (22/7) × 49 × L = 154L. So L = 15400 ÷ 154 = 100 cm.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A sphere of radius 7 cm fits exactly inside a cylinder of radius 7 cm and height 14 cm. Find the volume of the cylinder not occupied by the sphere. (Take π = 22/7.)",
+  "options": [
+   "1437.33 cm³",
+   "1078 cm³",
+   "1582.07 cm³",
+   "718.67 cm³"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Cylinder volume = πr²h = (22/7) × 7² × 14 = 2156 cm³. Sphere volume = (4/3)πr³ = 1437.33 cm³. Difference = 718.67 cm³.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "An open bucket is a frustum with top radius 14 cm, bottom radius 7 cm and height 24 cm. Metal sheet costs ₹0.5 per cm². What is the cost of the sheet needed, ignoring wastage? (Take π = 22/7.)",
+  "options": [
+   "₹825",
+   "₹902",
+   "₹1804",
+   "₹1210"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Slant height = √(24² + (14 − 7)²) = 25 cm. Sheet = curved area + bottom = π(R + r)l + πr² = 1650 + 154 = 1804 cm². Cost = 1804 × ₹0.5 = ₹902.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A cone of base radius 7 cm and height 24 cm stands on a cylinder of radius 7 cm and height 10 cm. Find the total surface area of the combined solid. (Take π = 22/7.)",
+  "options": [
+   "990 cm²",
+   "1144 cm²",
+   "1298 cm²",
+   "1090 cm²"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Cone slant height = √(7² + 24²) = 25 cm. TSA = cylinder CSA + cylinder base + cone CSA = 2πrh + πr² + πr × 25 = 440 + 154 + 550 = 1144 cm².",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A bucket in the shape of a frustum of a cone has radii 14 cm and 7 cm and height 12 cm. How many litres of water can it hold? (1000 cm³ = 1 litre.) (Take π = 22/7.)",
+  "options": [
+   "43.12 litres",
+   "2.16 litres",
+   "4.31 litres",
+   "3.08 litres"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Volume = (1/3)πh(R² + Rr + r²) = (1/3) × (22/7) × 12 × (14² + 14×7 + 7²) = 4312 cm³ = 4.31 litres.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A hemispherical depression of radius 7 cm is cut out from the top face of a cube of edge 14 cm. Find the total surface area of the remaining solid. (Take π = 22/7.)",
+  "options": [
+   "1176 cm²",
+   "1330 cm²",
+   "1484 cm²",
+   "1022 cm²"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "TSA = cube TSA − circular opening + inner hemispherical area = 6 × 14² − π × 7² + 2π × 7² = 1176 − 154 + 308 = 1330 cm².",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "The radius of a cone is increased by 20% and its height is decreased by 10%. By what percentage does its volume increase?",
+  "options": [
+   "30 %",
+   "10 %",
+   "29.6 %",
+   "44 %"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Volume ∝ r²h, so new volume ∝ (1.20)² × 0.90 = 1.44 × 0.90 = 1.296 times the old volume; increase = 29.6%.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "27 solid spheres of radius 2 cm each are melted and recast into one big sphere. Find the radius of the big sphere.",
+  "options": [
+   "54 cm",
+   "18 cm",
+   "6 cm",
+   "4 cm"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Volume conservation: (4/3)πR³ = 27 × (4/3)π × 2³, so R³ = 27 × 8 = 216 and R = 6 cm.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A solid sphere of radius 3 cm is melted and drawn into a cylindrical wire of radius 0.1 cm. What is the length of the wire?",
+  "options": [
+   "1200 cm",
+   "3600 cm",
+   "360 cm",
+   "10800 cm"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Sphere volume = (4/3)π × 3³ = 36π cm³. Wire volume = π × (0.1)² × L = 0.01πL. So L = 36π ÷ 0.01π = 3600 cm.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "What is the volume of the largest sphere that can fit inside a cuboid measuring 10 cm × 8 cm × 6 cm? (Take π = 22/7.)",
+  "options": [
+   "268.19 cm³",
+   "113.14 cm³",
+   "56.57 cm³",
+   "125.46 cm³"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "The sphere's diameter is limited by the smallest side, 6 cm, so r = 3 cm. Volume = (4/3)πr³ = (4/3) × (22/7) × 3³ = 113.14 cm³.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "The largest sphere is carved out of a cube of edge 14 cm. What volume of the cube remains? (Take π = 22/7.)",
+  "options": [
+   "1437.33 cm³",
+   "1372 cm³",
+   "1306.67 cm³",
+   "1960 cm³"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Sphere radius = 14 ÷ 2 = 7 cm. Remaining volume = 14³ − (4/3)π(7)³ = 2744 − 1437.33 = 1306.67 cm³.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A square pyramid has base side 12 cm and vertical height 8 cm. Find its total surface area.",
+  "options": [
+   "384 cm²",
+   "240 cm²",
+   "288 cm²",
+   "432 cm²"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Slant height = √(6² + 8²) = 10 cm. Lateral area = 4 × (1/2 × 12 × 10) = 240 cm². TSA = 240 + 12² = 240 + 144 = 384 cm².",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A hollow sphere of outer radius 10 cm and inner radius 6 cm is melted and recast into a solid cone of base radius 14 cm. Find the height of the cone.",
+  "options": [
+   "8 cm",
+   "24 cm",
+   "16 cm",
+   "32 cm"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Material volume = (4/3)π(10³ − 6³) = (4/3)π × 784. Cone volume = (1/3)π × 14² × h. Equating: (1/3) × 196 × h = (4/3) × 784, so h = 4 × 784 ÷ 196 = 16 cm.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A cone of radius 7 cm and height 12 cm is scooped out of a solid cylinder of the same radius and height. Find the volume of the remaining solid. (Take π = 22/7.)",
+  "options": [
+   "616 cm³",
+   "1232 cm³",
+   "1848 cm³",
+   "678.6 cm³"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Cylinder volume = πr²h = 1848 cm³; cone volume = (1/3)πr²h = 616 cm³. Remaining = 1848 − 616 = 1232 cm³.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A hollow cylinder open at both ends has outer radius 14 cm, inner radius 7 cm and height 10 cm. It is painted on all surfaces at ₹2 per cm². Find the cost. (Take π = 22/7.)",
+  "options": [
+   "₹2640",
+   "₹2244",
+   "₹5104",
+   "₹4488"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Painted area = outer CSA + inner CSA + two ring-shaped ends = 2πh(R + r) + 2π(R² − r²) = 1320 + 924 = 2244 cm². Cost = 2244 × ₹2 = ₹4488.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "The radius of a sphere is doubled. By what percentage does its volume increase?",
+  "options": [
+   "800 %",
+   "400 %",
+   "200 %",
+   "700 %"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Volume ∝ r³, so doubling r multiplies volume by 2³ = 8. The increase is 7 times the original, i.e. 700%.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A hemispherical cavity of radius 7 cm is scooped out from one end of a solid cylinder of radius 7 cm and height 14 cm. Find the volume of the remaining solid. (Take π = 22/7.)",
+  "options": [
+   "1437.33 cm³",
+   "718.67 cm³",
+   "2156 cm³",
+   "2372.6 cm³"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Cylinder volume = πr²h = 2156 cm³; hemisphere volume = (2/3)πr³ = 718.67 cm³. Remaining = 2156 − 718.67 = 1437.33 cm³.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "The length, breadth and height of a cuboid are in the ratio 5 : 3 : 2 and its volume is 240 cm³. Find its total surface area.",
+  "options": [
+   "248 cm²",
+   "124 cm²",
+   "240 cm²",
+   "200 cm²"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Let the edges be 5x, 3x, 2x. Volume = 30x³ = 240, so x³ = 8 and x = 2; edges are 10, 6, 4 cm. TSA = 2(10×6 + 6×4 + 4×10) = 2 × 124 = 248 cm².",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "The radius of a cylinder is halved and its height is doubled. By what percentage does its volume decrease?",
+  "options": [
+   "50 %",
+   "25 %",
+   "75 %",
+   "1 %"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "New volume ∝ (1/2)² × 2 = 1/2 of the old volume, so the volume decreases by 50%.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A cube of edge 5 cm is painted on all faces and then cut into 125 cubes of edge 1 cm. How many small cubes have exactly two faces painted?",
+  "options": [
+   "36",
+   "12",
+   "54",
+   "8"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Cubes with exactly two faces painted lie on the 12 edges but not at corners: 12 × (5 − 2) = 36 cubes.",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A frustum of a cone has radii 21 cm and 14 cm and height 24 cm. Find its curved surface area. (Take π = 22/7.)",
+  "options": [
+   "2640 cm²",
+   "2750 cm²",
+   "1650 cm²",
+   "4752 cm²"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Slant height l = √(h² + (R − r)²) = √(24² + 7²) = 25 cm. Curved surface area = π(R + r)l = (22/7) × (21 + 14) × 25 = 2750 cm².",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "A solid is formed by placing a hemisphere of radius 7 cm on top of a cylinder of radius 7 cm and height 10 cm. Find its total surface area. (Take π = 22/7.)",
+  "options": [
+   "748 cm²",
+   "823.8 cm²",
+   "902 cm²",
+   "1056 cm²"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "TSA = curved area of cylinder + curved area of hemisphere + base = 2πrh + 2πr² + πr² = 440 + 308 + 154 = 902 cm².",
+  "topic": "Mensuration 3D"
+ },
+ {
+  "question": "The curved surface area of a cylinder of radius 7 cm is 880 cm². Find its volume. (Take π = 22/7.)",
+  "options": [
+   "1540 cm³",
+   "3080 cm³",
+   "6160 cm³",
+   "880 cm³"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "CSA = 2πrh = 2 × (22/7) × 7 × h = 44h = 880, so h = 20 cm. Volume = πr²h = (22/7) × 7² × 20 = 3080 cm³.",
+  "topic": "Mensuration 3D"
+ }
+],
+ "trigonometry": [
+ {
+  "question": "What is the value of sin 30°?",
+  "options": [
+   "1/2",
+   "3/2",
+   "5/2",
+   "1"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "From the standard-angle table, sin 30° = 1/2.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is the value of cos 60°?",
+  "options": [
+   "3/2",
+   "1/2",
+   "5/2",
+   "1"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "From the standard-angle table, cos 60° = 1/2.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is the value of tan 45°?",
+  "options": [
+   "2",
+   "3",
+   "1",
+   "3/2"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "From the standard-angle table, tan 45° = 1.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is the value of sin 90°?",
+  "options": [
+   "2",
+   "3",
+   "3/2",
+   "1"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "From the standard-angle table, sin 90° = 1.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is the value of cos 0°?",
+  "options": [
+   "1",
+   "2",
+   "3",
+   "3/2"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "From the standard-angle table, cos 0° = 1.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is the value of tan 30°?",
+  "options": [
+   "0",
+   "1/√3",
+   "1/2",
+   "1"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "From the standard-angle table, tan 30° = 1/√3.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is the value of sin 60°?",
+  "options": [
+   "0",
+   "1/2",
+   "√3/2",
+   "1"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "From the standard-angle table, sin 60° = √3/2.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is the value of cos 30°?",
+  "options": [
+   "0",
+   "1/2",
+   "1",
+   "√3/2"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "From the standard-angle table, cos 30° = √3/2.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is the value of tan 60°?",
+  "options": [
+   "√3",
+   "0",
+   "1/2",
+   "1"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "From the standard-angle table, tan 60° = √3.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is the value of sin 45°?",
+  "options": [
+   "0",
+   "1/√2",
+   "1/2",
+   "1"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "From the standard-angle table, sin 45° = 1/√2.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "sin 75° is equal to:",
+  "options": [
+   "sin 15°",
+   "tan 15°",
+   "cos 15°",
+   "cos 75°"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "sin(90° − θ) = cos θ, so sin 75° = sin(90° − 15°) = cos 15°.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "cos 75° is equal to:",
+  "options": [
+   "cos 15°",
+   "cot 15°",
+   "sin 75°",
+   "sin 15°"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "cos(90° − θ) = sin θ, so cos 75° = cos(90° − 15°) = sin 15°.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "sin 70° is equal to:",
+  "options": [
+   "cos 20°",
+   "sin 20°",
+   "tan 20°",
+   "cos 70°"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "sin(90° − θ) = cos θ, so sin 70° = sin(90° − 20°) = cos 20°.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "cos 70° is equal to:",
+  "options": [
+   "cos 20°",
+   "sin 20°",
+   "cot 20°",
+   "sin 70°"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "cos(90° − θ) = sin θ, so cos 70° = cos(90° − 20°) = sin 20°.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "sin 55° is equal to:",
+  "options": [
+   "sin 35°",
+   "tan 35°",
+   "cos 35°",
+   "cos 55°"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "sin(90° − θ) = cos θ, so sin 55° = sin(90° − 35°) = cos 35°.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "cos 55° is equal to:",
+  "options": [
+   "cos 35°",
+   "cot 35°",
+   "sin 55°",
+   "sin 35°"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "cos(90° − θ) = sin θ, so cos 55° = cos(90° − 35°) = sin 35°.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "sin 50° is equal to:",
+  "options": [
+   "cos 40°",
+   "sin 40°",
+   "tan 40°",
+   "cos 50°"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "sin(90° − θ) = cos θ, so sin 50° = sin(90° − 40°) = cos 40°.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "cos 50° is equal to:",
+  "options": [
+   "cos 40°",
+   "sin 40°",
+   "cot 40°",
+   "sin 50°"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "cos(90° − θ) = sin θ, so cos 50° = cos(90° − 40°) = sin 40°.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is sin²10° + cos²10°?",
+  "options": [
+   "2",
+   "3",
+   "1",
+   "3/2"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "For any θ, sin²θ + cos²θ = 1. With θ = 10°, the value is 1.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is sin²25° + cos²25°?",
+  "options": [
+   "2",
+   "3",
+   "3/2",
+   "1"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "For any θ, sin²θ + cos²θ = 1. With θ = 25°, the value is 1.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is sin²37° + cos²37°?",
+  "options": [
+   "1",
+   "2",
+   "3",
+   "3/2"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "For any θ, sin²θ + cos²θ = 1. With θ = 37°, the value is 1.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is sin²53° + cos²53°?",
+  "options": [
+   "2",
+   "1",
+   "3",
+   "3/2"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "For any θ, sin²θ + cos²θ = 1. With θ = 53°, the value is 1.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is sin²70° + cos²70°?",
+  "options": [
+   "2",
+   "3",
+   "1",
+   "3/2"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "For any θ, sin²θ + cos²θ = 1. With θ = 70°, the value is 1.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is the value of sec 60°?",
+  "options": [
+   "3",
+   "1",
+   "4",
+   "2"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "sec θ = 1/cos θ and cos 60° = 1/2, so sec 60° = 2.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is the value of cosec 30°?",
+  "options": [
+   "2",
+   "3",
+   "1",
+   "4"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "cosec θ = 1/sin θ and sin 30° = 1/2, so cosec 30° = 2.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is the value of cot 45°?",
+  "options": [
+   "2",
+   "1",
+   "3",
+   "3/2"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "cot θ = 1/tan θ and tan 45° = 1, so cot 45° = 1.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is the value of sec 0°?",
+  "options": [
+   "2",
+   "3",
+   "1",
+   "3/2"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "sec θ = 1/cos θ and cos 0° = 1, so sec 0° = 1.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is the value of cosec 90°?",
+  "options": [
+   "2",
+   "3",
+   "3/2",
+   "1"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "cosec θ = 1/sin θ and sin 90° = 1, so cosec 90° = 1.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is the value of cot 30°?",
+  "options": [
+   "√3",
+   "0",
+   "1/2",
+   "1"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "cot θ = 1/tan θ and tan 30° = 1/√3, so cot 30° = √3.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is the value of sec 45°?",
+  "options": [
+   "0",
+   "√2",
+   "1/2",
+   "1"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "sec θ = 1/cos θ and cos 45° = 1/√2, so sec 45° = √2.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is 2sin²30° + 4cos²60°?",
+  "options": [
+   "5/2",
+   "1/2",
+   "3/2",
+   "3"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "sin²30° = 1/4 and cos²60° = 1/4, so the value is 2×1/4 + 4×1/4 = 1/2 + 1 = 3/2.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is 4sin²60° + 2cos²30°?",
+  "options": [
+   "11/2",
+   "7/2",
+   "9",
+   "9/2"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "sin²60° = 3/4 and cos²30° = 3/4, so the value is 4×3/4 + 2×3/4 = 3 + 3/2 = 9/2.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is 6sin²45° + 3tan²45°?",
+  "options": [
+   "6",
+   "7",
+   "5",
+   "12"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "sin²45° = 1/2 and tan²45° = 1, so the value is 6×1/2 + 3×1 = 3 + 3 = 6.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is 8cos²60° + 4sin²30°?",
+  "options": [
+   "4",
+   "3",
+   "2",
+   "6"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "cos²60° = 1/4 and sin²30° = 1/4, so the value is 8×1/4 + 4×1/4 = 2 + 1 = 3.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is 2cos²30° + 6sin²60°?",
+  "options": [
+   "7",
+   "5",
+   "6",
+   "12"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "cos²30° = 3/4 and sin²60° = 3/4, so the value is 2×3/4 + 6×3/4 = 3/2 + 9/2 = 6.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is 10sin²30° + 5cos²45°?",
+  "options": [
+   "6",
+   "4",
+   "10",
+   "5"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "sin²30° = 1/4 and cos²45° = 1/2, so the value is 10×1/4 + 5×1/2 = 5/2 + 5/2 = 5.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is 3tan²45° + 8sin²60°?",
+  "options": [
+   "9",
+   "10",
+   "8",
+   "18"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "tan²45° = 1 and sin²60° = 3/4, so the value is 3×1 + 8×3/4 = 3 + 6 = 9.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is 12cos²60° + 2sin²45°?",
+  "options": [
+   "5",
+   "4",
+   "3",
+   "8"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "cos²60° = 1/4 and sin²45° = 1/2, so the value is 12×1/4 + 2×1/2 = 3 + 1 = 4.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is 3(sec²15° − tan²15°)?",
+  "options": [
+   "4",
+   "2",
+   "3",
+   "6"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "sec²θ − tan²θ = 1 for any θ, so 3(sec²15° − tan²15°) = 3×1 = 3.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is 5(sec²20° − tan²20°)?",
+  "options": [
+   "6",
+   "4",
+   "10",
+   "5"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "sec²θ − tan²θ = 1 for any θ, so 5(sec²20° − tan²20°) = 5×1 = 5.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is 2(sec²35° − tan²35°)?",
+  "options": [
+   "2",
+   "3",
+   "1",
+   "4"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "sec²θ − tan²θ = 1 for any θ, so 2(sec²35° − tan²35°) = 2×1 = 2.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is 7(sec²50° − tan²50°)?",
+  "options": [
+   "8",
+   "7",
+   "6",
+   "14"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "sec²θ − tan²θ = 1 for any θ, so 7(sec²50° − tan²50°) = 7×1 = 7.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is 4(sec²65° − tan²65°)?",
+  "options": [
+   "5",
+   "3",
+   "4",
+   "8"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "sec²θ − tan²θ = 1 for any θ, so 4(sec²65° − tan²65°) = 4×1 = 4.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "(1 − sin²θ)/cos²θ is equal to:",
+  "options": [
+   "sin²θ",
+   "cos²θ",
+   "tan²θ",
+   "1"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "1 − sin²θ = cos²θ, so the expression is cos²θ/cos²θ = 1.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "(1 − cos²θ)/sin²θ is equal to:",
+  "options": [
+   "1",
+   "sin²θ",
+   "cos²θ",
+   "tan²θ"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "1 − cos²θ = sin²θ, so the expression is sin²θ/sin²θ = 1.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "sec²θ − 1 is equal to:",
+  "options": [
+   "sin²θ",
+   "tan²θ",
+   "cos²θ",
+   "cot²θ"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "sec²θ = 1 + tan²θ, so sec²θ − 1 = tan²θ.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "cosec²θ − 1 is equal to:",
+  "options": [
+   "sin²θ",
+   "cos²θ",
+   "cot²θ",
+   "tan²θ"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "cosec²θ = 1 + cot²θ, so cosec²θ − 1 = cot²θ.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "1 + tan²θ is equal to:",
+  "options": [
+   "sin²θ",
+   "cos²θ",
+   "tan²θ",
+   "sec²θ"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "The identity 1 + tan²θ = sec²θ holds for all θ where defined.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is tan 25° × cot 25°?",
+  "options": [
+   "1",
+   "2",
+   "3",
+   "3/2"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "cot θ = 1/tan θ, so tan 25° × cot 25° = 1.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is sin 40° × cosec 40°?",
+  "options": [
+   "2",
+   "1",
+   "3",
+   "3/2"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "cosec θ = 1/sin θ, so sin 40° × cosec 40° = 1.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is cos 55° × sec 55°?",
+  "options": [
+   "2",
+   "3",
+   "1",
+   "3/2"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "sec θ = 1/cos θ, so cos 55° × sec 55° = 1.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is sin 30° × cos 60° + cos 30° × sin 60°?",
+  "options": [
+   "2",
+   "3",
+   "3/2",
+   "1"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "sin30°=1/2, cos60°=1/2, cos30°=√3/2, sin60°=√3/2, so value = 1/4 + 3/4 = 1.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is tan 30° × tan 60°?",
+  "options": [
+   "1",
+   "2",
+   "3",
+   "3/2"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "tan30° = 1/√3 and tan60° = √3, so their product is 1.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is sin 45° × cos 45° × 2?",
+  "options": [
+   "2",
+   "1",
+   "3",
+   "3/2"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "sin45° = cos45° = 1/√2, so 2×(1/√2)×(1/√2) = 2×1/2 = 1.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "From a point 20 m from the foot of a tower, the angle of elevation of its top is 45°. What is the height of the tower?",
+  "options": [
+   "20√3 m",
+   "5 m",
+   "20 m",
+   "40 m"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "tan(45°) = height/20, and tan 45° = 1, so height = 20 × 1 = 20 m.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "From a point 35 m from the foot of a tower, the angle of elevation of its top is 45°. What is the height of the tower?",
+  "options": [
+   "35√3 m",
+   "5 m",
+   "40 m",
+   "35 m"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "tan(45°) = height/35, and tan 45° = 1, so height = 35 × 1 = 35 m.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "From a point 10√3 m from the foot of a tower, the angle of elevation of its top is 30°. What is the height of the tower?",
+  "options": [
+   "10 m",
+   "10√3 m",
+   "5 m",
+   "7 m"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "tan(30°) = height/10√3, and tan 30° = 1/√3, so height = 10√3 × 1/√3 = 10 m.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "From a point 30√3 m from the foot of a tower, the angle of elevation of its top is 30°. What is the height of the tower?",
+  "options": [
+   "30√3 m",
+   "30 m",
+   "5 m",
+   "7 m"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "tan(30°) = height/30√3, and tan 30° = 1/√3, so height = 30√3 × 1/√3 = 30 m.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "From a point 10 m from the foot of a tower, the angle of elevation of its top is 60°. What is the height of the tower?",
+  "options": [
+   "10 m",
+   "5 m",
+   "10√3 m",
+   "7 m"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "tan(60°) = height/10, and tan 60° = √3, so height = 10 × √3 = 10√3 m.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "From a point 15 m from the foot of a tower, the angle of elevation of its top is 60°. What is the height of the tower?",
+  "options": [
+   "15 m",
+   "5 m",
+   "7 m",
+   "15√3 m"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "tan(60°) = height/15, and tan 60° = √3, so height = 15 × √3 = 15√3 m.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "From a point 20√3 m from the foot of a tower, the angle of elevation of its top is 30°. What is the height of the tower?",
+  "options": [
+   "20 m",
+   "20√3 m",
+   "5 m",
+   "7 m"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "tan(30°) = height/20√3, and tan 30° = 1/√3, so height = 20√3 × 1/√3 = 20 m.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "From a point 25 m from the foot of a tower, the angle of elevation of its top is 45°. What is the height of the tower?",
+  "options": [
+   "25√3 m",
+   "25 m",
+   "5 m",
+   "40 m"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "tan(45°) = height/25, and tan 45° = 1, so height = 25 × 1 = 25 m.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "A tower 20 m high casts a shadow when the Sun's angle of elevation is 45°. What is the length of the shadow?",
+  "options": [
+   "20√3 m",
+   "5 m",
+   "20 m",
+   "10 m"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "tan(45°) = 20 m/shadow and tan 45° = 1, so shadow = 20 m ÷ 1 = 20 m.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "A tower 30 m high casts a shadow when the Sun's angle of elevation is 45°. What is the length of the shadow?",
+  "options": [
+   "30√3 m",
+   "5 m",
+   "10 m",
+   "30 m"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "tan(45°) = 30 m/shadow and tan 45° = 1, so shadow = 30 m ÷ 1 = 30 m.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "A tower 10√3 m high casts a shadow when the Sun's angle of elevation is 60°. What is the length of the shadow?",
+  "options": [
+   "10 m",
+   "10√3 m",
+   "5 m",
+   "7 m"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "tan(60°) = 10√3 m/shadow and tan 60° = √3, so shadow = 10√3 m ÷ √3 = 10 m.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "A tower 15√3 m high casts a shadow when the Sun's angle of elevation is 60°. What is the length of the shadow?",
+  "options": [
+   "15√3 m",
+   "15 m",
+   "5 m",
+   "7 m"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "tan(60°) = 15√3 m/shadow and tan 60° = √3, so shadow = 15√3 m ÷ √3 = 15 m.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "A tower 10 m high casts a shadow when the Sun's angle of elevation is 30°. What is the length of the shadow?",
+  "options": [
+   "10 m",
+   "5 m",
+   "10√3 m",
+   "7 m"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "tan(30°) = 10 m/shadow and tan 30° = 1/√3, so shadow = 10 m ÷ 1/√3 = 10√3 m.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "A tower 20 m high casts a shadow when the Sun's angle of elevation is 30°. What is the length of the shadow?",
+  "options": [
+   "20 m",
+   "5 m",
+   "7 m",
+   "20√3 m"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "tan(30°) = 20 m/shadow and tan 30° = 1/√3, so shadow = 20 m ÷ 1/√3 = 20√3 m.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "From the top of a lighthouse 50 m high, the angle of depression of a boat is 45°. How far is the boat from the foot of the lighthouse?",
+  "options": [
+   "50 m",
+   "50√3 m",
+   "5 m",
+   "10 m"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Angle of depression equals angle of elevation from the boat, so tan(45°) = 50 m/distance. With tan 45° = 1, distance = 50 m ÷ 1 = 50 m.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "From the top of a lighthouse 40√3 m high, the angle of depression of a boat is 60°. How far is the boat from the foot of the lighthouse?",
+  "options": [
+   "40√3 m",
+   "40 m",
+   "5 m",
+   "7 m"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Angle of depression equals angle of elevation from the boat, so tan(60°) = 40√3 m/distance. With tan 60° = √3, distance = 40√3 m ÷ √3 = 40 m.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is the value of (sin θ + cos θ)² − 2 sin θ cos θ?",
+  "options": [
+   "2",
+   "3",
+   "1",
+   "3/2"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "(sinθ+cosθ)² = sin²θ+cos²θ+2sinθcosθ = 1+2sinθcosθ, so subtracting 2sinθcosθ gives 1.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is the value of (sin θ − cos θ)² + 2 sin θ cos θ?",
+  "options": [
+   "2",
+   "3",
+   "3/2",
+   "1"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "(sinθ−cosθ)² = sin²θ+cos²θ−2sinθcosθ = 1−2sinθcosθ, so adding 2sinθcosθ gives 1.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is the value of (sin θ + cos θ)² + (sin θ − cos θ)²?",
+  "options": [
+   "2",
+   "3",
+   "1",
+   "4"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Expanding, the cross terms cancel: 2(sin²θ+cos²θ) = 2×1 = 2.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is the value of sin⁴θ − cos⁴θ, if sin²θ − cos²θ = 1/2 (θ acute)?",
+  "options": [
+   "3/2",
+   "1/2",
+   "5/2",
+   "1"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "sin⁴θ−cos⁴θ = (sin²θ−cos²θ)(sin²θ+cos²θ) = (1/2)(1) = 1/2.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is the value of (1 − sin²θ)(1 + tan²θ)?",
+  "options": [
+   "2",
+   "3",
+   "1",
+   "3/2"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "1−sin²θ = cos²θ and 1+tan²θ = sec²θ = 1/cos²θ, so the product is cos²θ×(1/cos²θ) = 1.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is the value of (sec θ + tan θ)(sec θ − tan θ)?",
+  "options": [
+   "2",
+   "3",
+   "3/2",
+   "1"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "This is sec²θ − tan²θ = 1 by the identity sec²θ = 1 + tan²θ.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "What is the value of (cosec θ + cot θ)(cosec θ − cot θ)?",
+  "options": [
+   "1",
+   "2",
+   "3",
+   "3/2"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "This is cosec²θ − cot²θ = 1 by the identity cosec²θ = 1 + cot²θ.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "If sec θ + tan θ = 2, then sec θ − tan θ is?",
+  "options": [
+   "3/2",
+   "1/2",
+   "5/2",
+   "1"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "(secθ+tanθ)(secθ−tanθ)=1, so secθ−tanθ = 1/2.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "If cosec θ − cot θ = 1/3, then cosec θ + cot θ is?",
+  "options": [
+   "4",
+   "2",
+   "3",
+   "6"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "(cosecθ+cotθ)(cosecθ−cotθ)=1, so cosecθ+cotθ = 1÷(1/3) = 3.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "If sec θ − tan θ = 1/4, then sec θ + tan θ is?",
+  "options": [
+   "5",
+   "3",
+   "8",
+   "4"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "(secθ+tanθ)(secθ−tanθ)=1, so secθ+tanθ = 1÷(1/4) = 4.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "If sin θ = 3/5 and θ is acute, what is cos θ?",
+  "options": [
+   "4/5",
+   "5/4",
+   "1",
+   "3/5"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "cos²θ = 1 − sin²θ = 1 − 9/25 = 16/25, so cos θ = 4/5 (θ acute).",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "If cos θ = 4/5 and θ is acute, what is tan θ?",
+  "options": [
+   "4/3",
+   "3/4",
+   "1",
+   "1/2"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "sin²θ = 1 − cos²θ = 1 − 16/25 = 9/25, so sin θ = 3/5; tan θ = sinθ/cosθ = 3/4.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "If sin θ = 5/13 and θ is acute, what is cos θ?",
+  "options": [
+   "13/12",
+   "1",
+   "12/13",
+   "11/13"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "cos²θ = 1 − sin²θ = 1 − 25/169 = 144/169, so cos θ = 12/13 (θ acute).",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "If cos θ = 12/13 and θ is acute, what is tan θ?",
+  "options": [
+   "12/5",
+   "1/2",
+   "1/3",
+   "5/12"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "sin²θ = 1 − cos²θ = 1 − 144/169 = 25/169, so sin θ = 5/13; tan θ = sinθ/cosθ = 5/12.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "If sin θ = 8/17 and θ is acute, what is cos θ?",
+  "options": [
+   "15/17",
+   "17/15",
+   "16/17",
+   "14/17"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "cos²θ = 1 − sin²θ = 1 − 64/289 = 225/289, so cos θ = 15/17 (θ acute).",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "If cos θ = 15/17 and θ is acute, what is tan θ?",
+  "options": [
+   "15/8",
+   "8/15",
+   "3/5",
+   "7/15"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "sin²θ = 1 − cos²θ = 1 − 225/289 = 64/289, so sin θ = 8/17; tan θ = sinθ/cosθ = 8/15.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "If sin θ = 7/25 and θ is acute, what is cos θ?",
+  "options": [
+   "25/24",
+   "1",
+   "24/25",
+   "23/25"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "cos²θ = 1 − sin²θ = 1 − 49/625 = 576/625, so cos θ = 24/25 (θ acute).",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "If cos θ = 24/25 and θ is acute, what is tan θ?",
+  "options": [
+   "24/7",
+   "1/3",
+   "1/4",
+   "7/24"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "sin²θ = 1 − cos²θ = 1 − 576/625 = 49/625, so sin θ = 7/25; tan θ = sinθ/cosθ = 7/24.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "From two points on the same side of a tower, in line with its foot, the angles of elevation of the top are 30° and 60°. If the distance between the points is 10√3 m, what is the height of the tower?",
+  "options": [
+   "15 m",
+   "30 m",
+   "5 m",
+   "7 m"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Let height be h. Distances from foot are h cot30° = h√3 and h cot60° = h/√3. Difference = h(√3 − 1/√3) = 2h/√3 = 10√3, so h = 10√3×√3/2 = 15 m.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "From two points on the same side of a tower, in line with its foot, the angles of elevation of the top are 30° and 60°. If the distance between the points is 20√3 m, what is the height of the tower?",
+  "options": [
+   "45 m",
+   "30 m",
+   "20 m",
+   "60 m"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Let height be h. Distances from foot are h cot30° = h√3 and h cot60° = h/√3. Difference = h(√3 − 1/√3) = 2h/√3 = 20√3, so h = 20√3×√3/2 = 30 m.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "From two points on the same side of a tower, in line with its foot, the angles of elevation of the top are 30° and 60°. If the distance between the points is 30√3 m, what is the height of the tower?",
+  "options": [
+   "60 m",
+   "35 m",
+   "45 m",
+   "90 m"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Let height be h. Distances from foot are h cot30° = h√3 and h cot60° = h/√3. Difference = h(√3 − 1/√3) = 2h/√3 = 30√3, so h = 30√3×√3/2 = 45 m.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "From two points on the same side of a tower, in line with its foot, the angles of elevation of the top are 30° and 60°. If the distance between the points is 40√3 m, what is the height of the tower?",
+  "options": [
+   "75 m",
+   "50 m",
+   "120 m",
+   "60 m"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Let height be h. Distances from foot are h cot30° = h√3 and h cot60° = h/√3. Difference = h(√3 − 1/√3) = 2h/√3 = 40√3, so h = 40√3×√3/2 = 60 m.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "From two points on opposite sides of a tower, in line with its foot, the angles of elevation of the top are 30° and 60°. If the distance between the points is 20√3 m, what is the height of the tower?",
+  "options": [
+   "15 m",
+   "30 m",
+   "5 m",
+   "7 m"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Let height be h. Distances from foot are h cot30° = h√3 and h cot60° = h/√3. Sum = h(√3 + 1/√3) = 4h/√3 = 20√3, so h = 20√3×√3/4 = 15 m.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "From two points on opposite sides of a tower, in line with its foot, the angles of elevation of the top are 30° and 60°. If the distance between the points is 40√3 m, what is the height of the tower?",
+  "options": [
+   "45 m",
+   "30 m",
+   "20 m",
+   "60 m"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Let height be h. Distances from foot are h cot30° = h√3 and h cot60° = h/√3. Sum = h(√3 + 1/√3) = 4h/√3 = 40√3, so h = 40√3×√3/4 = 30 m.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "From two points on opposite sides of a tower, in line with its foot, the angles of elevation of the top are 30° and 60°. If the distance between the points is 60√3 m, what is the height of the tower?",
+  "options": [
+   "60 m",
+   "35 m",
+   "45 m",
+   "90 m"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Let height be h. Distances from foot are h cot30° = h√3 and h cot60° = h/√3. Sum = h(√3 + 1/√3) = 4h/√3 = 60√3, so h = 60√3×√3/4 = 45 m.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "A ladder 20 m long leans against a wall making 60° with the ground. How far is its foot from the wall?",
+  "options": [
+   "10√3 m",
+   "20 m",
+   "5 m",
+   "10 m"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Foot distance = 20 cos60° = 20×1/2 = 10 m.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "A ladder 30 m long leans against a wall making 60° with the ground. At what height does it touch the wall?",
+  "options": [
+   "15√3 m",
+   "15 m",
+   "30√3 m",
+   "10√3 m"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Height = 30 sin60° = 30×√3/2 = 15√3 m.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "A kite string is 100 m long and makes 30° with the ground. How high is the kite above the ground (string taut)?",
+  "options": [
+   "50√3 m",
+   "50 m",
+   "100 m",
+   "25 m"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Height = 100 sin30° = 100×1/2 = 50 m.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "A kite string is 80 m long and makes 60° with the ground. How high is the kite above the ground (string taut)?",
+  "options": [
+   "40 m",
+   "80√3 m",
+   "40√3 m",
+   "20√3 m"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Height = 80 sin60° = 80×√3/2 = 40√3 m.",
+  "topic": "Trigonometry & Heights and Distances"
+ },
+ {
+  "question": "A wire 40 m long is tied from the top of a pole to a point on the ground, making 30° with the ground. What is the height of the pole?",
+  "options": [
+   "20√3 m",
+   "40 m",
+   "10 m",
+   "20 m"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Height = 40 sin30° = 40×1/2 = 20 m.",
+  "topic": "Trigonometry & Heights and Distances"
+ }
+],
+ "di": [
+ {
+  "question": "The table shows a shop's sales. Year: 2019 2020 2021 2022; Sales (₹ lakh): 20 40 50 65. What is the difference between the maximum and minimum values?",
+  "options": [
+   "60",
+   "30",
+   "45",
+   "75"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Maximum = 65, minimum = 20. Difference = 65 − 20 = 45.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "The table shows a factory's production. Year: 2020 2021 2022 2023; Production (units): 25 30 40 40. What is the total over the four years?",
+  "options": [
+   "145",
+   "125",
+   "135",
+   "155"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Total = 25 + 30 + 40 + 40 = 135.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "The table shows a school's admissions. Year: 2021 2022 2023 2024; Admissions: 45 55 55 65. What is the average value per year?",
+  "options": [
+   "60",
+   "50",
+   "55",
+   "65"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Sum = 220. Average = 220 ÷ 4 = 55.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "The table shows a company's exports. Year: 2019 2020 2021 2022; Exports (₹ crore): 45 55 65 80. What was the value in 2020?",
+  "options": [
+   "45",
+   "65",
+   "55",
+   "80"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Reading the column for 2020 in the table gives 55.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "The table shows a town's rainfall record. Year: 2020 2021 2022 2023; Rainfall (mm): 55 65 80 95. In which year was the value the highest?",
+  "options": [
+   "2020",
+   "2021",
+   "2022",
+   "2023"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "The values are 55, 65, 80, 95; the largest is 95, in 2023.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "The table shows a library's book issues. Year: 2021 2022 2023 2024; Books issued: 20 40 50 65. What is the difference between the maximum and minimum values?",
+  "options": [
+   "60",
+   "30",
+   "45",
+   "75"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Maximum = 65, minimum = 20. Difference = 65 − 20 = 45.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "The table shows a shop's sales. Year: 2019 2020 2021 2022; Sales (₹ lakh): 55 55 65 65. What is the total over the four years?",
+  "options": [
+   "240",
+   "250",
+   "230",
+   "260"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Total = 55 + 55 + 65 + 65 = 240.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "The table shows a factory's production. Year: 2020 2021 2022 2023; Production (units): 25 30 35 40. What is the average value per year?",
+  "options": [
+   "32.5",
+   "37.5",
+   "27.5",
+   "42.5"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Sum = 130. Average = 130 ÷ 4 = 32.5.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "The table shows a school's admissions. Year: 2021 2022 2023 2024; Admissions: 35 45 65 80. What was the value in 2024?",
+  "options": [
+   "35",
+   "45",
+   "80",
+   "65"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Reading the column for 2024 in the table gives 80.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "The table shows a company's exports. Year: 2019 2020 2021 2022; Exports (₹ crore): 50 60 75 95. In which year was the value the highest?",
+  "options": [
+   "2019",
+   "2022",
+   "2020",
+   "2021"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "The values are 50, 60, 75, 95; the largest is 95, in 2022.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "A bar chart shows students in four sections: A = 35, B = 45, C = 45, D = 25. How many more students are in the larger of sections D and B than in the smaller?",
+  "options": [
+   "25",
+   "20",
+   "15",
+   "30"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Section D has 25 and section B has 45. Difference = |25 − 45| = 20.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "A bar chart shows books sold by four shops in a day: A = 45, B = 45, C = 40, D = 10. How many books were sold in total?",
+  "options": [
+   "145",
+   "135",
+   "140",
+   "155"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Total = 45 + 45 + 40 + 10 = 140.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "A bar chart shows students in four sections: A = 40, B = 45, C = 35, D = 20. How many more students are in the larger of sections C and A than in the smaller?",
+  "options": [
+   "10",
+   "15",
+   "12",
+   "5"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Section C has 35 and section A has 40. Difference = |35 − 40| = 5.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "A bar chart shows books sold by four shops in a day: A = 30, B = 40, C = 50, D = 35. How many books were sold in total?",
+  "options": [
+   "160",
+   "150",
+   "155",
+   "170"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Total = 30 + 40 + 50 + 35 = 155.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "A bar chart shows students in four sections: A = 25, B = 35, C = 15, D = 45. How many more students are in the larger of sections A and C than in the smaller?",
+  "options": [
+   "15",
+   "5",
+   "20",
+   "10"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Section A has 25 and section C has 15. Difference = |25 − 15| = 10.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "In a pie chart of 1000 students' favourite subjects, Maths accounts for 40%. How many students chose Maths?",
+  "options": [
+   "450",
+   "350",
+   "500",
+   "400"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "40% of 1000 = 1000 × 40/100 = 400.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "In a pie chart, a sector represents 10% of the total. What is its central angle?",
+  "options": [
+   "36°",
+   "54°",
+   "18°",
+   "72°"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Central angle = 10% of 360° = 360 × 10/100 = 36°.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "In a pie chart of 500 students' favourite subjects, Maths accounts for 30%. How many students chose Maths?",
+  "options": [
+   "150",
+   "175",
+   "125",
+   "200"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "30% of 500 = 500 × 30/100 = 150.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "In a pie chart, a sector represents 30% of the total. What is its central angle?",
+  "options": [
+   "108°",
+   "126°",
+   "90°",
+   "144°"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Central angle = 30% of 360° = 360 × 30/100 = 108°.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "In a pie chart of 200 students' favourite subjects, Maths accounts for 40%. How many students chose Maths?",
+  "options": [
+   "80",
+   "90",
+   "70",
+   "100"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "40% of 200 = 200 × 40/100 = 80.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "Find the mean of 4, 8, 6, 10, 12.",
+  "options": [
+   "9",
+   "8",
+   "7",
+   "10"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Mean = (4 + 8 + 6 + 10 + 12) ÷ 5 = 40 ÷ 5 = 8.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "Find the median of 3, 7, 5, 9, 11.",
+  "options": [
+   "9",
+   "7",
+   "5",
+   "11"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Arranged in order: 3, 5, 7, 9, 11. The middle (3rd) value is 7.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "Find the mode of 2, 5, 5, 7, 5, 9.",
+  "options": [
+   "7",
+   "2",
+   "5",
+   "9"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "5 occurs 3 times, more than any other value, so the mode is 5.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "Find the range of 12, 5, 19, 8, 15.",
+  "options": [
+   "16",
+   "12",
+   "19",
+   "14"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Range = maximum − minimum = 19 − 5 = 14.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "The marks of 4 students are 10, 20, 30, 40. Find their average mark.",
+  "options": [
+   "25",
+   "30",
+   "20",
+   "35"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Average = (10 + 20 + 30 + 40) ÷ 4 = 100 ÷ 4 = 25.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "Find the mode of the data 6, 6, 8, 10, 10, 10, 12.",
+  "options": [
+   "10",
+   "8",
+   "6",
+   "12"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "10 occurs 3 times, the highest frequency, so the mode is 10.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "A fair coin is tossed once. What is the probability of getting a head?",
+  "options": [
+   "1/4",
+   "1/2",
+   "3/4",
+   "1/3"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Outcomes: H, T (2 equally likely). Favourable = 1. Probability = 1/2.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "A fair die is rolled once. What is the probability of getting a 6?",
+  "options": [
+   "1/6",
+   "1/3",
+   "5/6",
+   "1/2"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Outcomes 1–6 (6 equally likely); favourable = 1 (only 6). Probability = 1/6.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "One card is drawn from a well-shuffled pack of 52 cards. What is the probability that it is a king?",
+  "options": [
+   "1/52",
+   "4/13",
+   "1/4",
+   "1/13"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "There are 4 kings in 52 cards. Probability = 4/52 = 1/13.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "A bag contains 3 red and 5 blue balls. One ball is drawn at random. What is the probability that it is red?",
+  "options": [
+   "5/8",
+   "3/5",
+   "1/8",
+   "3/8"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Total balls = 3 + 5 = 8; red balls = 3. Probability = 3/8 = 3/8.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "The table shows a school's admissions. Year: 2020 2021 2022 2023; Admissions: 200 240 250 265. By what percentage did the value increase from 2020 to 2021?",
+  "options": [
+   "20%",
+   "25%",
+   "15%",
+   "30%"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Increase = 240 − 200 = 40. Percentage increase = (40/200) × 100 = 20%.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "The table shows a company's exports. Year: 2020 2021 2022 2023; Exports (₹ crore): 40 60 75 45. What is the ratio of the value in 2020 to that in 2021?",
+  "options": [
+   "3:2",
+   "2:3",
+   "3:3",
+   "2:4"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Ratio = 40 : 60. Dividing both by 20: 2:3.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "The table shows a town's rainfall record. Year: 2020 2021 2022 2023; Rainfall (mm): 10 20 30 40. The value in 2020 is what percentage of the total of all four years?",
+  "options": [
+   "10%",
+   "15%",
+   "5%",
+   "20%"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Total = 10 + 20 + 30 + 40 = 100. Required % = (10/100) × 100 = 10%.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "The table shows a library's book issues. Year: 2020 2021 2022 2023; Books issued: 30 70 80 60. What is the average of the values in 2020 and 2023?",
+  "options": [
+   "50",
+   "45",
+   "40",
+   "60"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Average = (30 + 60) ÷ 2 = 90 ÷ 2 = 45.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "The table shows a shop's sales. Year: 2020 2021 2022 2023; Sales (₹ lakh): 40 60 70 85. By what percentage did the value increase from 2020 to 2021?",
+  "options": [
+   "55%",
+   "45%",
+   "60%",
+   "50%"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Increase = 60 − 40 = 20. Percentage increase = (20/40) × 100 = 50%.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "The table shows a factory's production. Year: 2020 2021 2022 2023; Production (units): 30 45 60 35. What is the ratio of the value in 2020 to that in 2021?",
+  "options": [
+   "2:3",
+   "3:2",
+   "3:3",
+   "2:4"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Ratio = 30 : 45. Dividing both by 15: 2:3.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "The table shows a school's admissions. Year: 2020 2021 2022 2023; Admissions: 20 20 25 35. The value in 2022 is what percentage of the total of all four years?",
+  "options": [
+   "25%",
+   "30%",
+   "20%",
+   "35%"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Total = 20 + 20 + 25 + 35 = 100. Required % = (25/100) × 100 = 25%.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "The table shows a company's exports. Year: 2020 2021 2022 2023; Exports (₹ crore): 40 40 60 70. What is the average of the values in 2020 and 2023?",
+  "options": [
+   "60",
+   "55",
+   "50",
+   "70"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Average = (40 + 70) ÷ 2 = 110 ÷ 2 = 55.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "The table shows a town's rainfall record. Year: 2020 2021 2022 2023; Rainfall (mm): 120 150 160 175. By what percentage did the value increase from 2020 to 2021?",
+  "options": [
+   "25%",
+   "30%",
+   "20%",
+   "35%"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Increase = 150 − 120 = 30. Percentage increase = (30/120) × 100 = 25%.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "The table shows a library's book issues. Year: 2020 2021 2022 2023; Books issued: 40 60 75 45. What is the ratio of the value in 2020 to that in 2021?",
+  "options": [
+   "2:3",
+   "3:2",
+   "3:3",
+   "2:4"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Ratio = 40 : 60. Dividing both by 20: 2:3.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "The table shows a shop's sales. Year: 2020 2021 2022 2023; Sales (₹ lakh): 15 25 30 30. The value in 2021 is what percentage of the total of all four years?",
+  "options": [
+   "30%",
+   "20%",
+   "25%",
+   "35%"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Total = 15 + 25 + 30 + 30 = 100. Required % = (25/100) × 100 = 25%.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "The table shows a factory's production. Year: 2020 2021 2022 2023; Production (units): 60 70 70 60. What is the average of the values in 2020 and 2023?",
+  "options": [
+   "65",
+   "55",
+   "75",
+   "60"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Average = (60 + 60) ÷ 2 = 120 ÷ 2 = 60.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "A pie chart represents 720 students. The sector for Science has a central angle of 144°. How many students chose Science?",
+  "options": [
+   "308",
+   "268",
+   "328",
+   "288"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Students = 720 × 144/360 = 288.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "A bar chart shows production (in tonnes) of four units: P = 10, Q = 20, R = 30, S = 40. Unit S's production is what percentage of the total production?",
+  "options": [
+   "45%",
+   "40%",
+   "35%",
+   "50%"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Total = 10 + 20 + 30 + 40 = 100. Required % = (40/100) × 100 = 40%.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "A pie chart represents 720 students. The sector for Science has a central angle of 120°. How many students chose Science?",
+  "options": [
+   "260",
+   "240",
+   "220",
+   "280"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Students = 720 × 120/360 = 240.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "A bar chart shows production (in tonnes) of four units: P = 15, Q = 20, R = 25, S = 40. Unit S's production is what percentage of the total production?",
+  "options": [
+   "45%",
+   "35%",
+   "40%",
+   "50%"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Total = 15 + 20 + 25 + 40 = 100. Required % = (40/100) × 100 = 40%.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "A pie chart represents 1200 students. The sector for Science has a central angle of 90°. How many students chose Science?",
+  "options": [
+   "333",
+   "266",
+   "366",
+   "300"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Students = 1200 × 90/360 = 300.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "A bar chart shows production (in tonnes) of four units: P = 20, Q = 25, R = 25, S = 30. Unit S's production is what percentage of the total production?",
+  "options": [
+   "35%",
+   "25%",
+   "30%",
+   "40%"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Total = 20 + 25 + 25 + 30 = 100. Required % = (30/100) × 100 = 30%.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "A pie chart represents 900 students. The sector for Science has a central angle of 120°. How many students chose Science?",
+  "options": [
+   "325",
+   "275",
+   "300",
+   "350"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Students = 900 × 120/360 = 300.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "A bar chart shows production (in tonnes) of four units: P = 25, Q = 20, R = 20, S = 35. Unit S's production is what percentage of the total production?",
+  "options": [
+   "40%",
+   "35%",
+   "30%",
+   "45%"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Total = 25 + 20 + 20 + 35 = 100. Required % = (35/100) × 100 = 35%.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "The mean of 5, 15, 15, 20 and x is 13. Find x.",
+  "options": [
+   "10",
+   "15",
+   "5",
+   "20"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Sum of 5 numbers = 5 × 13 = 65. Known sum = 55. x = 65 − 55 = 10.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "The mean of 5, 10, 15, 20 and x is 12. Find x.",
+  "options": [
+   "15",
+   "5",
+   "10",
+   "20"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Sum of 5 numbers = 5 × 12 = 60. Known sum = 50. x = 60 − 50 = 10.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "Find the median of 30, 24, 18, 14, 26, 36.",
+  "options": [
+   "27",
+   "23",
+   "25",
+   "29"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "In order: 14, 18, 24, 26, 30, 36. Median = average of 3rd and 4th values = (24 + 26)/2 = 25.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "Find the median of 10, 34, 16, 6, 30, 2.",
+  "options": [
+   "15",
+   "11",
+   "13",
+   "17"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "In order: 2, 6, 10, 16, 30, 34. Median = average of 3rd and 4th values = (10 + 16)/2 = 13.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "Find the variance of 2, 4, 6, 8, 10.",
+  "options": [
+   "8",
+   "10",
+   "6",
+   "12"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Mean = 6. Squared deviations sum = 40. Variance = 40 ÷ 5 = 8.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "Find the variance of 1, 3, 5, 7, 9.",
+  "options": [
+   "10",
+   "8",
+   "6",
+   "12"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Mean = 5. Squared deviations sum = 40. Variance = 40 ÷ 5 = 8.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "A class of 20 students has mean mark 60 and another class of 30 students has mean mark 70. Find the combined mean mark.",
+  "options": [
+   "68",
+   "66",
+   "64",
+   "70"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Combined mean = (20×60 + 30×70) ÷ (20+30) = 3300 ÷ 50 = 66.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "A class of 10 students has mean mark 40 and another class of 40 students has mean mark 50. Find the combined mean mark.",
+  "options": [
+   "50",
+   "46",
+   "52",
+   "48"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Combined mean = (10×40 + 40×50) ÷ (10+40) = 2400 ÷ 50 = 48.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "Find the mean deviation about the mean of 3, 6, 9, 12, 15.",
+  "options": [
+   "4.6",
+   "3.6",
+   "2.6",
+   "5.6"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Mean = 9. Absolute deviations: 6, 3, 0, 3, 6, sum = 18. Mean deviation = 18 ÷ 5 = 3.6.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "A frequency table is: value 10: frequency 3; value 20: frequency 7; value 30: frequency 5; value 40: frequency 2. Find the mode.",
+  "options": [
+   "30",
+   "10",
+   "40",
+   "20"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "The highest frequency is 7, for value 20, so the mode is 20.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "Two fair coins are tossed together. What is the probability of getting exactly one head?",
+  "options": [
+   "1/4",
+   "1/2",
+   "3/4",
+   "1/3"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Outcomes: HH, HT, TH, TT. Exactly one head: HT, TH (2). Probability = 2/4 = 1/2.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "Two fair coins are tossed together. What is the probability of getting at least one head?",
+  "options": [
+   "1/4",
+   "1/2",
+   "3/4",
+   "2/3"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Outcomes: HH, HT, TH, TT. At least one head: HH, HT, TH (3). Probability = 3/4.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "Two fair dice are rolled together. What is the probability that the sum is 7?",
+  "options": [
+   "7/36",
+   "1/2",
+   "1/12",
+   "1/6"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Total outcomes = 36. Pairs summing to 7: 6. Probability = 6/36 = 1/6.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "Two fair dice are rolled together. What is the probability that the sum is 9?",
+  "options": [
+   "5/36",
+   "1/3",
+   "1/9",
+   "1/6"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Total outcomes = 36. Pairs summing to 9: 4. Probability = 4/36 = 1/9.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "One card is drawn from a well-shuffled pack of 52 cards. What is the probability that it is a red card?",
+  "options": [
+   "1/4",
+   "3/4",
+   "1/12",
+   "1/2"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Red cards (hearts + diamonds) = 26 out of 52. Probability = 26/52 = 1/2.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "One card is drawn from a well-shuffled pack of 52 cards. What is the probability that it is a face card (jack, queen or king)?",
+  "options": [
+   "3/13",
+   "1/13",
+   "12/13",
+   "1/12"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Face cards = 3 per suit × 4 suits = 12. Probability = 12/52 = 3/13.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "A bag contains 4 red and 6 blue balls. Two balls are drawn one after another without replacement. What is the probability that both are red?",
+  "options": [
+   "4/25",
+   "1/5",
+   "1/12",
+   "2/15"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "P(first red) = 4/10; then P(second red) = 3/9. Product = 4/10 × 3/9 = 2/15.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "A fair die is rolled once. What is the probability of getting an even number greater than 2?",
+  "options": [
+   "1/2",
+   "1/6",
+   "1/3",
+   "2/3"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Favourable outcomes: 4, 6 (2 out of 6). Probability = 2/6 = 1/3.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "A number is chosen at random from 1 to 20. What is the probability that it is a multiple of 5?",
+  "options": [
+   "1/4",
+   "1/5",
+   "4/19",
+   "1/12"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Multiples of 5 up to 20: 5, 10, 15, 20 (4 numbers). Probability = 4/20 = 1/5.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "Three fair coins are tossed together. What is the probability of getting all heads?",
+  "options": [
+   "3/8",
+   "1/8",
+   "1/4",
+   "1/2"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Total outcomes = 2³ = 8; all heads is 1 outcome (HHH). Probability = 1/8.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "The table shows a shop's sales. Year: 2021 2022 2023 2024; Sales (₹ lakh): 500 400 500 520. The value fell from 2021 to 2022 and then rose to 2023. What is the net percentage change from 2021 to 2023 (negative for a fall)?",
+  "options": [
+   "5%",
+   "-5%",
+   "10%",
+   "0%"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Change from 2021 to 2023 = 500 − 500 = 0. Net % change = (0/500) × 100 = 0%.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "Sales (₹ lakh) of two products: Year: 2021 2022 2023; Product P: 40 50 60; Product Q: 30 30 40. Over the three years, total sales of P exceed total sales of Q by what percentage (of Q's total)?",
+  "options": [
+   "55%",
+   "50%",
+   "45%",
+   "60%"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "P total = 40 + 50 + 60 = 150; Q total = 30 + 30 + 40 = 100. Excess = 50. Percentage = (50/100) × 100 = 50%.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "The table shows a school's admissions. Year: 2021 2022 2023 2024; Admissions: 60 60 60 105. By how much does the average of the last two years exceed the average of the first two years?",
+  "options": [
+   "27.5",
+   "17.5",
+   "37.5",
+   "22.5"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "First-two average = (60 + 60)/2 = 60; last-two average = (60 + 105)/2 = 82.5. Difference = 82.5 − 60 = 22.5.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "A company's finances: Year: 2021 2022 2023; Income (₹ lakh): 150 180 210; Expenditure (₹ lakh): 140 160 180. What is its average annual profit over the three years?",
+  "options": [
+   "20 ₹ lakh",
+   "25 ₹ lakh",
+   "15 ₹ lakh",
+   "30 ₹ lakh"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Profits = 150−140=10, 180−160=20, 210−180=30. Average profit = (10 + 20 + 30) ÷ 3 = 20 ₹ lakh.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "The table shows a town's rainfall record. Year: 2021 2022 2023; Rainfall (mm): 50 70 70. What value in 2024 would make the four-year average exactly 80?",
+  "options": [
+   "140",
+   "120",
+   "150",
+   "130"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Required four-year total = 4 × 80 = 320. First three years total 190. Needed value = 320 − 190 = 130.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "The table shows a library's book issues. Year: 2021 2022 2023 2024; Books issued: 200 160 200 220. The value fell from 2021 to 2022 and then rose to 2023. What is the net percentage change from 2021 to 2023 (negative for a fall)?",
+  "options": [
+   "5%",
+   "-5%",
+   "0%",
+   "10%"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Change from 2021 to 2023 = 200 − 200 = 0. Net % change = (0/200) × 100 = 0%.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "Sales (₹ lakh) of two products: Year: 2021 2022 2023; Product P: 60 70 80; Product Q: 40 50 60. Over the three years, total sales of P exceed total sales of Q by what percentage (of Q's total)?",
+  "options": [
+   "40%",
+   "45%",
+   "35%",
+   "50%"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "P total = 60 + 70 + 80 = 210; Q total = 40 + 50 + 60 = 150. Excess = 60. Percentage = (60/150) × 100 = 40%.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "The table shows a factory's production. Year: 2021 2022 2023 2024; Production (units): 45 75 90 75. By how much does the average of the last two years exceed the average of the first two years?",
+  "options": [
+   "27.5",
+   "17.5",
+   "37.5",
+   "22.5"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "First-two average = (45 + 75)/2 = 60; last-two average = (90 + 75)/2 = 82.5. Difference = 82.5 − 60 = 22.5.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "A company's finances: Year: 2021 2022 2023; Income (₹ lakh): 150 180 210; Expenditure (₹ lakh): 135 150 165. What is its average annual profit over the three years?",
+  "options": [
+   "30 ₹ lakh",
+   "35 ₹ lakh",
+   "25 ₹ lakh",
+   "40 ₹ lakh"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Profits = 150−135=15, 180−150=30, 210−165=45. Average profit = (15 + 30 + 45) ÷ 3 = 30 ₹ lakh.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "The table shows a company's exports. Year: 2021 2022 2023; Exports (₹ crore): 50 70 60. What value in 2024 would make the four-year average exactly 60?",
+  "options": [
+   "70",
+   "50",
+   "60",
+   "80"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Required four-year total = 4 × 60 = 240. First three years total 180. Needed value = 240 − 180 = 60.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "In a pie chart of 1200 people, category A is 30% and category B has central angle 72°. The rest belong to category C. How many people are in category C?",
+  "options": [
+   "660",
+   "540",
+   "600",
+   "720"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "B's share = 72/360 × 100 = 20%. C's share = 100 − 30 − 20 = 50%. People in C = 50% of 1200 = 600.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "In a pie chart of 900 people, category A is 40% and category B has central angle 144°. The rest belong to category C. How many people are in category C?",
+  "options": [
+   "225",
+   "180",
+   "135",
+   "270"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "B's share = 144/360 × 100 = 40%. C's share = 100 − 40 − 40 = 20%. People in C = 20% of 900 = 180.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "In a pie chart of 1500 people, category A is 30% and category B has central angle 144°. The rest belong to category C. How many people are in category C?",
+  "options": [
+   "525",
+   "375",
+   "450",
+   "600"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "B's share = 144/360 × 100 = 40%. C's share = 100 − 30 − 40 = 30%. People in C = 30% of 1500 = 450.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "In a pie chart of 900 people, category A is 30% and category B has central angle 108°. The rest belong to category C. How many people are in category C?",
+  "options": [
+   "405",
+   "360",
+   "315",
+   "450"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "B's share = 108/360 × 100 = 30%. C's share = 100 − 30 − 30 = 40%. People in C = 40% of 900 = 360.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "In a pie chart of 1200 people, category A is 30% and category B has central angle 108°. The rest belong to category C. How many people are in category C?",
+  "options": [
+   "480",
+   "540",
+   "420",
+   "600"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "B's share = 108/360 × 100 = 30%. C's share = 100 − 30 − 30 = 40%. People in C = 40% of 1200 = 480.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "Find the standard deviation of 2, 4, 6, 8, 10.",
+  "options": [
+   "2.83",
+   "3.83",
+   "1.83",
+   "4.83"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Mean = 6; variance = 8; standard deviation = √8 ≈ 2.83.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "Find the standard deviation of 5, 10, 15, 20, 25.",
+  "options": [
+   "8.07",
+   "6.07",
+   "9.07",
+   "7.07"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Mean = 15; variance = 50; standard deviation = √50 ≈ 7.07.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "Three groups have sizes 20, 30 and 50 with mean marks 50, 60 and 70 respectively. Find the overall mean mark.",
+  "options": [
+   "68",
+   "63",
+   "58",
+   "73"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Overall mean = (20×50 + 30×60 + 50×70) ÷ 100 = 6300 ÷ 100 = 63.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "The median of 4, 7, 9, 12, 15 and x (where 9 < x < 12) is 10. Find x.",
+  "options": [
+   "12",
+   "10",
+   "13",
+   "11"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "With 6 values in order, median = average of 3rd and 4th = (9 + x)/2 = 10, so x = 20 − 9 = 11.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "The standard deviation of a data set is 5. If 3 is added to every observation, what is the new standard deviation?",
+  "options": [
+   "8",
+   "3",
+   "13",
+   "5"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Adding a constant shifts every value and the mean equally, so deviations are unchanged. SD stays 5.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "The variance of a data set is 9. If every observation is multiplied by 2, what is the new variance?",
+  "options": [
+   "45",
+   "18",
+   "36",
+   "54"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Multiplying data by k multiplies variance by k². New variance = 9 × 2² = 9 × 4 = 36.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "Find the mean of the frequency distribution: value 2: frequency 3; value 4: frequency 5; value 6: frequency 2.",
+  "options": [
+   "4.8",
+   "2.8",
+   "5.8",
+   "3.8"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Mean = (2×3 + 4×5 + 6×2) ÷ (3+5+2) = 38 ÷ 10 = 3.8.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "A bag contains 5 red and 3 black balls. Two balls are drawn without replacement. What is the probability that they are of different colours?",
+  "options": [
+   "1/2",
+   "15/28",
+   "3/7",
+   "5/14"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "P(red then black) = 5/8 × 3/7; P(black then red) = 3/8 × 5/7. Sum = 15/28.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "Two fair dice are rolled. What is the probability that the sum is at least 10?",
+  "options": [
+   "1/4",
+   "5/36",
+   "1/6",
+   "1/3"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Sums 10, 11, 12 occur in 3 + 2 + 1 = 6 of 36 outcomes. Probability = 6/36 = 1/6.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "Three fair coins are tossed. What is the probability of getting at least two heads?",
+  "options": [
+   "3/8",
+   "1/2",
+   "5/8",
+   "1/4"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Outcomes with ≥2 heads: HHH, HHT, HTH, THH (4 of 8). Probability = 4/8 = 1/2.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "One card is drawn from a well-shuffled pack of 52 cards. What is the probability that it is neither a king nor a queen?",
+  "options": [
+   "2/13",
+   "11/13",
+   "10/13",
+   "11/12"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Kings + queens = 8; favourable = 52 − 8 = 44. Probability = 44/52 = 11/13.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "A bag has 6 white and 4 black balls. One ball is drawn, not replaced, and a second is drawn. What is the probability that the second ball is white given the first was black?",
+  "options": [
+   "3/5",
+   "5/9",
+   "1/3",
+   "2/3"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "After removing a black ball, 6 white remain out of 9 balls. Probability = 6/9 = 2/3.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "A fair die is rolled twice. What is the probability of getting a 6 on both rolls?",
+  "options": [
+   "1/36",
+   "1/6",
+   "1/12",
+   "1/18"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "P(6) = 1/6 each roll, independent: 1/6 × 1/6 = 1/36.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "A number is chosen at random from 1 to 30. What is the probability that it is divisible by 3 or 5?",
+  "options": [
+   "8/15",
+   "7/15",
+   "1/2",
+   "2/5"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Divisible by 3: 10 numbers; by 5: 6; by both (15, 30): 2. Favourable = 10 + 6 − 2 = 14. Probability = 14/30 = 7/15.",
+  "topic": "Data Interpretation, Statistics & Probability"
+ },
+ {
+  "question": "Two cards are drawn one after another without replacement from a pack of 52. What is the probability that both are aces?",
+  "options": [
+   "1/221",
+   "1/169",
+   "1/13",
+   "3/52"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "P(first ace) = 4/52; P(second ace) = 3/51. Product = 4/52 × 3/51 = 1/221.",
+  "topic": "Data Interpretation, Statistics & Probability"
  }
 ]
 };
