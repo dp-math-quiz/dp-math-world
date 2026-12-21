@@ -10,6 +10,8 @@ rules_version = '2';
 // 2026-12-20 free-test/message update: registration track +
 // guardian/marketing consent, free_tests/{uid} once-only record,
 // admin_messages + admin_message_limits (active pack, 1/day),
+// app_settings/payment_mode (Admin Payment/Free Mode toggle,
+// 2026-12-21; free mode also opens Message Admin to members),
 // entitlements.activeUntil timestamp. Dibin must publish these
 // rules after that merge; until then new registrations/free-test
 // records/messages are denied by the old rules).
@@ -240,6 +242,24 @@ service cloud.firestore {
     }
 
 
+    // ---------- app_settings/payment_mode (Payment/Free Mode) ----------
+    // Single doc: { freeMode: bool, updatedAt, updatedBy }. Landing
+    // price labels and member locks read it before login, so get of
+    // THIS doc only is public. No listing, writes admin-only with
+    // exact shape. Missing doc = site stays in Payment Mode.
+    match /app_settings/payment_mode {
+      allow get: if true;
+      allow list: if false;
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(
+             ['freeMode', 'updatedAt', 'updatedBy'])
+        && request.resource.data.freeMode is bool
+        && request.resource.data.updatedAt == request.time
+        && shortString(request.resource.data.updatedBy);
+      allow delete: if isAdmin();
+    }
+
+
     // ---------- entitlements (Paid Lock; doc ID = member uid) ----------
     // { packs: { class7: {start, expiry}, ctet: {...}, ... },
     //   updatedAt, updatedBy }. Written ONLY by admin after manual
@@ -289,11 +309,13 @@ service cloud.firestore {
     }
 
     // ---------- admin_messages (active pack members -> admin) ----------
-    // Create requires: own uid, 20-500 char message, an entitlement
-    // doc whose activeUntil is in the future (legacy docs without
-    // activeUntil: packs non-empty; they gain activeUntil on the
-    // next admin activation/extension), and a same-batch limit-doc
-    // write proving the daily limit (see admin_message_limits).
+    // Create requires: own uid, 20-500 char message, EITHER Free
+    // Mode on (app_settings/payment_mode.freeMode == true) OR an
+    // entitlement doc whose activeUntil is in the future (legacy
+    // docs without activeUntil: packs non-empty; they gain
+    // activeUntil on the next admin activation/extension), and a
+    // same-batch limit-doc write proving the daily limit (see
+    // admin_message_limits).
     match /admin_messages/{messageId} {
       allow get, list: if isAdmin();
       allow create: if signedIn()
@@ -310,13 +332,16 @@ service cloud.firestore {
         && request.resource.data.message.size() <= 500
         && request.resource.data.read == false
         && request.resource.data.createdAt == request.time
-        && exists(/databases/$(database)/documents/entitlements/$(request.auth.uid))
-        && (get(/databases/$(database)/documents/entitlements/$(request.auth.uid))
-              .data.get('activeUntil', null) is timestamp
-            ? get(/databases/$(database)/documents/entitlements/$(request.auth.uid))
-                .data.activeUntil > request.time
-            : get(/databases/$(database)/documents/entitlements/$(request.auth.uid))
-                .data.packs.size() > 0)
+        && ((exists(/databases/$(database)/documents/app_settings/payment_mode)
+             && get(/databases/$(database)/documents/app_settings/payment_mode)
+                  .data.get('freeMode', false) == true)
+            || (exists(/databases/$(database)/documents/entitlements/$(request.auth.uid))
+                && (get(/databases/$(database)/documents/entitlements/$(request.auth.uid))
+                      .data.get('activeUntil', null) is timestamp
+                    ? get(/databases/$(database)/documents/entitlements/$(request.auth.uid))
+                        .data.activeUntil > request.time
+                    : get(/databases/$(database)/documents/entitlements/$(request.auth.uid))
+                        .data.packs.size() > 0)))
         && getAfter(/databases/$(database)/documents/admin_message_limits/$(request.auth.uid))
              .data.lastAt == request.time;
       allow update, delete: if isAdmin();
