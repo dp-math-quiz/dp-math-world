@@ -1,8 +1,9 @@
 /* DP MATH WORLD — SSC General Intelligence & Reasoning question banks.
  * Batch 1 (2026-12-21): Analogy, Number & Alphabet Series — 100 each.
  * Batch 2 (2026-12-21): Coding-Decoding, Blood Relations — 100 each.
- * Each topic 30 Easy + 40 Moderate + 30 Difficult; 400 total. Original
- * questions with explanations; answers verified at generation. Remaining 6 topics
+ * Batch 3 (2026-12-21): Direction Sense, Classification / Odd One Out — 100 each.
+ * Each topic 30 Easy + 40 Moderate + 30 Difficult; 600 total. Original
+ * questions with explanations; answers verified at generation. Remaining 4 topics
  * of the 10-topic / 1000-question Reasoning plan are Coming Soon.
  * Gated by the SSC pack (same pack as Quantitative Aptitude).
  */
@@ -4813,6 +4814,2410 @@ const SSC_REASONING_TOPICS = {
   "correct": 2,
   "difficulty": "difficult",
   "explanation": "2 (couple) + 4 (children) + 4 (spouses) + 4 x 2 (grandchildren) = 18."
+ }
+],
+ "direction": [
+ {
+  "question": "Ananya walks 27 m west, then 12 m north, then 11 m east. How far is Ananya from the starting point?",
+  "options": [
+   "22 m",
+   "20 m",
+   "17 m",
+   "18 m"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "The net displacement is (-16, 12) m, so the distance is sqrt(16^2 + 12^2) = 20 m."
+ },
+ {
+  "question": "Amit starts facing South-West and walks 9 units, turns right by 135 degrees, walks 6 units, turns right by 135 degrees, walks 9 units, turns right by 45 degrees, walks 9 units. Where is Amit relative to the start, and which way is Amit facing?",
+  "options": [
+   "South of the start, facing South",
+   "North-West of the start, facing South",
+   "South of the start, facing South-West",
+   "North-East of the start, facing South"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Counting each diagonal step as one unit east/west and one unit north/south, the net displacement is (0, -21) units, which is South of the start; the final heading is South."
+ },
+ {
+  "question": "Neha starts facing East and walks 18 m, turns left, walks 14 m, turns left, walks 3 m. In which direction is Neha from the starting point?",
+  "options": [
+   "East",
+   "South",
+   "North",
+   "North-East"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Tracking east as +x and north as +y gives net displacement (15, 14) m, which points North-East."
+ },
+ {
+  "question": "The library is 14 m east of the clinic. The post office is 4 m west of the library. The bus stop is 11 m south of the post office. In which direction is the bus stop from the clinic?",
+  "options": [
+   "North-West",
+   "West",
+   "North-East",
+   "South-East"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Placing the clinic at (0, 0), the bus stop is at (10, -11) m, which is South-East."
+ },
+ {
+  "question": "Rahul starts facing East and walks 10 m, turns right, walks 3 m, turns left, walks 3 m, turns left, walks 9 m. In which direction is Rahul from the starting point?",
+  "options": [
+   "West",
+   "North",
+   "East",
+   "North-East"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Tracking east as +x and north as +y gives net displacement (13, 6) m, which points North-East."
+ },
+ {
+  "question": "In a code, '*' means west, '+' means east, '&' means north, '!' means south. Rohan walks 13 m in direction '!' and then 4 m in direction '&'. In which direction is Rohan from the starting point?",
+  "options": [
+   "West",
+   "South-West",
+   "South",
+   "North-West"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "'!' is South and '&' is North, giving net displacement (0, -9) m, which points South."
+ },
+ {
+  "question": "Sneha is facing South-East. Sneha turns left by 90 degrees. Which direction is Sneha facing now?",
+  "options": [
+   "North-East",
+   "East",
+   "South-East",
+   "South-West"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "A left turn of 90 degrees from South-East points North-East."
+ },
+ {
+  "question": "In a code, '*' means north, '+' means south, '&' means east, '!' means west. Kiran walks 23 m in direction '&', then 21 m in direction '*', then 3 m in direction '!'. What is Kiran's distance and direction from the starting point?",
+  "options": [
+   "29 m, South",
+   "35 m, North-East",
+   "29 m, North-East",
+   "29 m, South-West"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Decoding ('&' = East, '*' = North, '!' = West) gives net displacement (20, 21) m, whose length is 29 m and which points North-East."
+ },
+ {
+  "question": "In the evening, Arjun stands in the open facing South. On which side of Arjun will the shadow fall?",
+  "options": [
+   "to the right",
+   "to the left",
+   "in front",
+   "behind"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "The sun is in the West, so the shadow points East. Facing South, that is to the left."
+ },
+ {
+  "question": "In a code, 'P' means north, 'Q' means west, 'R' means east, 'S' means south. Nikhil walks 4 m in direction 'S' and then 8 m in direction 'Q'. In which direction is Nikhil from the starting point?",
+  "options": [
+   "South-East",
+   "East",
+   "North",
+   "South-West"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "'S' is South and 'Q' is West, giving net displacement (-8, -4) m, which points South-West."
+ },
+ {
+  "question": "Ananya walks 15 km east, then 40 km north, then 6 km west. How far is Ananya from the starting point?",
+  "options": [
+   "37 km",
+   "41 km",
+   "51 km",
+   "43 km"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "The net displacement is (9, 40) km, so the distance is sqrt(9^2 + 40^2) = 41 km."
+ },
+ {
+  "question": "In a code, '@' means south, '#' means north, '$' means west, '%' means east. Sanjay walks 8 m in direction '%', then 3 m in direction '$', then 10 m in direction '%'. In which direction is Sanjay from the starting point?",
+  "options": [
+   "East",
+   "North",
+   "West",
+   "South-West"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Decoding ('%' = East, '$' = West, '%' = East) gives net displacement (15, 0) m, which points East."
+ },
+ {
+  "question": "Nikhil starts facing South-East and walks 8 units, turns left by 90 degrees, walks 5 units, turns right by 90 degrees, walks 5 units, turns left by 45 degrees, walks 7 units. Where is Nikhil relative to the start, and which way is Nikhil facing?",
+  "options": [
+   "North-West of the start, facing East",
+   "South-East of the start, facing East",
+   "West of the start, facing East",
+   "South-East of the start, facing North"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Counting each diagonal step as one unit east/west and one unit north/south, the net displacement is (25, -8) units, which is South-East of the start; the final heading is East."
+ },
+ {
+  "question": "Priya walks 33 m west, then 10 m north, then 9 m east. How far is Priya from the starting point?",
+  "options": [
+   "34 m",
+   "28 m",
+   "26 m",
+   "23 m"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "The net displacement is (-24, 10) m, so the distance is sqrt(24^2 + 10^2) = 26 m."
+ },
+ {
+  "question": "The bus stop is 5 m north of the bookshop. The bookshop is 2 m east of the garden. In which direction is the bus stop from the garden?",
+  "options": [
+   "East",
+   "North-East",
+   "North-West",
+   "West"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Placing the garden at (0, 0), the bus stop is at (2, 5) m, which is North-East of the garden."
+ },
+ {
+  "question": "Rekha starts facing North and walks 13 m, turns left, walks 10 m, turns right, walks 10 m. In which direction is Rekha from the starting point?",
+  "options": [
+   "South-West",
+   "East",
+   "North",
+   "North-West"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Tracking east as +x and north as +y gives net displacement (-10, 23) m, which points North-West."
+ },
+ {
+  "question": "Kavita walks 10 m east, then 8 m north, then 4 m west. How far is Kavita from the starting point?",
+  "options": [
+   "12 m",
+   "20 m",
+   "16 m",
+   "10 m"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "The net displacement is (6, 8) m, so the distance is sqrt(6^2 + 8^2) = 10 m."
+ },
+ {
+  "question": "Sanjay walks 35 km east, then 18 km north, then 11 km west. How far is Sanjay from the starting point?",
+  "options": [
+   "32 km",
+   "28 km",
+   "36 km",
+   "30 km"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "The net displacement is (24, 18) km, so the distance is sqrt(24^2 + 18^2) = 30 km."
+ },
+ {
+  "question": "In the evening, Meera faces East, then turns left by 90 degrees and then turns left by 90 degrees. On which side of Meera will the shadow fall now?",
+  "options": [
+   "behind",
+   "to the right",
+   "to the left",
+   "in front"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "After the turns Meera faces West. The sun is in the West, so the shadow points East, which is behind of someone facing West."
+ },
+ {
+  "question": "Vikram is 9 m north of Pooja. Arjun is 2 m west of Vikram. Rekha is 15 m west of Arjun. In which direction is Rekha from Pooja?",
+  "options": [
+   "South-East",
+   "South-West",
+   "North-West",
+   "West"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Placing Pooja at (0, 0), Rekha is at (-17, 9) m, which is North-West."
+ },
+ {
+  "question": "Aarav starts facing North and walks 5 m, turns left, walks 8 m, turns right, walks 3 m, turns left, walks 14 m. In which direction is Aarav from the starting point?",
+  "options": [
+   "South",
+   "North-East",
+   "South-West",
+   "North-West"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Tracking east as +x and north as +y gives net displacement (-22, 8) m, which points North-West."
+ },
+ {
+  "question": "Manoj is facing South. Manoj turns right by 90 degrees. Which direction is Manoj facing now?",
+  "options": [
+   "North-West",
+   "South-West",
+   "South",
+   "West"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "A right turn of 90 degrees from South points West."
+ },
+ {
+  "question": "In a code, 'P' means east, 'Q' means north, 'R' means south, 'S' means west. Meera walks 4 m in direction 'Q', then 13 m in direction 'R', then 15 m in direction 'P'. In which direction is Meera from the starting point?",
+  "options": [
+   "South",
+   "North-East",
+   "West",
+   "South-East"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Decoding ('Q' = North, 'R' = South, 'P' = East) gives net displacement (15, -9) m, which points South-East."
+ },
+ {
+  "question": "The playground is 10 m north of the school. The museum is 7 m west of the playground. The park is 7 m east of the museum. The bookshop is 14 m west of the park. In which direction is the bookshop from the school?",
+  "options": [
+   "North",
+   "West",
+   "North-West",
+   "North-East"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Placing the school at (0, 0), the bookshop is at (-14, 10) m, which is North-West."
+ },
+ {
+  "question": "Amit walks 35 m east, then 24 m north, then 11 m west, then 14 m south. How far is Amit from the starting point?",
+  "options": [
+   "24 m",
+   "26 m",
+   "36 m",
+   "32 m"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Cancelling opposite legs leaves net displacement (24, 10) m, so the distance is sqrt(24^2 + 10^2) = 26 m."
+ },
+ {
+  "question": "In the evening, Deepak stands in the open facing West. On which side of Deepak will the shadow fall?",
+  "options": [
+   "to the left",
+   "in front",
+   "to the right",
+   "behind"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "The sun is in the West, so the shadow points East. Facing West, that is behind."
+ },
+ {
+  "question": "In a code, '^' means south, '~' means north, '=' means east, '?' means west. Sanjay walks 14 m in direction '?', then 5 m in direction '~', then 2 m in direction '='. What is Sanjay's distance and direction from the starting point?",
+  "options": [
+   "13 m, North",
+   "13 m, North-West",
+   "16 m, North-West",
+   "13 m, South-East"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Decoding ('?' = West, '~' = North, '=' = East) gives net displacement (-12, 5) m, whose length is 13 m and which points North-West."
+ },
+ {
+  "question": "The clinic is 4 m north of the bookshop. The bookshop is 3 m west of the market. In which direction is the clinic from the market?",
+  "options": [
+   "North",
+   "West",
+   "North-West",
+   "South-West"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Placing the market at (0, 0), the clinic is at (-3, 4) m, which is North-West of the market."
+ },
+ {
+  "question": "Priya faces South and turns right by 180 degrees, then left by 135 degrees, then left by 90 degrees. Which direction does Priya face now?",
+  "options": [
+   "East",
+   "North-West",
+   "South-West",
+   "South-East"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Applying the turns in order from South leaves Priya facing South-East."
+ },
+ {
+  "question": "Kavita faces South-East and turns left by 135 degrees, then right by 45 degrees. Which direction does Kavita face now?",
+  "options": [
+   "North",
+   "North-East",
+   "North-West",
+   "South-East"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Applying the turns in order from South-East leaves Kavita facing North-East."
+ },
+ {
+  "question": "Kiran walks 12 km south, then turns and walks 5 km west. How far is Kiran from the starting point?",
+  "options": [
+   "8 km",
+   "19 km",
+   "13 km",
+   "23 km"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "The two legs are perpendicular, so by Pythagoras the distance is sqrt(12^2 + 5^2) = sqrt(169) = 13 km."
+ },
+ {
+  "question": "Sanjay walks 8 km south, then turns and walks 6 km east. How far is Sanjay from the starting point?",
+  "options": [
+   "10 km",
+   "13 km",
+   "15 km",
+   "18 km"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "The two legs are perpendicular, so by Pythagoras the distance is sqrt(8^2 + 6^2) = sqrt(100) = 10 km."
+ },
+ {
+  "question": "Kavita starts facing South and walks 6 m, turns left, walks 17 m, turns left, walks 9 m. In which direction is Kavita from the starting point?",
+  "options": [
+   "North-West",
+   "East",
+   "South-West",
+   "North-East"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Tracking east as +x and north as +y gives net displacement (17, 3) m, which points North-East."
+ },
+ {
+  "question": "In a code, '*' means east, '+' means north, '&' means west, '!' means south. Rohan walks 6 m in direction '&' and then 5 m in direction '*'. In which direction is Rohan from the starting point?",
+  "options": [
+   "South-East",
+   "North-West",
+   "West",
+   "East"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "'&' is West and '*' is East, giving net displacement (-1, 0) m, which points West."
+ },
+ {
+  "question": "Pooja faces South-East and turns right by 180 degrees, then right by 90 degrees. Which direction does Pooja face now?",
+  "options": [
+   "North-East",
+   "East",
+   "South",
+   "North"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Applying the turns in order from South-East leaves Pooja facing North-East."
+ },
+ {
+  "question": "Arjun walks 48 m east, then turns and walks 14 m north. How far is Arjun from the starting point?",
+  "options": [
+   "45 m",
+   "60 m",
+   "48 m",
+   "50 m"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "The two legs are perpendicular, so by Pythagoras the distance is sqrt(48^2 + 14^2) = sqrt(2500) = 50 m."
+ },
+ {
+  "question": "Manoj walks 9 m south, then 27 m north, then 12 m west, then 36 m east. What is Manoj's distance and direction from the starting point?",
+  "options": [
+   "30 m, North-East",
+   "30 m, South-West",
+   "32 m, North-East",
+   "30 m, North-West"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "The net displacement is (24, 18) m. Its length is sqrt(24^2 + 18^2) = 30 m and it points North-East."
+ },
+ {
+  "question": "Aarav walks 16 km north, then 28 km east, then 4 km west, then 6 km south. What is Aarav's distance and direction from the starting point?",
+  "options": [
+   "26 km, West",
+   "30 km, North-East",
+   "26 km, North-East",
+   "26 km, South-West"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "The net displacement is (24, 10) km. Its length is sqrt(24^2 + 10^2) = 26 km and it points North-East."
+ },
+ {
+  "question": "Divya starts facing South, walks 12 m, turns right and walks 8 m. In which direction is Divya from the starting point?",
+  "options": [
+   "West",
+   "South-East",
+   "North-West",
+   "South-West"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Taking east as +x and north as +y, the net displacement is (-8, -12) m, which points South-West."
+ },
+ {
+  "question": "Amit starts facing West, walks 12 m, turns right and walks 19 m. In which direction is Amit from the starting point?",
+  "options": [
+   "North-West",
+   "East",
+   "North",
+   "North-East"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Taking east as +x and north as +y, the net displacement is (-12, 19) m, which points North-West."
+ },
+ {
+  "question": "Aarav walks 32 m east, then 30 m north, then 14 m west, then 6 m south. How far is Aarav from the starting point?",
+  "options": [
+   "30 m",
+   "32 m",
+   "34 m",
+   "38 m"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Cancelling opposite legs leaves net displacement (18, 24) m, so the distance is sqrt(18^2 + 24^2) = 30 m."
+ },
+ {
+  "question": "Ishita is facing East. Ishita turns right by 180 degrees. Which direction is Ishita facing now?",
+  "options": [
+   "South-West",
+   "South",
+   "North-West",
+   "West"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "A right turn of 180 degrees from East points West."
+ },
+ {
+  "question": "Pooja walks 9 m south, then turns and walks 40 m east. How far is Pooja from the starting point?",
+  "options": [
+   "47 m",
+   "43 m",
+   "41 m",
+   "44 m"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "The two legs are perpendicular, so by Pythagoras the distance is sqrt(9^2 + 40^2) = sqrt(1681) = 41 m."
+ },
+ {
+  "question": "In a code, '^' means north, '~' means south, '=' means east, '?' means west. Ishita walks 15 m in direction '=', then 5 m in direction '~', then 3 m in direction '?'. What is Ishita's distance and direction from the starting point?",
+  "options": [
+   "13 m, West",
+   "13 m, South-East",
+   "13 m, South-West",
+   "18 m, South-East"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Decoding ('=' = East, '~' = South, '?' = West) gives net displacement (12, -5) m, whose length is 13 m and which points South-East."
+ },
+ {
+  "question": "Rekha is 12 m east of Divya. Arjun is 4 m west of Rekha. Shreya is 16 m east of Arjun. Pooja is 2 m west of Shreya. In which direction is Pooja from Divya?",
+  "options": [
+   "North",
+   "South-West",
+   "East",
+   "North-West"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Placing Divya at (0, 0), Pooja is at (22, 0) m, which is East."
+ },
+ {
+  "question": "Meera stands in the open near the market in the evening at 5 p.m.. In which direction will Meera's shadow fall?",
+  "options": [
+   "West",
+   "South-West",
+   "North-West",
+   "East"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "At that time the sun is in the West, so the shadow falls in the opposite direction, East."
+ },
+ {
+  "question": "Ananya faces North and turns left by 90 degrees, then right by 180 degrees, then right by 45 degrees, then left by 45 degrees, then left by 135 degrees. Which direction does Ananya face at the end?",
+  "options": [
+   "North-East",
+   "North-West",
+   "South",
+   "South-West"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "The net turn is -45 degrees (right positive), equivalent to 315 degrees clockwise from North, which is North-West."
+ },
+ {
+  "question": "The library is 11 m north of the garden. The bus stop is 13 m south of the library. The museum is 9 m west of the bus stop. The clinic is 10 m south of the museum. In which direction is the clinic from the garden?",
+  "options": [
+   "South-West",
+   "North-West",
+   "South-East",
+   "South"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Placing the garden at (0, 0), the clinic is at (-9, -12) m, which is South-West."
+ },
+ {
+  "question": "Manoj is 2 m north of Geeta. Kavita is 5 m east of Manoj. Kabir is 6 m south of Kavita. In which direction is Kabir from Geeta?",
+  "options": [
+   "South-East",
+   "North",
+   "South",
+   "East"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Placing Geeta at (0, 0), Kabir is at (5, -4) m, which is South-East."
+ },
+ {
+  "question": "In the morning, Vikram faces South, then turns left by 90 degrees and then turns left by 270 degrees. On which side of Vikram will the shadow fall now?",
+  "options": [
+   "to the right",
+   "in front",
+   "behind",
+   "to the left"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "After the turns Vikram faces South. The sun is in the East, so the shadow points West, which is to the right of someone facing South."
+ },
+ {
+  "question": "In the evening, Rohan faces East, then turns left by 180 degrees and then turns left by 90 degrees. On which side of Rohan will the shadow fall now?",
+  "options": [
+   "to the left",
+   "behind",
+   "to the right",
+   "in front"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "After the turns Rohan faces South. The sun is in the West, so the shadow points East, which is to the left of someone facing South."
+ },
+ {
+  "question": "Kabir is 16 m east of Divya. Rohan is 8 m east of Kabir. Vikram is 10 m south of Rohan. In which direction is Vikram from Divya?",
+  "options": [
+   "North",
+   "East",
+   "South-East",
+   "South"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Placing Divya at (0, 0), Vikram is at (24, -10) m, which is South-East."
+ },
+ {
+  "question": "The museum is 5 m south of the bank. The post office is 14 m west of the museum. The library is 15 m north of the post office. In which direction is the library from the bank?",
+  "options": [
+   "North-East",
+   "North-West",
+   "East",
+   "West"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Placing the bank at (0, 0), the library is at (-14, 10) m, which is North-West."
+ },
+ {
+  "question": "In a code, '@' means east, '#' means west, '$' means south, '%' means north. Rekha walks 12 m in direction '$', then 9 m in direction '#', then 14 m in direction '%'. In which direction is Rekha from the starting point?",
+  "options": [
+   "South",
+   "East",
+   "North-West",
+   "South-West"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Decoding ('$' = South, '#' = West, '%' = North) gives net displacement (-9, 2) m, which points North-West."
+ },
+ {
+  "question": "Rohan walks 8 km north, then 20 km south, then 5 km east, then 10 km west. What is Rohan's distance and direction from the starting point?",
+  "options": [
+   "13 km, North-West",
+   "18 km, South-West",
+   "13 km, South-West",
+   "13 km, North"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "The net displacement is (-5, -12) km. Its length is sqrt(5^2 + 12^2) = 13 km and it points South-West."
+ },
+ {
+  "question": "Shreya faces South and turns left by 180 degrees, then left by 45 degrees, then right by 45 degrees. Which direction does Shreya face now?",
+  "options": [
+   "North-West",
+   "North",
+   "West",
+   "East"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Applying the turns in order from South leaves Shreya facing North."
+ },
+ {
+  "question": "Sanjay walks 30 m north, then turns and walks 16 m east. How far is Sanjay from the starting point?",
+  "options": [
+   "32 m",
+   "39 m",
+   "34 m",
+   "38 m"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "The two legs are perpendicular, so by Pythagoras the distance is sqrt(30^2 + 16^2) = sqrt(1156) = 34 m."
+ },
+ {
+  "question": "The clinic is 3 m south of the school. The garden is 12 m south of the clinic. The post office is 6 m east of the garden. The library is 2 m east of the post office. In which direction is the library from the school?",
+  "options": [
+   "South",
+   "North",
+   "South-East",
+   "South-West"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Placing the school at (0, 0), the library is at (8, -15) m, which is South-East."
+ },
+ {
+  "question": "Kavita is facing South-West. Kavita turns right by 90 degrees. Which direction is Kavita facing now?",
+  "options": [
+   "South-East",
+   "North-East",
+   "East",
+   "North-West"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "A right turn of 90 degrees from South-West points North-West."
+ },
+ {
+  "question": "Shreya faces South-East and turns left by 180 degrees, then left by 45 degrees, then right by 180 degrees, then right by 180 degrees. Which direction does Shreya face at the end?",
+  "options": [
+   "West",
+   "South",
+   "North",
+   "East"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "The net turn is 135 degrees (right positive), equivalent to 135 degrees clockwise from South-East, which is West."
+ },
+ {
+  "question": "The market is 12 m west of the bank. The bank is 5 m east of the museum. In which direction is the market from the museum?",
+  "options": [
+   "South-West",
+   "West",
+   "South-East",
+   "North-East"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Placing the museum at (0, 0), the market is at (-7, 0) m, which is West of the museum."
+ },
+ {
+  "question": "Ishita starts facing South and walks 10 m, turns left, walks 14 m, turns right, walks 11 m, turns left, walks 10 m. In which direction is Ishita from the starting point?",
+  "options": [
+   "South-East",
+   "South-West",
+   "North-East",
+   "West"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Tracking east as +x and north as +y gives net displacement (24, -21) m, which points South-East."
+ },
+ {
+  "question": "Varun stands in the open near the bus stop in the morning at 7 a.m.. In which direction will Varun's shadow fall?",
+  "options": [
+   "North-East",
+   "West",
+   "South-West",
+   "South-East"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "At that time the sun is in the East, so the shadow falls in the opposite direction, West."
+ },
+ {
+  "question": "Pooja stands in the open near the temple in the morning at 7 a.m.. In which direction will Pooja's shadow fall?",
+  "options": [
+   "South-West",
+   "West",
+   "South",
+   "South-East"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "At that time the sun is in the East, so the shadow falls in the opposite direction, West."
+ },
+ {
+  "question": "In a code, '*' means west, '+' means north, '&' means east, '!' means south. Arjun walks 5 m in direction '*', then 15 m in direction '+', then 3 m in direction '*'. In which direction is Arjun from the starting point?",
+  "options": [
+   "South-West",
+   "North-West",
+   "West",
+   "North-East"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Decoding ('*' = West, '+' = North, '*' = West) gives net displacement (-8, 15) m, which points North-West."
+ },
+ {
+  "question": "In the evening, Aarav stands in the open facing East. On which side of Aarav will the shadow fall?",
+  "options": [
+   "to the left",
+   "behind",
+   "to the right",
+   "in front"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "The sun is in the West, so the shadow points East. Facing East, that is in front."
+ },
+ {
+  "question": "Priya starts facing North, walks 5 m, turns right and walks 16 m. In which direction is Priya from the starting point?",
+  "options": [
+   "North-East",
+   "North",
+   "South-West",
+   "West"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Taking east as +x and north as +y, the net displacement is (16, 5) m, which points North-East."
+ },
+ {
+  "question": "Geeta is 8 m north of Sneha. Nikhil is 3 m south of Geeta. Varun is 4 m south of Nikhil. In which direction is Varun from Sneha?",
+  "options": [
+   "South-West",
+   "South-East",
+   "West",
+   "North"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Placing Sneha at (0, 0), Varun is at (0, 1) m, which is North."
+ },
+ {
+  "question": "In the evening, Ishita stands in the open facing North. On which side of Ishita will the shadow fall?",
+  "options": [
+   "to the right",
+   "behind",
+   "to the left",
+   "in front"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "The sun is in the West, so the shadow points East. Facing North, that is to the right."
+ },
+ {
+  "question": "Vikram faces South and turns left by 180 degrees, then left by 135 degrees. Which direction does Vikram face now?",
+  "options": [
+   "East",
+   "South-West",
+   "North-East",
+   "South-East"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Applying the turns in order from South leaves Vikram facing South-West."
+ },
+ {
+  "question": "Kiran stands in the open near the post office in the evening at 6 p.m.. In which direction will Kiran's shadow fall?",
+  "options": [
+   "North",
+   "West",
+   "East",
+   "North-East"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "At that time the sun is in the West, so the shadow falls in the opposite direction, East."
+ },
+ {
+  "question": "Ananya walks 12 km south, then 12 km east, then 15 km west, then 8 km north. What is Ananya's distance and direction from the starting point?",
+  "options": [
+   "10 km, South-West",
+   "5 km, East",
+   "5 km, South-West",
+   "5 km, South-East"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "The net displacement is (-3, -4) km. Its length is sqrt(3^2 + 4^2) = 5 km and it points South-West."
+ },
+ {
+  "question": "Kabir walks 30 km west, then 10 km north, then 6 km east. How far is Kabir from the starting point?",
+  "options": [
+   "23 km",
+   "29 km",
+   "36 km",
+   "26 km"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "The net displacement is (-24, 10) km, so the distance is sqrt(24^2 + 10^2) = 26 km."
+ },
+ {
+  "question": "In a code, '*' means south, '+' means west, '&' means east, '!' means north. Kabir walks 18 m in direction '+' and then 10 m in direction '*'. In which direction is Kabir from the starting point?",
+  "options": [
+   "East",
+   "West",
+   "South-West",
+   "North-West"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "'+' is West and '*' is South, giving net displacement (-18, -10) m, which points South-West."
+ },
+ {
+  "question": "Varun walks 15 m east, then 18 m north, then 10 m west, then 6 m south. How far is Varun from the starting point?",
+  "options": [
+   "9 m",
+   "10 m",
+   "19 m",
+   "13 m"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Cancelling opposite legs leaves net displacement (5, 12) m, so the distance is sqrt(5^2 + 12^2) = 13 m."
+ },
+ {
+  "question": "The bus stop is 12 m north of the bank. The bookshop is 7 m north of the bus stop. The clinic is 6 m south of the bookshop. In which direction is the clinic from the bank?",
+  "options": [
+   "North",
+   "North-East",
+   "North-West",
+   "South-East"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Placing the bank at (0, 0), the clinic is at (0, 13) m, which is North."
+ },
+ {
+  "question": "In the evening, Arjun faces South, then turns left by 270 degrees and then turns left by 90 degrees. On which side of Arjun will the shadow fall now?",
+  "options": [
+   "behind",
+   "to the left",
+   "to the right",
+   "in front"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "After the turns Arjun faces South. The sun is in the West, so the shadow points East, which is to the left of someone facing South."
+ },
+ {
+  "question": "The library is 7 m north of the bus stop. The bus stop is 5 m west of the clinic. In which direction is the library from the clinic?",
+  "options": [
+   "North-West",
+   "South",
+   "North-East",
+   "South-West"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Placing the clinic at (0, 0), the library is at (-5, 7) m, which is North-West of the clinic."
+ },
+ {
+  "question": "In a code, 'P' means south, 'Q' means east, 'R' means west, 'S' means north. Rohan walks 10 m in direction 'Q', then 6 m in direction 'R', then 4 m in direction 'P'. In which direction is Rohan from the starting point?",
+  "options": [
+   "West",
+   "East",
+   "South-East",
+   "South-West"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Decoding ('Q' = East, 'R' = West, 'P' = South) gives net displacement (4, -4) m, which points South-East."
+ },
+ {
+  "question": "Deepak starts facing West, walks 15 m, turns right and walks 15 m. In which direction is Deepak from the starting point?",
+  "options": [
+   "West",
+   "South-West",
+   "North-West",
+   "South-East"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Taking east as +x and north as +y, the net displacement is (-15, 15) m, which points North-West."
+ },
+ {
+  "question": "Ananya walks 20 m west, then 18 m south, then 11 m east, then 6 m north. How far is Ananya from the starting point?",
+  "options": [
+   "25 m",
+   "19 m",
+   "12 m",
+   "15 m"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Cancelling opposite legs leaves net displacement (-9, -12) m, so the distance is sqrt(9^2 + 12^2) = 15 m."
+ },
+ {
+  "question": "Ananya is 6 m south of Kavita. Kabir is 13 m east of Ananya. Sanjay is 5 m west of Kabir. Nikhil is 11 m west of Sanjay. In which direction is Nikhil from Kavita?",
+  "options": [
+   "South-West",
+   "South",
+   "North",
+   "North-West"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Placing Kavita at (0, 0), Nikhil is at (-3, -6) m, which is South-West."
+ },
+ {
+  "question": "Ishita faces South-West and turns left by 225 degrees, then right by 225 degrees, then left by 180 degrees, then right by 135 degrees, then right by 180 degrees. Which direction does Ishita face at the end?",
+  "options": [
+   "South-West",
+   "North",
+   "North-East",
+   "North-West"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "The net turn is 135 degrees (right positive), equivalent to 135 degrees clockwise from South-West, which is North."
+ },
+ {
+  "question": "The school is 10 m south of the post office. The clinic is 13 m west of the school. The park is 7 m east of the clinic. In which direction is the park from the post office?",
+  "options": [
+   "South",
+   "North",
+   "West",
+   "South-West"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Placing the post office at (0, 0), the park is at (-6, -10) m, which is South-West."
+ },
+ {
+  "question": "Neha starts facing North-West and walks 10 units, turns right by 45 degrees, walks 10 units, turns right by 135 degrees, walks 10 units. Where is Neha relative to the start, and which way is Neha facing?",
+  "options": [
+   "North-East of the start, facing South-East",
+   "North of the start, facing South-East",
+   "North of the start, facing West",
+   "South of the start, facing South-East"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Counting each diagonal step as one unit east/west and one unit north/south, the net displacement is (0, 10) units, which is North of the start; the final heading is South-East."
+ },
+ {
+  "question": "Rahul is 14 m north of Divya. Vikram is 4 m north of Rahul. Kiran is 15 m east of Vikram. In which direction is Kiran from Divya?",
+  "options": [
+   "North-East",
+   "North-West",
+   "East",
+   "North"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Placing Divya at (0, 0), Kiran is at (15, 18) m, which is North-East."
+ },
+ {
+  "question": "In a code, '*' means west, '+' means north, '&' means east, '!' means south. Nikhil walks 28 m in direction '&', then 10 m in direction '!', then 4 m in direction '*'. What is Nikhil's distance and direction from the starting point?",
+  "options": [
+   "32 m, South-East",
+   "26 m, West",
+   "26 m, South-East",
+   "26 m, South"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "Decoding ('&' = East, '!' = South, '*' = West) gives net displacement (24, -10) m, whose length is 26 m and which points South-East."
+ },
+ {
+  "question": "Vikram starts facing West, walks 5 m, turns right and walks 8 m. In which direction is Vikram from the starting point?",
+  "options": [
+   "North-West",
+   "East",
+   "North",
+   "North-East"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Taking east as +x and north as +y, the net displacement is (-5, 8) m, which points North-West."
+ },
+ {
+  "question": "Manoj faces North-East and turns right by 180 degrees, then right by 135 degrees, then right by 45 degrees, then right by 45 degrees, then right by 135 degrees. Which direction does Manoj face at the end?",
+  "options": [
+   "East",
+   "South-West",
+   "North-West",
+   "North"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "The net turn is 540 degrees (right positive), equivalent to 180 degrees clockwise from North-East, which is South-West."
+ },
+ {
+  "question": "In the evening, Kavita stands in the open facing West. On which side of Kavita will the shadow fall?",
+  "options": [
+   "in front",
+   "behind",
+   "to the left",
+   "to the right"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "The sun is in the West, so the shadow points East. Facing West, that is behind."
+ },
+ {
+  "question": "Neha faces North-West and turns right by 90 degrees, then left by 90 degrees. Which direction does Neha face now?",
+  "options": [
+   "North",
+   "North-West",
+   "North-East",
+   "West"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Applying the turns in order from North-West leaves Neha facing North-West."
+ },
+ {
+  "question": "The school is 11 m south of the museum. The museum is 8 m east of the garden. In which direction is the school from the garden?",
+  "options": [
+   "South-East",
+   "East",
+   "South",
+   "North-East"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Placing the garden at (0, 0), the school is at (8, -11) m, which is South-East of the garden."
+ },
+ {
+  "question": "Sneha is 10 m north of Sanjay. Kabir is 12 m south of Sneha. Deepak is 2 m east of Kabir. In which direction is Deepak from Sanjay?",
+  "options": [
+   "South",
+   "South-West",
+   "North",
+   "South-East"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Placing Sanjay at (0, 0), Deepak is at (2, -2) m, which is South-East."
+ },
+ {
+  "question": "Ishita stands in the open near the post office in the evening at 6 p.m.. In which direction will Ishita's shadow fall?",
+  "options": [
+   "North-East",
+   "South-West",
+   "East",
+   "North-West"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "At that time the sun is in the West, so the shadow falls in the opposite direction, East."
+ },
+ {
+  "question": "Divya starts facing South-West and walks 4 units, turns right by 135 degrees, walks 4 units, turns right by 90 degrees, walks 9 units. Where is Divya relative to the start, and which way is Divya facing?",
+  "options": [
+   "North-East of the start, facing East",
+   "East of the start, facing East",
+   "South-East of the start, facing East",
+   "East of the start, facing South-West"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Counting each diagonal step as one unit east/west and one unit north/south, the net displacement is (5, 0) units, which is East of the start; the final heading is East."
+ },
+ {
+  "question": "In the morning, Rohan stands in the open facing South. On which side of Rohan will the shadow fall?",
+  "options": [
+   "to the right",
+   "behind",
+   "in front",
+   "to the left"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "The sun is in the East, so the shadow points West. Facing South, that is to the right."
+ },
+ {
+  "question": "In a code, '@' means east, '#' means west, '$' means south, '%' means north. Vikram walks 18 m in direction '@', then 10 m in direction '@', then 6 m in direction '%'. In which direction is Vikram from the starting point?",
+  "options": [
+   "West",
+   "South",
+   "North-East",
+   "North"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Decoding ('@' = East, '@' = East, '%' = North) gives net displacement (28, 6) m, which points North-East."
+ },
+ {
+  "question": "Ishita is facing North-East. Ishita turns right by 180 degrees. Which direction is Ishita facing now?",
+  "options": [
+   "North-West",
+   "South-West",
+   "South",
+   "North-East"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "A right turn of 180 degrees from North-East points South-West."
+ },
+ {
+  "question": "In a code, '*' means south, '+' means west, '&' means east, '!' means north. Vikram walks 3 m in direction '&' and then 17 m in direction '*'. In which direction is Vikram from the starting point?",
+  "options": [
+   "North-West",
+   "West",
+   "South-East",
+   "South-West"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "'&' is East and '*' is South, giving net displacement (3, -17) m, which points South-East."
+ },
+ {
+  "question": "Nikhil walks 15 km west, then 18 km north, then 9 km east, then 10 km south. How far is Nikhil from the starting point?",
+  "options": [
+   "10 km",
+   "13 km",
+   "15 km",
+   "18 km"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Cancelling opposite legs leaves net displacement (-6, 8) km, so the distance is sqrt(6^2 + 8^2) = 10 km."
+ }
+],
+ "classification": [
+ {
+  "question": "Choose the term that is different from the rest: 12, 20, 18, 30.",
+  "options": [
+   "12",
+   "20",
+   "18",
+   "30"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "12, 18 and 30 are multiples of 3, while 20 is not divisible by 3."
+ },
+ {
+  "question": "Select the odd one out from the following: 24, 54, 12, 48.",
+  "options": [
+   "24",
+   "54",
+   "12",
+   "48"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "12, 24 and 48 are divisible by 3 but not by 9, while 54 is divisible by 9 as well."
+ },
+ {
+  "question": "Select the odd one out from the following: 512, 64, 256, 216.",
+  "options": [
+   "512",
+   "64",
+   "256",
+   "216"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "64 = 4^3, 216 = 6^3 and 512 = 8^3 are perfect cubes, while 256 is not a perfect cube."
+ },
+ {
+  "question": "Find the odd one out: 46, 24, 35, 15.",
+  "options": [
+   "46",
+   "24",
+   "35",
+   "15"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "15 = 4^2 - 1, 24 = 5^2 - 1 and 35 = 6^2 - 1 are each one less than a perfect square, while 46 is not."
+ },
+ {
+  "question": "Select the odd one out from the following: 27, 33, 28, 21.",
+  "options": [
+   "27",
+   "33",
+   "28",
+   "21"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "21, 27 and 33 are odd numbers, while 28 is even."
+ },
+ {
+  "question": "Choose the term that is different from the rest: 29, 27, 18, 36.",
+  "options": [
+   "29",
+   "27",
+   "18",
+   "36"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "The digits of 18, 27 and 36 each add up to 9, while the digits of 29 add up to 11."
+ },
+ {
+  "question": "Which one does not belong with the others: Moon, Jupiter, Mars, Earth?",
+  "options": [
+   "Moon",
+   "Jupiter",
+   "Mars",
+   "Earth"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Earth, Mars and Jupiter are planets, while the Moon is a satellite."
+ },
+ {
+  "question": "Which one does not belong with the others: F, D, B, E?",
+  "options": [
+   "F",
+   "D",
+   "B",
+   "E"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "B, D and F are consonants, while E is a vowel."
+ },
+ {
+  "question": "Choose the term that is different from the rest: Q, N, D, T.",
+  "options": [
+   "Q",
+   "N",
+   "D",
+   "T"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "N, Q and T lie in the second half of the alphabet (N-Z), while D lies in the first half."
+ },
+ {
+  "question": "Select the odd one out from the following: FJL, HNP, KLP, BDF.",
+  "options": [
+   "FJL",
+   "HNP",
+   "KLP",
+   "BDF"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "The alphabet positions in BDF, FJL and HNP add up to 12, 28 and 38 (even), while those in KLP add up to 39 (odd)."
+ },
+ {
+  "question": "Select the odd one out from the following: Chemistry, Physics, History, Biology.",
+  "options": [
+   "Chemistry",
+   "Physics",
+   "History",
+   "Biology"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Physics, Chemistry and Biology are science subjects, while History is a social science."
+ },
+ {
+  "question": "Which one does not belong with the others: OAK, SEA, CAT, TEA?",
+  "options": [
+   "OAK",
+   "SEA",
+   "CAT",
+   "TEA"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "SEA, TEA and OAK each contain two vowels, while CAT contains only one vowel."
+ },
+ {
+  "question": "Choose the term that is different from the rest: BDH, DHO, ABD, CFL.",
+  "options": [
+   "BDH",
+   "DHO",
+   "ABD",
+   "CFL"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "In ABD, BDH and CFL each alphabet position is double the previous one (1-2-4, 2-4-8, 3-6-12), while in DHO the positions are 4, 8 and 15."
+ },
+ {
+  "question": "Which one does not belong with the others: 28, 9, 50, 65?",
+  "options": [
+   "28",
+   "9",
+   "50",
+   "65"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "9 = 2^3 + 1, 28 = 3^3 + 1 and 65 = 4^3 + 1 are each one more than a perfect cube, while 50 is not."
+ },
+ {
+  "question": "Select the odd one out from the following: 289, 121, 225, 169.",
+  "options": [
+   "289",
+   "121",
+   "225",
+   "169"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "121 = 11^2, 169 = 13^2 and 289 = 17^2 are squares of prime numbers, while 225 = 15^2 is the square of a composite number."
+ },
+ {
+  "question": "Which one does not belong with the others: F, C, J, Z?",
+  "options": [
+   "F",
+   "C",
+   "J",
+   "Z"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "C, F and J lie in the first half of the alphabet (A-M), while Z lies in the second half."
+ },
+ {
+  "question": "Choose the term that is different from the rest: BEJ, ADI, DHL, CFK.",
+  "options": [
+   "BEJ",
+   "ADI",
+   "DHL",
+   "CFK"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "In ADI, BEJ and CFK the alphabet positions step by +3 and then +5, while in DHL they step by +4 and +4."
+ },
+ {
+  "question": "Choose the term that is different from the rest: 132, 396, 264, 458.",
+  "options": [
+   "132",
+   "396",
+   "264",
+   "458"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "132, 264 and 396 are divisible by 11 (11x12, 11x24, 11x36), while 458 is not divisible by 11."
+ },
+ {
+  "question": "Choose the term that is different from the rest: Rectangle, Square, Circle, Triangle.",
+  "options": [
+   "Rectangle",
+   "Square",
+   "Circle",
+   "Triangle"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Triangle, Square and Rectangle are polygons with straight sides, while a Circle has no straight sides."
+ },
+ {
+  "question": "Find the odd one out: Oxygen, Neon, Argon, Helium.",
+  "options": [
+   "Oxygen",
+   "Neon",
+   "Argon",
+   "Helium"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Helium, Neon and Argon are noble gases, while Oxygen is not a noble gas."
+ },
+ {
+  "question": "Select the odd one out from the following: CGK, DHL, BFJ, EIO.",
+  "options": [
+   "CGK",
+   "DHL",
+   "BFJ",
+   "EIO"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "In BFJ, CGK and DHL each letter steps forward by 4 positions, while in EIO the steps are +4 and +6."
+ },
+ {
+  "question": "Find the odd one out: ORE, CAT, EYE, AHA.",
+  "options": [
+   "ORE",
+   "CAT",
+   "EYE",
+   "AHA"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "EYE, ORE and AHA begin and end with a vowel, while CAT begins and ends with a consonant."
+ },
+ {
+  "question": "Which one does not belong with the others: 35, 57, 27, 13?",
+  "options": [
+   "35",
+   "57",
+   "27",
+   "13"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "The digit sums of 13, 35 and 57 are 4, 8 and 12 (even), while the digit sum of 27 is 9 (odd)."
+ },
+ {
+  "question": "Choose the term that is different from the rest: Teacher, Doctor, Nurse, Surgeon.",
+  "options": [
+   "Teacher",
+   "Doctor",
+   "Nurse",
+   "Surgeon"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Doctor, Nurse and Surgeon work in a hospital, while a Teacher works in a school."
+ },
+ {
+  "question": "Choose the term that is different from the rest: Sydney, London, Paris, Berlin.",
+  "options": [
+   "Sydney",
+   "London",
+   "Paris",
+   "Berlin"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Paris, London and Berlin are European capital cities, while Sydney is in Australia and is not a capital."
+ },
+ {
+  "question": "Which one does not belong with the others: Malaria, Dengue, Influenza, COVID-19?",
+  "options": [
+   "Malaria",
+   "Dengue",
+   "Influenza",
+   "COVID-19"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Dengue, Influenza and COVID-19 are viral diseases, while Malaria is caused by a protozoan parasite."
+ },
+ {
+  "question": "Select the odd one out from the following: Dolphin, Shark, Seal, Whale.",
+  "options": [
+   "Dolphin",
+   "Shark",
+   "Seal",
+   "Whale"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Dolphin, Whale and Seal are aquatic mammals, while Shark is a fish."
+ },
+ {
+  "question": "Select the odd one out from the following: BKP, CGM, BHM, DFN.",
+  "options": [
+   "BKP",
+   "CGM",
+   "BHM",
+   "DFN"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "The alphabet positions in BHM, CGM and BKP add up to 23, 23 and 29 (prime), while those in DFN add up to 24 (composite)."
+ },
+ {
+  "question": "Which one does not belong with the others: Centimetre, Kilogram, Kilometre, Metre?",
+  "options": [
+   "Centimetre",
+   "Kilogram",
+   "Kilometre",
+   "Metre"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Metre, Kilometre and Centimetre measure length, while Kilogram measures mass."
+ },
+ {
+  "question": "Which one does not belong with the others: 39, 29, 37, 31?",
+  "options": [
+   "39",
+   "29",
+   "37",
+   "31"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "29, 31 and 37 are prime numbers, while 39 = 3 x 13 is composite."
+ },
+ {
+  "question": "Which one does not belong with the others: Vitamin E, Vitamin A, Vitamin D, Vitamin C?",
+  "options": [
+   "Vitamin E",
+   "Vitamin A",
+   "Vitamin D",
+   "Vitamin C"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "Vitamins A, D and E are fat-soluble, while Vitamin C is water-soluble."
+ },
+ {
+  "question": "Select the odd one out from the following: 24, 42, 54, 40.",
+  "options": [
+   "24",
+   "42",
+   "54",
+   "40"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "24, 42 and 54 are divisible by 6, while 40 is not divisible by 6."
+ },
+ {
+  "question": "Which one does not belong with the others: 54, 72, 36, 64?",
+  "options": [
+   "54",
+   "72",
+   "36",
+   "64"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "36, 54 and 72 are multiples of 9, while 64 is not divisible by 9."
+ },
+ {
+  "question": "Choose the term that is different from the rest: 17, 21, 13, 11.",
+  "options": [
+   "17",
+   "21",
+   "13",
+   "11"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "11, 13 and 17 are prime numbers, while 21 = 3 x 7 is composite."
+ },
+ {
+  "question": "Choose the term that is different from the rest: NITI Aayog, Union Public Service Commission, Election Commission of India, Comptroller and Auditor General of India.",
+  "options": [
+   "NITI Aayog",
+   "Union Public Service Commission",
+   "Election Commission of India",
+   "Comptroller and Auditor General of India"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "The Election Commission, UPSC and CAG are constitutional bodies, while NITI Aayog is a non-constitutional body."
+ },
+ {
+  "question": "Choose the term that is different from the rest: Hydroelectric energy, Coal, Solar energy, Wind energy.",
+  "options": [
+   "Hydroelectric energy",
+   "Coal",
+   "Solar energy",
+   "Wind energy"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Solar, Wind and Hydroelectric energy are renewable, while Coal is a non-renewable fossil fuel."
+ },
+ {
+  "question": "Which one does not belong with the others: DJM, CKM, BML, EHM?",
+  "options": [
+   "DJM",
+   "CKM",
+   "BML",
+   "EHM"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "The alphabet positions in BML, CKM and DJM each add up to 27, while those in EHM add up to 26."
+ },
+ {
+  "question": "Which one does not belong with the others: 20, 12, 30, 24?",
+  "options": [
+   "20",
+   "12",
+   "30",
+   "24"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "12 = 3x4, 20 = 4x5 and 30 = 5x6 are each the product of two consecutive numbers, while 24 is not."
+ },
+ {
+  "question": "Select the odd one out from the following: J, K, E, O.",
+  "options": [
+   "J",
+   "K",
+   "E",
+   "O"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "E (5), J (10) and O (15) are at alphabet positions that are multiples of 5, while K (11) is not."
+ },
+ {
+  "question": "Find the odd one out: Silver, Copper, Diamond, Gold.",
+  "options": [
+   "Silver",
+   "Copper",
+   "Diamond",
+   "Gold"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Copper, Silver and Gold are metals, while Diamond is a non-metal form of carbon."
+ },
+ {
+  "question": "Find the odd one out: Bhangra, Bharatanatyam, Odissi, Kathak.",
+  "options": [
+   "Bhangra",
+   "Bharatanatyam",
+   "Odissi",
+   "Kathak"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Bharatanatyam, Kathak and Odissi are Indian classical dances, while Bhangra is a folk dance."
+ },
+ {
+  "question": "Select the odd one out from the following: 20, 16, 64, 36.",
+  "options": [
+   "20",
+   "16",
+   "64",
+   "36"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "16 = 4^2, 36 = 6^2 and 64 = 8^2 are perfect squares, while 20 is not a perfect square."
+ },
+ {
+  "question": "Which one does not belong with the others: E, B, A, I?",
+  "options": [
+   "E",
+   "B",
+   "A",
+   "I"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "A, E and I are vowels, while B is a consonant."
+ },
+ {
+  "question": "Find the odd one out: 21, 13, 15, 9.",
+  "options": [
+   "21",
+   "13",
+   "15",
+   "9"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "9, 15 and 21 are composite numbers, while 13 is prime."
+ },
+ {
+  "question": "Select the odd one out from the following: MOQ, ACE, BDF, GIK.",
+  "options": [
+   "MOQ",
+   "ACE",
+   "BDF",
+   "GIK"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "ACE, GIK and MOQ use letters at odd alphabet positions stepping by 2, while BDF uses even positions."
+ },
+ {
+  "question": "Select the odd one out from the following: CFI, BEH, ABE, ADG.",
+  "options": [
+   "CFI",
+   "BEH",
+   "ABE",
+   "ADG"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "In ADG, BEH and CFI each letter steps forward by 3 positions, while in ABE the steps are +1 and +3."
+ },
+ {
+  "question": "Find the odd one out: Himalaya, Ganga, Godavari, Yamuna.",
+  "options": [
+   "Himalaya",
+   "Ganga",
+   "Godavari",
+   "Yamuna"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Ganga, Yamuna and Godavari are rivers, while Himalaya is a mountain range."
+ },
+ {
+  "question": "Find the odd one out: BY, AZ, CX, AB.",
+  "options": [
+   "BY",
+   "AZ",
+   "CX",
+   "AB"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "AZ, BY and CX are reverse-alphabet pairs whose positions add up to 27, while A + B = 3."
+ },
+ {
+  "question": "Select the odd one out from the following: 56, 28, 42, 48.",
+  "options": [
+   "56",
+   "28",
+   "42",
+   "48"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "28, 42 and 56 are multiples of 7, while 48 is not divisible by 7."
+ },
+ {
+  "question": "Choose the term that is different from the rest: 30, 44, 50, 70.",
+  "options": [
+   "30",
+   "44",
+   "50",
+   "70"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "30, 50 and 70 are multiples of 10, while 44 is not divisible by 10."
+ },
+ {
+  "question": "Choose the term that is different from the rest: Italy, Japan, France, Germany.",
+  "options": [
+   "Italy",
+   "Japan",
+   "France",
+   "Germany"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Germany, France and Italy use the euro, while Japan uses the yen."
+ },
+ {
+  "question": "Which one does not belong with the others: SUN, BCT, BAT, PIN?",
+  "options": [
+   "SUN",
+   "BCT",
+   "BAT",
+   "PIN"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "BAT, PIN and SUN have a vowel in the middle between two consonants, while BCT has no vowel."
+ },
+ {
+  "question": "Which one does not belong with the others: 124, 146, 236, 248?",
+  "options": [
+   "124",
+   "146",
+   "236",
+   "248"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "The digit sums of 124, 236 and 146 are 7, 11 and 11 (prime), while the digit sum of 248 is 14 (composite)."
+ },
+ {
+  "question": "Select the odd one out from the following: Scalpel, Chisel, Saw, Hammer.",
+  "options": [
+   "Scalpel",
+   "Chisel",
+   "Saw",
+   "Hammer"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Saw, Hammer and Chisel are carpenter's tools, while a Scalpel is a surgeon's tool."
+ },
+ {
+  "question": "Which one does not belong with the others: 24, 15, 18, 12?",
+  "options": [
+   "24",
+   "15",
+   "18",
+   "12"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "12, 18 and 24 are even numbers, while 15 is odd."
+ },
+ {
+  "question": "Which one does not belong with the others: 123, 369, 259, 246?",
+  "options": [
+   "123",
+   "369",
+   "259",
+   "246"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "In 123, 246 and 369 the digits increase by the same amount each step (an arithmetic progression), while in 259 they increase by 3 and then 4."
+ },
+ {
+  "question": "Select the odd one out from the following: BCE, BCD, GKM, BGK.",
+  "options": [
+   "BCE",
+   "BCD",
+   "GKM",
+   "BGK"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "BCE, GKM and BGK use only letters at prime alphabet positions (2, 3, 5, 7, 11, 13), while BCD includes D at position 4."
+ },
+ {
+  "question": "Which one does not belong with the others: EGH, BCD, ABF, IKL?",
+  "options": [
+   "EGH",
+   "BCD",
+   "ABF",
+   "IKL"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "ABF, EGH and IKL begin with a vowel followed by consonants, while BCD begins with a consonant and has no vowel."
+ },
+ {
+  "question": "Find the odd one out: 27, 64, 8, 125.",
+  "options": [
+   "27",
+   "64",
+   "8",
+   "125"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "8 = 2^3, 27 = 3^3 and 125 = 5^3 are cubes of prime numbers, while 64 = 4^3 is the cube of a composite number."
+ },
+ {
+  "question": "Find the odd one out: Mercury, Nitrogen, Hydrogen, Oxygen.",
+  "options": [
+   "Mercury",
+   "Nitrogen",
+   "Hydrogen",
+   "Oxygen"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "Oxygen, Nitrogen and Hydrogen are gases at room temperature, while Mercury is a liquid metal."
+ },
+ {
+  "question": "Which one does not belong with the others: H, B, D, E?",
+  "options": [
+   "H",
+   "B",
+   "D",
+   "E"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "B (2), D (4) and H (8) are at even alphabet positions, while E (5) is at an odd position."
+ },
+ {
+  "question": "Find the odd one out: Punjab, Kerala, Kathmandu, Gujarat.",
+  "options": [
+   "Punjab",
+   "Kerala",
+   "Kathmandu",
+   "Gujarat"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Kerala, Punjab and Gujarat are Indian states, while Kathmandu is the capital city of Nepal."
+ },
+ {
+  "question": "Select the odd one out from the following: 52, 45, 26, 39.",
+  "options": [
+   "52",
+   "45",
+   "26",
+   "39"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "26, 39 and 52 are multiples of 13, while 45 is not divisible by 13."
+ },
+ {
+  "question": "Find the odd one out: Aluminium, Copper, Wood, Iron.",
+  "options": [
+   "Aluminium",
+   "Copper",
+   "Wood",
+   "Iron"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Iron, Copper and Aluminium are metals, while Wood is not a metal."
+ },
+ {
+  "question": "Select the odd one out from the following: OKG, NJF, PLI, MIE.",
+  "options": [
+   "OKG",
+   "NJF",
+   "PLI",
+   "MIE"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "In MIE, NJF and OKG each letter steps back by 4 alphabet positions, while in PLI the steps back are 4 and then 3."
+ },
+ {
+  "question": "Choose the term that is different from the rest: ADG, ORU, CFI, ILO.",
+  "options": [
+   "ADG",
+   "ORU",
+   "CFI",
+   "ILO"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "CFI, ILO and ORU use only letters at alphabet positions divisible by 3, while ADG uses positions 1, 4 and 7."
+ },
+ {
+  "question": "Select the odd one out from the following: Sulphuric acid, Sodium hydroxide, Hydrochloric acid, Nitric acid.",
+  "options": [
+   "Sulphuric acid",
+   "Sodium hydroxide",
+   "Hydrochloric acid",
+   "Nitric acid"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Hydrochloric, Sulphuric and Nitric are acids, while Sodium hydroxide is a base."
+ },
+ {
+  "question": "Find the odd one out: 25, 49, 63, 81.",
+  "options": [
+   "25",
+   "49",
+   "63",
+   "81"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "25 = 5^2, 49 = 7^2 and 81 = 9^2 are perfect squares, while 63 is not a perfect square."
+ },
+ {
+  "question": "Choose the term that is different from the rest: Truck, Car, Aeroplane, Bus.",
+  "options": [
+   "Truck",
+   "Car",
+   "Aeroplane",
+   "Bus"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "Car, Bus and Truck travel on roads, while an Aeroplane travels by air."
+ },
+ {
+  "question": "Which one does not belong with the others: Himalayas, Alps, Andes, Nile?",
+  "options": [
+   "Himalayas",
+   "Alps",
+   "Andes",
+   "Nile"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Himalayas, Alps and Andes are mountain ranges, while Nile is a river."
+ },
+ {
+  "question": "Which one does not belong with the others: Troposphere, Lithosphere, Stratosphere, Mesosphere?",
+  "options": [
+   "Troposphere",
+   "Lithosphere",
+   "Stratosphere",
+   "Mesosphere"
+  ],
+  "correct": 1,
+  "difficulty": "difficult",
+  "explanation": "Troposphere, Stratosphere and Mesosphere are layers of the atmosphere, while Lithosphere is part of the Earth's crust and upper mantle."
+ },
+ {
+  "question": "Choose the term that is different from the rest: ACG, CEI, DFL, BDH.",
+  "options": [
+   "ACG",
+   "CEI",
+   "DFL",
+   "BDH"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "In ACG, BDH and CEI the alphabet positions step by +2 and then +4, while in DFL they step by +2 and +6."
+ },
+ {
+  "question": "Choose the term that is different from the rest: Potato, Mango, Apple, Banana.",
+  "options": [
+   "Potato",
+   "Mango",
+   "Apple",
+   "Banana"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "Apple, Mango and Banana are fruits, while Potato is a vegetable."
+ },
+ {
+  "question": "Choose the term that is different from the rest: 19, 28, 37, 45.",
+  "options": [
+   "19",
+   "28",
+   "37",
+   "45"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "The digits of 19, 28 and 37 each add up to 10, while the digits of 45 add up to 9."
+ },
+ {
+  "question": "Find the odd one out: C, D, G, K.",
+  "options": [
+   "C",
+   "D",
+   "G",
+   "K"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "C (3), G (7) and K (11) are at odd alphabet positions, while D (4) is at an even position."
+ },
+ {
+  "question": "Find the odd one out: DICE, GONE, BCDE, FATE.",
+  "options": [
+   "DICE",
+   "GONE",
+   "BCDE",
+   "FATE"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "DICE, FATE and GONE alternate consonant-vowel-consonant-vowel, while BCDE does not alternate."
+ },
+ {
+  "question": "Select the odd one out from the following: Sodium, Lithium, Iron, Potassium.",
+  "options": [
+   "Sodium",
+   "Lithium",
+   "Iron",
+   "Potassium"
+  ],
+  "correct": 2,
+  "difficulty": "moderate",
+  "explanation": "Sodium, Potassium and Lithium are alkali metals, while Iron is a transition metal."
+ },
+ {
+  "question": "Find the odd one out: Doctor, Teacher, Engineer, Hammer.",
+  "options": [
+   "Doctor",
+   "Teacher",
+   "Engineer",
+   "Hammer"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Doctor, Teacher and Engineer are professions, while Hammer is a tool."
+ },
+ {
+  "question": "Find the odd one out: 45, 15, 21, 27.",
+  "options": [
+   "45",
+   "15",
+   "21",
+   "27"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "15, 21 and 45 are triangular numbers (5x6/2, 6x7/2, 9x10/2), while 27 is not a triangular number."
+ },
+ {
+  "question": "Find the odd one out: AEI, FGH, BCD, KLM.",
+  "options": [
+   "AEI",
+   "FGH",
+   "BCD",
+   "KLM"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "BCD, FGH and KLM consist only of consonants, while AEI consists only of vowels."
+ },
+ {
+  "question": "Find the odd one out: AEI, EIO, BCD, IOU.",
+  "options": [
+   "AEI",
+   "EIO",
+   "BCD",
+   "IOU"
+  ],
+  "correct": 2,
+  "difficulty": "easy",
+  "explanation": "AEI, EIO and IOU consist only of vowels, while BCD consists only of consonants."
+ },
+ {
+  "question": "Which one does not belong with the others: 42, 50, 30, 20?",
+  "options": [
+   "42",
+   "50",
+   "30",
+   "20"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "20, 30 and 50 are multiples of 5, while 42 is not divisible by 5."
+ },
+ {
+  "question": "Find the odd one out: Sri Lanka, Nepal, Bhutan, Afghanistan.",
+  "options": [
+   "Sri Lanka",
+   "Nepal",
+   "Bhutan",
+   "Afghanistan"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Nepal, Bhutan and Afghanistan are landlocked countries, while Sri Lanka is an island country."
+ },
+ {
+  "question": "Select the odd one out from the following: ABC, AIP, DIP, ADI.",
+  "options": [
+   "ABC",
+   "AIP",
+   "DIP",
+   "ADI"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "ADI, DIP and AIP use only letters at perfect-square positions (1, 4, 9, 16), while ABC uses positions 1, 2 and 3."
+ },
+ {
+  "question": "Choose the term that is different from the rest: 22, 44, 66, 58.",
+  "options": [
+   "22",
+   "44",
+   "66",
+   "58"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "22, 44 and 66 are multiples of 11, while 58 is not divisible by 11."
+ },
+ {
+  "question": "Choose the term that is different from the rest: 154, 462, 308, 392.",
+  "options": [
+   "154",
+   "462",
+   "308",
+   "392"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "154, 308 and 462 are multiples of 77 (77x2, 77x4, 77x6), while 392 is not divisible by 77."
+ },
+ {
+  "question": "Select the odd one out from the following: AZBY, ABYZ, EVFU, CXDW.",
+  "options": [
+   "AZBY",
+   "ABYZ",
+   "EVFU",
+   "CXDW"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "In AZBY, CXDW and EVFU each pair of letters is a reverse-alphabet pair adding up to 27, while AB and YZ do not."
+ },
+ {
+  "question": "Find the odd one out: 18, 28, 44, 20.",
+  "options": [
+   "18",
+   "28",
+   "44",
+   "20"
+  ],
+  "correct": 0,
+  "difficulty": "easy",
+  "explanation": "20, 28 and 44 are divisible by 4, while 18 is not divisible by 4."
+ },
+ {
+  "question": "Select the odd one out from the following: ZYX, CHM, BFK, DJP.",
+  "options": [
+   "ZYX",
+   "CHM",
+   "BFK",
+   "DJP"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "BFK, CHM and DJP are in alphabetical order, while ZYX is in reverse alphabetical order."
+ },
+ {
+  "question": "Find the odd one out: ACE, GIK, BDF, ACF.",
+  "options": [
+   "ACE",
+   "GIK",
+   "BDF",
+   "ACF"
+  ],
+  "correct": 3,
+  "difficulty": "difficult",
+  "explanation": "In ACE, BDF and GIK the middle letter is exactly midway between the other two in the alphabet, while in ACF it is not."
+ },
+ {
+  "question": "Choose the term that is different from the rest: Dog, Horse, Cow, Sparrow.",
+  "options": [
+   "Dog",
+   "Horse",
+   "Cow",
+   "Sparrow"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Dog, Cow and Horse are mammals, while Sparrow is a bird."
+ },
+ {
+  "question": "Find the odd one out: Neuron, Platelets, White blood cells, Red blood cells.",
+  "options": [
+   "Neuron",
+   "Platelets",
+   "White blood cells",
+   "Red blood cells"
+  ],
+  "correct": 0,
+  "difficulty": "difficult",
+  "explanation": "Red blood cells, White blood cells and Platelets are components of blood, while a Neuron is a nerve cell."
+ },
+ {
+  "question": "Which one does not belong with the others: Atlantic Ocean, Sahara, Indian Ocean, Pacific Ocean?",
+  "options": [
+   "Atlantic Ocean",
+   "Sahara",
+   "Indian Ocean",
+   "Pacific Ocean"
+  ],
+  "correct": 1,
+  "difficulty": "moderate",
+  "explanation": "Pacific, Atlantic and Indian are oceans, while Sahara is a desert."
+ },
+ {
+  "question": "Find the odd one out: Tabla, Violin, Flute, Cricket.",
+  "options": [
+   "Tabla",
+   "Violin",
+   "Flute",
+   "Cricket"
+  ],
+  "correct": 3,
+  "difficulty": "easy",
+  "explanation": "Tabla, Flute and Violin are musical instruments, while Cricket is a sport."
+ },
+ {
+  "question": "Choose the term that is different from the rest: 12, 18, 26, 24.",
+  "options": [
+   "12",
+   "18",
+   "26",
+   "24"
+  ],
+  "correct": 2,
+  "difficulty": "difficult",
+  "explanation": "12, 18 and 24 are each divisible by the sum of their digits (12/3, 18/9, 24/6), while 26 is not divisible by 2 + 6 = 8."
+ },
+ {
+  "question": "Find the odd one out: KMN, HJL, BDF, FHJ.",
+  "options": [
+   "KMN",
+   "HJL",
+   "BDF",
+   "FHJ"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "In BDF, FHJ and HJL each letter steps forward by 2 positions, while in KMN the steps are +2 and +1."
+ },
+ {
+  "question": "Choose the term that is different from the rest: 32, 12, 52, 44.",
+  "options": [
+   "32",
+   "12",
+   "52",
+   "44"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "The digit sums of 12, 32 and 52 are 3, 5 and 7 (prime), while the digit sum of 44 is 8 (composite)."
+ },
+ {
+  "question": "Which one does not belong with the others: Mouse, Keyboard, Monitor, Windows?",
+  "options": [
+   "Mouse",
+   "Keyboard",
+   "Monitor",
+   "Windows"
+  ],
+  "correct": 3,
+  "difficulty": "moderate",
+  "explanation": "Monitor, Keyboard and Mouse are computer hardware, while Windows is operating-system software."
+ },
+ {
+  "question": "Choose the term that is different from the rest: EGK, DFI, BDG, CEH.",
+  "options": [
+   "EGK",
+   "DFI",
+   "BDG",
+   "CEH"
+  ],
+  "correct": 0,
+  "difficulty": "moderate",
+  "explanation": "In BDG, CEH and DFI the alphabet positions step by +2 and then +3, while in EGK they step by +2 and +2."
+ },
+ {
+  "question": "Select the odd one out from the following: Jacket, Table, Trousers, Shirt.",
+  "options": [
+   "Jacket",
+   "Table",
+   "Trousers",
+   "Shirt"
+  ],
+  "correct": 1,
+  "difficulty": "easy",
+  "explanation": "Shirt, Trousers and Jacket are garments, while Table is a piece of furniture."
  }
 ]
 };
