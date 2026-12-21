@@ -1,6 +1,7 @@
 /* DP MATH WORLD — SSC English question banks.
  * Batch 1 (2026-12-21): Synonyms, Antonyms — 100 each.
  * Batch 2 (2026-12-21): One Word Substitution, Idioms and Phrases — 100 each.
+ * Batch 3 (2026-12-21): Spelling, Error Spotting — 100 each.
  * Plan: 10 topics x 100 = 1000 (Synonyms, Antonyms, One Word Substitution,
  * Idioms and Phrases, Spelling, Error Spotting, Sentence Improvement,
  * Fill in the Blanks, Active-Passive and Direct-Indirect, Para Jumbles
@@ -4815,6 +4816,2410 @@ const SSC_ENGLISH_TOPICS = {
    "correct": 3,
    "difficulty": "easy",
    "explanation": "Idiom means extremely happy. Example: She was on cloud nine after winning the prize."
+  }
+ ],
+ "spelling": [
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Harassment",
+    "Harasment",
+    "Harrassment",
+    "Harrasment"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Harassment — aggressive pressure or intimidation."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Succcess",
+    "Success",
+    "Succes",
+    "Succsess"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Correct spelling: Success — a favourable outcome or the achievement of an aim."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Millenium",
+    "Milennium",
+    "Millennium",
+    "Millennum"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Millennium — a period of one thousand years."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Speech",
+    "Accent",
+    "Delivery",
+    "Pronounciation"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Pronunciation (not 'Pronounciation') — the way in which a word is spoken."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Occured",
+    "Arrived",
+    "Finished",
+    "Happened"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Correct spelling: Occurred (not 'Occured') — happened or took place."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Consent",
+    "Acquiese",
+    "Agree",
+    "Comply"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Correct spelling: Acquiesce (not 'Acquiese') — to accept something reluctantly without protest."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Portion",
+    "Section",
+    "Peice",
+    "Fragment"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Correct spelling: Piece (not 'Peice') — a part of something."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Chandellier",
+    "Chandilier",
+    "Chandeleir",
+    "Chandelier"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Correct spelling: Chandelier — an ornamental branched light fitting hanging from a ceiling."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Cameraderie",
+    "Fellowship",
+    "Friendship",
+    "Solidarity"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Correct spelling: Camaraderie (not 'Cameraderie') — mutual trust and friendship among companions."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Comparison",
+    "Juxtaposision",
+    "Contrast",
+    "Arrangement"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Correct spelling: Juxtaposition (not 'Juxtaposision') — placing things side by side, especially for contrast."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Listening",
+    "Speaking",
+    "Writting",
+    "Reading"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Correct spelling: Writing (not 'Writting') — the activity of forming words on a surface."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Vacume",
+    "Vacuun",
+    "Vaccum",
+    "Vacuum"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Vacuum — a space entirely empty of matter."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Onomatopoeia",
+    "Onomatopeia",
+    "Onomatopoia",
+    "Onomotopeia"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Correct spelling: Onomatopoeia — a word that imitates the sound it describes."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Unconsionable",
+    "Unconscionable",
+    "Unconscionible",
+    "Unconscionabel"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Correct spelling: Unconscionable — unreasonable or excessive; not guided by conscience."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Vicissitide",
+    "Vicissittude",
+    "Vicissitude",
+    "Vicisitude"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Correct spelling: Vicissitude — a change of circumstances, typically unwelcome."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Overstate",
+    "Amplify",
+    "Embellish",
+    "Exagerate"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Correct spelling: Exaggerate (not 'Exagerate') — to represent something as greater than it really is."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Connoisseur",
+    "Connosseur",
+    "Connoissieur",
+    "Connoiseur"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Correct spelling: Connoisseur — an expert judge in matters of art, food or taste."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Attain",
+    "Acheive",
+    "Accomplish",
+    "Complete"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Correct spelling: Achieve (not 'Acheive') — to succeed in doing or reaching something."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Labirynth",
+    "Labrynth",
+    "Labyrinth",
+    "Labyrynth"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Correct spelling: Labyrinth — a complicated network of paths; a maze."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Reserve",
+    "Refuse",
+    "Retain",
+    "Withold"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Withhold (not 'Withold') — to refuse to give something or hold it back."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Fluorescent",
+    "Fluorecent",
+    "Fluoresant",
+    "Flourescent"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Fluorescent — glowing under ultraviolet light; very bright."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Surely",
+    "Definately",
+    "Certainly",
+    "Clearly"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Correct spelling: Definitely (not 'Definately') — without doubt."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Knowladge",
+    "Knolwedge",
+    "Knowledge",
+    "Knowlege"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Correct spelling: Knowledge — information and understanding gained through learning or experience."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Liaision",
+    "Liason",
+    "Liaisan",
+    "Liaison"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Liaison — communication and cooperation between groups or people."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Discrepancy",
+    "Discrepency",
+    "Discreppancy",
+    "Discrepansy"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Correct spelling: Discrepancy — a difference between things that should match."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Presence",
+    "Existance",
+    "Reality",
+    "Survival"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Correct spelling: Existence (not 'Existance') — the state of being or living."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Occassionly",
+    "Occasionaly",
+    "Occasionally",
+    "Occassionally"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Occasionally — sometimes, but not often."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Cemetry",
+    "Cemetory",
+    "Cemetary",
+    "Cemetery"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Cemetery — a burial ground."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Address",
+    "Addres",
+    "Adddress",
+    "Adress"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Correct spelling: Address — the details of where someone lives or where mail is sent."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Bussiness",
+    "Business",
+    "Buisness",
+    "Busines"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Correct spelling: Business — commercial activity or trade."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Supplant",
+    "Replace",
+    "Supercede",
+    "Precede"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Supersede (not 'Supercede') — to take the place of something."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Inclination",
+    "Propensity",
+    "Habit",
+    "Tendancy"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Tendency (not 'Tendancy') — an inclination to behave in a particular way."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Suprise",
+    "Shock",
+    "Wonder",
+    "Astonishment"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Correct spelling: Surprise (not 'Suprise') — an unexpected event or the feeling it causes."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Accept",
+    "Recieve",
+    "Obtain",
+    "Collect"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Correct spelling: Receive (not 'Recieve') — to get or be given something."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Tommorow",
+    "Tommorrow",
+    "Tomorrow",
+    "Tomorow"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Correct spelling: Tomorrow — the day after today."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Degenerate",
+    "Decline",
+    "Worsen",
+    "Deterioate"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Correct spelling: Deteriorate (not 'Deterioate') — to become progressively worse."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Privilege",
+    "Priviledge",
+    "Privilage",
+    "Privelege"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Privilege — a special right or advantage."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Wisdom",
+    "Inteligence",
+    "Understanding",
+    "Ability"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Intelligence (not 'Inteligence') — the ability to learn and understand."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Profane",
+    "Irreverent",
+    "Sacreligious",
+    "Blasphemous"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Sacrilegious (not 'Sacreligious') — showing disrespect towards something sacred."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Restaraunt",
+    "Restaurent",
+    "Resturant",
+    "Restaurant"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Correct spelling: Restaurant — a place where meals are prepared and served to customers."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Gregareous",
+    "Outgoing",
+    "Companionable",
+    "Sociable"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Correct spelling: Gregarious (not 'Gregareous') — fond of company; sociable."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Welcome",
+    "Accomodate",
+    "Shelter",
+    "Provide"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Correct spelling: Accommodate (not 'Accomodate') — to provide space for someone or fit in with a need."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Simultanous",
+    "Simultaneos",
+    "Simultaneous",
+    "Simultaneus"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Simultaneous — happening at the same time."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Discrimination",
+    "Intolerance",
+    "Bias",
+    "Predjudice"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Prejudice (not 'Predjudice') — an unfair opinion formed beforehand."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Occassion",
+    "Incident",
+    "Event",
+    "Celebration"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Occasion (not 'Occassion') — a particular time or special event."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Librery",
+    "Library",
+    "Libary",
+    "Libbrary"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Correct spelling: Library — a place where books are kept for reading or borrowing."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Obedience",
+    "Control",
+    "Dicipline",
+    "Training"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Discipline (not 'Dicipline') — training to obey rules; self-control."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Similarity",
+    "Likeness",
+    "Comparison",
+    "Resembelance"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Resemblance (not 'Resembelance') — similarity in appearance or nature."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Miscellaneous",
+    "Miscellanous",
+    "Miscelaneous",
+    "Miscellaneus"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Miscellaneous — consisting of various kinds."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Euphenism",
+    "Euphemism",
+    "Euphamism",
+    "Euphemisim"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Correct spelling: Euphemism — a mild expression used in place of a harsh or blunt one."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Febuary",
+    "Feburary",
+    "February",
+    "Februery"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Correct spelling: February — the second month of the year."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Autonomous",
+    "Sovereign",
+    "Self-reliant",
+    "Independant"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Independent (not 'Independant') — free from outside control; self-governing."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Narcisistic",
+    "Self-absorbed",
+    "Vain",
+    "Egotistical"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Correct spelling: Narcissistic (not 'Narcisistic') — having excessive admiration for oneself."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Colligue",
+    "Colleague",
+    "Coleague",
+    "Colleage"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Correct spelling: Colleague — a person one works with."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "During",
+    "After",
+    "Untill",
+    "Before"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Correct spelling: Until (not 'Untill') — up to the time when something happens."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Property",
+    "Ownership",
+    "Belonging",
+    "Posession"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Possession (not 'Posession') — the state of owning something, or a thing owned."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Indefatiguable",
+    "Tireless",
+    "Persistent",
+    "Relentless"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Correct spelling: Indefatigable (not 'Indefatiguable') — never tiring; persisting tirelessly."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Correspondanse",
+    "Correspondence",
+    "Correspondance",
+    "Corresspondence"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Correspondence — letters or emails exchanged; also a similarity."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Govermment",
+    "Goverment",
+    "Government",
+    "Governmant"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Correct spelling: Government — the body or system that rules a country or state."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Enviroment",
+    "Envirenment",
+    "Environmant",
+    "Environment"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Correct spelling: Environment — the surroundings in which a person, animal or plant lives."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Conscience",
+    "Consceince",
+    "Consience",
+    "Consciense"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Conscience — the inner sense of what is right and wrong."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Hostile",
+    "Beligerent",
+    "Aggressive",
+    "Combative"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Correct spelling: Belligerent (not 'Beligerent') — hostile and aggressive."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Authority",
+    "Ranking",
+    "Heirarchy",
+    "Structure"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Hierarchy (not 'Heirarchy') — a system in which people or things are ranked in levels."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Returning",
+    "Leaving",
+    "Going",
+    "Comming"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Correct spelling: Coming (not 'Comming') — moving towards a place or person."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Rhythm",
+    "Rhytm",
+    "Rythm",
+    "Rhythym"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Rhythm — a regular pattern of sounds or movement."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Warranty",
+    "Gaurantee",
+    "Assurance",
+    "Promise"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Guarantee (not 'Gaurantee') — a formal promise or assurance."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Bureaucrasy",
+    "Bureaucasy",
+    "Bureaucracy",
+    "Bureacracy"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Bureaucracy — an administrative system with officials and fixed procedures."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Diverse",
+    "Varied",
+    "Assorted",
+    "Hetrogeneous"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Correct spelling: Heterogeneous (not 'Hetrogeneous') — composed of parts of different kinds."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Xenophobia",
+    "Xenofobia",
+    "Xenophobbia",
+    "Xenophobea"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Correct spelling: Xenophobia — fear or dislike of foreigners or strangers."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Partner",
+    "Freind",
+    "Companion",
+    "Relative"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Correct spelling: Friend (not 'Freind') — a person one knows well and trusts."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Neccessary",
+    "Necessery",
+    "Necessary",
+    "Necesary"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Correct spelling: Necessary — required or needed."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Dramatist",
+    "Poet",
+    "Novelist",
+    "Playwrite"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Playwright (not 'Playwrite') — a writer of plays."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Beleive",
+    "Trust",
+    "Think",
+    "Suppose"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Correct spelling: Believe (not 'Beleive') — to accept something as true."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Limit",
+    "Threshhold",
+    "Boundary",
+    "Entrance"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Threshold (not 'Threshhold') — the point at which something begins; the sill of a doorway."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Violet",
+    "Crimson",
+    "Fuschia",
+    "Magenta"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Correct spelling: Fuchsia (not 'Fuschia') — a purplish-red colour; also a flowering plant."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Defiant",
+    "Resistant",
+    "Unruly",
+    "Recalcitrent"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Correct spelling: Recalcitrant (not 'Recalcitrent') — stubbornly uncooperative."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Questionnaire",
+    "Questionnnaire",
+    "Questionnair",
+    "Questionaire"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Questionnaire — a set of written questions used to gather information."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Pneumonea",
+    "Pneumonia",
+    "Neumonia",
+    "Pnuemonia"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Correct spelling: Pneumonia — a serious infection causing inflammation of the lungs."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Mneumonic",
+    "Mnemonnic",
+    "Mnemonic",
+    "Nemonic"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Correct spelling: Mnemonic — a device or pattern that aids the memory."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Leader",
+    "Manager",
+    "Captain",
+    "Cheif"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Correct spelling: Chief (not 'Cheif') — the head or leader; most important."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Kaleidoscope",
+    "Kaliedoscope",
+    "Kaleidoscoope",
+    "Kaleidascope"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Correct spelling: Kaleidoscope — a tube with mirrors producing changing symmetrical patterns."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Maintenence",
+    "Maintenance",
+    "Maintainance",
+    "Maintanance"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Maintenance — the work of keeping something in good condition."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Servile",
+    "Fawning",
+    "Obsequous",
+    "Submissive"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Correct spelling: Obsequious (not 'Obsequous') — excessively obedient or servile."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Diligent",
+    "Thorough",
+    "Careful",
+    "Consciensious"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Conscientious (not 'Consciensious') — careful and thorough in one's work."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Innoculate",
+    "Protect",
+    "Vaccinate",
+    "Inject"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Inoculate (not 'Innoculate') — to introduce a vaccine into the body to produce immunity."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Innovator",
+    "Entreprenuer",
+    "Founder",
+    "Merchant"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Entrepreneur (not 'Entreprenuer') — a person who sets up a business, taking financial risks."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Seperate",
+    "Separat",
+    "Separate",
+    "Separete"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Correct spelling: Separate — to divide into parts or keep apart."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Rendezous",
+    "Rendzvous",
+    "Rendevous",
+    "Rendezvous"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Correct spelling: Rendezvous — a meeting at an agreed time and place."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Occurrence",
+    "Occurence",
+    "Occurrance",
+    "Occurance"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Occurrence — an incident or event."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Idiosynchrasy",
+    "Idiosyncrasy",
+    "Idiosyncrasie",
+    "Idiosyncracy"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Correct spelling: Idiosyncrasy — a peculiar habit or characteristic."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Recommendasion",
+    "Recomendation",
+    "Recommendation",
+    "Recommmendation"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Recommendation — a suggestion or endorsement."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Differant",
+    "Diffrent",
+    "Differrent",
+    "Different"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Correct spelling: Different — not the same as another."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Silhouette",
+    "Silhouete",
+    "Silouette",
+    "Sillhouette"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Correct spelling: Silhouette — the dark outline of someone or something against light."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Belongings",
+    "Paraphenalia",
+    "Accessories",
+    "Equipment"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Correct spelling: Paraphernalia (not 'Paraphenalia') — miscellaneous articles needed for a particular activity."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Embarras",
+    "Embaress",
+    "Embarrass",
+    "Embarass"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Embarrass — to cause someone to feel awkward or self-conscious."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Starting",
+    "Opening",
+    "Morning",
+    "Beggining"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Correct spelling: Beginning (not 'Beggining') — the start of something."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Perseverance",
+    "Perseverence",
+    "Persevarance",
+    "Perseveranse"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Perseverance — persistence in doing something despite difficulty."
+  },
+  {
+   "question": "Select the correctly spelt word.",
+   "options": [
+    "Imortant",
+    "Important",
+    "Importtant",
+    "Importent"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Correct spelling: Important — of great significance or value."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Generous",
+    "Forgiving",
+    "Magnanimious",
+    "Charitable"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Correct spelling: Magnanimous (not 'Magnanimious') — generous or forgiving, especially towards a rival."
+  },
+  {
+   "question": "Select the incorrectly spelt word.",
+   "options": [
+    "Equipment",
+    "Instrument",
+    "Device",
+    "Aparatus"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Correct spelling: Apparatus (not 'Aparatus') — equipment designed for a particular purpose."
+  }
+ ],
+ "errors": [
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) She insisted (B) to go alone (C) to the market (D) at night.",
+   "options": [
+    "(B) to go alone",
+    "(A) She insisted",
+    "(D) at night.",
+    "(C) to the market"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Verb patterns: 'insist' is followed by 'on' + -ing form. Correction: 'on going alone'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) He prevented me (B) to go (C) to the meeting (D) yesterday.",
+   "options": [
+    "(D) yesterday.",
+    "(B) to go",
+    "(C) to the meeting",
+    "(A) He prevented me"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Verb patterns: 'prevent someone from doing something' is the correct pattern. Correction: 'from going'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) The scissors (B) is on the table (C) near the book (D) in the room.",
+   "options": [
+    "(C) near the book",
+    "(D) in the room.",
+    "(B) is on the table",
+    "(A) The scissors"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Subject-verb agreement: 'scissors' is plural and takes a plural verb. Correction: 'are on the table'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) If he will come (B) tomorrow, I will give (C) him the book (D) without fail.",
+   "options": [
+    "(C) him the book",
+    "(B) tomorrow, I will give",
+    "(D) without fail.",
+    "(A) If he will come"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Conditionals: in a first conditional, the if-clause uses the simple present, not 'will'. Correction: 'If he comes'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) Mathematics (B) are my favourite subject (C) at school (D) this year.",
+   "options": [
+    "(B) are my favourite subject",
+    "(D) this year.",
+    "(C) at school",
+    "(A) Mathematics"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Subject-verb agreement: names of subjects like 'mathematics' are singular. Correction: 'is my favourite subject'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) Despite of the rain, (B) we went out (C) for a walk (D) in the evening.",
+   "options": [
+    "(C) for a walk",
+    "(A) Despite of the rain,",
+    "(D) in the evening.",
+    "(B) we went out"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Prepositions: 'despite' is not followed by 'of'; 'in spite of' is the phrase with 'of'. Correction: 'Despite the rain,'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) Between you and I, (B) this plan will not work (C) in practice (D) at all.",
+   "options": [
+    "(B) this plan will not work",
+    "(C) in practice",
+    "(A) Between you and I,",
+    "(D) at all."
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Pronouns: after the preposition 'between', use the object pronoun 'me'. Correction: 'Between you and me,'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) She is taller (B) then her sister (C) in height (D) by two inches.",
+   "options": [
+    "(C) in height",
+    "(A) She is taller",
+    "(D) by two inches.",
+    "(B) then her sister"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Comparatives: use 'than' after a comparative; 'then' refers to time. Correction: 'than her sister'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) Either he or I (B) are responsible (C) for this work (D) today.",
+   "options": [
+    "(B) are responsible",
+    "(A) Either he or I",
+    "(D) today.",
+    "(C) for this work"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Subject-verb agreement: with 'either...or', the verb agrees with the nearer subject, 'I'. Correction: 'am responsible'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) He talks as if he is the owner, (B) though he is not (C) the owner (D) of this shop.",
+   "options": [
+    "(C) the owner",
+    "(A) He talks as if he is the owner,",
+    "(D) of this shop.",
+    "(B) though he is not"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Conditionals: 'as if' for an unreal situation takes 'were'. Correction: 'He talks as if he were the owner,'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) She is (B) more smarter than (C) her younger brother (D) in mathematics.",
+   "options": [
+    "(A) She is",
+    "(D) in mathematics.",
+    "(B) more smarter than",
+    "(C) her younger brother"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Comparatives: do not use 'more' with a comparative ending in -er. Correction: 'smarter than'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) She is one of those students who (B) has scored (C) full marks (D) in the test.",
+   "options": [
+    "(D) in the test.",
+    "(A) She is one of those students who",
+    "(C) full marks",
+    "(B) has scored"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Subject-verb agreement: 'who' refers to 'those students' (plural), so the verb is plural. Correction: 'have scored'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) Whom do you think (B) will win (C) the match (D) tomorrow?",
+   "options": [
+    "(A) Whom do you think",
+    "(B) will win",
+    "(C) the match",
+    "(D) tomorrow?"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Pronouns: the pronoun is the subject of 'will win', so use 'who'. Correction: 'Who do you think'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) Never I have seen (B) such a beautiful place (C) in my life (D) before.",
+   "options": [
+    "(B) such a beautiful place",
+    "(A) Never I have seen",
+    "(C) in my life",
+    "(D) before."
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Inversion: after 'never' at the start of a sentence, the auxiliary comes before the subject. Correction: 'Never have I seen'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) We discussed (B) about the plan (C) in detail (D) yesterday.",
+   "options": [
+    "(D) yesterday.",
+    "(A) We discussed",
+    "(B) about the plan",
+    "(C) in detail"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Verb patterns: 'discuss' is transitive and takes a direct object without 'about'. Correction: 'the plan'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) Many a student (B) have failed (C) in this test (D) this year.",
+   "options": [
+    "(A) Many a student",
+    "(D) this year.",
+    "(C) in this test",
+    "(B) have failed"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Subject-verb agreement: 'many a' is followed by a singular noun and a singular verb. Correction: 'has failed'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) I wish (B) I am rich (C) enough to help (D) everyone in need.",
+   "options": [
+    "(B) I am rich",
+    "(D) everyone in need.",
+    "(A) I wish",
+    "(C) enough to help"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Conditionals: after 'wish' for an unreal present situation, use 'were'. Correction: 'I were rich'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) The childs (B) are playing (C) in the park (D) this evening.",
+   "options": [
+    "(D) this evening.",
+    "(A) The childs",
+    "(C) in the park",
+    "(B) are playing"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Plurals: the plural of 'child' is irregular. Correction: 'The children'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) I have (B) went to the market (C) with my mother (D) this morning.",
+   "options": [
+    "(C) with my mother",
+    "(A) I have",
+    "(B) went to the market",
+    "(D) this morning."
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Tense: 'have' is followed by the past participle, not the simple past. Correction: 'gone to the market'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) Please give me (B) some informations (C) about the course (D) today.",
+   "options": [
+    "(D) today.",
+    "(C) about the course",
+    "(A) Please give me",
+    "(B) some informations"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Countable/uncountable: 'information' is uncountable and has no plural. Correction: 'some information'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) He succeeded (B) to pass the exam (C) with good marks (D) this year.",
+   "options": [
+    "(B) to pass the exam",
+    "(A) He succeeded",
+    "(C) with good marks",
+    "(D) this year."
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Verb patterns: 'succeed' is followed by 'in' + -ing form. Correction: 'in passing the exam'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) He is enough strong (B) to lift this box (C) without help (D) from anyone.",
+   "options": [
+    "(B) to lift this box",
+    "(A) He is enough strong",
+    "(C) without help",
+    "(D) from anyone."
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Word order: 'enough' comes after the adjective it modifies. Correction: 'He is strong enough'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) The more you practise, (B) more you improve (C) in mathematics (D) every day.",
+   "options": [
+    "(A) The more you practise,",
+    "(D) every day.",
+    "(B) more you improve",
+    "(C) in mathematics"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Comparatives: in the 'the more..., the more...' pattern, 'the' is needed in both parts. Correction: 'the more you improve'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) Walking along the street, (B) a snake bit him (C) near the bushes (D) suddenly.",
+   "options": [
+    "(D) suddenly.",
+    "(C) near the bushes",
+    "(B) a snake bit him",
+    "(A) Walking along the street,"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Modifiers: the opening phrase must refer to the subject; a snake was not walking. Correction: 'While he was walking along the street,'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) He (B) don't like coffee (C) in the morning (D) at all.",
+   "options": [
+    "(B) don't like coffee",
+    "(D) at all.",
+    "(A) He",
+    "(C) in the morning"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Subject-verb agreement: with 'he', use 'doesn't', not 'don't'. Correction: 'doesn't like coffee'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) He is the man (B) whom I think (C) is honest (D) and hardworking.",
+   "options": [
+    "(C) is honest",
+    "(B) whom I think",
+    "(A) He is the man",
+    "(D) and hardworking."
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Pronouns: 'who' is the subject of 'is honest', so the subject form is needed. Correction: 'who I think'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) The furniture (B) are new (C) in this room (D) near the door.",
+   "options": [
+    "(A) The furniture",
+    "(C) in this room",
+    "(B) are new",
+    "(D) near the door."
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Countable/uncountable: 'furniture' is uncountable and takes a singular verb. Correction: 'is new'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) Unless you do not work hard, (B) you will fail (C) in the examination (D) this year.",
+   "options": [
+    "(B) you will fail",
+    "(C) in the examination",
+    "(D) this year.",
+    "(A) Unless you do not work hard,"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Conditionals: 'unless' already means 'if not', so no extra 'not' is used. Correction: 'Unless you work hard,'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) The number of students (B) are increasing (C) in this school (D) every year.",
+   "options": [
+    "(B) are increasing",
+    "(A) The number of students",
+    "(C) in this school",
+    "(D) every year."
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Subject-verb agreement: 'the number of' is singular. Correction: 'is increasing'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) Wait here (B) until he does not come (C) back from office (D) this evening.",
+   "options": [
+    "(D) this evening.",
+    "(B) until he does not come",
+    "(A) Wait here",
+    "(C) back from office"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Conjunctions: 'until' is not followed by a negative verb in this sense. Correction: 'until he comes'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) The captain, as well as the players, (B) were present (C) at the meeting (D) yesterday.",
+   "options": [
+    "(C) at the meeting",
+    "(D) yesterday.",
+    "(B) were present",
+    "(A) The captain, as well as the players,"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Subject-verb agreement: 'as well as' does not make the subject plural; the subject is 'captain'. Correction: 'was present'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) It is you (B) who is to blame (C) for the delay (D) in work.",
+   "options": [
+    "(C) for the delay",
+    "(D) in work.",
+    "(A) It is you",
+    "(B) who is to blame"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Subject-verb agreement: the verb after 'who' agrees with its antecedent 'you'. Correction: 'who are to blame'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) Neither the teacher nor the students (B) was present (C) in the hall (D) at that time.",
+   "options": [
+    "(B) was present",
+    "(D) at that time.",
+    "(A) Neither the teacher nor the students",
+    "(C) in the hall"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Subject-verb agreement: with 'neither...nor', the verb agrees with the nearer subject, 'students' (plural). Correction: 'were present'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) The teacher made (B) the students to write (C) the answers (D) in their notebooks.",
+   "options": [
+    "(D) in their notebooks.",
+    "(B) the students to write",
+    "(C) the answers",
+    "(A) The teacher made"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Verb patterns: 'make someone do something' uses the bare infinitive without 'to'. Correction: 'the students write'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) I am looking forward (B) to meet you (C) at the conference (D) next week.",
+   "options": [
+    "(D) next week.",
+    "(C) at the conference",
+    "(B) to meet you",
+    "(A) I am looking forward"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Verb patterns: in 'look forward to', 'to' is a preposition and is followed by the -ing form. Correction: 'to meeting you'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) Hardly had he reached the station (B) than the train (C) left the platform (D) without him.",
+   "options": [
+    "(D) without him.",
+    "(A) Hardly had he reached the station",
+    "(C) left the platform",
+    "(B) than the train"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Correlative conjunctions: 'hardly' is paired with 'when', not 'than'. Correction: 'when the train'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) No sooner did he arrive (B) when it started (C) to rain heavily (D) outside.",
+   "options": [
+    "(B) when it started",
+    "(C) to rain heavily",
+    "(A) No sooner did he arrive",
+    "(D) outside."
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Correlative conjunctions: 'no sooner' is paired with 'than', not 'when'. Correction: 'than it started'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) Me and Rahul (B) went to the library (C) after school (D) yesterday.",
+   "options": [
+    "(D) yesterday.",
+    "(A) Me and Rahul",
+    "(C) after school",
+    "(B) went to the library"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Pronouns: use the subject pronoun 'I' as part of the subject. Correction: 'Rahul and I'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) She likes singing, (B) dancing and (C) to paint pictures (D) in her free time.",
+   "options": [
+    "(D) in her free time.",
+    "(B) dancing and",
+    "(C) to paint pictures",
+    "(A) She likes singing,"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Parallelism: items in a list must have the same grammatical form. Correction: 'painting pictures'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) Only then he realised (B) the importance (C) of hard work (D) in life.",
+   "options": [
+    "(D) in life.",
+    "(B) the importance",
+    "(C) of hard work",
+    "(A) Only then he realised"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Inversion: after 'only then' at the start, the auxiliary comes before the subject. Correction: 'Only then did he realise'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) He asked me (B) where was I going (C) at that time (D) of night.",
+   "options": [
+    "(B) where was I going",
+    "(A) He asked me",
+    "(C) at that time",
+    "(D) of night."
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Reported speech: reported questions use statement word order, not question inversion. Correction: 'where I was going'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) Although he was tired, (B) but he continued (C) to work (D) till midnight.",
+   "options": [
+    "(C) to work",
+    "(B) but he continued",
+    "(A) Although he was tired,",
+    "(D) till midnight."
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Conjunctions: 'although' and 'but' are not used together in the same sentence. Correction: 'he continued'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) He, along with his friends, (B) are going (C) to the fair (D) today.",
+   "options": [
+    "(C) to the fair",
+    "(A) He, along with his friends,",
+    "(B) are going",
+    "(D) today."
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Subject-verb agreement: 'along with' does not make the subject plural; the subject is 'he'. Correction: 'is going'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) Two years (B) are a long time (C) to wait (D) for a reply.",
+   "options": [
+    "(D) for a reply.",
+    "(A) Two years",
+    "(C) to wait",
+    "(B) are a long time"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Subject-verb agreement: a period of time treated as a single unit takes a singular verb. Correction: 'is a long time'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) Rohan and Priya (B) is classmates (C) in the same school (D) this year.",
+   "options": [
+    "(B) is classmates",
+    "(A) Rohan and Priya",
+    "(D) this year.",
+    "(C) in the same school"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Subject-verb agreement: two subjects joined by 'and' take a plural verb. Correction: 'are classmates'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) He is a (B) honest man (C) and everyone (D) respects him.",
+   "options": [
+    "(D) respects him.",
+    "(A) He is a",
+    "(B) honest man",
+    "(C) and everyone"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Articles: use 'an' before a vowel sound; 'honest' begins with a vowel sound. Correction: 'He is an'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) He is more intelligent than (B) any student (C) in his class (D) at school.",
+   "options": [
+    "(D) at school.",
+    "(C) in his class",
+    "(B) any student",
+    "(A) He is more intelligent than"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Comparatives: when comparing one member with the rest of the group, use 'any other'. Correction: 'any other student'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) She resembles (B) to her mother (C) in appearance (D) very closely.",
+   "options": [
+    "(A) She resembles",
+    "(C) in appearance",
+    "(D) very closely.",
+    "(B) to her mother"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Verb patterns: 'resemble' is transitive and takes a direct object without 'to'. Correction: 'her mother'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) He speaks English (B) good (C) in the classroom (D) every day.",
+   "options": [
+    "(B) good",
+    "(D) every day.",
+    "(A) He speaks English",
+    "(C) in the classroom"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Adverbs: use the adverb 'well' to modify the verb 'speaks'. Correction: 'well'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) The news (B) are good (C) for our team (D) today.",
+   "options": [
+    "(D) today.",
+    "(B) are good",
+    "(A) The news",
+    "(C) for our team"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Subject-verb agreement: 'news' is singular despite ending in -s. Correction: 'is good'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) Seldom he visits (B) his village (C) during the year (D) these days.",
+   "options": [
+    "(B) his village",
+    "(C) during the year",
+    "(A) Seldom he visits",
+    "(D) these days."
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Inversion: after a negative adverb like 'seldom' at the start, the auxiliary comes before the subject. Correction: 'Seldom does he visit'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) The quality of these mangoes (B) are poor (C) this season (D) in the market.",
+   "options": [
+    "(D) in the market.",
+    "(C) this season",
+    "(A) The quality of these mangoes",
+    "(B) are poor"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Subject-verb agreement: the subject is 'quality' (singular), not 'mangoes'. Correction: 'is poor'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) He ordered (B) for a coffee (C) at the cafe (D) this morning.",
+   "options": [
+    "(B) for a coffee",
+    "(A) He ordered",
+    "(C) at the cafe",
+    "(D) this morning."
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Verb patterns: 'order' takes a direct object without 'for'. Correction: 'a coffee'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) So tired he was (B) that he fell asleep (C) at once (D) on the sofa.",
+   "options": [
+    "(C) at once",
+    "(A) So tired he was",
+    "(D) on the sofa.",
+    "(B) that he fell asleep"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Inversion: when 'so + adjective' begins a sentence, the verb comes before the subject. Correction: 'So tired was he'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) A number of students (B) is absent (C) from class (D) today.",
+   "options": [
+    "(C) from class",
+    "(D) today.",
+    "(B) is absent",
+    "(A) A number of students"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Subject-verb agreement: 'a number of' means 'many' and takes a plural verb. Correction: 'are absent'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) Let you and I (B) finish this work (C) before evening (D) today.",
+   "options": [
+    "(C) before evening",
+    "(B) finish this work",
+    "(D) today.",
+    "(A) Let you and I"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Pronouns: after 'let', use the object pronoun 'me'. Correction: 'Let you and me'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) Each boy and each girl (B) were given (C) a prize (D) at the function.",
+   "options": [
+    "(B) were given",
+    "(C) a prize",
+    "(D) at the function.",
+    "(A) Each boy and each girl"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Subject-verb agreement: subjects preceded by 'each' take a singular verb. Correction: 'was given'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) The list of items (B) are on the table (C) near the window (D) in the office.",
+   "options": [
+    "(D) in the office.",
+    "(B) are on the table",
+    "(C) near the window",
+    "(A) The list of items"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Subject-verb agreement: the subject is 'list' (singular), not 'items'. Correction: 'is on the table'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) She is the (B) most tallest girl (C) in her class (D) this year.",
+   "options": [
+    "(C) in her class",
+    "(D) this year.",
+    "(B) most tallest girl",
+    "(A) She is the"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Superlatives: do not use 'most' with a superlative ending in -est. Correction: 'tallest girl'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) She is married (B) with a doctor (C) who works (D) in Pune.",
+   "options": [
+    "(D) in Pune.",
+    "(C) who works",
+    "(A) She is married",
+    "(B) with a doctor"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Prepositions: 'married' is followed by 'to'. Correction: 'to a doctor'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) She prefers tea (B) than coffee (C) in the morning (D) every day.",
+   "options": [
+    "(B) than coffee",
+    "(A) She prefers tea",
+    "(D) every day.",
+    "(C) in the morning"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Comparatives: 'prefer' is followed by 'to', not 'than'. Correction: 'to coffee'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) Five kilometres (B) are a long distance (C) to walk (D) in this heat.",
+   "options": [
+    "(A) Five kilometres",
+    "(B) are a long distance",
+    "(D) in this heat.",
+    "(C) to walk"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Subject-verb agreement: a measure treated as a single unit takes a singular verb. Correction: 'is a long distance'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) They (B) was very happy (C) with the result (D) of the match.",
+   "options": [
+    "(C) with the result",
+    "(D) of the match.",
+    "(B) was very happy",
+    "(A) They"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Subject-verb agreement: the plural subject 'they' takes 'were'. Correction: 'were very happy'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) He is senior (B) than me (C) in this office (D) by two years.",
+   "options": [
+    "(D) by two years.",
+    "(A) He is senior",
+    "(C) in this office",
+    "(B) than me"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Comparatives: words like 'senior' take 'to', not 'than'. Correction: 'to me'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) She is interested (B) on music (C) and practises (D) every morning.",
+   "options": [
+    "(B) on music",
+    "(A) She is interested",
+    "(C) and practises",
+    "(D) every morning."
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Prepositions: 'interested' is followed by 'in'. Correction: 'in music'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) More than one student (B) were absent (C) from class (D) yesterday.",
+   "options": [
+    "(A) More than one student",
+    "(B) were absent",
+    "(D) yesterday.",
+    "(C) from class"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Subject-verb agreement: 'more than one' with a singular noun takes a singular verb. Correction: 'was absent'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) Yesterday I (B) go to the market (C) with my sister (D) in the evening.",
+   "options": [
+    "(C) with my sister",
+    "(D) in the evening.",
+    "(B) go to the market",
+    "(A) Yesterday I"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Tense: 'yesterday' requires the simple past tense. Correction: 'went to the market'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) He was accused (B) for theft (C) by the police (D) yesterday.",
+   "options": [
+    "(C) by the police",
+    "(A) He was accused",
+    "(D) yesterday.",
+    "(B) for theft"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Prepositions: 'accused' is followed by 'of'. Correction: 'of theft'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) Of the two brothers, (B) he is the tallest (C) in the family (D) at present.",
+   "options": [
+    "(B) he is the tallest",
+    "(C) in the family",
+    "(D) at present.",
+    "(A) Of the two brothers,"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Comparatives: use the comparative, not the superlative, when comparing two. Correction: 'he is the taller'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) She has a good command (B) on English (C) and speaks fluently (D) in public.",
+   "options": [
+    "(A) She has a good command",
+    "(B) on English",
+    "(C) and speaks fluently",
+    "(D) in public."
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Prepositions: 'command' in this sense is followed by 'over'. Correction: 'over English'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) My father is a (B) engineer (C) in a large company (D) in Mumbai.",
+   "options": [
+    "(C) in a large company",
+    "(D) in Mumbai.",
+    "(A) My father is a",
+    "(B) engineer"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Articles: use 'an' before a vowel sound. Correction: 'My father is an'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) Had he worked hard, (B) he would pass (C) the examination (D) last year.",
+   "options": [
+    "(D) last year.",
+    "(A) Had he worked hard,",
+    "(C) the examination",
+    "(B) he would pass"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Conditionals: in a third conditional, the result clause uses 'would have' + past participle. Correction: 'he would have passed'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) He is too weak (B) that he cannot walk (C) to the station (D) alone.",
+   "options": [
+    "(B) that he cannot walk",
+    "(A) He is too weak",
+    "(D) alone.",
+    "(C) to the station"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Sentence structure: 'too...to' is the correct pattern, not 'too...that'. Correction: 'to walk'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) She does not have (B) many money (C) to buy (D) a new bag.",
+   "options": [
+    "(A) She does not have",
+    "(B) many money",
+    "(C) to buy",
+    "(D) a new bag."
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Countable/uncountable: 'money' is uncountable, so use 'much', not 'many'. Correction: 'much money'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) He runs (B) fastly (C) in every race (D) at school.",
+   "options": [
+    "(D) at school.",
+    "(A) He runs",
+    "(B) fastly",
+    "(C) in every race"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Adverbs: 'fast' is both adjective and adverb; 'fastly' is not a word. Correction: 'fast'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) If she had informed me earlier, (B) I would help her (C) at that time (D) without delay.",
+   "options": [
+    "(C) at that time",
+    "(A) If she had informed me earlier,",
+    "(D) without delay.",
+    "(B) I would help her"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Conditionals: a past unreal condition ('had informed') takes 'would have' + past participle in the result clause. Correction: 'I would have helped her'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) It is I (B) who is responsible (C) for this mistake (D) today.",
+   "options": [
+    "(B) who is responsible",
+    "(A) It is I",
+    "(C) for this mistake",
+    "(D) today."
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Subject-verb agreement: the verb after 'who' agrees with its antecedent 'I'. Correction: 'who am responsible'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) She is afraid (B) from dogs (C) and avoids (D) the park.",
+   "options": [
+    "(A) She is afraid",
+    "(B) from dogs",
+    "(D) the park.",
+    "(C) and avoids"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Prepositions: 'afraid' is followed by 'of'. Correction: 'of dogs'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) It is time (B) you go to bed (C) now (D) without delay.",
+   "options": [
+    "(A) It is time",
+    "(D) without delay.",
+    "(B) you go to bed",
+    "(C) now"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Tense: after 'it is time', the verb is in the simple past to show the action is due. Correction: 'you went to bed'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) She avoided (B) to meet him (C) at the party (D) last night.",
+   "options": [
+    "(C) at the party",
+    "(D) last night.",
+    "(A) She avoided",
+    "(B) to meet him"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Verb patterns: 'avoid' is followed by the -ing form. Correction: 'meeting him'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) She (B) go to school (C) by bus (D) every day.",
+   "options": [
+    "(B) go to school",
+    "(D) every day.",
+    "(A) She",
+    "(C) by bus"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Subject-verb agreement: a singular subject in the simple present takes a verb ending in -s. Correction: 'goes to school'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) He is one of the best (B) player in the team (C) this season (D) without doubt.",
+   "options": [
+    "(C) this season",
+    "(B) player in the team",
+    "(A) He is one of the best",
+    "(D) without doubt."
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Plurals: after 'one of the best', the noun is plural. Correction: 'players in the team'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) I saw him (B) to cross the road (C) near the school (D) this morning.",
+   "options": [
+    "(D) this morning.",
+    "(A) I saw him",
+    "(B) to cross the road",
+    "(C) near the school"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Verb patterns: after verbs of perception like 'see', use the bare infinitive or -ing form, not 'to' + verb. Correction: 'cross the road'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) Scarcely had she left (B) than the phone (C) began to ring (D) loudly.",
+   "options": [
+    "(A) Scarcely had she left",
+    "(C) began to ring",
+    "(D) loudly.",
+    "(B) than the phone"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Correlative conjunctions: 'scarcely' is paired with 'when', not 'than'. Correction: 'when the phone'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) Being a rainy day, (B) we stayed at home (C) all day (D) yesterday.",
+   "options": [
+    "(A) Being a rainy day,",
+    "(B) we stayed at home",
+    "(C) all day",
+    "(D) yesterday."
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Modifiers: 'being a rainy day' cannot refer to 'we'; use 'it being'. Correction: 'It being a rainy day,'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) The book is (B) on table (C) beside the lamp (D) in my room.",
+   "options": [
+    "(C) beside the lamp",
+    "(B) on table",
+    "(A) The book is",
+    "(D) in my room."
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Articles: a singular countable noun like 'table' needs an article here. Correction: 'on the table'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) The book which (B) I bought it yesterday (C) is on the table (D) now.",
+   "options": [
+    "(D) now.",
+    "(A) The book which",
+    "(B) I bought it yesterday",
+    "(C) is on the table"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Relative clauses: 'which' is already the object of 'bought', so 'it' is extra. Correction: 'I bought yesterday'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) He is used to (B) wake up early (C) every day (D) for his job.",
+   "options": [
+    "(C) every day",
+    "(D) for his job.",
+    "(A) He is used to",
+    "(B) wake up early"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Verb patterns: 'be used to' is followed by the -ing form. Correction: 'waking up early'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) He arrived (B) at Monday (C) for the meeting (D) in Delhi.",
+   "options": [
+    "(B) at Monday",
+    "(D) in Delhi.",
+    "(C) for the meeting",
+    "(A) He arrived"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Prepositions: use 'on' before days of the week. Correction: 'on Monday'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) He has been working here (B) since three years (C) without a break (D) in this company.",
+   "options": [
+    "(D) in this company.",
+    "(B) since three years",
+    "(C) without a break",
+    "(A) He has been working here"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Prepositions: use 'for' with a period of time and 'since' with a point of time. Correction: 'for three years'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) Each of the students (B) have a notebook (C) for the class (D) today.",
+   "options": [
+    "(C) for the class",
+    "(A) Each of the students",
+    "(B) have a notebook",
+    "(D) today."
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Subject-verb agreement: 'each' is singular and takes a singular verb. Correction: 'has a notebook'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) He let me (B) to go home (C) early (D) yesterday.",
+   "options": [
+    "(D) yesterday.",
+    "(A) He let me",
+    "(C) early",
+    "(B) to go home"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Verb patterns: 'let someone do something' uses the bare infinitive without 'to'. Correction: 'go home'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) He is as tall, if not taller than, (B) his elder brother (C) in height (D) now.",
+   "options": [
+    "(A) He is as tall, if not taller than,",
+    "(B) his elder brother",
+    "(D) now.",
+    "(C) in height"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Comparatives: 'as tall' must be completed with 'as' before the comparison is interrupted. Correction: 'He is as tall as, if not taller than,'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) He is comparatively (B) better today (C) than yesterday (D) after rest.",
+   "options": [
+    "(B) better today",
+    "(A) He is comparatively",
+    "(C) than yesterday",
+    "(D) after rest."
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Comparatives: 'comparatively' is not used with a comparative adjective like 'better'. Correction: 'He is'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) He told (B) that he was ill (C) and could not come (D) to office.",
+   "options": [
+    "(B) that he was ill",
+    "(D) to office.",
+    "(A) He told",
+    "(C) and could not come"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Reported speech: 'tell' needs an object; 'say' does not. Correction: 'He told me'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) The committee (B) comprises of (C) five members (D) from different departments.",
+   "options": [
+    "(D) from different departments.",
+    "(C) five members",
+    "(A) The committee",
+    "(B) comprises of"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Verb patterns: 'comprise' is not followed by 'of'; 'consist of' is the phrase with 'of'. Correction: 'comprises'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) One of my friend (B) is a doctor (C) in this hospital (D) near our house.",
+   "options": [
+    "(A) One of my friend",
+    "(B) is a doctor",
+    "(C) in this hospital",
+    "(D) near our house."
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Plurals: after 'one of', the noun is plural. Correction: 'One of my friends'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) A pair of trousers (B) are hanging (C) on the chair (D) near the door.",
+   "options": [
+    "(C) on the chair",
+    "(B) are hanging",
+    "(A) A pair of trousers",
+    "(D) near the door."
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Subject-verb agreement: the subject is 'pair' (singular), not 'trousers'. Correction: 'is hanging'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) Not only he came late, (B) but he also forgot (C) his notebook (D) at home.",
+   "options": [
+    "(D) at home.",
+    "(B) but he also forgot",
+    "(A) Not only he came late,",
+    "(C) his notebook"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Inversion: when 'not only' begins a clause, the auxiliary comes before the subject. Correction: 'Not only did he come late,'."
+  },
+  {
+   "question": "Select the part of the sentence that contains a grammatical error. (A) She did not (B) went to school (C) because she was ill (D) yesterday.",
+   "options": [
+    "(D) yesterday.",
+    "(A) She did not",
+    "(C) because she was ill",
+    "(B) went to school"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Tense: after 'did not', use the base form of the verb. Correction: 'go to school'."
   }
  ]
 };
