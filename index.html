@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://dpmathworld.in/images/dp-logo.svg" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:image" content="https://dpmathworld.in/images/dp-logo.svg" />
-  <link rel="stylesheet" href="style.css?v=20261222-strongbasegame" />
+  <link rel="stylesheet" href="style.css?v=20261222-strongbasegame2" />
   <style>
     :root {
       --india-saffron: #FF9933;
@@ -1346,7 +1346,34 @@
     @keyframes sbg-fall{to{transform:translateY(430px) rotate(560deg);opacity:.15}}
     .sbg-classic{margin-top:1.2rem;border-top:2px dashed #cbd5e1;padding-top:.8rem}
     .sbg-classic summary{font-weight:950;color:#0a194e;cursor:pointer;text-align:center;padding:.5rem}
-    @media(prefers-reduced-motion:reduce){.sbg-char .sbg-body,.sbg-opt.sbg-balloon,.sbg-confetti i{animation:none!important}}
+
+    /* Catch the Answer + Shoot the Answer (Dibin suggestion 2026-12-22):
+       falling apples caught in a basket; speed shooting targets. */
+    .sbg-games{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+    .sbg-arena{position:relative;height:380px;max-width:30rem;margin:.6rem auto 0;border-radius:20px;overflow:hidden;
+      background:linear-gradient(180deg,#7dd3fc,#e0f2fe 55%,#bbf7d0);border:3px solid #fff;touch-action:none;outline:none}
+    .sbg-arena:focus{box-shadow:0 0 0 4px rgba(10,25,78,.35)}
+    .sbg-apple{position:absolute;width:64px;height:64px;margin-left:-32px;border-radius:50% 50% 48% 48%/56% 56% 44% 44%;
+      background:radial-gradient(circle at 35% 30%,#fca5a5,#ef4444 60%,#b91c1c);color:#fff;border:3px solid #fff;
+      font-size:1.35rem;font-weight:950;display:flex;align-items:center;justify-content:center;
+      box-shadow:0 8px 16px rgba(10,25,78,.25);cursor:pointer;padding:0}
+    .sbg-apple::before{content:"🍃";position:absolute;top:-16px;font-size:.95rem}
+    .sbg-apple.sbg-right{outline:5px solid #16a34a}.sbg-apple.sbg-wrong{outline:5px solid #f59e0b;opacity:.7}
+    .sbg-basket{position:absolute;bottom:6px;width:92px;margin-left:-46px;font-size:3.2rem;line-height:1;text-align:center;
+      filter:drop-shadow(0 6px 8px rgba(10,25,78,.35));pointer-events:none}
+    .sbg-catch-btns{display:flex;justify-content:center;gap:1rem;margin-top:.6rem}
+    .sbg-catch-btns button{width:76px;height:56px;border-radius:16px;border:3px solid #fff;background:#0a194e;color:#fff;
+      font-size:1.5rem;font-weight:950;cursor:pointer}
+    .sbg-target{position:absolute;width:82px;height:82px;margin:-41px 0 0 -41px;border-radius:50%;cursor:pointer;padding:0;
+      background:radial-gradient(circle,#fff 0 18%,#ef4444 19% 38%,#fff 39% 58%,#ef4444 59% 78%,#fff 79%);
+      border:3px solid #b91c1c;color:#0a194e;font-size:1.3rem;font-weight:950;
+      box-shadow:0 8px 16px rgba(10,25,78,.28);animation:sbg-pop .35s ease-out}
+    .sbg-target span{background:#fff;border-radius:999px;padding:.05rem .45rem}
+    .sbg-target.sbg-right{outline:5px solid #16a34a}.sbg-target.sbg-wrong{outline:5px solid #f59e0b;opacity:.7}
+    @keyframes sbg-pop{from{transform:scale(.4)}to{transform:scale(1)}}
+    .sbg-timer{height:12px;max-width:30rem;margin:.6rem auto 0;border-radius:999px;background:#e2e8f0;overflow:hidden}
+    .sbg-timer i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#eab308,#ef4444);border-radius:999px}
+    @media(prefers-reduced-motion:reduce){.sbg-char .sbg-body,.sbg-opt.sbg-balloon,.sbg-confetti i,.sbg-target{animation:none!important}}
     html[data-theme="light"] .fm-section-btn, html[data-theme="light"] .fm-pill,
     html[data-theme="light"] .fm-option, html[data-theme="light"] .fm-stop { background:#fff; }
 
@@ -1450,7 +1477,7 @@
     if(b&&(b.classList.contains('focus-mode')||b.classList.contains('quiz-clean-mode')))return false;
     return true;
   };</script>
-  <link rel="stylesheet" href="polish.css?v=20261222-strongbasegame" />
+  <link rel="stylesheet" href="polish.css?v=20261222-strongbasegame2" />
 
   <style>
     /* Sanjivani Ramanujan Quiz — premium board stage (Maths Day house competition, temporary) */
@@ -1618,7 +1645,7 @@
   <!-- Navigation Header -->
   <header class="portal-header">
     <div class="brand-wrapper" style="cursor: pointer;" onclick="lpShowView('home')">
-      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261222-strongbasegame" alt="DP MATH WORLD logo" width="46" height="46" /></div>
+      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261222-strongbasegame2" alt="DP MATH WORLD logo" width="46" height="46" /></div>
       <div class="portal-brand">
         <h1 id="headerPortalName">DP_MATH_QUIZ</h1>
         <p id="headerTagline">Maths Made Easy</p>
@@ -1691,7 +1718,7 @@
 
     <section class="lp-section lp-card sb-card" id="foundationMaths">
       <div class="sb-wrap">
-        <img class="sb-img" src="images/strong-base-maths.svg?v=20261222-strongbasegame" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
+        <img class="sb-img" src="images/strong-base-maths.svg?v=20261222-strongbasegame2" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
         <div class="sb-copy">
           <span class="sb-badge">LKG – CLASS 8</span>
           <h3 class="sb-title">STRONG BASE <span>MATHS</span></h3>
@@ -2721,7 +2748,7 @@
     <div class="footer-layout">
       
       <div class="teacher-profile-dock">
-        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261222-strongbasegame" alt="DP MATH WORLD logo" width="64" height="46" /></div>
+        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261222-strongbasegame2" alt="DP MATH WORLD logo" width="64" height="46" /></div>
         <div class="dock-info">
           <div class="dock-name" id="dockTeacherName"></div>
           <div class="dock-subline">
@@ -2764,14 +2791,14 @@
   </footer>
 
   <!-- Existing Configuration & Question Banks -->
-  <script src="config.js?v=20261222-strongbasegame"></script>
-  <script src="questions.js?v=20261222-strongbasegame"></script>
-  <script src="class5-questions.js?v=20261222-strongbasegame"></script>
-  <script src="class6-questions.js?v=20261222-strongbasegame"></script>
-  <script src="ssc-questions.js?v=20261222-strongbasegame"></script>
-  <script src="ssc-reasoning-questions.js?v=20261222-strongbasegame"></script>
-  <script src="ssc-english-questions.js?v=20261222-strongbasegame"></script>
-  <script src="ssc-ga-questions.js?v=20261222-strongbasegame"></script>
+  <script src="config.js?v=20261222-strongbasegame2"></script>
+  <script src="questions.js?v=20261222-strongbasegame2"></script>
+  <script src="class5-questions.js?v=20261222-strongbasegame2"></script>
+  <script src="class6-questions.js?v=20261222-strongbasegame2"></script>
+  <script src="ssc-questions.js?v=20261222-strongbasegame2"></script>
+  <script src="ssc-reasoning-questions.js?v=20261222-strongbasegame2"></script>
+  <script src="ssc-english-questions.js?v=20261222-strongbasegame2"></script>
+  <script src="ssc-ga-questions.js?v=20261222-strongbasegame2"></script>
 
   <!-- Firebase SDK Module (Firestore + Google Auth + Unique Mobile Lock) -->
   <script type="module">
@@ -8699,7 +8726,9 @@ if (typeof module !== "undefined" && module.exports) {
     var SBG_GAMES = [
       { id: "tap", icon: "👆", name: "Tap & Win" },
       { id: "balloon", icon: "🎈", name: "Balloon Pop" },
-      { id: "treasure", icon: "🪙", name: "Treasure Coins" }
+      { id: "treasure", icon: "🪙", name: "Treasure Coins" },
+      { id: "catch", icon: "🧺", name: "Catch the Answer" },
+      { id: "shoot", icon: "🎯", name: "Shoot the Answer" }
     ];
     var sbgPick = { world: 1, section: "addition", game: "tap" };
     var sbgState = null;
@@ -8782,10 +8811,13 @@ if (typeof module !== "undefined" && module.exports) {
       if (!st) return;
       st.q = fmGenerate(st.section, st.world);
       st.locked = false;
+      st.basketX = 50; st.apples = null; st.spots = null; st.picked = null;
       sbgRenderQ("");
     }
     function sbgRenderQ(feedback, celebrate) {
       var st = sbgState, q = st.q;
+      if (st.game === "catch") { sbgRenderCatch(feedback, celebrate); return; }
+      if (st.game === "shoot") { sbgRenderShoot(feedback, celebrate); return; }
       var gameName = SBG_GAMES.filter(function (g) { return g.id === st.game; })[0].name;
       var optClass = st.game === "balloon" ? "sbg-opt sbg-balloon"
         : st.game === "treasure" ? "sbg-opt sbg-coin" : "sbg-opt";
@@ -8802,6 +8834,169 @@ if (typeof module !== "undefined" && module.exports) {
         '<div class="sbg-opts">' + q.options.map(function (opt) {
           return '<button type="button" class="' + optClass + '" onclick="sbgAnswer(' + opt + ')">' + opt + "</button>";
         }).join("") + '</div><div id="sbgNextRow"></div></div>';
+    }
+
+    // --- Catch the Answer / Shoot the Answer (2026-12-22) ---
+    // Dibin's idea: like the old falling-apple game, answers fall and
+    // the child moves a basket to catch the correct one; plus a speed
+    // shooting variant. Same generator, hearts/stars/streak as Phase 1.
+    function sbgReducedMotion() {
+      return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    }
+    function sbgStopLoops() {
+      var st = sbgState;
+      if (!st) return;
+      if (st.raf) cancelAnimationFrame(st.raf);
+      if (st.timer) clearInterval(st.timer);
+      st.raf = null; st.timer = null;
+    }
+    function sbgHeadHtml(gameName) {
+      var st = sbgState;
+      return '<div class="fm-play-head"><span>' + gameName + " • " + fmSectionName(st.section) +
+        "</span><span>Question " + (st.index + 1) + " of 10</span>" +
+        "<span>⭐ " + st.score + (st.streak >= 2 ? " 🔥 " + st.streak : "") +
+        " &nbsp;" + "❤️".repeat(Math.max(0, st.hearts)) + "</span>" +
+        '<button type="button" class="fm-stop" onclick="sbgQuit()">✕ Stop</button></div>';
+    }
+    function sbgNextRowHtml() {
+      var st = sbgState;
+      if (!st.locked) return '<div id="sbgNextRow"></div>';
+      return '<div id="sbgNextRow"><button type="button" class="fm-next" onclick="sbgAdvance()">' +
+        (st.index >= 9 ? "See My Stars ⭐" : "Next →") + "</button></div>";
+    }
+    // Shared scoring for catch/shoot. value = picked answer, null = missed/timeout.
+    function sbgResolve(value) {
+      var st = sbgState;
+      if (!st || st.locked) return;
+      st.locked = true;
+      st.picked = value;
+      sbgStopLoops();
+      var right = value === st.q.answer;
+      if (right) { st.score++; st.streak++; if (st.streak > st.bestStreak) st.bestStreak = st.streak; }
+      else { st.streak = 0; st.hearts = Math.max(0, st.hearts - 1); }
+      var fb = right ? FM_PRAISE[Math.floor(Math.random() * FM_PRAISE.length)]
+        : (value === null ? "Oops, it slipped away! The answer is " + st.q.answer + ". 💪"
+                          : "Good try! The answer is " + st.q.answer + ". You can do the next one! 💪");
+      sbgRenderQ(fb, right);
+    }
+    function sbgRenderCatch(feedback, celebrate) {
+      var st = sbgState, q = st.q, reduced = sbgReducedMotion();
+      if (!st.apples) {
+        var lanes = [14, 38, 62, 86].sort(function () { return Math.random() - 0.5; });
+        // fall faster as questions progress: ~7.5s down to ~4s
+        var fallSecs = Math.max(4, 7.5 - st.index * 0.4);
+        st.apples = q.options.map(function (opt, i) {
+          return { val: opt, x: lanes[i], y: -70 - i * 55, speed: 380 / fallSecs };
+        });
+      }
+      var applesHtml = st.apples.map(function (a, i) {
+        var cls = "sbg-apple" + (st.locked && a.val === q.answer ? " sbg-right"
+          : st.locked && a.val === st.picked ? " sbg-wrong" : "");
+        var top = reduced && !st.locked ? 60 + (i % 2) * 110 : Math.max(-70, a.y);
+        return '<button type="button" class="' + cls + '" data-sbg-apple="' + i +
+          '" style="left:' + a.x + "%;top:" + top + 'px" ' +
+          (reduced && !st.locked ? 'onclick="sbgResolve(' + a.val + ')"' : "disabled") +
+          ' aria-label="Answer ' + a.val + '">' + a.val + "</button>";
+      }).join("");
+      document.getElementById("fmPlayer").innerHTML =
+        '<div class="sbg-play">' + (celebrate ? sbgConfetti() : "") +
+        sbgHeadHtml("🧺 Catch the Answer") +
+        '<div class="fm-question" aria-live="polite">' + q.text + "</div>" +
+        '<div class="fm-feedback">' + (feedback ||
+          (reduced ? "Tap the correct apple! 🍎" : "Move the basket and catch the correct apple! 🧺")) + "</div>" +
+        '<div class="sbg-arena" id="sbgArena" tabindex="0" role="application" ' +
+        'aria-label="Catch the correct falling answer. Drag, tap the arrows, or use keyboard arrow keys.">' +
+        applesHtml +
+        '<div class="sbg-basket" id="sbgBasket" style="left:' + st.basketX + '%" aria-hidden="true">🧺</div></div>' +
+        (st.locked ? "" :
+          '<div class="sbg-catch-btns"><button type="button" aria-label="Move basket left" onclick="sbgMoveBasket(-14)">◀</button>' +
+          '<button type="button" aria-label="Move basket right" onclick="sbgMoveBasket(14)">▶</button></div>') +
+        sbgNextRowHtml() + "</div>";
+      var arena = document.getElementById("sbgArena");
+      if (!arena || st.locked) return;
+      arena.addEventListener("pointerdown", sbgBasketPointer);
+      arena.addEventListener("pointermove", function (e) { if (e.buttons) sbgBasketPointer(e); });
+      arena.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") { sbgMoveBasket(-8); e.preventDefault(); }
+        if (e.key === "ArrowRight") { sbgMoveBasket(8); e.preventDefault(); }
+      });
+      if (!reduced) sbgCatchLoop(arena);
+    }
+    function sbgBasketPointer(e) {
+      var arena = document.getElementById("sbgArena");
+      if (!arena || !sbgState || sbgState.locked) return;
+      var r = arena.getBoundingClientRect();
+      sbgSetBasket(((e.clientX - r.left) / r.width) * 100);
+    }
+    function sbgMoveBasket(delta) {
+      if (!sbgState || sbgState.locked) return;
+      sbgSetBasket(sbgState.basketX + delta);
+    }
+    function sbgSetBasket(x) {
+      var st = sbgState;
+      st.basketX = Math.max(8, Math.min(92, x));
+      var b = document.getElementById("sbgBasket");
+      if (b) b.style.left = st.basketX + "%";
+    }
+    function sbgCatchLoop(arena) {
+      var st = sbgState, last = null;
+      function frame(ts) {
+        if (sbgState !== st || st.locked || !document.getElementById("sbgArena")) return;
+        if (last === null) last = ts;
+        var dt = Math.min(0.05, (ts - last) / 1000);
+        last = ts;
+        var W = arena.clientWidth, H = arena.clientHeight;
+        for (var i = 0; i < st.apples.length; i++) {
+          var a = st.apples[i];
+          if (a.done) continue;
+          a.y += a.speed * dt;
+          var el = arena.querySelector('[data-sbg-apple="' + i + '"]');
+          if (el) el.style.top = a.y + "px";
+          var caught = a.y + 64 >= H - 78 && Math.abs((a.x / 100) * W - (st.basketX / 100) * W) < 58;
+          if (caught) { sbgResolve(a.val); return; }
+          if (a.y > H) {
+            a.done = true;
+            if (el) el.style.display = "none";
+            if (a.val === st.q.answer) { sbgResolve(null); return; }
+          }
+        }
+        st.raf = requestAnimationFrame(frame);
+      }
+      st.raf = requestAnimationFrame(frame);
+    }
+    function sbgRenderShoot(feedback, celebrate) {
+      var st = sbgState, q = st.q;
+      if (!st.spots) {
+        st.spots = [{ x: 22, y: 28 }, { x: 78, y: 24 }, { x: 26, y: 74 }, { x: 76, y: 72 }]
+          .sort(function () { return Math.random() - 0.5; });
+        st.timeLeft = Math.max(5, 9 - st.index * 0.4);
+        st.timeTotal = st.timeLeft;
+      }
+      var targets = q.options.map(function (opt, i) {
+        var cls = "sbg-target" + (st.locked && opt === q.answer ? " sbg-right"
+          : st.locked && opt === st.picked ? " sbg-wrong" : "");
+        return '<button type="button" class="' + cls + '" style="left:' + st.spots[i].x +
+          "%;top:" + st.spots[i].y + '%" ' + (st.locked ? "disabled" : 'onclick="sbgResolve(' + opt + ')"') +
+          ' aria-label="Shoot answer ' + opt + '"><span>' + opt + "</span></button>";
+      }).join("");
+      document.getElementById("fmPlayer").innerHTML =
+        '<div class="sbg-play">' + (celebrate ? sbgConfetti() : "") +
+        sbgHeadHtml("🎯 Shoot the Answer") +
+        '<div class="fm-question" aria-live="polite">' + q.text + "</div>" +
+        '<div class="fm-feedback">' + (feedback || "Quick! Shoot the correct answer! 🎯") + "</div>" +
+        '<div class="sbg-timer" aria-hidden="true"><i id="sbgTimerBar" style="width:' +
+        Math.max(0, (st.timeLeft / st.timeTotal) * 100) + '%"></i></div>' +
+        '<div class="sbg-arena" id="sbgArena" style="height:320px">' + targets + "</div>" +
+        sbgNextRowHtml() + "</div>";
+      if (st.locked || sbgReducedMotion()) return;
+      sbgStopLoops();
+      st.timer = setInterval(function () {
+        if (sbgState !== st || st.locked) { sbgStopLoops(); return; }
+        st.timeLeft -= 0.1;
+        var bar = document.getElementById("sbgTimerBar");
+        if (bar) bar.style.width = Math.max(0, (st.timeLeft / st.timeTotal) * 100) + "%";
+        if (st.timeLeft <= 0) sbgResolve(null);
+      }, 100);
     }
     function sbgAnswer(value) {
       var st = sbgState;
@@ -8833,6 +9028,7 @@ if (typeof module !== "undefined" && module.exports) {
     function sbgFinish() {
       var st = sbgState;
       if (!st) return;
+      sbgStopLoops();
       var stars = st.score >= 9 ? 3 : (st.score >= 7 ? 2 : 1);
       sbgAddStars(stars);
       var msg = st.score === 10 ? "Perfect score! You are a maths star! 🏆"
@@ -8857,6 +9053,7 @@ if (typeof module !== "undefined" && module.exports) {
       window.scrollTo(0, 0);
     }
     function sbgQuit() {
+      sbgStopLoops();
       sbgState = null;
       document.body.classList.remove("focus-mode");
       try { window.dispatchEvent(new CustomEvent("dp-visual-state")); } catch (e) {}
@@ -9190,7 +9387,7 @@ if (typeof module !== "undefined" && module.exports) {
     }
     rqRenderStart();
   </script>
-  <script src="polish.js?v=20261222-strongbasegame" defer></script>
-  <script src="pwa-register.js?v=20261222-strongbasegame" defer></script>
+  <script src="polish.js?v=20261222-strongbasegame2" defer></script>
+  <script src="pwa-register.js?v=20261222-strongbasegame2" defer></script>
 </body>
 </html>
