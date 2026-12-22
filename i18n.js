@@ -8,7 +8,7 @@
   'use strict';
   var LANG_KEY = 'dpSiteLang';
   var SBG_KEY = 'dpStrongBaseGameLang';
-  var VALID = { en: 1, hi: 1, ml: 1 };
+  var VALID = { en: 1, hi: 1, ml: 1, ta: 1, te: 1 };
 
   var STRINGS = {
     en: {
@@ -142,6 +142,94 @@
       footerTag: 'ഗണിതം ഇനി എളുപ്പം · ഗണിതലോകത്തിനായി സമർപ്പിച്ചത്',
       sscTabs: ['📐 ക്വാണ്ട് (15)', '🧠 റീസണിംഗ് (10)', '📚 ഇംഗ്ലീഷ് (10)', '🌏 പൊതുവിജ്ഞാനം (10)'],
       ctetTabs: ['📘 പേപ്പർ I · ക്ലാസ് 1–5', '📗 പേപ്പർ II · ക്ലാസ് 6–8']
+    },
+    ta: {
+      tagline: 'கணிதம் இப்போது எளிது',
+      btnRamanujan: '🏆 சஞ்சீவனி ராமானுஜன் வினாடி வினா',
+      btnGk: '🌿 மாதாந்திர GK வினாடி வினா',
+      btnContinue: 'தொடரவும்',
+      btnProfile: '👤 என் சுயவிவரம்',
+      btnSignOut: 'வெளியேறு',
+      heroH2: 'LKG–வகுப்பு 12 மற்றும் போட்டித் தேர்வுகளுக்கான<br/>கணிதப் பயிற்சி',
+      heroSub: 'அத்தியாய வாரியான தேர்வுகள் • உடனடி மதிப்பெண் • விளக்கங்கள் • முன்னேற்ற அறிக்கை',
+      heroLead: 'டியூஷன் நேரமின்றி வீட்டிலிருந்தே கணிதம் பழகுங்கள். உள்நுழைந்து 10 கேள்விகள் கொண்ட இலவச தேர்வை எழுதி உடனடியாக மதிப்பெண்ணை அறியுங்கள்.',
+      heroTrust: '<strong>திபின் பி ஹரிதாசன்</strong> (DP — Dibin Palliyali) · கணித உலகிற்கு சமர்ப்பிக்கப்பட்டது',
+      ctaTryFree: '▶ இலவசமாக முயற்சி செய்க',
+      ctaExploreClasses: 'LKG–வகுப்பு 12 காண்க',
+      entryTryDesc: '10 கேள்விகள் • அனைத்து வகுப்புகள் • SSC • CTET',
+      entryTryBtn: 'இலவச தேர்வு',
+      entryMemberTitle: '👤 உறுப்பினர் உள்நுழைவு',
+      entryMemberDesc: 'வெளி மாணவர்கள் மற்றும் போட்டித் தேர்வு எழுதுவோருக்கு. Google மூலம் தொடரவும்.',
+      entryMemberBtn: 'உள்நுழைக',
+      entrySchoolTitle: '🏫 DP மாணவர்கள்',
+      entrySchoolDesc: 'PIN உள்நுழைவு',
+      entrySchoolBtn: 'PIN உள்நுழைவு',
+      examStripH3: '🏆 போட்டித் தேர்வுகள்',
+      sbCaption: 'வலுவான அடித்தளம். எளிதான கணிதம்.',
+      sbFreeBtn: '▶ இலவச முன்னோட்டம்',
+      schoolHeading: '📚 பள்ளி கணிதம் — வகுப்பு 5 முதல் 12 வரை',
+      schoolNote: 'உடனடி மதிப்பெண் மற்றும் விளக்கங்களுடன் அத்தியாய வாரியான பயிற்சித் தேர்வுகள். “Available” எனக் குறிப்பிட்ட வகுப்புகளில் மட்டும் தற்போது நேரடி தேர்வுகள் உள்ளன.',
+      compHeading: '🏆 போட்டித் தேர்வுகள்',
+      compNote: 'உடனடி மதிப்பெண், விளக்கம் மற்றும் பலவீனமான தலைப்பு அறிக்கையுடன் கூடிய தேர்வுகள். அனைத்து தொகுப்புகளும் ₹99/மாதம்.',
+      pricingHeading: '💳 கட்டணம் — இலவசம் vs பிரீமியம் ₹99/மாதம்',
+      legendsEyebrow: 'பாரதத்தின் கணிதப் பாரம்பரியம்',
+      legendsTitle: 'இந்திய கணித மேதைகள்',
+      backHome: '← முகப்புக்குத் திரும்பு',
+      loginPractice: 'பயிற்சிக்கு உள்நுழைக',
+      goPremium: '⭐ பிரீமியம் — ₹99/மாதம்',
+      tryFreeShort: 'இலவச தேர்வு',
+      exploreSsc: 'SSC தலைப்புகள்',
+      exploreCtet: 'CTET பிரிவுகள்',
+      exploreRrb: 'RRB தலைப்புகள்',
+      joinWaitlist: 'வெயிட்லிஸ்ட் — ₹99/மாதம்',
+      startTopicTest: 'தேர்வைத் தொடங்கு',
+      footerTag: 'கணிதம் இப்போது எளிது · கணித உலகிற்கு சமர்ப்பிக்கப்பட்டது',
+      sscTabs: ['📐 கணிதம் (15)', '🧠 ரீசனிங் (10)', '📚 ஆங்கிலம் (10)', '🌏 பொது அறிவு (10)'],
+      ctetTabs: ['📘 தாள் I · வகுப்பு 1–5', '📗 தாள் II · வகுப்பு 6–8']
+    },
+    te: {
+      tagline: 'గణితం ఇక సులభం',
+      btnRamanujan: '🏆 సంజీవని రామానుజన్ క్విజ్',
+      btnGk: '🌿 నెలవారీ GK క్విజ్',
+      btnContinue: 'కొనసాగించండి',
+      btnProfile: '👤 నా ప్రొఫైల్',
+      btnSignOut: 'సైన్ అవుట్',
+      heroH2: 'LKG–తరగతి 12 మరియు పోటీ పరీక్షల కోసం<br/>గణిత సాధన',
+      heroSub: 'అధ్యాయాల వారీగా పరీక్షలు • తక్షణ స్కోరు • వివరణలు • పురోగతి నివేదిక',
+      heroLead: 'ట్యూషన్ సమయం లేకుండా ఇంటి నుంచే గణితం సాధన చేయండి. లాగిన్ అయి 10 ప్రశ్నల ఉచిత పరీక్ష రాసి తక్షణమే మీ స్కోరు తెలుసుకోండి.',
+      heroTrust: '<strong>దిబిన్ పి హరిదాసన్</strong> (DP — Dibin Palliyali) · గణిత ప్రపంచానికి అంకితం',
+      ctaTryFree: '▶ ఉచితంగా ప్రయత్నించండి',
+      ctaExploreClasses: 'LKG–తరగతి 12 చూడండి',
+      entryTryDesc: '10 ప్రశ్నలు • అన్ని తరగతులు • SSC • CTET',
+      entryTryBtn: 'ఉచిత పరీక్ష',
+      entryMemberTitle: '👤 సభ్యుల లాగిన్',
+      entryMemberDesc: 'బయటి విద్యార్థులు మరియు అభ్యర్థుల కోసం. Google తో కొనసాగండి.',
+      entryMemberBtn: 'లాగిన్',
+      entrySchoolTitle: '🏫 DP విద్యార్థులు',
+      entrySchoolDesc: 'PIN లాగిన్',
+      entrySchoolBtn: 'PIN లాగిన్',
+      examStripH3: '🏆 పోటీ పరీక్షలు',
+      sbCaption: 'బలమైన పునాది. సులభమైన గణితం.',
+      sbFreeBtn: '▶ ఉచిత ప్రివ్యూ',
+      schoolHeading: '📚 పాఠశాల గణితం — తరగతి 5 నుండి 12 వరకు',
+      schoolNote: 'తక్షణ స్కోరు మరియు వివరణలతో అధ్యాయాల వారీగా సాధన పరీక్షలు. “Available” ఉన్న తరగతులలో మాత్రమే ప్రస్తుతం లైవ్ పరీక్షలు అందుబాటులో ఉన్నాయి.',
+      compHeading: '🏆 పోటీ పరీక్షలు',
+      compNote: 'తక్షణ స్కోరు, వివరణ మరియు బలహీన అంశాల నివేదికతో పరీక్షలు. ప్రతి ప్యాక్ ₹99/నెల.',
+      pricingHeading: '💳 ధరలు — ఉచితం vs ప్రీమియం ₹99/నెల',
+      legendsEyebrow: 'భారతదేశ గణిత వారసత్వం',
+      legendsTitle: 'భారతీయ గణిత శాస్త్రవేత్తలు',
+      backHome: '← హోమ్‌కు తిరిగి వెళ్ళండి',
+      loginPractice: 'సాధనకు లాగిన్',
+      goPremium: '⭐ ప్రీమియం — ₹99/నెల',
+      tryFreeShort: 'ఉచిత పరీక్ష',
+      exploreSsc: 'SSC అంశాలు',
+      exploreCtet: 'CTET విభాగాలు',
+      exploreRrb: 'RRB అంశాలు',
+      joinWaitlist: 'వెయిట్‌లిస్ట్ — ₹99/నెల',
+      startTopicTest: 'పరీక్ష ప్రారంభించండి',
+      footerTag: 'గణితం ఇక సులభం · గణిత ప్రపంచానికి అంకితం',
+      sscTabs: ['📐 క్వాంట్ (15)', '🧠 రీజనింగ్ (10)', '📚 ఇంగ్లీష్ (10)', '🌏 జనరల్ అవేర్‌నెస్ (10)'],
+      ctetTabs: ['📘 పేపర్ I · తరగతి 1–5', '📗 పేపర్ II · తరగతి 6–8']
     }
   };
 
@@ -172,9 +260,10 @@
         global.localStorage.setItem(LANG_KEY, lang);
         global.localStorage.setItem(SBG_KEY, lang);
       } catch (e) {}
-      if (typeof global.sbgSyncTopBar === 'function') global.sbgSyncTopBar();
-      if (typeof global.sbgRender === 'function' && document.getElementById('sbgRoot')) {
-        if (!global.sbgState) global.sbgRender();
+      if (typeof global.sbgSetLang === 'function') {
+        global.sbgSetLang(lang);
+      } else if (typeof global.sbgSyncTopBar === 'function') {
+        global.sbgSyncTopBar();
       }
     }
 
@@ -271,7 +360,7 @@
     wrap.className = 'dp-lang-switch';
     wrap.setAttribute('role', 'group');
     wrap.setAttribute('aria-label', 'Language selector');
-    [['en', 'EN', 'English'], ['hi', 'हि', 'हिन्दी'], ['ml', 'മ', 'മലയാളം']].forEach(function (p) {
+    [['en', 'EN', 'English'], ['hi', 'हि', 'हिन्दी'], ['ml', 'മ', 'മലയാളം'], ['ta', 'த', 'தமிழ்'], ['te', 'తె', 'తెలుగు']].forEach(function (p) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.setAttribute('data-lang', p[0]);
