@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://dpmathworld.in/images/dp-logo.svg" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:image" content="https://dpmathworld.in/images/dp-logo.svg" />
-  <link rel="stylesheet" href="style.css?v=20261222-catchlayout2" />
+  <link rel="stylesheet" href="style.css?v=20261222-catchlayout3" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&amp;family=Baloo+Chettan+2:wght@600;800&amp;display=swap" />
@@ -1589,6 +1589,20 @@
       .sbg-apple.sbg-caught{transition:none}
     }
 
+    /* Realistic 3D number characters (Dibin 2026-12-22): SVG depth,
+       bevel, gloss and shading; light, no images/WebGL. */
+    .sbg-figure{width:62px;height:82px}
+    .sbg-figure svg{width:100%;height:100%;display:block;overflow:visible;
+      filter:drop-shadow(0 7px 8px rgba(10,25,78,.28))}
+    .sbg-figure .sbg-leg-l,.sbg-figure .sbg-leg-r,
+    .sbg-figure .sbg-arm-l,.sbg-figure .sbg-arm-r{transform-box:fill-box}
+    .sbg-figure .sbg-leg-l,.sbg-figure .sbg-leg-r{transform-origin:50% 8%}
+    .sbg-figure .sbg-arm-l{transform-origin:88% 12%}
+    .sbg-figure .sbg-arm-r{transform-origin:12% 12%}
+    .sbg-walker{width:62px}
+    .sbg-mascot{flex-basis:62px}
+    @media(max-width:640px){.sbg-play .sbg-mascot{flex-basis:46px}}
+
     html[data-theme="light"] .fm-section-btn, html[data-theme="light"] .fm-pill,
     html[data-theme="light"] .fm-option, html[data-theme="light"] .fm-stop { background:#fff; }
 
@@ -1692,7 +1706,7 @@
     if(b&&(b.classList.contains('focus-mode')||b.classList.contains('quiz-clean-mode')))return false;
     return true;
   };</script>
-  <link rel="stylesheet" href="polish.css?v=20261222-catchlayout2" />
+  <link rel="stylesheet" href="polish.css?v=20261222-catchlayout3" />
 
   <style>
     /* Sanjivani Ramanujan Quiz — premium board stage (Maths Day house competition, temporary) */
@@ -1869,7 +1883,7 @@
   <!-- Navigation Header -->
   <header class="portal-header">
     <div class="brand-wrapper" style="cursor: pointer;" onclick="lpShowView('home')">
-      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261222-catchlayout2" alt="DP MATH WORLD logo" width="46" height="46" /></div>
+      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261222-catchlayout3" alt="DP MATH WORLD logo" width="46" height="46" /></div>
       <div class="portal-brand">
         <h1 id="headerPortalName">DP_MATH_QUIZ</h1>
         <p id="headerTagline">Maths Made Easy</p>
@@ -1942,7 +1956,7 @@
 
     <section class="lp-section lp-card sb-card" id="foundationMaths">
       <div class="sb-wrap">
-        <img class="sb-img" src="images/strong-base-maths.svg?v=20261222-catchlayout2" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
+        <img class="sb-img" src="images/strong-base-maths.svg?v=20261222-catchlayout3" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
         <div class="sb-copy">
           <span class="sb-badge">LKG – CLASS 8</span>
           <h3 class="sb-title">STRONG BASE <span>MATHS</span></h3>
@@ -2998,7 +3012,7 @@
     <div class="footer-layout">
       
       <div class="teacher-profile-dock">
-        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261222-catchlayout2" alt="DP MATH WORLD logo" width="64" height="46" /></div>
+        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261222-catchlayout3" alt="DP MATH WORLD logo" width="64" height="46" /></div>
         <div class="dock-info">
           <div class="dock-name" id="dockTeacherName"></div>
           <div class="dock-subline">
@@ -3041,14 +3055,14 @@
   </footer>
 
   <!-- Existing Configuration & Question Banks -->
-  <script src="config.js?v=20261222-catchlayout2"></script>
-  <script src="questions.js?v=20261222-catchlayout2"></script>
-  <script src="class5-questions.js?v=20261222-catchlayout2"></script>
-  <script src="class6-questions.js?v=20261222-catchlayout2"></script>
-  <script src="ssc-questions.js?v=20261222-catchlayout2"></script>
-  <script src="ssc-reasoning-questions.js?v=20261222-catchlayout2"></script>
-  <script src="ssc-english-questions.js?v=20261222-catchlayout2"></script>
-  <script src="ssc-ga-questions.js?v=20261222-catchlayout2"></script>
+  <script src="config.js?v=20261222-catchlayout3"></script>
+  <script src="questions.js?v=20261222-catchlayout3"></script>
+  <script src="class5-questions.js?v=20261222-catchlayout3"></script>
+  <script src="class6-questions.js?v=20261222-catchlayout3"></script>
+  <script src="ssc-questions.js?v=20261222-catchlayout3"></script>
+  <script src="ssc-reasoning-questions.js?v=20261222-catchlayout3"></script>
+  <script src="ssc-english-questions.js?v=20261222-catchlayout3"></script>
+  <script src="ssc-ga-questions.js?v=20261222-catchlayout3"></script>
 
   <!-- Firebase SDK Module (Firestore + Google Auth + Unique Mobile Lock) -->
   <script type="module">
@@ -9670,14 +9684,61 @@ if (typeof module !== "undefined" && module.exports) {
             p[1] + "</button>";
         }).join("") + "</div>";
     }
+    // Realistic 3D-look number character (Dibin 2026-12-22): SVG with
+    // depth side-shadow, bevel rim, glossy highlight, bottom shading,
+    // expressive eyes/brows/cheeks/smile, shaded arms, legs and shoes,
+    // ground shadow. Used in hero row, walking/waving and speech.
     function sbgFigureHtml(ch, delay) {
       return '<div class="sbg-figure" style="--c:' + ch.c + ';animation-delay:' + delay + 's">' +
-        '<span class="sbg-arm sbg-arm-l"></span><span class="sbg-arm sbg-arm-r"></span>' +
-        '<div class="sbg-body"><span class="sbg-shine"></span>' +
-        '<span class="sbg-eye sbg-eye-l"></span><span class="sbg-eye sbg-eye-r"></span>' +
-        '<span class="sbg-cheek sbg-cheek-l"></span><span class="sbg-cheek sbg-cheek-r"></span>' +
-        '<span class="sbg-num">' + ch.n + '</span><span class="sbg-mouth"></span></div>' +
-        '<span class="sbg-leg sbg-leg-l"></span><span class="sbg-leg sbg-leg-r"></span></div>';
+        '<svg viewBox="0 0 84 108" aria-hidden="true">' +
+        '<defs>' +
+        '<radialGradient id="sbgCharGloss" cx="32%" cy="20%" r="88%">' +
+        '<stop offset="0%" stop-color="#ffffff" stop-opacity=".95"/>' +
+        '<stop offset="34%" stop-color="#ffffff" stop-opacity=".28"/>' +
+        '<stop offset="62%" stop-color="#ffffff" stop-opacity="0"/></radialGradient>' +
+        '<linearGradient id="sbgCharShade" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="55%" stop-color="#000000" stop-opacity="0"/>' +
+        '<stop offset="100%" stop-color="#000000" stop-opacity=".34"/></linearGradient>' +
+        '<linearGradient id="sbgCharSide" x1="0" y1="0" x2="1" y2="0">' +
+        '<stop offset="72%" stop-color="#000000" stop-opacity="0"/>' +
+        '<stop offset="100%" stop-color="#000000" stop-opacity=".30"/></linearGradient></defs>' +
+        '<ellipse cx="44" cy="103" rx="27" ry="5.5" fill="rgba(10,25,78,.30)"/>' +
+        '<g class="sbg-leg-l"><rect x="28" y="80" width="11" height="17" rx="5.5" fill="#1e3a8a"/>' +
+        '<path d="M25 96 Q25 90 33 90 L40 90 Q45 90 45 96 Q45 100 40 100 L29 100 Q25 100 25 96 Z" fill="#dc2626"/>' +
+        '<ellipse cx="32" cy="93" rx="5" ry="2.4" fill="rgba(255,255,255,.5)"/></g>' +
+        '<g class="sbg-leg-r"><rect x="46" y="80" width="11" height="17" rx="5.5" fill="#1e3a8a"/>' +
+        '<path d="M43 96 Q43 90 51 90 L58 90 Q63 90 63 96 Q63 100 58 100 L47 100 Q43 100 43 96 Z" fill="#dc2626"/>' +
+        '<ellipse cx="50" cy="93" rx="5" ry="2.4" fill="rgba(255,255,255,.5)"/></g>' +
+        '<g class="sbg-arm-l"><path d="M18 48 Q6 56 7 70" fill="none" stroke="' + ch.c + '" stroke-width="11" stroke-linecap="round"/>' +
+        '<path d="M18 48 Q6 56 7 70" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 26 30"/>' +
+        '<circle cx="8" cy="72" r="6.5" fill="#f2b183"/><ellipse cx="6" cy="69" rx="2.6" ry="1.8" fill="rgba(255,255,255,.65)"/></g>' +
+        '<g class="sbg-arm-r"><path d="M66 48 Q78 56 77 70" fill="none" stroke="' + ch.c + '" stroke-width="11" stroke-linecap="round"/>' +
+        '<path d="M66 48 Q78 56 77 70" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 26 30"/>' +
+        '<circle cx="76" cy="72" r="6.5" fill="#f2b183"/><ellipse cx="74" cy="69" rx="2.6" ry="1.8" fill="rgba(255,255,255,.65)"/></g>' +
+        // depth side-shadow copy, offset down-right
+        '<path d="M42 6 C58 6 70 20 70 42 C70 66 58 86 42 86 C26 86 14 66 14 42 C14 20 26 6 42 6 Z" ' +
+        'fill="rgba(0,0,0,.30)" transform="translate(4.5 5)"/>' +
+        // main body + bevel rim + gloss + shading
+        '<path d="M42 6 C58 6 70 20 70 42 C70 66 58 86 42 86 C26 86 14 66 14 42 C14 20 26 6 42 6 Z" fill="' + ch.c + '"/>' +
+        '<path d="M42 6 C58 6 70 20 70 42 C70 66 58 86 42 86 C26 86 14 66 14 42 C14 20 26 6 42 6 Z" fill="url(#sbgCharShade)"/>' +
+        '<path d="M42 6 C58 6 70 20 70 42 C70 66 58 86 42 86 C26 86 14 66 14 42 C14 20 26 6 42 6 Z" fill="url(#sbgCharSide)"/>' +
+        '<path d="M42 6 C58 6 70 20 70 42 C70 66 58 86 42 86 C26 86 14 66 14 42 C14 20 26 6 42 6 Z" fill="url(#sbgCharGloss)"/>' +
+        '<path d="M42 9 C56 9 67 22 67 42 C67 64 56 83 42 83 C28 83 17 64 17 42 C17 22 28 9 42 9 Z" ' +
+        'fill="none" stroke="rgba(255,255,255,.45)" stroke-width="2.4"/>' +
+        '<ellipse cx="30" cy="24" rx="9" ry="15" fill="rgba(255,255,255,.75)" transform="rotate(-20 30 24)"/>' +
+        '<ellipse cx="27" cy="19" rx="3.6" ry="6" fill="rgba(255,255,255,.95)" transform="rotate(-20 27 19)"/>' +
+        // expressive face: brows, eyes with highlights, cheeks, smile
+        '<path d="M25 31 Q31 27 37 31 M47 31 Q53 27 59 31" fill="none" stroke="rgba(10,25,78,.65)" stroke-width="2.6" stroke-linecap="round"/>' +
+        '<ellipse cx="31" cy="39" rx="6.4" ry="8" fill="#ffffff"/><ellipse cx="53" cy="39" rx="6.4" ry="8" fill="#ffffff"/>' +
+        '<circle cx="31" cy="40.5" r="3.6" fill="#0a194e"/><circle cx="53" cy="40.5" r="3.6" fill="#0a194e"/>' +
+        '<circle cx="29.6" cy="38.6" r="1.4" fill="#ffffff"/><circle cx="51.6" cy="38.6" r="1.4" fill="#ffffff"/>' +
+        '<ellipse cx="22" cy="52" rx="6" ry="4.2" fill="rgba(244,114,182,.60)"/>' +
+        '<ellipse cx="62" cy="52" rx="6" ry="4.2" fill="rgba(244,114,182,.60)"/>' +
+        '<path d="M34 54 Q42 62 50 54 Q42 58 34 54 Z" fill="#7f1d1d"/>' +
+        '<path d="M38 58.4 Q42 61 46 58.4 Q42 56.8 38 58.4 Z" fill="#f472b6"/>' +
+        '<text x="42" y="80" text-anchor="middle" font-size="27" font-weight="950" fill="#ffffff" ' +
+        'stroke="rgba(0,0,0,.20)" stroke-width="1" style="text-shadow:none">' + ch.n + '</text>' +
+        '</svg></div>';
     }
     function sbgSpeechHtml(line, charIdx) {
       var ch = SBG_CHARS[(charIdx || 0) % SBG_CHARS.length];
@@ -10481,7 +10542,7 @@ if (typeof module !== "undefined" && module.exports) {
     }
     rqRenderStart();
   </script>
-  <script src="polish.js?v=20261222-catchlayout2" defer></script>
-  <script src="pwa-register.js?v=20261222-catchlayout2" defer></script>
+  <script src="polish.js?v=20261222-catchlayout3" defer></script>
+  <script src="pwa-register.js?v=20261222-catchlayout3" defer></script>
 </body>
 </html>
