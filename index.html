@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://dpmathworld.in/images/dp-logo.svg" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:image" content="https://dpmathworld.in/images/dp-logo.svg" />
-  <link rel="stylesheet" href="style.css?v=20261222-strongbasegame2" />
+  <link rel="stylesheet" href="style.css?v=20261222-strongbasegame3" />
   <style>
     :root {
       --india-saffron: #FF9933;
@@ -1374,6 +1374,71 @@
     .sbg-timer{height:12px;max-width:30rem;margin:.6rem auto 0;border-radius:999px;background:#e2e8f0;overflow:hidden}
     .sbg-timer i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#eab308,#ef4444);border-radius:999px}
     @media(prefers-reduced-motion:reduce){.sbg-char .sbg-body,.sbg-opt.sbg-balloon,.sbg-confetti i,.sbg-target{animation:none!important}}
+    /* 3D-look talking characters + language (Dibin 2026-12-22):
+       CSS gradients/shine/shadow only, no heavy images, no WebGL,
+       so phones stay fast. Speech in English/Malayalam/Hindi. */
+    .sbg-figure{position:relative;width:56px;height:76px;margin:0 auto;animation:sbg-bounce 1.8s ease-in-out infinite}
+    .sbg-char .sbg-body{position:absolute;left:2px;top:0;width:52px;height:58px;overflow:hidden;
+      background:var(--c);
+      background:radial-gradient(circle at 30% 18%,rgba(255,255,255,.95),rgba(255,255,255,.25) 34%,rgba(255,255,255,0) 55%),
+        linear-gradient(155deg,rgba(255,255,255,.38),rgba(255,255,255,0) 42%,rgba(0,0,0,.20) 96%),var(--c);
+      box-shadow:inset 0 -10px 14px rgba(0,0,0,.22),inset 0 6px 10px rgba(255,255,255,.35),0 10px 18px rgba(10,25,78,.30);
+      animation:none}
+    .sbg-char .sbg-body::before,.sbg-char .sbg-body::after{content:none}
+    .sbg-shine{position:absolute;left:8px;top:5px;width:16px;height:24px;border-radius:50%;
+      background:linear-gradient(rgba(255,255,255,.95),rgba(255,255,255,0));transform:rotate(18deg)}
+    .sbg-eye{position:absolute;top:10px;width:11px;height:13px;border-radius:50%;background:#fff;
+      box-shadow:inset 0 -2px 3px rgba(10,25,78,.25)}
+    .sbg-eye::after{content:"";position:absolute;left:3px;top:4px;width:5px;height:6px;border-radius:50%;background:#0a194e}
+    .sbg-eye-l{left:11px}.sbg-eye-r{right:11px}
+    .sbg-cheek{position:absolute;top:27px;width:10px;height:7px;border-radius:50%;background:rgba(255,105,150,.55)}
+    .sbg-cheek-l{left:5px}.sbg-cheek-r{right:5px}
+    .sbg-num{position:relative;z-index:2;margin-top:16px;text-shadow:0 2px 0 rgba(0,0,0,.22),0 0 10px rgba(255,255,255,.35)}
+    .sbg-mouth{position:absolute;left:50%;bottom:7px;width:16px;height:9px;margin-left:-8px;
+      border-bottom:3px solid rgba(10,25,78,.75);border-radius:0 0 16px 16px}
+    .sbg-arm{position:absolute;top:30px;width:10px;height:24px;border-radius:8px;background:var(--c);
+      box-shadow:inset 0 -5px 7px rgba(0,0,0,.25),0 4px 8px rgba(10,25,78,.25);transform-origin:top center;z-index:0}
+    .sbg-arm-l{left:-3px;transform:rotate(24deg)}
+    .sbg-arm-r{right:-3px;transform:rotate(-24deg)}
+    .sbg-leg{position:absolute;bottom:0;width:11px;height:17px;border-radius:6px 6px 8px 8px;background:#0a194e;
+      box-shadow:inset 0 -5px 0 rgba(255,255,255,.22);transform-origin:top center}
+    .sbg-leg-l{left:13px}.sbg-leg-r{right:13px}
+    .sbg-figure::after{content:"";position:absolute;left:7px;right:7px;bottom:-4px;height:8px;border-radius:50%;
+      background:radial-gradient(ellipse,rgba(10,25,78,.35),rgba(10,25,78,0) 70%)}
+    html[data-theme="dark"] .sbg-char small{color:#cbd5e1}
+    .sbg-walk-track{position:relative;height:92px;overflow:hidden;margin:.2rem 0 .1rem;border-radius:18px;
+      background:linear-gradient(180deg,rgba(186,230,253,.0),rgba(187,247,208,.55))}
+    .sbg-walker{position:absolute;bottom:8px;left:-76px;width:56px;animation:sbg-walk-across 15s linear infinite}
+    .sbg-walker.sbg-walk-back{animation:sbg-walk-back-across 19s linear infinite;animation-delay:6s;left:auto;right:-76px}
+    .sbg-walker .sbg-figure{animation:sbg-step-bob .42s ease-in-out infinite alternate}
+    .sbg-walker .sbg-leg-l{animation:sbg-leg-swing .42s ease-in-out infinite alternate}
+    .sbg-walker .sbg-leg-r{animation:sbg-leg-swing .42s ease-in-out infinite alternate-reverse}
+    .sbg-walker .sbg-arm-l{animation:sbg-arm-swing .42s ease-in-out infinite alternate}
+    .sbg-walker .sbg-arm-r{animation:sbg-arm-swing .42s ease-in-out infinite alternate-reverse}
+    .sbg-walker.sbg-wave .sbg-arm-r{animation:sbg-wave .55s ease-in-out infinite alternate}
+    @keyframes sbg-walk-across{0%{transform:translateX(0)}100%{transform:translateX(calc(100vw + 90px))}}
+    @keyframes sbg-walk-back-across{0%{transform:translateX(0) scaleX(-1)}100%{transform:translateX(calc(-100vw - 90px)) scaleX(-1)}}
+    @keyframes sbg-step-bob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-5px) rotate(2deg)}}
+    @keyframes sbg-leg-swing{from{transform:rotate(26deg)}to{transform:rotate(-26deg)}}
+    @keyframes sbg-arm-swing{from{transform:rotate(30deg)}to{transform:rotate(-18deg)}}
+    @keyframes sbg-wave{from{transform:rotate(-128deg)}to{transform:rotate(-88deg)}}
+    .sbg-speech-row{display:flex;align-items:flex-end;gap:.55rem;justify-content:center;margin:.45rem auto;max-width:34rem;padding:0 .4rem}
+    .sbg-mascot{flex:0 0 56px}
+    .sbg-speech{position:relative;flex:1;background:#fff;color:#0a194e;border:3px solid #0a194e;border-radius:18px;
+      padding:.6rem .8rem;font-weight:900;font-size:1rem;line-height:1.35;text-align:left;
+      box-shadow:0 8px 18px rgba(10,25,78,.20);animation:sbg-pop .35s ease-out}
+    .sbg-speech::before{content:"";position:absolute;left:-13px;bottom:16px;border:7px solid transparent;
+      border-right-color:#0a194e;border-left:0}
+    .sbg-speech::after{content:"";position:absolute;left:-7px;bottom:18px;border:5px solid transparent;
+      border-right-color:#fff;border-left:0}
+    .sbg-lang{display:flex;justify-content:center;gap:.45rem;flex-wrap:wrap;margin:.55rem 0}
+    .sbg-lang button{border:2px solid #cbd5e1;background:#fff;color:#0a194e;border-radius:999px;
+      padding:.42rem .95rem;font-weight:950;font-family:inherit;cursor:pointer;min-height:42px}
+    .sbg-lang button.sbg-sel{border-color:#FF9933;background:#fff7ed;box-shadow:0 0 0 3px rgba(255,153,51,.30)}
+    @media(prefers-reduced-motion:reduce){.sbg-figure,.sbg-walker,.sbg-walker .sbg-figure,
+      .sbg-walker .sbg-leg-l,.sbg-walker .sbg-leg-r,.sbg-walker .sbg-arm-l,.sbg-walker .sbg-arm-r,
+      .sbg-speech{animation:none!important}.sbg-walker{left:12%}.sbg-walker.sbg-walk-back{right:12%}}
+
     html[data-theme="light"] .fm-section-btn, html[data-theme="light"] .fm-pill,
     html[data-theme="light"] .fm-option, html[data-theme="light"] .fm-stop { background:#fff; }
 
@@ -1477,7 +1542,7 @@
     if(b&&(b.classList.contains('focus-mode')||b.classList.contains('quiz-clean-mode')))return false;
     return true;
   };</script>
-  <link rel="stylesheet" href="polish.css?v=20261222-strongbasegame2" />
+  <link rel="stylesheet" href="polish.css?v=20261222-strongbasegame3" />
 
   <style>
     /* Sanjivani Ramanujan Quiz — premium board stage (Maths Day house competition, temporary) */
@@ -1645,7 +1710,7 @@
   <!-- Navigation Header -->
   <header class="portal-header">
     <div class="brand-wrapper" style="cursor: pointer;" onclick="lpShowView('home')">
-      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261222-strongbasegame2" alt="DP MATH WORLD logo" width="46" height="46" /></div>
+      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261222-strongbasegame3" alt="DP MATH WORLD logo" width="46" height="46" /></div>
       <div class="portal-brand">
         <h1 id="headerPortalName">DP_MATH_QUIZ</h1>
         <p id="headerTagline">Maths Made Easy</p>
@@ -1718,7 +1783,7 @@
 
     <section class="lp-section lp-card sb-card" id="foundationMaths">
       <div class="sb-wrap">
-        <img class="sb-img" src="images/strong-base-maths.svg?v=20261222-strongbasegame2" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
+        <img class="sb-img" src="images/strong-base-maths.svg?v=20261222-strongbasegame3" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
         <div class="sb-copy">
           <span class="sb-badge">LKG – CLASS 8</span>
           <h3 class="sb-title">STRONG BASE <span>MATHS</span></h3>
@@ -2748,7 +2813,7 @@
     <div class="footer-layout">
       
       <div class="teacher-profile-dock">
-        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261222-strongbasegame2" alt="DP MATH WORLD logo" width="64" height="46" /></div>
+        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261222-strongbasegame3" alt="DP MATH WORLD logo" width="64" height="46" /></div>
         <div class="dock-info">
           <div class="dock-name" id="dockTeacherName"></div>
           <div class="dock-subline">
@@ -2791,14 +2856,14 @@
   </footer>
 
   <!-- Existing Configuration & Question Banks -->
-  <script src="config.js?v=20261222-strongbasegame2"></script>
-  <script src="questions.js?v=20261222-strongbasegame2"></script>
-  <script src="class5-questions.js?v=20261222-strongbasegame2"></script>
-  <script src="class6-questions.js?v=20261222-strongbasegame2"></script>
-  <script src="ssc-questions.js?v=20261222-strongbasegame2"></script>
-  <script src="ssc-reasoning-questions.js?v=20261222-strongbasegame2"></script>
-  <script src="ssc-english-questions.js?v=20261222-strongbasegame2"></script>
-  <script src="ssc-ga-questions.js?v=20261222-strongbasegame2"></script>
+  <script src="config.js?v=20261222-strongbasegame3"></script>
+  <script src="questions.js?v=20261222-strongbasegame3"></script>
+  <script src="class5-questions.js?v=20261222-strongbasegame3"></script>
+  <script src="class6-questions.js?v=20261222-strongbasegame3"></script>
+  <script src="ssc-questions.js?v=20261222-strongbasegame3"></script>
+  <script src="ssc-reasoning-questions.js?v=20261222-strongbasegame3"></script>
+  <script src="ssc-english-questions.js?v=20261222-strongbasegame3"></script>
+  <script src="ssc-ga-questions.js?v=20261222-strongbasegame3"></script>
 
   <!-- Firebase SDK Module (Firestore + Google Auth + Unique Mobile Lock) -->
   <script type="module">
@@ -8731,6 +8796,287 @@ if (typeof module !== "undefined" && module.exports) {
       { id: "shoot", icon: "🎯", name: "Shoot the Answer" }
     ];
     var sbgPick = { world: 1, section: "addition", game: "tap" };
+    // Character speech + language (Dibin 2026-12-22): comments are
+    // varied full sentences, not single words, in English (default),
+    // Malayalam or Hindi. Choice is saved on this device.
+    var SBG_TEXT = {
+      en: {
+        welcome: ["Hello friend! I am so happy you came to play with numbers today!",
+          "Welcome to Strong Base! Pick a world and let us start our maths adventure!",
+          "Hi there! My number friends and I have been waiting for you!",
+          "Ready to become a maths star? Choose a game and show me your magic!",
+          "Good to see you! Let us warm up our brains with some fun numbers!",
+          "Hello superstar! Every correct answer will make our stars shine brighter!"],
+        idle: ["I love walking around and thinking about numbers!",
+          "Did you know? Counting by twos is like little jumps: 2, 4, 6, 8!",
+          "My favourite game is catching the correct apple before it falls!",
+          "Numbers are friendly once you play with them every day!",
+          "Look at us walking! One step, two steps, we are counting already!",
+          "A little practice every day makes big maths feel easy!"],
+        start: ["Here we go! Read the question slowly and trust your brain!",
+          "Game time! Think carefully, then choose your answer with confidence!",
+          "Let us begin! I know you can solve every one of these!",
+          "Eyes on the numbers, superstar! Your first question is coming!",
+          "Take a deep breath and start. I am cheering for you!",
+          "Off we go on our number adventure. Good luck, champion!"],
+        praise: ["Wow, you caught the right answer! That was brilliant!",
+          "Your brain is super fast today! Keep going like this!",
+          "Amazing work! You solved that like a true maths star!",
+          "Yes! That answer is perfect. I am so proud of you!",
+          "Superb thinking! You made that question look easy!",
+          "Hurray! Another star for you. Your practice is paying off!",
+          "Excellent! You are getting stronger with every answer!",
+          "That is exactly right! Give yourself a big smile!",
+          "Wonderful! Your number sense is growing beautifully!",
+          "Great job, champion! Let us see if you can do the next one too!"],
+        streak: ["Three in a row! You are on fire today, superstar!",
+          "What a streak! Your brain is dancing with numbers!",
+          "Unstoppable! Keep this amazing run going!",
+          "You are answering faster and faster. Incredible!",
+          "A golden streak! The whole number family is clapping for you!",
+          "Wow, so many correct answers together! You are a maths hero!"],
+        encourage: ["Oops, watch the numbers carefully and try once more. You can do it!",
+          "Good try! Mistakes help our brains grow stronger every day.",
+          "Not this time, but do not give up. The next one is yours!",
+          "Take your time and think slowly. I believe in you!",
+          "Almost there! Check the numbers again in your mind.",
+          "Every champion makes mistakes. Learn from it and shine again!",
+          "That was a tricky one. Shake it off and try the next question!",
+          "Keep smiling! One wrong answer cannot stop a superstar like you."],
+        missed: ["Oh no, the correct answer slipped away! Watch it closely next time.",
+          "It fell before we could catch it. Faster basket next time, champion!",
+          "Time ran out, but that is okay. Speed comes with practice!",
+          "So close! Keep your eyes on the correct answer from the start."],
+        finishPerfect: ["Perfect score! You answered every single question correctly!",
+          "Ten out of ten! You are officially a Strong Base maths star!",
+          "Incredible! Not one mistake. The number family is celebrating you!"],
+        finishGreat: ["Wonderful work! You scored really well today!",
+          "Great game, champion! Your stars are shining bright!",
+          "Super effort! A little more practice and you will reach the top!"],
+        finishEffort: ["Great effort! Every game makes your brain stronger.",
+          "Well played! Practice again and watch your stars grow.",
+          "You did your best today, and that makes me proud. Play once more!"],
+        hints: { tap: "Tap the correct answer, superstar! Think first, then tap!",
+          balloon: "Pop the balloon with the correct answer inside it!",
+          treasure: "Choose the golden coin that hides the correct answer!",
+          catch: "Move the basket and catch the correct apple before it falls!",
+          catchTap: "Tap the apple with the correct answer, carefully!",
+          shoot: "Quick! Shoot the target with the correct answer!" },
+        chooseWorld: "Choose your world", levelMap: "Level map — pick a stage",
+        pickGame: "Pick a mini game", play: "Play", myStars: "My Stars",
+        perGame: "10 questions a game", starsDevice: "Stars stay on this device only.",
+        question: "Question {i} of 10", stop: "Stop", next: "Next →",
+        seeStars: "See My Stars ⭐", freePreview: "Free preview", openForYou: "Open for you 🌟",
+        answerIs: "The answer is {a}.", bestStreak: "Best streak: {n} in a row!",
+        myStarsDevice: "My Stars on this device: {n}", playAgain: "Play Again",
+        chooseAnother: "Choose Another Game", backHome: "Back to Home",
+        games: { tap: "Tap & Win", balloon: "Balloon Pop", treasure: "Treasure Coins",
+                 catch: "Catch the Answer", shoot: "Shoot the Answer" }
+      },
+      ml: {
+        welcome: ["ഹലോ കൂട്ടുകാരാ! ഇന്ന് നമ്പറുകളുമായി കളിക്കാൻ വന്നതിൽ എനിക്ക് വലിയ സന്തോഷം!",
+          "Strong Base-ലേക്ക് സ്വാഗതം! ഒരു world തിരഞ്ഞെടുത്ത് നമ്മുടെ maths adventure തുടങ്ങാം!",
+          "ഹായ്! ഞാനും എന്റെ number കൂട്ടുകാരും നിന്നെ കാത്തിരിക്കുകയായിരുന്നു!",
+          "Maths star ആകാൻ ready ആണോ? ഒരു game തിരഞ്ഞെടുത്ത് നിന്റെ കഴിവ് കാണിക്കൂ!",
+          "നിന്നെ കണ്ടതിൽ സന്തോഷം! രസകരമായ നമ്പറുകൾ കൊണ്ട് തലച്ചോറ് ചൂടാക്കാം!",
+          "ഹലോ superstar! ഓരോ ശരിയായ ഉത്തരവും നമ്മുടെ നക്ഷത്രങ്ങളെ കൂടുതൽ തിളക്കും!"],
+        idle: ["നടന്നു നടന്ന് നമ്പറുകളെക്കുറിച്ച് ചിന്തിക്കാൻ എനിക്ക് വലിയ ഇഷ്ടമാണ്!",
+          "അറിയാമോ? രണ്ട് വീതം എണ്ണുന്നത് ചെറിയ ചാട്ടങ്ങൾ പോലെയാണ്: 2, 4, 6, 8!",
+          "വീഴുന്നതിന് മുമ്പ് ശരിയായ ആപ്പിൾ പിടിക്കുന്നതാണ് എന്റെ ഇഷ്ടപ്പെട്ട game!",
+          "എല്ലാ ദിവസവും കളിച്ചാൽ നമ്പറുകൾ നമ്മുടെ നല്ല കൂട്ടുകാരാകും!",
+          "ഞങ്ങൾ നടക്കുന്നത് നോക്കൂ! ഒരു ചുവട്, രണ്ട് ചുവട്, നമ്മൾ എണ്ണിത്തുടങ്ങി!",
+          "എല്ലാ ദിവസവും കുറച്ച് practice ചെയ്താൽ വലിയ maths-ഉം എളുപ്പമാകും!"],
+        start: ["തുടങ്ങാം! ചോദ്യം സാവധാനം വായിച്ച് നിന്റെ തലച്ചോറിനെ വിശ്വസിക്കൂ!",
+          "Game time! നന്നായി ചിന്തിച്ച് ആത്മവിശ്വാസത്തോടെ ഉത്തരം തിരഞ്ഞെടുക്കൂ!",
+          "നമുക്ക് തുടങ്ങാം! ഇതെല്ലാം നിനക്ക് ചെയ്യാൻ പറ്റുമെന്ന് എനിക്കറിയാം!",
+          "നമ്പറുകളിലേക്ക് ശ്രദ്ധിക്കൂ superstar! ആദ്യത്തെ ചോദ്യം വരുന്നു!",
+          "ആഴത്തിൽ ശ്വാസമെടുത്ത് തുടങ്ങൂ. ഞാൻ നിനക്കുവേണ്ടി cheer ചെയ്യുന്നു!",
+          "നമ്മുടെ number adventure തുടങ്ങി. All the best, champion!"],
+        praise: ["വാവ്, ശരിയായ ഉത്തരം നീ പിടിച്ചു! അത് അടിപൊളിയായിരുന്നു!",
+          "ഇന്ന് നിന്റെ തലച്ചോറ് വളരെ fast ആണ്! ഇങ്ങനെ തന്നെ മുന്നോട്ട് പോകൂ!",
+          "അത്ഭുതകരമായ work! ഒരു യഥാർത്ഥ maths star-നെ പോലെ നീ അത് ചെയ്തു!",
+          "അതെ! ആ ഉത്തരം perfect ആണ്. നിന്നെക്കുറിച്ച് എനിക്ക് അഭിമാനമുണ്ട്!",
+          "ഗംഭീരമായ ചിന്ത! ആ ചോദ്യം നീ വളരെ എളുപ്പമാക്കി!",
+          "ഹുറേ! നിനക്ക് ഒരു നക്ഷത്രം കൂടി. നിന്റെ practice ഫലം തരുന്നു!",
+          "മികച്ചത്! ഓരോ ഉത്തരത്തിലും നീ കൂടുതൽ ശക്തനാകുന്നു!",
+          "അത് കൃത്യമായി ശരിയാണ്! നിനക്ക് തന്നെ ഒരു വലിയ പുഞ്ചിരി കൊടുക്കൂ!",
+          "അത്ഭുതം! നിന്റെ number sense മനോഹരമായി വളരുന്നു!",
+          "നല്ല work, champion! അടുത്തതും നിനക്ക് പറ്റുമോ എന്ന് നോക്കാം!"],
+        streak: ["തുടർച്ചയായി മൂന്ന് ശരി! ഇന്ന് നീ തീപ്പൊരിയാണ്, superstar!",
+          "എന്തൊരു streak! നിന്റെ തലച്ചോറ് നമ്പറുകളോടൊപ്പം നൃത്തം ചെയ്യുന്നു!",
+          "തടയാൻ പറ്റില്ല! ഈ അത്ഭുതകരമായ ഓട്ടം തുടരൂ!",
+          "നീ കൂടുതൽ കൂടുതൽ വേഗത്തിൽ ഉത്തരം പറയുന്നു. അവിശ്വസനീയം!",
+          "ഒരു golden streak! number family മുഴുവൻ നിനക്കുവേണ്ടി കൈയടിക്കുന്നു!",
+          "വാവ്, ഒരുമിച്ച് ഇത്രയും ശരിയായ ഉത്തരങ്ങൾ! നീ ഒരു maths hero ആണ്!"],
+        encourage: ["അയ്യോ, നമ്പറുകൾ ശ്രദ്ധയോടെ നോക്കി ഒന്നുകൂടി ശ്രമിക്കൂ. നിനക്ക് പറ്റും!",
+          "നല്ല ശ്രമം! തെറ്റുകൾ എല്ലാ ദിവസവും നമ്മുടെ തലച്ചോറിനെ ശക്തമാക്കും.",
+          "ഇത്തവണ അല്ല, പക്ഷേ വിട്ടുകൊടുക്കരുത്. അടുത്തത് നിന്റേതാണ്!",
+          "സമയമെടുത്ത് സാവധാനം ചിന്തിക്കൂ. എനിക്ക് നിന്നിൽ വിശ്വാസമുണ്ട്!",
+          "ഏകദേശം എത്തി! നമ്പറുകൾ മനസ്സിൽ ഒന്നുകൂടി പരിശോധിക്കൂ.",
+          "എല്ലാ champion-മാരും തെറ്റ് ചെയ്യും. അതിൽ നിന്ന് പഠിച്ച് വീണ്ടും തിളങ്ങൂ!",
+          "അത് ഒരു tricky ചോദ്യമായിരുന്നു. അത് വിട്ട് അടുത്ത ചോദ്യം ശ്രമിക്കൂ!",
+          "പുഞ്ചിരിച്ചുകൊണ്ടിരിക്കൂ! ഒരു തെറ്റായ ഉത്തരത്തിന് നിന്നെപ്പോലൊരു superstar-നെ തടയാൻ പറ്റില്ല."],
+        missed: ["അയ്യോ, ശരിയായ ഉത്തരം വഴുതിപ്പോയി! അടുത്ത തവണ ശ്രദ്ധയോടെ നോക്കൂ.",
+          "പിടിക്കുന്നതിന് മുമ്പ് അത് വീണു. അടുത്ത തവണ basket കൂടുതൽ വേഗത്തിൽ, champion!",
+          "സമയം തീർന്നു, പക്ഷേ സാരമില്ല. practice കൊണ്ട് വേഗം വരും!",
+          "വളരെ അടുത്തെത്തി! തുടക്കം മുതൽ ശരിയായ ഉത്തരത്തിൽ കണ്ണ് വെക്കൂ."],
+        finishPerfect: ["Perfect score! എല്ലാ ചോദ്യങ്ങൾക്കും നീ ശരിയായി ഉത്തരം പറഞ്ഞു!",
+          "പത്തിൽ പത്ത്! നീ ഔദ്യോഗികമായി ഒരു Strong Base maths star ആണ്!",
+          "അവിശ്വസനീയം! ഒരു തെറ്റുപോലുമില്ല. number family നിന്നെ ആഘോഷിക്കുന്നു!"],
+        finishGreat: ["അത്ഭുതകരമായ work! ഇന്ന് നീ വളരെ നന്നായി score ചെയ്തു!",
+          "നല്ല game, champion! നിന്റെ നക്ഷത്രങ്ങൾ തിളങ്ങുന്നു!",
+          "ഗംഭീര ശ്രമം! കുറച്ചുകൂടി practice ചെയ്താൽ നീ മുകളിൽ എത്തും!"],
+        finishEffort: ["നല്ല ശ്രമം! ഓരോ game-ഉം നിന്റെ തലച്ചോറിനെ ശക്തമാക്കും.",
+          "നന്നായി കളിച്ചു! വീണ്ടും practice ചെയ്ത് നക്ഷത്രങ്ങൾ വളരുന്നത് കാണൂ.",
+          "ഇന്ന് നീ നിന്റെ ഏറ്റവും നല്ലത് ചെയ്തു, അതിൽ എനിക്ക് അഭിമാനമുണ്ട്. ഒന്നുകൂടി കളിക്കൂ!"],
+        hints: { tap: "ശരിയായ ഉത്തരം tap ചെയ്യൂ, superstar! ആദ്യം ചിന്തിക്കൂ, പിന്നെ tap ചെയ്യൂ!",
+          balloon: "ശരിയായ ഉത്തരമുള്ള balloon പൊട്ടിക്കൂ!",
+          treasure: "ശരിയായ ഉത്തരം ഒളിപ്പിച്ച golden coin തിരഞ്ഞെടുക്കൂ!",
+          catch: "Basket നീക്കി വീഴുന്നതിന് മുമ്പ് ശരിയായ ആപ്പിൾ പിടിക്കൂ!",
+          catchTap: "ശരിയായ ഉത്തരമുള്ള ആപ്പിൾ ശ്രദ്ധയോടെ tap ചെയ്യൂ!",
+          shoot: "വേഗം! ശരിയായ ഉത്തരമുള്ള target shoot ചെയ്യൂ!" },
+        chooseWorld: "നിന്റെ world തിരഞ്ഞെടുക്കൂ", levelMap: "Level map — ഒരു stage തിരഞ്ഞെടുക്കൂ",
+        pickGame: "ഒരു mini game തിരഞ്ഞെടുക്കൂ", play: "കളിക്കൂ", myStars: "എന്റെ നക്ഷത്രങ്ങൾ",
+        perGame: "ഒരു game-ന് 10 ചോദ്യങ്ങൾ", starsDevice: "നക്ഷത്രങ്ങൾ ഈ device-ൽ മാത്രം നിൽക്കും.",
+        question: "ചോദ്യം {i} / 10", stop: "നിർത്തൂ", next: "അടുത്തത് →",
+        seeStars: "എന്റെ നക്ഷത്രങ്ങൾ കാണൂ ⭐", freePreview: "Free preview", openForYou: "നിനക്ക് open ആണ് 🌟",
+        answerIs: "ഉത്തരം {a} ആണ്.", bestStreak: "ഏറ്റവും നല്ല streak: തുടർച്ചയായി {n}!",
+        myStarsDevice: "ഈ device-ൽ എന്റെ നക്ഷത്രങ്ങൾ: {n}", playAgain: "വീണ്ടും കളിക്കൂ",
+        chooseAnother: "വേറെ game തിരഞ്ഞെടുക്കൂ", backHome: "Home-ലേക്ക് മടങ്ങൂ",
+        games: { tap: "Tap & Win", balloon: "Balloon Pop", treasure: "Treasure Coins",
+                 catch: "ഉത്തരം പിടിക്കൂ", shoot: "ഉത്തരം Shoot ചെയ്യൂ" }
+      },
+      hi: {
+        welcome: ["नमस्ते दोस्त! आज नंबरों के साथ खेलने आए, मुझे बहुत खुशी हुई!",
+          "Strong Base में स्वागत है! एक world चुनो और हमारा maths adventure शुरू करते हैं!",
+          "हाय! मैं और मेरे number दोस्त तुम्हारा इंतज़ार कर रहे थे!",
+          "Maths star बनने के लिए तैयार हो? एक game चुनो और अपना कमाल दिखाओ!",
+          "तुम्हें देखकर अच्छा लगा! मज़ेदार नंबरों से दिमाग को गरम करते हैं!",
+          "नमस्ते superstar! हर सही जवाब हमारे सितारों को और चमकाएगा!"],
+        idle: ["मुझे घूमते हुए नंबरों के बारे में सोचना बहुत पसंद है!",
+          "जानते हो? दो-दो करके गिनना छोटी छलांगों जैसा है: 2, 4, 6, 8!",
+          "गिरने से पहले सही सेब पकड़ना मेरा सबसे पसंदीदा game है!",
+          "रोज़ खेलोगे तो नंबर तुम्हारे अच्छे दोस्त बन जाएंगे!",
+          "हमें चलते हुए देखो! एक कदम, दो कदम, हम गिनना शुरू कर चुके हैं!",
+          "रोज़ थोड़ी practice से बड़ी maths भी आसान लगने लगेगी!"],
+        start: ["चलो शुरू करते हैं! सवाल धीरे-धीरे पढ़ो और अपने दिमाग पर भरोसा करो!",
+          "Game time! अच्छे से सोचो, फिर पूरे विश्वास से जवाब चुनो!",
+          "शुरू करते हैं! मुझे पता है तुम ये सब हल कर सकते हो!",
+          "नंबरों पर ध्यान दो, superstar! तुम्हारा पहला सवाल आ रहा है!",
+          "गहरी सांस लो और शुरू करो। मैं तुम्हारे लिए cheer कर रहा हूँ!",
+          "हमारा number adventure शुरू हुआ। शुभकामनाएं, champion!"],
+        praise: ["वाह, तुमने सही जवाब पकड़ लिया! यह शानदार था!",
+          "आज तुम्हारा दिमाग बहुत तेज़ है! ऐसे ही आगे बढ़ते रहो!",
+          "अद्भुत काम! तुमने सच्चे maths star की तरह हल किया!",
+          "हाँ! यह जवाब बिल्कुल सही है। मुझे तुम पर गर्व है!",
+          "शानदार सोच! तुमने उस सवाल को बहुत आसान बना दिया!",
+          "हुर्रे! तुम्हारे लिए एक और सितारा। तुम्हारी practice रंग ला रही है!",
+          "बहुत बढ़िया! हर जवाब के साथ तुम और मज़बूत हो रहे हो!",
+          "यह बिल्कुल सही है! अपने आप को एक बड़ी मुस्कान दो!",
+          "वाह! तुम्हारी number समझ बहुत सुंदर तरीके से बढ़ रही है!",
+          "बहुत अच्छा, champion! देखते हैं अगला भी कर पाते हो या नहीं!"],
+        streak: ["लगातार तीन सही! आज तुम आग की तरह तेज़ हो, superstar!",
+          "क्या streak है! तुम्हारा दिमाग नंबरों के साथ नाच रहा है!",
+          "रुकना मुश्किल है! यह अद्भुत दौड़ जारी रखो!",
+          "तुम और तेज़ जवाब दे रहे हो। अविश्वसनीय!",
+          "एक सुनहरी streak! पूरा number परिवार तुम्हारे लिए ताली बजा रहा है!",
+          "वाह, एक साथ इतने सही जवाब! तुम maths hero हो!"],
+        encourage: ["अरे, नंबरों को ध्यान से देखो और एक बार फिर कोशिश करो। तुम कर सकते हो!",
+          "अच्छी कोशिश! गलतियाँ हर दिन हमारे दिमाग को मज़बूत बनाती हैं।",
+          "इस बार नहीं, लेकिन हार मत मानो। अगला तुम्हारा है!",
+          "समय लो और धीरे-धीरे सोचो। मुझे तुम पर विश्वास है!",
+          "लगभग पहुँच गए! मन में नंबरों को एक बार फिर जाँचो।",
+          "हर champion गलती करता है। उससे सीखो और फिर चमको!",
+          "वह एक tricky सवाल था। उसे छोड़ो और अगला सवाल आज़माओ!",
+          "मुस्कुराते रहो! एक गलत जवाब तुम जैसे superstar को नहीं रोक सकता।"],
+        missed: ["अरे नहीं, सही जवाब फिसल गया! अगली बार ध्यान से देखना।",
+          "पकड़ने से पहले वह गिर गया। अगली बार basket और तेज़, champion!",
+          "समय खत्म हो गया, लेकिन कोई बात नहीं। Practice से गति आती है!",
+          "बहुत पास पहुँचे! शुरू से सही जवाब पर नज़र रखो।"],
+        finishPerfect: ["Perfect score! तुमने हर सवाल का सही जवाब दिया!",
+          "दस में दस! तुम आधिकारिक रूप से Strong Base maths star हो!",
+          "अविश्वसनीय! एक भी गलती नहीं। Number परिवार तुम्हारा जश्न मना रहा है!"],
+        finishGreat: ["अद्भुत काम! आज तुमने बहुत अच्छा score किया!",
+          "बढ़िया game, champion! तुम्हारे सितारे चमक रहे हैं!",
+          "शानदार कोशिश! थोड़ी और practice और तुम सबसे ऊपर पहुँचोगे!"],
+        finishEffort: ["अच्छी कोशिश! हर game तुम्हारे दिमाग को मज़बूत बनाता है।",
+          "अच्छा खेले! फिर practice करो और सितारों को बढ़ते देखो।",
+          "आज तुमने अपना सबसे अच्छा किया, और मुझे तुम पर गर्व है। एक बार और खेलो!"],
+        hints: { tap: "सही जवाब tap करो, superstar! पहले सोचो, फिर tap करो!",
+          balloon: "सही जवाब वाले balloon को फोड़ो!",
+          treasure: "सही जवाब छिपाने वाला सुनहरा सिक्का चुनो!",
+          catch: "Basket हिलाओ और गिरने से पहले सही सेब पकड़ो!",
+          catchTap: "सही जवाब वाले सेब को ध्यान से tap करो!",
+          shoot: "जल्दी! सही जवाब वाले target को shoot करो!" },
+        chooseWorld: "अपना world चुनो", levelMap: "Level map — एक stage चुनो",
+        pickGame: "एक mini game चुनो", play: "खेलो", myStars: "मेरे सितारे",
+        perGame: "एक game में 10 सवाल", starsDevice: "सितारे सिर्फ इस device पर रहते हैं।",
+        question: "सवाल {i} / 10", stop: "रोको", next: "अगला →",
+        seeStars: "मेरे सितारे देखो ⭐", freePreview: "Free preview", openForYou: "तुम्हारे लिए open है 🌟",
+        answerIs: "जवाब {a} है।", bestStreak: "सबसे अच्छी streak: लगातार {n}!",
+        myStarsDevice: "इस device पर मेरे सितारे: {n}", playAgain: "फिर खेलो",
+        chooseAnother: "दूसरा game चुनो", backHome: "Home पर वापस जाओ",
+        games: { tap: "Tap & Win", balloon: "Balloon Pop", treasure: "Treasure Coins",
+                 catch: "जवाब पकड़ो", shoot: "जवाब Shoot करो" }
+      }
+    };
+    var sbgLastLine = {};
+    var sbgWelcomeLine = null;
+    function sbgLang() {
+      try {
+        var l = localStorage.getItem("dpStrongBaseGameLang");
+        return (l === "ml" || l === "hi" || l === "en") ? l : "en";
+      } catch (e) { return "en"; }
+    }
+    function sbgT() { return SBG_TEXT[sbgLang()] || SBG_TEXT.en; }
+    function sbgSay(kind) {
+      var lines = sbgT()[kind] || SBG_TEXT.en[kind] || [""];
+      var key = sbgLang() + ":" + kind, i;
+      do { i = Math.floor(Math.random() * lines.length); }
+      while (lines.length > 1 && i === sbgLastLine[key]);
+      sbgLastLine[key] = i;
+      return lines[i];
+    }
+    function sbgFill(text, vals) {
+      return String(text).replace(/\{(\w+)\}/g, function (m, k) {
+        return vals && vals[k] !== undefined ? vals[k] : m;
+      });
+    }
+    function sbgSetLang(lang) {
+      try { localStorage.setItem("dpStrongBaseGameLang", lang); } catch (e) {}
+      sbgWelcomeLine = null;
+      if (sbgState && sbgState.q) {
+        sbgStopLoops();
+        sbgRenderQ(sbgState.feedback || "", sbgState.celebrate);
+      } else {
+        sbgRender();
+      }
+    }
+    function sbgLangHtml() {
+      var cur = sbgLang();
+      return '<div class="sbg-lang" role="group" aria-label="Character language">' +
+        [["en", "English"], ["ml", "മലയാളം"], ["hi", "हिन्दी"]].map(function (p) {
+          return '<button type="button" class="' + (cur === p[0] ? "sbg-sel" : "") +
+            '" aria-pressed="' + (cur === p[0]) + '" onclick="sbgSetLang(\'' + p[0] + '\')">' +
+            p[1] + "</button>";
+        }).join("") + "</div>";
+    }
+    function sbgFigureHtml(ch, delay) {
+      return '<div class="sbg-figure" style="--c:' + ch.c + ';animation-delay:' + delay + 's">' +
+        '<span class="sbg-arm sbg-arm-l"></span><span class="sbg-arm sbg-arm-r"></span>' +
+        '<div class="sbg-body"><span class="sbg-shine"></span>' +
+        '<span class="sbg-eye sbg-eye-l"></span><span class="sbg-eye sbg-eye-r"></span>' +
+        '<span class="sbg-cheek sbg-cheek-l"></span><span class="sbg-cheek sbg-cheek-r"></span>' +
+        '<span class="sbg-num">' + ch.n + '</span><span class="sbg-mouth"></span></div>' +
+        '<span class="sbg-leg sbg-leg-l"></span><span class="sbg-leg sbg-leg-r"></span></div>';
+    }
+    function sbgSpeechHtml(line, charIdx) {
+      var ch = SBG_CHARS[(charIdx || 0) % SBG_CHARS.length];
+      return '<div class="sbg-speech-row"><div class="sbg-char sbg-mascot" aria-hidden="true">' +
+        sbgFigureHtml(ch, 0) + '</div><div class="sbg-speech" aria-live="polite">' +
+        line + "</div></div>";
+    }
+
     var sbgState = null;
     function sbgStarsTotal() {
       try { return Number(localStorage.getItem("dpStrongBaseGameStars") || 0) || 0; }
@@ -8741,42 +9087,49 @@ if (typeof module !== "undefined" && module.exports) {
     }
     function sbgCharsHtml() {
       return '<div class="sbg-chars" aria-hidden="true">' + SBG_CHARS.map(function (ch, i) {
-        return '<div class="sbg-char"><div class="sbg-body" style="background:' + ch.c +
-          ';animation-delay:' + (i * 0.15) + 's">' + ch.n + '</div><small>' + ch.name + "</small></div>";
+        return '<div class="sbg-char">' + sbgFigureHtml(ch, i * 0.15) +
+          "<small>" + ch.name + "</small></div>";
       }).join("") + "</div>";
+    }
+    function sbgWalkHtml() {
+      return '<div class="sbg-walk-track" aria-hidden="true">' +
+        '<div class="sbg-char sbg-walker sbg-wave">' + sbgFigureHtml(SBG_CHARS[0], 0) + "</div>" +
+        '<div class="sbg-char sbg-walker sbg-walk-back">' + sbgFigureHtml(SBG_CHARS[4], 0) + "</div></div>";
     }
     function sbgRender() {
       var root = document.getElementById("sbgRoot");
       if (!root || sbgState) return;
-      var full = fmHasFullAccess();
+      var full = fmHasFullAccess(), t = sbgT();
+      if (!sbgWelcomeLine) sbgWelcomeLine = sbgSay("welcome");
       root.innerHTML =
-        '<div class="sbg-hero">' + sbgCharsHtml() +
-        '<div class="sbg-stats"><span class="sbg-stat">⭐ My Stars: ' + sbgStarsTotal() + "</span>" +
-        '<span class="sbg-stat">🎮 10 questions a game</span></div></div>' +
-        '<div class="fm-row-label">Choose your world</div><div class="sbg-worlds">' +
+        '<div class="sbg-hero">' + sbgLangHtml() + sbgCharsHtml() + sbgWalkHtml() +
+        sbgSpeechHtml(sbgWelcomeLine, 0) +
+        '<div class="sbg-stats"><span class="sbg-stat">⭐ ' + t.myStars + ": " + sbgStarsTotal() + "</span>" +
+        '<span class="sbg-stat">🎮 ' + t.perGame + "</span></div></div>" +
+        '<div class="fm-row-label">' + t.chooseWorld + '</div><div class="sbg-worlds">' +
         SBG_WORLDS.map(function (w) {
           var locked = !full && w.level > 1;
           return '<button type="button" class="sbg-world' + (sbgPick.world === w.level ? " sbg-sel" : "") +
             '" aria-pressed="' + (sbgPick.world === w.level) + '" onclick="sbgPickWorld(' + w.level + ')">' +
             '<span class="sbg-wico" aria-hidden="true">' + w.icon + "</span><b>" + w.name + (locked ? " 🔒" : "") +
-            "</b><span>" + w.classes + "<br/>" + (locked ? w.note : (w.level === 1 ? "Free preview" : "Open for you 🌟")) +
+            "</b><span>" + w.classes + "<br/>" + (locked ? w.note : (w.level === 1 ? t.freePreview : t.openForYou)) +
             "</span></button>";
         }).join("") + "</div>" +
-        '<div class="fm-row-label">Level map — pick a stage</div><div class="sbg-map">' +
+        '<div class="fm-row-label">' + t.levelMap + '</div><div class="sbg-map">' +
         FM_SECTIONS.map(function (sec) {
           return '<button type="button" class="sbg-stage' + (sbgPick.section === sec.id ? " sbg-sel" : "") +
             '" aria-pressed="' + (sbgPick.section === sec.id) + '" onclick="sbgPickSection(\'' + sec.id + '\')">' +
             sec.icon + "<br/>" + sec.name + "</button>";
         }).join("") + "</div>" +
-        '<div class="fm-row-label">Pick a mini game</div><div class="sbg-games">' +
+        '<div class="fm-row-label">' + t.pickGame + '</div><div class="sbg-games">' +
         SBG_GAMES.map(function (g) {
           return '<button type="button" class="sbg-game' + (sbgPick.game === g.id ? " sbg-sel" : "") +
             '" aria-pressed="' + (sbgPick.game === g.id) + '" onclick="sbgPickGame(\'' + g.id + '\')">' +
-            '<span class="sbg-gico" aria-hidden="true">' + g.icon + "</span>" + g.name + "</button>";
+            '<span class="sbg-gico" aria-hidden="true">' + g.icon + "</span>" + (t.games[g.id] || g.name) + "</button>";
         }).join("") + "</div>" +
-        '<button type="button" class="fm-start" onclick="sbgStart()">▶ Play ' +
-        SBG_GAMES.filter(function (g) { return g.id === sbgPick.game; })[0].name + "</button>" +
-        '<p class="fm-best">Stars stay on this device only.</p>';
+        '<button type="button" class="fm-start" onclick="sbgStart()">▶ ' + t.play + " " +
+        (t.games[sbgPick.game] || "") + "</button>" +
+        '<p class="fm-best">' + t.starsDevice + "</p>";
     }
     function sbgPickWorld(level) { sbgPick.world = level; sbgRender(); }
     function sbgPickSection(id) { sbgPick.section = id; sbgRender(); }
@@ -8789,7 +9142,8 @@ if (typeof module !== "undefined" && module.exports) {
       if (!fmHasFullAccess() && !fmPreviewAllowed(sbgPick.world, "practice")) { fmShowLocked(); return; }
       fmStopGame(true);
       sbgState = { world: sbgPick.world, section: sbgPick.section, game: sbgPick.game,
-                   index: 0, score: 0, streak: 0, bestStreak: 0, hearts: 3, locked: false, q: null };
+                   index: 0, score: 0, streak: 0, bestStreak: 0, hearts: 3, locked: false, q: null,
+                   speech: sbgSay("start"), feedback: "", celebrate: false, picked: null };
       document.getElementById("fmSetup").style.display = "none";
       document.getElementById("fmPlayer").style.display = "block";
       document.body.classList.add("focus-mode");
@@ -8810,7 +9164,8 @@ if (typeof module !== "undefined" && module.exports) {
       var st = sbgState;
       if (!st) return;
       st.q = fmGenerate(st.section, st.world);
-      st.locked = false;
+      st.locked = false; st.feedback = ""; st.celebrate = false;
+      if (st.index > 0) st.speech = sbgSay("idle");
       st.basketX = 50; st.apples = null; st.spots = null; st.picked = null;
       sbgRenderQ("");
     }
@@ -8818,22 +9173,21 @@ if (typeof module !== "undefined" && module.exports) {
       var st = sbgState, q = st.q;
       if (st.game === "catch") { sbgRenderCatch(feedback, celebrate); return; }
       if (st.game === "shoot") { sbgRenderShoot(feedback, celebrate); return; }
-      var gameName = SBG_GAMES.filter(function (g) { return g.id === st.game; })[0].name;
+      var t = sbgT();
+      var gameName = t.games[st.game] || st.game;
       var optClass = st.game === "balloon" ? "sbg-opt sbg-balloon"
         : st.game === "treasure" ? "sbg-opt sbg-coin" : "sbg-opt";
       document.getElementById("fmPlayer").innerHTML =
         '<div class="sbg-play">' + (celebrate ? sbgConfetti() : "") +
-        '<div class="fm-play-head"><span>' + gameName + " • " + fmSectionName(st.section) +
-        "</span><span>Question " + (st.index + 1) + " of 10</span>" +
-        "<span>⭐ " + st.score + (st.streak >= 2 ? " 🔥 " + st.streak : "") +
-        " &nbsp;" + "❤️".repeat(Math.max(0, st.hearts)) + "</span>" +
-        '<button type="button" class="fm-stop" onclick="sbgQuit()">✕ Stop</button></div>' +
-        sbgCharsHtml() +
+        sbgHeadHtml(gameName) +
         '<div class="fm-question" aria-live="polite">' + q.text + "</div>" +
-        '<div class="fm-feedback" id="sbgFeedback">' + (feedback || "") + "</div>" +
+        '<div class="fm-feedback" id="sbgFeedback">' + (feedback || t.hints[st.game] || "") + "</div>" +
         '<div class="sbg-opts">' + q.options.map(function (opt) {
-          return '<button type="button" class="' + optClass + '" onclick="sbgAnswer(' + opt + ')">' + opt + "</button>";
-        }).join("") + '</div><div id="sbgNextRow"></div></div>';
+          var cls = optClass + (st.locked && opt === q.answer ? " sbg-right"
+            : st.locked && opt === st.picked ? " sbg-wrong" : "");
+          return '<button type="button" class="' + cls + '" ' +
+            (st.locked ? "disabled" : 'onclick="sbgAnswer(' + opt + ')"') + ">" + opt + "</button>";
+        }).join("") + "</div>" + sbgNextRowHtml() + "</div>";
     }
 
     // --- Catch the Answer / Shoot the Answer (2026-12-22) ---
@@ -8851,18 +9205,20 @@ if (typeof module !== "undefined" && module.exports) {
       st.raf = null; st.timer = null;
     }
     function sbgHeadHtml(gameName) {
-      var st = sbgState;
+      var st = sbgState, t = sbgT();
       return '<div class="fm-play-head"><span>' + gameName + " • " + fmSectionName(st.section) +
-        "</span><span>Question " + (st.index + 1) + " of 10</span>" +
+        "</span><span>" + sbgFill(t.question, { i: st.index + 1 }) + "</span>" +
         "<span>⭐ " + st.score + (st.streak >= 2 ? " 🔥 " + st.streak : "") +
         " &nbsp;" + "❤️".repeat(Math.max(0, st.hearts)) + "</span>" +
-        '<button type="button" class="fm-stop" onclick="sbgQuit()">✕ Stop</button></div>';
+        '<button type="button" class="fm-stop" onclick="sbgQuit()">✕ ' + t.stop + "</button></div>" +
+        sbgLangHtml() + sbgSpeechHtml(st.speech || "", st.index);
     }
     function sbgNextRowHtml() {
       var st = sbgState;
       if (!st.locked) return '<div id="sbgNextRow"></div>';
+      var t = sbgT();
       return '<div id="sbgNextRow"><button type="button" class="fm-next" onclick="sbgAdvance()">' +
-        (st.index >= 9 ? "See My Stars ⭐" : "Next →") + "</button></div>";
+        (st.index >= 9 ? t.seeStars : t.next) + "</button></div>";
     }
     // Shared scoring for catch/shoot. value = picked answer, null = missed/timeout.
     function sbgResolve(value) {
@@ -8874,10 +9230,11 @@ if (typeof module !== "undefined" && module.exports) {
       var right = value === st.q.answer;
       if (right) { st.score++; st.streak++; if (st.streak > st.bestStreak) st.bestStreak = st.streak; }
       else { st.streak = 0; st.hearts = Math.max(0, st.hearts - 1); }
-      var fb = right ? FM_PRAISE[Math.floor(Math.random() * FM_PRAISE.length)]
-        : (value === null ? "Oops, it slipped away! The answer is " + st.q.answer + ". 💪"
-                          : "Good try! The answer is " + st.q.answer + ". You can do the next one! 💪");
-      sbgRenderQ(fb, right);
+      st.speech = right ? (st.streak >= 3 ? sbgSay("streak") : sbgSay("praise"))
+        : (value === null ? sbgSay("missed") : sbgSay("encourage"));
+      st.feedback = right ? "" : sbgFill(sbgT().answerIs, { a: st.q.answer }) + " 💪";
+      st.celebrate = right;
+      sbgRenderQ(st.feedback, right);
     }
     function sbgRenderCatch(feedback, celebrate) {
       var st = sbgState, q = st.q, reduced = sbgReducedMotion();
@@ -8900,10 +9257,10 @@ if (typeof module !== "undefined" && module.exports) {
       }).join("");
       document.getElementById("fmPlayer").innerHTML =
         '<div class="sbg-play">' + (celebrate ? sbgConfetti() : "") +
-        sbgHeadHtml("🧺 Catch the Answer") +
+        sbgHeadHtml("🧺 " + sbgT().games.catch) +
         '<div class="fm-question" aria-live="polite">' + q.text + "</div>" +
         '<div class="fm-feedback">' + (feedback ||
-          (reduced ? "Tap the correct apple! 🍎" : "Move the basket and catch the correct apple! 🧺")) + "</div>" +
+          (reduced ? sbgT().hints.catchTap : sbgT().hints.catch)) + "</div>" +
         '<div class="sbg-arena" id="sbgArena" tabindex="0" role="application" ' +
         'aria-label="Catch the correct falling answer. Drag, tap the arrows, or use keyboard arrow keys.">' +
         applesHtml +
@@ -8981,9 +9338,9 @@ if (typeof module !== "undefined" && module.exports) {
       }).join("");
       document.getElementById("fmPlayer").innerHTML =
         '<div class="sbg-play">' + (celebrate ? sbgConfetti() : "") +
-        sbgHeadHtml("🎯 Shoot the Answer") +
+        sbgHeadHtml("🎯 " + sbgT().games.shoot) +
         '<div class="fm-question" aria-live="polite">' + q.text + "</div>" +
-        '<div class="fm-feedback">' + (feedback || "Quick! Shoot the correct answer! 🎯") + "</div>" +
+        '<div class="fm-feedback">' + (feedback || sbgT().hints.shoot) + "</div>" +
         '<div class="sbg-timer" aria-hidden="true"><i id="sbgTimerBar" style="width:' +
         Math.max(0, (st.timeLeft / st.timeTotal) * 100) + '%"></i></div>' +
         '<div class="sbg-arena" id="sbgArena" style="height:320px">' + targets + "</div>" +
@@ -9002,22 +9359,15 @@ if (typeof module !== "undefined" && module.exports) {
       var st = sbgState;
       if (!st || st.locked) return;
       st.locked = true;
+      st.picked = value;
       var right = value === st.q.answer;
       if (right) { st.score++; st.streak++; if (st.streak > st.bestStreak) st.bestStreak = st.streak; }
       else { st.streak = 0; st.hearts = Math.max(0, st.hearts - 1); }
-      var fb = right ? FM_PRAISE[Math.floor(Math.random() * FM_PRAISE.length)]
-        : "Good try! The answer is " + st.q.answer + ". You can do the next one! 💪";
-      sbgRenderQ(fb, right);
-      document.querySelectorAll("#fmPlayer .sbg-opt").forEach(function (btn) {
-        btn.disabled = true;
-        var v = Number(btn.textContent);
-        if (v === st.q.answer) btn.classList.add("sbg-right");
-        else if (v === value) btn.classList.add("sbg-wrong");
-      });
-      var last = st.index >= 9;
-      document.getElementById("sbgNextRow").innerHTML =
-        '<button type="button" class="fm-next" onclick="sbgAdvance()">' +
-        (last ? "See My Stars ⭐" : "Next →") + "</button>";
+      st.speech = right ? (st.streak >= 3 ? sbgSay("streak") : sbgSay("praise"))
+                        : sbgSay("encourage");
+      st.feedback = right ? "" : sbgFill(sbgT().answerIs, { a: st.q.answer }) + " 💪";
+      st.celebrate = right;
+      sbgRenderQ(st.feedback, right);
     }
     function sbgAdvance() {
       var st = sbgState;
@@ -9031,23 +9381,23 @@ if (typeof module !== "undefined" && module.exports) {
       sbgStopLoops();
       var stars = st.score >= 9 ? 3 : (st.score >= 7 ? 2 : 1);
       sbgAddStars(stars);
-      var msg = st.score === 10 ? "Perfect score! You are a maths star! 🏆"
-        : st.score >= 7 ? "Wonderful work! Keep shining! 🌟"
-        : "Great effort! Practice makes it easier every day. 🌱";
+      var t = sbgT();
+      var msg = sbgSay(st.score === 10 ? "finishPerfect" : st.score >= 7 ? "finishGreat" : "finishEffort");
       document.body.classList.remove("focus-mode");
       try { window.dispatchEvent(new CustomEvent("dp-visual-state")); } catch (e) {}
       document.getElementById("fmPlayer").innerHTML =
-        '<div class="sbg-play">' + sbgConfetti() + sbgCharsHtml() +
+        '<div class="sbg-play">' + sbgConfetti() + sbgLangHtml() + sbgCharsHtml() + sbgWalkHtml() +
+        sbgSpeechHtml(msg, 2) +
         '<div class="fm-stars" aria-label="' + stars + ' of 3 stars">' +
         "⭐".repeat(stars) + "☆".repeat(3 - stars) + "</div>" +
         '<div class="lp-score-big">' + st.score + " / 10</div>" +
-        '<p class="fm-result-msg">' + msg +
-        (st.bestStreak >= 3 ? "<br/>🔥 Best streak: " + st.bestStreak + " in a row!" : "") +
-        "<br/>⭐ My Stars on this device: " + sbgStarsTotal() + "</p>" +
+        '<p class="fm-result-msg">' +
+        (st.bestStreak >= 3 ? "🔥 " + sbgFill(t.bestStreak, { n: st.bestStreak }) + "<br/>" : "") +
+        "⭐ " + sbgFill(t.myStarsDevice, { n: sbgStarsTotal() }) + "</p>" +
         '<div class="fm-result-btns">' +
-        '<button type="button" class="lp-btn lp-btn-primary" onclick="sbgStart()">▶ Play Again</button>' +
-        '<button type="button" class="lp-btn lp-btn-navy" onclick="sbgQuit()">Choose Another Game</button>' +
-        '<button type="button" class="lp-btn lp-btn-ghost" style="color:#0a194e;border-color:#94a3b8;" onclick="lpShowView(\'home\')">Back to Home</button>' +
+        '<button type="button" class="lp-btn lp-btn-primary" onclick="sbgStart()">▶ ' + t.playAgain + "</button>" +
+        '<button type="button" class="lp-btn lp-btn-navy" onclick="sbgQuit()">' + t.chooseAnother + "</button>" +
+        '<button type="button" class="lp-btn lp-btn-ghost" style="color:#0a194e;border-color:#94a3b8;" onclick="lpShowView(\'home\')">' + t.backHome + "</button>" +
         "</div></div>";
       sbgState = null;
       window.scrollTo(0, 0);
@@ -9387,7 +9737,7 @@ if (typeof module !== "undefined" && module.exports) {
     }
     rqRenderStart();
   </script>
-  <script src="polish.js?v=20261222-strongbasegame2" defer></script>
-  <script src="pwa-register.js?v=20261222-strongbasegame2" defer></script>
+  <script src="polish.js?v=20261222-strongbasegame3" defer></script>
+  <script src="pwa-register.js?v=20261222-strongbasegame3" defer></script>
 </body>
 </html>
