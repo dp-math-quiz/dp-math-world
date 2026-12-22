@@ -898,3 +898,30 @@ body.sbg-fullscreen .sbg-stage{min-width:92px!important;width:auto!important;pad
   .sbg-rk-sky{height:300px}
   .sbg-rk-ship{width:82px;height:130px}
 }
+
+/* =====================================================================
+   STEP 4: Compact Header Trilingual Language Switcher (EN | हि | മ)
+   ===================================================================== */
+.dp-lang-switch{
+  display:inline-flex;align-items:center;gap:2px;
+  padding:3px;border-radius:999px;
+  background:#f1f5f9;border:1.5px solid rgba(217,164,65,.45);
+  box-shadow:0 2px 8px rgba(10,25,78,.06);
+  flex-shrink:0;
+}
+.dp-lang-switch button{
+  min-width:34px!important;min-height:34px!important;height:34px;
+  padding:0 .55rem;border:none;border-radius:999px;
+  background:transparent;color:#0a194e;
+  font-size:.82rem;font-weight:800;cursor:pointer;
+  transition:background .15s ease,color .15s ease;
+  font-family:'Plus Jakarta Sans','Noto Sans Malayalam','Noto Sans Devanagari',sans-serif;
+}
+.dp-lang-switch button:hover{background:rgba(217,164,65,.18)}
+.dp-lang-switch button.is-active{
+  background:linear-gradient(135deg,#08153d,#132c75)!important;
+  color:#f5c563!important;
+  box-shadow:0 2px 6px rgba(10,25,78,.28);
+}
+html[lang="ml"] body{font-family:'Noto Sans Malayalam','Baloo Chettan 2','Plus Jakarta Sans',sans-serif}
+html[lang="hi"] body{font-family:'Noto Sans Devanagari','Baloo 2','Plus Jakarta Sans',sans-serif}
