@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://dpmathworld.in/images/dp-logo.svg" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:image" content="https://dpmathworld.in/images/dp-logo.svg" />
-  <link rel="stylesheet" href="style.css?v=20261222-adminpreview" />
+  <link rel="stylesheet" href="style.css?v=20261222-freezefix" />
   <style>
     :root {
       --india-saffron: #FF9933;
@@ -1554,7 +1554,7 @@
     if(b&&(b.classList.contains('focus-mode')||b.classList.contains('quiz-clean-mode')))return false;
     return true;
   };</script>
-  <link rel="stylesheet" href="polish.css?v=20261222-adminpreview" />
+  <link rel="stylesheet" href="polish.css?v=20261222-freezefix" />
 
   <style>
     /* Sanjivani Ramanujan Quiz — premium board stage (Maths Day house competition, temporary) */
@@ -1731,7 +1731,7 @@
   <!-- Navigation Header -->
   <header class="portal-header">
     <div class="brand-wrapper" style="cursor: pointer;" onclick="lpShowView('home')">
-      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261222-adminpreview" alt="DP MATH WORLD logo" width="46" height="46" /></div>
+      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261222-freezefix" alt="DP MATH WORLD logo" width="46" height="46" /></div>
       <div class="portal-brand">
         <h1 id="headerPortalName">DP_MATH_QUIZ</h1>
         <p id="headerTagline">Maths Made Easy</p>
@@ -1804,7 +1804,7 @@
 
     <section class="lp-section lp-card sb-card" id="foundationMaths">
       <div class="sb-wrap">
-        <img class="sb-img" src="images/strong-base-maths.svg?v=20261222-adminpreview" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
+        <img class="sb-img" src="images/strong-base-maths.svg?v=20261222-freezefix" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
         <div class="sb-copy">
           <span class="sb-badge">LKG – CLASS 8</span>
           <h3 class="sb-title">STRONG BASE <span>MATHS</span></h3>
@@ -2860,7 +2860,7 @@
     <div class="footer-layout">
       
       <div class="teacher-profile-dock">
-        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261222-adminpreview" alt="DP MATH WORLD logo" width="64" height="46" /></div>
+        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261222-freezefix" alt="DP MATH WORLD logo" width="64" height="46" /></div>
         <div class="dock-info">
           <div class="dock-name" id="dockTeacherName"></div>
           <div class="dock-subline">
@@ -2903,14 +2903,14 @@
   </footer>
 
   <!-- Existing Configuration & Question Banks -->
-  <script src="config.js?v=20261222-adminpreview"></script>
-  <script src="questions.js?v=20261222-adminpreview"></script>
-  <script src="class5-questions.js?v=20261222-adminpreview"></script>
-  <script src="class6-questions.js?v=20261222-adminpreview"></script>
-  <script src="ssc-questions.js?v=20261222-adminpreview"></script>
-  <script src="ssc-reasoning-questions.js?v=20261222-adminpreview"></script>
-  <script src="ssc-english-questions.js?v=20261222-adminpreview"></script>
-  <script src="ssc-ga-questions.js?v=20261222-adminpreview"></script>
+  <script src="config.js?v=20261222-freezefix"></script>
+  <script src="questions.js?v=20261222-freezefix"></script>
+  <script src="class5-questions.js?v=20261222-freezefix"></script>
+  <script src="class6-questions.js?v=20261222-freezefix"></script>
+  <script src="ssc-questions.js?v=20261222-freezefix"></script>
+  <script src="ssc-reasoning-questions.js?v=20261222-freezefix"></script>
+  <script src="ssc-english-questions.js?v=20261222-freezefix"></script>
+  <script src="ssc-ga-questions.js?v=20261222-freezefix"></script>
 
   <!-- Firebase SDK Module (Firestore + Google Auth + Unique Mobile Lock) -->
   <script type="module">
@@ -5038,7 +5038,13 @@
     }
     async function ensurePaymentModeLoaded(force) {
       if (paymentModeLoading || (paymentModeLoaded && !force)) return;
-      if (typeof window.firebaseGetPaymentMode !== "function") return; // module not ready; dpInitPaymentMode retries
+      if (typeof window.firebaseGetPaymentMode !== "function") {
+        // Module not ready: mark loaded with Payment Mode defaults so
+        // renderChaptersList does not re-render in an endless loop
+        // (page freeze). dpInitPaymentMode force-retries when ready.
+        paymentModeLoaded = true;
+        return;
+      }
       paymentModeLoading = true;
       try {
         const data = await window.firebaseGetPaymentMode();
@@ -5641,20 +5647,20 @@
       if (!chapterAccessLoaded && !chapterAccessLoading) {
         ensureChapterAccessLoaded().then(() => {
           const card = document.getElementById("chapterSelectionCard");
-          if (card && card.style.display !== "none" && activeStudent) renderChaptersList();
+          if (chapterAccessLoaded && card && card.style.display !== "none" && activeStudent) renderChaptersList();
         });
       }
       const isMember = !!(activeStudent && activeStudent.studentType === "EXTERNAL");
       if (!paymentModeLoaded && !paymentModeLoading) {
         ensurePaymentModeLoaded().then(() => {
           const card = document.getElementById("chapterSelectionCard");
-          if (card && card.style.display !== "none" && activeStudent) renderChaptersList();
+          if (paymentModeLoaded && card && card.style.display !== "none" && activeStudent) renderChaptersList();
         });
       }
       if (isMember && !memberEntitlementLoaded && !memberEntitlementLoading) {
         ensureMemberEntitlementLoaded().then(() => {
           const card = document.getElementById("chapterSelectionCard");
-          if (card && card.style.display !== "none" && activeStudent) renderChaptersList();
+          if (memberEntitlementLoaded && card && card.style.display !== "none" && activeStudent) renderChaptersList();
         });
       }
       const visiblePacks = isMember ? memberVisiblePacks() : null;
@@ -10105,7 +10111,7 @@ if (typeof module !== "undefined" && module.exports) {
     }
     rqRenderStart();
   </script>
-  <script src="polish.js?v=20261222-adminpreview" defer></script>
-  <script src="pwa-register.js?v=20261222-adminpreview" defer></script>
+  <script src="polish.js?v=20261222-freezefix" defer></script>
+  <script src="pwa-register.js?v=20261222-freezefix" defer></script>
 </body>
 </html>
