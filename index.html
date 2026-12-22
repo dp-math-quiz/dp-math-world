@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://dpmathworld.in/images/dp-logo.svg" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:image" content="https://dpmathworld.in/images/dp-logo.svg" />
-  <link rel="stylesheet" href="style.css?v=20261222-lazy1" />
+  <link rel="stylesheet" href="style.css?v=20261222-pixar1" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&amp;family=Baloo+Chettan+2:wght@600;800&amp;family=Cinzel:wght@600;700;800&amp;family=Noto+Sans+Devanagari:wght@400;600;700;800&amp;family=Noto+Sans+Malayalam:wght@400;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" />
@@ -1842,7 +1842,7 @@
     if(b&&(b.classList.contains('focus-mode')||b.classList.contains('quiz-clean-mode')))return false;
     return true;
   };</script>
-  <link rel="stylesheet" href="polish.css?v=20261222-lazy1" />
+  <link rel="stylesheet" href="polish.css?v=20261222-pixar1" />
 
   <style>
     /* Sanjivani Ramanujan Quiz — premium board stage (Maths Day house competition, temporary) */
@@ -2019,7 +2019,7 @@
   <!-- Navigation Header -->
   <header class="portal-header">
     <div class="brand-wrapper" style="cursor: pointer;" onclick="lpShowView('home')">
-      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261222-lazy1" alt="DP MATH WORLD logo" width="46" height="46" /></div>
+      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261222-pixar1" alt="DP MATH WORLD logo" width="46" height="46" /></div>
       <div class="portal-brand">
         <h1 id="headerPortalName">DP MATH WORLD</h1>
         <p id="headerTagline">Maths Made Easy</p>
@@ -2092,7 +2092,7 @@
 
     <section class="lp-section lp-card sb-card" id="foundationMaths">
       <div class="sb-wrap">
-        <img class="sb-img" src="images/strong-base-maths.svg?v=20261222-lazy1" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
+        <img class="sb-img" src="images/strong-base-maths.svg?v=20261222-pixar1" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
         <div class="sb-copy">
           <span class="sb-badge">LKG – CLASS 8</span>
           <h3 class="sb-title">STRONG BASE <span>MATHS</span></h3>
@@ -2441,7 +2441,7 @@
     <div id="foundationView" style="display:none;">
       <div id="sbgTopBar">
         <button type="button" id="sbgBackBtn" onclick="sbgExitBack()">← Back</button>
-        <img class="sbg-top-logo" src="images/strong-base-maths.svg?v=20261222-lazy1" alt="Strong Base Maths — child writing on a slate" width="76" height="76" /><span class="sbg-top-title">Strong Base Maths</span>
+        <img class="sbg-top-logo" src="images/strong-base-maths.svg?v=20261222-pixar1" alt="Strong Base Maths — child writing on a slate" width="76" height="76" /><span class="sbg-top-title">Strong Base Maths</span>
         <span class="sbg-top-spacer"></span>
         <span class="sbg-top-lang" role="group" aria-label="Character language">
           <button type="button" lang="en" data-sbg-lang="en" onclick="sbgSetLang('en')">English</button>
@@ -3202,7 +3202,7 @@
     <div class="footer-layout">
       
       <div class="teacher-profile-dock">
-        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261222-lazy1" alt="DP MATH WORLD logo" width="64" height="46" /></div>
+        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261222-pixar1" alt="DP MATH WORLD logo" width="64" height="46" /></div>
         <div class="dock-info">
           <div class="dock-name" id="dockTeacherName"></div>
           <div class="dock-subline">
@@ -3245,11 +3245,11 @@
   </footer>
 
   <!-- Existing Configuration & Question Banks -->
-  <script src="config.js?v=20261222-lazy1"></script>
+  <script src="config.js?v=20261222-pixar1"></script>
   <!-- On-Demand Question Bank Lazy Loader (~7.1 MB saved on initial homepage load) -->
   <script>
     (function () {
-      var DP_BANK_VER = "20261222-lazy1";
+      var DP_BANK_VER = "20261222-pixar1";
       var dpBankCache = {};
       function loadOne(file) {
         if (dpBankCache[file]) return dpBankCache[file];
@@ -9734,7 +9734,8 @@ if (typeof module !== "undefined" && module.exports) {
       { id: "balloon", icon: "🎈", name: "Balloon Pop" },
       { id: "treasure", icon: "🪙", name: "Treasure Coins" },
       { id: "catch", icon: "🧺", name: "Catch the Answer" },
-      { id: "shoot", icon: "🎯", name: "Shoot the Answer" }
+      { id: "shoot", icon: "🎯", name: "Shoot the Answer" },
+      { id: "frog", icon: "🐸", name: "Frog Jump" }
     ];
     var sbgPick = { world: 1, section: "addition", game: "tap" };
     // Character speech + language (Dibin 2026-12-22): comments are
@@ -9802,7 +9803,8 @@ if (typeof module !== "undefined" && module.exports) {
           treasure: "Choose the golden coin that hides the correct answer!",
           catch: "Move the basket and catch the correct apple before it falls!",
           catchTap: "Tap the apple with the correct answer, carefully!",
-          shoot: "Quick! Shoot the target with the correct answer!" },
+          shoot: "Quick! Shoot the target with the correct answer!",
+          frog: "Tap the lily pad with the correct answer so the frog can jump!" },
         chooseWorld: "Choose your world", levelMap: "Level map — pick a stage",
         pickGame: "Pick a mini game", play: "Play", myStars: "My Stars",
         perGame: "10 questions a game", starsDevice: "Stars stay on this device only.",
@@ -9812,7 +9814,7 @@ if (typeof module !== "undefined" && module.exports) {
         myStarsDevice: "My Stars on this device: {n}", playAgain: "Play Again",
         chooseAnother: "Choose Another Game", backHome: "Back to Home",
         games: { tap: "Tap & Win", balloon: "Balloon Pop", treasure: "Treasure Coins",
-                 catch: "Catch the Answer", shoot: "Shoot the Answer" }
+                 catch: "Catch the Answer", shoot: "Shoot the Answer", frog: "Frog Jump" }
       },
       ml: {
         welcome: ["ഹലോ കൂട്ടുകാരാ! ഇന്ന് നമ്പറുകളുമായി കളിക്കാൻ വന്നതിൽ എനിക്ക് വലിയ സന്തോഷം!",
@@ -9875,7 +9877,8 @@ if (typeof module !== "undefined" && module.exports) {
           treasure: "ശരിയായ ഉത്തരം ഒളിപ്പിച്ച golden coin തിരഞ്ഞെടുക്കൂ!",
           catch: "Basket നീക്കി വീഴുന്നതിന് മുമ്പ് ശരിയായ ആപ്പിൾ പിടിക്കൂ!",
           catchTap: "ശരിയായ ഉത്തരമുള്ള ആപ്പിൾ ശ്രദ്ധയോടെ tap ചെയ്യൂ!",
-          shoot: "വേഗം! ശരിയായ ഉത്തരമുള്ള target shoot ചെയ്യൂ!" },
+          shoot: "വേഗം! ശരിയായ ഉത്തരമുള്ള target shoot ചെയ്യൂ!",
+          frog: "തവളയ്ക്ക് ചാടാൻ ശരിയായ ഉത്തരമുള്ള താമരയിലയിൽ tap ചെയ്യൂ!" },
         chooseWorld: "നിന്റെ world തിരഞ്ഞെടുക്കൂ", levelMap: "Level map — ഒരു stage തിരഞ്ഞെടുക്കൂ",
         pickGame: "ഒരു mini game തിരഞ്ഞെടുക്കൂ", play: "കളിക്കൂ", myStars: "എന്റെ നക്ഷത്രങ്ങൾ",
         perGame: "ഒരു game-ന് 10 ചോദ്യങ്ങൾ", starsDevice: "നക്ഷത്രങ്ങൾ ഈ device-ൽ മാത്രം നിൽക്കും.",
@@ -9885,7 +9888,7 @@ if (typeof module !== "undefined" && module.exports) {
         myStarsDevice: "ഈ device-ൽ എന്റെ നക്ഷത്രങ്ങൾ: {n}", playAgain: "വീണ്ടും കളിക്കൂ",
         chooseAnother: "വേറെ game തിരഞ്ഞെടുക്കൂ", backHome: "Home-ലേക്ക് മടങ്ങൂ",
         games: { tap: "Tap & Win", balloon: "Balloon Pop", treasure: "Treasure Coins",
-                 catch: "ഉത്തരം പിടിക്കൂ", shoot: "ഉത്തരം Shoot ചെയ്യൂ" }
+                 catch: "ഉത്തരം പിടിക്കൂ", shoot: "ഉത്തരം Shoot ചെയ്യൂ", frog: "തവള ചാട്ടം" }
       },
       hi: {
         welcome: ["नमस्ते दोस्त! आज नंबरों के साथ खेलने आए, मुझे बहुत खुशी हुई!",
@@ -9948,7 +9951,8 @@ if (typeof module !== "undefined" && module.exports) {
           treasure: "सही जवाब छिपाने वाला सुनहरा सिक्का चुनो!",
           catch: "Basket हिलाओ और गिरने से पहले सही सेब पकड़ो!",
           catchTap: "सही जवाब वाले सेब को ध्यान से tap करो!",
-          shoot: "जल्दी! सही जवाब वाले target को shoot करो!" },
+          shoot: "जल्दी! सही जवाब वाले target को shoot करो!",
+          frog: "मेंढक की कूद के लिए सही जवाब वाले कमल के पत्ते पर tap करो!" },
         chooseWorld: "अपना world चुनो", levelMap: "Level map — एक stage चुनो",
         pickGame: "एक mini game चुनो", play: "खेलो", myStars: "मेरे सितारे",
         perGame: "एक game में 10 सवाल", starsDevice: "सितारे सिर्फ इस device पर रहते हैं।",
@@ -9958,7 +9962,7 @@ if (typeof module !== "undefined" && module.exports) {
         myStarsDevice: "इस device पर मेरे सितारे: {n}", playAgain: "फिर खेलो",
         chooseAnother: "दूसरा game चुनो", backHome: "Home पर वापस जाओ",
         games: { tap: "Tap & Win", balloon: "Balloon Pop", treasure: "Treasure Coins",
-                 catch: "जवाब पकड़ो", shoot: "जवाब Shoot करो" }
+                 catch: "जवाब पकड़ो", shoot: "जवाब Shoot करो", frog: "मेंढक कूद" }
       }
     };
     var sbgLastLine = {};
@@ -10118,9 +10122,9 @@ if (typeof module !== "undefined" && module.exports) {
         '</svg></div>';
     }
     function sbgSpeechHtml(line, charIdx) {
-      var ch = SBG_CHARS[(charIdx || 0) % SBG_CHARS.length];
-      return '<div class="sbg-speech-row"><div class="sbg-char sbg-mascot" aria-hidden="true">' +
-        sbgFigureHtml(ch, 0) + '</div><div class="sbg-speech" lang="' + sbgLang() + '" aria-live="polite">' +
+      return '<div class="sbg-speech-row"><div class="sbg-mascot-3d" aria-hidden="true">' +
+        '<img src="images/sbg-buddy-3d.png?v=20261222-pixar1" alt="" width="340" height="340" decoding="async" />' +
+        '</div><div class="sbg-speech" lang="' + sbgLang() + '" aria-live="polite">' +
         line + "</div></div>";
     }
 
@@ -10221,12 +10225,14 @@ if (typeof module !== "undefined" && module.exports) {
       st.locked = false; st.feedback = ""; st.celebrate = false;
       if (st.index > 0) st.speech = sbgSay("idle");
       st.basketX = 50; st.apples = null; st.spots = null; st.picked = null; st.catching = false;
+      st.frogPads = null; st.frogJump = null; st.frogStartIdx = -1; st.frogAtIdx = -1;
       sbgRenderQ("");
     }
     function sbgRenderQ(feedback, celebrate) {
       var st = sbgState, q = st.q;
       if (st.game === "catch") { sbgRenderCatch(feedback, celebrate); return; }
       if (st.game === "shoot") { sbgRenderShoot(feedback, celebrate); return; }
+      if (st.game === "frog") { sbgRenderFrog(feedback, celebrate); return; }
       var t = sbgT();
       var gameName = t.games[st.game] || st.game;
       var optClass = st.game === "balloon" ? "sbg-opt sbg-balloon"
@@ -10333,52 +10339,15 @@ if (typeof module !== "undefined" && module.exports) {
       sbgSound(right ? "correct" : "wrong");
       sbgRenderQ(st.feedback, right);
     }
-    // Realistic 3D-look apple (SVG gradients: body dip, stem, leaf,
-    // shading, highlight) with the answer number on it.
+    // Realistic Pixar/Disney 3D red apple asset with number overlay.
     function sbgAppleSvg() {
-      return '<svg viewBox="0 0 100 104" aria-hidden="true">' +
-        '<defs><radialGradient id="sbgAppleGrad" cx="34%" cy="26%" r="85%">' +
-        '<stop offset="0%" stop-color="#fecaca"/><stop offset="34%" stop-color="#f87171"/>' +
-        '<stop offset="68%" stop-color="#dc2626"/><stop offset="100%" stop-color="#7f1d1d"/></radialGradient>' +
-        '<linearGradient id="sbgLeafGrad" x1="0" y1="0" x2="1" y2="1">' +
-        '<stop offset="0%" stop-color="#86efac"/><stop offset="100%" stop-color="#15803d"/></linearGradient></defs>' +
-        '<path d="M50 24 C55 13 63 7 74 6 C73 17 65 25 53 27 Z" fill="url(#sbgLeafGrad)"/>' +
-        '<path d="M50 28 C50 19 53 12 59 7" fill="none" stroke="#713f12" stroke-width="5" stroke-linecap="round"/>' +
-        '<path d="M50 30 C43 18 24 15 15 29 C5 45 11 74 25 90 C35 101 45 97 50 95 ' +
-        'C55 97 65 101 75 90 C89 74 95 45 85 29 C76 15 57 18 50 30 Z" fill="url(#sbgAppleGrad)"/>' +
-        '<ellipse cx="31" cy="45" rx="9" ry="17" fill="rgba(255,255,255,.55)" transform="rotate(-18 31 45)"/>' +
-        '<ellipse cx="72" cy="82" rx="12" ry="7" fill="rgba(127,29,29,.35)"/></svg>';
+      return '<img class="sbg-apple-img" src="images/sbg-apple-3d.png?v=20261222-pixar1" alt="" width="160" height="160" draggable="false" decoding="async" />';
     }
-    // Cute 3D-look child holding the basket, looking up at the apples.
-    // Legs shuffle while moving (sbg-moving), bounce on a catch.
+    // Realistic Pixar/Disney 3D child holding open woven basket looking up.
     function sbgCatcherHtml(x) {
-      return '<div class="sbg-catcher" id="sbgBasket" style="left:' + x + '%" aria-hidden="true">' +
-        '<svg viewBox="0 0 160 160">' +
-        '<defs><radialGradient id="sbgSkinGrad" cx="38%" cy="30%" r="85%">' +
-        '<stop offset="0%" stop-color="#ffe4c7"/><stop offset="70%" stop-color="#f2b183"/>' +
-        '<stop offset="100%" stop-color="#d98a54"/></radialGradient>' +
-        '<linearGradient id="sbgShirtGrad" x1="0" y1="0" x2="0" y2="1">' +
-        '<stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient>' +
-        '<linearGradient id="sbgBasketGrad" x1="0" y1="0" x2="0" y2="1">' +
-        '<stop offset="0%" stop-color="#d97706"/><stop offset="100%" stop-color="#92400e"/></linearGradient></defs>' +
-        '<g class="sbg-leg-l"><rect x="63" y="118" width="13" height="27" rx="6" fill="#1e3a8a"/>' +
-        '<ellipse cx="67" cy="149" rx="12" ry="6" fill="#dc2626"/></g>' +
-        '<g class="sbg-leg-r"><rect x="85" y="118" width="13" height="27" rx="6" fill="#1e3a8a"/>' +
-        '<ellipse cx="94" cy="149" rx="12" ry="6" fill="#dc2626"/></g>' +
-        '<path d="M58 66 Q80 55 102 66 L107 112 Q80 121 53 112 Z" fill="url(#sbgShirtGrad)"/>' +
-        '<path d="M60 70 Q38 82 34 96" fill="none" stroke="#f2b183" stroke-width="11" stroke-linecap="round"/>' +
-        '<path d="M100 70 Q122 82 126 96" fill="none" stroke="#f2b183" stroke-width="11" stroke-linecap="round"/>' +
-        '<circle cx="80" cy="40" r="27" fill="url(#sbgSkinGrad)"/>' +
-        '<path d="M53 38 Q55 12 80 12 Q105 12 107 38 Q96 24 80 25 Q64 24 53 38 Z" fill="#292524"/>' +
-        '<ellipse cx="69" cy="39" rx="4.6" ry="6" fill="#fff"/><ellipse cx="91" cy="39" rx="4.6" ry="6" fill="#fff"/>' +
-        '<circle cx="69" cy="35.5" r="2.7" fill="#1c1917"/><circle cx="91" cy="35.5" r="2.7" fill="#1c1917"/>' +
-        '<circle cx="60" cy="50" r="5" fill="rgba(244,114,182,.55)"/><circle cx="100" cy="50" r="5" fill="rgba(244,114,182,.55)"/>' +
-        '<path d="M71 52 Q80 59 89 52" fill="none" stroke="#9a3412" stroke-width="3" stroke-linecap="round"/>' +
-        '<path d="M28 92 L132 92 L120 128 Q80 137 40 128 Z" fill="url(#sbgBasketGrad)"/>' +
-        '<path d="M34 104 L126 104 M39 116 L121 116" stroke="rgba(69,26,3,.45)" stroke-width="3"/>' +
-        '<path d="M52 92 L57 128 M80 92 L80 132 M108 92 L103 128" stroke="rgba(255,237,213,.5)" stroke-width="3"/>' +
-        '<rect x="24" y="86" width="112" height="11" rx="5.5" fill="#b45309"/>' +
-        '<ellipse cx="80" cy="90" rx="50" ry="5" fill="rgba(69,26,3,.55)"/></svg></div>';
+      return '<div class="sbg-catcher sbg-catcher-3d" id="sbgBasket" style="left:' + x + '%" aria-hidden="true">' +
+        '<img src="images/sbg-catcher-3d.png?v=20261222-pixar1" alt="" width="285" height="380" draggable="false" decoding="async" />' +
+        '</div>';
     }
     function sbgRenderCatch(feedback, celebrate) {
       var st = sbgState, q = st.q, reduced = sbgReducedMotion();
@@ -10556,6 +10525,103 @@ if (typeof module !== "undefined" && module.exports) {
       st.celebrate = right;
       sbgSound(right ? "correct" : "wrong");
       sbgRenderQ(st.feedback, right);
+    }
+
+    // --- Number-Line Frog Jump (2026-12-22, Step 2 Gamification) ---
+    // Visual pond with numbered lily pads + Pixar 3D frog that physically
+    // leaps along the number line in a parabolic arc to the chosen answer!
+    function sbgParseJump(text) {
+      var m = String(text || "").match(/(-?\d+)\s*([+−\-])\s*(\d+)/);
+      if (!m) return null;
+      var a = Number(m[1]), op = m[2], b = Number(m[3]);
+      var dir = (op === "+") ? "+" : "−";
+      return { start: a, step: dir + b, isPlus: op === "+" };
+    }
+    function sbgRenderFrog(feedback, celebrate) {
+      var st = sbgState, q = st.q, t = sbgT();
+      if (!st.frogPads) {
+        var jumpInfo = sbgParseJump(q.text);
+        var vals = q.options.slice();
+        if (jumpInfo && vals.indexOf(jumpInfo.start) === -1) vals.push(jumpInfo.start);
+        vals = vals.filter(function (v, i, arr) { return arr.indexOf(v) === i; }).sort(function (x, y) { return x - y; });
+        st.frogPads = vals;
+        st.frogJump = jumpInfo;
+        st.frogStartIdx = jumpInfo ? vals.indexOf(jumpInfo.start) : -1;
+        st.frogAtIdx = st.frogStartIdx;
+      }
+      var pads = st.frogPads;
+      var count = pads.length;
+      var pctFor = function (idx) {
+        if (count <= 1) return 50;
+        return 10 + (idx / (count - 1)) * 80;
+      };
+      var landIdx = st.locked ? pads.indexOf(st.picked) : st.frogStartIdx;
+      var frogIdx = (st.locked && landIdx >= 0) ? landIdx : (st.frogStartIdx >= 0 ? st.frogStartIdx : 0);
+      var frogX = pctFor(frogIdx);
+      var faceRight = true;
+      if (st.frogStartIdx >= 0 && landIdx >= 0 && landIdx < st.frogStartIdx) faceRight = false;
+      var jumpArc = "";
+      if (st.locked && st.frogJump && st.frogStartIdx >= 0) {
+        var ansIdx = pads.indexOf(q.answer);
+        if (ansIdx >= 0 && ansIdx !== st.frogStartIdx) {
+          var x1 = pctFor(st.frogStartIdx), x2 = pctFor(ansIdx);
+          var mid = (x1 + x2) / 2;
+          jumpArc = '<svg class="sbg-frog-arc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">' +
+            '<path d="M ' + x1 + ' 36 Q ' + mid + ' 2 ' + x2 + ' 36" fill="none" stroke="#fde047" stroke-width="1.3" stroke-dasharray="2.4 1.8" stroke-linecap="round"/>' +
+            '</svg>' +
+            '<span class="sbg-frog-step-pill" style="left:' + mid + '%">' + st.frogJump.step + ' = ' + q.answer + '</span>';
+        }
+      }
+      var padsHtml = pads.map(function (val, idx) {
+        var isOpt = q.options.indexOf(val) !== -1;
+        var isStart = idx === st.frogStartIdx && !st.locked;
+        var cls = "sbg-lily" + (isStart ? " is-start" : "") +
+          (st.locked && val === q.answer ? " sbg-right" : "") +
+          (st.locked && val === st.picked && val !== q.answer ? " sbg-wrong" : "");
+        var x = pctFor(idx);
+        var disabled = st.locked || !isOpt;
+        var label = isStart ? val + '<small>START</small>' : String(val);
+        return '<button type="button" class="' + cls + '" style="left:' + x + '%" ' +
+          (disabled ? "disabled" : 'onclick="sbgFrogHop(' + val + ')"') +
+          ' aria-label="Lily pad ' + val + '">' + label + '</button>';
+      }).join("");
+      var frogCls = "sbg-frog-sprite" + (faceRight ? " is-right" : "") + (st.locked ? " is-landed" : " is-idle");
+      document.getElementById("fmPlayer").innerHTML =
+        '<div class="sbg-play sbg-frog-theme">' + (celebrate ? sbgConfetti() : "") +
+        '<div class="sbg-layout"><div class="sbg-side">' +
+        sbgHeadHtml("🐸 " + (t.games.frog || "Frog Jump")) +
+        '<div class="fm-question" aria-live="polite">' + q.text + "</div>" +
+        '<div class="fm-feedback">' + (feedback || t.hints.frog || "") + "</div>" +
+        sbgNextRowHtml() + '</div><div class="sbg-main">' +
+        '<div class="sbg-frog-arena" id="sbgFrogArena">' +
+        '<div class="sbg-pond-sun" aria-hidden="true"></div>' +
+        '<div class="sbg-pond-reeds sbg-reeds-l" aria-hidden="true">🌿</div>' +
+        '<div class="sbg-pond-reeds sbg-reeds-r" aria-hidden="true">🌿</div>' +
+        '<div class="sbg-pond-water">' + jumpArc +
+        '<div class="' + frogCls + '" id="sbgFrogSprite" style="left:' + frogX + '%" aria-hidden="true">' +
+        '<img src="images/sbg-frog-3d.png?v=20261222-pixar1" alt="" width="300" height="300" draggable="false" decoding="async" />' +
+        '</div>' +
+        '<div class="sbg-lily-row">' + padsHtml + '</div>' +
+        '</div></div></div></div></div>';
+    }
+    function sbgFrogHop(val) {
+      var st = sbgState;
+      if (!st || st.locked || !st.frogPads) return;
+      var sprite = document.getElementById("sbgFrogSprite");
+      var targetIdx = st.frogPads.indexOf(val);
+      var count = st.frogPads.length;
+      if (sprite && targetIdx >= 0 && count > 1) {
+        var tx = 10 + (targetIdx / (count - 1)) * 80;
+        if (st.frogStartIdx >= 0 && targetIdx < st.frogStartIdx) sprite.classList.remove("is-right");
+        else sprite.classList.add("is-right");
+        sprite.classList.remove("is-idle");
+        sprite.classList.add("is-hopping");
+        sprite.style.left = tx + "%";
+        sbgSound("catch");
+        setTimeout(function () { if (sbgState === st) sbgResolve(val); }, 460);
+      } else {
+        sbgResolve(val);
+      }
     }
     function sbgAdvance() {
       var st = sbgState;
@@ -10932,7 +10998,7 @@ if (typeof module !== "undefined" && module.exports) {
     }
     rqRenderStart();
   </script>
-  <script src="polish.js?v=20261222-lazy1" defer></script>
-  <script src="pwa-register.js?v=20261222-lazy1" defer></script>
+  <script src="polish.js?v=20261222-pixar1" defer></script>
+  <script src="pwa-register.js?v=20261222-pixar1" defer></script>
 </body>
 </html>
