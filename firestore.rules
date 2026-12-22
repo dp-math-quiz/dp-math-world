@@ -397,6 +397,23 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // ---------- flagged_questions (Admin Preview, 2026-12-22) ----------
+    // Weak questions Dibin flags while checking courses in Admin
+    // Preview. Admin-only read/write; nobody else can see or add.
+    match /flagged_questions/{flagId} {
+      allow get, list, delete: if isAdmin();
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(
+             ['course', 'chapter', 'topic', 'question', 'options',
+              'correct', 'explanation', 'flaggedBy', 'flaggedAt'])
+        && request.resource.data.question is string
+        && request.resource.data.question.size() <= 2000
+        && request.resource.data.options is list
+        && request.resource.data.options.size() <= 6
+        && request.resource.data.correct is number
+        && request.resource.data.flaggedAt == request.time;
+    }
+
     // ---------- everything else ----------
     match /{document=**} {
       allow read, write: if false;

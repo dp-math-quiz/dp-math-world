@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://dpmathworld.in/images/dp-logo.svg" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:image" content="https://dpmathworld.in/images/dp-logo.svg" />
-  <link rel="stylesheet" href="style.css?v=20261222-strongbasegame3" />
+  <link rel="stylesheet" href="style.css?v=20261222-adminpreview" />
   <style>
     :root {
       --india-saffron: #FF9933;
@@ -1071,6 +1071,18 @@
     @media (max-width: 768px) {
       .portal-header { flex-direction: column; gap: 0.75rem; text-align: center; }
     }
+  
+    /* Admin Preview Mode (2026-12-22, Dibin's request): verified admin
+       can practise/check every course; scores are never saved. */
+    #adminPreviewBanner{position:fixed;top:0;left:0;right:0;z-index:9999;display:none;
+      background:#7c2d12;color:#fff;padding:.45rem .7rem;font-size:.82rem;font-weight:800;
+      align-items:center;gap:.45rem;flex-wrap:wrap;justify-content:center;text-align:center;
+      box-shadow:0 4px 14px rgba(0,0,0,.35)}
+    #adminPreviewBanner button{border:1.5px solid rgba(255,255,255,.75);background:rgba(255,255,255,.14);
+      color:#fff;border-radius:999px;padding:.28rem .75rem;font-weight:800;font-size:.78rem;cursor:pointer;font-family:inherit}
+    #adminPreviewBanner button.ap-exit{background:#fff;color:#7c2d12}
+    body.admin-preview-on{padding-top:52px}
+    @media(max-width:640px){body.admin-preview-on{padding-top:86px}}
   </style>
 
   <style>
@@ -1542,7 +1554,7 @@
     if(b&&(b.classList.contains('focus-mode')||b.classList.contains('quiz-clean-mode')))return false;
     return true;
   };</script>
-  <link rel="stylesheet" href="polish.css?v=20261222-strongbasegame3" />
+  <link rel="stylesheet" href="polish.css?v=20261222-adminpreview" />
 
   <style>
     /* Sanjivani Ramanujan Quiz — premium board stage (Maths Day house competition, temporary) */
@@ -1645,6 +1657,15 @@
   </style>
 </head>
 <body class="legends-visible">
+  <div id="adminPreviewBanner" role="status">
+    <span>👁️ Admin Preview — scores are not saved</span>
+    <button type="button" onclick="dpPreviewGoHome()">📚 All Courses</button>
+    <button type="button" onclick="dpPreviewGoStrongBase()">🌱 Strong Base</button>
+    <button type="button" onclick="dpPreviewGoGk()">🌿 Monthly GK</button>
+    <button type="button" onclick="dpPreviewGoRamanujan()">♟️ Ramanujan Quiz</button>
+    <button type="button" class="ap-exit" onclick="exitAdminPreview()">✕ Exit Preview</button>
+  </div>
+
 
   <!-- Animated Rotating Milky Way & Geometric Math Universe Canvas -->
   <canvas id="cosmicMathCanvas" aria-hidden="true"></canvas>
@@ -1710,7 +1731,7 @@
   <!-- Navigation Header -->
   <header class="portal-header">
     <div class="brand-wrapper" style="cursor: pointer;" onclick="lpShowView('home')">
-      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261222-strongbasegame3" alt="DP MATH WORLD logo" width="46" height="46" /></div>
+      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261222-adminpreview" alt="DP MATH WORLD logo" width="46" height="46" /></div>
       <div class="portal-brand">
         <h1 id="headerPortalName">DP_MATH_QUIZ</h1>
         <p id="headerTagline">Maths Made Easy</p>
@@ -1783,7 +1804,7 @@
 
     <section class="lp-section lp-card sb-card" id="foundationMaths">
       <div class="sb-wrap">
-        <img class="sb-img" src="images/strong-base-maths.svg?v=20261222-strongbasegame3" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
+        <img class="sb-img" src="images/strong-base-maths.svg?v=20261222-adminpreview" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
         <div class="sb-copy">
           <span class="sb-badge">LKG – CLASS 8</span>
           <h3 class="sb-title">STRONG BASE <span>MATHS</span></h3>
@@ -2500,6 +2521,7 @@
         <div id="quizQuestionArea">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
             <span class="question-topic" id="qTopic"></span>
+            <button type="button" id="quizFlagBtn" onclick="dpFlagCurrentQuestion()" style="display:none; padding:0.35rem 0.9rem; border-radius:999px; border:1.5px solid #fca5a5; background:#fef2f2; color:#b91c1c; font-size:0.8rem; font-weight:800; cursor:pointer;">🚩 Flag Question</button>
             <button type="button" id="quizLangToggle" onclick="toggleQuizLanguage()" style="display:none; padding:0.35rem 0.9rem; border-radius:999px; border:1.5px solid #93c5fd; background:#eff6ff; color:#1e40af; font-size:0.8rem; font-weight:800; cursor:pointer;">हिन्दी में देखें</button>
           </div>
           <div class="question-text" id="qText"></div>
@@ -2619,6 +2641,31 @@
             <button type="button" class="btn-saffron-primary" id="paymentModeToggleBtn" style="padding:0.6rem 1.1rem !important; font-size:0.88rem !important; width:auto;" onclick="togglePaymentMode()">Switch Mode</button>
           </div>
           <p id="paymentModeStatus" style="display:none; font-size:0.86rem; margin:0.7rem 0 0;"></p>
+        </div>
+
+        
+        <div id="adminPreviewCard" style="border:1.5px solid #fdba74; background:#fff7ed; border-radius:12px; padding:1rem 1.1rem; margin-bottom:1rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+            <div>
+              <div style="font-weight:800; color:var(--india-navy); font-size:1rem;">👁️ Admin Preview / Test Mode</div>
+              <div style="font-size:0.86rem; color:#475569; margin-top:0.25rem;">
+                Practise and check <strong>every available course</strong> — Classes 5–10 chapters, Strong Base game,
+                SSC, RRB, CTET, Monthly GK and Ramanujan Quiz — without a student profile.
+                Preview scores are <strong>not saved</strong> and free-test/daily limits are not used.
+                During a preview quiz, tap <strong>🚩 Flag</strong> on any weak question; flagged questions list below.
+              </div>
+            </div>
+            <button type="button" class="btn-saffron-primary" id="adminPreviewEnterBtn" style="padding:0.6rem 1.1rem !important; font-size:0.88rem !important; width:auto;" onclick="enterAdminPreview()">▶ Enter Admin Preview</button>
+          </div>
+          <p id="adminPreviewStatus" style="display:none; font-size:0.86rem; margin:0.7rem 0 0;"></p>
+          <div style="margin-top:0.9rem;">
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+              <strong style="color:var(--india-navy);">🚩 Flagged Questions</strong>
+              <button type="button" class="mini-action-btn" onclick="fetchFlaggedQuestions()">🔄 Refresh</button>
+              <button type="button" class="mini-action-btn" onclick="copyFlaggedQuestions()">📋 Copy List</button>
+            </div>
+            <div id="flaggedQuestionsList" style="margin-top:0.55rem; font-size:0.86rem; color:#475569;">Tap Refresh to load flagged questions.</div>
+          </div>
         </div>
 
         <div class="grade-tab-nav">
@@ -2813,7 +2860,7 @@
     <div class="footer-layout">
       
       <div class="teacher-profile-dock">
-        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261222-strongbasegame3" alt="DP MATH WORLD logo" width="64" height="46" /></div>
+        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261222-adminpreview" alt="DP MATH WORLD logo" width="64" height="46" /></div>
         <div class="dock-info">
           <div class="dock-name" id="dockTeacherName"></div>
           <div class="dock-subline">
@@ -2856,14 +2903,14 @@
   </footer>
 
   <!-- Existing Configuration & Question Banks -->
-  <script src="config.js?v=20261222-strongbasegame3"></script>
-  <script src="questions.js?v=20261222-strongbasegame3"></script>
-  <script src="class5-questions.js?v=20261222-strongbasegame3"></script>
-  <script src="class6-questions.js?v=20261222-strongbasegame3"></script>
-  <script src="ssc-questions.js?v=20261222-strongbasegame3"></script>
-  <script src="ssc-reasoning-questions.js?v=20261222-strongbasegame3"></script>
-  <script src="ssc-english-questions.js?v=20261222-strongbasegame3"></script>
-  <script src="ssc-ga-questions.js?v=20261222-strongbasegame3"></script>
+  <script src="config.js?v=20261222-adminpreview"></script>
+  <script src="questions.js?v=20261222-adminpreview"></script>
+  <script src="class5-questions.js?v=20261222-adminpreview"></script>
+  <script src="class6-questions.js?v=20261222-adminpreview"></script>
+  <script src="ssc-questions.js?v=20261222-adminpreview"></script>
+  <script src="ssc-reasoning-questions.js?v=20261222-adminpreview"></script>
+  <script src="ssc-english-questions.js?v=20261222-adminpreview"></script>
+  <script src="ssc-ga-questions.js?v=20261222-adminpreview"></script>
 
   <!-- Firebase SDK Module (Firestore + Google Auth + Unique Mobile Lock) -->
   <script type="module">
@@ -3157,6 +3204,50 @@
         email: user.email || "",
         displayName: user.displayName || ""
       };
+    };
+
+    // 3c. Admin Preview verification (2026-12-22): re-check the
+    // CURRENT Firebase session's ID-token claims. Preview entry is
+    // refused unless this returns an admin identity, so a flipped
+    // client flag / localStorage value can never unlock preview.
+    window.firebaseVerifyAdmin = async function () {
+      await authPersistenceReady;
+      const user = auth.currentUser;
+      if (!user) return null;
+      const tokenResult = await user.getIdTokenResult();
+      const isAdmin = tokenResult.claims.admin === true ||
+        (user.emailVerified === true &&
+         String(user.email || "").toLowerCase() === ADMIN_EMAIL);
+      if (!isAdmin) return null;
+      return { uid: user.uid, email: user.email || "" };
+    };
+
+    // 3d. Flagged questions (Admin Preview quality checks).
+    // Collection flagged_questions is admin-only in firestore.rules;
+    // Dibin must publish the updated rules once. Until then the UI
+    // falls back to a device-local list so a flag is never lost.
+    window.firebaseSaveFlaggedQuestion = async function (data) {
+      const ref = await addDoc(collection(db, "flagged_questions"), {
+        course: String(data.course || "").slice(0, 200),
+        chapter: String(data.chapter || "").slice(0, 200),
+        topic: String(data.topic || "").slice(0, 200),
+        question: String(data.question || "").slice(0, 2000),
+        options: (Array.isArray(data.options) ? data.options : []).slice(0, 6).map(o => String(o).slice(0, 500)),
+        correct: Number(data.correct) || 0,
+        explanation: String(data.explanation || "").slice(0, 2000),
+        flaggedBy: String(data.flaggedBy || "").slice(0, 200),
+        flaggedAt: serverTimestamp()
+      });
+      return ref.id;
+    };
+    window.firebaseListFlaggedQuestions = async function () {
+      const snap = await getDocs(collection(db, "flagged_questions"));
+      const items = [];
+      snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+      return items;
+    };
+    window.firebaseDeleteFlaggedQuestion = async function (id) {
+      await deleteDoc(doc(db, "flagged_questions", id));
     };
 
     window.firebaseSignOutUser = async function () {
@@ -4370,7 +4461,7 @@
     function renderSessionBar() {
       const bar = document.getElementById("sessionBar");
       const row = document.getElementById("landingContinueRow");
-      const active = !!(typeof activeStudent !== "undefined" && activeStudent && activeStudent.pin !== "GK_OPEN");
+      const active = !!(typeof activeStudent !== "undefined" && activeStudent && activeStudent.pin !== "GK_OPEN" && !activeStudent.adminPreview);
       if (bar) bar.style.display = active ? "flex" : "none";
       if (row) row.style.display = active ? "block" : "none";
       if (active) {
@@ -4652,6 +4743,21 @@
 
     // --- 6. Secure 4-Factor Login ---
     let activeStudent = null;
+
+    // --- Admin Preview Mode (2026-12-22, Dibin's request) ---
+    // Verified admin practises/checks every available course without
+    // a student profile. Entry re-verifies the Firebase admin
+    // identity (firebaseVerifyAdmin); preview state lives only in
+    // memory for this tab session and is never persisted, so no
+    // stored flag can unlock Premium for a member/guest. While
+    // active: all packs read as open for the preview identity only,
+    // and every score/free-test/daily-quiz write is suppressed.
+    let adminPreviewState = { active: false, uid: "", email: "", prevStudent: null };
+    function dpAdminPreviewActive() {
+      return adminPreviewState.active === true &&
+        typeof adminAuthMethod !== "undefined" && adminAuthMethod === "google" &&
+        !!(activeStudent && activeStudent.adminPreview === true);
+    }
     let selectedChapter = null;
     let currentQuizCategory = "MATH";
 
@@ -5186,6 +5292,7 @@
       return packStatusFromPacks(packs, packId);
     }
     function isPackActiveForMember(packId) {
+      if (dpAdminPreviewActive()) return true; // Admin Preview only
       if (isFreeMode() && activeStudent && activeStudent.studentType === "EXTERNAL") return true;
       return memberPackStatus(packId) === "active";
     }
@@ -5193,6 +5300,7 @@
     // memberPackStatus stays the pure entitlement status (portal
     // track filter + admin activation keep using it unchanged).
     function effectivePackStatus(packId) {
+      if (dpAdminPreviewActive()) return "active"; // Admin Preview only
       if (isFreeMode() && activeStudent && activeStudent.studentType === "EXTERNAL") return "active";
       return memberPackStatus(packId);
     }
@@ -5219,6 +5327,7 @@
     }
     function isPremiumForPack(packId) { return isPackActiveForMember(packId); }
     function isFreeTierForPack(packId) {
+      if (dpAdminPreviewActive()) return false; // no daily/10Q cap in preview
       return !!(activeStudent && activeStudent.studentType === "EXTERNAL" &&
         !isFreeMode() && packId && packId !== "foundation" &&
         packId === memberRegisteredTrack() &&
@@ -5297,6 +5406,11 @@
       return TRACK_LABELS[legacy] ? legacy : "";
     }
     function memberVisiblePacks() {
+      if (dpAdminPreviewActive()) {
+        // Every course visible in preview; Coming Soon packs stay
+        // honest Coming Soon cards in the list below.
+        return new Set(PACK_CATALOG.map(p => p.id));
+      }
       const visible = new Set();
       const track = memberRegisteredTrack();
       if (track) visible.add(track);
@@ -5544,7 +5658,13 @@
         });
       }
       const visiblePacks = isMember ? memberVisiblePacks() : null;
-      if (isMember) {
+      if (dpAdminPreviewActive()) {
+        const apNote = document.createElement("div");
+        apNote.style.cssText = "padding:0.9rem 1.1rem; border-radius:12px; margin-bottom:1rem; font-size:0.88rem; line-height:1.55; background:#fff7ed; border:1.5px solid #fdba74; color:#7c2d12;";
+        apNote.innerHTML = "👁️ <strong>Admin Preview — all available courses are open.</strong> Classes 5–10, Strong Base, SSC (Quant / Reasoning / English / General Awareness), RRB and CTET below; Monthly GK and Ramanujan Quiz from the top banner. Banking, UPSC CSAT, Kerala PSC and the remaining SSC GA / CTET sections are <strong>Coming Soon</strong>. Scores are not saved.";
+        container.appendChild(apNote);
+      }
+      if (isMember && !dpAdminPreviewActive()) {
         const banner = document.createElement("div");
         const activePacks = PACK_CATALOG.filter(p => memberPackStatus(p.id) === "active");
         const expiredPacks = PACK_CATALOG.filter(p => memberPackStatus(p.id) === "expired");
@@ -5998,6 +6118,7 @@
 
     function returnToLogin() {
       if (isQuizLocked) return;
+      if (dpAdminPreviewActive()) { alert("👁️ You are in Admin Preview. Use ✕ Exit Preview in the top banner to return to the Admin panel."); return; }
       activeStudent = null;
       clearSchoolSession();
       clearMemberEntitlement();
@@ -6036,7 +6157,9 @@
       if (!name || !gradeLabel || !section) return;
 
       currentQuizCategory = "GK";
-      activeStudent = { name, grade: gradeLabel, section, pin: "GK_OPEN" };
+      if (!dpAdminPreviewActive()) {
+        activeStudent = { name, grade: gradeLabel, section, pin: "GK_OPEN" };
+      } // Admin Preview keeps its preview identity (no score saved)
       selectedChapter = { id: "GK", name: "Monthly GK Quiz (20 Qs)" };
       isOfficialMode = true;
       isQuizLocked = true;
@@ -6165,6 +6288,12 @@
       const q = activeQuizQuestions[currentIndex];
       if (!q || !q.en) return;
       document.getElementById("qText").textContent = quizLangText(q, "question");
+      const flagBtn = document.getElementById("quizFlagBtn");
+      if (flagBtn) {
+        flagBtn.style.display = dpAdminPreviewActive() ? "inline-block" : "none";
+        flagBtn.disabled = false;
+        flagBtn.textContent = "🚩 Flag Question";
+      }
       const opts = quizLangText(q, "options");
       document.querySelectorAll(".option-btn .option-text").forEach((el, i) => { el.textContent = opts[i]; });
       const explBox = document.getElementById("qExplanation");
@@ -6431,13 +6560,17 @@
 
       if (currentQuizCategory === "GK") {
         document.getElementById("resultHeaderTitle").textContent = "🌿 Monthly GK Quiz Completed!";
-        document.getElementById("feedbackText").textContent = `Thank you for practicing, ${activeStudent.name} (${activeStudent.grade} - ${activeStudent.section})! Your score (${score}/${activeQuizQuestions.length}) and date are recorded in Admin.`;
+        document.getElementById("feedbackText").textContent = dpAdminPreviewActive()
+          ? `👁️ Admin Preview finished — score ${score}/${activeQuizQuestions.length}. Nothing was saved.`
+          : `Thank you for practicing, ${activeStudent.name} (${activeStudent.grade} - ${activeStudent.section})! Your score (${score}/${activeQuizQuestions.length}) and date are recorded in Admin.`;
         document.getElementById("btnAfterQuizAction").textContent = "Practice Again / Return to GK";
         recordGradeScore(activeStudent.name, "GK", `${activeStudent.grade}-${activeStudent.section}`, selectedChapter.name, score, activeQuizQuestions.length, trophies);
       } else if (isOfficialMode) {
         document.getElementById("resultHeaderTitle").textContent = "Assessment Completed!";
         const percentage = (score / activeQuizQuestions.length) * 100;
-        let msg = percentage >= 50
+        let msg = dpAdminPreviewActive()
+          ? `👁️ Admin Preview finished — score ${score}/${activeQuizQuestions.length}. Nothing was saved.`
+          : percentage >= 50
           ? `Well done, ${activeStudent.name}! You scored ${score} out of ${activeQuizQuestions.length}. Record filed with date.`
           : `Assessment completed, ${activeStudent.name}. You scored ${score} out of ${activeQuizQuestions.length}. Review solutions and practice again.`;
 
@@ -6484,6 +6617,7 @@
       } catch (e) { return []; }
     }
     function saveLocalProfileHistory(record) {
+      if (typeof dpAdminPreviewActive === "function" && dpAdminPreviewActive()) return; // preview
       try {
         const key = profileHistoryKey();
         if (!key || !activeStudent || activeStudent.pin === "GK_OPEN") return;
@@ -6630,6 +6764,7 @@
         }).join("");
     }
     async function openProfile() {
+      if (typeof dpAdminPreviewActive === "function" && dpAdminPreviewActive()) { alert("👁️ Admin Preview has no student profile. Use ✕ Exit Preview to return to the Admin panel."); return; }
       if (!activeStudent || isQuizLocked) return;
       if (activeStudent.studentType === "EXTERNAL") await ensureMemberEntitlementLoaded();
       document.getElementById("chapterSelectionCard").style.display = "none";
@@ -6688,6 +6823,7 @@
     }
 
     function recordGradeScore(name, gradeKey, section, chapter, sc, total, trophyObj) {
+      if (dpAdminPreviewActive()) return; // Admin Preview: scores are not saved
       const key = `dpMathRoster_G${gradeKey}`;
       let list = getGradeRankings(gradeKey);
       const badgesStr = `⚡${trophyObj.lightning} 🎯${trophyObj.bullseye} 🧠${trophyObj.brain}`;
@@ -6770,6 +6906,228 @@
     // proven live with the tightened Firestore rules.
     let adminAuthMethod = null; // "google"
 
+
+    // --- Admin Preview Mode functions (2026-12-22) ---
+    async function enterAdminPreview() {
+      const status = document.getElementById("adminPreviewStatus");
+      const btn = document.getElementById("adminPreviewEnterBtn");
+      function apStatus(msg, color) {
+        if (!status) return;
+        status.style.display = "block";
+        status.style.color = color || "#475569";
+        status.textContent = msg;
+      }
+      if (adminAuthMethod !== "google") {
+        apStatus("⚠️ Sign in with the admin Google account first.", "#b91c1c");
+        return;
+      }
+      if (typeof window.firebaseVerifyAdmin !== "function") {
+        apStatus("⚠️ Authentication service initializing. Wait 2 seconds and try again.", "#b91c1c");
+        return;
+      }
+      if (btn) btn.disabled = true;
+      apStatus("⏳ Verifying admin identity…");
+      let verified = null;
+      try { verified = await window.firebaseVerifyAdmin(); } catch (e) { verified = null; }
+      if (btn) btn.disabled = false;
+      if (!verified) {
+        apStatus("🚫 Admin identity could not be verified. Preview not opened.", "#b91c1c");
+        return;
+      }
+      adminPreviewState = {
+        active: true, uid: verified.uid, email: verified.email,
+        prevStudent: activeStudent || null
+      };
+      activeStudent = {
+        name: "Admin Preview", grade: 7, section: "PREVIEW",
+        track: "class7", studentType: "EXTERNAL",
+        uid: verified.uid, email: verified.email, adminPreview: true
+      };
+      currentQuizCategory = "MATH";
+      const banner = document.getElementById("adminPreviewBanner");
+      if (banner) banner.style.display = "flex";
+      document.body.classList.add("admin-preview-on");
+      apStatus("");
+      if (status) status.style.display = "none";
+      dpPreviewGoHome();
+    }
+    function exitAdminPreview() {
+      if (typeof isQuizLocked !== "undefined" && isQuizLocked) {
+        alert("Finish the current preview quiz first, then Exit Preview.");
+        return;
+      }
+      if (window.rqStatePlaying) {
+        alert("Finish or end the Ramanujan Quiz first, then Exit Preview.");
+        return;
+      }
+      const prev = adminPreviewState.prevStudent;
+      adminPreviewState = { active: false, uid: "", email: "", prevStudent: null };
+      activeStudent = prev || null;
+      const banner = document.getElementById("adminPreviewBanner");
+      if (banner) banner.style.display = "none";
+      document.body.classList.remove("admin-preview-on");
+      if (typeof fmStopGame === "function") fmStopGame(true);
+      if (typeof lpShowView === "function") lpShowView("admin");
+      if (typeof switchRole === "function") switchRole("admin");
+      document.getElementById("adminAuthCard").style.display = "none";
+      document.getElementById("adminRankingsCard").style.display = "block";
+      renderSessionBar();
+      fetchFlaggedQuestions();
+    }
+    function dpPreviewGoHome() {
+      if (!dpAdminPreviewActive()) return;
+      if (typeof isQuizLocked !== "undefined" && isQuizLocked) { alert("Finish the current preview quiz first."); return; }
+      if (typeof lpShowView === "function") lpShowView("portal");
+      if (typeof switchRole === "function") switchRole("student");
+      document.getElementById("studentLoginCard").style.display = "none";
+      document.getElementById("studentBriefingCard").style.display = "none";
+      document.getElementById("studentQuizCard").style.display = "none";
+      const profileCardEl = document.getElementById("profileCard");
+      if (profileCardEl) profileCardEl.style.display = "none";
+      document.getElementById("chapterSelectionCard").style.display = "block";
+      document.getElementById("chapterStudentName").textContent = "Admin Preview (all courses open)";
+      renderChaptersList();
+      syncPortalVisualState();
+    }
+    function dpPreviewGoStrongBase() {
+      if (!dpAdminPreviewActive()) return;
+      if (typeof lpShowView === "function") lpShowView("foundation");
+    }
+    function dpPreviewGoGk() {
+      if (!dpAdminPreviewActive()) return;
+      const n = document.getElementById("gkStudentName");
+      const g = document.getElementById("gkStudentGrade");
+      const s = document.getElementById("gkStudentSection");
+      if (n) n.value = "Admin Preview";
+      if (g) g.value = "Grade 7";
+      if (s) s.value = "PREVIEW";
+      if (typeof lpShowView === "function") lpShowView("gk");
+      if (typeof switchRole === "function") switchRole("gk");
+    }
+    function dpPreviewGoRamanujan() {
+      if (!dpAdminPreviewActive()) return;
+      if (typeof lpShowView === "function") lpShowView("ramanujan-quiz");
+    }
+
+    // --- Flagged questions (Admin Preview quality checks) ---
+    const DP_FLAGGED_LOCAL_KEY = "dpFlaggedQuestionsLocal";
+    function dpFlaggedLocalList() {
+      try { return JSON.parse(localStorage.getItem(DP_FLAGGED_LOCAL_KEY) || "[]") || []; }
+      catch (e) { return []; }
+    }
+    function dpFlaggedLocalSave(list) {
+      try { localStorage.setItem(DP_FLAGGED_LOCAL_KEY, JSON.stringify(list.slice(0, 500))); } catch (e) {}
+    }
+    async function dpFlagCurrentQuestion() {
+      if (!dpAdminPreviewActive()) return;
+      const q = (typeof activeQuizQuestions !== "undefined") ? activeQuizQuestions[currentIndex] : null;
+      if (!q) return;
+      const btn = document.getElementById("quizFlagBtn");
+      const chapter = (typeof selectedChapter !== "undefined" && selectedChapter) ? selectedChapter : {};
+      const payload = {
+        course: chapter.packId || (chapter.ssc ? "ssc" : chapter.ctet ? "ctet" : chapter.rrb ? "rrb" :
+          (chapter.grade ? "class" + chapter.grade : (currentQuizCategory === "GK" ? "monthly-gk" : ""))),
+        chapter: chapter.name || "",
+        topic: q.topic || "",
+        question: (typeof quizLangText === "function") ? quizLangText(q, "question") : (q.question || ""),
+        options: (typeof quizLangText === "function") ? quizLangText(q, "options") : (q.options || []),
+        correct: (typeof q.correct === "number") ? q.correct : 0,
+        explanation: (typeof quizLangText === "function") ? quizLangText(q, "explanation") : (q.explanation || ""),
+        flaggedBy: adminPreviewState.email || "admin",
+        flaggedAtLocal: new Date().toISOString()
+      };
+      if (btn) { btn.disabled = true; btn.textContent = "⏳ Flagging…"; }
+      let savedTo = "";
+      if (typeof window.firebaseSaveFlaggedQuestion === "function") {
+        try {
+          await window.firebaseSaveFlaggedQuestion(payload);
+          savedTo = "cloud";
+        } catch (err) {
+          console.warn("Flagged question cloud save failed; keeping device-local copy.", err);
+        }
+      }
+      if (!savedTo) {
+        const list = dpFlaggedLocalList();
+        list.unshift(Object.assign({ id: "local-" + Date.now() }, payload));
+        dpFlaggedLocalSave(list);
+        savedTo = "local";
+      }
+      if (btn) btn.textContent = savedTo === "cloud" ? "🚩 Flagged ✓" : "🚩 Flagged ✓ (this device)";
+    }
+    let dpFlaggedCache = [];
+    function dpEscapeHtml(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+    async function fetchFlaggedQuestions() {
+      const wrap = document.getElementById("flaggedQuestionsList");
+      if (!wrap) return;
+      wrap.innerHTML = "⏳ Loading flagged questions…";
+      let cloud = [], cloudError = "";
+      if (typeof window.firebaseListFlaggedQuestions === "function") {
+        try { cloud = await window.firebaseListFlaggedQuestions(); }
+        catch (err) {
+          cloudError = (err && err.code === "permission-denied")
+            ? "Cloud list needs the updated firestore.rules published (Firebase console → Firestore → Rules). Device-local flags below still work."
+            : "Cloud list could not be loaded just now.";
+        }
+      }
+      const local = dpFlaggedLocalList().map(function (x) { return Object.assign({ _local: true }, x); });
+      dpFlaggedCache = cloud.concat(local);
+      if (!dpFlaggedCache.length) {
+        wrap.innerHTML = (cloudError ? dpEscapeHtml(cloudError) + "<br>" : "") +
+          "No flagged questions yet. Enter Admin Preview, open any quiz and tap 🚩 Flag on a weak question.";
+        return;
+      }
+      wrap.innerHTML = (cloudError ? '<div style="color:#b91c1c; margin-bottom:0.5rem;">' + dpEscapeHtml(cloudError) + "</div>" : "") +
+        dpFlaggedCache.map(function (f, i) {
+          const when = f.flaggedAt && typeof f.flaggedAt.toDate === "function"
+            ? f.flaggedAt.toDate().toLocaleString("en-IN")
+            : (f.flaggedAtLocal ? new Date(f.flaggedAtLocal).toLocaleString("en-IN") : "");
+          const opts = (f.options || []).map(function (o, oi) {
+            return (oi === f.correct ? "✓ " : "") + dpEscapeHtml(o);
+          }).join(" · ");
+          return '<div style="border:1px solid #fed7aa; background:#fff; border-radius:10px; padding:0.7rem 0.9rem; margin-bottom:0.55rem;">' +
+            '<div style="font-weight:800; color:#7c2d12;">🚩 ' + dpEscapeHtml(f.course || "") +
+            (f.chapter ? " — " + dpEscapeHtml(f.chapter) : "") +
+            (f.topic ? " · " + dpEscapeHtml(f.topic) : "") +
+            (f._local ? ' <span style="color:#94a3b8;">(this device)</span>' : "") + "</div>" +
+            '<div style="margin-top:0.3rem; color:#0a194e; font-weight:700;">' + dpEscapeHtml(f.question || "") + "</div>" +
+            (opts ? '<div style="margin-top:0.25rem;">' + opts + "</div>" : "") +
+            (f.explanation ? '<div style="margin-top:0.25rem; color:#475569;">' + dpEscapeHtml(f.explanation) + "</div>" : "") +
+            '<div style="margin-top:0.4rem; display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">' +
+            '<span style="color:#94a3b8; font-size:0.78rem;">' + dpEscapeHtml(when) + "</span>" +
+            '<button type="button" class="mini-action-btn" onclick="deleteFlaggedQuestion(' + i + ')">🗑️ Remove</button></div></div>';
+        }).join("");
+    }
+    async function deleteFlaggedQuestion(index) {
+      const f = dpFlaggedCache[index];
+      if (!f) return;
+      if (f._local) {
+        dpFlaggedLocalSave(dpFlaggedLocalList().filter(function (x) { return x.id !== f.id; }));
+      } else if (typeof window.firebaseDeleteFlaggedQuestion === "function") {
+        try { await window.firebaseDeleteFlaggedQuestion(f.id); }
+        catch (err) { alert("Could not remove just now. Check internet / published rules."); return; }
+      }
+      fetchFlaggedQuestions();
+    }
+    function copyFlaggedQuestions() {
+      if (!dpFlaggedCache.length) { alert("No flagged questions loaded yet. Tap Refresh first."); return; }
+      const text = dpFlaggedCache.map(function (f, i) {
+        return (i + 1) + ". [" + (f.course || "") + "] " + (f.chapter || "") +
+          (f.topic ? " · " + f.topic : "") + "\nQ: " + (f.question || "") +
+          "\nOptions: " + (f.options || []).join(" | ") +
+          "\nCorrect index: " + f.correct +
+          (f.explanation ? "\nExplanation: " + f.explanation : "");
+      }).join("\n\n");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          function () { alert("📋 Flagged questions copied."); },
+          function () { alert(text); });
+      } else { alert(text); }
+    }
+
     function openAdminDashboard(method) {
       adminAuthMethod = method;
       document.getElementById("adminAuthCard").style.display = "none";
@@ -6778,6 +7136,7 @@
       fetchCloudScores();
       ensurePaymentModeLoaded(true).then(renderAdminPaymentMode);
       renderAdminPaymentMode();
+      fetchFlaggedQuestions();
     }
 
     async function handleAdminGoogleLogin() {
@@ -6814,6 +7173,10 @@
     }
 
     async function logoutAdmin() {
+      adminPreviewState = { active: false, uid: "", email: "", prevStudent: null };
+      document.body.classList.remove("admin-preview-on");
+      const apBanner = document.getElementById("adminPreviewBanner");
+      if (apBanner) apBanner.style.display = "none";
       document.getElementById("adminAuthCard").style.display = "block";
       document.getElementById("adminRankingsCard").style.display = "none";
       // End the Firebase session opened for admin Google sign-in.
@@ -8164,6 +8527,7 @@ if (typeof module !== "undefined" && module.exports) {
       document.getElementById("lpTestPlayer").scrollIntoView({ behavior: "smooth", block: "start" });
     }
     function lpSaveFreeResult(st) {
+      if (typeof dpAdminPreviewActive === "function" && dpAdminPreviewActive()) return; // preview
       if (!st.isExt || st.saved) return;
       st.saved = true;
       var topicStats = {};
@@ -8199,6 +8563,7 @@ if (typeof module !== "undefined" && module.exports) {
     // --- Message Admin (active pack, or any member in Free Mode;
     // 1/day, 20–500 chars) ---
     function memberHasActivePack() {
+      if (typeof dpAdminPreviewActive === "function" && dpAdminPreviewActive()) return false;
       if (typeof isFreeMode === "function" && isFreeMode() &&
           activeStudent && activeStudent.studentType === "EXTERNAL") return true;
       if (typeof PACK_CATALOG === "undefined") return false;
@@ -8406,6 +8771,7 @@ if (typeof module !== "undefined" && module.exports) {
         activeStudent.studentType !== "EXTERNAL" && activeStudent.pin !== "GK_OPEN";
     }
     function fmBundleStatus() {
+      if (typeof dpAdminPreviewActive === "function" && dpAdminPreviewActive()) return "active"; // Admin Preview
       if (fmIsSchoolStudent()) return "active"; // school concession
       if (typeof activeStudent === "undefined" || !activeStudent ||
           activeStudent.studentType !== "EXTERNAL") return "guest";
@@ -8503,6 +8869,7 @@ if (typeof module !== "undefined" && module.exports) {
     function fmSaveBest(score) {
       try {
         var all = fmLoadBest(), k = fmBestKey();
+        if (typeof dpAdminPreviewActive === "function" && dpAdminPreviewActive()) return false; // preview: not saved
         if (!all[k] || score > all[k]) { all[k] = score; localStorage.setItem("dpFoundationBest", JSON.stringify(all)); return true; }
       } catch (e) {}
       return false;
@@ -9083,6 +9450,7 @@ if (typeof module !== "undefined" && module.exports) {
       catch (e) { return 0; }
     }
     function sbgAddStars(n) {
+      if (typeof dpAdminPreviewActive === "function" && dpAdminPreviewActive()) return; // preview: stars not saved
       try { localStorage.setItem("dpStrongBaseGameStars", String(sbgStarsTotal() + n)); } catch (e) {}
     }
     function sbgCharsHtml() {
@@ -9737,7 +10105,7 @@ if (typeof module !== "undefined" && module.exports) {
     }
     rqRenderStart();
   </script>
-  <script src="polish.js?v=20261222-strongbasegame3" defer></script>
-  <script src="pwa-register.js?v=20261222-strongbasegame3" defer></script>
+  <script src="polish.js?v=20261222-adminpreview" defer></script>
+  <script src="pwa-register.js?v=20261222-adminpreview" defer></script>
 </body>
 </html>
