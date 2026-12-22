@@ -8,7 +8,7 @@
 'use strict';
 
 /* Bump this on each release: 'v2', 'v3', ... */
-const VERSION = '20261222-games2';
+const VERSION = '20261222-i18n1';
 const STATIC_CACHE = 'dp-math-world-static-' + VERSION;
 const RUNTIME_CACHE = 'dp-math-world-runtime-' + VERSION;
 const CURRENT_CACHES = [STATIC_CACHE, RUNTIME_CACHE];
@@ -23,6 +23,7 @@ const PRECACHE_URLS = [
   './style.css',
   './polish.css',
   './polish.js',
+  './i18n.js',
   './manifest.webmanifest',
   './icon.svg',
   './icon-192.svg',
@@ -47,6 +48,7 @@ const NETWORK_FIRST_PATHS = [
   /\/ssc-ga-questions\.js$/,
   /\/polish\.css$/,
   /\/polish\.js$/,
+  /\/i18n\.js$/,
   /\/config\.js$/,
   /\/manifest\.webmanifest$/
 ];
