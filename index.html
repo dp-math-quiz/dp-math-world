@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://dpmathworld.in/images/dp-logo.svg" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:image" content="https://dpmathworld.in/images/dp-logo.svg" />
-  <link rel="stylesheet" href="style.css?v=20261221-sscgaphysics2" />
+  <link rel="stylesheet" href="style.css?v=20261222-strongbasegame" />
   <style>
     :root {
       --india-saffron: #FF9933;
@@ -1293,6 +1293,60 @@
     .fm-result-msg { text-align:center; color:#334155; font-size:1.05rem; font-weight:750; line-height:1.55; }
     .fm-result-btns { display:flex; flex-wrap:wrap; gap:.6rem; justify-content:center; margin-top:1rem; }
     .fm-result-btns .lp-btn { min-height:52px; }
+
+    /* Strong Base Game Phase 1 (2026-12-22, Dibin approved mockup look):
+       number characters, 3 worlds, level map, mini games. Presentation
+       layer only; Level 1 free preview / Levels 2-3 bundle gating and
+       school PIN concession unchanged. */
+    .sbg-hero{text-align:center;padding:1rem .6rem .4rem}
+    .sbg-chars{display:flex;justify-content:center;gap:.55rem;flex-wrap:wrap;margin:.4rem 0}
+    .sbg-char{width:58px;text-align:center}
+    .sbg-char .sbg-body{position:relative;width:52px;height:58px;margin:0 auto;border-radius:46% 46% 42% 42%/58% 58% 38% 38%;
+      display:flex;align-items:center;justify-content:center;font-size:1.7rem;font-weight:950;color:#fff;
+      text-shadow:0 2px 0 rgba(0,0,0,.18);box-shadow:inset 0 -8px 0 rgba(0,0,0,.14),0 8px 16px rgba(10,25,78,.22);
+      animation:sbg-bounce 1.8s ease-in-out infinite}
+    .sbg-char .sbg-body::before,.sbg-char .sbg-body::after{content:"";position:absolute;top:9px;width:7px;height:10px;
+      border-radius:50%;background:#0a194e;box-shadow:inset 0 2px 0 #fff}
+    .sbg-char .sbg-body::before{left:13px}.sbg-char .sbg-body::after{right:13px}
+    .sbg-char small{display:block;font-weight:900;color:#475569;font-size:.72rem;margin-top:.15rem}
+    @keyframes sbg-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+    .sbg-stats{display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap;font-weight:900;color:#0a194e;margin:.5rem 0}
+    .sbg-stat{background:#fff7ed;border:2px solid #fed7aa;border-radius:999px;padding:.35rem .85rem}
+    .sbg-worlds{display:grid;grid-template-columns:1fr;gap:.7rem;margin:.8rem 0}
+    @media(min-width:640px){.sbg-worlds{grid-template-columns:repeat(3,1fr)}}
+    .sbg-world{border:3px solid #e2e8f0;border-radius:20px;padding:.9rem;text-align:center;background:#f8fafc;color:#0a194e;cursor:pointer;min-height:118px}
+    .sbg-world .sbg-wico{font-size:2rem;display:block}
+    .sbg-world b{display:block;font-size:1.05rem;margin:.2rem 0}
+    .sbg-world span{font-size:.82rem;font-weight:800;color:#64748b}
+    .sbg-world.sbg-sel{border-color:#FF9933;background:#fff7ed;box-shadow:0 0 0 3px rgba(255,153,51,.3)}
+    .sbg-map{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;margin:.7rem 0;padding:.8rem;border-radius:20px;
+      background:linear-gradient(160deg,#e0f2fe,#dcfce7 55%,#fef9c3)}
+    .sbg-stage{width:74px;min-height:74px;border-radius:50%;border:3px solid #fff;background:#38bdf8;color:#fff;
+      font-weight:950;font-size:.72rem;cursor:pointer;box-shadow:0 6px 14px rgba(10,25,78,.25);padding:.3rem}
+    .sbg-stage:nth-child(2n){background:#fb923c}.sbg-stage:nth-child(3n){background:#a855f7}
+    .sbg-stage:nth-child(4n){background:#22c55e}.sbg-stage:nth-child(5n){background:#ec4899}
+    .sbg-stage.sbg-sel{outline:4px solid #0a194e;transform:scale(1.08)}
+    .sbg-games{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin:.7rem 0}
+    .sbg-game{border:3px solid #e2e8f0;border-radius:18px;background:#fff;padding:.7rem .3rem;font-weight:950;color:#0a194e;cursor:pointer;min-height:84px}
+    .sbg-game .sbg-gico{font-size:1.8rem;display:block}
+    .sbg-game.sbg-sel{border-color:#138808;background:#dcfce7}
+    .sbg-play{position:relative;overflow:hidden;border-radius:22px;padding:1rem .7rem 1.2rem;text-align:center;
+      background:linear-gradient(165deg,#bae6fd,#e0f2fe 45%,#fef9c3);color:#0a194e}
+    .sbg-opts{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;max-width:27rem;margin:.8rem auto 0}
+    .sbg-opt{min-height:72px;border:3px solid #fff;border-radius:20px;background:#fff;font-size:1.6rem;font-weight:950;color:#0a194e;cursor:pointer;box-shadow:0 8px 18px rgba(10,25,78,.18)}
+    .sbg-opt.sbg-balloon{border-radius:50% 50% 48% 48%/58% 58% 42% 42%;min-height:96px;color:#fff;animation:sbg-float 2.4s ease-in-out infinite}
+    .sbg-opt.sbg-balloon:nth-child(1){background:#ef4444}.sbg-opt.sbg-balloon:nth-child(2){background:#3b82f6;animation-delay:.3s}
+    .sbg-opt.sbg-balloon:nth-child(3){background:#22c55e;animation-delay:.6s}.sbg-opt.sbg-balloon:nth-child(4){background:#a855f7;animation-delay:.9s}
+    @keyframes sbg-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+    .sbg-opt.sbg-coin{background:radial-gradient(circle at 35% 30%,#fde68a,#f59e0b 65%,#b45309);color:#451a03;border-color:#fbbf24;border-radius:50%;min-height:92px}
+    .sbg-opt.sbg-right{outline:5px solid #16a34a}.sbg-opt.sbg-wrong{outline:5px solid #f59e0b;opacity:.75}
+    .sbg-opt:disabled{cursor:default}
+    .sbg-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+    .sbg-confetti i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;animation:sbg-fall 1.6s ease-in forwards}
+    @keyframes sbg-fall{to{transform:translateY(430px) rotate(560deg);opacity:.15}}
+    .sbg-classic{margin-top:1.2rem;border-top:2px dashed #cbd5e1;padding-top:.8rem}
+    .sbg-classic summary{font-weight:950;color:#0a194e;cursor:pointer;text-align:center;padding:.5rem}
+    @media(prefers-reduced-motion:reduce){.sbg-char .sbg-body,.sbg-opt.sbg-balloon,.sbg-confetti i{animation:none!important}}
     html[data-theme="light"] .fm-section-btn, html[data-theme="light"] .fm-pill,
     html[data-theme="light"] .fm-option, html[data-theme="light"] .fm-stop { background:#fff; }
 
@@ -1396,7 +1450,7 @@
     if(b&&(b.classList.contains('focus-mode')||b.classList.contains('quiz-clean-mode')))return false;
     return true;
   };</script>
-  <link rel="stylesheet" href="polish.css?v=20261221-sscgaphysics2" />
+  <link rel="stylesheet" href="polish.css?v=20261222-strongbasegame" />
 
   <style>
     /* Sanjivani Ramanujan Quiz — premium board stage (Maths Day house competition, temporary) */
@@ -1564,7 +1618,7 @@
   <!-- Navigation Header -->
   <header class="portal-header">
     <div class="brand-wrapper" style="cursor: pointer;" onclick="lpShowView('home')">
-      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261221-sscgaphysics2" alt="DP MATH WORLD logo" width="46" height="46" /></div>
+      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261222-strongbasegame" alt="DP MATH WORLD logo" width="46" height="46" /></div>
       <div class="portal-brand">
         <h1 id="headerPortalName">DP_MATH_QUIZ</h1>
         <p id="headerTagline">Maths Made Easy</p>
@@ -1637,7 +1691,7 @@
 
     <section class="lp-section lp-card sb-card" id="foundationMaths">
       <div class="sb-wrap">
-        <img class="sb-img" src="images/strong-base-maths.svg?v=20261221-sscgaphysics2" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
+        <img class="sb-img" src="images/strong-base-maths.svg?v=20261222-strongbasegame" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
         <div class="sb-copy">
           <span class="sb-badge">LKG – CLASS 8</span>
           <h3 class="sb-title">STRONG BASE <span>MATHS</span></h3>
@@ -1949,6 +2003,8 @@
           <h3 class="lp-h">🧮 Strong Base Maths</h3>
           <p class="lp-note" style="font-weight:700;">Strong base. Easy maths. <span class="sb-badge">LKG – CLASS 8</span></p>
           <p class="lp-note" id="fmAccessNote">Pick a game. Small steps, big smiles — every try counts. 🌟</p>
+          <div id="sbgRoot"></div>
+          <details class="sbg-classic"><summary>🧮 Classic Practice (sections, levels, 60-second challenge)</summary>
           <div class="fm-grid" id="fmSectionGrid" role="group" aria-label="Choose a practice section"></div>
           <div class="fm-row-label">Level</div>
           <div class="fm-pills" id="fmLevelPills" role="group" aria-label="Choose a level">
@@ -1968,7 +2024,7 @@
           </div>
           <button type="button" class="fm-start" onclick="fmStart()">▶ Start Playing</button>
           <p class="fm-best" id="fmBestLine"></p>
-          <p class="lp-note" style="text-align:center;margin-top:.6rem;" id="fmBundleNote">Free preview: Level 1 practice. Full bundle <strong>₹299/year</strong> unlocks Levels 2–3 + 60-second challenge. Best scores stay on this device only.</p>
+          <p class="lp-note" style="text-align:center;margin-top:.6rem;" id="fmBundleNote">Free preview: Level 1 practice. Full bundle <strong>₹299/year</strong> unlocks Levels 2–3 + 60-second challenge. Best scores stay on this device only.</p></details>
         </div>
         <div id="fmPlayer" style="display:none;"></div>
       </section>
@@ -2665,7 +2721,7 @@
     <div class="footer-layout">
       
       <div class="teacher-profile-dock">
-        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261221-sscgaphysics2" alt="DP MATH WORLD logo" width="64" height="46" /></div>
+        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261222-strongbasegame" alt="DP MATH WORLD logo" width="64" height="46" /></div>
         <div class="dock-info">
           <div class="dock-name" id="dockTeacherName"></div>
           <div class="dock-subline">
@@ -2708,14 +2764,14 @@
   </footer>
 
   <!-- Existing Configuration & Question Banks -->
-  <script src="config.js?v=20261221-sscgaphysics2"></script>
-  <script src="questions.js?v=20261221-sscgaphysics2"></script>
-  <script src="class5-questions.js?v=20261221-sscgaphysics2"></script>
-  <script src="class6-questions.js?v=20261221-sscgaphysics2"></script>
-  <script src="ssc-questions.js?v=20261221-sscgaphysics2"></script>
-  <script src="ssc-reasoning-questions.js?v=20261221-sscgaphysics2"></script>
-  <script src="ssc-english-questions.js?v=20261221-sscgaphysics2"></script>
-  <script src="ssc-ga-questions.js?v=20261221-sscgaphysics2"></script>
+  <script src="config.js?v=20261222-strongbasegame"></script>
+  <script src="questions.js?v=20261222-strongbasegame"></script>
+  <script src="class5-questions.js?v=20261222-strongbasegame"></script>
+  <script src="class6-questions.js?v=20261222-strongbasegame"></script>
+  <script src="ssc-questions.js?v=20261222-strongbasegame"></script>
+  <script src="ssc-reasoning-questions.js?v=20261222-strongbasegame"></script>
+  <script src="ssc-english-questions.js?v=20261222-strongbasegame"></script>
+  <script src="ssc-ga-questions.js?v=20261222-strongbasegame"></script>
 
   <!-- Firebase SDK Module (Firestore + Google Auth + Unique Mobile Lock) -->
   <script type="module">
@@ -7612,7 +7668,7 @@ if (typeof module !== "undefined" && module.exports) {
       if (ssc) ssc.style.display = isSsc ? "block" : "none";
       if (rrb) rrb.style.display = isRrb ? "block" : "none";
       if (foundation) foundation.style.display = isFoundation ? "block" : "none";
-      if (!isFoundation && typeof fmStopGame === "function") fmStopGame(true);
+      if (!isFoundation && typeof fmStopGame === "function") { fmStopGame(true); if (typeof sbgState !== "undefined") sbgState = null; }
       if (isFoundation && typeof fmRenderSetup === "function") {
         fmRenderSetup();
         if (typeof ensureMemberEntitlementLoaded === "function") {
@@ -8404,6 +8460,7 @@ if (typeof module !== "undefined" && module.exports) {
         : status === "expired"
           ? "Your Strong Base Maths Bundle has expired. Level 1 preview is still free — renew ₹299/year to unlock everything. 🌟"
           : "Free preview: Level 1 practice. Levels 2–3 and the challenge are in the ₹299/year bundle. 🌟";
+      if (typeof sbgRender === "function") sbgRender();
       var best = fmLoadBest()[fmBestKey()];
       document.getElementById("fmBestLine").textContent = best
         ? "🏆 Best on this device: " + best + (fmPick.mode === "practice" ? " / 10" : " correct in 60 seconds")
@@ -8620,6 +8677,190 @@ if (typeof module !== "undefined" && module.exports) {
       document.getElementById("fmSetup").style.display = "block";
       fmRenderSetup();
       window.scrollTo(0, 0);
+    }
+
+    // --- Strong Base Game Phase 1 (2026-12-22) ---
+    // Approved mockup look: number characters, 3 worlds, level map,
+    // Tap & Win / Balloon Pop / Treasure Coins. Worlds map to the
+    // existing levels (World 1 = Level 1 free preview, Worlds 2-3 =
+    // Levels 2-3 bundle/school PIN), so gating is unchanged. Stars
+    // are real device-local totals only; no fake parent figures.
+    var SBG_CHARS = [
+      { n: "1", name: "Uno", c: "#ef4444" }, { n: "2", name: "Duo", c: "#f97316" },
+      { n: "3", name: "Trio", c: "#eab308" }, { n: "4", name: "Quadro", c: "#22c55e" },
+      { n: "5", name: "Cinco", c: "#06b6d4" }, { n: "6", name: "Hexa", c: "#3b82f6" },
+      { n: "7", name: "Septo", c: "#a855f7" }, { n: "8", name: "Octo", c: "#ec4899" }
+    ];
+    var SBG_WORLDS = [
+      { level: 1, icon: "🌈", name: "Rainbow World", classes: "LKG – Class 2", note: "Free preview" },
+      { level: 2, icon: "🚀", name: "Rocket World", classes: "Class 3 – 5", note: "Bundle ₹299/year" },
+      { level: 3, icon: "🏰", name: "Castle World", classes: "Class 6 – 8", note: "Bundle ₹299/year" }
+    ];
+    var SBG_GAMES = [
+      { id: "tap", icon: "👆", name: "Tap & Win" },
+      { id: "balloon", icon: "🎈", name: "Balloon Pop" },
+      { id: "treasure", icon: "🪙", name: "Treasure Coins" }
+    ];
+    var sbgPick = { world: 1, section: "addition", game: "tap" };
+    var sbgState = null;
+    function sbgStarsTotal() {
+      try { return Number(localStorage.getItem("dpStrongBaseGameStars") || 0) || 0; }
+      catch (e) { return 0; }
+    }
+    function sbgAddStars(n) {
+      try { localStorage.setItem("dpStrongBaseGameStars", String(sbgStarsTotal() + n)); } catch (e) {}
+    }
+    function sbgCharsHtml() {
+      return '<div class="sbg-chars" aria-hidden="true">' + SBG_CHARS.map(function (ch, i) {
+        return '<div class="sbg-char"><div class="sbg-body" style="background:' + ch.c +
+          ';animation-delay:' + (i * 0.15) + 's">' + ch.n + '</div><small>' + ch.name + "</small></div>";
+      }).join("") + "</div>";
+    }
+    function sbgRender() {
+      var root = document.getElementById("sbgRoot");
+      if (!root || sbgState) return;
+      var full = fmHasFullAccess();
+      root.innerHTML =
+        '<div class="sbg-hero">' + sbgCharsHtml() +
+        '<div class="sbg-stats"><span class="sbg-stat">⭐ My Stars: ' + sbgStarsTotal() + "</span>" +
+        '<span class="sbg-stat">🎮 10 questions a game</span></div></div>' +
+        '<div class="fm-row-label">Choose your world</div><div class="sbg-worlds">' +
+        SBG_WORLDS.map(function (w) {
+          var locked = !full && w.level > 1;
+          return '<button type="button" class="sbg-world' + (sbgPick.world === w.level ? " sbg-sel" : "") +
+            '" aria-pressed="' + (sbgPick.world === w.level) + '" onclick="sbgPickWorld(' + w.level + ')">' +
+            '<span class="sbg-wico" aria-hidden="true">' + w.icon + "</span><b>" + w.name + (locked ? " 🔒" : "") +
+            "</b><span>" + w.classes + "<br/>" + (locked ? w.note : (w.level === 1 ? "Free preview" : "Open for you 🌟")) +
+            "</span></button>";
+        }).join("") + "</div>" +
+        '<div class="fm-row-label">Level map — pick a stage</div><div class="sbg-map">' +
+        FM_SECTIONS.map(function (sec) {
+          return '<button type="button" class="sbg-stage' + (sbgPick.section === sec.id ? " sbg-sel" : "") +
+            '" aria-pressed="' + (sbgPick.section === sec.id) + '" onclick="sbgPickSection(\'' + sec.id + '\')">' +
+            sec.icon + "<br/>" + sec.name + "</button>";
+        }).join("") + "</div>" +
+        '<div class="fm-row-label">Pick a mini game</div><div class="sbg-games">' +
+        SBG_GAMES.map(function (g) {
+          return '<button type="button" class="sbg-game' + (sbgPick.game === g.id ? " sbg-sel" : "") +
+            '" aria-pressed="' + (sbgPick.game === g.id) + '" onclick="sbgPickGame(\'' + g.id + '\')">' +
+            '<span class="sbg-gico" aria-hidden="true">' + g.icon + "</span>" + g.name + "</button>";
+        }).join("") + "</div>" +
+        '<button type="button" class="fm-start" onclick="sbgStart()">▶ Play ' +
+        SBG_GAMES.filter(function (g) { return g.id === sbgPick.game; })[0].name + "</button>" +
+        '<p class="fm-best">Stars stay on this device only.</p>';
+    }
+    function sbgPickWorld(level) { sbgPick.world = level; sbgRender(); }
+    function sbgPickSection(id) { sbgPick.section = id; sbgRender(); }
+    function sbgPickGame(id) { sbgPick.game = id; sbgRender(); }
+    async function sbgStart() {
+      if (typeof ensurePaymentModeLoaded === "function") { try { await ensurePaymentModeLoaded(); } catch (e) {} }
+      if (typeof ensureMemberEntitlementLoaded === "function") { try { await ensureMemberEntitlementLoaded(); } catch (e) {} }
+      // Same gate as classic practice: Level 1 practice free preview;
+      // Levels 2-3 need bundle / school PIN / Free Mode member.
+      if (!fmHasFullAccess() && !fmPreviewAllowed(sbgPick.world, "practice")) { fmShowLocked(); return; }
+      fmStopGame(true);
+      sbgState = { world: sbgPick.world, section: sbgPick.section, game: sbgPick.game,
+                   index: 0, score: 0, streak: 0, bestStreak: 0, hearts: 3, locked: false, q: null };
+      document.getElementById("fmSetup").style.display = "none";
+      document.getElementById("fmPlayer").style.display = "block";
+      document.body.classList.add("focus-mode");
+      try { window.dispatchEvent(new CustomEvent("dp-visual-state")); } catch (e) {}
+      sbgNext();
+      window.scrollTo(0, 0);
+    }
+    function sbgConfetti() {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return "";
+      var cols = ["#FF9933", "#138808", "#ec4899", "#3b82f6", "#eab308", "#a855f7"], out = "";
+      for (var i = 0; i < 36; i++) {
+        out += '<i style="left:' + Math.floor(Math.random() * 100) + "%;background:" +
+          cols[i % cols.length] + ";animation-delay:" + (Math.random() * 0.5).toFixed(2) + 's"></i>';
+      }
+      return '<div class="sbg-confetti" aria-hidden="true">' + out + "</div>";
+    }
+    function sbgNext() {
+      var st = sbgState;
+      if (!st) return;
+      st.q = fmGenerate(st.section, st.world);
+      st.locked = false;
+      sbgRenderQ("");
+    }
+    function sbgRenderQ(feedback, celebrate) {
+      var st = sbgState, q = st.q;
+      var gameName = SBG_GAMES.filter(function (g) { return g.id === st.game; })[0].name;
+      var optClass = st.game === "balloon" ? "sbg-opt sbg-balloon"
+        : st.game === "treasure" ? "sbg-opt sbg-coin" : "sbg-opt";
+      document.getElementById("fmPlayer").innerHTML =
+        '<div class="sbg-play">' + (celebrate ? sbgConfetti() : "") +
+        '<div class="fm-play-head"><span>' + gameName + " • " + fmSectionName(st.section) +
+        "</span><span>Question " + (st.index + 1) + " of 10</span>" +
+        "<span>⭐ " + st.score + (st.streak >= 2 ? " 🔥 " + st.streak : "") +
+        " &nbsp;" + "❤️".repeat(Math.max(0, st.hearts)) + "</span>" +
+        '<button type="button" class="fm-stop" onclick="sbgQuit()">✕ Stop</button></div>' +
+        sbgCharsHtml() +
+        '<div class="fm-question" aria-live="polite">' + q.text + "</div>" +
+        '<div class="fm-feedback" id="sbgFeedback">' + (feedback || "") + "</div>" +
+        '<div class="sbg-opts">' + q.options.map(function (opt) {
+          return '<button type="button" class="' + optClass + '" onclick="sbgAnswer(' + opt + ')">' + opt + "</button>";
+        }).join("") + '</div><div id="sbgNextRow"></div></div>';
+    }
+    function sbgAnswer(value) {
+      var st = sbgState;
+      if (!st || st.locked) return;
+      st.locked = true;
+      var right = value === st.q.answer;
+      if (right) { st.score++; st.streak++; if (st.streak > st.bestStreak) st.bestStreak = st.streak; }
+      else { st.streak = 0; st.hearts = Math.max(0, st.hearts - 1); }
+      var fb = right ? FM_PRAISE[Math.floor(Math.random() * FM_PRAISE.length)]
+        : "Good try! The answer is " + st.q.answer + ". You can do the next one! 💪";
+      sbgRenderQ(fb, right);
+      document.querySelectorAll("#fmPlayer .sbg-opt").forEach(function (btn) {
+        btn.disabled = true;
+        var v = Number(btn.textContent);
+        if (v === st.q.answer) btn.classList.add("sbg-right");
+        else if (v === value) btn.classList.add("sbg-wrong");
+      });
+      var last = st.index >= 9;
+      document.getElementById("sbgNextRow").innerHTML =
+        '<button type="button" class="fm-next" onclick="sbgAdvance()">' +
+        (last ? "See My Stars ⭐" : "Next →") + "</button>";
+    }
+    function sbgAdvance() {
+      var st = sbgState;
+      if (!st) return;
+      if (st.index >= 9) sbgFinish();
+      else { st.index++; sbgNext(); }
+    }
+    function sbgFinish() {
+      var st = sbgState;
+      if (!st) return;
+      var stars = st.score >= 9 ? 3 : (st.score >= 7 ? 2 : 1);
+      sbgAddStars(stars);
+      var msg = st.score === 10 ? "Perfect score! You are a maths star! 🏆"
+        : st.score >= 7 ? "Wonderful work! Keep shining! 🌟"
+        : "Great effort! Practice makes it easier every day. 🌱";
+      document.body.classList.remove("focus-mode");
+      try { window.dispatchEvent(new CustomEvent("dp-visual-state")); } catch (e) {}
+      document.getElementById("fmPlayer").innerHTML =
+        '<div class="sbg-play">' + sbgConfetti() + sbgCharsHtml() +
+        '<div class="fm-stars" aria-label="' + stars + ' of 3 stars">' +
+        "⭐".repeat(stars) + "☆".repeat(3 - stars) + "</div>" +
+        '<div class="lp-score-big">' + st.score + " / 10</div>" +
+        '<p class="fm-result-msg">' + msg +
+        (st.bestStreak >= 3 ? "<br/>🔥 Best streak: " + st.bestStreak + " in a row!" : "") +
+        "<br/>⭐ My Stars on this device: " + sbgStarsTotal() + "</p>" +
+        '<div class="fm-result-btns">' +
+        '<button type="button" class="lp-btn lp-btn-primary" onclick="sbgStart()">▶ Play Again</button>' +
+        '<button type="button" class="lp-btn lp-btn-navy" onclick="sbgQuit()">Choose Another Game</button>' +
+        '<button type="button" class="lp-btn lp-btn-ghost" style="color:#0a194e;border-color:#94a3b8;" onclick="lpShowView(\'home\')">Back to Home</button>' +
+        "</div></div>";
+      sbgState = null;
+      window.scrollTo(0, 0);
+    }
+    function sbgQuit() {
+      sbgState = null;
+      document.body.classList.remove("focus-mode");
+      try { window.dispatchEvent(new CustomEvent("dp-visual-state")); } catch (e) {}
+      fmQuit();
     }
     fmRenderSetup();
     // Payment/Free mode: load now if Firebase module is ready;
@@ -8949,7 +9190,7 @@ if (typeof module !== "undefined" && module.exports) {
     }
     rqRenderStart();
   </script>
-  <script src="polish.js?v=20261221-sscgaphysics2" defer></script>
-  <script src="pwa-register.js?v=20261221-sscgaphysics2" defer></script>
+  <script src="polish.js?v=20261222-strongbasegame" defer></script>
+  <script src="pwa-register.js?v=20261222-strongbasegame" defer></script>
 </body>
 </html>
