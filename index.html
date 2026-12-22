@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://dpmathworld.in/images/dp-logo.svg" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:image" content="https://dpmathworld.in/images/dp-logo.svg" />
-  <link rel="stylesheet" href="style.css?v=20261222-catchlayout5" />
+  <link rel="stylesheet" href="style.css?v=20261222-catchlayout6" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&amp;family=Baloo+Chettan+2:wght@600;800&amp;display=swap" />
@@ -1361,7 +1361,7 @@
       border-radius:50%;background:#0a194e;box-shadow:inset 0 2px 0 #fff}
     .sbg-char .sbg-body::before{left:13px}.sbg-char .sbg-body::after{right:13px}
     .sbg-char small{display:block;font-weight:900;color:#475569;font-size:.72rem;margin-top:.15rem}
-    @keyframes sbg-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+    @keyframes sbg-bounce{0%,100%{transform:translateY(0) rotate(-1.6deg)}50%{transform:translateY(-7px) rotate(1.6deg)}}
     .sbg-stats{display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap;font-weight:900;color:#0a194e;margin:.5rem 0}
     .sbg-stat{background:#fff7ed;border:2px solid #fed7aa;border-radius:999px;padding:.35rem .85rem}
     .sbg-worlds{display:grid;grid-template-columns:1fr;gap:.7rem;margin:.8rem 0}
@@ -1623,6 +1623,25 @@
       padding:.4rem .6rem;background:rgba(255,255,255,.92);border-bottom:2px solid #fed7aa;
       font-family:'Baloo Chettan 2','Baloo 2',system-ui,sans-serif}
     #sbgTopBar .sbg-top-title{font-weight:950;color:#0a194e;font-size:1rem;white-space:nowrap}
+    /* Living number characters (Dibin 2026-12-22): pupils look
+       around, eyes blink, gentle sway; hero end characters wave the
+       outer arm while inner arms keep holding neighbours' hands. */
+    .sbg-figure .sbg-eye-g{transform-box:fill-box;transform-origin:50% 50%;
+      animation:sbg-blink 4.6s ease-in-out infinite}
+    .sbg-figure .sbg-pupil{animation:sbg-look-around 6.5s ease-in-out infinite}
+    @keyframes sbg-blink{0%,91%,100%{transform:scaleY(1)}94%,96%{transform:scaleY(.08)}}
+    @keyframes sbg-look-around{0%,18%{transform:translate(0,0)}
+      26%,42%{transform:translate(2.2px,.6px)}50%,64%{transform:translate(-2.2px,.6px)}
+      72%,84%{transform:translate(0,-1.6px)}92%,100%{transform:translate(0,0)}}
+    .sbg-figure .sbg-wave-arm-l{transform-box:fill-box;transform-origin:92% 8%;
+      animation:sbg-wave-l 1.1s ease-in-out infinite alternate}
+    .sbg-figure .sbg-wave-arm-r{transform-box:fill-box;transform-origin:8% 8%;
+      animation:sbg-wave-r 1.1s ease-in-out infinite alternate}
+    @keyframes sbg-wave-l{from{transform:rotate(6deg)}to{transform:rotate(-24deg)}}
+    @keyframes sbg-wave-r{from{transform:rotate(-6deg)}to{transform:rotate(24deg)}}
+    @media(prefers-reduced-motion:reduce){
+      .sbg-figure .sbg-eye-g,.sbg-figure .sbg-pupil,
+      .sbg-figure .sbg-wave-arm-l,.sbg-figure .sbg-wave-arm-r{animation:none!important}}
     #sbgTopBar .sbg-top-logo{width:38px;height:38px;border-radius:10px;object-fit:cover;
       border:2px solid #fed7aa;box-shadow:0 3px 8px rgba(10,25,78,.25)}
     #sbgTopBar .sbg-top-spacer{flex:1}
@@ -1823,7 +1842,7 @@
     if(b&&(b.classList.contains('focus-mode')||b.classList.contains('quiz-clean-mode')))return false;
     return true;
   };</script>
-  <link rel="stylesheet" href="polish.css?v=20261222-catchlayout5" />
+  <link rel="stylesheet" href="polish.css?v=20261222-catchlayout6" />
 
   <style>
     /* Sanjivani Ramanujan Quiz — premium board stage (Maths Day house competition, temporary) */
@@ -2000,7 +2019,7 @@
   <!-- Navigation Header -->
   <header class="portal-header">
     <div class="brand-wrapper" style="cursor: pointer;" onclick="lpShowView('home')">
-      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261222-catchlayout5" alt="DP MATH WORLD logo" width="46" height="46" /></div>
+      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261222-catchlayout6" alt="DP MATH WORLD logo" width="46" height="46" /></div>
       <div class="portal-brand">
         <h1 id="headerPortalName">DP_MATH_QUIZ</h1>
         <p id="headerTagline">Maths Made Easy</p>
@@ -2073,7 +2092,7 @@
 
     <section class="lp-section lp-card sb-card" id="foundationMaths">
       <div class="sb-wrap">
-        <img class="sb-img" src="images/strong-base-maths.svg?v=20261222-catchlayout5" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
+        <img class="sb-img" src="images/strong-base-maths.svg?v=20261222-catchlayout6" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
         <div class="sb-copy">
           <span class="sb-badge">LKG – CLASS 8</span>
           <h3 class="sb-title">STRONG BASE <span>MATHS</span></h3>
@@ -2381,7 +2400,7 @@
     <div id="foundationView" style="display:none;">
       <div id="sbgTopBar">
         <button type="button" id="sbgBackBtn" onclick="sbgExitBack()">← Back</button>
-        <img class="sbg-top-logo" src="images/strong-base-maths.svg?v=20261222-catchlayout5" alt="Strong Base Maths — child writing on a slate" width="76" height="76" /><span class="sbg-top-title">Strong Base Maths</span>
+        <img class="sbg-top-logo" src="images/strong-base-maths.svg?v=20261222-catchlayout6" alt="Strong Base Maths — child writing on a slate" width="76" height="76" /><span class="sbg-top-title">Strong Base Maths</span>
         <span class="sbg-top-spacer"></span>
         <span class="sbg-top-lang" role="group" aria-label="Character language">
           <button type="button" lang="en" data-sbg-lang="en" onclick="sbgSetLang('en')">English</button>
@@ -3142,7 +3161,7 @@
     <div class="footer-layout">
       
       <div class="teacher-profile-dock">
-        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261222-catchlayout5" alt="DP MATH WORLD logo" width="64" height="46" /></div>
+        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261222-catchlayout6" alt="DP MATH WORLD logo" width="64" height="46" /></div>
         <div class="dock-info">
           <div class="dock-name" id="dockTeacherName"></div>
           <div class="dock-subline">
@@ -3185,14 +3204,14 @@
   </footer>
 
   <!-- Existing Configuration & Question Banks -->
-  <script src="config.js?v=20261222-catchlayout5"></script>
-  <script src="questions.js?v=20261222-catchlayout5"></script>
-  <script src="class5-questions.js?v=20261222-catchlayout5"></script>
-  <script src="class6-questions.js?v=20261222-catchlayout5"></script>
-  <script src="ssc-questions.js?v=20261222-catchlayout5"></script>
-  <script src="ssc-reasoning-questions.js?v=20261222-catchlayout5"></script>
-  <script src="ssc-english-questions.js?v=20261222-catchlayout5"></script>
-  <script src="ssc-ga-questions.js?v=20261222-catchlayout5"></script>
+  <script src="config.js?v=20261222-catchlayout6"></script>
+  <script src="questions.js?v=20261222-catchlayout6"></script>
+  <script src="class5-questions.js?v=20261222-catchlayout6"></script>
+  <script src="class6-questions.js?v=20261222-catchlayout6"></script>
+  <script src="ssc-questions.js?v=20261222-catchlayout6"></script>
+  <script src="ssc-reasoning-questions.js?v=20261222-catchlayout6"></script>
+  <script src="ssc-english-questions.js?v=20261222-catchlayout6"></script>
+  <script src="ssc-ga-questions.js?v=20261222-catchlayout6"></script>
 
   <!-- Firebase SDK Module (Firestore + Google Auth + Unique Mobile Lock) -->
   <script type="module">
@@ -9904,11 +9923,11 @@ if (typeof module !== "undefined" && module.exports) {
         '<g class="sbg-leg-r"><rect x="46" y="80" width="11" height="17" rx="5.5" fill="#1e3a8a"/>' +
         '<path d="M43 96 Q43 90 51 90 L58 90 Q63 90 63 96 Q63 100 58 100 L47 100 Q43 100 43 96 Z" fill="#dc2626"/>' +
         '<ellipse cx="50" cy="93" rx="5" ry="2.4" fill="rgba(255,255,255,.5)"/></g>' +
-        '<g class="sbg-arm-l"><path d="' + armL + '" fill="none" stroke="' + ch.c + '" stroke-width="11" stroke-linecap="round"/>' +
+        '<g class="sbg-arm-l' + (hold && hold.waveL ? " sbg-wave-arm-l" : "") + '"><path d="' + armL + '" fill="none" stroke="' + ch.c + '" stroke-width="11" stroke-linecap="round"/>' +
         '<path d="' + armL + '" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 26 30"/>' +
         '<circle cx="' + handL[0] + '" cy="' + handL[1] + '" r="6.5" fill="#f2b183"/>' +
         '<ellipse cx="' + (handL[0] - 2) + '" cy="' + (handL[1] - 3) + '" rx="2.6" ry="1.8" fill="rgba(255,255,255,.65)"/></g>' +
-        '<g class="sbg-arm-r"><path d="' + armR + '" fill="none" stroke="' + ch.c + '" stroke-width="11" stroke-linecap="round"/>' +
+        '<g class="sbg-arm-r' + (hold && hold.waveR ? " sbg-wave-arm-r" : "") + '"><path d="' + armR + '" fill="none" stroke="' + ch.c + '" stroke-width="11" stroke-linecap="round"/>' +
         '<path d="' + armR + '" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 26 30"/>' +
         '<circle cx="' + handR[0] + '" cy="' + handR[1] + '" r="6.5" fill="#f2b183"/>' +
         '<ellipse cx="' + (handR[0] - 2) + '" cy="' + (handR[1] - 3) + '" rx="2.6" ry="1.8" fill="rgba(255,255,255,.65)"/></g>' +
@@ -9926,9 +9945,12 @@ if (typeof module !== "undefined" && module.exports) {
         '<ellipse cx="27" cy="19" rx="3.6" ry="6" fill="rgba(255,255,255,.95)" transform="rotate(-20 27 19)"/>' +
         // expressive face: brows, eyes with highlights, cheeks, smile
         '<path d="M25 31 Q31 27 37 31 M47 31 Q53 27 59 31" fill="none" stroke="rgba(10,25,78,.65)" stroke-width="2.6" stroke-linecap="round"/>' +
-        '<ellipse cx="31" cy="39" rx="6.4" ry="8" fill="#ffffff"/><ellipse cx="53" cy="39" rx="6.4" ry="8" fill="#ffffff"/>' +
-        '<circle cx="31" cy="40.5" r="3.6" fill="#0a194e"/><circle cx="53" cy="40.5" r="3.6" fill="#0a194e"/>' +
-        '<circle cx="29.6" cy="38.6" r="1.4" fill="#ffffff"/><circle cx="51.6" cy="38.6" r="1.4" fill="#ffffff"/>' +
+        '<g class="sbg-eye-g"><ellipse cx="31" cy="39" rx="6.4" ry="8" fill="#ffffff"/>' +
+        '<g class="sbg-pupil"><circle cx="31" cy="40.5" r="3.6" fill="#0a194e"/>' +
+        '<circle cx="29.6" cy="38.6" r="1.4" fill="#ffffff"/></g></g>' +
+        '<g class="sbg-eye-g"><ellipse cx="53" cy="39" rx="6.4" ry="8" fill="#ffffff"/>' +
+        '<g class="sbg-pupil"><circle cx="53" cy="40.5" r="3.6" fill="#0a194e"/>' +
+        '<circle cx="51.6" cy="38.6" r="1.4" fill="#ffffff"/></g></g>' +
         '<ellipse cx="22" cy="52" rx="6" ry="4.2" fill="rgba(244,114,182,.60)"/>' +
         '<ellipse cx="62" cy="52" rx="6" ry="4.2" fill="rgba(244,114,182,.60)"/>' +
         '<path d="M34 54 Q42 62 50 54 Q42 58 34 54 Z" fill="#7f1d1d"/>' +
@@ -9957,7 +9979,8 @@ if (typeof module !== "undefined" && module.exports) {
       return '<div class="sbg-chars" aria-hidden="true">' + SBG_CHARS.map(function (ch, i) {
         // Stand in a row holding hands: inner arms reach to the
         // neighbour's hand; the two end characters keep outer arm down.
-        var hold = { l: i > 0, r: i < SBG_CHARS.length - 1 };
+        var hold = { l: i > 0, r: i < SBG_CHARS.length - 1,
+                     waveL: i === 0, waveR: i === SBG_CHARS.length - 1 };
         return '<div class="sbg-char">' + sbgFigureHtml(ch, i * 0.15, hold) +
           "<small>" + ch.name + "</small></div>";
       }).join("") + "</div>";
@@ -10751,7 +10774,7 @@ if (typeof module !== "undefined" && module.exports) {
     }
     rqRenderStart();
   </script>
-  <script src="polish.js?v=20261222-catchlayout5" defer></script>
-  <script src="pwa-register.js?v=20261222-catchlayout5" defer></script>
+  <script src="polish.js?v=20261222-catchlayout6" defer></script>
+  <script src="pwa-register.js?v=20261222-catchlayout6" defer></script>
 </body>
 </html>
