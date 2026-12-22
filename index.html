@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://dpmathworld.in/images/dp-logo.svg" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:image" content="https://dpmathworld.in/images/dp-logo.svg" />
-  <link rel="stylesheet" href="style.css?v=20261222-catchlayout3" />
+  <link rel="stylesheet" href="style.css?v=20261222-catchlayout5" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&amp;family=Baloo+Chettan+2:wght@600;800&amp;display=swap" />
@@ -1603,6 +1603,123 @@
     .sbg-mascot{flex-basis:62px}
     @media(max-width:640px){.sbg-play .sbg-mascot{flex-basis:46px}}
 
+
+    /* Strong Base full-screen (Dibin 2026-12-22): opening Strong Base
+       hides the site header/footer, cosmic/legends background, admin
+       banner and every other section. The game fills the whole
+       viewport (100dvh/100vw) with no page scrolling; the only
+       navigation is the compact top bar (Back/Home, language, mute,
+       End Game while playing, Exit Preview in admin preview). */
+    #sbgTopBar{display:none}
+    body.sbg-fullscreen{height:100dvh;overflow:hidden;padding-top:0!important;
+      background:linear-gradient(165deg,#bae6fd,#e0f2fe 45%,#fef9c3)!important}
+    body.sbg-fullscreen>*:not(main){display:none!important}
+    body.sbg-fullscreen main.container{width:100vw;max-width:none;height:100dvh;margin:0;padding:0}
+    body.sbg-fullscreen main.container>*:not(#foundationView){display:none!important}
+    body.sbg-fullscreen #foundationView{display:flex!important;flex-direction:column;
+      width:100vw;height:100dvh}
+    body.sbg-fullscreen #foundationView .lp-back-row{display:none!important}
+    body.sbg-fullscreen #sbgTopBar{display:flex;align-items:center;gap:.45rem;flex-wrap:nowrap;
+      padding:.4rem .6rem;background:rgba(255,255,255,.92);border-bottom:2px solid #fed7aa;
+      font-family:'Baloo Chettan 2','Baloo 2',system-ui,sans-serif}
+    #sbgTopBar .sbg-top-title{font-weight:950;color:#0a194e;font-size:1rem;white-space:nowrap}
+    #sbgTopBar .sbg-top-logo{width:38px;height:38px;border-radius:10px;object-fit:cover;
+      border:2px solid #fed7aa;box-shadow:0 3px 8px rgba(10,25,78,.25)}
+    #sbgTopBar .sbg-top-spacer{flex:1}
+    #sbgTopBar button{border:2px solid #cbd5e1;background:#fff;color:#0a194e;border-radius:999px;
+      min-height:38px;padding:.3rem .8rem;font-weight:900;font-family:inherit;cursor:pointer;white-space:nowrap}
+    #sbgTopBar button[hidden]{display:none!important}
+    #sbgTopBar .sbg-top-lang{display:flex;gap:.3rem}
+    #sbgTopBar .sbg-top-lang button{padding:.3rem .65rem}
+    #sbgTopBar .sbg-top-lang button.sbg-sel{border-color:#FF9933;background:#fff7ed;
+      box-shadow:0 0 0 3px rgba(255,153,51,.30)}
+    #sbgTopBar #sbgEndGameBtn{background:#dc2626;border-color:#dc2626;color:#fff}
+    #sbgTopBar #sbgExitPreviewBtn{background:#7c2d12;border-color:#7c2d12;color:#fff}
+    body.sbg-fullscreen #foundationCard{flex:1;min-height:0;width:100%!important;max-width:none!important;
+      margin:0!important;border-radius:0;padding:.4rem .7rem;overflow:hidden;
+      display:flex;flex-direction:column;
+      background:linear-gradient(165deg,#bae6fd,#e0f2fe 45%,#fef9c3)!important;border:none!important;
+      box-shadow:none!important}
+    /* language + mute live in the top bar now; hide in-card copies */
+    body.sbg-fullscreen #sbgRoot .sbg-lang,
+    body.sbg-fullscreen .sbg-play .sbg-lang,
+    body.sbg-fullscreen .sbg-play .sbg-sound-btn{display:none!important}
+    /* setup (world/game picker): compact so it fits one screen */
+    body.sbg-fullscreen #fmSetup{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+    body.sbg-fullscreen #fmSetup::-webkit-scrollbar{display:none}
+    body.sbg-fullscreen #fmSetup>h3,body.sbg-fullscreen #fmSetup>h3+p{display:none}
+    body.sbg-fullscreen #fmAccessNote{margin:.05rem 0 .1rem;font-size:.86rem;text-align:center}
+    body.sbg-fullscreen #sbgRoot{width:100%;max-width:1280px;margin:0 auto}
+    body.sbg-fullscreen .sbg-hero{padding:.05rem .4rem 0}
+    body.sbg-fullscreen .sbg-chars{gap:.18rem;margin:.1rem 0;flex-wrap:nowrap}
+    body.sbg-fullscreen .sbg-char{width:52px}
+    body.sbg-fullscreen .sbg-figure{width:48px;height:64px}
+    body.sbg-fullscreen .sbg-walk-track{height:64px;margin:0}
+    body.sbg-fullscreen .sbg-walker{width:48px}
+    body.sbg-fullscreen .sbg-speech-row{margin:.25rem auto;max-width:44rem}
+    body.sbg-fullscreen .sbg-speech{padding:.45rem .75rem}
+    body.sbg-fullscreen .sbg-stats{margin:.25rem 0}
+    body.sbg-fullscreen .sbg-stat{padding:.2rem .75rem}
+    body.sbg-fullscreen #sbgRoot .fm-row-label{margin:.4rem 0 .2rem}
+    body.sbg-fullscreen .sbg-worlds{gap:.55rem;margin:.25rem 0}
+    body.sbg-fullscreen .sbg-world{min-height:88px;padding:.55rem}
+    body.sbg-fullscreen .sbg-world .sbg-wico{font-size:1.65rem}
+    body.sbg-fullscreen .sbg-map{padding:.5rem;gap:.45rem;margin:.25rem 0}
+    body.sbg-fullscreen .sbg-stage{width:66px;min-height:66px}
+    body.sbg-fullscreen .sbg-games{gap:.55rem;margin:.25rem 0}
+    body.sbg-fullscreen .sbg-game{min-height:74px;padding:.45rem .25rem}
+    body.sbg-fullscreen .sbg-game .sbg-gico{font-size:1.5rem}
+    body.sbg-fullscreen .fm-best{margin:.25rem 0;font-size:.84rem}
+    body.sbg-fullscreen .sbg-classic{margin-top:.4rem;padding-top:.3rem}
+    body.sbg-fullscreen .sbg-classic summary{padding:.3rem}
+    /* play / finish / locked screens fill the remaining height */
+    body.sbg-fullscreen #fmPlayer{flex:1;min-height:0;display:flex!important;flex-direction:column}
+    body.sbg-fullscreen #fmPlayer:empty{display:none!important}
+    body.sbg-fullscreen .sbg-play{flex:1;min-height:0;display:flex;flex-direction:column;
+      padding:.55rem;border-radius:18px}
+    body.sbg-fullscreen .sbg-layout{flex:1;min-height:0}
+    body.sbg-fullscreen .sbg-side{min-height:0;overflow:hidden}
+    body.sbg-fullscreen .sbg-main{display:flex;flex-direction:column;min-height:0}
+    body.sbg-fullscreen .sbg-arena{flex:1;min-height:0;height:auto!important}
+    body.sbg-fullscreen .sbg-opts{flex:1;min-height:0;grid-template-rows:1fr 1fr;align-content:stretch}
+    body.sbg-fullscreen .sbg-opt{min-height:0}
+    body.sbg-fullscreen #fmPlayer>.fm-options{flex:1;align-content:center}
+    body.sbg-fullscreen #fmPlayer>.fm-stars{margin-top:auto}
+    body.sbg-fullscreen #fmPlayer>.fm-result-btns{margin-bottom:auto}
+    @media(max-height:760px){
+      body.sbg-fullscreen .sbg-figure{width:42px;height:56px}
+      body.sbg-fullscreen .sbg-walk-track{height:50px}
+      body.sbg-fullscreen .sbg-world{min-height:74px}
+      body.sbg-fullscreen .sbg-stage{width:58px;min-height:58px}
+      body.sbg-fullscreen .sbg-game{min-height:64px}
+    }
+    @media(max-width:640px){
+      body.sbg-fullscreen #sbgTopBar{gap:.3rem;padding:.32rem .4rem}
+      body.sbg-fullscreen #sbgTopBar .sbg-top-title{font-size:.86rem}
+      body.sbg-fullscreen #sbgTopBar button{min-height:34px;padding:.22rem .5rem;font-size:.8rem}
+      body.sbg-fullscreen #sbgTopBar .sbg-top-lang button{padding:.22rem .42rem}
+      body.sbg-fullscreen #foundationCard{padding:.35rem .45rem}
+      body.sbg-fullscreen #fmAccessNote{font-size:.76rem}
+      body.sbg-fullscreen #sbgTopBar .sbg-top-logo{width:32px;height:32px}
+      body.sbg-fullscreen .sbg-char{width:33px}
+      body.sbg-fullscreen .sbg-char small{display:none}
+      body.sbg-fullscreen .sbg-figure{width:31px;height:42px}
+      body.sbg-fullscreen .sbg-walk-track{display:none}
+      body.sbg-fullscreen .sbg-speech{font-size:.9rem;padding:.4rem .6rem}
+      body.sbg-fullscreen .sbg-stats{font-size:.8rem}
+      body.sbg-fullscreen .sbg-worlds{grid-template-columns:repeat(3,1fr)}
+      body.sbg-fullscreen .sbg-world{min-height:64px;padding:.35rem .2rem;font-size:.8rem}
+      body.sbg-fullscreen .sbg-world span{font-size:.68rem}
+      body.sbg-fullscreen .sbg-world .sbg-wico{font-size:1.3rem}
+      body.sbg-fullscreen .sbg-map{flex-wrap:nowrap;padding:.4rem}
+      body.sbg-fullscreen .sbg-stage{flex:1;width:auto;min-width:0;min-height:54px;font-size:.6rem;padding:.2rem}
+      body.sbg-fullscreen .sbg-games{grid-template-columns:repeat(5,1fr)}
+      body.sbg-fullscreen .sbg-game{min-height:60px;font-size:.68rem}
+      body.sbg-fullscreen .sbg-game .sbg-gico{font-size:1.15rem}
+      body.sbg-fullscreen .sbg-layout{grid-template-rows:auto 1fr}
+      body.sbg-fullscreen .sbg-catch-btns button{height:42px}
+    }
+
     html[data-theme="light"] .fm-section-btn, html[data-theme="light"] .fm-pill,
     html[data-theme="light"] .fm-option, html[data-theme="light"] .fm-stop { background:#fff; }
 
@@ -1706,7 +1823,7 @@
     if(b&&(b.classList.contains('focus-mode')||b.classList.contains('quiz-clean-mode')))return false;
     return true;
   };</script>
-  <link rel="stylesheet" href="polish.css?v=20261222-catchlayout3" />
+  <link rel="stylesheet" href="polish.css?v=20261222-catchlayout5" />
 
   <style>
     /* Sanjivani Ramanujan Quiz — premium board stage (Maths Day house competition, temporary) */
@@ -1883,7 +2000,7 @@
   <!-- Navigation Header -->
   <header class="portal-header">
     <div class="brand-wrapper" style="cursor: pointer;" onclick="lpShowView('home')">
-      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261222-catchlayout3" alt="DP MATH WORLD logo" width="46" height="46" /></div>
+      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261222-catchlayout5" alt="DP MATH WORLD logo" width="46" height="46" /></div>
       <div class="portal-brand">
         <h1 id="headerPortalName">DP_MATH_QUIZ</h1>
         <p id="headerTagline">Maths Made Easy</p>
@@ -1956,7 +2073,7 @@
 
     <section class="lp-section lp-card sb-card" id="foundationMaths">
       <div class="sb-wrap">
-        <img class="sb-img" src="images/strong-base-maths.svg?v=20261222-catchlayout3" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
+        <img class="sb-img" src="images/strong-base-maths.svg?v=20261222-catchlayout5" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
         <div class="sb-copy">
           <span class="sb-badge">LKG – CLASS 8</span>
           <h3 class="sb-title">STRONG BASE <span>MATHS</span></h3>
@@ -2262,6 +2379,19 @@
 
     <!-- ===== Strong Base Maths view (2026-12-20): free basics games, no login ===== -->
     <div id="foundationView" style="display:none;">
+      <div id="sbgTopBar">
+        <button type="button" id="sbgBackBtn" onclick="sbgExitBack()">← Back</button>
+        <img class="sbg-top-logo" src="images/strong-base-maths.svg?v=20261222-catchlayout5" alt="Strong Base Maths — child writing on a slate" width="76" height="76" /><span class="sbg-top-title">Strong Base Maths</span>
+        <span class="sbg-top-spacer"></span>
+        <span class="sbg-top-lang" role="group" aria-label="Character language">
+          <button type="button" lang="en" data-sbg-lang="en" onclick="sbgSetLang('en')">English</button>
+          <button type="button" lang="ml" data-sbg-lang="ml" onclick="sbgSetLang('ml')">മലയാളം</button>
+          <button type="button" lang="hi" data-sbg-lang="hi" onclick="sbgSetLang('hi')">हिन्दी</button>
+        </span>
+        <button type="button" id="sbgTopSoundBtn" aria-label="Sound on or off" aria-pressed="true" onclick="sbgToggleSound()">🔊</button>
+        <button type="button" id="sbgEndGameBtn" onclick="sbgEndGame()" hidden>✕ End Game</button>
+        <button type="button" id="sbgExitPreviewBtn" onclick="sbgExitPreview()" hidden>✕ Exit Preview</button>
+      </div>
       <div class="lp-back-row"><button type="button" class="lp-back-btn" onclick="lpShowView('home')">← Back to Home</button></div>
       <section class="lp-section lp-card" id="foundationCard">
         <div id="fmSetup">
@@ -3012,7 +3142,7 @@
     <div class="footer-layout">
       
       <div class="teacher-profile-dock">
-        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261222-catchlayout3" alt="DP MATH WORLD logo" width="64" height="46" /></div>
+        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261222-catchlayout5" alt="DP MATH WORLD logo" width="64" height="46" /></div>
         <div class="dock-info">
           <div class="dock-name" id="dockTeacherName"></div>
           <div class="dock-subline">
@@ -3055,14 +3185,14 @@
   </footer>
 
   <!-- Existing Configuration & Question Banks -->
-  <script src="config.js?v=20261222-catchlayout3"></script>
-  <script src="questions.js?v=20261222-catchlayout3"></script>
-  <script src="class5-questions.js?v=20261222-catchlayout3"></script>
-  <script src="class6-questions.js?v=20261222-catchlayout3"></script>
-  <script src="ssc-questions.js?v=20261222-catchlayout3"></script>
-  <script src="ssc-reasoning-questions.js?v=20261222-catchlayout3"></script>
-  <script src="ssc-english-questions.js?v=20261222-catchlayout3"></script>
-  <script src="ssc-ga-questions.js?v=20261222-catchlayout3"></script>
+  <script src="config.js?v=20261222-catchlayout5"></script>
+  <script src="questions.js?v=20261222-catchlayout5"></script>
+  <script src="class5-questions.js?v=20261222-catchlayout5"></script>
+  <script src="class6-questions.js?v=20261222-catchlayout5"></script>
+  <script src="ssc-questions.js?v=20261222-catchlayout5"></script>
+  <script src="ssc-reasoning-questions.js?v=20261222-catchlayout5"></script>
+  <script src="ssc-english-questions.js?v=20261222-catchlayout5"></script>
+  <script src="ssc-ga-questions.js?v=20261222-catchlayout5"></script>
 
   <!-- Firebase SDK Module (Firestore + Google Auth + Unique Mobile Lock) -->
   <script type="module">
@@ -8345,6 +8475,8 @@ if (typeof module !== "undefined" && module.exports) {
     // --- View router: landing / portal / free-test as separate page-like views ---
     var LP_VIEWS = ["home", "free-test", "ssc", "rrb", "ctet", "foundation", "school-login", "member-login", "portal", "gk", "admin", "profile", "about", "terms", "privacy", "refund", "ramanujan-quiz"];
     var LP_LANDING_ANCHORS = ["landingTop", "foundationMaths", "schoolMaths", "competitiveExams", "pricing", "exam-rrb", "exam-banking", "exam-upsc", "exam-kerala-psc"];
+    var __dpCurrentView = "home";
+    var sbgReturnView = "home"; // where Strong Base Back returns to
     function lpApplyView(view) {
       var landing = document.getElementById("landingView");
       var free = document.getElementById("freeTestView");
@@ -8379,6 +8511,13 @@ if (typeof module !== "undefined" && module.exports) {
       if (ssc) ssc.style.display = isSsc ? "block" : "none";
       if (rrb) rrb.style.display = isRrb ? "block" : "none";
       if (foundation) foundation.style.display = isFoundation ? "block" : "none";
+      // Strong Base full-screen: hide everything else, fill viewport.
+      if (isFoundation && __dpCurrentView && __dpCurrentView !== "foundation") {
+        sbgReturnView = __dpCurrentView;
+      }
+      document.body.classList.toggle("sbg-fullscreen", isFoundation);
+      __dpCurrentView = view;
+      if (isFoundation && typeof sbgSyncTopBar === "function") sbgSyncTopBar();
       if (!isFoundation && typeof fmStopGame === "function") { fmStopGame(true); if (typeof sbgState !== "undefined") sbgState = null; }
       if (isFoundation && typeof fmRenderSetup === "function") {
         fmRenderSetup();
@@ -9238,6 +9377,7 @@ if (typeof module !== "undefined" && module.exports) {
       }
       if (!fmSelectionAllowed()) { fmShowLocked(); return; }
       fmStopGame(true);
+      if (typeof sbgLastFinish !== "undefined") sbgLastFinish = null;
       fmState = { section: fmPick.section, level: fmPick.level, mode: fmPick.mode,
                   style: fmPick.style, index: 0, score: 0, streak: 0, bestStreak: 0,
                   answered: 0, playing: true, locked: false, q: null, timer: null, endsAt: 0 };
@@ -9250,6 +9390,7 @@ if (typeof module !== "undefined" && module.exports) {
         fmState.endsAt = Date.now() + 60000;
         fmState.timer = setInterval(fmTick, 250);
       }
+      if (typeof sbgSyncTopBar === "function") sbgSyncTopBar();
       fmNextQuestion();
       window.scrollTo(0, 0);
     }
@@ -9375,6 +9516,7 @@ if (typeof module !== "undefined" && module.exports) {
         '<button type="button" class="lp-btn lp-btn-ghost" style="color:#0a194e;border-color:#94a3b8;" onclick="lpShowView(\'home\')">Back to Home</button>' +
         "</div>";
       fmState = null;
+      if (typeof sbgSyncTopBar === "function") sbgSyncTopBar();
       window.scrollTo(0, 0);
     }
     function fmStopGame(silent) {
@@ -9391,6 +9533,7 @@ if (typeof module !== "undefined" && module.exports) {
       document.getElementById("fmPlayer").innerHTML = "";
       document.getElementById("fmSetup").style.display = "block";
       fmRenderSetup();
+      if (typeof sbgSyncTopBar === "function") sbgSyncTopBar();
       window.scrollTo(0, 0);
     }
 
@@ -9401,10 +9544,11 @@ if (typeof module !== "undefined" && module.exports) {
     // Levels 2-3 bundle/school PIN), so gating is unchanged. Stars
     // are real device-local totals only; no fake parent figures.
     var SBG_CHARS = [
-      { n: "1", name: "Uno", c: "#ef4444" }, { n: "2", name: "Duo", c: "#f97316" },
-      { n: "3", name: "Trio", c: "#eab308" }, { n: "4", name: "Quadro", c: "#22c55e" },
-      { n: "5", name: "Cinco", c: "#06b6d4" }, { n: "6", name: "Hexa", c: "#3b82f6" },
-      { n: "7", name: "Septo", c: "#a855f7" }, { n: "8", name: "Octo", c: "#ec4899" }
+      { n: "0", name: "Zero", c: "#64748b" }, { n: "1", name: "Uno", c: "#ef4444" },
+      { n: "2", name: "Duo", c: "#f97316" }, { n: "3", name: "Trio", c: "#eab308" },
+      { n: "4", name: "Quadro", c: "#22c55e" }, { n: "5", name: "Cinco", c: "#06b6d4" },
+      { n: "6", name: "Hexa", c: "#3b82f6" }, { n: "7", name: "Septo", c: "#a855f7" },
+      { n: "8", name: "Octo", c: "#ec4899" }, { n: "9", name: "Nona", c: "#65a30d" }
     ];
     var SBG_WORLDS = [
       { level: 1, icon: "🌈", name: "Rainbow World", classes: "LKG – Class 2", note: "Free preview" },
@@ -9671,9 +9815,55 @@ if (typeof module !== "undefined" && module.exports) {
       if (sbgState && sbgState.q) {
         sbgStopLoops();
         sbgRenderQ(sbgState.feedback || "", sbgState.celebrate);
+      } else if (sbgLastFinish) {
+        sbgRenderFinish();
       } else {
         sbgRender();
       }
+      sbgSyncTopBar();
+    }
+    var sbgLastFinish = null;
+    function sbgSyncTopBar() {
+      var cur = sbgLang();
+      document.querySelectorAll("#sbgTopBar [data-sbg-lang]").forEach(function (b) {
+        var sel = b.getAttribute("data-sbg-lang") === cur;
+        b.classList.toggle("sbg-sel", sel);
+        b.setAttribute("aria-pressed", String(sel));
+      });
+      var mute = document.getElementById("sbgTopSoundBtn");
+      if (mute && typeof sbgSoundOn === "function") {
+        mute.textContent = sbgSoundOn() ? "🔊" : "🔇";
+        mute.setAttribute("aria-pressed", String(sbgSoundOn()));
+      }
+      var exitPrev = document.getElementById("sbgExitPreviewBtn");
+      if (exitPrev) exitPrev.hidden =
+        !(typeof dpAdminPreviewActive === "function" && dpAdminPreviewActive());
+      var endBtn = document.getElementById("sbgEndGameBtn");
+      if (endBtn) endBtn.hidden = !(sbgState ||
+        (typeof fmState !== "undefined" && fmState && fmState.playing));
+      var back = document.getElementById("sbgBackBtn");
+      if (back) back.textContent = sbgReturnView === "home" ? "← Home" : "← Back";
+    }
+    function sbgStopAllGames() {
+      if (typeof sbgStopLoops === "function") sbgStopLoops();
+      sbgState = null; sbgLastFinish = null;
+      if (typeof fmStopGame === "function") fmStopGame(true);
+      document.body.classList.remove("focus-mode");
+    }
+    function sbgExitBack() {
+      var admin = typeof dpAdminPreviewActive === "function" && dpAdminPreviewActive();
+      sbgStopAllGames();
+      if (admin && sbgReturnView === "portal" &&
+          typeof dpPreviewGoHome === "function") { dpPreviewGoHome(); return; }
+      lpShowView(sbgReturnView || "home");
+    }
+    function sbgExitPreview() {
+      sbgStopAllGames();
+      if (typeof exitAdminPreview === "function") exitAdminPreview();
+    }
+    function sbgEndGame() {
+      if (sbgState) { sbgQuit(); return; }
+      if (typeof fmState !== "undefined" && fmState && fmState.playing) fmQuit();
     }
     function sbgLangHtml() {
       var cur = sbgLang();
@@ -9688,7 +9878,12 @@ if (typeof module !== "undefined" && module.exports) {
     // depth side-shadow, bevel rim, glossy highlight, bottom shading,
     // expressive eyes/brows/cheeks/smile, shaded arms, legs and shoes,
     // ground shadow. Used in hero row, walking/waving and speech.
-    function sbgFigureHtml(ch, delay) {
+    function sbgFigureHtml(ch, delay, hold) {
+      // hold = {l,r}: hero row characters hold neighbours' hands.
+      var armL = hold && hold.l ? "M18 52 Q4 57 -3 59" : "M18 48 Q6 56 7 70";
+      var armR = hold && hold.r ? "M66 52 Q80 57 87 59" : "M66 48 Q78 56 77 70";
+      var handL = hold && hold.l ? [-4, 60] : [8, 72];
+      var handR = hold && hold.r ? [88, 60] : [76, 72];
       return '<div class="sbg-figure" style="--c:' + ch.c + ';animation-delay:' + delay + 's">' +
         '<svg viewBox="0 0 84 108" aria-hidden="true">' +
         '<defs>' +
@@ -9709,12 +9904,14 @@ if (typeof module !== "undefined" && module.exports) {
         '<g class="sbg-leg-r"><rect x="46" y="80" width="11" height="17" rx="5.5" fill="#1e3a8a"/>' +
         '<path d="M43 96 Q43 90 51 90 L58 90 Q63 90 63 96 Q63 100 58 100 L47 100 Q43 100 43 96 Z" fill="#dc2626"/>' +
         '<ellipse cx="50" cy="93" rx="5" ry="2.4" fill="rgba(255,255,255,.5)"/></g>' +
-        '<g class="sbg-arm-l"><path d="M18 48 Q6 56 7 70" fill="none" stroke="' + ch.c + '" stroke-width="11" stroke-linecap="round"/>' +
-        '<path d="M18 48 Q6 56 7 70" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 26 30"/>' +
-        '<circle cx="8" cy="72" r="6.5" fill="#f2b183"/><ellipse cx="6" cy="69" rx="2.6" ry="1.8" fill="rgba(255,255,255,.65)"/></g>' +
-        '<g class="sbg-arm-r"><path d="M66 48 Q78 56 77 70" fill="none" stroke="' + ch.c + '" stroke-width="11" stroke-linecap="round"/>' +
-        '<path d="M66 48 Q78 56 77 70" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 26 30"/>' +
-        '<circle cx="76" cy="72" r="6.5" fill="#f2b183"/><ellipse cx="74" cy="69" rx="2.6" ry="1.8" fill="rgba(255,255,255,.65)"/></g>' +
+        '<g class="sbg-arm-l"><path d="' + armL + '" fill="none" stroke="' + ch.c + '" stroke-width="11" stroke-linecap="round"/>' +
+        '<path d="' + armL + '" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 26 30"/>' +
+        '<circle cx="' + handL[0] + '" cy="' + handL[1] + '" r="6.5" fill="#f2b183"/>' +
+        '<ellipse cx="' + (handL[0] - 2) + '" cy="' + (handL[1] - 3) + '" rx="2.6" ry="1.8" fill="rgba(255,255,255,.65)"/></g>' +
+        '<g class="sbg-arm-r"><path d="' + armR + '" fill="none" stroke="' + ch.c + '" stroke-width="11" stroke-linecap="round"/>' +
+        '<path d="' + armR + '" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 26 30"/>' +
+        '<circle cx="' + handR[0] + '" cy="' + handR[1] + '" r="6.5" fill="#f2b183"/>' +
+        '<ellipse cx="' + (handR[0] - 2) + '" cy="' + (handR[1] - 3) + '" rx="2.6" ry="1.8" fill="rgba(255,255,255,.65)"/></g>' +
         // depth side-shadow copy, offset down-right
         '<path d="M42 6 C58 6 70 20 70 42 C70 66 58 86 42 86 C26 86 14 66 14 42 C14 20 26 6 42 6 Z" ' +
         'fill="rgba(0,0,0,.30)" transform="translate(4.5 5)"/>' +
@@ -9758,7 +9955,10 @@ if (typeof module !== "undefined" && module.exports) {
     }
     function sbgCharsHtml() {
       return '<div class="sbg-chars" aria-hidden="true">' + SBG_CHARS.map(function (ch, i) {
-        return '<div class="sbg-char">' + sbgFigureHtml(ch, i * 0.15) +
+        // Stand in a row holding hands: inner arms reach to the
+        // neighbour's hand; the two end characters keep outer arm down.
+        var hold = { l: i > 0, r: i < SBG_CHARS.length - 1 };
+        return '<div class="sbg-char">' + sbgFigureHtml(ch, i * 0.15, hold) +
           "<small>" + ch.name + "</small></div>";
       }).join("") + "</div>";
     }
@@ -9815,10 +10015,12 @@ if (typeof module !== "undefined" && module.exports) {
       sbgState = { world: sbgPick.world, section: sbgPick.section, game: sbgPick.game,
                    index: 0, score: 0, streak: 0, bestStreak: 0, hearts: 3, locked: false, q: null,
                    speech: sbgSay("start"), feedback: "", celebrate: false, picked: null };
+      sbgLastFinish = null;
       document.getElementById("fmSetup").style.display = "none";
       document.getElementById("fmPlayer").style.display = "block";
       document.body.classList.add("focus-mode");
       try { window.dispatchEvent(new CustomEvent("dp-visual-state")); } catch (e) {}
+      sbgSyncTopBar();
       sbgNext();
       window.scrollTo(0, 0);
     }
@@ -9878,6 +10080,7 @@ if (typeof module !== "undefined" && module.exports) {
       try { localStorage.setItem("dpStrongBaseSound", on ? "on" : "off"); } catch (e) {}
       var b = document.getElementById("sbgSoundBtn");
       if (b) { b.textContent = on ? "🔊" : "🔇"; b.setAttribute("aria-pressed", String(on)); }
+      sbgSyncTopBar();
       if (on) sbgSound("click");
     }
     function sbgTone(freq, at, dur, type, vol) {
@@ -10185,31 +10388,37 @@ if (typeof module !== "undefined" && module.exports) {
       sbgStopLoops();
       var stars = st.score >= 9 ? 3 : (st.score >= 7 ? 2 : 1);
       sbgAddStars(stars);
-      var t = sbgT();
       sbgSound("finish");
-      var msg = sbgSay(st.score === 10 ? "finishPerfect" : st.score >= 7 ? "finishGreat" : "finishEffort");
       document.body.classList.remove("focus-mode");
       try { window.dispatchEvent(new CustomEvent("dp-visual-state")); } catch (e) {}
+      sbgLastFinish = { stars: stars, score: st.score, bestStreak: st.bestStreak,
+        kind: st.score === 10 ? "finishPerfect" : st.score >= 7 ? "finishGreat" : "finishEffort" };
+      sbgState = null;
+      sbgRenderFinish();
+      sbgSyncTopBar();
+    }
+    function sbgRenderFinish() {
+      var fin = sbgLastFinish;
+      if (!fin) return;
+      var t = sbgT(), stars = fin.stars;
       document.getElementById("fmPlayer").innerHTML =
         '<div class="sbg-play">' + sbgConfetti() + sbgLangHtml() + sbgCharsHtml() + sbgWalkHtml() +
-        sbgSpeechHtml(msg, 2) +
+        sbgSpeechHtml(sbgSay(fin.kind), 2) +
         '<div class="fm-stars" aria-label="' + stars + ' of 3 stars">' +
         "⭐".repeat(stars) + "☆".repeat(3 - stars) + "</div>" +
-        '<div class="lp-score-big">' + st.score + " / 10</div>" +
+        '<div class="lp-score-big">' + fin.score + " / 10</div>" +
         '<p class="fm-result-msg">' +
-        (st.bestStreak >= 3 ? "🔥 " + sbgFill(t.bestStreak, { n: st.bestStreak }) + "<br/>" : "") +
+        (fin.bestStreak >= 3 ? "🔥 " + sbgFill(t.bestStreak, { n: fin.bestStreak }) + "<br/>" : "") +
         "⭐ " + sbgFill(t.myStarsDevice, { n: sbgStarsTotal() }) + "</p>" +
         '<div class="fm-result-btns">' +
         '<button type="button" class="lp-btn lp-btn-primary" onclick="sbgStart()">▶ ' + t.playAgain + "</button>" +
         '<button type="button" class="lp-btn lp-btn-navy" onclick="sbgQuit()">' + t.chooseAnother + "</button>" +
-        '<button type="button" class="lp-btn lp-btn-ghost" style="color:#0a194e;border-color:#94a3b8;" onclick="lpShowView(\'home\')">' + t.backHome + "</button>" +
+        '<button type="button" class="lp-btn lp-btn-ghost" style="color:#0a194e;border-color:#94a3b8;" onclick="sbgExitBack()">' + t.backHome + "</button>" +
         "</div></div>";
-      sbgState = null;
-      window.scrollTo(0, 0);
     }
     function sbgQuit() {
       sbgStopLoops();
-      sbgState = null;
+      sbgState = null; sbgLastFinish = null;
       document.body.classList.remove("focus-mode");
       try { window.dispatchEvent(new CustomEvent("dp-visual-state")); } catch (e) {}
       fmQuit();
@@ -10542,7 +10751,7 @@ if (typeof module !== "undefined" && module.exports) {
     }
     rqRenderStart();
   </script>
-  <script src="polish.js?v=20261222-catchlayout3" defer></script>
-  <script src="pwa-register.js?v=20261222-catchlayout3" defer></script>
+  <script src="polish.js?v=20261222-catchlayout5" defer></script>
+  <script src="pwa-register.js?v=20261222-catchlayout5" defer></script>
 </body>
 </html>
