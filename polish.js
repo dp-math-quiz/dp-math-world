@@ -179,7 +179,117 @@
       (actions && actions.parentElement ? actions.parentElement : header).appendChild(btn);
       applyTheme(document.documentElement.dataset.theme, false); // label the new button
     }
+    initZeroScrollCourseTabs();
   }
+
+  /* ---------- Zero-Scroll Desktop Course Tabs (SSC & CTET) ---------- */
+  function buildSectionTabs(sectionId, tabDefs, headingSelector) {
+    var section = document.getElementById(sectionId);
+    if (!section || section.dataset.dpTabbed === '1') return;
+    var headings = Array.prototype.slice.call(section.querySelectorAll(headingSelector));
+    if (headings.length < tabDefs.length) return;
+    var panels = [];
+    tabDefs.forEach(function (def, i) {
+      var h = headings[i];
+      var p = h.nextElementSibling;
+      var grid = p && p.classList.contains('lp-grid') ? p : (p ? p.nextElementSibling : null);
+      if (grid && grid.classList.contains('lp-grid')) {
+        var note = (p && p !== grid && p.classList.contains('lp-note')) ? p : null;
+        panels.push({ def: def, h: h, note: note, grid: grid });
+      }
+    });
+    if (panels.length < 2) return;
+    section.dataset.dpTabbed = '1';
+    section.classList.add('dp-ws-tabbed');
+
+    var bar = document.createElement('div');
+    bar.className = 'dp-ws-tabs';
+    bar.setAttribute('role', 'tablist');
+    var firstHeading = panels[0].h;
+    var insertBeforeEl = (sectionId === 'sscTopics' && panels[0].note) ? panels[0].grid : firstHeading;
+    section.insertBefore(bar, insertBeforeEl);
+
+    function activate(idx) {
+      panels.forEach(function (pn, j) {
+        var show = j === idx;
+        if (sectionId === 'sscTopics' && j === 0) {
+          // Keep main SSC heading as panel title inside workspace header
+          pn.h.classList.remove('dp-ws-hidden');
+        } else {
+          pn.h.classList.toggle('dp-ws-hidden', !show);
+        }
+        if (pn.note) pn.note.classList.toggle('dp-ws-hidden', !show);
+        pn.grid.classList.toggle('dp-ws-hidden', !show);
+      });
+      Array.prototype.forEach.call(bar.querySelectorAll('button'), function (b, j) {
+        var active = j === idx;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+    }
+
+    panels.forEach(function (pn, idx) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'dp-ws-tab';
+      btn.setAttribute('role', 'tab');
+      btn.textContent = pn.def.label;
+      btn.addEventListener('click', function () { activate(idx); });
+      bar.appendChild(btn);
+    });
+    // SSC: also wrap heading + intro note cleanly if first panel is Quant
+    if (sectionId === 'sscTopics') {
+      panels[0].grid.before(bar);
+      section.insertBefore(bar, panels[0].note || panels[0].grid);
+    }
+    activate(0);
+  }
+
+  function enhanceBriefingLayout() {
+    var card = document.getElementById('studentBriefingCard');
+    if (!card || card.dataset.dpWsBuilt === '1') return;
+    var children = Array.prototype.slice.call(card.children);
+    var lvl = document.getElementById('levelSelectorBox');
+    var lang = document.getElementById('languageSelectorBox');
+    var board = document.getElementById('boardRevisionBox');
+    if (!lvl) return;
+    card.dataset.dpWsBuilt = '1';
+    card.classList.add('dp-brief-ws');
+    var grid = document.createElement('div');
+    grid.className = 'dp-brief-grid';
+    var left = document.createElement('div');
+    left.className = 'dp-brief-col';
+    var right = document.createElement('div');
+    right.className = 'dp-brief-col';
+    // Move setup controls to left, policy/trophies/actions to right
+    var h3 = children[0];
+    var sub = children[1];
+    if (board) left.appendChild(board);
+    left.appendChild(lvl);
+    if (lang) left.appendChild(lang);
+    Array.prototype.slice.call(card.children).forEach(function (el) {
+      if (el === h3 || el === sub || el === grid) return;
+      right.appendChild(el);
+    });
+    grid.appendChild(left);
+    grid.appendChild(right);
+    card.appendChild(grid);
+  }
+
+  function initZeroScrollCourseTabs() {
+    buildSectionTabs('sscTopics', [
+      { label: '📐 Quant (15)' },
+      { label: '🧠 Reasoning (10)' },
+      { label: '📚 English (10)' },
+      { label: '🌏 General Awareness (10)' }
+    ], 'h3.lp-h');
+    buildSectionTabs('ctetStructure', [
+      { label: '📘 Paper I · Classes 1–5' },
+      { label: '📗 Paper II · Classes 6–8' }
+    ], ':scope > h4');
+    enhanceBriefingLayout();
+  }
+  api.initZeroScrollCourseTabs = initZeroScrollCourseTabs;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })(typeof window !== 'undefined' ? window : globalThis);
