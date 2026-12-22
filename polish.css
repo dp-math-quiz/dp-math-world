@@ -391,3 +391,259 @@ body.focus-mode .dp-spinner{animation:dp-spin .8s linear infinite!important} /* 
   body.legends-visible #legendsMobileStrip{display:block!important;max-width:min(720px,94vw)}
 }
 @media (forced-colors:active){.dp-badge,.dp-streak,.dp-theme-toggle{border:1px solid ButtonText}}
+
+/* =====================================================================
+   STEP 3: Zero-Scroll Full-Viewport Desktop Course & Quiz Workspace
+   Applies ONLY on desktop (>=960px) when a course, chapter list,
+   briefing, free-test, or quiz view is active. Homepage stays scrollable
+   and mobile (<960px) stays smoothly touch-scrollable.
+   ===================================================================== */
+.dp-ws-hidden{display:none!important}
+.dp-ws-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:.35rem 0 .85rem}
+.dp-ws-tab{
+  min-height:40px!important;padding:.45rem 1rem;border-radius:999px;
+  border:1.5px solid #d6cebc;background:#f8f6f0;color:#0a194e;
+  font-size:.86rem;font-weight:800;cursor:pointer;font-family:var(--dp-font);
+  transition:all .16s ease;
+}
+.dp-ws-tab:hover{border-color:#d9a441;background:#fff7ed}
+.dp-ws-tab.is-active{
+  background:linear-gradient(135deg,#08153d,#132c75)!important;
+  color:#f5c563!important;border-color:#d9a441!important;
+  box-shadow:0 4px 12px rgba(10,25,78,.22);
+}
+
+@media (min-width:960px){
+  /* Hide footer chrome inside active course/quiz desktop workspaces */
+  body:has(#sscView:not([style*="display: none"]):not([style*="display:none"])) #portalFooter,
+  body:has(#rrbView:not([style*="display: none"]):not([style*="display:none"])) #portalFooter,
+  body:has(#ctetView:not([style*="display: none"]):not([style*="display:none"])) #portalFooter,
+  body:has(#freeTestView:not([style*="display: none"]):not([style*="display:none"])) #portalFooter,
+  body:has(#chapterSelectionCard:not([style*="display: none"]):not([style*="display:none"])) #portalFooter,
+  body:has(#studentBriefingCard:not([style*="display: none"]):not([style*="display:none"])) #portalFooter,
+  body:has(#studentQuizCard:not([style*="display: none"]):not([style*="display:none"])) #portalFooter{
+    display:none!important;
+  }
+
+  /* Lock active desktop workspace to exact remaining viewport height */
+  main.container:has(#sscView:not([style*="display: none"]):not([style*="display:none"])),
+  main.container:has(#rrbView:not([style*="display: none"]):not([style*="display:none"])),
+  main.container:has(#ctetView:not([style*="display: none"]):not([style*="display:none"])),
+  main.container:has(#freeTestView:not([style*="display: none"]):not([style*="display:none"])),
+  main.container:has(#chapterSelectionCard:not([style*="display: none"]):not([style*="display:none"])),
+  main.container:has(#studentBriefingCard:not([style*="display: none"]):not([style*="display:none"])),
+  main.container:has(#studentQuizCard:not([style*="display: none"]):not([style*="display:none"])){
+    max-width:min(1440px,97vw)!important;
+    width:min(1440px,97vw)!important;
+    height:calc(100dvh - 80px)!important;
+    margin:0 auto!important;
+    padding:.55rem 0 .5rem!important;
+    display:flex!important;
+    flex-direction:column!important;
+    overflow:hidden!important;
+  }
+
+  /* Course Browsers: SSC / RRB / CTET / Free Test */
+  #sscView,#rrbView,#ctetView,#freeTestView{
+    display:flex;
+    flex-direction:column;
+    height:100%;
+    min-height:0;
+  }
+  #sscView .lp-back-row,#rrbView .lp-back-row,#ctetView .lp-back-row,#freeTestView .lp-back-row{
+    margin:0 0 .45rem!important;
+    flex:0 0 auto;
+  }
+  #sscView .lp-back-btn,#rrbView .lp-back-btn,#ctetView .lp-back-btn,#freeTestView .lp-back-btn{
+    padding:.42rem .95rem!important;
+    min-height:36px!important;
+    font-size:.84rem!important;
+  }
+  #sscTopics,#rrbTopics,#ctetStructure,#freeTests{
+    flex:1 1 auto;
+    min-height:0;
+    margin:0!important;
+    padding:1rem 1.25rem!important;
+    display:flex!important;
+    flex-direction:column!important;
+    overflow:hidden!important;
+  }
+  #sscTopics > h3.lp-h,#rrbTopics > h3.lp-h,#ctetStructure > h3.lp-h,#freeTests > h3.lp-h{
+    font-size:1.18rem!important;
+    margin:0 0 .25rem!important;
+    flex:0 0 auto;
+  }
+  #sscTopics > p.lp-note,#rrbTopics > p.lp-note,#ctetStructure > p.lp-note{
+    font-size:.78rem!important;
+    line-height:1.35!important;
+    margin:0 0 .45rem!important;
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+    flex:0 0 auto;
+  }
+  #sscTopics .dp-ws-tabs,#ctetStructure .dp-ws-tabs{flex:0 0 auto;margin:.15rem 0 .65rem}
+  #sscTopics > .lp-grid,#rrbTopics > .lp-grid,#ctetStructure > .lp-grid{
+    flex:1 1 auto;
+    min-height:0;
+    overflow-y:auto;
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    gap:.58rem!important;
+    align-content:start;
+    padding-right:.2rem;
+  }
+  #sscTopics .lp-note .lp-btn,#rrbTopics .lp-note .lp-btn,#ctetStructure .lp-note .lp-btn{
+    margin:0 .3rem!important;min-height:34px!important;padding:.32rem .8rem!important;font-size:.78rem!important;
+  }
+  #ctetStructure > .lp-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  #sscTopics .lp-tile,#rrbTopics .lp-tile,#ctetStructure .lp-tile{
+    padding:.65rem .72rem!important;
+    border-radius:12px!important;
+  }
+  #sscTopics .lp-tile h4,#rrbTopics .lp-tile h4,#ctetStructure .lp-tile h4{
+    font-size:.86rem!important;
+    line-height:1.22!important;
+    margin:0 0 .22rem!important;
+  }
+  #sscTopics .lp-tile p,#rrbTopics .lp-tile p,#ctetStructure .lp-tile p{
+    font-size:.7rem!important;
+    line-height:1.3!important;
+    margin:0 0 .42rem!important;
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+  }
+  #sscTopics .lp-status,#rrbTopics .lp-status,#ctetStructure .lp-status{
+    font-size:.6rem!important;
+    padding:.14rem .45rem!important;
+    margin-bottom:.35rem!important;
+  }
+  #sscTopics .lp-tile-actions,#rrbTopics .lp-tile-actions,#ctetStructure .lp-tile-actions{
+    flex-direction:row!important;
+    flex-wrap:wrap!important;
+    gap:.32rem!important;
+    padding-top:0!important;
+  }
+  #sscTopics .lp-tile-actions .lp-btn,#rrbTopics .lp-tile-actions .lp-btn,#ctetStructure .lp-tile-actions .lp-btn{
+    padding:.32rem .62rem!important;
+    font-size:.72rem!important;
+    min-height:32px!important;
+    min-width:0!important;
+  }
+
+  /* Portal Wrapper inside Desktop Zero-Scroll */
+  #portalView:has(#chapterSelectionCard:not([style*="display: none"]):not([style*="display:none"])),
+  #portalView:has(#studentBriefingCard:not([style*="display: none"]):not([style*="display:none"])),
+  #portalView:has(#studentQuizCard:not([style*="display: none"]):not([style*="display:none"])){
+    display:flex!important;
+    flex-direction:column!important;
+    height:100%!important;
+    min-height:0!important;
+  }
+  #studentRoleView:has(#chapterSelectionCard:not([style*="display: none"]):not([style*="display:none"])),
+  #studentRoleView:has(#studentBriefingCard:not([style*="display: none"]):not([style*="display:none"])),
+  #studentRoleView:has(#studentQuizCard:not([style*="display: none"]):not([style*="display:none"])){
+    display:flex!important;
+    flex-direction:column!important;
+    height:100%!important;
+    min-height:0!important;
+  }
+
+  /* Chapter Selection Hub (Classes 5-10): fit all 10-15 chapters on 1 screen */
+  #chapterSelectionCard{
+    flex:1 1 auto;
+    min-height:0;
+    margin:0!important;
+    padding:.95rem 1.25rem!important;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+  }
+  #chapterSelectionCard .portal-hero{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:1rem;
+    padding:.65rem 1rem!important;
+    margin-bottom:.7rem!important;
+    flex:0 0 auto;
+    text-align:left!important;
+  }
+  #chapterSelectionCard .portal-hero p{margin:0!important}
+  #chapterSelectionCard .chapters-grid{
+    flex:1 1 auto;
+    min-height:0;
+    overflow-y:auto;
+    margin-top:0!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    gap:.65rem!important;
+    align-content:start;
+  }
+  #chapterSelectionCard .chapter-card{
+    padding:.75rem .9rem!important;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:.35rem;
+  }
+
+  /* Briefing Screen: Balanced 2-Column Split on 1 Screen */
+  #studentBriefingCard{
+    flex:1 1 auto;
+    min-height:0;
+    margin:0!important;
+    padding:1.25rem 1.6rem!important;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+  }
+  #studentBriefingCard .dp-brief-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1.25rem;
+    flex:1 1 auto;
+    min-height:0;
+    margin-top:.65rem;
+    align-items:start;
+  }
+  #studentBriefingCard .dp-brief-col > div{
+    margin-top:0!important;
+    margin-bottom:.85rem!important;
+  }
+
+  /* Interactive Quiz Stage + Free Test Player: True Zero-Scroll */
+  #studentQuizCard{
+    flex:1 1 auto;
+    min-height:0;
+    margin:0!important;
+    padding:.95rem 1.5rem!important;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+  }
+  #studentQuizCard .student-trophy-bar{padding:.45rem .9rem!important;margin-bottom:.55rem!important}
+  #studentQuizCard .quiz-statusbar{margin-bottom:.45rem!important}
+  #studentQuizCard #quizQuestionArea{
+    flex:1 1 auto;
+    min-height:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    max-width:1060px;
+    width:100%;
+    margin:0 auto;
+  }
+  #studentQuizCard .question-text{
+    font-size:clamp(1.15rem,1.9vw,1.45rem)!important;
+    margin:.35rem 0 1rem!important;
+  }
+  #studentQuizCard .options-grid{
+    grid-template-columns:1fr 1fr!important;
+    gap:.7rem!important;
+  }
+  #studentQuizCard .option-btn{padding:.8rem 1rem!important;min-height:54px!important}
+  #studentQuizCard .explanation-box{margin-top:.75rem!important;padding:.7rem 1rem!important;max-height:130px;overflow-y:auto}
+
+  #freeTests .lp-options{grid-template-columns:1fr 1fr!important;gap:.65rem!important}
+}
