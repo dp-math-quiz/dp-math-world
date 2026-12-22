@@ -18,22 +18,42 @@
   --dp-shadow:0 18px 45px rgba(2,6,23,.62);
   --dp-r-sm:10px; --dp-r:14px; --dp-r-lg:18px; --dp-r-pill:999px;
   --dp-s1:.25rem; --dp-s2:.5rem; --dp-s3:.75rem; --dp-s4:1rem; --dp-s5:1.5rem; --dp-s6:2rem;
-  --dp-font:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+  --dp-font:'Plus Jakarta Sans','Noto Sans Malayalam','Noto Sans Devanagari',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --dp-font-display:'Cinzel','Plus Jakarta Sans','Noto Sans Malayalam','Noto Sans Devanagari',Georgia,serif;
   --dp-font-mono:ui-monospace,"SF Mono",Consolas,monospace;
-  --dp-tap:44px; --dp-max:72rem;
+  --dp-tap:44px; --dp-max:74rem;
+  --dp-gold-soft:#d9a441;
+  --dp-saffron-soft:#e8963a;
+  --dp-emerald-soft:#15803d;
+  --dp-hairline-india:linear-gradient(90deg,transparent 0%,#e8963a 22%,#d9a441 42%,#f8fafc 50%,#15803d 78%,transparent 100%);
 }
 html[data-theme="light"]{
-  --dp-bg:#f1f5f9; --dp-bg-2:#e2e8f0; --dp-surface:#ffffff; --dp-surface-2:#f8fafc;
-  --dp-text:#0f172a; --dp-muted:#475569; --dp-border:#cbd5e1; --dp-border-soft:#e2e8f0;
-  --dp-focus:#1d4ed8; --dp-header-bg:#ffffff; --dp-shadow:0 10px 30px rgba(15,23,42,.10);
+  --dp-bg:#f7f5f0; --dp-bg-2:#ece7dc; --dp-surface:#ffffff; --dp-surface-2:#faf8f4;
+  --dp-text:#0b1739; --dp-muted:#4a5568; --dp-border:#dfd7c5; --dp-border-soft:#e8e1d3;
+  --dp-focus:#1d4ed8; --dp-header-bg:rgba(255,255,255,.97); --dp-shadow:0 12px 34px rgba(10,25,78,.08);
   color-scheme:light;
 }
 html[data-theme="dark"]{color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{font-family:var(--dp-font);line-height:1.55;overflow-x:hidden}
+body{font-family:var(--dp-font);line-height:1.55;overflow-x:clip}
 img,svg,canvas,video{max-width:100%}
 .container{width:min(100% - 2rem,var(--dp-max));margin-inline:auto}
+/* Widen desktop landing grid cleanly so Hero, Courses, Exams & Legends align on one crisp 1180px column */
+main.container:has(#landingView:not([style*="display: none"]):not([style*="display:none"])){
+  max-width:1180px!important;
+  width:min(1180px,94vw)!important;
+}
+#landingView .lp-section,
+#landingView .lp-hero{
+  width:100%!important;
+  max-width:100%!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  transform:none!important;
+}
+/* Hide overlapping floating orbs now that the full Premium Legends Gallery shows in both themes */
+#legendsFloatingLayer{display:none!important}
 
 /* ---- Light theme component overrides (existing class names) ---- */
 /* Theme behaviour (Dibin, 2026-12-20): DARK (default) = original cosmic
@@ -42,53 +62,206 @@ img,svg,canvas,video{max-width:100%}
    Legend photos not downloaded, to save data + load. Legends are fully
    DISABLED/hidden in light mode (Dibin, 2026-12-20 — static Legends looks
    bad there); dark mode Legends exactly as before. Focus Mode calm in both. */
-html[data-theme="light"] body{background:#f1f5f9!important;background-image:none!important;color:#0f172a}
+html[data-theme="light"] body{
+  background-color:#f7f5f0!important;
+  background-image:
+    radial-gradient(circle at 12% 10%,rgba(232,150,58,.08) 0,transparent 38%),
+    radial-gradient(circle at 88% 82%,rgba(21,128,61,.06) 0,transparent 40%),
+    repeating-linear-gradient(45deg,rgba(10,25,78,.018) 0 1px,transparent 1px 44px),
+    repeating-linear-gradient(-45deg,rgba(217,164,65,.022) 0 1px,transparent 1px 44px)!important;
+  color:#0b1739;
+}
 html[data-theme="light"] #cosmicMathCanvas{display:none!important}
-/* Freeze decorative animation in light mode (loading spinner stays functional) */
-html[data-theme="light"] *:not(.dp-spinner),
+/* Freeze decorative background animation in light mode (gallery marquee + spinner stay smooth) */
+html[data-theme="light"] *:not(.dp-spinner):not(.legends-marquee-track),
 html[data-theme="light"] *:not(.dp-spinner)::before,
 html[data-theme="light"] *:not(.dp-spinner)::after{animation-play-state:paused!important}
-html[data-theme="light"] #legendsFloatingLayer,html[data-theme="light"] #legendsMobileStrip{display:none!important}
-html[data-theme="light"] .legend-orb,html[data-theme="light"] .legend-avatar-ring,
-html[data-theme="light"] .legend-chip{transition:none!important}
-html[data-theme="light"] .legend-chip:hover{transform:none}
-html[data-theme="light"] .legend-orb:hover .legend-avatar-ring{transform:none}
+html[data-theme="light"] #legendsFloatingLayer{display:none!important}
 html[data-theme="light"] .legend-modal-backdrop.open{animation:none!important}
-html[data-theme="light"] .portal-header{background:var(--dp-header-bg)!important;color:var(--dp-header-text);box-shadow:0 2px 16px rgba(15,23,42,.08)}
-/* Pure white header+footer in both themes, navy text, saffron-to-green accent (Dibin 2026-12-20) */
-.portal-header{background:#ffffff!important;color:#0a194e!important}
-.portal-header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#FF9933 0%,#138808 100%);z-index:10}
-.portal-footer{background:#ffffff!important;color:#0a194e!important}
-.portal-footer::before{background:linear-gradient(90deg,#FF9933 0%,#138808 100%)!important}
-.portal-header .portal-brand h1{color:#0a194e!important}
-.portal-header .portal-brand p{color:#1d4ed8!important}
+html[data-theme="light"] .portal-header{background:var(--dp-header-bg)!important;color:var(--dp-header-text);box-shadow:0 4px 20px rgba(10,25,78,.07)}
+/* Sleek white header+footer in both themes with subtle 2px heritage hairline */
+.portal-header{background:#ffffff!important;color:#0a194e!important;border-bottom:1px solid rgba(217,164,65,.28)!important;box-shadow:0 4px 24px rgba(2,6,23,.12)!important;padding:0.7rem clamp(1rem,3vw,2.2rem)!important}
+.portal-header::before{height:0!important;display:none!important}
+.portal-header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--dp-hairline-india);z-index:10}
+.portal-header > div:last-child{flex-wrap:nowrap!important;gap:0.55rem!important}
+.portal-header .gk-header-btn{padding:0.48rem 0.9rem!important;font-size:0.82rem!important;white-space:nowrap;border-radius:999px!important;font-weight:700!important;box-shadow:0 2px 8px rgba(10,25,78,.08)!important}
+.portal-footer{background:#ffffff!important;color:#0a194e!important;border-top:1px solid rgba(217,164,65,.28)!important}
+.portal-footer::before{height:2px!important;background:var(--dp-hairline-india)!important}
+.portal-header .portal-brand h1{color:#0a194e!important;font-family:var(--dp-font-display)!important;letter-spacing:.05em!important;font-size:1.12rem!important}
+.portal-header .portal-brand p{color:#b45309!important;font-weight:700!important;letter-spacing:.02em!important}
 .portal-header .brand-icon{background:transparent!important;box-shadow:none!important}
 html[data-theme="light"] .app-card,html[data-theme="light"] .lp-card{
-  background:var(--dp-surface)!important;border:1px solid var(--dp-border-soft)!important;box-shadow:var(--dp-shadow)!important;color:var(--dp-on-surface)}
+  background:var(--dp-surface)!important;border:1px solid var(--dp-border)!important;box-shadow:var(--dp-shadow)!important;color:var(--dp-on-surface)}
 html[data-theme="light"] .role-tabs{background:#fff!important;border-color:var(--dp-border-soft);box-shadow:var(--dp-shadow)}
-/* Hero is a dark navy panel in BOTH themes — its text stays white/gold.
-   (Bug 2026-12-20: light tokens put navy text on the navy hero = invisible.) */
-.lp-hero{background:linear-gradient(160deg,#0a194e,#02081c)!important;color:#f8fafc}
-.lp-hero h2{color:#ffffff!important}
-.lp-hero .lp-sub{color:#fbbf24!important}
+/* Hero: Deep Royal Navy + subtle Sulba-sutra geometric sheen in BOTH themes */
+.lp-hero{
+  background:
+    radial-gradient(650px 320px at 14% 12%,rgba(232,150,58,.14),transparent 62%),
+    radial-gradient(620px 320px at 86% 88%,rgba(21,128,61,.11),transparent 62%),
+    repeating-linear-gradient(60deg,rgba(255,255,255,.018) 0 1px,transparent 1px 48px),
+    linear-gradient(160deg,#08153d 0%,#050d26 58%,#03091b 100%)!important;
+  color:#f8fafc;
+  border:1px solid rgba(217,164,65,.42)!important;
+  box-shadow:0 24px 60px rgba(2,6,23,.42),inset 0 1px 0 rgba(255,255,255,.08)!important;
+  border-radius:24px!important;
+}
+.lp-hero::before{content:"";position:absolute;top:0;left:12%;right:12%;height:2px;background:var(--dp-hairline-india);border-radius:99px}
+.lp-hero h2{color:#ffffff!important;font-family:var(--dp-font)!important;font-weight:800!important;letter-spacing:-.025em!important;line-height:1.15!important}
+.lp-hero .lp-sub{color:#f5c563!important;letter-spacing:.01em}
 .lp-hero p.lp-lead{color:#e2e8f0!important}
 .lp-hero .lp-trust{color:#cbd5e1!important}
-.lp-hero .lp-eyebrow{color:#fdba74!important}
-.lp-hero .lp-entry{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28);color:#e2e8f0}
+.lp-hero .lp-trust strong{color:#f5c563!important}
+.lp-hero .lp-eyebrow{font-family:var(--dp-font-display)!important;color:#f5c563!important;letter-spacing:.2em!important;border-color:rgba(217,164,65,.48)!important;background:rgba(217,164,65,.08)!important}
+.lp-hero .lp-entry{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);color:#e2e8f0;backdrop-filter:blur(8px);transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.lp-hero .lp-entry:hover{transform:translateY(-2px);border-color:rgba(217,164,65,.55);background:rgba(255,255,255,.09)}
 .lp-hero .lp-entry strong{color:#ffffff}
 .lp-hero .lp-entry span{color:#cbd5e1}
-.lp-hero .lp-btn-ghost{background:rgba(255,255,255,.10);color:#f8fafc;border:1px solid rgba(255,255,255,.45)}
-.lp-hero .lp-exam-strip h3{color:#fbbf24}
-.lp-hero .lp-exam-chip{background:rgba(255,255,255,.09);color:#ffffff;border-color:rgba(255,255,255,.4)}
+.lp-hero .lp-btn-ghost{background:rgba(255,255,255,.08);color:#f8fafc;border:1px solid rgba(255,255,255,.32)}
+.lp-hero .lp-btn-ghost:hover{border-color:rgba(217,164,65,.7);background:rgba(255,255,255,.13)}
+.lp-hero .lp-exam-strip{background:rgba(217,164,65,.06)!important;border:1px solid rgba(217,164,65,.34)!important}
+.lp-hero .lp-exam-strip h3{color:#f5c563;font-family:var(--dp-font-display);letter-spacing:.12em}
+.lp-hero .lp-exam-chip{background:rgba(255,255,255,.07);color:#ffffff;border:1px solid rgba(255,255,255,.26)}
+.lp-hero .lp-exam-live{border-color:rgba(74,222,128,.55)!important;background:rgba(21,128,61,.26)!important}
 .lp-hero .lp-exam-live span{color:#86efac}
 .lp-hero .lp-exam-soon span{color:#fcd34d}
 html[data-theme="light"] .lp-section{color:var(--dp-on-surface)} /* hero text overrides stay white/gold above */
 html[data-theme="light"] .lp-note{color:var(--dp-muted)}
 html[data-theme="light"] .portal-footer{color:var(--dp-muted)}
-/* Legends strip: navy panel + light text in both themes; names never white-on-white */
-#legendsMobileStrip{background:rgba(10,25,78,.94)!important}
-.legends-strip-title{color:#ffedd5!important}
-.legend-chip-name{color:#f8fafc!important}
+
+/* ---- Premium Scannable Course / Exam Tiles ---- */
+.lp-card{border:1px solid rgba(217,164,65,.28)!important;box-shadow:0 16px 42px rgba(2,6,23,.26)!important;padding:1.65rem 1.45rem!important}
+.lp-card h3.lp-h{font-size:1.42rem!important;letter-spacing:-.015em!important;display:flex;align-items:center;gap:.45rem}
+.lp-tile{border:1px solid #e5dfd1!important;background:#ffffff!important;box-shadow:0 4px 14px rgba(10,25,78,.04);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.lp-tile:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(10,25,78,.09);border-color:rgba(217,164,65,.58)!important}
+.lp-tile-featured{border-color:rgba(232,150,58,.52)!important;background:linear-gradient(180deg,#fffdf8 0%,#ffffff 100%)!important}
+.lp-tile-sub{color:#475569!important;font-size:.86rem!important;margin:0 0 .65rem!important}
+.lp-tile-foot{color:#64748b!important;font-size:.8rem!important;margin:.4rem 0 .7rem!important;line-height:1.45!important}
+.lp-topic-list{list-style:none;margin:.2rem 0 .7rem;padding:0;display:grid;gap:.36rem}
+.lp-topic-list li{display:flex;justify-content:space-between;align-items:center;gap:.75rem;padding:.45rem .72rem;border-radius:9px;background:#f8f6f0;border:1px solid #ece6d8;font-size:.82rem;color:#0a194e;min-width:0}
+.lp-topic-list li strong{font-weight:800;white-space:nowrap}
+.lp-topic-list li span{color:#475569;font-weight:700;text-align:right;font-size:.78rem}
+.lp-tile{min-width:0}
+.lp-tile-actions .lp-btn{white-space:nowrap}
+@media (min-width:900px){
+  .lp-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  #pricing .lp-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media (min-width:600px) and (max-width:899px){
+  .lp-grid-3{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+.lp-mini-details{margin:.15rem 0 .75rem;border:1px dashed #d6cebc;border-radius:10px;padding:.4rem .65rem;background:#faf8f4}
+.lp-mini-details summary{cursor:pointer;font-size:.78rem;font-weight:800;color:#0a194e}
+.lp-mini-details p{font-size:.76rem!important;line-height:1.5!important;color:#475569!important;margin:.45rem 0 .1rem!important}
+.lp-status-live{background:#e7f6ec!important;color:#14532d!important;border:1px solid rgba(21,128,61,.24)}
+.lp-status-soon{background:#fef6e4!important;color:#92400e!important;border:1px solid rgba(217,164,65,.35)}
+.lp-btn-primary,.btn-saffron-primary{background:linear-gradient(135deg,#f6c05e 0%,#e8963a 58%,#d97706 100%)!important;color:#1a1002!important;box-shadow:0 6px 18px rgba(217,119,6,.28)!important}
+.lp-btn-wa{background:linear-gradient(135deg,#15803d,#116832)!important;color:#ffffff!important}
+
+/* ---- Premium Legends of Indian Mathematics Gallery (Both Themes) ---- */
+#legendsMobileStrip{
+  display:block!important;
+  position:relative;
+  z-index:4;
+  width:100%!important;
+  max-width:100%!important;
+  margin:1.8rem 0 0!important;
+  padding:1.35rem 1.35rem 1.45rem!important;
+  border-radius:22px!important;
+  background:linear-gradient(155deg,#08153d 0%,#0b1e52 60%,#06102e 100%)!important;
+  border:1px solid rgba(217,164,65,.42)!important;
+  box-shadow:0 20px 50px rgba(2,6,23,.34)!important;
+  overflow:hidden;
+}
+#legendsMobileStrip::before{content:"";position:absolute;top:0;left:10%;right:10%;height:2px;background:var(--dp-hairline-india)}
+html[data-theme="light"] #legendsMobileStrip{
+  background:linear-gradient(155deg,#fffdf8 0%,#f7f2e7 100%)!important;
+  border:1px solid rgba(217,164,65,.48)!important;
+  box-shadow:0 14px 36px rgba(10,25,78,.09)!important;
+}
+.legends-strip-header{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:1rem;
+  margin-bottom:1rem!important;
+  text-align:left;
+}
+.legends-strip-eyebrow{
+  display:block;
+  font-family:var(--dp-font-display);
+  font-size:.66rem;
+  font-weight:700;
+  letter-spacing:.22em;
+  color:#f5c563;
+  margin-bottom:.15rem;
+}
+html[data-theme="light"] .legends-strip-eyebrow{color:#b45309}
+.legends-strip-title{
+  display:block;
+  font-family:var(--dp-font-display)!important;
+  color:#ffffff!important;
+  font-size:clamp(1.05rem,2.4vw,1.35rem)!important;
+  font-weight:700!important;
+  letter-spacing:.03em!important;
+}
+html[data-theme="light"] .legends-strip-title{color:#0a194e!important}
+.legends-nav-group{display:flex;gap:.45rem;flex-shrink:0}
+.legends-scroll-btn{
+  width:40px;height:40px;min-width:40px!important;min-height:40px!important;
+  border-radius:999px;border:1px solid rgba(217,164,65,.55);
+  background:rgba(255,255,255,.08);color:#f5c563;
+  font-size:1.4rem;line-height:1;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:background .18s ease,transform .18s ease;
+}
+.legends-scroll-btn:hover{background:rgba(217,164,65,.22);transform:scale(1.05)}
+html[data-theme="light"] .legends-scroll-btn{background:#ffffff;color:#0a194e;border-color:rgba(10,25,78,.22)}
+html[data-theme="light"] .legends-scroll-btn:hover{background:#fff7ed;border-color:#d9a441}
+.legends-marquee-viewport{
+  overflow-x:auto!important;
+  scrollbar-width:none;
+  padding:.35rem 0 .45rem;
+  mask-image:linear-gradient(90deg,transparent 0,#000 3%,#000 97%,transparent 100%);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 3%,#000 97%,transparent 100%);
+}
+.legends-marquee-viewport::-webkit-scrollbar{display:none}
+.legends-marquee-track{gap:1rem!important;animation:legendsMarquee 58s linear infinite!important}
+.legends-marquee-track.is-manual{animation:none!important}
+.legends-marquee-viewport:hover .legends-marquee-track{animation-play-state:paused!important}
+.legend-chip{
+  width:166px!important;
+  padding:.95rem .75rem .85rem!important;
+  border-radius:16px!important;
+  background:rgba(255,255,255,.06)!important;
+  border:1px solid rgba(217,164,65,.28)!important;
+  font-family:var(--dp-font)!important;
+  color:#f8fafc!important;
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease!important;
+}
+.legend-chip:hover{transform:translateY(-4px)!important;border-color:rgba(245,197,99,.78)!important;box-shadow:0 12px 26px rgba(0,0,0,.28)!important}
+html[data-theme="light"] .legend-chip{
+  background:#ffffff!important;
+  border:1px solid rgba(217,164,65,.36)!important;
+  box-shadow:0 4px 14px rgba(10,25,78,.06)!important;
+  color:#0a194e!important;
+}
+.legend-chip .legend-avatar-ring{position:relative;width:78px!important;height:78px!important;padding:3px!important;border-radius:50%!important;overflow:visible!important;background:linear-gradient(135deg,#f6c05e,#e8963a,#d9a441)!important}
+.legend-chip .legend-avatar-inner{width:100%!important;height:100%!important;border-radius:50%!important;overflow:hidden!important}
+.legend-chip-sym{
+  position:absolute;right:-8px;bottom:-4px;z-index:3;
+  min-width:28px;height:26px;padding:0 6px;
+  border-radius:999px;background:#0a194e;color:#f5c563;
+  border:2px solid #ffffff;font-family:var(--dp-font-mono);
+  font-size:.66rem;font-weight:800;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 3px 8px rgba(2,6,23,.35);
+}
+.legend-chip-name{color:#ffffff!important;font-size:.86rem!important;font-weight:800!important;margin-top:.6rem!important}
+html[data-theme="light"] .legend-chip-name{color:#0a194e!important}
+.legend-chip-era{color:#f5c563;font-size:.7rem;font-weight:700;margin-top:.18rem;letter-spacing:.03em}
+html[data-theme="light"] .legend-chip-era{color:#b45309}
+.legend-chip-title{color:#cbd5e1;font-size:.68rem;font-weight:500;line-height:1.3;margin-top:.22rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html[data-theme="light"] .legend-chip-title{color:#475569}
+
 /* Discreet Admin link: readable on both page backgrounds */
 #landingAdminLink{color:#cbd5e1!important}
 html[data-theme="light"] #landingAdminLink{color:#475569!important} /* readable on plain light bg */
@@ -180,14 +353,18 @@ table,.ranking-table{border-collapse:collapse;width:100%}
 .dp-badge__icon{font-size:1rem;line-height:1}
 
 /* ---- Mobile: no horizontal overflow ---- */
+@media (max-width:920px){
+  .portal-header > div:last-child{flex-wrap:wrap!important}
+}
 @media (max-width:640px){
   .container{width:calc(100% - 1.25rem)}
-  #headerGkBtn{padding:.45rem .7rem;font-size:.75rem}
-  .portal-header{flex-wrap:wrap;gap:var(--dp-s2);padding-inline:var(--dp-s3)}
+  #headerGkBtn,#headerRamanujanBtn{padding:.42rem .68rem!important;font-size:.74rem!important}
+  .portal-header{flex-wrap:wrap;gap:var(--dp-s2);padding-inline:var(--dp-s3)!important}
   .lp-cta-row,.lp-entry-row,.footer-layout{flex-wrap:wrap}
   .lp-btn,.btn-primary,.btn-saffron-primary{flex:1 1 auto}
   .role-tabs{overflow-x:auto;-webkit-overflow-scrolling:touch}
-  .legends-marquee-viewport{overflow:hidden;max-width:100vw}
+  .legends-marquee-viewport{overflow-x:auto;max-width:100vw}
+  .legend-chip{width:144px!important}
   .quiz-statusbar{flex-wrap:wrap;gap:var(--dp-s2)}
 }
 
@@ -195,6 +372,7 @@ table,.ranking-table{border-collapse:collapse;width:100%}
 body.focus-mode{background:#eef2f7!important;background-image:none!important;color:#0f172a}
 html[data-theme="light"] body.focus-mode,html[data-theme="dark"] body.focus-mode{background:#eef2f7!important}
 body.focus-mode #cosmicMathCanvas,body.focus-mode #legendsFloatingLayer,body.focus-mode #legendsMobileStrip,
+body.sbg-fullscreen #legendsMobileStrip,body.quiz-clean-mode #legendsMobileStrip,
 body.focus-mode #confettiCanvas,body.focus-mode .portal-header,body.focus-mode .portal-footer,
 body.focus-mode .role-tabs-wrapper,body.focus-mode .lp-back-row,body.focus-mode #appreciationBadge,
 body.focus-mode .reward-pill,body.focus-mode .dp-theme-toggle{display:none!important}
