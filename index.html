@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://dpmathworld.in/images/dp-logo.svg" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:image" content="https://dpmathworld.in/images/dp-logo.svg" />
-  <link rel="stylesheet" href="style.css?v=20261222-pixar1" />
+  <link rel="stylesheet" href="style.css?v=20261222-games2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&amp;family=Baloo+Chettan+2:wght@600;800&amp;family=Cinzel:wght@600;700;800&amp;family=Noto+Sans+Devanagari:wght@400;600;700;800&amp;family=Noto+Sans+Malayalam:wght@400;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" />
@@ -1842,7 +1842,7 @@
     if(b&&(b.classList.contains('focus-mode')||b.classList.contains('quiz-clean-mode')))return false;
     return true;
   };</script>
-  <link rel="stylesheet" href="polish.css?v=20261222-pixar1" />
+  <link rel="stylesheet" href="polish.css?v=20261222-games2" />
 
   <style>
     /* Sanjivani Ramanujan Quiz — premium board stage (Maths Day house competition, temporary) */
@@ -2019,7 +2019,7 @@
   <!-- Navigation Header -->
   <header class="portal-header">
     <div class="brand-wrapper" style="cursor: pointer;" onclick="lpShowView('home')">
-      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261222-pixar1" alt="DP MATH WORLD logo" width="46" height="46" /></div>
+      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261222-games2" alt="DP MATH WORLD logo" width="46" height="46" /></div>
       <div class="portal-brand">
         <h1 id="headerPortalName">DP MATH WORLD</h1>
         <p id="headerTagline">Maths Made Easy</p>
@@ -2092,7 +2092,7 @@
 
     <section class="lp-section lp-card sb-card" id="foundationMaths">
       <div class="sb-wrap">
-        <img class="sb-img" src="images/strong-base-maths.svg?v=20261222-pixar1" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
+        <img class="sb-img" src="images/strong-base-maths.svg?v=20261222-games2" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
         <div class="sb-copy">
           <span class="sb-badge">LKG – CLASS 8</span>
           <h3 class="sb-title">STRONG BASE <span>MATHS</span></h3>
@@ -2441,7 +2441,7 @@
     <div id="foundationView" style="display:none;">
       <div id="sbgTopBar">
         <button type="button" id="sbgBackBtn" onclick="sbgExitBack()">← Back</button>
-        <img class="sbg-top-logo" src="images/strong-base-maths.svg?v=20261222-pixar1" alt="Strong Base Maths — child writing on a slate" width="76" height="76" /><span class="sbg-top-title">Strong Base Maths</span>
+        <img class="sbg-top-logo" src="images/strong-base-maths.svg?v=20261222-games2" alt="Strong Base Maths — child writing on a slate" width="76" height="76" /><span class="sbg-top-title">Strong Base Maths</span>
         <span class="sbg-top-spacer"></span>
         <span class="sbg-top-lang" role="group" aria-label="Character language">
           <button type="button" lang="en" data-sbg-lang="en" onclick="sbgSetLang('en')">English</button>
@@ -3202,7 +3202,7 @@
     <div class="footer-layout">
       
       <div class="teacher-profile-dock">
-        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261222-pixar1" alt="DP MATH WORLD logo" width="64" height="46" /></div>
+        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261222-games2" alt="DP MATH WORLD logo" width="64" height="46" /></div>
         <div class="dock-info">
           <div class="dock-name" id="dockTeacherName"></div>
           <div class="dock-subline">
@@ -3245,11 +3245,11 @@
   </footer>
 
   <!-- Existing Configuration & Question Banks -->
-  <script src="config.js?v=20261222-pixar1"></script>
+  <script src="config.js?v=20261222-games2"></script>
   <!-- On-Demand Question Bank Lazy Loader (~7.1 MB saved on initial homepage load) -->
   <script>
     (function () {
-      var DP_BANK_VER = "20261222-pixar1";
+      var DP_BANK_VER = "20261222-games2";
       var dpBankCache = {};
       function loadOne(file) {
         if (dpBankCache[file]) return dpBankCache[file];
@@ -9735,7 +9735,9 @@ if (typeof module !== "undefined" && module.exports) {
       { id: "treasure", icon: "🪙", name: "Treasure Coins" },
       { id: "catch", icon: "🧺", name: "Catch the Answer" },
       { id: "shoot", icon: "🎯", name: "Shoot the Answer" },
-      { id: "frog", icon: "🐸", name: "Frog Jump" }
+      { id: "frog", icon: "🐸", name: "Frog Jump" },
+      { id: "rocket", icon: "🚀", name: "Rocket Launch" },
+      { id: "shop", icon: "🛒", name: "Shopkeeper" }
     ];
     var sbgPick = { world: 1, section: "addition", game: "tap" };
     // Character speech + language (Dibin 2026-12-22): comments are
@@ -9804,7 +9806,9 @@ if (typeof module !== "undefined" && module.exports) {
           catch: "Move the basket and catch the correct apple before it falls!",
           catchTap: "Tap the apple with the correct answer, carefully!",
           shoot: "Quick! Shoot the target with the correct answer!",
-          frog: "Tap the lily pad with the correct answer so the frog can jump!" },
+          frog: "Tap the lily pad with the correct answer so the frog can jump!",
+          rocket: "Choose the right answer to fuel the rocket and blast higher into space!",
+          shop: "Tap Indian coins & notes to make the exact rupee amount, then tap Pay!" },
         chooseWorld: "Choose your world", levelMap: "Level map — pick a stage",
         pickGame: "Pick a mini game", play: "Play", myStars: "My Stars",
         perGame: "10 questions a game", starsDevice: "Stars stay on this device only.",
@@ -9814,7 +9818,8 @@ if (typeof module !== "undefined" && module.exports) {
         myStarsDevice: "My Stars on this device: {n}", playAgain: "Play Again",
         chooseAnother: "Choose Another Game", backHome: "Back to Home",
         games: { tap: "Tap & Win", balloon: "Balloon Pop", treasure: "Treasure Coins",
-                 catch: "Catch the Answer", shoot: "Shoot the Answer", frog: "Frog Jump" }
+                 catch: "Catch the Answer", shoot: "Shoot the Answer", frog: "Frog Jump",
+                 rocket: "Rocket Launch", shop: "Shopkeeper" }
       },
       ml: {
         welcome: ["ഹലോ കൂട്ടുകാരാ! ഇന്ന് നമ്പറുകളുമായി കളിക്കാൻ വന്നതിൽ എനിക്ക് വലിയ സന്തോഷം!",
@@ -9878,7 +9883,9 @@ if (typeof module !== "undefined" && module.exports) {
           catch: "Basket നീക്കി വീഴുന്നതിന് മുമ്പ് ശരിയായ ആപ്പിൾ പിടിക്കൂ!",
           catchTap: "ശരിയായ ഉത്തരമുള്ള ആപ്പിൾ ശ്രദ്ധയോടെ tap ചെയ്യൂ!",
           shoot: "വേഗം! ശരിയായ ഉത്തരമുള്ള target shoot ചെയ്യൂ!",
-          frog: "തവളയ്ക്ക് ചാടാൻ ശരിയായ ഉത്തരമുള്ള താമരയിലയിൽ tap ചെയ്യൂ!" },
+          frog: "തവളയ്ക്ക് ചാടാൻ ശരിയായ ഉത്തരമുള്ള താമരയിലയിൽ tap ചെയ്യൂ!",
+          rocket: "റോക്കറ്റ് ബഹിരാകാശത്തേക്ക് ഉയരാൻ ശരിയായ ഉത്തരം തിരഞ്ഞെടുക്കൂ!",
+          shop: "കൃത്യമായ തുക ഉണ്ടാക്കാൻ നോട്ടുകളും നാണയങ്ങളും tap ചെയ്ത് Pay അമർത്തൂ!" },
         chooseWorld: "നിന്റെ world തിരഞ്ഞെടുക്കൂ", levelMap: "Level map — ഒരു stage തിരഞ്ഞെടുക്കൂ",
         pickGame: "ഒരു mini game തിരഞ്ഞെടുക്കൂ", play: "കളിക്കൂ", myStars: "എന്റെ നക്ഷത്രങ്ങൾ",
         perGame: "ഒരു game-ന് 10 ചോദ്യങ്ങൾ", starsDevice: "നക്ഷത്രങ്ങൾ ഈ device-ൽ മാത്രം നിൽക്കും.",
@@ -9888,7 +9895,8 @@ if (typeof module !== "undefined" && module.exports) {
         myStarsDevice: "ഈ device-ൽ എന്റെ നക്ഷത്രങ്ങൾ: {n}", playAgain: "വീണ്ടും കളിക്കൂ",
         chooseAnother: "വേറെ game തിരഞ്ഞെടുക്കൂ", backHome: "Home-ലേക്ക് മടങ്ങൂ",
         games: { tap: "Tap & Win", balloon: "Balloon Pop", treasure: "Treasure Coins",
-                 catch: "ഉത്തരം പിടിക്കൂ", shoot: "ഉത്തരം Shoot ചെയ്യൂ", frog: "തവള ചാട്ടം" }
+                 catch: "ഉത്തരം പിടിക്കൂ", shoot: "ഉത്തരം Shoot ചെയ്യൂ", frog: "തവള ചാട്ടം",
+                 rocket: "റോക്കറ്റ് വിക്ഷേപണം", shop: "കട ഗെയിം" }
       },
       hi: {
         welcome: ["नमस्ते दोस्त! आज नंबरों के साथ खेलने आए, मुझे बहुत खुशी हुई!",
@@ -9952,7 +9960,9 @@ if (typeof module !== "undefined" && module.exports) {
           catch: "Basket हिलाओ और गिरने से पहले सही सेब पकड़ो!",
           catchTap: "सही जवाब वाले सेब को ध्यान से tap करो!",
           shoot: "जल्दी! सही जवाब वाले target को shoot करो!",
-          frog: "मेंढक की कूद के लिए सही जवाब वाले कमल के पत्ते पर tap करो!" },
+          frog: "मेंढक की कूद के लिए सही जवाब वाले कमल के पत्ते पर tap करो!",
+          rocket: "रॉकेट को अंतरिक्ष में ऊपर भेजने के लिए सही जवाब चुनो!",
+          shop: "सही रकम बनाने के लिए सिक्के और नोट tap करो, फिर Pay दबाओ!" },
         chooseWorld: "अपना world चुनो", levelMap: "Level map — एक stage चुनो",
         pickGame: "एक mini game चुनो", play: "खेलो", myStars: "मेरे सितारे",
         perGame: "एक game में 10 सवाल", starsDevice: "सितारे सिर्फ इस device पर रहते हैं।",
@@ -9962,7 +9972,8 @@ if (typeof module !== "undefined" && module.exports) {
         myStarsDevice: "इस device पर मेरे सितारे: {n}", playAgain: "फिर खेलो",
         chooseAnother: "दूसरा game चुनो", backHome: "Home पर वापस जाओ",
         games: { tap: "Tap & Win", balloon: "Balloon Pop", treasure: "Treasure Coins",
-                 catch: "जवाब पकड़ो", shoot: "जवाब Shoot करो", frog: "मेंढक कूद" }
+                 catch: "जवाब पकड़ो", shoot: "जवाब Shoot करो", frog: "मेंढक कूद",
+                 rocket: "रॉकेट लॉन्च", shop: "दुकान खेल" }
       }
     };
     var sbgLastLine = {};
@@ -10123,7 +10134,7 @@ if (typeof module !== "undefined" && module.exports) {
     }
     function sbgSpeechHtml(line, charIdx) {
       return '<div class="sbg-speech-row"><div class="sbg-mascot-3d" aria-hidden="true">' +
-        '<img src="images/sbg-buddy-3d.png?v=20261222-pixar1" alt="" width="340" height="340" decoding="async" />' +
+        '<img src="images/sbg-buddy-3d.png?v=20261222-games2" alt="" width="340" height="340" decoding="async" />' +
         '</div><div class="sbg-speech" lang="' + sbgLang() + '" aria-live="polite">' +
         line + "</div></div>";
     }
@@ -10226,6 +10237,7 @@ if (typeof module !== "undefined" && module.exports) {
       if (st.index > 0) st.speech = sbgSay("idle");
       st.basketX = 50; st.apples = null; st.spots = null; st.picked = null; st.catching = false;
       st.frogPads = null; st.frogJump = null; st.frogStartIdx = -1; st.frogAtIdx = -1;
+      st.shopItems = []; st.shopSum = 0; st.shopQ = null;
       sbgRenderQ("");
     }
     function sbgRenderQ(feedback, celebrate) {
@@ -10233,6 +10245,8 @@ if (typeof module !== "undefined" && module.exports) {
       if (st.game === "catch") { sbgRenderCatch(feedback, celebrate); return; }
       if (st.game === "shoot") { sbgRenderShoot(feedback, celebrate); return; }
       if (st.game === "frog") { sbgRenderFrog(feedback, celebrate); return; }
+      if (st.game === "rocket") { sbgRenderRocket(feedback, celebrate); return; }
+      if (st.game === "shop") { sbgRenderShop(feedback, celebrate); return; }
       var t = sbgT();
       var gameName = t.games[st.game] || st.game;
       var optClass = st.game === "balloon" ? "sbg-opt sbg-balloon"
@@ -10341,12 +10355,12 @@ if (typeof module !== "undefined" && module.exports) {
     }
     // Realistic Pixar/Disney 3D red apple asset with number overlay.
     function sbgAppleSvg() {
-      return '<img class="sbg-apple-img" src="images/sbg-apple-3d.png?v=20261222-pixar1" alt="" width="160" height="160" draggable="false" decoding="async" />';
+      return '<img class="sbg-apple-img" src="images/sbg-apple-3d.png?v=20261222-games2" alt="" width="160" height="160" draggable="false" decoding="async" />';
     }
     // Realistic Pixar/Disney 3D child holding open woven basket looking up.
     function sbgCatcherHtml(x) {
       return '<div class="sbg-catcher sbg-catcher-3d" id="sbgBasket" style="left:' + x + '%" aria-hidden="true">' +
-        '<img src="images/sbg-catcher-3d.png?v=20261222-pixar1" alt="" width="285" height="380" draggable="false" decoding="async" />' +
+        '<img src="images/sbg-catcher-3d.png?v=20261222-games2" alt="" width="285" height="380" draggable="false" decoding="async" />' +
         '</div>';
     }
     function sbgRenderCatch(feedback, celebrate) {
@@ -10599,7 +10613,7 @@ if (typeof module !== "undefined" && module.exports) {
         '<div class="sbg-pond-reeds sbg-reeds-r" aria-hidden="true">🌿</div>' +
         '<div class="sbg-pond-water">' + jumpArc +
         '<div class="' + frogCls + '" id="sbgFrogSprite" style="left:' + frogX + '%" aria-hidden="true">' +
-        '<img src="images/sbg-frog-3d.png?v=20261222-pixar1" alt="" width="300" height="300" draggable="false" decoding="async" />' +
+        '<img src="images/sbg-frog-3d.png?v=20261222-games2" alt="" width="300" height="300" draggable="false" decoding="async" />' +
         '</div>' +
         '<div class="sbg-lily-row">' + padsHtml + '</div>' +
         '</div></div></div></div></div>';
@@ -10622,6 +10636,159 @@ if (typeof module !== "undefined" && module.exports) {
       } else {
         sbgResolve(val);
       }
+    }
+
+    // --- Rocket Launch (2026-12-22, Step 2 Gamification) ---
+    // Glossy 3D vector rocket blasts upward through 10 altitude milestones
+    // toward the Moon as the child answers correctly!
+    function sbgRocketSvg(blasting) {
+      return '<svg viewBox="0 0 110 175" aria-hidden="true">' +
+        '<defs>' +
+        '<linearGradient id="sbgRkBody" x1="0" y1="0" x2="1" y2="0">' +
+        '<stop offset="0%" stop-color="#e2e8f0"/><stop offset="32%" stop-color="#ffffff"/>' +
+        '<stop offset="72%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#94a3b8"/></linearGradient>' +
+        '<linearGradient id="sbgRkNose" x1="0" y1="0" x2="1" y2="1">' +
+        '<stop offset="0%" stop-color="#fbbf24"/><stop offset="55%" stop-color="#f97316"/>' +
+        '<stop offset="100%" stop-color="#c2410c"/></linearGradient>' +
+        '<linearGradient id="sbgRkWin" x1="0" y1="0" x2="1" y2="1">' +
+        '<stop offset="0%" stop-color="#fef08a"/><stop offset="45%" stop-color="#38bdf8"/>' +
+        '<stop offset="100%" stop-color="#0b1f5b"/></linearGradient>' +
+        '<linearGradient id="sbgRkFire" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0%" stop-color="#fef08a"/><stop offset="55%" stop-color="#f97316"/>' +
+        '<stop offset="100%" stop-color="#ef4444" stop-opacity="0"/></linearGradient>' +
+        '</defs>' +
+        (blasting
+          ? '<path class="sbg-rk-flame" d="M39 124 Q55 182 71 124 Q55 142 39 124 Z" fill="url(#sbgRkFire)"/>'
+          : '<path class="sbg-rk-flame is-idle" d="M44 124 Q55 150 66 124 Z" fill="url(#sbgRkFire)"/>') +
+        '<path d="M31 94 L12 126 Q24 122 36 116 Z" fill="url(#sbgRkNose)"/>' +
+        '<path d="M79 94 L98 126 Q86 122 74 116 Z" fill="url(#sbgRkNose)"/>' +
+        '<path d="M55 8 C34 32 30 74 34 118 L76 118 C80 74 76 32 55 8 Z" fill="url(#sbgRkBody)"/>' +
+        '<path d="M55 8 C41 24 37 42 36 46 L74 46 C73 42 69 24 55 8 Z" fill="url(#sbgRkNose)"/>' +
+        '<rect x="33" y="106" width="44" height="9" rx="3" fill="#0a194e"/>' +
+        '<rect x="42" y="118" width="26" height="8" rx="3" fill="#334155"/>' +
+        '<circle cx="55" cy="72" r="14" fill="#0a194e"/>' +
+        '<circle cx="55" cy="72" r="10.5" fill="url(#sbgRkWin)"/>' +
+        '<ellipse cx="51" cy="68" rx="3.2" ry="5" fill="rgba(255,255,255,.65)" transform="rotate(-24 51 68)"/>' +
+        '<path d="M55 90 L57 96 L63 96 L58 100 L60 105 L55 102 L50 105 L52 100 L47 96 L53 96 Z" fill="#f59e0b"/>' +
+        '</svg>';
+    }
+    function sbgRenderRocket(feedback, celebrate) {
+      var st = sbgState, q = st.q, t = sbgT();
+      var altPct = Math.min(82, 6 + (st.score / 10) * 76);
+      var opts = q.options.map(function (opt) {
+        var cls = "sbg-opt sbg-rk-opt" +
+          (st.locked && opt === q.answer ? " sbg-right" : "") +
+          (st.locked && opt === st.picked && opt !== q.answer ? " sbg-wrong" : "");
+        return '<button type="button" class="' + cls + '" ' +
+          (st.locked ? "disabled" : 'onclick="sbgResolve(' + opt + ')"') + '>' + opt + '</button>';
+      }).join("");
+      var meters = "";
+      for (var k = 10; k >= 1; k--) {
+        meters += '<span class="' + (st.score >= k ? "is-lit" : "") + '">' + (k * 10) + '%</span>';
+      }
+      document.getElementById("fmPlayer").innerHTML =
+        '<div class="sbg-play sbg-rk-theme">' + (celebrate ? sbgConfetti() : "") +
+        '<div class="sbg-layout"><div class="sbg-side">' +
+        sbgHeadHtml("🚀 " + (t.games.rocket || "Rocket Launch")) +
+        '<div class="fm-question" aria-live="polite">' + q.text + "</div>" +
+        '<div class="fm-feedback">' + (feedback || t.hints.rocket || "") + "</div>" +
+        '<div class="sbg-rk-opts">' + opts + '</div>' +
+        sbgNextRowHtml() + '</div><div class="sbg-main">' +
+        '<div class="sbg-rk-sky">' +
+        '<div class="sbg-rk-moon" aria-hidden="true">🌕</div>' +
+        '<div class="sbg-rk-meter" aria-hidden="true">' + meters + '</div>' +
+        '<div class="sbg-rk-ship' + (celebrate ? " is-blast" : "") + '" style="bottom:' + altPct + '%">' +
+        sbgRocketSvg(celebrate) + '</div>' +
+        '<div class="sbg-rk-earth" aria-hidden="true"><span>' + st.score + ' / 10</span></div>' +
+        '</div></div></div></div>';
+    }
+
+    // --- Shopkeeper Money Game (2026-12-22, Step 2 Gamification) ---
+    // Kids tap realistic Indian Rupee coins & notes to pay exact bills or change!
+    var SBG_RUPEES = [100, 50, 20, 10, 5, 2, 1];
+    function sbgShopScenario(q) {
+      var ans = Math.max(0, Math.round(q.answer));
+      var lang = sbgLang();
+      if (ans >= 1 && ans <= 399) {
+        var billLabel = lang === "ml" ? "നൽകേണ്ട തുക: ₹" + ans
+          : lang === "hi" ? "देने वाली रकम: ₹" + ans
+          : "Build exact amount: ₹" + ans;
+        return { target: ans, label: billLabel, mode: "money" };
+      }
+      return { target: q.answer, label: "", mode: "fallback" };
+    }
+    function sbgRenderShop(feedback, celebrate) {
+      var st = sbgState, q = st.q, t = sbgT(), lang = sbgLang();
+      if (!st.shopQ) { st.shopQ = sbgShopScenario(q); st.shopItems = []; st.shopSum = 0; }
+      var sc = st.shopQ;
+      var coinsHtml = SBG_RUPEES.map(function (v) {
+        var isNote = v >= 10;
+        return '<button type="button" class="' + (isNote ? "sbg-note n-" + v : "sbg-coin-btn c-" + v) + '" ' +
+          (st.locked ? "disabled" : 'onclick="sbgShopAdd(' + v + ')"') + '>₹' + v + '</button>';
+      }).join("");
+      var trayHtml = st.shopItems.length
+        ? st.shopItems.map(function (v, idx) {
+            return '<span class="sbg-tray-chip">' + '₹' + v + '</span>';
+          }).join("")
+        : '<span class="sbg-tray-empty">' +
+          (lang === "ml" ? "നോട്ടോ നാണയമോ tap ചെയ്യൂ!" : lang === "hi" ? "नोट या सिक्का tap करो!" : "Tap notes or coins below!") + '</span>';
+      var payLabel = lang === "ml" ? "നൽകൂ (Pay)" : lang === "hi" ? "भुगतान (Pay)" : "Pay ₹" + st.shopSum;
+      var clearLabel = lang === "ml" ? "മാറ്റുക" : lang === "hi" ? "साफ़ करें" : "Clear";
+      var undoLabel = lang === "ml" ? "തിരികെ" : lang === "hi" ? "Undo" : "Undo";
+      var actionBody = sc.mode === "money"
+        ? '<div class="sbg-shop-bill"><span>' + q.text + '</span></div>' +
+          '<div class="sbg-shop-tray" aria-live="polite"><div class="sbg-tray-head"><span>' +
+          (lang === "ml" ? "നിന്റെ ട്രേ:" : lang === "hi" ? "तुम्हारी ट्रे:" : "Your Tray:") +
+          '</span><strong>₹' + st.shopSum + '</strong></div><div class="sbg-tray-items">' + trayHtml + '</div></div>' +
+          '<div class="sbg-rupee-grid">' + coinsHtml + '</div>' +
+          '<div class="sbg-shop-actions">' +
+          '<button type="button" class="sbg-shop-sec" ' + (st.locked || !st.shopItems.length ? "disabled" : 'onclick="sbgShopUndo()"') + '>↩ ' + undoLabel + '</button>' +
+          '<button type="button" class="sbg-shop-sec" ' + (st.locked || !st.shopItems.length ? "disabled" : 'onclick="sbgShopClear()"') + '>🗑 ' + clearLabel + '</button>' +
+          '<button type="button" class="sbg-shop-pay" ' + (st.locked ? "disabled" : 'onclick="sbgShopPay()"') + '>✓ ' + payLabel + '</button>' +
+          '</div>'
+        : '<div class="sbg-opts">' + q.options.map(function (opt) {
+            var cls = "sbg-opt" + (st.locked && opt === q.answer ? " sbg-right" : st.locked && opt === st.picked ? " sbg-wrong" : "");
+            return '<button type="button" class="' + cls + '" ' + (st.locked ? "disabled" : 'onclick="sbgResolve(' + opt + ')"') + '>₹' + opt + '</button>';
+          }).join("") + '</div>';
+      document.getElementById("fmPlayer").innerHTML =
+        '<div class="sbg-play sbg-shop-theme">' + (celebrate ? sbgConfetti() : "") +
+        '<div class="sbg-layout"><div class="sbg-side">' +
+        sbgHeadHtml("🛒 " + (t.games.shop || "Shopkeeper")) +
+        '<div class="fm-question" aria-live="polite">' + q.text + "</div>" +
+        '<div class="fm-feedback">' + (feedback || t.hints.shop || "") + "</div>" +
+        sbgNextRowHtml() + '</div><div class="sbg-main">' +
+        '<div class="sbg-shop-stage">' +
+        '<div class="sbg-shop-counter">' +
+        '<div class="sbg-shop-awning" aria-hidden="true">DP MINI MART • ₹</div>' +
+        '<img class="sbg-shop-buddy" src="images/sbg-buddy-3d.png?v=20261222-games2" alt="" width="340" height="340" decoding="async" />' +
+        '</div>' + actionBody +
+        '</div></div></div></div>';
+    }
+    function sbgShopAdd(v) {
+      var st = sbgState;
+      if (!st || st.locked) return;
+      if (st.shopItems.length >= 16) return;
+      st.shopItems.push(v);
+      st.shopSum += v;
+      sbgSound("click");
+      sbgRenderShop(st.feedback || "", false);
+    }
+    function sbgShopUndo() {
+      var st = sbgState;
+      if (!st || st.locked || !st.shopItems.length) return;
+      st.shopSum -= st.shopItems.pop();
+      sbgRenderShop(st.feedback || "", false);
+    }
+    function sbgShopClear() {
+      var st = sbgState;
+      if (!st || st.locked) return;
+      st.shopItems = []; st.shopSum = 0;
+      sbgRenderShop(st.feedback || "", false);
+    }
+    function sbgShopPay() {
+      var st = sbgState;
+      if (!st || st.locked) return;
+      sbgResolve(st.shopSum);
     }
     function sbgAdvance() {
       var st = sbgState;
@@ -10998,7 +11165,7 @@ if (typeof module !== "undefined" && module.exports) {
     }
     rqRenderStart();
   </script>
-  <script src="polish.js?v=20261222-pixar1" defer></script>
-  <script src="pwa-register.js?v=20261222-pixar1" defer></script>
+  <script src="polish.js?v=20261222-games2" defer></script>
+  <script src="pwa-register.js?v=20261222-games2" defer></script>
 </body>
 </html>
