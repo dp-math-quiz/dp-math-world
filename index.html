@@ -17,7 +17,10 @@
   <meta property="og:image" content="https://dpmathworld.in/images/dp-logo.svg" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:image" content="https://dpmathworld.in/images/dp-logo.svg" />
-  <link rel="stylesheet" href="style.css?v=20261222-adminpreview2" />
+  <link rel="stylesheet" href="style.css?v=20261222-adminpreview3" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&amp;family=Baloo+Chettan+2:wght@600;800&amp;display=swap" />
   <style>
     :root {
       --india-saffron: #FF9933;
@@ -1107,6 +1110,19 @@
     .ap-acc-body > div:not(.chapter-card) { grid-column:1 / -1; }
     html:not([data-theme="light"]) .ap-acc-body > div:not(.chapter-card) { color:#fff !important; }
     html[data-theme="light"] .ap-acc-body > div:not(.chapter-card) { color:#0a194e !important; }
+  
+    /* Strong Base typography (2026-12-22, Dibin: Malayalam font should
+       look beautiful): rounded Baloo Chettan 2 for Malayalam glyphs,
+       Baloo 2 for Hindi/Latin, system fallback. Scoped to the game so
+       the rest of the site keeps its fonts; per-glyph fallback means
+       Malayalam/Hindi text picks the right face automatically. */
+    #sbgRoot, #sbgRoot button, .sbg-speech, .sbg-lang button,
+    #fmPlayer .fm-feedback {
+      font-family:'Baloo Chettan 2','Baloo 2',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    }
+    .sbg-speech { font-weight:800; line-height:1.5; letter-spacing:.01em; }
+    .sbg-lang button { font-weight:800; }
+    #sbgRoot .fm-row-label, #sbgRoot .sbg-stat { font-weight:800; }
   </style>
 
   <style>
@@ -1578,7 +1594,7 @@
     if(b&&(b.classList.contains('focus-mode')||b.classList.contains('quiz-clean-mode')))return false;
     return true;
   };</script>
-  <link rel="stylesheet" href="polish.css?v=20261222-adminpreview2" />
+  <link rel="stylesheet" href="polish.css?v=20261222-adminpreview3" />
 
   <style>
     /* Sanjivani Ramanujan Quiz — premium board stage (Maths Day house competition, temporary) */
@@ -1755,7 +1771,7 @@
   <!-- Navigation Header -->
   <header class="portal-header">
     <div class="brand-wrapper" style="cursor: pointer;" onclick="lpShowView('home')">
-      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261222-adminpreview2" alt="DP MATH WORLD logo" width="46" height="46" /></div>
+      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261222-adminpreview3" alt="DP MATH WORLD logo" width="46" height="46" /></div>
       <div class="portal-brand">
         <h1 id="headerPortalName">DP_MATH_QUIZ</h1>
         <p id="headerTagline">Maths Made Easy</p>
@@ -1828,7 +1844,7 @@
 
     <section class="lp-section lp-card sb-card" id="foundationMaths">
       <div class="sb-wrap">
-        <img class="sb-img" src="images/strong-base-maths.svg?v=20261222-adminpreview2" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
+        <img class="sb-img" src="images/strong-base-maths.svg?v=20261222-adminpreview3" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
         <div class="sb-copy">
           <span class="sb-badge">LKG – CLASS 8</span>
           <h3 class="sb-title">STRONG BASE <span>MATHS</span></h3>
@@ -2884,7 +2900,7 @@
     <div class="footer-layout">
       
       <div class="teacher-profile-dock">
-        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261222-adminpreview2" alt="DP MATH WORLD logo" width="64" height="46" /></div>
+        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261222-adminpreview3" alt="DP MATH WORLD logo" width="64" height="46" /></div>
         <div class="dock-info">
           <div class="dock-name" id="dockTeacherName"></div>
           <div class="dock-subline">
@@ -2927,14 +2943,14 @@
   </footer>
 
   <!-- Existing Configuration & Question Banks -->
-  <script src="config.js?v=20261222-adminpreview2"></script>
-  <script src="questions.js?v=20261222-adminpreview2"></script>
-  <script src="class5-questions.js?v=20261222-adminpreview2"></script>
-  <script src="class6-questions.js?v=20261222-adminpreview2"></script>
-  <script src="ssc-questions.js?v=20261222-adminpreview2"></script>
-  <script src="ssc-reasoning-questions.js?v=20261222-adminpreview2"></script>
-  <script src="ssc-english-questions.js?v=20261222-adminpreview2"></script>
-  <script src="ssc-ga-questions.js?v=20261222-adminpreview2"></script>
+  <script src="config.js?v=20261222-adminpreview3"></script>
+  <script src="questions.js?v=20261222-adminpreview3"></script>
+  <script src="class5-questions.js?v=20261222-adminpreview3"></script>
+  <script src="class6-questions.js?v=20261222-adminpreview3"></script>
+  <script src="ssc-questions.js?v=20261222-adminpreview3"></script>
+  <script src="ssc-reasoning-questions.js?v=20261222-adminpreview3"></script>
+  <script src="ssc-english-questions.js?v=20261222-adminpreview3"></script>
+  <script src="ssc-ga-questions.js?v=20261222-adminpreview3"></script>
 
   <!-- Firebase SDK Module (Firestore + Google Auth + Unique Mobile Lock) -->
   <script type="module">
@@ -9551,7 +9567,7 @@ if (typeof module !== "undefined" && module.exports) {
       var cur = sbgLang();
       return '<div class="sbg-lang" role="group" aria-label="Character language">' +
         [["en", "English"], ["ml", "മലയാളം"], ["hi", "हिन्दी"]].map(function (p) {
-          return '<button type="button" class="' + (cur === p[0] ? "sbg-sel" : "") +
+          return '<button type="button" lang="' + p[0] + '" class="' + (cur === p[0] ? "sbg-sel" : "") +
             '" aria-pressed="' + (cur === p[0]) + '" onclick="sbgSetLang(\'' + p[0] + '\')">' +
             p[1] + "</button>";
         }).join("") + "</div>";
@@ -9568,7 +9584,7 @@ if (typeof module !== "undefined" && module.exports) {
     function sbgSpeechHtml(line, charIdx) {
       var ch = SBG_CHARS[(charIdx || 0) % SBG_CHARS.length];
       return '<div class="sbg-speech-row"><div class="sbg-char sbg-mascot" aria-hidden="true">' +
-        sbgFigureHtml(ch, 0) + '</div><div class="sbg-speech" aria-live="polite">' +
+        sbgFigureHtml(ch, 0) + '</div><div class="sbg-speech" lang="' + sbgLang() + '" aria-live="polite">' +
         line + "</div></div>";
     }
 
@@ -10233,7 +10249,7 @@ if (typeof module !== "undefined" && module.exports) {
     }
     rqRenderStart();
   </script>
-  <script src="polish.js?v=20261222-adminpreview2" defer></script>
-  <script src="pwa-register.js?v=20261222-adminpreview2" defer></script>
+  <script src="polish.js?v=20261222-adminpreview3" defer></script>
+  <script src="pwa-register.js?v=20261222-adminpreview3" defer></script>
 </body>
 </html>
