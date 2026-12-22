@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://dpmathworld.in/images/dp-logo.svg" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:image" content="https://dpmathworld.in/images/dp-logo.svg" />
-  <link rel="stylesheet" href="style.css?v=20261222-heritage1" />
+  <link rel="stylesheet" href="style.css?v=20261222-lazy1" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&amp;family=Baloo+Chettan+2:wght@600;800&amp;family=Cinzel:wght@600;700;800&amp;family=Noto+Sans+Devanagari:wght@400;600;700;800&amp;family=Noto+Sans+Malayalam:wght@400;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" />
@@ -1842,7 +1842,7 @@
     if(b&&(b.classList.contains('focus-mode')||b.classList.contains('quiz-clean-mode')))return false;
     return true;
   };</script>
-  <link rel="stylesheet" href="polish.css?v=20261222-heritage1" />
+  <link rel="stylesheet" href="polish.css?v=20261222-lazy1" />
 
   <style>
     /* Sanjivani Ramanujan Quiz — premium board stage (Maths Day house competition, temporary) */
@@ -2019,7 +2019,7 @@
   <!-- Navigation Header -->
   <header class="portal-header">
     <div class="brand-wrapper" style="cursor: pointer;" onclick="lpShowView('home')">
-      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261222-heritage1" alt="DP MATH WORLD logo" width="46" height="46" /></div>
+      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261222-lazy1" alt="DP MATH WORLD logo" width="46" height="46" /></div>
       <div class="portal-brand">
         <h1 id="headerPortalName">DP MATH WORLD</h1>
         <p id="headerTagline">Maths Made Easy</p>
@@ -2092,7 +2092,7 @@
 
     <section class="lp-section lp-card sb-card" id="foundationMaths">
       <div class="sb-wrap">
-        <img class="sb-img" src="images/strong-base-maths.svg?v=20261222-heritage1" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
+        <img class="sb-img" src="images/strong-base-maths.svg?v=20261222-lazy1" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
         <div class="sb-copy">
           <span class="sb-badge">LKG – CLASS 8</span>
           <h3 class="sb-title">STRONG BASE <span>MATHS</span></h3>
@@ -2441,7 +2441,7 @@
     <div id="foundationView" style="display:none;">
       <div id="sbgTopBar">
         <button type="button" id="sbgBackBtn" onclick="sbgExitBack()">← Back</button>
-        <img class="sbg-top-logo" src="images/strong-base-maths.svg?v=20261222-heritage1" alt="Strong Base Maths — child writing on a slate" width="76" height="76" /><span class="sbg-top-title">Strong Base Maths</span>
+        <img class="sbg-top-logo" src="images/strong-base-maths.svg?v=20261222-lazy1" alt="Strong Base Maths — child writing on a slate" width="76" height="76" /><span class="sbg-top-title">Strong Base Maths</span>
         <span class="sbg-top-spacer"></span>
         <span class="sbg-top-lang" role="group" aria-label="Character language">
           <button type="button" lang="en" data-sbg-lang="en" onclick="sbgSetLang('en')">English</button>
@@ -3202,7 +3202,7 @@
     <div class="footer-layout">
       
       <div class="teacher-profile-dock">
-        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261222-heritage1" alt="DP MATH WORLD logo" width="64" height="46" /></div>
+        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261222-lazy1" alt="DP MATH WORLD logo" width="64" height="46" /></div>
         <div class="dock-info">
           <div class="dock-name" id="dockTeacherName"></div>
           <div class="dock-subline">
@@ -3245,14 +3245,80 @@
   </footer>
 
   <!-- Existing Configuration & Question Banks -->
-  <script src="config.js?v=20261222-heritage1"></script>
-  <script src="questions.js?v=20261222-heritage1"></script>
-  <script src="class5-questions.js?v=20261222-heritage1"></script>
-  <script src="class6-questions.js?v=20261222-heritage1"></script>
-  <script src="ssc-questions.js?v=20261222-heritage1"></script>
-  <script src="ssc-reasoning-questions.js?v=20261222-heritage1"></script>
-  <script src="ssc-english-questions.js?v=20261222-heritage1"></script>
-  <script src="ssc-ga-questions.js?v=20261222-heritage1"></script>
+  <script src="config.js?v=20261222-lazy1"></script>
+  <!-- On-Demand Question Bank Lazy Loader (~7.1 MB saved on initial homepage load) -->
+  <script>
+    (function () {
+      var DP_BANK_VER = "20261222-lazy1";
+      var dpBankCache = {};
+      function loadOne(file) {
+        if (dpBankCache[file]) return dpBankCache[file];
+        dpBankCache[file] = new Promise(function (resolve, reject) {
+          var s = document.createElement("script");
+          s.src = file + "?v=" + DP_BANK_VER;
+          s.async = true;
+          s.onload = function () { resolve(file); };
+          s.onerror = function () { delete dpBankCache[file]; reject(new Error("Failed to load " + file)); };
+          document.head.appendChild(s);
+        });
+        return dpBankCache[file];
+      }
+      window.dpLoadBanks = function (files) {
+        var list = (files || []).filter(Boolean);
+        var needsCore = list.indexOf("class5-questions.js") !== -1 ||
+                        list.indexOf("class6-questions.js") !== -1 ||
+                        list.indexOf("questions.js") !== -1;
+        var rest = list.filter(function (f) { return f !== "questions.js"; });
+        if (needsCore) {
+          return loadOne("questions.js").then(function () {
+            return Promise.all(rest.map(loadOne));
+          });
+        }
+        return Promise.all(rest.map(loadOne));
+      };
+      window.dpBanksForChapter = function (ch) {
+        if (!ch) return ["questions.js"];
+        if (ch.sscGaTopic) return ["ssc-ga-questions.js"];
+        if (ch.sscEnglishTopic) return ["ssc-english-questions.js"];
+        if (ch.sscReasoningTopic) return ["ssc-reasoning-questions.js"];
+        if (ch.ssc) return ["ssc-questions.js"];
+        if (ch.ctet) return ["questions.js"];
+        var g = String(ch.grade || (typeof activeStudent !== "undefined" && activeStudent ? activeStudent.grade : ""));
+        if (g === "5") return ["questions.js", "class5-questions.js"];
+        if (g === "6") return ["questions.js", "class6-questions.js"];
+        return ["questions.js"];
+      };
+      window.dpEnsureBanksForChapter = function (ch) {
+        return window.dpLoadBanks(window.dpBanksForChapter(ch));
+      };
+      window.dpBanksForGrade = function (grade, isAdminPreview) {
+        if (isAdminPreview) return ["questions.js", "class5-questions.js", "class6-questions.js"];
+        var g = String(grade || "");
+        if (g === "5") return ["questions.js", "class5-questions.js"];
+        if (g === "6") return ["questions.js", "class6-questions.js"];
+        if (g === "7" || g === "8" || g === "9" || g === "10" || g === "GK") return ["questions.js"];
+        return [];
+      };
+      window.dpBanksReadyForGrade = function (grade, isAdminPreview) {
+        if (isAdminPreview) {
+          return typeof QUIZ_DATA !== "undefined" && typeof GRADE_5_CHAPTERS !== "undefined" && typeof GRADE_6_CHAPTERS !== "undefined";
+        }
+        var g = String(grade || "");
+        if (g === "5") return typeof QUIZ_DATA !== "undefined" && typeof GRADE_5_CHAPTERS !== "undefined";
+        if (g === "6") return typeof QUIZ_DATA !== "undefined" && typeof GRADE_6_CHAPTERS !== "undefined";
+        if (g === "7" || g === "8" || g === "9" || g === "10" || g === "GK") return typeof QUIZ_DATA !== "undefined";
+        return true;
+      };
+      window.dpEnsureBanksForTrack = function (track, grade) {
+        if (track === "ctet" || track === "foundation" || ["ssc", "rrb", "banking", "upsc", "kerala-psc"].indexOf(track) !== -1) {
+          return Promise.resolve();
+        }
+        var g = String(grade || (track && track.indexOf("class") === 0 ? track.replace("class", "") : ""));
+        var need = window.dpBanksForGrade(g, false);
+        return need.length ? window.dpLoadBanks(need) : Promise.resolve();
+      };
+    })();
+  </script>
 
   <!-- Firebase SDK Module (Firestore + Google Auth + Unique Mobile Lock) -->
   <script type="module">
@@ -5912,6 +5978,9 @@
       const status = document.getElementById("chapterControlsStatus");
       status.style.display = "block"; status.style.color = "#475569";
       status.textContent = "⏳ Loading chapter controls...";
+      if (typeof window.dpLoadBanks === "function") {
+        try { await window.dpLoadBanks(["questions.js", "class5-questions.js", "class6-questions.js"]); } catch (e) {}
+      }
       await ensureChapterAccessLoaded(true);
       renderChapterControls();
       status.textContent = "Loaded. Tick Enabled / Highlight, then Save.";
@@ -6089,6 +6158,20 @@
       const container = document.getElementById("chaptersContainer");
       if (!container) return;
       container.innerHTML = "";
+      if (typeof window.dpBanksReadyForGrade === "function" && activeStudent &&
+          (activeStudent.studentType !== "EXTERNAL" || dpAdminPreviewActive() || !String(activeStudent.track || "").match(/^(ssc|ctet|rrb|banking|upsc|kerala-psc|foundation)$/))) {
+        const gKey = activeStudent.grade;
+        const preview = dpAdminPreviewActive();
+        if (!window.dpBanksReadyForGrade(gKey, preview)) {
+          container.innerHTML = '<div class="dp-loading"><div class="dp-spinner" aria-hidden="true"></div><p>Loading chapters…</p></div>';
+          window.dpLoadBanks(window.dpBanksForGrade(gKey, preview))
+            .then(() => renderChaptersList())
+            .catch(() => {
+              container.innerHTML = '<div class="dp-empty"><span class="dp-empty__icon">⚠️</span><p class="dp-empty__title">Could not load chapters</p><p>Please check your internet connection and tap Retry.</p><button type="button" class="btn-secondary" onclick="renderChaptersList()">Retry</button></div>';
+            });
+          return;
+        }
+      }
 
       if (!chapterAccessLoaded && !chapterAccessLoading) {
         ensureChapterAccessLoaded().then(() => {
@@ -6600,7 +6683,7 @@
     }
 
     // --- 7. Monthly GK Quiz ---
-    function startGkQuiz(e) {
+    async function startGkQuiz(e) {
       e.preventDefault();
       if (checkNightLock()) return;
 
@@ -6629,6 +6712,9 @@
 
       history.pushState(null, null, window.location.href);
 
+      if (typeof window.dpLoadBanks === "function" && typeof GK_QUIZ_DATA === "undefined") {
+        try { await window.dpLoadBanks(["questions.js"]); } catch (err) {}
+      }
       const gkQuestions = (typeof GK_QUIZ_DATA !== "undefined") ? GK_QUIZ_DATA : [];
       const gkCount = Math.min(20, gkQuestions.length);
 
@@ -6786,7 +6872,13 @@
       isQuizLocked = false;
       document.getElementById("mainRoleTabsWrapper").style.display = "none";
 
-      const gradeBank = QUIZ_DATA[(selectedChapter && selectedChapter.grade) || activeStudent.grade] || {};
+      if (typeof window.dpEnsureBanksForChapter === "function") {
+        try { await window.dpEnsureBanksForChapter(selectedChapter); } catch (err) {
+          alert("Could not load questions. Please check your internet connection and try again.");
+          return;
+        }
+      }
+      const gradeBank = (typeof QUIZ_DATA !== "undefined" && QUIZ_DATA[(selectedChapter && selectedChapter.grade) || activeStudent.grade]) || {};
       currentQuizLang = selectedChapter.bilingual ? getSelectedQuizLang() : "en";
       const sourceBank = selectedChapter.boardMock
         ? Object.keys(gradeBank).reduce((acc, k) => acc.concat(gradeBank[k]), [])
@@ -6808,7 +6900,14 @@
       history.pushState(null, null, window.location.href);
       document.getElementById("mainRoleTabsWrapper").style.display = "none";
 
-      const gradeBank = QUIZ_DATA[(selectedChapter && selectedChapter.grade) || activeStudent.grade] || {};
+      if (typeof window.dpEnsureBanksForChapter === "function") {
+        try { await window.dpEnsureBanksForChapter(selectedChapter); } catch (err) {
+          alert("Could not load questions. Please check your internet connection and try again.");
+          isQuizLocked = false;
+          return;
+        }
+      }
+      const gradeBank = (typeof QUIZ_DATA !== "undefined" && QUIZ_DATA[(selectedChapter && selectedChapter.grade) || activeStudent.grade]) || {};
       currentQuizLang = selectedChapter.bilingual ? getSelectedQuizLang() : "en";
       const sourceBank = selectedChapter.boardMock
         ? Object.keys(gradeBank).reduce((acc, k) => acc.concat(gradeBank[k]), [])
@@ -8978,6 +9077,13 @@ if (typeof module !== "undefined" && module.exports) {
           return;
         }
       }
+      if (typeof window.dpEnsureBanksForTrack === "function") {
+        lpFreeStatus("Loading free test questions…");
+        try { await window.dpEnsureBanksForTrack(track, st.grade); } catch (e) {
+          lpFreeStatus("Could not load questions. Please check your internet and try again.");
+          return;
+        }
+      }
       var questions = lpFreeQuestionsForTrack(track, st.grade);
       if (!questions.length) { lpFreeStatus("Free test is loading. Please try again in a few seconds."); return; }
       lpFreeStatus("");
@@ -10826,7 +10932,7 @@ if (typeof module !== "undefined" && module.exports) {
     }
     rqRenderStart();
   </script>
-  <script src="polish.js?v=20261222-heritage1" defer></script>
-  <script src="pwa-register.js?v=20261222-heritage1" defer></script>
+  <script src="polish.js?v=20261222-lazy1" defer></script>
+  <script src="pwa-register.js?v=20261222-lazy1" defer></script>
 </body>
 </html>
