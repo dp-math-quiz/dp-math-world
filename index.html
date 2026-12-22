@@ -17,7 +17,10 @@
   <meta property="og:image" content="https://dpmathworld.in/images/dp-logo.svg" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:image" content="https://dpmathworld.in/images/dp-logo.svg" />
-  <link rel="stylesheet" href="style.css?v=20261222-freezefix" />
+  <link rel="stylesheet" href="style.css?v=20261222-adminpreview3" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&amp;family=Baloo+Chettan+2:wght@600;800&amp;display=swap" />
   <style>
     :root {
       --india-saffron: #FF9933;
@@ -1083,6 +1086,43 @@
     #adminPreviewBanner button.ap-exit{background:#fff;color:#7c2d12}
     body.admin-preview-on{padding-top:52px}
     @media(max-width:640px){body.admin-preview-on{padding-top:86px}}
+  
+    /* Admin Preview layout (2026-12-22, Dibin's live check): the note box
+       is light in both themes, so its text must stay dark — the dark-theme
+       portal rule otherwise forces white text on it. */
+    #chaptersContainer > div.dp-portal-note { color:#7c2d12 !important; }
+    #chaptersContainer > div.dp-portal-note strong { color:#7c2d12 !important; }
+    /* Admin Preview accordion: one course section open at a time instead
+       of one long scroll of every chapter. */
+    .ap-acc { grid-column:1 / -1; border:1.5px solid #fdba74; border-radius:14px;
+      overflow:hidden; background:rgba(127,127,127,.06); }
+    .ap-acc-head { width:100%; display:flex; justify-content:space-between; align-items:center;
+      gap:.7rem; padding:.95rem 1.1rem; border:0; cursor:pointer; font-family:inherit;
+      background:linear-gradient(135deg,#fff7ed,#ffedd5); color:#7c2d12 !important;
+      font-weight:900; font-size:1rem; text-align:left; }
+    .ap-acc-head .ap-chev { font-size:1.15rem; line-height:1; transition:transform .2s; }
+    .ap-acc.open .ap-acc-head .ap-chev { transform:rotate(180deg); }
+    .ap-acc-body { display:none; padding:.9rem; grid-template-columns:1fr 1fr;
+      gap:.8rem; align-items:stretch; }
+    .ap-acc.open .ap-acc-body { display:grid; }
+    @media (min-width:900px){ .ap-acc-body{ grid-template-columns:repeat(3,1fr); } }
+    @media (max-width:380px){ .ap-acc-body{ grid-template-columns:1fr; } }
+    .ap-acc-body > div:not(.chapter-card) { grid-column:1 / -1; }
+    html:not([data-theme="light"]) .ap-acc-body > div:not(.chapter-card) { color:#fff !important; }
+    html[data-theme="light"] .ap-acc-body > div:not(.chapter-card) { color:#0a194e !important; }
+  
+    /* Strong Base typography (2026-12-22, Dibin: Malayalam font should
+       look beautiful): rounded Baloo Chettan 2 for Malayalam glyphs,
+       Baloo 2 for Hindi/Latin, system fallback. Scoped to the game so
+       the rest of the site keeps its fonts; per-glyph fallback means
+       Malayalam/Hindi text picks the right face automatically. */
+    #sbgRoot, #sbgRoot button, .sbg-speech, .sbg-lang button,
+    #fmPlayer .fm-feedback {
+      font-family:'Baloo Chettan 2','Baloo 2',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    }
+    .sbg-speech { font-weight:800; line-height:1.5; letter-spacing:.01em; }
+    .sbg-lang button { font-weight:800; }
+    #sbgRoot .fm-row-label, #sbgRoot .sbg-stat { font-weight:800; }
   </style>
 
   <style>
@@ -1554,7 +1594,7 @@
     if(b&&(b.classList.contains('focus-mode')||b.classList.contains('quiz-clean-mode')))return false;
     return true;
   };</script>
-  <link rel="stylesheet" href="polish.css?v=20261222-freezefix" />
+  <link rel="stylesheet" href="polish.css?v=20261222-adminpreview3" />
 
   <style>
     /* Sanjivani Ramanujan Quiz — premium board stage (Maths Day house competition, temporary) */
@@ -1731,7 +1771,7 @@
   <!-- Navigation Header -->
   <header class="portal-header">
     <div class="brand-wrapper" style="cursor: pointer;" onclick="lpShowView('home')">
-      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261222-freezefix" alt="DP MATH WORLD logo" width="46" height="46" /></div>
+      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261222-adminpreview3" alt="DP MATH WORLD logo" width="46" height="46" /></div>
       <div class="portal-brand">
         <h1 id="headerPortalName">DP_MATH_QUIZ</h1>
         <p id="headerTagline">Maths Made Easy</p>
@@ -1804,7 +1844,7 @@
 
     <section class="lp-section lp-card sb-card" id="foundationMaths">
       <div class="sb-wrap">
-        <img class="sb-img" src="images/strong-base-maths.svg?v=20261222-freezefix" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
+        <img class="sb-img" src="images/strong-base-maths.svg?v=20261222-adminpreview3" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
         <div class="sb-copy">
           <span class="sb-badge">LKG – CLASS 8</span>
           <h3 class="sb-title">STRONG BASE <span>MATHS</span></h3>
@@ -2860,7 +2900,7 @@
     <div class="footer-layout">
       
       <div class="teacher-profile-dock">
-        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261222-freezefix" alt="DP MATH WORLD logo" width="64" height="46" /></div>
+        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261222-adminpreview3" alt="DP MATH WORLD logo" width="64" height="46" /></div>
         <div class="dock-info">
           <div class="dock-name" id="dockTeacherName"></div>
           <div class="dock-subline">
@@ -2903,14 +2943,14 @@
   </footer>
 
   <!-- Existing Configuration & Question Banks -->
-  <script src="config.js?v=20261222-freezefix"></script>
-  <script src="questions.js?v=20261222-freezefix"></script>
-  <script src="class5-questions.js?v=20261222-freezefix"></script>
-  <script src="class6-questions.js?v=20261222-freezefix"></script>
-  <script src="ssc-questions.js?v=20261222-freezefix"></script>
-  <script src="ssc-reasoning-questions.js?v=20261222-freezefix"></script>
-  <script src="ssc-english-questions.js?v=20261222-freezefix"></script>
-  <script src="ssc-ga-questions.js?v=20261222-freezefix"></script>
+  <script src="config.js?v=20261222-adminpreview3"></script>
+  <script src="questions.js?v=20261222-adminpreview3"></script>
+  <script src="class5-questions.js?v=20261222-adminpreview3"></script>
+  <script src="class6-questions.js?v=20261222-adminpreview3"></script>
+  <script src="ssc-questions.js?v=20261222-adminpreview3"></script>
+  <script src="ssc-reasoning-questions.js?v=20261222-adminpreview3"></script>
+  <script src="ssc-english-questions.js?v=20261222-adminpreview3"></script>
+  <script src="ssc-ga-questions.js?v=20261222-adminpreview3"></script>
 
   <!-- Firebase SDK Module (Firestore + Google Auth + Unique Mobile Lock) -->
   <script type="module">
@@ -5639,6 +5679,102 @@
       }
     }
 
+
+    // Admin Preview accordion (2026-12-22, Dibin's live check): regroup the
+    // already-rendered portal nodes into collapsible course sections —
+    // Strong Base first, then Classes 5-10, SSC (Quant/Reasoning/English/GA
+    // inside), RRB, CTET, Monthly GK, Ramanujan Quiz, Coming Soon — so
+    // checking a course is one tap instead of a long scroll. Admin Preview
+    // only; member/school portal rendering is untouched.
+    let dpApOpenKey = null;
+    function dpAdminPreviewAccordion(container) {
+      const sections = [];
+      const byKey = {};
+      function ensure(key, title) {
+        if (!byKey[key]) { const s = { key: key, title: title, nodes: [] }; byKey[key] = s; sections.push(s); }
+        return byKey[key];
+      }
+      let current = null;
+      Array.prototype.slice.call(container.children).forEach(function (node) {
+        if (node.classList && node.classList.contains("dp-portal-note")) return;
+        const txt = (node.textContent || "").trim();
+        const isHeading = !(node.classList && node.classList.contains("chapter-card"));
+        if (isHeading) {
+          let key = null, title = null;
+          if (/Strong Base/.test(txt)) { key = "strongbase"; title = "🌱 Strong Base Maths (LKG–Class 8)"; }
+          else if (/Class 10\b/.test(txt)) { key = "class10"; title = "🎓 Class 10 — Board Special"; }
+          else if (/Class 5\b/.test(txt)) { key = "class5"; title = "🌼 Class 5 — Maths Mela"; }
+          else if (/Class 6\b/.test(txt)) { key = "class6"; title = "🌿 Class 6 — Ganita Prakash"; }
+          else if (/Class 7\b/.test(txt)) { key = "class7"; title = "📘 Class 7 — Ganita Prakash"; }
+          else if (/Class 8\b/.test(txt)) { key = "class8"; title = "📙 Class 8 — Ganita Prakash"; }
+          else if (/Class 9\b/.test(txt)) { key = "class9"; title = "📙 Class 9 — Ganita Manjari"; }
+          else if (/SSC/.test(txt)) { key = "ssc"; title = "🏆 SSC"; }
+          else if (/RRB/.test(txt)) { key = "rrb"; title = "🚆 RRB / Railways — Mathematics"; }
+          else if (/CTET/.test(txt)) { key = "ctet"; title = "🎓 CTET — Paper II (Classes 6–8)"; }
+          else if (/Banking|UPSC|Kerala PSC/.test(txt)) { key = "comingsoon"; title = "🔜 Coming Soon — Banking, UPSC CSAT, Kerala PSC"; }
+          if (key) {
+            current = ensure(key, title);
+            // Keep sub-headings inside multi-part sections (Class Part 1/2,
+            // SSC Quant/Reasoning/English/GA, each Coming Soon track);
+            // drop the duplicate heading of single-heading sections.
+            if (key === "ssc" || key === "comingsoon" || /Part [12]/.test(txt)) current.nodes.push(node);
+            return;
+          }
+        }
+        if (current) current.nodes.push(node);
+      });
+      // Monthly GK and Ramanujan Quiz live in their own views; give them
+      // sections here too so every course is reachable from one list.
+      [["gk", "🌿 Monthly GK", "Monthly GK Quiz", "Tap to practise the Monthly GK quiz.", "dpPreviewGoGk"],
+       ["ramanujan", "♟️ Ramanujan Quiz", "Sanjivani Ramanujan Quiz", "Tap to open the house quiz.", "dpPreviewGoRamanujan"]
+      ].forEach(function (spec) {
+        const s = ensure(spec[0], spec[1]);
+        if (!s.nodes.length) {
+          const card = document.createElement("div");
+          card.className = "chapter-card active-chapter";
+          card.style.cssText = "display:flex; justify-content:space-between; align-items:center; padding:1rem 1.2rem; border-radius:10px; margin-bottom:0.75rem; border:1.5px solid #fdba74; background:#fff7ed; cursor:pointer;";
+          card.innerHTML = '<div><div style="font-weight:700; color:#0a194e; font-size:1rem;">' + spec[2] + '</div>' +
+            '<div style="font-size:0.8rem; color:#64748b; margin-top:0.2rem;">' + spec[3] + '</div></div>' +
+            '<div><span style="font-size:0.75rem; font-weight:700; padding:0.35rem 0.8rem; border-radius:999px; white-space:nowrap; background:#dcfce7; color:#138808; border:1px solid #86efac;">Available ➔</span></div>';
+          card.onclick = function () { if (typeof window[spec[4]] === "function") window[spec[4]](); };
+          s.nodes.push(card);
+        }
+      });
+      const order = ["strongbase", "class5", "class6", "class7", "class8", "class9", "class10",
+                     "ssc", "rrb", "ctet", "gk", "ramanujan", "comingsoon"];
+      sections.sort(function (a, b) { return order.indexOf(a.key) - order.indexOf(b.key); });
+      const note = container.querySelector(".dp-portal-note");
+      container.innerHTML = "";
+      if (note) container.appendChild(note);
+      sections.forEach(function (s) {
+        const wrap = document.createElement("div");
+        wrap.className = "ap-acc" + (dpApOpenKey === s.key ? " open" : "");
+        const head = document.createElement("button");
+        head.type = "button";
+        head.className = "ap-acc-head";
+        head.setAttribute("aria-expanded", dpApOpenKey === s.key ? "true" : "false");
+        head.innerHTML = "<span>" + s.title + '</span><span class="ap-chev">▾</span>';
+        const body = document.createElement("div");
+        body.className = "ap-acc-body";
+        s.nodes.forEach(function (n) { body.appendChild(n); });
+        head.onclick = function () {
+          const willOpen = !wrap.classList.contains("open");
+          container.querySelectorAll(".ap-acc.open").forEach(function (w) {
+            w.classList.remove("open");
+            w.querySelector(".ap-acc-head").setAttribute("aria-expanded", "false");
+          });
+          dpApOpenKey = willOpen ? s.key : null;
+          if (willOpen) {
+            wrap.classList.add("open");
+            head.setAttribute("aria-expanded", "true");
+          }
+        };
+        wrap.appendChild(head);
+        wrap.appendChild(body);
+        container.appendChild(wrap);
+      });
+    }
+
     function renderChaptersList() {
       const container = document.getElementById("chaptersContainer");
       if (!container) return;
@@ -5666,8 +5802,9 @@
       const visiblePacks = isMember ? memberVisiblePacks() : null;
       if (dpAdminPreviewActive()) {
         const apNote = document.createElement("div");
-        apNote.style.cssText = "padding:0.9rem 1.1rem; border-radius:12px; margin-bottom:1rem; font-size:0.88rem; line-height:1.55; background:#fff7ed; border:1.5px solid #fdba74; color:#7c2d12;";
-        apNote.innerHTML = "👁️ <strong>Admin Preview — all available courses are open.</strong> Classes 5–10, Strong Base, SSC (Quant / Reasoning / English / General Awareness), RRB and CTET below; Monthly GK and Ramanujan Quiz from the top banner. Banking, UPSC CSAT, Kerala PSC and the remaining SSC GA / CTET sections are <strong>Coming Soon</strong>. Scores are not saved.";
+        apNote.className = "dp-portal-note";
+        apNote.style.cssText = "padding:0.9rem 1.1rem; border-radius:12px; margin-bottom:1rem; font-size:0.88rem; line-height:1.55; background:#fff7ed; border:1.5px solid #fdba74; color:#7c2d12 !important;";
+        apNote.innerHTML = "👁️ <strong>Admin Preview — tap a section below to open it.</strong> All available courses are open; scores are not saved. 🚩 Flag weak questions during a quiz.";
         container.appendChild(apNote);
       }
       if (isMember && !dpAdminPreviewActive()) {
@@ -5675,7 +5812,7 @@
         const activePacks = PACK_CATALOG.filter(p => memberPackStatus(p.id) === "active");
         const expiredPacks = PACK_CATALOG.filter(p => memberPackStatus(p.id) === "expired");
         banner.style.cssText = "padding:0.9rem 1.1rem; border-radius:12px; margin-bottom:1rem; font-size:0.88rem; line-height:1.55; " +
-          ((isFreeMode() || activePacks.length) ? "background:#dcfce7; border:1.5px solid #86efac; color:#14532d;" : "background:#fff7ed; border:1.5px solid #fed7aa; color:#9a3412;");
+          ((isFreeMode() || activePacks.length) ? "background:#dcfce7; border:1.5px solid #86efac; color:#14532d !important;" : "background:#fff7ed; border:1.5px solid #fed7aa; color:#9a3412 !important;");
         if (isFreeMode()) {
           banner.innerHTML = "🎉 <strong>Free Mode — Launch Offer:</strong> your pack tests are open <strong>free</strong> right now. No payment needed — just practice!";
         } else if (!memberEntitlementLoaded) {
@@ -6077,6 +6214,7 @@
           '<a href="https://wa.me/919747955576?text=' + encodeURIComponent("Namaste, my DP MATH WORLD account does not show my class/exam. Please help fix my profile.") + '" target="_blank" rel="noopener" style="display:inline-block; margin-top:0.55rem; background:#16a34a; color:#fff; font-weight:700; font-size:0.8rem; padding:0.4rem 0.85rem; border-radius:999px; text-decoration:none;">Message on WhatsApp</a>';
         container.appendChild(helpCard);
       }
+      if (dpAdminPreviewActive()) dpAdminPreviewAccordion(container);
     }
 
     function openBriefing(chapter) {
@@ -9429,7 +9567,7 @@ if (typeof module !== "undefined" && module.exports) {
       var cur = sbgLang();
       return '<div class="sbg-lang" role="group" aria-label="Character language">' +
         [["en", "English"], ["ml", "മലയാളം"], ["hi", "हिन्दी"]].map(function (p) {
-          return '<button type="button" class="' + (cur === p[0] ? "sbg-sel" : "") +
+          return '<button type="button" lang="' + p[0] + '" class="' + (cur === p[0] ? "sbg-sel" : "") +
             '" aria-pressed="' + (cur === p[0]) + '" onclick="sbgSetLang(\'' + p[0] + '\')">' +
             p[1] + "</button>";
         }).join("") + "</div>";
@@ -9446,7 +9584,7 @@ if (typeof module !== "undefined" && module.exports) {
     function sbgSpeechHtml(line, charIdx) {
       var ch = SBG_CHARS[(charIdx || 0) % SBG_CHARS.length];
       return '<div class="sbg-speech-row"><div class="sbg-char sbg-mascot" aria-hidden="true">' +
-        sbgFigureHtml(ch, 0) + '</div><div class="sbg-speech" aria-live="polite">' +
+        sbgFigureHtml(ch, 0) + '</div><div class="sbg-speech" lang="' + sbgLang() + '" aria-live="polite">' +
         line + "</div></div>";
     }
 
@@ -10111,7 +10249,7 @@ if (typeof module !== "undefined" && module.exports) {
     }
     rqRenderStart();
   </script>
-  <script src="polish.js?v=20261222-freezefix" defer></script>
-  <script src="pwa-register.js?v=20261222-freezefix" defer></script>
+  <script src="polish.js?v=20261222-adminpreview3" defer></script>
+  <script src="pwa-register.js?v=20261222-adminpreview3" defer></script>
 </body>
 </html>
