@@ -2269,11 +2269,18 @@ html[lang="ml"] .sbg-section-block *{
 /* =====================================================================
    KERALA PSC (LDC, Malayalam-only) & KERALA SCERT (Class 9 & SSLC) HUB
    ===================================================================== */
-#keralaPscRoot,#keralaPscRoot *,#keralaScertRoot [lang="ml"]{
-  font-family:'Manjari','Noto Sans Malayalam','Plus Jakarta Sans',sans-serif;
+#keralaPscRoot,#keralaPscRoot *,#keralaScertRoot[lang="ml"],#keralaScertRoot[lang="ml"] *,#keralaScertRoot [lang="ml"]{
+  font-family:'Manjari','Noto Sans Malayalam','Plus Jakarta Sans',sans-serif!important;
   letter-spacing:0!important;
   font-variant-ligatures:normal!important;
 }
+.kh-switch-row{display:flex;flex-wrap:wrap;justify-content:center;gap:.65rem;margin-top:.65rem}
+.kh-switch-row .kh-tabs{margin-top:0}
+.kh-tab-med.is-active{
+  background:linear-gradient(135deg,#0ea5e9,#2563eb)!important;color:#fff!important;
+  box-shadow:0 4px 12px rgba(37,99,235,.32)!important;
+}
+.kh-med-inline{border-color:#0ea5e9!important;color:#0369a1!important}
 .kh-head{text-align:center;margin-bottom:1.15rem}
 .kh-head .lp-h{margin:.45rem 0 .35rem}
 .kh-neg-toggle{
