@@ -1020,9 +1020,9 @@ html[lang="te"] body{font-family:'Noto Sans Telugu','Plus Jakarta Sans',sans-ser
   overflow:hidden!important;
   min-height:360px!important;
 }
-.sbg-arena:not(.sbg-arena-shoot) .sbg-apple{z-index:5;transition:filter .15s ease}
+.sbg-arena:not(.sbg-arena-shoot) .sbg-apple{z-index:7!important;transition:filter .15s ease}
 .sbg-arena:not(.sbg-arena-shoot) .sbg-apple:hover:not(:disabled){filter:brightness(1.08)}
-.sbg-arena:not(.sbg-arena-shoot) .sbg-catcher-3d{z-index:6;will-change:left,transform}
+.sbg-arena:not(.sbg-arena-shoot) .sbg-catcher-3d{z-index:5!important;will-change:left,transform}
 .sbg-arena:not(.sbg-arena-shoot) .sbg-catcher-3d::before{
   content:"";position:absolute;left:50%;bottom:10px;width:96px;height:18px;
   transform:translateX(-50%);border-radius:50%;
@@ -1651,4 +1651,96 @@ body.sbg-fullscreen .sbg-play-cta:active{transform:translateY(5px)!important;box
   .sbg-cast-img.is-main{width:76px;height:76px}
   .sbg-cast-img.is-side{width:56px;height:56px}
   body.sbg-fullscreen .sbg-play-cta{min-width:0!important;width:100%!important}
+}
+
+/* =====================================================================
+   MOBILE POLISH & BUG FIX PACK (20261223-mobfix1)
+   1. Hero Malayalam/regional word overflow (Light & Dark modes)
+   2. Strong Base landing card invisible white-on-white "STRONG BASE"
+   3. Strong Base mobile Top Bar clean 2-row layout (zero overlap)
+   4. Catch the Answer: apples fall IN FRONT of boy (z-index fixed above)
+   5. Catch the Answer mobile: Next button, hint text & arrows never clip
+   ===================================================================== */
+/* 1. Regional/Malayalam hero heading never overflows box */
+.lp-hero,.lp-hero *{box-sizing:border-box;max-width:100%}
+.lp-hero h2{overflow-wrap:anywhere!important;word-break:break-word!important;hyphens:auto}
+html[lang="ml"] .lp-hero h2,
+html[lang="ta"] .lp-hero h2,
+html[lang="te"] .lp-hero h2{
+  font-size:clamp(1.22rem,5.2vw,2.15rem)!important;
+  line-height:1.38!important;
+  padding:0 .15rem!important;
+}
+html[lang="ml"] .lp-hero .lp-sub,
+html[lang="ta"] .lp-hero .lp-sub,
+html[lang="te"] .lp-hero .lp-sub{
+  font-size:clamp(.88rem,3.6vw,1.06rem)!important;
+  line-height:1.45!important;
+  overflow-wrap:anywhere!important;
+}
+
+/* 2. Strong Base promo card: readable navy title in Light Mode + centered mobile alignment */
+#foundationMaths .sb-title{color:#0b1f5b!important;text-shadow:none!important}
+#foundationMaths .sb-title span{color:#d97706!important}
+#foundationMaths .sb-caption{color:#475569!important}
+html[data-theme="dark"] #foundationMaths .sb-title{color:#f8fafc!important}
+html[data-theme="dark"] #foundationMaths .sb-title span{color:#fbbf24!important}
+html[data-theme="dark"] #foundationMaths .sb-caption{color:#cbd5e1!important}
+@media(max-width:640px){
+  #foundationMaths .sb-wrap{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;gap:.7rem!important}
+  #foundationMaths .sb-copy{align-items:center!important;text-align:center!important}
+  #foundationMaths .sb-title{font-size:1.55rem!important;line-height:1.2!important;text-align:center!important}
+  #foundationMaths .sb-cta{justify-content:center!important;flex-wrap:wrap!important}
+}
+
+/* 3. Strong Base mobile Top Bar — clean 2-row layout, ZERO overlap or cut-off */
+@media(max-width:759px){
+  body.sbg-fullscreen #sbgTopBar{
+    display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+    gap:.32rem .38rem!important;padding:.4rem .5rem!important;overflow:visible!important;
+  }
+  body.sbg-fullscreen #sbgTopBar .sbg-top-spacer{display:none!important}
+  body.sbg-fullscreen #sbgTopBar .sbg-top-title{
+    order:3;flex:1 1 0!important;min-width:0!important;font-size:.82rem!important;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  body.sbg-fullscreen #sbgTopBar #sbgBackBtn,
+  body.sbg-fullscreen #sbgTopBar #sbgTopBackBtn{order:1;padding:0 .5rem!important;font-size:.74rem!important;flex-shrink:0!important}
+  body.sbg-fullscreen #sbgTopBar .sbg-top-logo{order:2;width:28px!important;height:28px!important;flex-shrink:0!important}
+  body.sbg-fullscreen #sbgTopBar #sbgTopSoundBtn{order:4;margin-left:0!important;flex-shrink:0!important}
+  body.sbg-fullscreen #sbgTopBar #sbgEndGameBtn{order:5;padding:0 .5rem!important;font-size:.72rem!important;flex-shrink:0!important}
+  body.sbg-fullscreen #sbgTopBar .sbg-top-lang{
+    order:10!important;flex:1 0 100%!important;width:100%!important;
+    display:flex!important;flex-direction:row!important;justify-content:space-between!important;
+    gap:.18rem!important;padding:2px!important;
+  }
+  body.sbg-fullscreen #sbgTopBar .sbg-top-lang button{
+    flex:1 1 0!important;min-width:0!important;padding:0 .2rem!important;
+    font-size:.72rem!important;text-align:center!important;white-space:nowrap!important;
+  }
+
+  /* 5. Mobile gameplay stack — Next button, hint text, arena & arrow buttons ALL clear! */
+  body.sbg-fullscreen .sbg-play{
+    display:block!important;overflow-y:auto!important;overflow-x:hidden!important;
+    padding:.45rem .5rem 1.2rem!important;flex:1 1 auto!important;min-height:0!important;
+    -webkit-overflow-scrolling:touch;
+  }
+  body.sbg-fullscreen .sbg-layout{
+    display:flex!important;flex-direction:column!important;gap:.55rem!important;
+    height:auto!important;min-height:0!important;
+  }
+  body.sbg-fullscreen .sbg-side{
+    flex:0 0 auto!important;height:auto!important;min-height:0!important;
+    overflow:visible!important;display:flex!important;flex-direction:column!important;gap:.25rem!important;
+  }
+  body.sbg-fullscreen .sbg-play .fm-feedback{
+    min-height:0!important;line-height:1.35!important;font-size:.9rem!important;
+    overflow-wrap:anywhere!important;white-space:normal!important;
+  }
+  body.sbg-fullscreen .sbg-play #sbgNextRow{margin:.2rem 0 .1rem!important;position:relative!important;z-index:8!important}
+  body.sbg-fullscreen .sbg-play .fm-next{margin:.15rem auto!important;min-height:44px!important;padding:.4rem 1.4rem!important}
+  body.sbg-fullscreen .sbg-main{flex:0 0 auto!important;height:auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;gap:.4rem!important}
+  body.sbg-fullscreen .sbg-arena:not(.sbg-arena-shoot){min-height:310px!important;height:310px!important;flex:0 0 310px!important}
+  body.sbg-fullscreen .sbg-catch-btns{margin:.15rem 0 .35rem!important;display:flex!important;justify-content:center!important;gap:1.1rem!important}
+  body.sbg-fullscreen .sbg-catch-btns button{min-height:46px!important;width:92px!important}
 }
