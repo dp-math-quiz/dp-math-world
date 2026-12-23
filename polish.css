@@ -2076,3 +2076,124 @@ body.sbg-fullscreen .sbg-battle-cta{
   .bt-board{grid-template-columns:1fr!important;overflow-y:auto!important}
   .bt-arena{min-height:210px!important}
 }
+
+/* =====================================================================
+   LOBBY CONTROLS ALIGNMENT & MALAYALAM/INDIC LIGATURE FIX (sbgalign1)
+   - Fixes My Stars wrapping & vertical stretch (51.6px -> compact 36px)
+   - Keeps mode switch, difficulty switch & My Stars centered on 1 row
+   - Fixes broken letter-spacing (.14em) on .fm-row-label in Indic scripts
+   - Scopes Manjari + zero letter-spacing to [data-sbg-lang="ml"] as well
+   ===================================================================== */
+body.sbg-fullscreen .sbg-studio-hero{
+  gap:.85rem!important;
+  padding:.38rem .9rem!important;
+}
+body.sbg-fullscreen .sbg-cast-img.is-main{width:72px!important;height:72px!important}
+body.sbg-fullscreen .sbg-cast-img.is-side{width:52px!important;height:52px!important}
+body.sbg-fullscreen .sbg-hero-copy{
+  max-width:none!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  gap:.38rem!important;
+}
+body.sbg-fullscreen .sbg-hero-copy .sbg-stats{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  flex-wrap:wrap!important;
+  gap:.42rem!important;
+  margin:0!important;
+}
+body.sbg-fullscreen .sbg-mode-switch,
+body.sbg-fullscreen .sbg-diff-switch{
+  display:inline-flex!important;
+  align-items:center!important;
+  padding:3px!important;
+  gap:2px!important;
+  height:36px!important;
+  box-sizing:border-box!important;
+  flex-shrink:0!important;
+}
+body.sbg-fullscreen .sbg-mode-switch button,
+body.sbg-fullscreen .sbg-diff-switch button{
+  min-height:28px!important;
+  min-width:0!important;
+  height:28px!important;
+  padding:0 .66rem!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  line-height:1!important;
+  font-size:.74rem!important;
+  font-weight:800!important;
+  white-space:nowrap!important;
+}
+body.sbg-fullscreen .sbg-diff-switch button{
+  padding:0 .56rem!important;
+  font-size:.72rem!important;
+}
+body.sbg-fullscreen .sbg-hero-copy .sbg-stat{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  height:36px!important;
+  min-height:36px!important;
+  padding:0 .78rem!important;
+  line-height:1!important;
+  font-size:.75rem!important;
+  font-weight:800!important;
+  white-space:nowrap!important;
+  box-sizing:border-box!important;
+  flex-shrink:0!important;
+}
+/* Ensure Malayalam & Indic scripts NEVER get letter-spacing or uppercase */
+body.sbg-fullscreen .sbg-lobby-stage[lang="ml"] .fm-row-label,
+body.sbg-fullscreen .sbg-lobby-stage[lang="hi"] .fm-row-label,
+body.sbg-fullscreen .sbg-lobby-stage[lang="ta"] .fm-row-label,
+body.sbg-fullscreen .sbg-lobby-stage[lang="te"] .fm-row-label,
+body.sbg-fullscreen #sbgRoot[data-sbg-lang="ml"] .fm-row-label,
+body.sbg-fullscreen #sbgRoot[data-sbg-lang="hi"] .fm-row-label,
+body.sbg-fullscreen #sbgRoot[data-sbg-lang="ta"] .fm-row-label,
+body.sbg-fullscreen #sbgRoot[data-sbg-lang="te"] .fm-row-label,
+html[lang="ml"] .fm-row-label{
+  letter-spacing:0!important;
+  word-spacing:0!important;
+  text-transform:none!important;
+  font-size:.82rem!important;
+  line-height:1.35!important;
+}
+/* Force clean Malayalam conjunct shaping (ന്റ / ന്റെ / തിരഞ്ഞെടുക്കൂ)
+   even when switched inside Strong Base Maths without changing html[lang] */
+#sbgRoot[data-sbg-lang="ml"],
+#sbgRoot[data-sbg-lang="ml"] *,
+.sbg-lobby-stage[lang="ml"],
+.sbg-lobby-stage[lang="ml"] *,
+#sbgTopBar[data-sbg-lang="ml"] *,
+html[lang="ml"] .fm-row-label,
+html[lang="ml"] .sbg-lobby-stage,
+html[lang="ml"] .sbg-lobby-stage *,
+html[lang="ml"] .sbg-stat,
+html[lang="ml"] .sbg-speech-glass,
+html[lang="ml"] .sbg-section-block *{
+  font-family:'Manjari','Noto Sans Malayalam','Anek Malayalam','Plus Jakarta Sans',sans-serif!important;
+  letter-spacing:0!important;
+  word-spacing:0!important;
+  font-variant-ligatures:normal!important;
+  font-feature-settings:"liga" 1,"clig" 1,"kern" 1!important;
+}
+@media(max-width:759px){
+  body.sbg-fullscreen .sbg-hero-copy .sbg-stats{
+    justify-content:center!important;
+  }
+  body.sbg-fullscreen .sbg-mode-switch,
+  body.sbg-fullscreen .sbg-diff-switch{
+    height:auto!important;
+    flex-wrap:wrap!important;
+    justify-content:center!important;
+  }
+  body.sbg-fullscreen .sbg-mode-switch button,
+  body.sbg-fullscreen .sbg-diff-switch button{
+    min-height:30px!important;
+    height:30px!important;
+  }
+}
