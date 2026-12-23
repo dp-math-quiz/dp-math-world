@@ -927,7 +927,7 @@ body.sbg-fullscreen .sbg-stage{min-width:92px!important;width:auto!important;pad
   color:#f5c563!important;
   box-shadow:0 2px 6px rgba(10,25,78,.28);
 }
-html[lang="ml"] body{font-family:'Noto Sans Malayalam','Baloo Chettan 2','Plus Jakarta Sans',sans-serif}
+html[lang="ml"] body{font-family:'Manjari','Noto Sans Malayalam','Anek Malayalam','Plus Jakarta Sans',sans-serif;letter-spacing:0!important}
 html[lang="hi"] body{font-family:'Noto Sans Devanagari','Baloo 2','Plus Jakarta Sans',sans-serif}
 html[lang="ta"] body{font-family:'Noto Sans Tamil','Plus Jakarta Sans',sans-serif}
 html[lang="te"] body{font-family:'Noto Sans Telugu','Plus Jakarta Sans',sans-serif}
@@ -1875,8 +1875,13 @@ html[lang="ml"] .sbg-battle-card,
 html[lang="ml"] .sbg-play-cta,
 html[lang="ml"] .bt-stage,
 html[lang="ml"] .fm-question,
-html[lang="ml"] .fm-feedback{
-  font-family:'Noto Sans Malayalam','Plus Jakarta Sans',system-ui,sans-serif!important;
+html[lang="ml"] .fm-feedback,
+html[lang="ml"] .lp-hero,
+html[lang="ml"] .lp-card,
+html[lang="ml"] #studentQuizCard,
+html[lang="ml"] button{
+  font-family:'Manjari','Noto Sans Malayalam','Anek Malayalam','Plus Jakarta Sans',sans-serif!important;
+  letter-spacing:0!important;
 }
 .sbg-gthumb{
   width:38px;height:38px;object-fit:contain;flex-shrink:0;
