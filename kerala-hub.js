@@ -6,7 +6,7 @@
 
   var state = {
     psc: { subjectId: null, idx: 0, picked: null, correct: 0, wrong: 0, negMode: true, done: false },
-    scert: { grade: 'class9', chapterId: null, idx: 0, picked: null, correct: 0, done: false }
+    scert: { grade: 'class9', medium: 'en', chapterId: null, idx: 0, picked: null, correct: 0, done: false }
   };
 
   function esc(s) {
@@ -147,26 +147,43 @@
     var d = window.KERALA_SCERT_DATA;
     if (!root || !d) return;
     var gKey = state.scert.grade;
+    var med = state.scert.medium;
+    var isMl = med === 'ml';
     var g = d.grades[gKey];
+    var mlMap = window.KERALA_SCERT_ML || {};
+    root.setAttribute('lang', isMl ? 'ml' : 'en');
+    var chNum = function (c) { var m = c.name.match(/^(\d+)\./); return m ? m[1] + '. ' : ''; };
+    var chLabel = function (c) { return isMl ? chNum(c) + c.ml : c.name; };
+    var chSub = function (c) { return isMl ? c.name.replace(/^\d+\.\s*/, '') : c.ml; };
+    var gBadge = isMl
+      ? (gKey === 'class9' ? 'SCERT പുതിയ സിലബസ് · 15 അധ്യായങ്ങൾ · 60 ചോദ്യങ്ങൾ' : 'SCERT പുതിയ സിലബസ് · 13 അധ്യായങ്ങൾ · 65 ചോദ്യങ്ങൾ')
+      : g.badge;
+    var gName = isMl ? (gKey === 'class9' ? 'Class 9' : 'SSLC') : g.label;
 
     if (!state.scert.chapterId) {
       root.innerHTML =
         '<div class="kh-head">' +
-          '<span class="lp-status lp-status-live">' + esc(g.badge) + '</span>' +
-          '<h3 class="lp-h">📘 Kerala State Syllabus (SCERT) — Class 9 &amp; SSLC</h3>' +
-          '<p class="lp-note">' + esc(d.subtitle) + '</p>' +
-          '<div class="kh-tabs" role="tablist">' +
-            '<button type="button" class="kh-tab' + (gKey === 'class9' ? ' is-active' : '') + '" onclick="window.khScertGrade(\'class9\')">Class 9 (15 Ch · 60 Q)</button>' +
-            '<button type="button" class="kh-tab' + (gKey === 'sslc' ? ' is-active' : '') + '" onclick="window.khScertGrade(\'sslc\')">SSLC (13 Ch · 65 Q)</button>' +
+          '<span class="lp-status lp-status-live">' + esc(gBadge) + '</span>' +
+          '<h3 class="lp-h">' + (isMl ? '📘 കേരള സ്റ്റേറ്റ് സിലബസ് (SCERT) — Class 9 &amp; SSLC' : '📘 Kerala State Syllabus (SCERT) — Class 9 &amp; SSLC') + '</h3>' +
+          '<p class="lp-note">' + (isMl ? 'SCERT കേരള പാഠപുസ്തകത്തിലെ മലയാളം മീഡിയം പദങ്ങൾ ഉപയോഗിച്ചുള്ള അധ്യായം തിരിച്ചുള്ള പരിശീലനം.' : esc(d.subtitle)) + '</p>' +
+          '<div class="kh-switch-row">' +
+            '<div class="kh-tabs kh-med-tabs" role="tablist" aria-label="Medium">' +
+              '<button type="button" class="kh-tab kh-tab-med' + (!isMl ? ' is-active' : '') + '" onclick="window.khScertMedium(\'en\')">English Medium</button>' +
+              '<button type="button" class="kh-tab kh-tab-med' + (isMl ? ' is-active' : '') + '" lang="ml" onclick="window.khScertMedium(\'ml\')">മലയാളം മീഡിയം</button>' +
+            '</div>' +
+            '<div class="kh-tabs" role="tablist" aria-label="Class">' +
+              '<button type="button" class="kh-tab' + (gKey === 'class9' ? ' is-active' : '') + '" onclick="window.khScertGrade(\'class9\')">' + (isMl ? 'Class 9 (15 അധ്യായം · 60 Q)' : 'Class 9 (15 Ch · 60 Q)') + '</button>' +
+              '<button type="button" class="kh-tab' + (gKey === 'sslc' ? ' is-active' : '') + '" onclick="window.khScertGrade(\'sslc\')">' + (isMl ? 'SSLC (13 അധ്യായം · 65 Q)' : 'SSLC (13 Ch · 65 Q)') + '</button>' +
+            '</div>' +
           '</div>' +
         '</div>' +
         '<div class="kh-grid">' +
           g.chapters.map(function (c) {
             return '<button type="button" class="kh-card" onclick="window.khScertStart(\'' + c.id + '\')">' +
-              '<span class="kh-card-top"><span class="kh-ico">📐</span><span class="kh-badge">' + esc(g.label) + '</span></span>' +
-              '<strong>' + esc(c.name) + '</strong>' +
-              '<span class="kh-desc" lang="ml">' + esc(c.ml) + '</span>' +
-              '<span class="kh-meta">' + c.qs.length + ' verified Qs · Start →</span>' +
+              '<span class="kh-card-top"><span class="kh-ico">📐</span><span class="kh-badge">' + esc(gName) + ' · ' + (isMl ? 'മലയാളം' : 'EN') + '</span></span>' +
+              '<strong>' + esc(chLabel(c)) + '</strong>' +
+              '<span class="kh-desc" lang="' + (isMl ? 'en' : 'ml') + '">' + esc(chSub(c)) + '</span>' +
+              '<span class="kh-meta">' + (isMl ? c.qs.length + ' ചോദ്യങ്ങൾ · തുടങ്ങൂ →' : c.qs.length + ' verified Qs · Start →') + '</span>' +
             '</button>';
           }).join('') +
         '</div>';
@@ -181,35 +198,40 @@
       root.innerHTML =
         '<div class="kh-done">' +
           '<div class="kh-trophy">' + (pct >= 80 ? '🏆' : pct >= 50 ? '🎯' : '💪') + '</div>' +
-          '<h3>' + esc(g.label) + ' · ' + esc(ch.name) + '</h3>' +
+          '<h3>' + esc(gName) + ' · ' + esc(chLabel(ch)) + '</h3>' +
           '<div class="kh-score-grid">' +
-            '<div class="is-main"><b>' + state.scert.correct + ' / ' + ch.qs.length + '</b><span>Score (' + pct + '%)</span></div>' +
+            '<div class="is-main"><b>' + state.scert.correct + ' / ' + ch.qs.length + '</b><span>' + (isMl ? 'സ്കോർ (' + pct + '%)' : 'Score (' + pct + '%)') + '</span></div>' +
           '</div>' +
           '<div class="kh-done-btns">' +
-            '<button type="button" class="lp-btn lp-btn-primary" onclick="window.khScertStart(\'' + ch.id + '\')">🔄 Retry Chapter</button>' +
-            '<button type="button" class="lp-btn lp-btn-navy" onclick="window.khScertBack()">📚 All ' + esc(g.label) + ' Chapters</button>' +
+            '<button type="button" class="lp-btn lp-btn-primary" onclick="window.khScertStart(\'' + ch.id + '\')">' + (isMl ? '🔄 വീണ്ടും ശ്രമിക്കൂ' : '🔄 Retry Chapter') + '</button>' +
+            '<button type="button" class="lp-btn lp-btn-navy" onclick="window.khScertBack()">' + (isMl ? '📚 എല്ലാ അധ്യായങ്ങളും' : '📚 All ' + esc(g.label) + ' Chapters') + '</button>' +
           '</div>' +
         '</div>';
       return;
     }
 
-    var q = ch.qs[state.scert.idx];
+    var baseQ = ch.qs[state.scert.idx];
+    var mlQ = (isMl && mlMap[ch.id] && mlMap[ch.id][state.scert.idx]) ? mlMap[ch.id][state.scert.idx] : null;
+    var qText = mlQ ? mlQ.q : baseQ.q;
+    var qOpts = mlQ ? mlQ.o : baseQ.o;
+    var qExp = mlQ ? mlQ.e : baseQ.e;
     var pctBar = Math.round(((state.scert.idx + (state.scert.picked !== null ? 1 : 0)) / ch.qs.length) * 100);
     var opts = ['A', 'B', 'C', 'D'];
     root.innerHTML =
       '<div class="kh-quiz">' +
         '<div class="kh-qtop">' +
-          '<button type="button" class="kh-mini-back" onclick="window.khScertBack()">← ' + esc(g.label) + '</button>' +
-          '<span class="kh-qtitle">' + esc(ch.name) + ' · Q ' + (state.scert.idx + 1) + ' / ' + ch.qs.length + '</span>' +
+          '<button type="button" class="kh-mini-back" onclick="window.khScertBack()">← ' + esc(gName) + '</button>' +
+          '<span class="kh-qtitle">' + esc(chLabel(ch)) + ' · ' + (isMl ? 'ചോദ്യം ' : 'Q ') + (state.scert.idx + 1) + ' / ' + ch.qs.length + '</span>' +
+          '<button type="button" class="kh-mini-back kh-med-inline" onclick="window.khScertMedium(\'' + (isMl ? 'en' : 'ml') + '\')">' + (isMl ? '🌐 English' : '🌐 മലയാളം') + '</button>' +
           '<span class="kh-qscore">✅ ' + state.scert.correct + '</span>' +
         '</div>' +
         '<div class="kh-prog"><i style="width:' + pctBar + '%"></i></div>' +
-        '<div class="kh-qtext">' + esc(q.q) + '</div>' +
+        '<div class="kh-qtext">' + esc(qText) + '</div>' +
         '<div class="kh-opts">' +
-          q.o.map(function (opt, i) {
+          qOpts.map(function (opt, i) {
             var cls = 'kh-opt';
             if (state.scert.picked !== null) {
-              if (i === q.a) cls += ' is-right';
+              if (i === baseQ.a) cls += ' is-right';
               else if (i === state.scert.picked) cls += ' is-wrong';
             }
             return '<button type="button" class="' + cls + '" ' + (state.scert.picked !== null ? 'disabled' : '') + ' onclick="window.khScertPick(' + i + ')">' +
@@ -217,17 +239,22 @@
           }).join('') +
         '</div>' +
         (state.scert.picked !== null
-          ? '<div class="kh-exp ' + (state.scert.picked === q.a ? 'is-right' : 'is-wrong') + '">' +
-              '<strong>' + (state.scert.picked === q.a ? '✅ Correct!' : '❌ Correct Answer: ' + opts[q.a]) + '</strong>' +
-              '<p>' + esc(q.e) + '</p>' +
+          ? '<div class="kh-exp ' + (state.scert.picked === baseQ.a ? 'is-right' : 'is-wrong') + '">' +
+              '<strong>' + (state.scert.picked === baseQ.a
+                ? (isMl ? '✅ ശരിയായ ഉത്തരം!' : '✅ Correct!')
+                : (isMl ? '❌ ശരിയായ ഉത്തരം: ' + opts[baseQ.a] : '❌ Correct Answer: ' + opts[baseQ.a])) + '</strong>' +
+              '<p>' + esc(qExp) + '</p>' +
               '<button type="button" class="lp-btn lp-btn-primary" onclick="window.khScertNext()">' +
-                (state.scert.idx + 1 >= ch.qs.length ? '📊 See Score' : 'Next Question →') +
+                (state.scert.idx + 1 >= ch.qs.length
+                  ? (isMl ? '📊 സ്കോർ കാണൂ' : '📊 See Score')
+                  : (isMl ? 'അടുത്ത ചോദ്യം →' : 'Next Question →')) +
               '</button>' +
             '</div>'
           : '') +
       '</div>';
   }
 
+  window.khScertMedium = function (m) { state.scert.medium = (m === 'ml' ? 'ml' : 'en'); renderScert(); };
   window.khScertGrade = function (gKey) { state.scert.grade = gKey; state.scert.chapterId = null; renderScert(); };
   window.khScertStart = function (id) {
     state.scert.chapterId = id; state.scert.idx = 0; state.scert.picked = null; state.scert.correct = 0; state.scert.done = false;
