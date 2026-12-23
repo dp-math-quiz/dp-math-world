@@ -5,9 +5,37 @@
   'use strict';
 
   var state = {
-    psc: { subjectId: null, idx: 0, picked: null, correct: 0, wrong: 0, negMode: true, done: false, customQs: null },
+    psc: { subjectId: null, idx: 0, picked: null, correct: 0, wrong: 0, negMode: true, done: false, customQs: null, timeLeft: 45, timer: null, timeOut: false },
     scert: { grade: 'class9', medium: 'en', chapterId: null, idx: 0, picked: null, correct: 0, done: false, customQs: null }
   };
+  var PSC_TIME_PER_Q = 45;
+
+  function stopPscTimer() {
+    if (state.psc.timer) { clearInterval(state.psc.timer); state.psc.timer = null; }
+  }
+  function startPscTimer() {
+    stopPscTimer();
+    state.psc.timeLeft = PSC_TIME_PER_Q;
+    state.psc.timeOut = false;
+    state.psc.timer = setInterval(function () {
+      var root = document.getElementById('keralaPscRoot');
+      if (!root || !state.psc.subjectId || state.psc.done || state.psc.picked !== null) { stopPscTimer(); return; }
+      var view = document.getElementById('keralaPscView');
+      if (view && view.style.display === 'none') { stopPscTimer(); return; }
+      state.psc.timeLeft -= 1;
+      var el = document.getElementById('khPscTimer');
+      if (el) {
+        el.textContent = '⏱ ' + Math.max(0, state.psc.timeLeft) + 's';
+        el.className = 'kh-timer' + (state.psc.timeLeft <= 8 ? ' is-danger' : state.psc.timeLeft <= 15 ? ' is-warn' : '');
+      }
+      if (state.psc.timeLeft <= 0) {
+        stopPscTimer();
+        state.psc.picked = -1; // unattempted timeout (no -0.33 penalty!)
+        state.psc.timeOut = true;
+        renderPsc();
+      }
+    }, 1000);
+  }
 
   function esc(s) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -28,9 +56,10 @@
     root.setAttribute('lang', 'ml');
 
     if (!state.psc.subjectId) {
+      stopPscTimer();
       root.innerHTML =
         '<div class="kh-head">' +
-          '<span class="lp-status lp-status-live">LIVE · മലയാളം മാത്രം</span>' +
+          '<span class="lp-status lp-status-live">LIVE · ⏱ 45s/ചോദ്യം · മലയാളം മാത്രം</span>' +
           '<h3 class="lp-h">🏛️ കേരള പിഎസ്‌സി — LD Clerk (LDC)</h3>' +
           '<p class="lp-note">' + esc(d.subtitle) + '</p>' +
           '<label class="kh-neg-toggle">' +
@@ -60,6 +89,7 @@
     if (!sub || !sub.qs.length) { state.psc.subjectId = null; renderPsc(); return; }
 
     if (state.psc.done) {
+      stopPscTimer();
       var raw = state.psc.correct - (state.psc.negMode ? state.psc.wrong * (1 / 3) : 0);
       var finalScore = Math.max(0, raw).toFixed(2);
       var pct = Math.round((state.psc.correct / sub.qs.length) * 100);
@@ -88,6 +118,7 @@
         '<div class="kh-qtop">' +
           '<button type="button" class="kh-mini-back" onclick="window.khPscBack()">← വിഷയങ്ങൾ</button>' +
           '<span class="kh-qtitle">' + sub.icon + ' ' + esc(sub.name) + ' · ' + (state.psc.idx + 1) + ' / ' + sub.qs.length + '</span>' +
+          '<span class="kh-timer' + (state.psc.timeLeft <= 8 ? ' is-danger' : state.psc.timeLeft <= 15 ? ' is-warn' : '') + '" id="khPscTimer">⏱ ' + Math.max(0, state.psc.timeLeft) + 's</span>' +
           '<span class="kh-qscore">✅ ' + state.psc.correct + ' · ❌ ' + state.psc.wrong + '</span>' +
         '</div>' +
         '<div class="kh-prog"><i style="width:' + pctBar + '%"></i></div>' +
@@ -105,7 +136,7 @@
         '</div>' +
         (state.psc.picked !== null
           ? '<div class="kh-exp ' + (state.psc.picked === q.a ? 'is-right' : 'is-wrong') + '">' +
-              '<strong>' + (state.psc.picked === q.a ? '✅ ശരിയായ ഉത്തരം!' : '❌ തെറ്റിപ്പോയി! ശരിയായ ഉത്തരം: ' + opts[q.a]) + '</strong>' +
+              '<strong>' + (state.psc.timeOut ? '⏰ സമയം കഴിഞ്ഞു! ശരിയായ ഉത്തരം: ' + opts[q.a] : state.psc.picked === q.a ? '✅ ശരിയായ ഉത്തരം!' : '❌ തെറ്റിപ്പോയി! ശരിയായ ഉത്തരം: ' + opts[q.a]) + '</strong>' +
               '<p>' + esc(q.e) + '</p>' +
               '<button type="button" class="lp-btn lp-btn-primary" onclick="window.khPscNext()">' +
                 (state.psc.idx + 1 >= sub.qs.length ? '📊 ഫലം കാണൂ' : 'അടുത്ത ചോദ്യം →') +
@@ -113,37 +144,47 @@
             '</div>'
           : '') +
       '</div>';
+    if (state.psc.picked === null && !state.psc.done) {
+      if (!state.psc.timer) startPscTimer();
+    } else {
+      stopPscTimer();
+    }
   }
 
   window.khPscToggleNeg = function (val) { state.psc.negMode = !!val; };
   window.khPscStart = function (id) {
     if (id === '__gen__') { window.khPscStartGen(); return; }
-    state.psc.subjectId = id; state.psc.customQs = null; state.psc.idx = 0; state.psc.picked = null; state.psc.correct = 0; state.psc.wrong = 0; state.psc.done = false;
+    stopPscTimer();
+    state.psc.subjectId = id; state.psc.customQs = null; state.psc.idx = 0; state.psc.picked = null; state.psc.correct = 0; state.psc.wrong = 0; state.psc.done = false; state.psc.timeLeft = PSC_TIME_PER_Q; state.psc.timeOut = false;
     renderPsc();
   };
   window.khPscStartGen = function () {
     if (!window.KERALA_GEN) return;
+    stopPscTimer();
     state.psc.subjectId = '__gen__'; state.psc.customQs = window.KERALA_GEN.pscMathBatch(10);
-    state.psc.idx = 0; state.psc.picked = null; state.psc.correct = 0; state.psc.wrong = 0; state.psc.done = false;
+    state.psc.idx = 0; state.psc.picked = null; state.psc.correct = 0; state.psc.wrong = 0; state.psc.done = false; state.psc.timeLeft = PSC_TIME_PER_Q; state.psc.timeOut = false;
     renderPsc();
   };
   window.khPscPick = function (i) {
     if (state.psc.picked !== null) return;
     var sub = state.psc.subjectId === '__gen__' ? { qs: state.psc.customQs || [] } : getPscSubject(state.psc.subjectId);
     if (!sub || !sub.qs[state.psc.idx]) return;
+    stopPscTimer();
     state.psc.picked = i;
+    state.psc.timeOut = false;
     if (i === sub.qs[state.psc.idx].a) state.psc.correct++;
     else state.psc.wrong++;
     renderPsc();
   };
   window.khPscNext = function () {
+    stopPscTimer();
     var sub = state.psc.subjectId === '__gen__' ? { qs: state.psc.customQs || [] } : getPscSubject(state.psc.subjectId);
     if (!sub) return;
     if (state.psc.idx + 1 >= sub.qs.length) state.psc.done = true;
-    else { state.psc.idx++; state.psc.picked = null; }
+    else { state.psc.idx++; state.psc.picked = null; state.psc.timeLeft = PSC_TIME_PER_Q; state.psc.timeOut = false; }
     renderPsc();
   };
-  window.khPscBack = function () { state.psc.subjectId = null; renderPsc(); };
+  window.khPscBack = function () { stopPscTimer(); state.psc.subjectId = null; renderPsc(); };
 
   /* ---------------- KERALA SCERT (Class 9 & SSLC) ---------------- */
   function getScertChapter(grade, id) {
@@ -270,6 +311,11 @@
             '</div>'
           : '') +
       '</div>';
+    if (state.psc.picked === null && !state.psc.done) {
+      if (!state.psc.timer) startPscTimer();
+    } else {
+      stopPscTimer();
+    }
   }
 
   window.khScertMedium = function (m) {
