@@ -100,6 +100,24 @@
         [440, 554, 659, 880].forEach(function (f, i) {
           tone(ctx, f * pitch, t + 0.08 + i * 0.08, 0.3, 'triangle', 0.12);
         });
+      } else if (kind === 'balloon-pop') {
+        noiseBurst(ctx, t, 0.08, 1800, 1.2, 0.25);
+        tone(ctx, 420 * pitch, t, 0.07, 'sine', 0.16, 120);
+        if (streak > 0) {
+          [587, 784, 988].forEach(function (f, i) {
+            tone(ctx, f * pitch, t + 0.06 + i * 0.06, 0.2, 'triangle', 0.13);
+          });
+        }
+      } else if (kind === 'coin-clink') {
+        tone(ctx, 1318 * pitch, t, 0.18, 'sine', 0.15);
+        tone(ctx, 1760 * pitch, t + 0.06, 0.28, 'sine', 0.14);
+        tone(ctx, 2093 * pitch, t + 0.13, 0.34, 'triangle', 0.12);
+      } else if (kind === 'laser-hit') {
+        tone(ctx, 1080, t, 0.14, 'sawtooth', 0.09, 240);
+        if (streak > 0) {
+          tone(ctx, 784 * pitch, t + 0.08, 0.2, 'triangle', 0.15);
+          tone(ctx, 1046 * pitch, t + 0.15, 0.26, 'triangle', 0.15);
+        }
       } else if (kind === 'combo') {
         [587, 740, 880, 1175].forEach(function (f, i) {
           tone(ctx, f, t + i * 0.07, 0.24, 'triangle', 0.15);
@@ -147,13 +165,26 @@
           col: ['#ffffff', '#fef08a', '#bae6fd', '#fde68a'][i % 4]
         });
       }
-    } else if (mode === 'catch' || mode === 'frog') {
+    } else if (mode === 'catch' || mode === 'frog' || mode === 'balloon') {
       for (var k = 0; k < 5; k++) {
         clouds.push({
           x: (k / 5) + Math.random() * 0.12,
-          y: mode === 'frog' ? (0.08 + (k % 3) * 0.075) : (0.07 + (k % 3) * 0.08),
+          y: mode === 'balloon' ? (0.09 + (k % 3) * 0.12) : (mode === 'frog' ? (0.08 + (k % 3) * 0.075) : (0.07 + (k % 3) * 0.08)),
           s: 0.75 + (k % 3) * 0.25,
           spd: 0.008 + (k % 2) * 0.006
+        });
+      }
+    } else if (mode === 'treasure' || mode === 'shoot') {
+      for (var j = 0; j < 44; j++) {
+        ambientStars.push({
+          x: Math.random(),
+          y: Math.random(),
+          r: 0.9 + Math.random() * 2.2,
+          spd: 0.01 + Math.random() * 0.025,
+          ph: Math.random() * Math.PI * 2,
+          col: mode === 'treasure'
+            ? ['#fde047', '#facc15', '#fef9c3', '#fb923c'][j % 4]
+            : ['#38bdf8', '#22d3ee', '#a78bfa', '#f472b6'][j % 4]
         });
       }
     }
@@ -386,7 +417,7 @@
         }
       }
       if (!reducedMotion()) emitRocketPlume(currentArena, rocketBlasting);
-    } else if (currentMode === 'catch' || currentMode === 'frog') {
+    } else if (currentMode === 'catch' || currentMode === 'frog' || currentMode === 'balloon') {
       for (var c = 0; c < clouds.length; c++) {
         var cl = clouds[c];
         cl.x += cl.spd * dt;
@@ -407,6 +438,20 @@
           ctx.lineTo(px + 42 + (lw % 2) * 24, py);
           ctx.stroke();
         }
+        ctx.restore();
+      }
+    } else if (currentMode === 'treasure' || currentMode === 'shoot') {
+      for (var m = 0; m < ambientStars.length; m++) {
+        var mo = ambientStars[m];
+        mo.y -= mo.spd * dt;
+        if (mo.y < -0.02) { mo.y = 1.02; mo.x = Math.random(); }
+        var alM = 0.25 + 0.75 * Math.abs(Math.sin(ts * 0.003 + mo.ph));
+        ctx.save();
+        ctx.globalAlpha = alM;
+        ctx.fillStyle = mo.col;
+        ctx.beginPath();
+        ctx.arc(mo.x * w, mo.y * h, mo.r, 0, Math.PI * 2);
+        ctx.fill();
         ctx.restore();
       }
     }
@@ -513,8 +558,84 @@
         popup(arena, Math.min(82, Math.max(18, (cx / info.w) * 100)), 28,
           streak >= 2 ? ('COMBO ×' + streak + '! 🍎') : 'NICE CATCH! ⭐', 'gold');
         if (streak >= 2) playSound('combo', streak);
+      } else if (mode === 'balloon') {
+        var bBtn = arena.querySelector('.sbg-right');
+        var brc = bBtn ? bBtn.getBoundingClientRect() : null;
+        var ba = arena.getBoundingClientRect();
+        var blx = brc ? (brc.left - ba.left + brc.width * 0.5) : info.w * 0.5;
+        var bly = brc ? (brc.top - ba.top + brc.height * 0.45) : info.h * 0.45;
+        spawnStars(blx, bly, 26);
+        ripples.push({ x: blx, y: bly, r: 10, maxR: 96, life: 0, maxLife: 0.55, col: '#fde047' });
+        popup(arena, Math.min(80, Math.max(20, (blx / info.w) * 100)), Math.max(18, (bly / info.h) * 100 - 12),
+          streak >= 2 ? ('POP ×' + streak + '! 🎈') : 'POP! ⭐', 'sky');
+        if (streak >= 2) playSound('combo', streak);
+      } else if (mode === 'treasure') {
+        var cBtn = arena.querySelector('.sbg-right');
+        var crc = cBtn ? cBtn.getBoundingClientRect() : null;
+        var ca = arena.getBoundingClientRect();
+        var tx = crc ? (crc.left - ca.left + crc.width * 0.5) : info.w * 0.5;
+        var ty = crc ? (crc.top - ca.top + crc.height * 0.5) : info.h * 0.45;
+        spawnCoinFountain(tx, ty);
+        popup(arena, Math.min(80, Math.max(20, (tx / info.w) * 100)), Math.max(18, (ty / info.h) * 100 - 14),
+          streak >= 2 ? ('JACKPOT ×' + streak + '! 🪙') : 'GOLD! 🪙', 'gold');
+        if (streak >= 2) playSound('combo', streak);
+      } else if (mode === 'shoot') {
+        var tBtn = arena.querySelector('.sbg-right');
+        var trc = tBtn ? tBtn.getBoundingClientRect() : null;
+        var ta = arena.getBoundingClientRect();
+        var shx = trc ? (trc.left - ta.left + trc.width * 0.5) : info.w * 0.5;
+        var shy = trc ? (trc.top - ta.top + trc.height * 0.5) : info.h * 0.45;
+        spawnStars(shx, shy, 28);
+        ripples.push({ x: shx, y: shy, r: 8, maxR: 105, life: 0, maxLife: 0.52, col: '#38bdf8' });
+        shake(arena, false);
+        popup(arena, Math.min(80, Math.max(20, (shx / info.w) * 100)), Math.max(18, (shy / info.h) * 100 - 14),
+          streak >= 2 ? ('BULLSEYE ×' + streak + '! 🎯') : 'BULLSEYE! 🎯', 'mint');
+        if (streak >= 2) playSound('combo', streak);
       }
     }
+  }
+
+  function spawnCoinFountain(x, y) {
+    if (reducedMotion()) return;
+    ripples.push({ x: x, y: y, r: 10, maxR: 92, life: 0, maxLife: 0.6, col: '#fde047' });
+    var cols = ['#fde047', '#facc15', '#f59e0b', '#ffffff', '#fef08a'];
+    for (var i = 0; i < 28; i++) {
+      var ang = -Math.PI * 0.1 - Math.random() * Math.PI * 0.8;
+      var spd = 120 + Math.random() * 230;
+      particles.push({
+        kind: i % 3 === 0 ? 'star' : 'dot',
+        x: x, y: y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 60,
+        g: 430,
+        r: i % 3 === 0 ? (6 + Math.random() * 5) : (5 + Math.random() * 4),
+        rot: Math.random() * 6,
+        vrot: (Math.random() - 0.5) * 10,
+        life: 0,
+        maxLife: 0.72 + Math.random() * 0.42,
+        col: cols[i % cols.length]
+      });
+    }
+  }
+
+  function fireLaser(arena, xPct, yPct, isRight, streak) {
+    if (!arena) return;
+    playSound('laser-hit', isRight ? (streak || 1) : 0);
+    if (reducedMotion()) return;
+    var beam = document.createElement('div');
+    beam.className = 'sbg-hd-laser' + (isRight ? ' is-right' : ' is-wrong');
+    var ar = arena.getBoundingClientRect();
+    var sx = ar.width * 0.5, sy = ar.height - 6;
+    var tx = (xPct / 100) * ar.width, ty = (yPct / 100) * ar.height;
+    var dx = tx - sx, dy = ty - sy;
+    var len = Math.sqrt(dx * dx + dy * dy);
+    var deg = Math.atan2(dy, dx) * (180 / Math.PI);
+    beam.style.width = len + 'px';
+    beam.style.left = sx + 'px';
+    beam.style.top = sy + 'px';
+    beam.style.transform = 'rotate(' + deg + 'deg)';
+    arena.appendChild(beam);
+    setTimeout(function () { if (beam.parentNode) beam.parentNode.removeChild(beam); }, 280);
   }
 
   function triggerJump(arena, xPct, fromXPct) {
@@ -545,6 +666,8 @@
     playSound: playSound,
     triggerJump: triggerJump,
     triggerCatch: triggerCatch,
+    spawnCoinFountain: spawnCoinFountain,
+    fireLaser: fireLaser,
     popup: popup,
     shake: shake,
     spawnStars: spawnStars,
