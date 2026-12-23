@@ -20,9 +20,9 @@
   /* Register future full-class translated files here as they are verified:
      e.g. 'ml:6': 'lang/ml-class6.js', 'ta:6': 'lang/ta-class6.js', 'te:6': 'lang/te-class6.js' */
   global.DP_LANG_PACKS = global.DP_LANG_PACKS || {};
-  global.DP_LANG_PACKS['ml:6'] = 'lang/c6-ch1.js?v=20261223-c6ch1';
-  global.DP_LANG_PACKS['ta:6'] = 'lang/c6-ch1.js?v=20261223-c6ch1';
-  global.DP_LANG_PACKS['te:6'] = 'lang/c6-ch1.js?v=20261223-c6ch1';
+  global.DP_LANG_PACKS['ml:6'] = ['lang/c6-ch1.js?v=20261223-c6ch3', 'lang/c6-ch3.js?v=20261223-c6ch3'];
+  global.DP_LANG_PACKS['ta:6'] = ['lang/c6-ch1.js?v=20261223-c6ch3', 'lang/c6-ch3.js?v=20261223-c6ch3'];
+  global.DP_LANG_PACKS['te:6'] = ['lang/c6-ch1.js?v=20261223-c6ch3', 'lang/c6-ch3.js?v=20261223-c6ch3'];
   var packCache = {};
 
   var LANG_LABELS = {
@@ -62,20 +62,25 @@
     return !!(list && list.indexOf(g) !== -1);
   }
 
-  function loadPackIfAvailable(lang, grade) {
-    var key = lang + ':' + grade;
-    var url = global.DP_LANG_PACKS[key];
-    if (!url) return Promise.resolve(false);
-    if (packCache[key]) return packCache[key];
-    packCache[key] = new Promise(function (resolve) {
+  function loadOnePack(url) {
+    if (packCache[url]) return packCache[url];
+    packCache[url] = new Promise(function (resolve) {
       var s = document.createElement('script');
       s.src = url;
       s.async = true;
       s.onload = function () { resolve(true); };
-      s.onerror = function () { delete packCache[key]; resolve(false); };
+      s.onerror = function () { delete packCache[url]; resolve(false); };
       document.head.appendChild(s);
     });
-    return packCache[key];
+    return packCache[url];
+  }
+
+  function loadPackIfAvailable(lang, grade) {
+    var key = lang + ':' + grade;
+    var entry = global.DP_LANG_PACKS[key];
+    if (!entry) return Promise.resolve(false);
+    var urls = Array.isArray(entry) ? entry : [entry];
+    return Promise.all(urls.map(loadOnePack)).then(function () { return true; });
   }
 
   /* Verified exact pattern translators for Class 6 Ch.1 (Patterns in Mathematics) */
