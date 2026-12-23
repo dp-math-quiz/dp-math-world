@@ -31,7 +31,7 @@
       cdGo: 'GO! 🏁'
     },
     ml: {
-      mode1: '1-പ്ലെയർ HD ഗെയിമുകൾ', mode2: '2-പ്ലെയർ ബാറ്റിൽ',
+      mode1: '1-Player HD Games', mode2: '2-Player Battle',
       diffLabel: 'ലെവൽ', easy: 'ഈസി', moderate: 'മോഡറേറ്റ്', hard: 'ഹാർഡ്',
       p1: 'കളിക്കാരൻ 1', p2: 'കളിക്കാരൻ 2', score: 'സ്കോർ', go: 'GO', clear: 'C',
       wins: 'വിജയിച്ചു!', rematch: 'വീണ്ടും കളിക്കൂ', lobby: 'ലോബിയിലേക്ക്',
