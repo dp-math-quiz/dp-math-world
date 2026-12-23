@@ -57,7 +57,7 @@ window.KERALA_SCERT_DATA = {
           ]
         },
         {
-          id: 'c9-ch6', name: '6. Similar Triangles', ml: 'തുല്യരൂപത്രികോണങ്ങൾ',
+          id: 'c9-ch6', name: '6. Similar Triangles', ml: 'സദൃശത്രികോണങ്ങൾ',
           qs: [
             { q: 'Two triangles are similar if their corresponding angles are:', o: ['Different', 'Equal', 'Right angles', 'Obtuse'], a: 1, e: 'AAA / AA similarity: equal angles guarantee similar triangles.' },
             { q: 'If two similar triangles have sides in the ratio 2 : 3, their perimeters are in the ratio:', o: ['2 : 3', '4 : 9', '8 : 27', '3 : 2'], a: 0, e: 'Perimeter ratio equals the scale factor (2 : 3).' },
