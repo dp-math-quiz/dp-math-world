@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DP MATH WORLD — Bulk Question Importer (CSV / Excel → JS)</title>
+  <style>
+    @font-face{font-family:'Manjari';font-weight:400;src:url('fonts/manjari-400-ml.woff2') format('woff2');unicode-range:U+0D00-0D7F,U+20B9,U+200C-200D}
+    @font-face{font-family:'Manjari';font-weight:700;src:url('fonts/manjari-700-ml.woff2') format('woff2');unicode-range:U+0D00-0D7F,U+20B9,U+200C-200D}
+    body{font-family:'Manjari','Plus Jakarta Sans',system-ui,sans-serif;background:#0f172a;color:#f8fafc;margin:0;padding:1.5rem}
+    .wrap{max-width:960px;margin:0 auto;background:#1e293b;border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:1.5rem}
+    h1{margin:0 0 .35rem;color:#fbbf24;font-size:1.5rem}
+    p{color:#cbd5e1;line-height:1.5;margin:.25rem 0 1rem}
+    textarea{width:100%;min-height:220px;border-radius:12px;border:1.5px solid #475569;background:#0f172a;color:#f8fafc;padding:.85rem;font-family:Consolas,monospace;font-size:.88rem;box-sizing:border-box}
+    .row{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;margin:1rem 0}
+    button,select,input[type=file]{padding:.55rem 1.05rem;border-radius:10px;border:1px solid #475569;font-weight:700;cursor:pointer;font-family:inherit}
+    select{background:#0f172a;color:#fff}
+    .btn-go{background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;border:none}
+    .btn-dl{background:#16a34a;color:#fff;border:none}
+    .stat{padding:.6rem .95rem;border-radius:10px;background:#0f172a;color:#86efac;font-weight:700}
+    .err{background:#7f1d1d;color:#fecaca;padding:.65rem .9rem;border-radius:10px;margin-top:.5rem;font-size:.88rem}
+    table{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.84rem}
+    th,td{border:1px solid #334155;padding:.45rem .55rem;text-align:left}
+    th{background:#0f172a;color:#fbbf24}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>📥 DP MATH WORLD — Bulk Question Importer</h1>
+    <p>Excel / Google Sheets-ൽ നിന്നുള്ള നൂറുകണക്കിന് (അല്ലെങ്കിൽ ആയിരക്കണക്കിന്!) ചോദ്യങ്ങൾ <strong>CSV / Tab-separated</strong> ആയി ഇവിടെ പേസ്റ്റ് ചെയ്യൂ — ഒറ്റ ക്ലിക്കിൽ സൈറ്റിൽ ചേർക്കാവുന്ന <code>.js</code> ബാങ്ക് ഫയലായി ഡൗൺലോഡ് ചെയ്യാം!</p>
+    <p><strong>Columns:</strong> <code>subjectId, question, optionA, optionB, optionC, optionD, answer(A/B/C/D), explanation</code><br>
+    <small>PSC subjectIds: <code>history, geography, economics, constitution, kerala-admin, computer, physics, chemistry, biology, maths, english, malayalam</code></small></p>
+    <div class="row">
+      <input type="file" id="csvFile" accept=".csv,.tsv,.txt" />
+      <select id="bankType">
+        <option value="kpsc">Kerala PSC LD Clerk Bank (.js)</option>
+        <option value="scert9">Kerala SCERT Class 9 (.js)</option>
+        <option value="sslc">Kerala SSLC (.js)</option>
+      </select>
+      <button type="button" class="btn-go" onclick="parseInput()">✅ Validate &amp; Preview</button>
+      <button type="button" class="btn-dl" id="dlBtn" disabled onclick="downloadJs()">⬇ Download JS Bank</button>
+    </div>
+    <textarea id="rawInput" placeholder="history,കുളച്ചൽ യുദ്ധം നടന്ന വർഷം ഏത്?,1729,1741,1753,1789,B,1741-ൽ മാർത്താണ്ഡവർമ്മ ഡച്ചുകാരെ തോല്പിച്ചു."></textarea>
+    <div id="status"></div>
+    <div id="preview"></div>
+  </div>
+  <script>
+    var parsedRows = [];
+    document.getElementById('csvFile').addEventListener('change', function (e) {
+      var f = e.target.files[0]; if (!f) return;
+      var r = new FileReader();
+      r.onload = function () { document.getElementById('rawInput').value = r.result; parseInput(); };
+      r.readAsText(f, 'UTF-8');
+    });
+    function splitLine(line) {
+      if (line.indexOf('\t') !== -1) return line.split('\t').map(function (c) { return c.trim(); });
+      var out = [], cur = '', inQ = false;
+      for (var i = 0; i < line.length; i++) {
+        var ch = line[i];
+        if (ch === '"') { if (inQ && line[i+1] === '"') { cur += '"'; i++; } else inQ = !inQ; }
+        else if (ch === ',' && !inQ) { out.push(cur.trim()); cur = ''; }
+        else cur += ch;
+      }
+      out.push(cur.trim());
+      return out;
+    }
+    function parseInput() {
+      var lines = document.getElementById('rawInput').value.split(/\r?\n/).filter(function (l) { return l.trim().length > 0; });
+      parsedRows = []; var errs = [];
+      var map = { A: 0, B: 1, C: 2, D: 3, '0': 0, '1': 1, '2': 2, '3': 3 };
+      lines.forEach(function (line, i) {
+        var c = splitLine(line);
+        if (i === 0 && /^(subject|id|chapter)/i.test(c[0])) return;
+        if (c.length < 7) { errs.push('Row ' + (i+1) + ': വേണ്ടത്ര കോളങ്ങൾ ഇല്ല (കുറഞ്ഞത് 7 വേണം)'); return; }
+        var ans = map[String(c[6]).toUpperCase()];
+        if (ans === undefined) { errs.push('Row ' + (i+1) + ': ഉത്തരം A/B/C/D ആയിരിക്കണം ("' + c[6] + '")'); return; }
+        parsedRows.push({ subject: c[0], q: c[1], o: [c[2], c[3], c[4], c[5]], a: ans, e: c[7] || '' });
+      });
+      var st = document.getElementById('status');
+      st.innerHTML = '<div class="stat">✅ ശരിയായ ചോദ്യങ്ങൾ: ' + parsedRows.length + (errs.length ? ' · ❌ പിശകുകൾ: ' + errs.length : '') + '</div>' +
+        (errs.length ? '<div class="err">' + errs.slice(0, 8).join('<br>') + '</div>' : '');
+      document.getElementById('dlBtn').disabled = parsedRows.length === 0;
+      document.getElementById('preview').innerHTML = parsedRows.length
+        ? '<table><tr><th>#</th><th>Subject</th><th>Question</th><th>Ans</th></tr>' +
+          parsedRows.slice(0, 20).map(function (r, idx) {
+            return '<tr><td>' + (idx+1) + '</td><td>' + r.subject + '</td><td>' + r.q.replace(/</g,'&lt;') + '</td><td>' + ['A','B','C','D'][r.a] + '</td></tr>';
+          }).join('') + '</table>' : '';
+    }
+    function downloadJs() {
+      var grouped = {};
+      parsedRows.forEach(function (r) {
+        if (!grouped[r.subject]) grouped[r.subject] = [];
+        grouped[r.subject].push({ q: r.q, o: r.o, a: r.a, e: r.e });
+      });
+      var type = document.getElementById('bankType').value;
+      var code = '/* Imported via DP MATH WORLD Bulk Importer (' + new Date().toISOString().slice(0,10) + ') */\n' +
+        '(function(){ var pack = ' + JSON.stringify(grouped, null, 2) + ';\n' +
+        (type === 'kpsc'
+          ? 'if(window.KPSC_LDC_DATA){window.KPSC_LDC_DATA.subjects.forEach(function(s){if(pack[s.id])s.qs=s.qs.concat(pack[s.id]);});}\n'
+          : 'window.KERALA_IMPORTED_' + type.toUpperCase() + ' = pack;\n') +
+        '})();\n';
+      var blob = new Blob([code], { type: 'application/javascript;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'dp-imported-' + type + '-' + Date.now() + '.js';
+      a.click();
+    }
+  </script>
+</body>
+</html>
