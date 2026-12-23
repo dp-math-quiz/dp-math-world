@@ -8,7 +8,7 @@
 'use strict';
 
 /* Bump this on each release: 'v2', 'v3', ... */
-const VERSION = '20261223-battle3';
+const VERSION = '20261223-audio1';
 const STATIC_CACHE = 'dp-math-world-static-' + VERSION;
 const RUNTIME_CACHE = 'dp-math-world-runtime-' + VERSION;
 const CURRENT_CACHES = [STATIC_CACHE, RUNTIME_CACHE];
@@ -24,6 +24,7 @@ const PRECACHE_URLS = [
   './polish.css',
   './polish.js',
   './sbg-hd.js',
+  './sbg-audio.js',
   './sbg-battle.js',
   './lang-banks.js',
   './i18n.js',
