@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://dpmathworld.in/images/dp-logo.svg" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:image" content="https://dpmathworld.in/images/dp-logo.svg" />
-  <link rel="stylesheet" href="style.css?v=20261223-c6ch67" />
+  <link rel="stylesheet" href="style.css?v=20261223-sbghd2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&amp;family=Baloo+Chettan+2:wght@600;800&amp;family=Cinzel:wght@600;700;800&amp;family=Noto+Sans+Devanagari:wght@400;600;700;800&amp;family=Noto+Sans+Malayalam:wght@400;600;700;800&amp;family=Noto+Sans+Tamil:wght@400;600;700;800&amp;family=Noto+Sans+Telugu:wght@400;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" />
@@ -1842,7 +1842,7 @@
     if(b&&(b.classList.contains('focus-mode')||b.classList.contains('quiz-clean-mode')))return false;
     return true;
   };</script>
-  <link rel="stylesheet" href="polish.css?v=20261223-c6ch67" />
+  <link rel="stylesheet" href="polish.css?v=20261223-sbghd2" />
 
   <style>
     /* Sanjivani Ramanujan Quiz — premium board stage (Maths Day house competition, temporary) */
@@ -2019,7 +2019,7 @@
   <!-- Navigation Header -->
   <header class="portal-header">
     <div class="brand-wrapper" style="cursor: pointer;" onclick="lpShowView('home')">
-      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261223-c6ch67" alt="DP MATH WORLD logo" width="46" height="46" /></div>
+      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261223-sbghd2" alt="DP MATH WORLD logo" width="46" height="46" /></div>
       <div class="portal-brand">
         <h1 id="headerPortalName">DP MATH WORLD</h1>
         <p id="headerTagline">Maths Made Easy</p>
@@ -2092,7 +2092,7 @@
 
     <section class="lp-section lp-card sb-card" id="foundationMaths">
       <div class="sb-wrap">
-        <img class="sb-img" src="images/strong-base-maths.svg?v=20261223-c6ch67" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
+        <img class="sb-img" src="images/strong-base-maths.svg?v=20261223-sbghd2" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
         <div class="sb-copy">
           <span class="sb-badge">LKG – CLASS 8</span>
           <h3 class="sb-title">STRONG BASE <span>MATHS</span></h3>
@@ -2443,7 +2443,7 @@
     <div id="foundationView" style="display:none;">
       <div id="sbgTopBar">
         <button type="button" id="sbgBackBtn" onclick="sbgExitBack()">← Back</button>
-        <img class="sbg-top-logo" src="images/strong-base-maths.svg?v=20261223-c6ch67" alt="Strong Base Maths — child writing on a slate" width="76" height="76" /><span class="sbg-top-title">Strong Base Maths</span>
+        <img class="sbg-top-logo" src="images/strong-base-maths.svg?v=20261223-sbghd2" alt="Strong Base Maths — child writing on a slate" width="76" height="76" /><span class="sbg-top-title">Strong Base Maths</span>
         <span class="sbg-top-spacer"></span>
         <span class="sbg-top-lang" role="group" aria-label="Character language">
           <button type="button" lang="en" data-sbg-lang="en" onclick="sbgSetLang('en')">English</button>
@@ -3207,7 +3207,7 @@
     <div class="footer-layout">
       
       <div class="teacher-profile-dock">
-        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261223-c6ch67" alt="DP MATH WORLD logo" width="64" height="46" /></div>
+        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261223-sbghd2" alt="DP MATH WORLD logo" width="64" height="46" /></div>
         <div class="dock-info">
           <div class="dock-name" id="dockTeacherName"></div>
           <div class="dock-subline">
@@ -3250,11 +3250,11 @@
   </footer>
 
   <!-- Existing Configuration & Question Banks -->
-  <script src="config.js?v=20261223-c6ch67"></script>
+  <script src="config.js?v=20261223-sbghd2"></script>
   <!-- On-Demand Question Bank Lazy Loader (~7.1 MB saved on initial homepage load) -->
   <script>
     (function () {
-      var DP_BANK_VER = "20261223-c6ch67";
+      var DP_BANK_VER = "20261223-sbghd2";
       var dpBankCache = {};
       function loadOne(file) {
         if (dpBankCache[file]) return dpBankCache[file];
@@ -10267,7 +10267,7 @@ if (typeof module !== "undefined" && module.exports) {
     }
     function sbgSpeechHtml(line, charIdx) {
       return '<div class="sbg-speech-row"><div class="sbg-mascot-3d" aria-hidden="true">' +
-        '<img src="images/sbg-buddy-3d.png?v=20261223-c6ch67" alt="" width="340" height="340" decoding="async" />' +
+        '<img src="images/sbg-buddy-3d.png?v=20261223-sbghd2" alt="" width="340" height="340" decoding="async" />' +
         '</div><div class="sbg-speech" lang="' + sbgLang() + '" aria-live="polite">' +
         line + "</div></div>";
     }
@@ -10446,6 +10446,7 @@ if (typeof module !== "undefined" && module.exports) {
     }
     function sbgStopLoops() {
       var st = sbgState;
+      if (window.sbgHD && typeof window.sbgHD.stop === "function") window.sbgHD.stop();
       if (!st) return;
       if (st.raf) cancelAnimationFrame(st.raf);
       if (st.timer) clearInterval(st.timer);
@@ -10453,13 +10454,16 @@ if (typeof module !== "undefined" && module.exports) {
     }
     function sbgHeadHtml(gameName) {
       var st = sbgState, t = sbgT();
+      var xpPct = Math.min(100, Math.round(((st.index + (st.locked ? 1 : 0)) / 10) * 100));
+      var combo = st.streak >= 2 ? '<span class="sbg-hd-combo">🔥 ×' + st.streak + '</span>' : "";
       return '<div class="fm-play-head"><span>' + gameName + " • " + fmSectionName(st.section) +
         "</span><span>" + sbgFill(t.question, { i: st.index + 1 }) + "</span>" +
-        "<span>⭐ " + st.score + (st.streak >= 2 ? " 🔥 " + st.streak : "") +
+        "<span>⭐ " + st.score + combo +
         " &nbsp;" + "❤️".repeat(Math.max(0, st.hearts)) + "</span>" +
         '<button type="button" class="sbg-sound-btn" id="sbgSoundBtn" aria-label="Sound on or off" aria-pressed="' +
         sbgSoundOn() + '" onclick="sbgToggleSound()">' + (sbgSoundOn() ? "🔊" : "🔇") + "</button>" +
         '<button type="button" class="fm-stop" onclick="sbgQuit()">✕ ' + t.stop + "</button></div>" +
+        '<div class="sbg-hd-xp" aria-hidden="true"><i style="width:' + xpPct + '%"></i></div>' +
         sbgLangHtml() + sbgSpeechHtml(st.speech || "", st.index);
     }
     function sbgNextRowHtml() {
@@ -10488,12 +10492,12 @@ if (typeof module !== "undefined" && module.exports) {
     }
     // Realistic Pixar/Disney 3D red apple asset with number overlay.
     function sbgAppleSvg() {
-      return '<img class="sbg-apple-img" src="images/sbg-apple-3d.png?v=20261223-c6ch67" alt="" width="160" height="160" draggable="false" decoding="async" />';
+      return '<img class="sbg-apple-img" src="images/sbg-apple-3d.png?v=20261223-sbghd2" alt="" width="160" height="160" draggable="false" decoding="async" />';
     }
     // Realistic Pixar/Disney 3D child holding open woven basket looking up.
     function sbgCatcherHtml(x) {
       return '<div class="sbg-catcher sbg-catcher-3d" id="sbgBasket" style="left:' + x + '%" aria-hidden="true">' +
-        '<img src="images/sbg-catcher-3d.png?v=20261223-c6ch67" alt="" width="285" height="380" draggable="false" decoding="async" />' +
+        '<img src="images/sbg-catcher-3d.png?v=20261223-sbghd2" alt="" width="285" height="380" draggable="false" decoding="async" />' +
         '</div>';
     }
     function sbgRenderCatch(feedback, celebrate) {
@@ -10535,6 +10539,7 @@ if (typeof module !== "undefined" && module.exports) {
           '<button type="button" aria-label="Move basket right" onclick="sbgMoveBasket(12)">▶</button></div>') +
         "</div></div></div>";
       var arena = document.getElementById("sbgArena");
+      if (arena && window.sbgHD) window.sbgHD.mount("catch", arena, celebrate, st.streak);
       if (!arena || st.locked) return;
       arena.addEventListener("pointerdown", sbgBasketPointer);
       arena.addEventListener("pointermove", function (e) { if (e.buttons) sbgBasketPointer(e); });
@@ -10590,7 +10595,11 @@ if (typeof module !== "undefined" && module.exports) {
             st.catching = true;
             sbgStopLoops();
             var rightCatch = a.val === st.q.answer;
-            sbgSound("catch");
+            if (window.sbgHD) {
+              window.sbgHD.triggerCatch(arena, st.basketX, H - 84, rightCatch, rightCatch ? st.streak + 1 : 0);
+            } else {
+              sbgSound("catch");
+            }
             if (el) {
               el.classList.add("sbg-caught");
               el.style.left = st.basketX + "%";
@@ -10727,7 +10736,8 @@ if (typeof module !== "undefined" && module.exports) {
           (st.locked && val === st.picked && val !== q.answer ? " sbg-wrong" : "");
         var x = pctFor(idx);
         var disabled = st.locked || !isOpt;
-        var label = isStart ? val + '<small>START</small>' : String(val);
+        var flower = (idx % 3 === 1 && !isStart) ? '<span class="sbg-lily-flower" aria-hidden="true">🪷</span>' : "";
+        var label = (isStart ? val + '<small>START</small>' : String(val)) + flower;
         return '<button type="button" class="' + cls + '" style="left:' + x + '%" ' +
           (disabled ? "disabled" : 'onclick="sbgFrogHop(' + val + ')"') +
           ' aria-label="Lily pad ' + val + '">' + label + '</button>';
@@ -10745,26 +10755,34 @@ if (typeof module !== "undefined" && module.exports) {
         '<div class="sbg-pond-reeds sbg-reeds-l" aria-hidden="true">🌿</div>' +
         '<div class="sbg-pond-reeds sbg-reeds-r" aria-hidden="true">🌿</div>' +
         '<div class="sbg-pond-water">' + jumpArc +
+        '<div class="sbg-frog-shadow" id="sbgFrogShadow" style="left:' + frogX + '%" aria-hidden="true"></div>' +
         '<div class="' + frogCls + '" id="sbgFrogSprite" style="left:' + frogX + '%" aria-hidden="true">' +
-        '<img src="images/sbg-frog-3d.png?v=20261223-c6ch67" alt="" width="300" height="300" draggable="false" decoding="async" />' +
+        '<img src="images/sbg-frog-3d.png?v=20261223-sbghd2" alt="" width="300" height="300" draggable="false" decoding="async" />' +
         '</div>' +
         '<div class="sbg-lily-row">' + padsHtml + '</div>' +
         '</div></div></div></div></div>';
+      var frogArena = document.getElementById("sbgFrogArena");
+      if (frogArena && window.sbgHD) window.sbgHD.mount("frog", frogArena, celebrate, st.streak);
     }
     function sbgFrogHop(val) {
       var st = sbgState;
       if (!st || st.locked || !st.frogPads) return;
       var sprite = document.getElementById("sbgFrogSprite");
+      var shadow = document.getElementById("sbgFrogShadow");
+      var frogArena = document.getElementById("sbgFrogArena");
       var targetIdx = st.frogPads.indexOf(val);
       var count = st.frogPads.length;
       if (sprite && targetIdx >= 0 && count > 1) {
+        var fx = 10 + (Math.max(0, st.frogStartIdx) / (count - 1)) * 80;
         var tx = 10 + (targetIdx / (count - 1)) * 80;
         if (st.frogStartIdx >= 0 && targetIdx < st.frogStartIdx) sprite.classList.remove("is-right");
         else sprite.classList.add("is-right");
         sprite.classList.remove("is-idle");
         sprite.classList.add("is-hopping");
         sprite.style.left = tx + "%";
-        sbgSound("catch");
+        if (shadow) shadow.style.left = tx + "%";
+        if (window.sbgHD && frogArena) window.sbgHD.triggerJump(frogArena, tx, fx);
+        else sbgSound("catch");
         setTimeout(function () { if (sbgState === st) sbgResolve(val); }, 460);
       } else {
         sbgResolve(val);
@@ -10807,7 +10825,7 @@ if (typeof module !== "undefined" && module.exports) {
     }
     function sbgRenderRocket(feedback, celebrate) {
       var st = sbgState, q = st.q, t = sbgT();
-      var altPct = Math.min(82, 6 + (st.score / 10) * 76);
+      var altPct = Math.min(62, 6 + (st.score / 10) * 56);
       var opts = q.options.map(function (opt) {
         var cls = "sbg-opt sbg-rk-opt" +
           (st.locked && opt === q.answer ? " sbg-right" : "") +
@@ -10827,13 +10845,26 @@ if (typeof module !== "undefined" && module.exports) {
         '<div class="fm-feedback">' + (feedback || t.hints.rocket || "") + "</div>" +
         '<div class="sbg-rk-opts">' + opts + '</div>' +
         sbgNextRowHtml() + '</div><div class="sbg-main">' +
-        '<div class="sbg-rk-sky">' +
-        '<div class="sbg-rk-moon" aria-hidden="true">🌕</div>' +
+        '<div class="sbg-rk-sky" id="sbgRocketSky">' +
+        '<div class="sbg-rk-alt-badge">ALT ' + (st.score * 10) + '% • ' + (st.score * 100) + ' km</div>' +
+        '<svg class="sbg-rk-moon-svg" viewBox="0 0 80 80" aria-hidden="true">' +
+        '<defs><radialGradient id="sbgMoonG" cx="35%" cy="32%" r="68%">' +
+        '<stop offset="0%" stop-color="#fefce8"/><stop offset="60%" stop-color="#fde047"/>' +
+        '<stop offset="100%" stop-color="#d97706"/></radialGradient></defs>' +
+        '<circle cx="40" cy="40" r="34" fill="url(#sbgMoonG)"/>' +
+        '<circle cx="28" cy="29" r="6" fill="rgba(180,83,9,.22)"/>' +
+        '<circle cx="51" cy="46" r="8" fill="rgba(180,83,9,.18)"/>' +
+        '<circle cx="34" cy="54" r="4.5" fill="rgba(180,83,9,.2)"/>' +
+        '<circle cx="54" cy="26" r="3.5" fill="rgba(180,83,9,.16)"/>' +
+        '</svg>' +
         '<div class="sbg-rk-meter" aria-hidden="true">' + meters + '</div>' +
+        '<div class="sbg-rk-pad" aria-hidden="true"></div>' +
         '<div class="sbg-rk-ship' + (celebrate ? " is-blast" : "") + '" style="bottom:' + altPct + '%">' +
         sbgRocketSvg(celebrate) + '</div>' +
         '<div class="sbg-rk-earth" aria-hidden="true"><span>' + st.score + ' / 10</span></div>' +
         '</div></div></div></div>';
+      var rkSky = document.getElementById("sbgRocketSky");
+      if (rkSky && window.sbgHD) window.sbgHD.mount("rocket", rkSky, celebrate, st.streak);
     }
 
     // --- Shopkeeper Money Game (2026-12-22, Step 2 Gamification) ---
@@ -10895,7 +10926,7 @@ if (typeof module !== "undefined" && module.exports) {
         '<div class="sbg-shop-stage">' +
         '<div class="sbg-shop-counter">' +
         '<div class="sbg-shop-awning" aria-hidden="true">DP MINI MART • ₹</div>' +
-        '<img class="sbg-shop-buddy" src="images/sbg-buddy-3d.png?v=20261223-c6ch67" alt="" width="340" height="340" decoding="async" />' +
+        '<img class="sbg-shop-buddy" src="images/sbg-buddy-3d.png?v=20261223-sbghd2" alt="" width="340" height="340" decoding="async" />' +
         '</div>' + actionBody +
         '</div></div></div></div>';
     }
@@ -11300,9 +11331,10 @@ if (typeof module !== "undefined" && module.exports) {
     }
     rqRenderStart();
   </script>
-  <script src="polish.js?v=20261223-c6ch67" defer></script>
-  <script src="lang-banks.js?v=20261223-c6ch67" defer></script>
-  <script src="i18n.js?v=20261223-c6ch67" defer></script>
-  <script src="pwa-register.js?v=20261223-c6ch67" defer></script>
+  <script src="polish.js?v=20261223-sbghd2" defer></script>
+  <script src="sbg-hd.js?v=20261223-sbghd2" defer></script>
+  <script src="lang-banks.js?v=20261223-sbghd2" defer></script>
+  <script src="i18n.js?v=20261223-sbghd2" defer></script>
+  <script src="pwa-register.js?v=20261223-sbghd2" defer></script>
 </body>
 </html>
