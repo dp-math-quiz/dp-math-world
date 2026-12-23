@@ -1408,3 +1408,247 @@ body.sbg-fullscreen .sbg-play{overflow:hidden}
 .sbg-coin-btn{
   box-shadow:0 4px 0 #92400e,0 7px 12px rgba(0,0,0,.2),inset 0 2px 6px rgba(255,255,255,.45)!important;
 }
+
+/* =====================================================================
+   LUXURY 3D STUDIO LOBBY + TOP BAR OVERFLOW FIX (20261223-sbg3d1)
+   Cohesive Velvet Midnight-Sapphire stage with real sculpted 3D tactile
+   buttons (bevel thickness, glass sheen, press detent) & Pixar 3D cast!
+   ===================================================================== */
+body.sbg-fullscreen,
+body.sbg-fullscreen #foundationCard{
+  background:
+    radial-gradient(ellipse 68% 48% at 14% 12%,rgba(245,158,11,.14),transparent 62%),
+    radial-gradient(ellipse 64% 52% at 88% 88%,rgba(16,185,129,.14),transparent 62%),
+    radial-gradient(ellipse 52% 40% at 50% 42%,rgba(59,130,246,.12),transparent 68%),
+    linear-gradient(160deg,#090f1f 0%,#101933 48%,#0b1224 100%)!important;
+  color:#f8fafc!important;
+}
+
+/* Frosted Glass Top Bar — zero right-edge clipping at any desktop width! */
+body.sbg-fullscreen #sbgTopBar{
+  background:rgba(11,18,36,.84)!important;
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,.10)!important;
+  padding:.38rem .75rem!important;
+  gap:.38rem!important;
+  box-shadow:0 6px 24px rgba(0,0,0,.35)!important;
+  overflow:hidden!important;
+}
+body.sbg-fullscreen #sbgTopBar .sbg-top-logo{
+  width:34px!important;height:34px!important;border:1.5px solid rgba(245,197,99,.55)!important;
+}
+body.sbg-fullscreen #sbgTopBar .sbg-top-title{
+  color:#f8fafc!important;font-size:.96rem!important;letter-spacing:.01em;
+}
+body.sbg-fullscreen #sbgTopBar button{
+  min-height:34px!important;height:34px!important;padding:0 .65rem!important;
+  font-size:.78rem!important;font-weight:800!important;
+  background:linear-gradient(180deg,#1e293b 0%,#0f172a 100%)!important;
+  color:#e2e8f0!important;
+  border:1px solid rgba(255,255,255,.16)!important;
+  box-shadow:0 3px 0 #020617,inset 0 1px 0 rgba(255,255,255,.16)!important;
+  transition:transform .12s ease,box-shadow .12s ease,filter .12s ease!important;
+}
+body.sbg-fullscreen #sbgTopBar button:hover{filter:brightness(1.14);transform:translateY(-1px)}
+body.sbg-fullscreen #sbgTopBar button:active{transform:translateY(2px);box-shadow:0 1px 0 #020617!important}
+body.sbg-fullscreen #sbgTopBar .sbg-top-lang{
+  gap:.22rem!important;padding:2px!important;border-radius:999px;
+  background:rgba(2,6,23,.55);border:1px solid rgba(255,255,255,.10);
+  flex-shrink:1;min-width:0;
+}
+body.sbg-fullscreen #sbgTopBar .sbg-top-lang button{
+  padding:0 .5rem!important;min-height:30px!important;height:30px!important;
+  border:none!important;background:transparent!important;box-shadow:none!important;
+  font-size:.74rem!important;color:#cbd5e1!important;
+}
+body.sbg-fullscreen #sbgTopBar .sbg-top-lang button.sbg-sel{
+  background:linear-gradient(180deg,#fde047 0%,#f59e0b 100%)!important;
+  color:#1c1917!important;
+  box-shadow:0 2px 0 #b45309,0 0 12px rgba(251,191,36,.35)!important;
+}
+body.sbg-fullscreen #sbgTopBar #sbgEndGameBtn{
+  background:linear-gradient(180deg,#ef4444 0%,#b91c1c 100%)!important;
+  border-color:#fca5a5!important;color:#ffffff!important;
+  box-shadow:0 3px 0 #7f1d1d,inset 0 1px 0 rgba(255,255,255,.32)!important;
+  flex-shrink:0!important;
+}
+body.sbg-fullscreen #sbgTopBar #sbgTopSoundBtn{
+  flex-shrink:0!important;min-width:34px!important;padding:0 .45rem!important;
+}
+
+/* Studio Lobby Container — fits ONE screen comfortably (even at 720px height!) */
+body.sbg-fullscreen #foundationCard{padding:.32rem .85rem!important}
+body.sbg-fullscreen #fmAccessNote{
+  color:#cbd5e1!important;font-size:.78rem!important;font-weight:700!important;
+  margin:0 0 .25rem!important;text-align:center!important;opacity:.92;
+}
+body.sbg-fullscreen #sbgRoot{max-width:1180px!important;width:100%!important;margin:0 auto!important;height:100%!important}
+.sbg-lobby-stage{
+  display:flex;flex-direction:column;justify-content:flex-start;
+  gap:.44rem;padding:.05rem 0 .25rem;
+}
+.sbg-section-block{display:flex;flex-direction:column;gap:.24rem}
+body.sbg-fullscreen .sbg-lobby-stage .fm-row-label{
+  margin:0!important;padding-left:.15rem!important;
+  font-size:.66rem!important;font-weight:800!important;letter-spacing:.14em!important;
+  color:#f5c563!important;text-transform:uppercase!important;text-align:left!important;
+}
+
+/* Pixar 3D Hero Cast Stage */
+.sbg-studio-hero{
+  display:flex;align-items:center;justify-content:center;gap:1.1rem;
+  padding:.38rem 1.05rem;border-radius:20px;
+  background:
+    radial-gradient(ellipse 60% 100% at 22% 50%,rgba(59,130,246,.22),transparent 70%),
+    linear-gradient(135deg,rgba(30,41,59,.78) 0%,rgba(15,23,42,.86) 100%);
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 12px 24px rgba(0,0,0,.36);
+}
+.sbg-cast-row{
+  position:relative;display:flex;align-items:flex-end;justify-content:center;
+  flex-shrink:0;padding:0 .2rem;gap:0;overflow:hidden;border-radius:14px;
+}
+.sbg-cast-row::after{
+  content:"";position:absolute;left:6%;right:6%;bottom:0;height:14px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(2,6,23,.85),transparent 74%);z-index:3;pointer-events:none;
+}
+.sbg-cast-img{position:relative;z-index:1;object-fit:contain;display:block;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+.sbg-cast-img.is-main{width:78px;height:78px;z-index:2;margin-bottom:-2px;animation:sbg-buddy-bob 2.8s ease-in-out infinite}
+.sbg-cast-img.is-side{width:58px;height:58px;opacity:.96}
+.sbg-cast-img.is-l{margin-right:-14px}
+.sbg-cast-img.is-r{margin-left:-10px}
+.sbg-hero-copy{display:flex;flex-direction:column;gap:.34rem;min-width:0;flex:1;max-width:620px}
+.sbg-speech-glass{
+  padding:.42rem .85rem;border-radius:14px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+  color:#f8fafc;font-size:.92rem;font-weight:700;line-height:1.3;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
+}
+body.sbg-fullscreen .sbg-hero-copy .sbg-stats{justify-content:flex-start!important;gap:.45rem!important;margin:0!important}
+body.sbg-fullscreen .sbg-hero-copy .sbg-stat{
+  padding:.2rem .72rem!important;border-radius:999px!important;font-size:.78rem!important;font-weight:800!important;
+  background:linear-gradient(180deg,#1e293b,#0f172a)!important;color:#fde68a!important;
+  border:1px solid rgba(245,197,99,.38)!important;
+  box-shadow:0 3px 0 #020617,inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+
+/* 3D Sculpted World Cards */
+body.sbg-fullscreen .sbg-worlds{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:.65rem!important;margin:0!important;
+}
+body.sbg-fullscreen .sbg-world{
+  min-height:68px!important;padding:.48rem .85rem!important;border-radius:16px!important;
+  background:linear-gradient(180deg,#1e293b 0%,#11192e 100%)!important;
+  border:1.5px solid rgba(255,255,255,.14)!important;
+  color:#e2e8f0!important;text-align:left!important;
+  display:grid!important;grid-template-columns:auto 1fr!important;grid-template-rows:auto auto!important;
+  column-gap:.65rem!important;row-gap:.05rem!important;align-items:center!important;
+  box-shadow:0 5px 0 #070c18,0 12px 20px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.18)!important;
+  transition:transform .14s cubic-bezier(.34,1.56,.64,1),box-shadow .14s ease,border-color .14s ease!important;
+  cursor:pointer;
+}
+body.sbg-fullscreen .sbg-world .sbg-wico{
+  grid-row:1/3!important;font-size:1.7rem!important;
+  width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.07);box-shadow:inset 0 2px 6px rgba(0,0,0,.25);
+}
+body.sbg-fullscreen .sbg-world b{color:#ffffff!important;font-size:.94rem!important;font-weight:900!important}
+body.sbg-fullscreen .sbg-world>span:last-child{color:#94a3b8!important;font-size:.74rem!important;font-weight:700!important}
+body.sbg-fullscreen .sbg-world:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.32)!important}
+body.sbg-fullscreen .sbg-world:active{transform:translateY(4px)!important;box-shadow:0 2px 0 #070c18,0 6px 12px rgba(0,0,0,.35)!important}
+body.sbg-fullscreen .sbg-world.sbg-sel{
+  background:linear-gradient(180deg,#f59e0b 0%,#d97706 100%)!important;
+  border-color:#fde68a!important;color:#1c1917!important;
+  box-shadow:0 5px 0 #92400e,0 14px 24px rgba(245,158,11,.35),inset 0 2px 0 rgba(255,255,255,.55)!important;
+}
+body.sbg-fullscreen .sbg-world.sbg-sel b{color:#1c1917!important}
+body.sbg-fullscreen .sbg-world.sbg-sel>span:last-child{color:#451a03!important}
+body.sbg-fullscreen .sbg-world.sbg-sel .sbg-wico{background:rgba(255,255,255,.28)}
+
+/* 3D Cohesive Stage Pills (NO rainbow mess!) */
+body.sbg-fullscreen .sbg-map{
+  display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;
+  gap:.45rem!important;padding:0!important;margin:0!important;
+  background:transparent!important;border:none!important;box-shadow:none!important;
+}
+body.sbg-fullscreen .sbg-stage{
+  width:100%!important;min-width:0!important;min-height:52px!important;
+  padding:.32rem .25rem!important;border-radius:13px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:.12rem!important;
+  background:linear-gradient(180deg,#1e293b 0%,#11192e 100%)!important;
+  border:1.5px solid rgba(255,255,255,.13)!important;
+  color:#cbd5e1!important;font-size:.73rem!important;font-weight:800!important;line-height:1.12!important;
+  box-shadow:0 4px 0 #070c18,0 8px 14px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.16)!important;
+  transition:transform .13s cubic-bezier(.34,1.56,.64,1),box-shadow .13s ease!important;
+  cursor:pointer;
+}
+body.sbg-fullscreen .sbg-stage .sbg-sico{font-size:1.05rem;line-height:1}
+body.sbg-fullscreen .sbg-stage:hover{transform:translateY(-3px);color:#fff!important;border-color:rgba(255,255,255,.3)!important}
+body.sbg-fullscreen .sbg-stage:active{transform:translateY(3px)!important;box-shadow:0 2px 0 #070c18!important}
+body.sbg-fullscreen .sbg-stage.sbg-sel{
+  background:linear-gradient(180deg,#38bdf8 0%,#0284c7 100%)!important;
+  border-color:#bae6fd!important;color:#ffffff!important;
+  box-shadow:0 4px 0 #075985,0 12px 22px rgba(56,189,248,.38),inset 0 2px 0 rgba(255,255,255,.55)!important;
+}
+
+/* 3D Sculpted Mini-Game Arcade Tiles (ALL 8 crisp & unclipped!) */
+body.sbg-fullscreen .sbg-games{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:.52rem!important;margin:0!important;
+}
+body.sbg-fullscreen .sbg-game{
+  min-height:54px!important;padding:.35rem .58rem!important;border-radius:14px!important;
+  display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:.55rem!important;
+  background:linear-gradient(180deg,#1e293b 0%,#11192e 100%)!important;
+  border:1.5px solid rgba(255,255,255,.13)!important;
+  color:#e2e8f0!important;font-size:.82rem!important;font-weight:850!important;text-align:left!important;
+  box-shadow:0 4px 0 #070c18,0 8px 16px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.16)!important;
+  transition:transform .13s cubic-bezier(.34,1.56,.64,1),box-shadow .13s ease!important;
+  cursor:pointer;
+}
+body.sbg-fullscreen .sbg-game .sbg-gico{
+  font-size:1.3rem!important;width:36px;height:36px;flex-shrink:0;
+  border-radius:10px;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.07);box-shadow:inset 0 2px 5px rgba(0,0,0,.22);
+}
+body.sbg-fullscreen .sbg-game:hover{transform:translateY(-3px);color:#fff!important;border-color:rgba(255,255,255,.3)!important}
+body.sbg-fullscreen .sbg-game:active{transform:translateY(3px)!important;box-shadow:0 2px 0 #070c18!important}
+body.sbg-fullscreen .sbg-game.sbg-sel{
+  background:linear-gradient(180deg,#34d399 0%,#059669 100%)!important;
+  border-color:#a7f3d0!important;color:#ffffff!important;
+  box-shadow:0 4px 0 #065f46,0 12px 24px rgba(16,185,129,.40),inset 0 2px 0 rgba(255,255,255,.55)!important;
+}
+body.sbg-fullscreen .sbg-game.sbg-sel .sbg-gico{background:rgba(255,255,255,.24)}
+
+/* Irresistible 3D Glossy Play CTA Button */
+.sbg-cta-row{display:flex;justify-content:center;padding:.35rem 0 .2rem}
+body.sbg-fullscreen .sbg-play-cta{
+  width:auto!important;min-width:290px!important;max-width:390px!important;
+  min-height:48px!important;padding:.52rem 2.2rem!important;
+  border-radius:999px!important;border:2px solid #bbf7d0!important;margin:0 auto!important;
+  background:linear-gradient(180deg,#4ade80 0%,#16a34a 58%,#15803d 100%)!important;
+  color:#ffffff!important;font-size:1.06rem!important;font-weight:950!important;letter-spacing:.03em!important;
+  text-shadow:0 2px 4px rgba(0,0,0,.32)!important;
+  box-shadow:0 6px 0 #14532d,0 14px 28px rgba(22,163,74,.45),inset 0 2px 0 rgba(255,255,255,.65)!important;
+  transition:transform .13s cubic-bezier(.34,1.56,.64,1),box-shadow .13s ease,filter .13s ease!important;
+  cursor:pointer;
+}
+body.sbg-fullscreen .sbg-classic{
+  margin-top:.35rem!important;padding-top:.25rem!important;border-top:1px solid rgba(255,255,255,.10)!important;
+}
+body.sbg-fullscreen .sbg-classic summary{color:#94a3b8!important;font-size:.78rem!important}
+body.sbg-fullscreen .sbg-play-cta:hover{transform:translateY(-2px) scale(1.03);filter:brightness(1.06)}
+body.sbg-fullscreen .sbg-play-cta:active{transform:translateY(5px)!important;box-shadow:0 2px 0 #14532d,0 6px 14px rgba(22,163,74,.38)!important}
+
+@media(max-width:760px){
+  body.sbg-fullscreen #foundationCard{padding:.45rem!important}
+  .sbg-studio-hero{flex-direction:column;gap:.5rem;padding:.55rem .75rem;text-align:center}
+  body.sbg-fullscreen .sbg-hero-copy .sbg-stats{justify-content:center!important}
+  body.sbg-fullscreen .sbg-worlds{grid-template-columns:1fr!important;gap:.5rem!important}
+  body.sbg-fullscreen .sbg-map{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  body.sbg-fullscreen .sbg-games{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .sbg-cast-img.is-main{width:76px;height:76px}
+  .sbg-cast-img.is-side{width:56px;height:56px}
+  body.sbg-fullscreen .sbg-play-cta{min-width:0!important;width:100%!important}
+}
