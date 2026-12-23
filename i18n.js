@@ -317,7 +317,7 @@
     setText('#pricing > h3.lp-h', t.pricingHeading);
 
     // Action buttons inside School & Exam cards
-    document.querySelectorAll('#schoolMaths .lp-btn-primary').forEach(function (b) { b.textContent = t.loginPractice; });
+    document.querySelectorAll('#schoolMaths .lp-tile:not(#kerala-scert-9-card):not(#kerala-sslc-card) .lp-btn-primary').forEach(function (b) { b.textContent = t.loginPractice; });
     document.querySelectorAll('#schoolMaths .lp-tile:not(#class-11):not(#class-12) .lp-btn-wa, #competitiveExams .lp-tile:not(#exam-banking):not(#exam-upsc):not(#exam-kerala-psc) .lp-btn-wa').forEach(function (a) { a.textContent = t.goPremium; });
     document.querySelectorAll('#class-11 .lp-btn-wa, #class-12 .lp-btn-wa').forEach(function (a) { a.textContent = t.joinWaitlist; });
     document.querySelectorAll('#competitiveExams .lp-btn-navy').forEach(function (b) { b.textContent = t.tryFreeShort; });
@@ -329,7 +329,7 @@
     // Kerala PSC special rule: always emphasize Malayalam-only in all modes
     var kpscP = document.querySelector('#exam-kerala-psc p');
     if (kpscP) {
-      kpscP.innerHTML = 'LD Clerk (LDC) — 12 വിഷയങ്ങൾ, 144 ചോദ്യങ്ങൾ, OMR (−0.33) മോഡ്. മലയാളത്തിൽ മാത്രം.';
+      kpscP.innerHTML = 'LD Clerk (LDC) — സിലബസ് പ്രകാരം വിഷയം തിരിച്ചുള്ള പരിശീലനവും OMR (−0.33) മോഡും. മലയാളത്തിൽ മാത്രം.';
     }
     var kpscBtn = document.querySelector('#exam-kerala-psc .lp-btn-primary');
     if (kpscBtn) kpscBtn.textContent = '▶ ഇപ്പോൾ പരിശീലിക്കൂ';
