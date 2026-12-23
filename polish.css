@@ -962,6 +962,35 @@ body.sbg-fullscreen .sbg-stage{min-width:92px!important;width:auto!important;pad
   box-shadow:0 2px 6px rgba(10,25,78,.28);
 }
 html[lang="ml"] body{font-family:'Manjari','Noto Sans Malayalam','Anek Malayalam','Plus Jakarta Sans',sans-serif;letter-spacing:0!important}
+html[lang="ml"]{
+  --dp-font:'Manjari','Noto Sans Malayalam','Plus Jakarta Sans',sans-serif;
+  --dp-font-display:'Cinzel','Manjari','Noto Sans Malayalam','Plus Jakarta Sans',serif;
+}
+html[lang="ml"] .lp-hero h2,
+html[lang="ml"] .lp-hero .lp-sub,
+html[lang="ml"] .lp-hero .lp-desc,
+html[lang="ml"] .lp-hero .lp-exam-strip h3,
+html[lang="ml"] .lp-h,
+html[lang="ml"] .lp-note,
+html[lang="ml"] .lp-tile h4,
+html[lang="ml"] .lp-tile p,
+html[lang="ml"] .lp-entry strong,
+html[lang="ml"] .lp-entry span,
+html[lang="ml"] .legends-strip-title,
+html[lang="ml"] .legends-strip-eyebrow,
+html[lang="ml"] .gk-header-btn,
+html[lang="ml"] .lp-btn,
+html[lang="ml"] button,
+html[lang="ml"] summary,
+html[lang="ml"] p,
+html[lang="ml"] h2,
+html[lang="ml"] h3,
+html[lang="ml"] h4{
+  font-family:'Manjari','Noto Sans Malayalam','Plus Jakarta Sans',sans-serif!important;
+  letter-spacing:0!important;
+  font-variant-ligatures:normal!important;
+  font-feature-settings:"liga" 1,"clig" 1,"kern" 1!important;
+}
 html[lang="hi"] body{font-family:'Noto Sans Devanagari','Baloo 2','Plus Jakarta Sans',sans-serif}
 html[lang="ta"] body{font-family:'Noto Sans Tamil','Plus Jakarta Sans',sans-serif}
 html[lang="te"] body{font-family:'Noto Sans Telugu','Plus Jakarta Sans',sans-serif}
