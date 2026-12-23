@@ -329,10 +329,10 @@
     // Kerala PSC special rule: always emphasize Malayalam-only in all modes
     var kpscP = document.querySelector('#exam-kerala-psc p');
     if (kpscP) {
-      kpscP.innerHTML = 'മലയാളത്തിൽ മാത്രം ഗണിതവും മെന്റൽ എബിലിറ്റി പരിശീലനവും. <strong>പ്രീമിയം ₹99/മാസം.</strong>';
+      kpscP.innerHTML = 'LD Clerk (LDC) — 12 വിഷയങ്ങൾ, 144 ചോദ്യങ്ങൾ, OMR (−0.33) മോഡ്. മലയാളത്തിൽ മാത്രം.';
     }
-    var kpscBtn = document.querySelector('#exam-kerala-psc .lp-btn-wa');
-    if (kpscBtn) kpscBtn.textContent = 'വെയ്റ്റ്‌ലിസ്റ്റിൽ ചേരൂ — ₹99/മാസം';
+    var kpscBtn = document.querySelector('#exam-kerala-psc .lp-btn-primary');
+    if (kpscBtn) kpscBtn.textContent = '▶ ഇപ്പോൾ പരിശീലിക്കൂ';
 
     // Legends Gallery
     setText('#legendsMobileStrip .legends-strip-eyebrow', t.legendsEyebrow);
