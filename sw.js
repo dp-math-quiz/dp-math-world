@@ -8,7 +8,7 @@
 'use strict';
 
 /* Bump this on each release: 'v2', 'v3', ... */
-const VERSION = '20261223-sbgalign1';
+const VERSION = '20261223-manjari1';
 const STATIC_CACHE = 'dp-math-world-static-' + VERSION;
 const RUNTIME_CACHE = 'dp-math-world-runtime-' + VERSION;
 const CURRENT_CACHES = [STATIC_CACHE, RUNTIME_CACHE];
@@ -34,7 +34,11 @@ const PRECACHE_URLS = [
   './icon-512.svg',
   './icon-maskable.svg',
   './images/dp-logo.svg',
-  './images/strong-base-maths.svg'
+  './images/strong-base-maths.svg',
+  './fonts/manjari-400-ml.woff2',
+  './fonts/manjari-400-latin.woff2',
+  './fonts/manjari-700-ml.woff2',
+  './fonts/manjari-700-latin.woff2'
 ];
 
 /* Network-first: fresh content/logic wins; cache is the offline fallback.
