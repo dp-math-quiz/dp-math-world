@@ -118,6 +118,15 @@
           tone(ctx, 784 * pitch, t + 0.08, 0.2, 'triangle', 0.15);
           tone(ctx, 1046 * pitch, t + 0.15, 0.26, 'triangle', 0.15);
         }
+      } else if (kind === 'ka-ching') {
+        noiseBurst(ctx, t, 0.08, 2800, 2.0, 0.14);
+        tone(ctx, 1397 * pitch, t + 0.04, 0.25, 'sine', 0.17);
+        tone(ctx, 1760 * pitch, t + 0.10, 0.35, 'triangle', 0.16);
+        tone(ctx, 2093 * pitch, t + 0.18, 0.42, 'sine', 0.13);
+      } else if (kind === 'tap-pop') {
+        tone(ctx, 523 * pitch, t, 0.14, 'triangle', 0.16);
+        tone(ctx, 659 * pitch, t + 0.07, 0.20, 'triangle', 0.16);
+        tone(ctx, 784 * pitch, t + 0.14, 0.28, 'sine', 0.14);
       } else if (kind === 'combo') {
         [587, 740, 880, 1175].forEach(function (f, i) {
           tone(ctx, f, t + i * 0.07, 0.24, 'triangle', 0.15);
@@ -174,7 +183,7 @@
           spd: 0.008 + (k % 2) * 0.006
         });
       }
-    } else if (mode === 'treasure' || mode === 'shoot') {
+    } else if (mode === 'treasure' || mode === 'shoot' || mode === 'tap' || mode === 'shop') {
       for (var j = 0; j < 44; j++) {
         ambientStars.push({
           x: Math.random(),
@@ -182,8 +191,10 @@
           r: 0.9 + Math.random() * 2.2,
           spd: 0.01 + Math.random() * 0.025,
           ph: Math.random() * Math.PI * 2,
-          col: mode === 'treasure'
+          col: mode === 'treasure' || mode === 'shop'
             ? ['#fde047', '#facc15', '#fef9c3', '#fb923c'][j % 4]
+            : mode === 'tap'
+            ? ['#f472b6', '#38bdf8', '#fde047', '#4ade80'][j % 4]
             : ['#38bdf8', '#22d3ee', '#a78bfa', '#f472b6'][j % 4]
         });
       }
@@ -440,7 +451,7 @@
         }
         ctx.restore();
       }
-    } else if (currentMode === 'treasure' || currentMode === 'shoot') {
+    } else if (currentMode === 'treasure' || currentMode === 'shoot' || currentMode === 'tap' || currentMode === 'shop') {
       for (var m = 0; m < ambientStars.length; m++) {
         var mo = ambientStars[m];
         mo.y -= mo.spd * dt;
@@ -591,6 +602,22 @@
         popup(arena, Math.min(80, Math.max(20, (shx / info.w) * 100)), Math.max(18, (shy / info.h) * 100 - 14),
           streak >= 2 ? ('BULLSEYE ×' + streak + '! 🎯') : 'BULLSEYE! 🎯', 'mint');
         if (streak >= 2) playSound('combo', streak);
+      } else if (mode === 'tap') {
+        var pBtn = arena.querySelector('.sbg-right');
+        var prc = pBtn ? pBtn.getBoundingClientRect() : null;
+        var pa = arena.getBoundingClientRect();
+        var px = prc ? (prc.left - pa.left + prc.width * 0.5) : info.w * 0.5;
+        var py = prc ? (prc.top - pa.top + prc.height * 0.5) : info.h * 0.45;
+        spawnStars(px, py, 26);
+        ripples.push({ x: px, y: py, r: 10, maxR: 98, life: 0, maxLife: 0.55, col: '#fde047' });
+        popup(arena, Math.min(80, Math.max(20, (px / info.w) * 100)), Math.max(18, (py / info.h) * 100 - 12),
+          streak >= 2 ? ('AWESOME ×' + streak + '! ⭐') : 'AWESOME! ⭐', 'mint');
+        if (streak >= 2) playSound('combo', streak);
+      } else if (mode === 'shop') {
+        spawnCoinFountain(info.w * 0.5, info.h * 0.34);
+        popup(arena, 50, 9,
+          streak >= 2 ? ('KA-CHING ×' + streak + '! 🛒') : 'PAID! ✅', 'gold');
+        playSound('ka-ching', streak);
       }
     }
   }
