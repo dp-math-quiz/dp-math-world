@@ -6,6 +6,40 @@
    Gold #fbbf24 is decorative/large-text only on navy (never small body text);
    saffron buttons use dark text #1a1002 on #FF9933 (≈7:1), not white (≈2.3:1 ✗).
    Focus ring --dp-focus is ≥3:1 against both backgrounds. */
+/* Self-hosted Manjari Malayalam font (offline-guaranteed, crisp ന്റ/ന്റെ conjuncts) */
+@font-face {
+  font-family: 'Manjari';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/manjari-400-ml.woff2') format('woff2');
+  unicode-range: U+0307, U+0323, U+0951-0952, U+0964-0965, U+0B83, U+0D00-0D7F, U+1CDA, U+1CF2, U+200C-200D, U+20B9, U+25CC, U+A830-A832;
+}
+@font-face {
+  font-family: 'Manjari';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/manjari-400-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Manjari';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/manjari-700-ml.woff2') format('woff2');
+  unicode-range: U+0307, U+0323, U+0951-0952, U+0964-0965, U+0B83, U+0D00-0D7F, U+1CDA, U+1CF2, U+200C-200D, U+20B9, U+25CC, U+A830-A832;
+}
+@font-face {
+  font-family: 'Manjari';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/manjari-700-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root{
   --dp-bg:#02081c; --dp-bg-2:#0a194e; --dp-surface:rgba(255,255,255,.96);
   --dp-surface-2:#f8fafc; --dp-on-surface:#0f172a; --dp-on-surface-muted:#475569;
@@ -18,8 +52,8 @@
   --dp-shadow:0 18px 45px rgba(2,6,23,.62);
   --dp-r-sm:10px; --dp-r:14px; --dp-r-lg:18px; --dp-r-pill:999px;
   --dp-s1:.25rem; --dp-s2:.5rem; --dp-s3:.75rem; --dp-s4:1rem; --dp-s5:1.5rem; --dp-s6:2rem;
-  --dp-font:'Plus Jakarta Sans','Noto Sans Malayalam','Noto Sans Devanagari','Noto Sans Tamil','Noto Sans Telugu',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --dp-font-display:'Cinzel','Plus Jakarta Sans','Noto Sans Malayalam','Noto Sans Devanagari','Noto Sans Tamil','Noto Sans Telugu',Georgia,serif;
+  --dp-font:'Plus Jakarta Sans','Manjari','Noto Sans Malayalam','Noto Sans Devanagari','Noto Sans Tamil','Noto Sans Telugu',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --dp-font-display:'Cinzel','Plus Jakarta Sans','Manjari','Noto Sans Malayalam','Noto Sans Devanagari','Noto Sans Tamil','Noto Sans Telugu',Georgia,serif;
   --dp-font-mono:ui-monospace,"SF Mono",Consolas,monospace;
   --dp-tap:44px; --dp-max:74rem;
   --dp-gold-soft:#d9a441;
