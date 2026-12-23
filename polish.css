@@ -1060,7 +1060,9 @@ body.sbg-fullscreen .sbg-play{overflow:hidden}
   }
   body.sbg-fullscreen .sbg-arena,
   body.sbg-fullscreen .sbg-frog-arena,
-  body.sbg-fullscreen .sbg-rk-sky{
+  body.sbg-fullscreen .sbg-rk-sky,
+  body.sbg-fullscreen .sbg-balloon-arena,
+  body.sbg-fullscreen .sbg-treasure-arena{
     flex:1 1 auto!important;
     min-height:420px!important;
     height:100%!important;
@@ -1074,6 +1076,9 @@ body.sbg-fullscreen .sbg-play{overflow:hidden}
   body.sbg-fullscreen .sbg-arena:not(.sbg-arena-shoot){min-height:340px!important;height:340px!important}
   body.sbg-fullscreen .sbg-frog-arena{min-height:300px!important;height:300px!important}
   body.sbg-fullscreen .sbg-rk-sky{min-height:320px!important;height:320px!important}
+  body.sbg-fullscreen .sbg-balloon-arena,
+  body.sbg-fullscreen .sbg-treasure-arena,
+  body.sbg-fullscreen .sbg-arena-shoot{min-height:330px!important;height:330px!important}
 }
 
 /* Frog Jump — HD Layered Pond, Sunrays & Lotus Flowers */
@@ -1154,5 +1159,168 @@ body.sbg-fullscreen .sbg-play{overflow:hidden}
   backdrop-filter:blur(6px);box-shadow:0 4px 12px rgba(0,0,0,.35);
 }
 @media(prefers-reduced-motion:reduce){
-  .sbg-hd-canvas,.sbg-hd-popup,.sbg-hd-shake,.sbg-hd-shake-hard,.sbg-hd-combo,.sbg-rk-moon-svg{animation:none!important}
+  .sbg-hd-canvas,.sbg-hd-popup,.sbg-hd-shake,.sbg-hd-shake-hard,.sbg-hd-combo,.sbg-rk-moon-svg,.sbg-hd-balloon,.sbg-hd-coin,.sbg-target{animation:none!important}
+}
+
+/* =====================================================================
+   HD BATCH 2: Balloon Pop, Treasure Coins & Shoot the Answer
+   ===================================================================== */
+/* 1. Balloon Pop — Sunlit Carnival Sky Arena */
+.sbg-balloon-theme{background:linear-gradient(165deg,#e0f2fe 0%,#fef3c7 55%,#fce7f3 100%)!important}
+.sbg-balloon-arena{
+  position:relative;width:100%;border-radius:22px;overflow:hidden;
+  border:3px solid #ffffff;
+  background:
+    radial-gradient(circle at 84% 16%,rgba(254,249,195,.98) 0,rgba(253,224,71,.35) 16%,transparent 40%),
+    linear-gradient(180deg,#38bdf8 0%,#7dd3fc 48%,#e0f2fe 86%,#bbf7d0 100%);
+  box-shadow:inset 0 -18px 36px rgba(14,116,144,.18),0 16px 34px rgba(10,25,78,.2);
+  display:flex;align-items:center;justify-content:center;padding:3rem 1.2rem 1.6rem;
+}
+.sbg-bunting{
+  position:absolute;top:0;left:0;right:0;height:32px;z-index:4;
+  display:flex;justify-content:space-around;pointer-events:none;
+}
+.sbg-bunting i{
+  display:block;width:0;height:0;
+  border-left:16px solid transparent;border-right:16px solid transparent;
+  border-top:26px solid #f43f5e;filter:drop-shadow(0 3px 4px rgba(0,0,0,.18));
+}
+.sbg-bunting i:nth-child(4n+2){border-top-color:#facc15}
+.sbg-bunting i:nth-child(4n+3){border-top-color:#22c55e}
+.sbg-bunting i:nth-child(4n){border-top-color:#8b5cf6}
+.sbg-balloon-grid{
+  position:relative;z-index:5;width:100%;max-width:560px;
+  display:grid;grid-template-columns:1fr 1fr;gap:1.6rem 1.8rem;place-items:center;
+}
+.sbg-hd-balloon{
+  position:relative;width:128px;height:146px;border:none;border-radius:50% 50% 47% 47% / 44% 44% 56% 56%;
+  background:radial-gradient(circle at 32% 28%,#fda4af 0%,#f43f5e 45%,#be123c 100%);
+  color:#ffffff;font-family:'Baloo 2','Plus Jakarta Sans',sans-serif;
+  font-size:clamp(1.85rem,3.4vw,2.55rem);font-weight:900;cursor:pointer;
+  box-shadow:inset -10px -14px 24px rgba(0,0,0,.22),inset 8px 10px 18px rgba(255,255,255,.35),0 18px 26px rgba(10,25,78,.28);
+  text-shadow:0 3px 8px rgba(0,0,0,.38);
+  animation:sbg-bl-float 2.8s ease-in-out infinite;
+  transition:transform .16s cubic-bezier(.34,1.56,.64,1),filter .16s ease,opacity .25s ease;
+}
+.sbg-hd-balloon::before{
+  content:"";position:absolute;top:16%;left:20%;width:24px;height:42px;
+  border-radius:50%;background:rgba(255,255,255,.52);transform:rotate(24deg);pointer-events:none;
+}
+.sbg-hd-balloon::after{
+  content:"";position:absolute;left:50%;bottom:-34px;width:2px;height:36px;
+  transform:translateX(-50%);background:rgba(15,23,42,.42);pointer-events:none;
+}
+.sbg-hd-balloon:nth-child(2){background:radial-gradient(circle at 32% 28%,#7dd3fc 0%,#0284c7 46%,#0369a1 100%);animation-delay:-.7s}
+.sbg-hd-balloon:nth-child(3){background:radial-gradient(circle at 32% 28%,#fde047 0%,#f59e0b 48%,#b45309 100%);animation-delay:-1.4s;color:#422006;text-shadow:0 2px 0 rgba(255,255,255,.5)}
+.sbg-hd-balloon:nth-child(4){background:radial-gradient(circle at 32% 28%,#86efac 0%,#16a34a 48%,#166534 100%);animation-delay:-2.1s}
+.sbg-hd-balloon:hover:not(:disabled){transform:scale(1.1) translateY(-6px);filter:brightness(1.08)}
+.sbg-hd-balloon.sbg-right{
+  transform:scale(1.18)!important;
+  box-shadow:0 0 0 6px #fde047,0 0 32px rgba(250,204,21,.9)!important;
+}
+.sbg-hd-balloon.sbg-wrong{opacity:.42;filter:grayscale(.6);transform:scale(.88)}
+@keyframes sbg-bl-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+
+/* 2. Treasure Coins — Royal Gold Vault Arena */
+.sbg-treasure-theme{background:linear-gradient(160deg,#1e1b4b 0%,#312e81 48%,#451a03 100%)!important;color:#fef3c7!important}
+.sbg-treasure-theme .fm-play-head,.sbg-treasure-theme .fm-question,.sbg-treasure-theme .fm-feedback{color:#fef3c7!important}
+.sbg-treasure-arena{
+  position:relative;width:100%;border-radius:22px;overflow:hidden;
+  border:3px solid rgba(251,191,36,.75);
+  background:
+    radial-gradient(ellipse 65% 40% at 50% 84%,rgba(251,191,36,.42),transparent 70%),
+    radial-gradient(ellipse 72% 68% at 50% 6%,rgba(253,224,71,.24),transparent 68%),
+    linear-gradient(180deg,#0f172a 0%,#1e1b4b 52%,#451a03 88%,#78350f 100%);
+  box-shadow:inset 0 0 54px rgba(0,0,0,.55),0 18px 36px rgba(2,6,23,.5);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:1.4rem 1.2rem 5.2rem;
+}
+.sbg-chest-svg{
+  position:absolute;bottom:8px;left:50%;transform:translateX(-50%);
+  width:146px;height:78px;z-index:4;pointer-events:none;
+  filter:drop-shadow(0 6px 18px rgba(251,191,36,.5));
+}
+.sbg-coin-grid{
+  position:relative;z-index:5;width:100%;max-width:480px;
+  display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;place-items:center;
+}
+.sbg-hd-coin{
+  position:relative;width:132px;height:132px;border-radius:50%;
+  border:6px solid #fef08a;
+  background:
+    radial-gradient(circle at 30% 26%,#fefce8 0%,#fde047 28%,#eab308 62%,#a16207 100%);
+  color:#422006;font-family:'Baloo 2','Plus Jakarta Sans',sans-serif;
+  font-size:clamp(1.95rem,3.6vw,2.75rem);font-weight:900;cursor:pointer;
+  box-shadow:inset 0 0 0 6px #ca8a04,inset 0 0 18px rgba(255,255,255,.5),0 16px 28px rgba(0,0,0,.45),0 0 22px rgba(250,204,21,.28);
+  text-shadow:0 2px 0 rgba(255,255,255,.65);
+  animation:sbg-coin-bob 2.6s ease-in-out infinite;
+  transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .18s ease,opacity .22s ease;
+}
+.sbg-hd-coin:nth-child(2){animation-delay:-.65s}
+.sbg-hd-coin:nth-child(3){animation-delay:-1.3s}
+.sbg-hd-coin:nth-child(4){animation-delay:-1.95s}
+.sbg-hd-coin:hover:not(:disabled){
+  transform:scale(1.12) translateY(-5px);
+  box-shadow:inset 0 0 0 6px #ca8a04,0 0 0 5px #fde047,0 20px 34px rgba(0,0,0,.5),0 0 34px rgba(250,204,21,.75);
+}
+.sbg-hd-coin.sbg-right{
+  transform:scale(1.16)!important;
+  box-shadow:inset 0 0 0 6px #16a34a,0 0 0 6px #fde047,0 0 42px rgba(250,204,21,.95)!important;
+}
+.sbg-hd-coin.sbg-wrong{opacity:.4;filter:grayscale(.75)}
+@keyframes sbg-coin-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* 3. Shoot the Answer — Neon Target Range */
+.sbg-shoot-theme{background:linear-gradient(155deg,#090d24 0%,#111e48 55%,#1e1b4b 100%)!important;color:#f8fafc!important}
+.sbg-shoot-theme .fm-play-head,.sbg-shoot-theme .fm-question,.sbg-shoot-theme .fm-feedback{color:#f8fafc!important}
+.sbg-arena-shoot{
+  background:
+    repeating-linear-gradient(0deg,rgba(56,189,248,.09) 0 1px,transparent 1px 44px),
+    repeating-linear-gradient(90deg,rgba(56,189,248,.09) 0 1px,transparent 1px 44px),
+    radial-gradient(circle at 50% 50%,rgba(56,189,248,.22),transparent 65%),
+    linear-gradient(180deg,#020617 0%,#0b1a4a 100%)!important;
+  border:3px solid rgba(56,189,248,.65)!important;
+  box-shadow:inset 0 0 44px rgba(2,6,23,.7),0 18px 36px rgba(2,6,23,.5)!important;
+  position:relative;overflow:hidden!important;
+}
+.sbg-arena-shoot .sbg-target{
+  z-index:5!important;width:96px!important;height:96px!important;
+  border:4px solid #ffffff!important;
+  background:repeating-radial-gradient(circle,#ef4444 0 12px,#ffffff 12px 24px)!important;
+  box-shadow:0 0 24px rgba(56,189,248,.48),0 10px 22px rgba(0,0,0,.45)!important;
+  animation:sbg-tgt-pulse 2.1s ease-in-out infinite;
+  cursor:crosshair!important;
+}
+.sbg-arena-shoot .sbg-target:hover:not(:disabled){
+  transform:translate(-50%,-50%) scale(1.16)!important;
+  box-shadow:0 0 0 5px #fde047,0 0 36px rgba(56,189,248,.9)!important;
+}
+.sbg-arena-shoot .sbg-target span{
+  background:rgba(15,23,42,.9)!important;color:#fde047!important;
+  border:2px solid #fde047!important;padding:.18rem .52rem!important;border-radius:999px!important;
+  font-size:1.35rem!important;font-weight:900!important;
+  box-shadow:0 2px 8px rgba(0,0,0,.5);
+}
+@keyframes sbg-tgt-pulse{
+  0%,100%{transform:translate(-50%,-50%) scale(1)}
+  50%{transform:translate(-50%,-50%) scale(1.06)}
+}
+.sbg-hd-laser{
+  position:absolute;height:6px;border-radius:999px;z-index:8;
+  transform-origin:0 50%;pointer-events:none;
+  animation:sbg-laser-fade .28s ease-out forwards;
+}
+.sbg-hd-laser.is-right{background:linear-gradient(90deg,#38bdf8,#fde047,#ffffff);box-shadow:0 0 16px #38bdf8}
+.sbg-hd-laser.is-wrong{background:linear-gradient(90deg,#fb7185,#f97316);box-shadow:0 0 14px #f97316}
+@keyframes sbg-laser-fade{0%{opacity:1;height:7px}100%{opacity:0;height:2px}}
+.sbg-turret{
+  position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);z-index:6;
+  width:56px;height:26px;border-radius:28px 28px 0 0;pointer-events:none;
+  background:linear-gradient(180deg,#38bdf8,#0369a1);
+  border:2px solid #bae6fd;box-shadow:0 0 18px rgba(56,189,248,.8);
+}
+@media(max-width:640px){
+  .sbg-hd-balloon{width:98px;height:112px;font-size:1.65rem}
+  .sbg-hd-coin{width:102px;height:102px;font-size:1.75rem}
+  .sbg-arena-shoot .sbg-target{width:76px!important;height:76px!important}
 }
