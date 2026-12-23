@@ -931,6 +931,11 @@ html[lang="ml"] body{font-family:'Noto Sans Malayalam','Baloo Chettan 2','Plus J
 html[lang="hi"] body{font-family:'Noto Sans Devanagari','Baloo 2','Plus Jakarta Sans',sans-serif}
 html[lang="ta"] body{font-family:'Noto Sans Tamil','Plus Jakarta Sans',sans-serif}
 html[lang="te"] body{font-family:'Noto Sans Telugu','Plus Jakarta Sans',sans-serif}
+.lp-lang-notice{
+  margin:.35rem 0 .6rem;padding:.45rem .8rem;border-radius:10px;
+  background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;
+  font-size:.82rem;font-weight:700;line-height:1.4;
+}
 #competitiveExams .lp-tile-actions .lp-btn{white-space:normal!important;max-width:100%;text-align:center;line-height:1.25}
 @media(max-width:640px){
   .dp-lang-switch button{min-width:30px!important;padding:0 .38rem;font-size:.76rem}
