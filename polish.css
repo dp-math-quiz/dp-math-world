@@ -1062,7 +1062,9 @@ body.sbg-fullscreen .sbg-play{overflow:hidden}
   body.sbg-fullscreen .sbg-frog-arena,
   body.sbg-fullscreen .sbg-rk-sky,
   body.sbg-fullscreen .sbg-balloon-arena,
-  body.sbg-fullscreen .sbg-treasure-arena{
+  body.sbg-fullscreen .sbg-treasure-arena,
+  body.sbg-fullscreen .sbg-tap-arena,
+  body.sbg-fullscreen .sbg-shop-arena{
     flex:1 1 auto!important;
     min-height:420px!important;
     height:100%!important;
@@ -1323,4 +1325,86 @@ body.sbg-fullscreen .sbg-play{overflow:hidden}
   .sbg-hd-balloon{width:98px;height:112px;font-size:1.65rem}
   .sbg-hd-coin{width:102px;height:102px;font-size:1.75rem}
   .sbg-arena-shoot .sbg-target{width:76px!important;height:76px!important}
+  .sbg-hd-tap{min-height:92px!important;font-size:1.9rem!important}
+}
+
+/* =====================================================================
+   HD BATCH 3: Tap & Win (Candy Arcade) + Shopkeeper (HD DP Mini-Mart)
+   ===================================================================== */
+/* 1. Tap & Win — Rainbow Candy Arcade Arena */
+.sbg-tap-theme{background:linear-gradient(155deg,#e0e7ff 0%,#fce7f3 50%,#fef9c3 100%)!important}
+.sbg-tap-arena{
+  position:relative;width:100%;border-radius:22px;overflow:hidden;
+  border:3px solid #ffffff;
+  background:
+    radial-gradient(circle at 18% 22%,rgba(244,114,182,.26),transparent 42%),
+    radial-gradient(circle at 82% 76%,rgba(56,189,248,.28),transparent 44%),
+    linear-gradient(160deg,#1e1b4b 0%,#312e81 48%,#4c1d95 100%);
+  box-shadow:inset 0 0 46px rgba(0,0,0,.38),0 18px 36px rgba(10,25,78,.28);
+  display:flex;align-items:center;justify-content:center;padding:1.6rem;
+}
+.sbg-tap-grid{
+  position:relative;z-index:5;width:100%;max-width:520px;
+  display:grid;grid-template-columns:1fr 1fr;gap:1.3rem;
+}
+.sbg-hd-tap{
+  min-height:128px;border:3px solid rgba(255,255,255,.85);border-radius:26px;
+  font-family:'Baloo 2','Plus Jakarta Sans',sans-serif;
+  font-size:clamp(2.2rem,4vw,3.1rem);font-weight:900;color:#ffffff;cursor:pointer;
+  background:linear-gradient(180deg,#fb7185 0%,#e11d48 100%);
+  box-shadow:0 10px 0 #9f1239,0 18px 28px rgba(0,0,0,.35),inset 0 6px 12px rgba(255,255,255,.38);
+  text-shadow:0 3px 6px rgba(0,0,0,.35);
+  transition:transform .12s cubic-bezier(.34,1.56,.64,1),box-shadow .12s ease,filter .14s ease;
+}
+.sbg-hd-tap:nth-child(2){
+  background:linear-gradient(180deg,#38bdf8 0%,#0284c7 100%);
+  box-shadow:0 10px 0 #075985,0 18px 28px rgba(0,0,0,.35),inset 0 6px 12px rgba(255,255,255,.38);
+}
+.sbg-hd-tap:nth-child(3){
+  background:linear-gradient(180deg,#fde047 0%,#f59e0b 100%);
+  color:#422006;text-shadow:0 2px 0 rgba(255,255,255,.65);
+  box-shadow:0 10px 0 #b45309,0 18px 28px rgba(0,0,0,.35),inset 0 6px 12px rgba(255,255,255,.48);
+}
+.sbg-hd-tap:nth-child(4){
+  background:linear-gradient(180deg,#4ade80 0%,#16a34a 100%);
+  box-shadow:0 10px 0 #166534,0 18px 28px rgba(0,0,0,.35),inset 0 6px 12px rgba(255,255,255,.38);
+}
+.sbg-hd-tap:hover:not(:disabled){transform:translateY(-4px) scale(1.04);filter:brightness(1.08)}
+.sbg-hd-tap:active:not(:disabled){transform:translateY(6px) scale(.98);box-shadow:0 3px 0 rgba(0,0,0,.4)}
+.sbg-hd-tap.sbg-right{
+  transform:scale(1.08)!important;
+  box-shadow:0 0 0 6px #fde047,0 0 38px rgba(250,204,21,.95),0 10px 0 #15803d!important;
+}
+.sbg-hd-tap.sbg-wrong{opacity:.42;filter:grayscale(.65)}
+
+/* 2. Shopkeeper — HD DP Mini-Mart & Digital Register */
+.sbg-shop-arena{
+  position:relative;width:100%;border-radius:22px;overflow:hidden;
+  border:3px solid #fde68a;padding:.5rem .8rem;
+  background:
+    radial-gradient(ellipse 70% 40% at 50% 0%,rgba(254,240,138,.45),transparent 65%),
+    linear-gradient(180deg,#fff7ed 0%,#fef3c7 52%,#dcfce7 100%);
+  box-shadow:inset 0 -16px 32px rgba(180,83,9,.12),0 16px 34px rgba(10,25,78,.2);
+  display:flex;align-items:center;justify-content:center;
+}
+.sbg-shop-arena .sbg-shop-stage{position:relative;z-index:5;max-width:680px;gap:.4rem}
+.sbg-shop-arena .sbg-shop-buddy{width:84px;height:84px}
+.sbg-shop-arena .sbg-shop-tray{min-height:66px;padding:.4rem .7rem;gap:.25rem}
+.sbg-shop-led{
+  display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  background:linear-gradient(180deg,#0f172a,#1e293b);
+  border:2.5px solid #475569;border-radius:14px;padding:.4rem .85rem;
+  color:#4ade80;font-family:'Courier New',monospace;font-weight:900;
+  box-shadow:inset 0 2px 10px rgba(0,0,0,.65),0 6px 14px rgba(0,0,0,.18);
+}
+.sbg-shop-led span{font-size:.78rem;color:#94a3b8;letter-spacing:.08em}
+.sbg-shop-led strong{font-size:1.55rem;color:#4ade80;text-shadow:0 0 12px rgba(74,222,128,.65)}
+.sbg-note{
+  border-radius:10px!important;border:2px dashed rgba(255,255,255,.72)!important;
+  box-shadow:0 5px 0 rgba(0,0,0,.22),0 8px 14px rgba(0,0,0,.15)!important;
+  position:relative;overflow:hidden;letter-spacing:.02em;
+}
+.sbg-note:active:not(:disabled),.sbg-coin-btn:active:not(:disabled){transform:translateY(3px)!important}
+.sbg-coin-btn{
+  box-shadow:0 4px 0 #92400e,0 7px 12px rgba(0,0,0,.2),inset 0 2px 6px rgba(255,255,255,.45)!important;
 }
