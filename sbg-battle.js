@@ -383,7 +383,8 @@
 
   function runCountdown() {
     if (cdTimer) { clearInterval(cdTimer); cdTimer = null; }
-    beep(523, 0.14, 0.16);
+    if (global.sbgAudio) global.sbgAudio.countdownStep(3);
+    else beep(523, 0.14, 0.16);
     var ov0 = document.getElementById('btCountdown');
     if (ov0 && battle) {
       ov0.innerHTML = '<div class="bt-cd-num" id="btCdNum" style="display:block;opacity:1;color:#fde047">' + battle.countdown + '</div>';
@@ -393,17 +394,21 @@
       battle.countdown--;
       var ov = document.getElementById('btCountdown');
       if (battle.countdown > 0) {
-        beep(battle.countdown === 2 ? 622 : 740, 0.14, 0.17);
+        if (global.sbgAudio) global.sbgAudio.countdownStep(battle.countdown);
+        else beep(battle.countdown === 2 ? 622 : 740, 0.14, 0.17);
         if (ov) ov.innerHTML = '<div class="bt-cd-num" id="btCdNum" style="display:block;opacity:1;color:#fde047">' + battle.countdown + '</div>';
       } else if (battle.countdown === 0) {
-        beep(1046, 0.34, 0.2);
+        if (global.sbgAudio) {
+          global.sbgAudio.countdownStep(0);
+          global.sbgAudio.startAmbient(battle.game);
+        } else { beep(1046, 0.34, 0.2); }
         if (ov) ov.innerHTML = '<div class="bt-cd-num is-go" id="btCdNum" style="display:block;opacity:1;color:#4ade80">' + T().cdGo + '</div>';
       } else {
         clearInterval(cdTimer); cdTimer = null;
         battle.countdown = null;
         if (ov && ov.parentNode) ov.parentNode.removeChild(ov);
       }
-    }, 820);
+    }, 900);
   }
 
   function start(gameId) {
@@ -435,6 +440,7 @@
 
   function quit() {
     if (cdTimer) { clearInterval(cdTimer); cdTimer = null; }
+    if (global.sbgAudio) { global.sbgAudio.stopAmbient(); }
     battle = null;
     var player = document.getElementById('fmPlayer');
     var setup = document.getElementById('fmSetup');
@@ -473,19 +479,25 @@
         pulsePad(pNum, 'is-good');
         if (st.game === 'tug') {
           st.tugPos += (pNum === 1 ? -1 : 1);
-          playSfx('right');
+          if (global.sbgAudio) global.sbgAudio.ropeTug(); else playSfx('right');
           var rope = document.getElementById('btRope');
           if (rope) rope.style.left = (50 + (st.tugPos / st.target) * 34) + '%';
           var ts = document.querySelector('.bt-tug-score');
           if (ts) ts.textContent = Math.abs(st.tugPos) + ' / ' + st.target;
           if (Math.abs(st.tugPos) >= st.target) {
             st.winner = st.tugPos < 0 ? 1 : 2;
-            playSfx('win');
+            if (global.sbgAudio) global.sbgAudio.victoryCheer(st.winner); else playSfx('win');
             render();
             return;
           }
         } else {
-          playSfx(st.game === 'boat' ? 'boat' : st.game === 'kite' ? 'kite' : 'rocket');
+          if (global.sbgAudio) {
+            if (st.game === 'boat') global.sbgAudio.oarSplash(p.score >= 7);
+            else if (st.game === 'kite') global.sbgAudio.kiteWhoosh();
+            else global.sbgAudio.rocketTurbo();
+          } else {
+            playSfx(st.game === 'boat' ? 'boat' : st.game === 'kite' ? 'kite' : 'rocket');
+          }
           var pct = Math.min(78, 3 + (p.score / st.target) * 75);
           var mv = document.getElementById('btMover' + pNum);
           if (mv) mv.style.bottom = pct + '%';
@@ -493,7 +505,7 @@
           if (ks) ks.style.height = (pct + 6) + '%';
           if (p.score >= st.target) {
             st.winner = pNum;
-            playSfx('win');
+            if (global.sbgAudio) global.sbgAudio.victoryCheer(st.winner); else playSfx('win');
             render();
             return;
           }
@@ -506,7 +518,7 @@
       } else {
         p.input = '';
         pulsePad(pNum, 'is-bad');
-        playSfx('wrong');
+        if (global.sbgAudio) global.sbgAudio.wrong(); else playSfx('wrong');
       }
     } else if (p.input.length < 5) {
       p.input += k;
