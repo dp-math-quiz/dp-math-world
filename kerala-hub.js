@@ -28,10 +28,9 @@
     root.setAttribute('lang', 'ml');
 
     if (!state.psc.subjectId) {
-      var total = d.subjects.reduce(function (acc, s) { return acc + s.qs.length; }, 0);
       root.innerHTML =
         '<div class="kh-head">' +
-          '<span class="lp-status lp-status-live">LIVE · ' + total + ' ചോദ്യങ്ങൾ · മലയാളം മാത്രം</span>' +
+          '<span class="lp-status lp-status-live">LIVE · മലയാളം മാത്രം</span>' +
           '<h3 class="lp-h">🏛️ കേരള പിഎസ്‌സി — LD Clerk (LDC)</h3>' +
           '<p class="lp-note">' + esc(d.subtitle) + '</p>' +
           '<label class="kh-neg-toggle">' +
@@ -45,7 +44,7 @@
               '<span class="kh-card-top"><span class="kh-ico">' + s.icon + '</span><span class="kh-badge">' + esc(s.marks) + '</span></span>' +
               '<strong>' + esc(s.name) + '</strong>' +
               '<span class="kh-desc">' + esc(s.desc) + '</span>' +
-              '<span class="kh-meta">' + s.qs.length + ' ചോദ്യങ്ങൾ · തുടങ്ങൂ →</span>' +
+              '<span class="kh-meta">തുടങ്ങൂ →</span>' +
             '</button>';
           }).join('') +
         '</div>';
@@ -156,24 +155,23 @@
     var chLabel = function (c) { return isMl ? chNum(c) + c.ml : c.name; };
     var chSub = function (c) { return isMl ? c.name.replace(/^\d+\.\s*/, '') : c.ml; };
     var gBadge = isMl
-      ? (gKey === 'class9' ? 'SCERT പുതിയ സിലബസ് · 15 അധ്യായങ്ങൾ · 60 ചോദ്യങ്ങൾ' : 'SCERT പുതിയ സിലബസ് · 13 അധ്യായങ്ങൾ · 65 ചോദ്യങ്ങൾ')
-      : g.badge;
+      ? (gKey === 'class9' ? 'SCERT പുതിയ സിലബസ് · മലയാളം മീഡിയം' : 'SSLC ബോർഡ് സ്പെഷ്യൽ · മലയാളം മീഡിയം')
+      : (gKey === 'class9' ? 'SCERT NEW SYLLABUS · ENGLISH MEDIUM' : 'SSLC BOARD SPECIAL · ENGLISH MEDIUM');
     var gName = isMl ? (gKey === 'class9' ? 'Class 9' : 'SSLC') : g.label;
+    var headingText = gKey === 'sslc'
+      ? (isMl ? '🏆 കേരള SSLC — ഗണിതം' : '🏆 Kerala SSLC — Mathematics')
+      : (isMl ? '📘 കേരള SCERT — Class 9 ഗണിതം' : '📘 Kerala SCERT — Class 9 Mathematics');
 
     if (!state.scert.chapterId) {
       root.innerHTML =
         '<div class="kh-head">' +
           '<span class="lp-status lp-status-live">' + esc(gBadge) + '</span>' +
-          '<h3 class="lp-h">' + (isMl ? '📘 കേരള സ്റ്റേറ്റ് സിലബസ് (SCERT) — Class 9 &amp; SSLC' : '📘 Kerala State Syllabus (SCERT) — Class 9 &amp; SSLC') + '</h3>' +
-          '<p class="lp-note">' + (isMl ? 'SCERT കേരള പാഠപുസ്തകത്തിലെ മലയാളം മീഡിയം പദങ്ങൾ ഉപയോഗിച്ചുള്ള അധ്യായം തിരിച്ചുള്ള പരിശീലനം.' : esc(d.subtitle)) + '</p>' +
+          '<h3 class="lp-h">' + headingText + '</h3>' +
+          '<p class="lp-note">' + (isMl ? 'SCERT കേരള പാഠപുസ്തകത്തിലെ മലയാളം മീഡിയം പദങ്ങൾ ഉപയോഗിച്ചുള്ള അധ്യായം തിരിച്ചുള്ള പരിശീലനം.' : 'Chapter-wise practice aligned to the latest SCERT Kerala Mathematics textbook.') + '</p>' +
           '<div class="kh-switch-row">' +
             '<div class="kh-tabs kh-med-tabs" role="tablist" aria-label="Medium">' +
               '<button type="button" class="kh-tab kh-tab-med' + (!isMl ? ' is-active' : '') + '" onclick="window.khScertMedium(\'en\')">English Medium</button>' +
               '<button type="button" class="kh-tab kh-tab-med' + (isMl ? ' is-active' : '') + '" lang="ml" onclick="window.khScertMedium(\'ml\')">മലയാളം മീഡിയം</button>' +
-            '</div>' +
-            '<div class="kh-tabs" role="tablist" aria-label="Class">' +
-              '<button type="button" class="kh-tab' + (gKey === 'class9' ? ' is-active' : '') + '" onclick="window.khScertGrade(\'class9\')">' + (isMl ? 'Class 9 (15 അധ്യായം · 60 Q)' : 'Class 9 (15 Ch · 60 Q)') + '</button>' +
-              '<button type="button" class="kh-tab' + (gKey === 'sslc' ? ' is-active' : '') + '" onclick="window.khScertGrade(\'sslc\')">' + (isMl ? 'SSLC (13 അധ്യായം · 65 Q)' : 'SSLC (13 Ch · 65 Q)') + '</button>' +
             '</div>' +
           '</div>' +
         '</div>' +
@@ -183,7 +181,7 @@
               '<span class="kh-card-top"><span class="kh-ico">📐</span><span class="kh-badge">' + esc(gName) + ' · ' + (isMl ? 'മലയാളം' : 'EN') + '</span></span>' +
               '<strong>' + esc(chLabel(c)) + '</strong>' +
               '<span class="kh-desc" lang="' + (isMl ? 'en' : 'ml') + '">' + esc(chSub(c)) + '</span>' +
-              '<span class="kh-meta">' + (isMl ? c.qs.length + ' ചോദ്യങ്ങൾ · തുടങ്ങൂ →' : c.qs.length + ' verified Qs · Start →') + '</span>' +
+              '<span class="kh-meta">' + (isMl ? 'തുടങ്ങൂ →' : 'Start →') + '</span>' +
             '</button>';
           }).join('') +
         '</div>';
@@ -256,6 +254,13 @@
 
   window.khScertMedium = function (m) { state.scert.medium = (m === 'ml' ? 'ml' : 'en'); renderScert(); };
   window.khScertGrade = function (gKey) { state.scert.grade = gKey; state.scert.chapterId = null; renderScert(); };
+  window.khOpenScert = function (gKey) {
+    state.scert.grade = (gKey === 'sslc' ? 'sslc' : 'class9');
+    state.scert.chapterId = null;
+    state.scert.done = false;
+    if (typeof window.lpShowView === 'function') window.lpShowView('kerala-scert');
+    else renderScert();
+  };
   window.khScertStart = function (id) {
     state.scert.chapterId = id; state.scert.idx = 0; state.scert.picked = null; state.scert.correct = 0; state.scert.done = false;
     renderScert();
