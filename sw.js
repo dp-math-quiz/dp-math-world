@@ -8,7 +8,7 @@
 'use strict';
 
 /* Bump this on each release: 'v2', 'v3', ... */
-const VERSION = '20261223-fix4pack';
+const VERSION = '20261223-psc3';
 const STATIC_CACHE = 'dp-math-world-static-' + VERSION;
 const RUNTIME_CACHE = 'dp-math-world-runtime-' + VERSION;
 const CURRENT_CACHES = [STATIC_CACHE, RUNTIME_CACHE];
@@ -42,6 +42,7 @@ const PRECACHE_URLS = [
   './kerala-psc-questions.js',
   './kerala-psc-extra.js',
   './kerala-psc-extra2.js',
+  './kerala-psc-extra3.js',
   './kerala-gen.js',
   './kerala-scert-questions.js',
   './kerala-scert-ml.js',
