@@ -77,29 +77,90 @@
     src.start(at); src.stop(at + dur + 0.05);
   }
 
-  /* ---- Spoken Voice (Web Speech API) ---- */
-  function speak(text, rate, pitch) {
+  /* ---- Cute Character Audio (Kid voices + Cartoon Frog Ribbit!) ---- */
+  function frogRibbit() {
     if (!soundOn()) return;
-    try {
-      if (!('speechSynthesis' in global)) return;
-      global.speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(String(text));
-      u.rate = rate || 1.08;
-      u.pitch = pitch || 1.1;
-      u.volume = 0.92;
-      var lang = typeof global.sbgLang === 'function' ? global.sbgLang() : 'en';
-      var preferred = lang === 'ml' ? 'ml-IN' : lang === 'hi' ? 'hi-IN' : lang === 'ta' ? 'ta-IN' : lang === 'te' ? 'te-IN' : 'en-IN';
-      var voices = global.speechSynthesis.getVoices ? global.speechSynthesis.getVoices() : [];
-      var match = null;
-      for (var i = 0; i < voices.length; i++) {
-        if (voices[i].lang && voices[i].lang.toLowerCase().indexOf(preferred.slice(0, 2)) === 0) {
-          match = voices[i]; break;
+    var ctx = ctxGet();
+    if (!ctx) return;
+    var t = ctx.currentTime;
+    // Two bouncy bubbly cartoon frog "rib-bit!" croaks
+    [0, 0.16].forEach(function (off, i) {
+      var o = ctx.createOscillator();
+      var g = ctx.createGain();
+      o.type = 'sawtooth';
+      var f0 = i === 0 ? 185 : 220;
+      o.frequency.setValueAtTime(f0, t + off);
+      o.frequency.exponentialRampToValueAtTime(f0 * 1.9, t + off + 0.055);
+      o.frequency.exponentialRampToValueAtTime(f0 * 0.92, t + off + 0.12);
+      var lp = ctx.createBiquadFilter();
+      lp.type = 'bandpass';
+      lp.frequency.setValueAtTime(680, t + off);
+      lp.Q.setValueAtTime(2.6, t + off);
+      g.gain.setValueAtTime(0.0001, t + off);
+      g.gain.exponentialRampToValueAtTime(0.18, t + off + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + off + 0.13);
+      o.connect(lp); lp.connect(g); g.connect(ctx.destination);
+      o.start(t + off); o.stop(t + off + 0.15);
+    });
+  }
+
+  function kidChime(isLittle) {
+    if (!soundOn()) return;
+    var ctx = ctxGet();
+    if (!ctx) return;
+    var t = ctx.currentTime;
+    var notes = isLittle ? [698, 880, 1046] : [523, 659, 784];
+    notes.forEach(function (f, i) {
+      tone(ctx, f, t + i * 0.055, 0.11, 'sine', 0.10);
+    });
+  }
+
+  /* ---- Spoken Voice (Web Speech API — age-matched kid & frog profiles!) ---- */
+  function speak(text, rate, pitch, who) {
+    if (!soundOn()) return;
+    var delay = 0;
+    if (who === 'frog') { frogRibbit(); delay = 260; }
+    else if (who === 'catcher') { kidChime(true); delay = 140; }
+    else if (who === 'buddy') { kidChime(false); delay = 120; }
+
+    var profile = who === 'frog' ? { rate: 1.14, pitch: 1.92 }
+      : who === 'catcher' ? { rate: 1.10, pitch: 1.78 }
+      : who === 'buddy' ? { rate: 1.04, pitch: 1.42 }
+      : { rate: rate || 1.06, pitch: pitch || 1.38 };
+
+    var run = function () {
+      if (!soundOn()) return;
+      try {
+        if (!('speechSynthesis' in global)) return;
+        global.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(String(text));
+        u.rate = rate || profile.rate;
+        u.pitch = pitch || profile.pitch;
+        u.volume = 0.94;
+        var lang = typeof global.sbgLang === 'function' ? global.sbgLang() : 'en';
+        var preferred = lang === 'ml' ? 'ml-IN' : lang === 'hi' ? 'hi-IN' : lang === 'ta' ? 'ta-IN' : lang === 'te' ? 'te-IN' : 'en-IN';
+        var voices = global.speechSynthesis.getVoices ? global.speechSynthesis.getVoices() : [];
+        var code = preferred.slice(0, 2);
+        var match = null, femaleMatch = null;
+        for (var i = 0; i < voices.length; i++) {
+          var v = voices[i];
+          if (v.lang && v.lang.toLowerCase().indexOf(code) === 0) {
+            if (!match) match = v;
+            var nm = String(v.name || '').toLowerCase();
+            if (/female|woman|girl|lekha|sobhana|vani|kalpana|shruti|pallavi|heera|zira|samantha|aria|google/.test(nm)) {
+              femaleMatch = v;
+              if (/female|girl|lekha|sobhana|vani|kalpana|shruti|pallavi|heera|zira|samantha|aria/.test(nm)) break;
+            }
+          }
         }
-      }
-      if (match) { u.voice = match; u.lang = match.lang; }
-      else { u.lang = 'en-US'; }
-      global.speechSynthesis.speak(u);
-    } catch (e) {}
+        var chosen = femaleMatch || match;
+        if (chosen) { u.voice = chosen; u.lang = chosen.lang; }
+        else { u.lang = preferred; }
+        global.speechSynthesis.speak(u);
+      } catch (e) {}
+    };
+    if (delay > 0) setTimeout(run, delay);
+    else run();
   }
 
   function stopVoice() {
@@ -302,6 +363,8 @@
     rocketTurbo: rocketTurbo,
     ropeTug: ropeTug,
     victoryCheer: victoryCheer,
+    frogRibbit: frogRibbit,
+    kidChime: kidChime,
     wrong: wrong,
     speak: speak,
     syncMute: syncMute
