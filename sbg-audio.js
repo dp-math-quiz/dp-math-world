@@ -1,0 +1,309 @@
+/* DP MATH WORLD — Live Voice & Ambient Sound Engine (sbg-audio.js)
+ * Zero-dependency Web Audio API + Web Speech API (works offline, 0 MP3 bloat!).
+ * Features:
+ *   - Spoken countdown ("Three, Two, One, GO!") & Victory announcements
+ *   - Live looping ambient soundscapes:
+ *       boat      -> flowing Kerala backwaters + lapping river waves
+ *       kite      -> breezy sunlit sky wind
+ *       spacerace -> soft cosmic spacecraft hum
+ *       tug       -> open stadium breeze
+ *   - Action SFX: oar splash (+ Chenda beat at 7+!), kite whoosh & string zip,
+ *                 rocket turbo roar, rope tug pull, crowd applause cheer!
+ *   - Instantly respects global Mute toggle (localStorage dpStrongBaseSound).
+ */
+(function (global) {
+  'use strict';
+
+  var ambNode = null;
+  var ambGain = null;
+  var ambLfo = null;
+  var ambGame = null;
+  var chendaTimer = null;
+
+  function soundOn() {
+    try { return localStorage.getItem('dpStrongBaseSound') !== 'off'; } catch (e) { return true; }
+  }
+
+  function ctxGet() {
+    var AC = global.AudioContext || global.webkitAudioContext;
+    if (!AC) return null;
+    if (!global.sbgAudioCtx) global.sbgAudioCtx = new AC();
+    if (global.sbgAudioCtx.state === 'suspended') {
+      try { global.sbgAudioCtx.resume(); } catch (e) {}
+    }
+    return global.sbgAudioCtx;
+  }
+
+  function makeNoiseBuffer(ctx, secs) {
+    var len = Math.max(1, Math.floor(ctx.sampleRate * secs));
+    var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    var d = buf.getChannelData(0);
+    var last = 0;
+    for (var i = 0; i < len; i++) {
+      var white = Math.random() * 2 - 1;
+      // Soft pink-ish smoothing for warm natural water/wind texture
+      last = (last + 0.06 * white) / 1.06;
+      d[i] = last * 2.6;
+    }
+    return buf;
+  }
+
+  function tone(ctx, freq, at, dur, type, vol, slideTo) {
+    var o = ctx.createOscillator();
+    var g = ctx.createGain();
+    o.type = type || 'triangle';
+    o.frequency.setValueAtTime(freq, at);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(40, slideTo), at + dur);
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.exponentialRampToValueAtTime(vol || 0.16, at + Math.min(0.025, dur * 0.2));
+    g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(at); o.stop(at + dur + 0.04);
+  }
+
+  function noiseSweep(ctx, at, dur, fStart, fEnd, q, vol) {
+    var src = ctx.createBufferSource();
+    src.buffer = makeNoiseBuffer(ctx, dur + 0.05);
+    var filt = ctx.createBiquadFilter();
+    filt.type = 'bandpass';
+    filt.frequency.setValueAtTime(fStart, at);
+    if (fEnd) filt.frequency.exponentialRampToValueAtTime(Math.max(80, fEnd), at + dur);
+    filt.Q.setValueAtTime(q || 1.2, at);
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.exponentialRampToValueAtTime(vol || 0.18, at + Math.min(0.06, dur * 0.25));
+    g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+    src.connect(filt); filt.connect(g); g.connect(ctx.destination);
+    src.start(at); src.stop(at + dur + 0.05);
+  }
+
+  /* ---- Spoken Voice (Web Speech API) ---- */
+  function speak(text, rate, pitch) {
+    if (!soundOn()) return;
+    try {
+      if (!('speechSynthesis' in global)) return;
+      global.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(String(text));
+      u.rate = rate || 1.08;
+      u.pitch = pitch || 1.1;
+      u.volume = 0.92;
+      var lang = typeof global.sbgLang === 'function' ? global.sbgLang() : 'en';
+      var preferred = lang === 'ml' ? 'ml-IN' : lang === 'hi' ? 'hi-IN' : lang === 'ta' ? 'ta-IN' : lang === 'te' ? 'te-IN' : 'en-IN';
+      var voices = global.speechSynthesis.getVoices ? global.speechSynthesis.getVoices() : [];
+      var match = null;
+      for (var i = 0; i < voices.length; i++) {
+        if (voices[i].lang && voices[i].lang.toLowerCase().indexOf(preferred.slice(0, 2)) === 0) {
+          match = voices[i]; break;
+        }
+      }
+      if (match) { u.voice = match; u.lang = match.lang; }
+      else { u.lang = 'en-US'; }
+      global.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  function stopVoice() {
+    try { if ('speechSynthesis' in global) global.speechSynthesis.cancel(); } catch (e) {}
+  }
+
+  /* ---- Looping Ambient Soundscapes ---- */
+  function stopAmbient() {
+    if (chendaTimer) { clearInterval(chendaTimer); chendaTimer = null; }
+    try { if (ambNode && ambNode.stop) ambNode.stop(); } catch (e) {}
+    try { if (ambLfo && ambLfo.stop) ambLfo.stop(); } catch (e) {}
+    try { if (ambGain) ambGain.disconnect(); } catch (e) {}
+    ambNode = null; ambGain = null; ambLfo = null; ambGame = null;
+  }
+
+  function startAmbient(gameId) {
+    stopAmbient();
+    if (!soundOn()) return;
+    var ctx = ctxGet();
+    if (!ctx) return;
+    try {
+      ambGame = gameId;
+      var g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, ctx.currentTime);
+      g.connect(ctx.destination);
+      ambGain = g;
+
+      if (gameId === 'boat') {
+        // Gentle flowing Kerala backwaters with slow lapping wave modulation
+        var src = ctx.createBufferSource();
+        src.buffer = makeNoiseBuffer(ctx, 4.0);
+        src.loop = true;
+        var lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(520, ctx.currentTime);
+        var lfo = ctx.createOscillator();
+        var lfoGain = ctx.createGain();
+        lfo.frequency.setValueAtTime(0.32, ctx.currentTime);
+        lfoGain.gain.setValueAtTime(220, ctx.currentTime);
+        lfo.connect(lfoGain); lfoGain.connect(lp.frequency);
+        src.connect(lp); lp.connect(g);
+        g.gain.exponentialRampToValueAtTime(0.065, ctx.currentTime + 0.6);
+        src.start(); lfo.start();
+        ambNode = src; ambLfo = lfo;
+      } else if (gameId === 'kite' || gameId === 'tug') {
+        // Breezy sunlit sky wind
+        var wSrc = ctx.createBufferSource();
+        wSrc.buffer = makeNoiseBuffer(ctx, 4.0);
+        wSrc.loop = true;
+        var bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(gameId === 'kite' ? 680 : 420, ctx.currentTime);
+        bp.Q.setValueAtTime(0.9, ctx.currentTime);
+        var wlfo = ctx.createOscillator();
+        var wlfoG = ctx.createGain();
+        wlfo.frequency.setValueAtTime(0.22, ctx.currentTime);
+        wlfoG.gain.setValueAtTime(gameId === 'kite' ? 280 : 120, ctx.currentTime);
+        wlfo.connect(wlfoG); wlfoG.connect(bp.frequency);
+        wSrc.connect(bp); bp.connect(g);
+        g.gain.exponentialRampToValueAtTime(gameId === 'kite' ? 0.055 : 0.04, ctx.currentTime + 0.7);
+        wSrc.start(); wlfo.start();
+        ambNode = wSrc; ambLfo = wlfo;
+      } else if (gameId === 'spacerace') {
+        // Soft deep-space hum
+        var osc = ctx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(84, ctx.currentTime);
+        var slfo = ctx.createOscillator();
+        var slfoG = ctx.createGain();
+        slfo.frequency.setValueAtTime(0.5, ctx.currentTime);
+        slfoG.gain.setValueAtTime(6, ctx.currentTime);
+        slfo.connect(slfoG); slfoG.connect(osc.frequency);
+        osc.connect(g);
+        g.gain.exponentialRampToValueAtTime(0.032, ctx.currentTime + 0.8);
+        osc.start(); slfo.start();
+        ambNode = osc; ambLfo = slfo;
+      }
+    } catch (e) {}
+  }
+
+  /* ---- Energetic Chenda-style festive pulse when boat race hits 7+ / 10! ---- */
+  function startChendaSprint() {
+    if (chendaTimer || !soundOn()) return;
+    chendaTimer = setInterval(function () {
+      if (!soundOn() || ambGame !== 'boat') {
+        clearInterval(chendaTimer); chendaTimer = null; return;
+      }
+      var ctx = ctxGet();
+      if (!ctx) return;
+      var t = ctx.currentTime;
+      tone(ctx, 130, t, 0.08, 'triangle', 0.14, 72);
+      noiseSweep(ctx, t, 0.05, 1100, 700, 1.5, 0.07);
+    }, 340);
+  }
+
+  /* ---- Game-Specific Action SFX ---- */
+  function oarSplash(isTurbo) {
+    if (!soundOn()) return;
+    var ctx = ctxGet();
+    if (!ctx) return;
+    var t = ctx.currentTime;
+    // Wooden oar sweep + foamy river splash!
+    noiseSweep(ctx, t, 0.34, 1400, 380, 0.9, isTurbo ? 0.28 : 0.22);
+    noiseSweep(ctx, t + 0.07, 0.22, 850, 1900, 1.2, 0.11);
+    tone(ctx, isTurbo ? 659 : 523, t + 0.03, 0.14, 'triangle', 0.15, isTurbo ? 880 : 659);
+    if (isTurbo) startChendaSprint();
+  }
+
+  function kiteWhoosh() {
+    if (!soundOn()) return;
+    var ctx = ctxGet();
+    if (!ctx) return;
+    var t = ctx.currentTime;
+    // Crisp sky wind whoosh + manjha string zip + bright bell!
+    noiseSweep(ctx, t, 0.38, 360, 2100, 1.1, 0.20);
+    tone(ctx, 740, t + 0.04, 0.12, 'sine', 0.12, 1280);
+    tone(ctx, 1046, t + 0.12, 0.22, 'triangle', 0.13);
+  }
+
+  function rocketTurbo() {
+    if (!soundOn()) return;
+    var ctx = ctxGet();
+    if (!ctx) return;
+    var t = ctx.currentTime;
+    noiseSweep(ctx, t, 0.56, 260, 920, 0.65, 0.28);
+    tone(ctx, 98, t, 0.42, 'sawtooth', 0.07, 230);
+    [523, 659, 880].forEach(function (f, i) {
+      tone(ctx, f, t + 0.06 + i * 0.06, 0.22, 'triangle', 0.11);
+    });
+  }
+
+  function ropeTug() {
+    if (!soundOn()) return;
+    var ctx = ctxGet();
+    if (!ctx) return;
+    var t = ctx.currentTime;
+    tone(ctx, 160, t, 0.18, 'sawtooth', 0.09, 95);
+    noiseSweep(ctx, t, 0.14, 900, 420, 1.6, 0.16);
+    tone(ctx, 587, t + 0.06, 0.18, 'triangle', 0.14, 740);
+  }
+
+  function victoryCheer(winnerNum) {
+    stopAmbient();
+    if (!soundOn()) return;
+    var ctx = ctxGet();
+    if (ctx) {
+      var t = ctx.currentTime;
+      // Triumphant brassy fanfare
+      [523, 659, 784, 1047, 1319].forEach(function (f, i) {
+        tone(ctx, f, t + i * 0.11, 0.42, 'triangle', 0.18);
+      });
+      // Rhythmic crowd applause & cheer bursts!
+      for (var c = 0; c < 10; c++) {
+        noiseSweep(ctx, t + 0.15 + c * 0.11, 0.24, 1200 + (c % 3) * 350, 900, 0.85, 0.14);
+      }
+    }
+    var phrase = winnerNum === 1 ? 'Player 1 wins!' : 'Player 2 wins!';
+    setTimeout(function () { speak(phrase, 1.0, 1.12); }, 320);
+  }
+
+  function countdownStep(n) {
+    if (!soundOn()) return;
+    var ctx = ctxGet();
+    if (ctx) {
+      var t = ctx.currentTime;
+      if (n > 0) {
+        tone(ctx, n === 3 ? 523 : n === 2 ? 622 : 740, t, 0.18, 'triangle', 0.18);
+      } else {
+        tone(ctx, 1046, t, 0.36, 'triangle', 0.22);
+        tone(ctx, 1318, t + 0.06, 0.36, 'sine', 0.15);
+      }
+    }
+    var word = n === 3 ? 'Three' : n === 2 ? 'Two' : n === 1 ? 'One' : 'Go!';
+    speak(word, 1.15, n === 0 ? 1.25 : 1.05);
+  }
+
+  function wrong() {
+    if (!soundOn()) return;
+    var ctx = ctxGet();
+    if (!ctx) return;
+    var t = ctx.currentTime;
+    tone(ctx, 250, t, 0.16, 'sine', 0.12, 195);
+    tone(ctx, 190, t + 0.12, 0.22, 'sine', 0.10, 145);
+  }
+
+  function syncMute() {
+    if (!soundOn()) {
+      stopAmbient();
+      stopVoice();
+    }
+  }
+
+  global.sbgAudio = {
+    startAmbient: startAmbient,
+    stopAmbient: stopAmbient,
+    startChendaSprint: startChendaSprint,
+    countdownStep: countdownStep,
+    oarSplash: oarSplash,
+    kiteWhoosh: kiteWhoosh,
+    rocketTurbo: rocketTurbo,
+    ropeTug: ropeTug,
+    victoryCheer: victoryCheer,
+    wrong: wrong,
+    speak: speak,
+    syncMute: syncMute
+  };
+})(window);
