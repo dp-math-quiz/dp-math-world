@@ -33,7 +33,7 @@
       entrySchoolDesc: 'PIN Login',
       entrySchoolBtn: 'PIN Login',
       examStripH3: '🏆 Competitive Exams',
-      sbCaption: 'Strong base. Easy maths.',
+      sbCaption: 'Play games. Build strong basics. Master maths!',
       sbFreeBtn: '▶ Free Preview',
       schoolHeading: '📚 School Maths — Classes 5 to 12',
       schoolNote: 'Chapter-wise practice tests with instant scores and explanations. Only classes marked “Available” have live tests today.',
