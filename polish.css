@@ -1617,7 +1617,12 @@ body.sbg-fullscreen .sbg-stage{
   transition:transform .13s cubic-bezier(.34,1.56,.64,1),box-shadow .13s ease!important;
   cursor:pointer;
 }
-body.sbg-fullscreen .sbg-stage .sbg-sico{font-size:1.05rem;line-height:1}
+body.sbg-fullscreen .sbg-stage .sbg-sico{
+  font-size:1.05rem;line-height:1;min-height:22px;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.sbg-ico-svg{display:block;height:22px;width:auto;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.fm-ico .sbg-ico-svg{height:24px;width:auto;margin:0 auto}
 body.sbg-fullscreen .sbg-stage:hover{transform:translateY(-3px);color:#fff!important;border-color:rgba(255,255,255,.3)!important}
 body.sbg-fullscreen .sbg-stage:active{transform:translateY(3px)!important;box-shadow:0 2px 0 #070c18!important}
 body.sbg-fullscreen .sbg-stage.sbg-sel{
