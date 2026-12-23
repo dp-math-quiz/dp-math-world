@@ -2236,3 +2236,106 @@ html[lang="ml"] .sbg-section-block *{
     height:30px!important;
   }
 }
+
+/* =====================================================================
+   KERALA PSC (LDC, Malayalam-only) & KERALA SCERT (Class 9 & SSLC) HUB
+   ===================================================================== */
+#keralaPscRoot,#keralaPscRoot *,#keralaScertRoot [lang="ml"]{
+  font-family:'Manjari','Noto Sans Malayalam','Plus Jakarta Sans',sans-serif;
+  letter-spacing:0!important;
+  font-variant-ligatures:normal!important;
+}
+.kh-head{text-align:center;margin-bottom:1.15rem}
+.kh-head .lp-h{margin:.45rem 0 .35rem}
+.kh-neg-toggle{
+  display:inline-flex;align-items:center;gap:.5rem;margin-top:.55rem;
+  padding:.42rem .95rem;border-radius:999px;cursor:pointer;font-size:.88rem;
+  background:#fef3c7!important;border:1.5px solid #f59e0b!important;
+  color:#78350f!important;font-weight:700;
+}
+.kh-neg-toggle strong{color:#451a03!important}
+.kh-neg-toggle input{min-height:18px;width:18px;height:18px;accent-color:#ea580c;cursor:pointer}
+.kh-tabs{display:inline-flex;gap:.45rem;margin-top:.65rem;padding:.28rem;border-radius:999px;background:#e2e8f0}
+html:not([data-theme="light"]) .kh-tabs{background:rgba(15,23,42,.85);border:1px solid rgba(255,255,255,.15)}
+.kh-tab{
+  border:none;border-radius:999px;padding:.45rem 1.15rem;font-weight:800;font-size:.88rem;
+  cursor:pointer;background:transparent;color:#334155;min-height:38px;
+}
+html:not([data-theme="light"]) .kh-tab{color:#cbd5e1}
+.kh-tab.is-active{
+  background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;
+  box-shadow:0 4px 12px rgba(234,88,12,.35);
+}
+.kh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.85rem}
+.kh-card{
+  text-align:left;display:flex;flex-direction:column;gap:.35rem;padding:.95rem 1rem;
+  border-radius:16px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;
+  cursor:pointer;transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease;
+  box-shadow:0 4px 12px rgba(15,23,42,.06);
+}
+html:not([data-theme="light"]) .kh-card{
+  background:linear-gradient(160deg,#1e293b,#0f172a);color:#f8fafc;
+  border-color:rgba(255,255,255,.14);box-shadow:0 8px 20px rgba(0,0,0,.35);
+}
+.kh-card:hover{transform:translateY(-3px);border-color:#f59e0b;box-shadow:0 10px 22px rgba(245,158,11,.22)}
+.kh-card-top{display:flex;align-items:center;justify-content:space-between;width:100%}
+.kh-ico{font-size:1.45rem;line-height:1}
+.kh-badge{
+  font-size:.7rem;font-weight:800;padding:.2rem .55rem;border-radius:999px;
+  background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;
+}
+html:not([data-theme="light"]) .kh-badge{background:rgba(56,189,248,.16);color:#bae6fd;border-color:rgba(56,189,248,.35)}
+.kh-card strong{font-size:1rem;line-height:1.3}
+.kh-desc{font-size:.82rem;color:#475569;line-height:1.35}
+html:not([data-theme="light"]) .kh-desc{color:#94a3b8}
+.kh-meta{margin-top:auto;padding-top:.35rem;font-size:.8rem;font-weight:800;color:#ea580c}
+html:not([data-theme="light"]) .kh-meta{color:#fbbf24}
+.kh-quiz{max-width:740px;margin:0 auto;display:flex;flex-direction:column;gap:.85rem}
+.kh-qtop{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.kh-mini-back{
+  border:1.5px solid #94a3b8;background:transparent;color:inherit;
+  border-radius:999px;padding:.35rem .85rem;font-weight:800;font-size:.82rem;cursor:pointer;min-height:36px;
+}
+.kh-qtitle{font-weight:800;font-size:.92rem}
+.kh-qscore{font-weight:800;font-size:.88rem;padding:.25rem .75rem;border-radius:999px;background:#dcfce7!important;color:#166534!important;border:1px solid #86efac}
+.kh-prog{height:8px;border-radius:999px;background:rgba(148,163,184,.3);overflow:hidden}
+.kh-prog i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#16a34a);transition:width .25s ease}
+.kh-qtext{
+  font-size:1.12rem;font-weight:700;line-height:1.55;padding:1.05rem 1.2rem;
+  border-radius:16px;background:#f8fafc;border:1.5px solid #cbd5e1;color:#0f172a;
+}
+html:not([data-theme="light"]) .kh-qtext{background:rgba(30,41,59,.92);border-color:rgba(255,255,255,.16);color:#f8fafc}
+.kh-opts{display:grid;grid-template-columns:1fr;gap:.55rem}
+@media(min-width:640px){.kh-opts{grid-template-columns:1fr 1fr}}
+.kh-opt{
+  display:flex;align-items:center;gap:.65rem;text-align:left;padding:.72rem .9rem;
+  border-radius:13px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;
+  font-size:.95rem;font-weight:600;cursor:pointer;min-height:48px;
+}
+html:not([data-theme="light"]) .kh-opt{background:#1e293b;border-color:rgba(255,255,255,.16);color:#f1f5f9}
+.kh-opt b{
+  width:28px;height:28px;border-radius:50%;flex-shrink:0;display:inline-flex;
+  align-items:center;justify-content:center;background:#e2e8f0;color:#0f172a;font-size:.82rem;
+}
+.kh-opt:hover:not(:disabled){border-color:#f59e0b;transform:translateY(-1px)}
+.kh-opt.is-right{border-color:#16a34a!important;background:#dcfce7!important;color:#14532d!important}
+.kh-opt.is-right b{background:#16a34a;color:#fff}
+.kh-opt.is-wrong{border-color:#dc2626!important;background:#fee2e2!important;color:#7f1d1d!important}
+.kh-opt.is-wrong b{background:#dc2626;color:#fff}
+.kh-exp{
+  padding:.95rem 1.1rem;border-radius:15px;display:flex;flex-direction:column;gap:.5rem;align-items:flex-start;
+  border:1.5px solid #16a34a;background:#f0fdf4;color:#14532d;
+}
+.kh-exp.is-wrong{border-color:#dc2626;background:#fef2f2;color:#7f1d1d}
+.kh-exp p{margin:0;line-height:1.5;font-size:.92rem}
+.kh-done{text-align:center;max-width:520px;margin:0 auto;padding:1.4rem;border-radius:20px}
+.kh-trophy{font-size:3.2rem;line-height:1.1}
+.kh-score-grid{display:flex;justify-content:center;gap:.75rem;flex-wrap:wrap;margin:1rem 0}
+.kh-score-grid>div{
+  min-width:110px;padding:.65rem .9rem;border-radius:14px;background:rgba(148,163,184,.16);
+  display:flex;flex-direction:column;gap:.15rem;
+}
+.kh-score-grid>div.is-main{background:linear-gradient(135deg,#fef3c7,#fde68a);color:#78350f}
+.kh-score-grid b{font-size:1.35rem}
+.kh-score-grid span{font-size:.78rem;font-weight:700}
+.kh-done-btns{display:flex;gap:.65rem;justify-content:center;flex-wrap:wrap}
