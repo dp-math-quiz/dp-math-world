@@ -20,6 +20,9 @@
   /* Register future full-class translated files here as they are verified:
      e.g. 'ml:6': 'lang/ml-class6.js', 'ta:6': 'lang/ta-class6.js', 'te:6': 'lang/te-class6.js' */
   global.DP_LANG_PACKS = global.DP_LANG_PACKS || {};
+  global.DP_LANG_PACKS['ml:6'] = 'lang/c6-ch1.js?v=20261223-c6ch1';
+  global.DP_LANG_PACKS['ta:6'] = 'lang/c6-ch1.js?v=20261223-c6ch1';
+  global.DP_LANG_PACKS['te:6'] = 'lang/c6-ch1.js?v=20261223-c6ch1';
   var packCache = {};
 
   var LANG_LABELS = {
