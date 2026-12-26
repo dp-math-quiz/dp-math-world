@@ -205,8 +205,7 @@
         go: 'GO!',
         loginT: '🔐 Login Required', loginS: '3D Vallam Kali is for registered members. Login/register free — during the trial Free Mode everything is free after login.',
         loginBtn: '🔐 Login / Register Free', backSb: '← Strong Base',
-        teaserNote: '🆓 Free teaser: one Easy race today. Moderate/Hard and unlimited races are in the Strong Base Premium bundle (₹299/year).',
-        teaserDoneT: '🔒 Teaser Used Today', teaserDoneS: 'Your free Easy race for today is done. Come back tomorrow, or unlock unlimited 3D races with Strong Base Premium (₹299/year).',
+        teaserNote: '🆓 Free explore: Easy Vallam Kali is free for registered members. Moderate/Hard unlock free with any Premium pack (Strong Base Additional Free Pack), or the ₹299/year bundle.',
         premiumBtn: '⭐ Go Premium — ₹299/year', lobbyBtn: '🎮 Strong Base Lobby'
       },
       ml: {
@@ -223,8 +222,7 @@
         go: 'പോ!',
         loginT: '🔐 ലോഗിൻ ആവശ്യമാണ്', loginS: '3D വള്ളംകളി registered members-ന് മാത്രം. സൗജന്യമായി login/register ചെയ്യൂ — trial Free Mode-ൽ login ചെയ്താൽ എല്ലാം free ആണ്.',
         loginBtn: '🔐 Login / Register Free', backSb: '← Strong Base',
-        teaserNote: '🆓 Free teaser: ഇന്ന് ഒരു Easy race. Moderate/Hard-ഉം unlimited races-ഉം Strong Base Premium bundle-ൽ (₹299/year).',
-        teaserDoneT: '🔒 ഇന്നത്തെ Teaser കഴിഞ്ഞു', teaserDoneS: 'ഇന്നത്തെ free Easy race കഴിഞ്ഞു. നാളെ വീണ്ടും വരൂ, അല്ലെങ്കിൽ Strong Base Premium (₹299/year) എടുത്ത് unlimited 3D races unlock ചെയ്യൂ.',
+        teaserNote: '🆓 Free explore: Easy വള്ളംകളി registered members-ന് free ആണ്. Moderate/Hard ഏത് Premium pack എടുത്താലും free ആയി unlock ആകും (Strong Base Additional Free Pack), അല്ലെങ്കിൽ ₹299/year bundle.',
         premiumBtn: '⭐ Go Premium — ₹299/year', lobbyBtn: '🎮 Strong Base Lobby'
       }
     };
@@ -258,16 +256,12 @@
       return 'login';
     }
     const gateAccess = readGateAccess();
-    const TEASER_KEY = 'dp3dTeaserUsed_v1';
-    function teaserUsedToday() {
-      try { return localStorage.getItem(TEASER_KEY) === istToday(); } catch (e) { return false; }
-    }
-    function markTeaserUsed() {
-      try { localStorage.setItem(TEASER_KEY, istToday()); } catch (e) {}
-    }
+    // Free registered member explores Easy Vallam Kali free with
+    // no daily cap (Dibin, 2026-12-26); Moderate/Hard need full
+    // access (any Premium pack / bundle / PIN / Free Mode).
     function gateAllowsRace() {
       if (gateAccess === 'full') return true;
-      if (gateAccess === 'teaser') return diff === 1 && !teaserUsedToday();
+      if (gateAccess === 'teaser') return diff === 1;
       return false;
     }
     function applyGateUi() {
@@ -300,24 +294,9 @@
         });
         diff = 1;
         dBtns.forEach(x => x.classList.toggle('is-on', Number(x.dataset.diff) === 1));
-        if (teaserUsedToday()) {
-          $('ovTitle').textContent = t.teaserDoneT;
-          $('ovSub').textContent = t.teaserDoneS;
-          $('diffRow').style.display = 'none';
-          $('startBtn').style.display = 'none';
-          $('ovHint').style.display = 'none';
-          note.style.display = 'none';
-          actions.style.display = 'flex';
-          actions.innerHTML =
-            '<a class="gate-link wa" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=' +
-            encodeURIComponent('Namaste, I want the DP MATH WORLD Strong Base Maths Bundle at Rs 299 for one year. Please share payment details.') +
-            '">' + t.premiumBtn + '</a>' +
-            '<a class="gate-link" href="../#foundation">' + t.lobbyBtn + '</a>';
-        } else {
-          note.textContent = t.teaserNote;
-          note.style.display = 'block';
-          actions.style.display = 'none';
-        }
+        note.textContent = t.teaserNote;
+        note.style.display = 'block';
+        actions.style.display = 'none';
       }
     }
 
@@ -929,7 +908,6 @@
 
     function startRace() {
       if (!gateAllowsRace()) { applyGateUi(); $('startOverlay').style.display = 'flex'; return; }
-      if (gateAccess === 'teaser') markTeaserUsed();
       unlockAudio();
       boat1.score = 0; boat2.score = 0;
       boat1.z = 0; boat2.z = 0; boat1.turbo = 0; boat2.turbo = 0;
