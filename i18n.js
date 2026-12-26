@@ -22,7 +22,6 @@
       heroSub: 'Chapter-wise tests • Instant scores • Explanations • Weak-area reports',
       heroLead: 'Practice maths at home, without tuition timings. Login free, explore the first 2 chapters of your class or exam, and see your score and weak areas instantly.',
       heroTrust: 'Crafted by Educators · <strong>Dedicated to the World of Mathematics</strong>',
-      ctaExploreClasses: 'Explore LKG–Class 12',
       entry3dTitle: '🎮 3D Maths Game',
       entry3dDesc: 'Beta · Vallam Kali',
       entry3dBtn: 'Play — Login Free',
@@ -66,7 +65,6 @@
       heroSub: 'अध्यायवार टेस्ट • तुरंत स्कोर • व्याख्या • कमज़ोर विषयों की रिपोर्ट',
       heroLead: 'बिना ट्यूशन समय के घर पर ही गणित का अभ्यास करें। मुफ़्त लॉगिन करें, अपनी कक्षा या परीक्षा के पहले 2 अध्याय देखें और तुरंत अपना स्कोर जानें।',
       heroTrust: 'शिक्षकों द्वारा निर्मित · <strong>गणित की दुनिया को समर्पित</strong>',
-      ctaExploreClasses: 'LKG–कक्षा 12 देखें',
       entry3dTitle: '🎮 3D Maths Game',
       entry3dDesc: 'Beta · Vallam Kali',
       entry3dBtn: 'खेलें — मुफ़्त लॉगिन',
@@ -110,7 +108,6 @@
       heroSub: 'ചാപ്റ്റർ തിരിച്ചുള്ള ടെസ്റ്റുകൾ • ഉടനടി സ്കോർ • വിശദീകരണങ്ങൾ • പുരോഗതി റിപ്പോർട്ട്',
       heroLead: 'ട്യൂഷൻ സമയമില്ലാതെ വീട്ടിലിരുന്ന് ഗണിതം പരിശീലിക്കാം. സൗജന്യമായി ലോഗിൻ ചെയ്ത് നിങ്ങളുടെ ക്ലാസിന്റെയോ പരീക്ഷയുടെയോ ആദ്യ 2 അധ്യായങ്ങൾ explore ചെയ്ത് സ്കോർ ഉടൻ അറിയൂ.',
       heroTrust: 'അധ്യാപകർ തയ്യാറാക്കിയത് · <strong>ഗണിതലോകത്തിനായി സമർപ്പിച്ചത്</strong>',
-      ctaExploreClasses: 'LKG–ക്ലാസ് 12 കാണൂ',
       entry3dTitle: '🎮 3D Maths Game',
       entry3dDesc: 'Beta · Vallam Kali',
       entry3dBtn: 'കളിക്കുക — സൗജന്യ ലോഗിൻ',
@@ -154,7 +151,6 @@
       heroSub: 'அத்தியாய வாரியான தேர்வுகள் • உடனடி மதிப்பெண் • விளக்கங்கள் • முன்னேற்ற அறிக்கை',
       heroLead: 'டியூஷன் நேரமின்றி வீட்டிலிருந்தே கணிதம் பழகுங்கள். இலவசமாக உள்நுழைந்து உங்கள் வகுப்பு அல்லது தேர்வின் முதல் 2 அத்தியாயங்களைப் பார்த்து உடனடியாக மதிப்பெண்ணை அறியுங்கள்.',
       heroTrust: 'ஆசிரியர்களால் உருவாக்கப்பட்டது · <strong>கணித உலகிற்கு சமர்ப்பிக்கப்பட்டது</strong>',
-      ctaExploreClasses: 'LKG–வகுப்பு 12 காண்க',
       entry3dTitle: '🎮 3D Maths Game',
       entry3dDesc: 'Beta · Vallam Kali',
       entry3dBtn: 'விளையாடு — இலவச உள்நுழைவு',
@@ -198,7 +194,6 @@
       heroSub: 'అధ్యాయాల వారీగా పరీక్షలు • తక్షణ స్కోరు • వివరణలు • పురోగతి నివేదిక',
       heroLead: 'ట్యూషన్ సమయం లేకుండా ఇంటి నుంచే గణితం సాధన చేయండి. ఉచితంగా లాగిన్ అయి మీ తరగతి లేదా పరీక్ష మొదటి 2 అధ్యాయాలు చూసి తక్షణమే మీ స్కోరు తెలుసుకోండి.',
       heroTrust: 'ఉపాధ్యాయులచే రూపొందించబడింది · <strong>గణిత ప్రపంచానికి అంకితం</strong>',
-      ctaExploreClasses: 'LKG–తరగతి 12 చూడండి',
       entry3dTitle: '🎮 3D Maths Game',
       entry3dDesc: 'Beta · Vallam Kali',
       entry3dBtn: 'ఆడండి — ఉచిత లాగిన్',
@@ -285,7 +280,6 @@
     setText('.lp-hero > .lp-sub', t.heroSub);
     setText('.lp-hero > p.lp-lead', t.heroLead);
     setHtml('.lp-hero > p.lp-trust', t.heroTrust);
-    setText('.lp-hero .lp-cta-row a.lp-btn-ghost', t.ctaExploreClasses);
 
     var entries = document.querySelectorAll('.lp-hero .lp-entry');
     if (entries[0]) {
