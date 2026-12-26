@@ -53,7 +53,8 @@
     @media (max-width: 520px) { .race-bar { top: 106px; } .pill { padding: 5px 9px; font-size: .76rem; } .opt-grid { grid-template-columns: repeat(2,1fr); } .q-text { font-size: 1.32rem; } .opt-btn { padding: 10px 6px; font-size: 1.18rem; } .card h1 { font-size: 1.45rem; } }
   </style>
   <script type="importmap">
-    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
   </script>
 </head>
 <body>
@@ -97,6 +98,7 @@
       <p class="gate-note" id="gateNote" style="display:none"></p>
       <button type="button" class="start-btn" id="startBtn" disabled>⏳ Loading 3D…</button>
       <div class="gate-actions" id="gateActions" style="display:none"></div>
+      <div class="hint-keys">Real kid models: Microsoft Rocketbox (MIT) · <a href="CREDITS.md" style="color:#c4b5fd">credits</a></div>
       <div class="hint-keys" id="ovHint">⌨️ Keyboard: ← → ↑ ↓ to pick · Enter / Space (or 1–4) to Pull!</div>
     </div>
   </div>
@@ -107,7 +109,7 @@
     const UI = {
       en: { back:'← Strong Base', langSwitch:'മലയാളം', title:'🪁 3D Patangbaazi',
         sub:'Golden afternoon kite festival! Bright sky, fluttering cloth kite, curved string, swaying trees, festival bunting & rival kites. Answer maths to pull your kite higher!',
-        easy:'🟢 Easy', mod:'🟡 Moderate', hard:'🔴 Hard', start:'▶ Start Kite Fight', again:'🔄 Fly Again', loading:'⏳ Loading 3D…',
+        easy:'🟢 Easy', mod:'🟡 Moderate', hard:'🔴 Hard', start:'▶ Start Kite Fight', again:'🔄 Fly Again', loading:'⏳ Loading 3D…', loadingKids:'🧒 Loading real kids…',
         hint:'⌨️ Keyboard: ← → ↑ ↓ to pick · Enter / Space (or 1–4) to Pull!',
         vsComputer:'🤖 Play with Computer', vsPlayer:'👥 Play with Another Player',
         team1Ph:'🔵 Team 1 name', team2Ph:'🟠 Team 2 name', computer:'🤖 Computer',
@@ -122,7 +124,7 @@
         teaserNote:'🆓 Free explore: Easy Patangbaazi is free for registered members. Moderate/Hard unlock free with any Premium pack (Strong Base Additional Free Pack), or the ₹299/year bundle.' },
       ml: { back:'← Strong Base', langSwitch:'English', title:'🪁 3D പട്ടം പറത്തൽ',
         sub:'സൂര്യാസ്തമയ പട്ടം ഉത്സവം! സ്വർണ്ണ ആകാശം, കാറ്റിൽ ആടുന്ന പട്ടം, വളഞ്ഞ നൂൽ, മരങ്ങൾ, ഉത്സവ കൊടികൾ, എതിർ പട്ടങ്ങൾ. ഗണിതം പറഞ്ഞ് പട്ടം ഉയർത്തൂ!',
-        easy:'🟢 ഈസി', mod:'🟡 മോഡറേറ്റ്', hard:'🔴 ഹാർഡ്', start:'▶ പട്ടം പറത്തൽ തുടങ്ങൂ', again:'🔄 വീണ്ടും പറത്തൂ', loading:'⏳ 3D ലോഡ് ചെയ്യുന്നു…',
+        easy:'🟢 ഈസി', mod:'🟡 മോഡറേറ്റ്', hard:'🔴 ഹാർഡ്', start:'▶ പട്ടം പറത്തൽ തുടങ്ങൂ', again:'🔄 വീണ്ടും പറത്തൂ', loading:'⏳ 3D ലോഡ് ചെയ്യുന്നു…', loadingKids:'🧒 കുട്ടികളെ ലോഡ് ചെയ്യുന്നു…',
         hint:'⌨️ കീബോർഡ്: ← → ↑ ↓ തിരഞ്ഞെടുക്കൂ · Enter / Space (അല്ലെങ്കിൽ 1–4) നൂൽ വലിക്കൂ!',
         vsComputer:'🤖 Computer-നോട് കളിക്കൂ', vsPlayer:'👥 മറ്റൊരു കളിക്കാരനോട്',
         team1Ph:'🔵 Team 1 പേര്', team2Ph:'🟠 Team 2 പേര്', computer:'🤖 Computer',
@@ -340,10 +342,16 @@
       players.push(buildPlayer(4.3, 0xea580c, 0xfb923c, 0xdb2777, 'girl'));
       threeReady = true;
       const btn = $('startBtn');
-      btn.disabled = false; btn.textContent = UI[lang].start;
       btn.onclick = startRace;
       applyGateUi();
       animate();
+      if (gateAccess !== 'login') {
+        // Real kid models load only here (never for guests, never precached);
+        // procedural kids stay as instant fallback if anything fails.
+        btn.disabled = true; btn.textContent = UI[lang].loadingKids;
+        await loadRealKids(pct => { btn.textContent = UI[lang].loadingKids + ' ' + pct + '%'; });
+        btn.disabled = false; btn.textContent = UI[lang].start;
+      }
       return true;
     }
 
@@ -1102,6 +1110,8 @@
     }
     function buildPlayer(x, shirt, kiteA, kiteB, kind) {
       const kid = buildKid(shirt, 0x1e3a8a, kind);
+      kid.proc = kid.group.children.filter(c => c !== kid.spool);
+      kid.spoolY = 1.42; kid.real = null;
       kid.group.scale.setScalar(1.55);
       kid.group.position.set(x, 0, 4.2);
       kid.group.rotation.y = x < 0 ? 0.32 : -0.32;
@@ -1116,6 +1126,142 @@
         kid, kite, string, baseX: x, score: 0, height: 0, targetH: 0,
         phase: Math.random() * 6.28, pullT: 0, dipT: 0, fightT: 0, celebrateT: 0, joyT: 0, sadT: 0, talkT: 0, blinkT: 1 + Math.random() * 2.5, blink: 0
       };
+    }
+
+    // ---------- Real kid models (Microsoft Rocketbox, MIT — see CREDITS.md) ----------
+    // Boy/girl glTF with Biped rig, finger bones and 67 facial morph targets,
+    // embedded base64 in kid-models.js, fetched with progress only on this
+    // page after login. Any failure keeps the procedural kids (fallback).
+    function b64ToBuffer(b64) {
+      const bin = atob(b64); const buf = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+      return buf.buffer;
+    }
+    async function fetchKidModels(onPct) {
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 25000);
+        const res = await fetch('./kid-models.js', { signal: ctrl.signal });
+        if (!res.ok || !res.body) throw new Error('kid-models fetch ' + res.status);
+        const total = Number(res.headers.get('content-length')) || 0;
+        const reader = res.body.getReader(); const chunks = []; let got = 0;
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          chunks.push(value); got += value.length;
+          if (total && onPct) onPct(Math.min(99, Math.round(got / total * 100)));
+        }
+        clearTimeout(timer);
+        const blob = new Blob(chunks, { type: 'text/javascript' });
+        const url = URL.createObjectURL(blob);
+        try { return await import(url); } finally { URL.revokeObjectURL(url); }
+      } catch (e) {
+        return await import('./kid-models.js'); // plain import fallback
+      }
+    }
+    async function loadRealKids(onPct) {
+      try {
+        const [{ GLTFLoader }, { MeshoptDecoder }, models] = await Promise.all([
+          import('three/addons/loaders/GLTFLoader.js'),
+          import('three/addons/libs/meshopt_decoder.module.js'),
+          fetchKidModels(onPct)
+        ]);
+        const loader = new GLTFLoader();
+        loader.setMeshoptDecoder(MeshoptDecoder);
+        const kinds = ['boy', 'girl'];
+        for (let i = 0; i < 2; i++) {
+          const gltf = await loader.parseAsync(b64ToBuffer(models.KID_MODELS[kinds[i]]), '');
+          attachRealKid(players[i], gltf.scene);
+        }
+        if (onPct) onPct(100);
+        return true;
+      } catch (e) {
+        return false; // procedural fallback stays visible
+      }
+    }
+    function attachRealKid(p, root) {
+      const bones = {}, morphs = [];
+      root.traverse(o => {
+        if (o.isBone) bones[o.name] = { bone: o, rest: o.quaternion.clone() };
+        if (o.isMesh) {
+          o.castShadow = true; o.frustumCulled = false;
+          if (o.morphTargetDictionary) morphs.push({ mesh: o, dict: o.morphTargetDictionary });
+        }
+      });
+      const box = new THREE.Box3().setFromObject(root);
+      const h = Math.max(0.5, box.max.y - box.min.y);
+      root.scale.setScalar(2.68 / h); // ~4.15 world units tall inside kid group
+      root.position.y = -box.min.y * root.scale.y;
+      p.kid.group.add(root);
+      p.kid.proc.forEach(c => { c.visible = false; });
+      p.kid.spoolY = 1.90;
+      p.kid.spool.scale.set(1.22, 0.85, 0.85);
+      p.kid.spool.position.set(0, p.kid.spoolY, 0.66);
+      p.kid.real = { root, bones, morphs };
+    }
+    const _dq = () => new THREE.Quaternion();
+    function setBone(real, name, x, y, z) {
+      const e = real.bones[name]; if (!e) return;
+      e.bone.quaternion.copy(e.rest).multiply(
+        _dq().setFromEuler(new THREE.Euler(x, y, z)));
+    }
+    function setMorph(real, name, v) {
+      real.morphs.forEach(({ mesh, dict }) => {
+        const i = dict[name];
+        if (i !== undefined) mesh.morphTargetInfluences[i] = Math.max(0, Math.min(1, v));
+      });
+    }
+    // Biped local axes measured on the model: arm forward swing = -Z,
+    // arm raise = -Y (left) / +Y (right), spine/head pitch = Z.
+    function animateRealKid(p, t, motion, joy, sad, pull, celebrate, blinkAmt, talking, kiteDir) {
+      const real = p.kid.real;
+      const sway = Math.sin(t * 1.7 + p.phase) * 0.03 * motion;
+      const breathe = Math.sin(t * 2.1 + p.phase) * 0.02 * motion;
+      // Torso: lean back on pull, slump on sad
+      setBone(real, 'Bip01_Spine1', sway, 0, -0.10 - pull * 0.20 + sad * 0.20 + breathe);
+      setBone(real, 'Bip01_Spine2', sway * 0.6, 0, -0.06 - pull * 0.12 + sad * 0.12);
+      // Head + eyes track kite, sad looks down
+      setBone(real, 'Bip01_Head', 0, THREE.MathUtils.clamp(kiteDir, -0.45, 0.45),
+        -0.30 - p.height * 0.14 + sad * 0.58 - joy * 0.10 + Math.sin(t * 1.6 + p.phase) * 0.03 * motion);
+      setBone(real, 'Bip01_Neck', 0, THREE.MathUtils.clamp(kiteDir * 0.5, -0.25, 0.25), -0.14 + sad * 0.2);
+      // Arms hold spool forward; celebrate throws them up
+      [['L', -1], ['R', 1]].forEach(([side, sgn], ai) => {
+        const lead = ai === 0 ? 1 : 0.6;
+        if (celebrate) {
+          setBone(real, `Bip01_${side}_UpperArm`, 0, sgn * (2.05 + Math.sin(t * 10 + ai * 2.4) * 0.25 * motion), -0.35);
+          setBone(real, `Bip01_${side}_Forearm`, 0, 0, -0.25 + Math.sin(t * 10 + ai * 2.4) * 0.2 * motion);
+        } else {
+          setBone(real, `Bip01_${side}_UpperArm`, 0,
+            sgn * Math.sin(t * 3.2 + p.phase + ai * 1.7) * 0.05 * motion,
+            -0.85 - pull * 0.30 * lead + sad * 0.18);
+          setBone(real, `Bip01_${side}_Forearm`, 0, 0,
+            -0.35 - pull * 0.30 * lead + Math.sin(t * 3.2 + p.phase + ai * 1.7 + 0.6) * 0.07 * motion);
+        }
+        // Fingers curl around spool handles, tighten on pull
+        for (let f = 0; f < 5; f++) {
+          const grip = celebrate ? 0.25 : 0.75 + pull * 0.45;
+          setBone(real, `Bip01_${side}_Finger${f}`, -grip, 0, 0);
+          setBone(real, `Bip01_${side}_Finger${f}1`, -grip * 0.9, 0, 0);
+          setBone(real, `Bip01_${side}_Finger${f}2`, -grip * 0.7, 0, 0);
+        }
+      });
+      // Braced kite stance
+      setBone(real, 'Bip01_L_Thigh', 0, 0, 0.17 + pull * 0.1);
+      setBone(real, 'Bip01_R_Thigh', 0, 0, -0.17 - pull * 0.1);
+      setBone(real, 'Bip01_L_Calf', 0, 0, -0.24 - pull * 0.08);
+      setBone(real, 'Bip01_R_Calf', 0, 0, -0.06);
+      // Face: smile / sad / effort / speech / blink via ARKit morphs
+      const smile = 0.28 + joy * 0.68;
+      setMorph(real, 'AK_44_MouthSmileLeft', smile); setMorph(real, 'AK_45_MouthSmileRight', smile);
+      setMorph(real, 'AK_30_MouthFrownLeft', sad * 0.75); setMorph(real, 'AK_31_MouthFrownRight', sad * 0.75);
+      setMorph(real, 'AK_25_JawOpen', Math.min(1, talking * 0.55 + joy * 0.3 + pull * 0.22));
+      setMorph(real, 'AK_09_EyeBlinkLeft', blinkAmt); setMorph(real, 'AK_10_EyeBlinkRight', blinkAmt);
+      setMorph(real, 'AK_17_EyeLookUpLeft', 0.55 - sad * 0.5); setMorph(real, 'AK_18_EyeLookUpRight', 0.55 - sad * 0.5);
+      setMorph(real, 'AK_03_BrowInnerUp', joy * 0.45 + sad * 0.35);
+      setMorph(real, 'AK_01_BrowDownLeft', pull * 0.4 + sad * 0.3);
+      setMorph(real, 'AK_02_BrowDownRight', pull * 0.4 + sad * 0.3);
+      setMorph(real, 'AK_07_CheekSquintLeft', joy * 0.55); setMorph(real, 'AK_08_CheekSquintRight', joy * 0.55);
+      setMorph(real, 'AK_50_NoseSneerLeft', pull * 0.3); setMorph(real, 'AK_51_NoseSneerRight', pull * 0.3);
     }
     function spoolWorld(p) {
       const v = new THREE.Vector3();
@@ -1433,6 +1579,16 @@
         const joy = Math.min(1, p.joyT), sad = Math.min(1, p.sadT);
         const celebrate = p.celebrateT > 0;
         const breathe = Math.sin(t * 2.1 + p.phase) * 0.018 * motion;
+        const kiteDir0 = Math.atan2(p.kite.group.position.x - p.kid.group.position.x, 26);
+        // Blink cycle (shared by real + procedural kids)
+        p.blinkT -= dt;
+        if (p.blinkT <= 0) { p.blink = 1; p.blinkT = 1.6 + Math.random() * 2.8; }
+        p.blink = Math.max(0, p.blink - dt * 7);
+        const blinkAmt0 = Math.sin(Math.min(1, p.blink) * Math.PI);
+        const talking0 = p.talkT > 0 ? (0.5 + 0.5 * Math.sin(t * 17 + p.phase)) : 0;
+        if (p.kid.real) {
+          animateRealKid(p, t, motion, joy, sad, pull, celebrate, blinkAmt0, talking0, kiteDir0);
+        } else {
         p.kid.torsoG.rotation.x = -0.08 - pull * 0.36 + breathe + sad * 0.16 - joy * 0.06;
         p.kid.torsoG.rotation.z = Math.sin(t * 1.7 + p.phase) * 0.025 * motion + pull * 0.05;
         p.kid.torsoG.position.y = 0.95 + breathe * 0.6;
@@ -1458,7 +1614,7 @@
           leg.knee.rotation.x = (li === 1 ? -0.22 : 0.3) + pull * (li === 1 ? -0.2 : 0.16);
         });
         p.kid.spool.rotation.x += dt * (1.2 + pull * 14);
-        p.kid.spool.position.y = 1.42 + pull * 0.14 + Math.sin(t * 3.2 + p.phase) * 0.02 * motion - sad * 0.1;
+        p.kid.spool.position.y = p.kid.spoolY + pull * 0.14 + Math.sin(t * 3.2 + p.phase) * 0.02 * motion - sad * 0.1;
         // Head tracks own kite; sad looks down, celebrate looks up at crowd
         const kiteDir = Math.atan2(p.kite.group.position.x - p.kid.group.position.x, 26);
         p.kid.headG.rotation.x = -0.3 - p.height * 0.2 + Math.sin(t * 1.6 + p.phase) * 0.04 * motion + sad * 0.5 - joy * 0.12;
@@ -1487,6 +1643,7 @@
         p.kid.teeth.visible = open > 0.18;
         p.kid.tongue.visible = open > 0.42;
         p.kid.cheeks.forEach(c => { c.material.opacity = 0.4 + joy * 0.45; c.scale.setScalar(1 + joy * 0.22); });
+        } // end procedural kid animation
         p.kid.group.position.x = p.baseX * (camera.aspect < 0.85 ? 0.66 : 1);
         const jump = celebrate ? Math.abs(Math.sin(t * 8.5 + p.phase)) * 0.42
           : (joy > 0.55 ? Math.abs(Math.sin((1 - joy) * Math.PI)) * 0.2 : 0); // correct-answer hop
