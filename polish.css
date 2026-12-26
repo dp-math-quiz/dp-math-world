@@ -463,14 +463,14 @@ body.focus-mode .dp-spinner{animation:dp-spin .8s linear infinite!important} /* 
     display:none!important;
   }
 
-  /* Lock active desktop workspace to exact remaining viewport height */
-  main.container:has(#sscView:not([style*="display: none"]):not([style*="display:none"])),
-  main.container:has(#rrbView:not([style*="display: none"]):not([style*="display:none"])),
-  main.container:has(#ctetView:not([style*="display: none"]):not([style*="display:none"])),
-  main.container:has(#freeTestView:not([style*="display: none"]):not([style*="display:none"])),
-  main.container:has(#chapterSelectionCard:not([style*="display: none"]):not([style*="display:none"])),
-  main.container:has(#studentBriefingCard:not([style*="display: none"]):not([style*="display:none"])),
-  main.container:has(#studentQuizCard:not([style*="display: none"]):not([style*="display:none"])){
+  /* Lock active desktop workspace to exact remaining viewport height (never in Admin Preview!) */
+  body:not(.admin-preview-on) main.container:has(#sscView:not([style*="display: none"]):not([style*="display:none"])),
+  body:not(.admin-preview-on) main.container:has(#rrbView:not([style*="display: none"]):not([style*="display:none"])),
+  body:not(.admin-preview-on) main.container:has(#ctetView:not([style*="display: none"]):not([style*="display:none"])),
+  body:not(.admin-preview-on) main.container:has(#freeTestView:not([style*="display: none"]):not([style*="display:none"])),
+  body:not(.admin-preview-on) main.container:has(#chapterSelectionCard:not([style*="display: none"]):not([style*="display:none"])),
+  body:not(.admin-preview-on) main.container:has(#studentBriefingCard:not([style*="display: none"]):not([style*="display:none"])),
+  body:not(.admin-preview-on) main.container:has(#studentQuizCard:not([style*="display: none"]):not([style*="display:none"])){
     max-width:min(1440px,97vw)!important;
     width:min(1440px,97vw)!important;
     height:calc(100dvh - 80px)!important;
@@ -571,18 +571,18 @@ body.focus-mode .dp-spinner{animation:dp-spin .8s linear infinite!important} /* 
     min-width:0!important;
   }
 
-  /* Portal Wrapper inside Desktop Zero-Scroll */
-  #portalView:has(#chapterSelectionCard:not([style*="display: none"]):not([style*="display:none"])),
-  #portalView:has(#studentBriefingCard:not([style*="display: none"]):not([style*="display:none"])),
-  #portalView:has(#studentQuizCard:not([style*="display: none"]):not([style*="display:none"])){
+  /* Portal Wrapper inside Desktop Zero-Scroll (never in Admin Preview!) */
+  body:not(.admin-preview-on) #portalView:has(#chapterSelectionCard:not([style*="display: none"]):not([style*="display:none"])),
+  body:not(.admin-preview-on) #portalView:has(#studentBriefingCard:not([style*="display: none"]):not([style*="display:none"])),
+  body:not(.admin-preview-on) #portalView:has(#studentQuizCard:not([style*="display: none"]):not([style*="display:none"])){
     display:flex!important;
     flex-direction:column!important;
     height:100%!important;
     min-height:0!important;
   }
-  #studentRoleView:has(#chapterSelectionCard:not([style*="display: none"]):not([style*="display:none"])),
-  #studentRoleView:has(#studentBriefingCard:not([style*="display: none"]):not([style*="display:none"])),
-  #studentRoleView:has(#studentQuizCard:not([style*="display: none"]):not([style*="display:none"])){
+  body:not(.admin-preview-on) #studentRoleView:has(#chapterSelectionCard:not([style*="display: none"]):not([style*="display:none"])),
+  body:not(.admin-preview-on) #studentRoleView:has(#studentBriefingCard:not([style*="display: none"]):not([style*="display:none"])),
+  body:not(.admin-preview-on) #studentRoleView:has(#studentQuizCard:not([style*="display: none"]):not([style*="display:none"])){
     display:flex!important;
     flex-direction:column!important;
     height:100%!important;
@@ -626,7 +626,23 @@ body.focus-mode .dp-spinner{animation:dp-spin .8s linear infinite!important} /* 
     gap:.35rem;
   }
 
-  /* Briefing Screen: Balanced 2-Column Split on 1 Screen */
+  /* Admin Preview MUST scroll freely across the entire laptop viewport so
+     every course accordion (CBSE, SCERT, SSLC, PSC, Coming Soon) is reachable. */
+  body.admin-preview-on main.container,
+  body.admin-preview-on #portalView,
+  body.admin-preview-on #studentRoleView,
+  body.admin-preview-on #chapterSelectionCard{
+    height:auto!important;
+    max-height:none!important;
+    overflow:visible!important;
+  }
+  body.admin-preview-on #chapterSelectionCard .chapters-grid{
+    overflow:visible!important;
+    max-height:none!important;
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr))!important;
+  }
+
+  /* Briefing Screen: Balanced 2-Column Split with safe scroll on shorter laptops */
   #studentBriefingCard{
     flex:1 1 auto;
     min-height:0;
@@ -634,7 +650,7 @@ body.focus-mode .dp-spinner{animation:dp-spin .8s linear infinite!important} /* 
     padding:1.25rem 1.6rem!important;
     display:flex;
     flex-direction:column;
-    overflow:hidden;
+    overflow-y:auto!important;
   }
   #studentBriefingCard .dp-brief-grid{
     display:grid;
@@ -2618,6 +2634,26 @@ html:not([data-theme="light"]) .kh-card{
   border-color:rgba(255,255,255,.14);box-shadow:0 8px 20px rgba(0,0,0,.35);
 }
 .kh-card:hover{transform:translateY(-3px);border-color:#f59e0b;box-shadow:0 10px 22px rgba(245,158,11,.22)}
+.kh-card.is-done{border-color:#22c55e!important;box-shadow:0 6px 18px rgba(34,197,94,.20)!important}
+.kh-done-pill{
+  display:inline-flex;align-items:center;gap:.28rem;font-size:.72rem;font-weight:900;
+  padding:.18rem .58rem;border-radius:999px;background:#dcfce7;color:#166534;
+  border:1px solid #86efac;
+}
+html:not([data-theme="light"]) .kh-done-pill{
+  background:rgba(22,163,74,.24);color:#86efac;border-color:rgba(134,239,172,.5);
+}
+.kh-prog-pill{
+  display:inline-flex;align-items:center;font-size:.72rem;font-weight:800;
+  padding:.16rem .55rem;border-radius:999px;background:#e0f2fe;color:#075985;border:1px solid #7dd3fc;
+}
+html:not([data-theme="light"]) .kh-prog-pill{
+  background:rgba(56,189,248,.18);color:#bae6fd;border-color:rgba(125,211,252,.4);
+}
+.kh-sub-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap;
+  margin-bottom:.9rem;padding-bottom:.65rem;border-bottom:1.5px dashed rgba(148,163,184,.4);
+}
 
 /* =====================================================================
    Protected Visual Study Guide Reader (study-guides.js — 20261226-guide1)
