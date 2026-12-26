@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://dpmathworld.in/images/dp-logo.svg" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:image" content="https://dpmathworld.in/images/dp-logo.svg" />
-  <link rel="stylesheet" href="style.css?v=20261226-portalux1" />
+  <link rel="stylesheet" href="style.css?v=20261226-aprev1" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@500;700;800&amp;family=Baloo+2:wght@600;800&amp;family=Cinzel:wght@600;700;800&amp;family=Manjari:wght@400;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700;800&amp;family=Noto+Sans+Malayalam:wght@400;600;700;800&amp;family=Noto+Sans+Tamil:wght@400;600;700;800&amp;family=Noto+Sans+Telugu:wght@400;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" />
@@ -1096,10 +1096,16 @@
        of one long scroll of every chapter. */
     .ap-acc { grid-column:1 / -1; border:1.5px solid #fdba74; border-radius:14px;
       overflow:hidden; background:rgba(127,127,127,.06); }
+    html:not([data-theme="light"]) .ap-acc { border-color:rgba(251,191,36,.32); background:rgba(13,29,66,.55); }
     .ap-acc-head { width:100%; display:flex; justify-content:space-between; align-items:center;
       gap:.7rem; padding:.95rem 1.1rem; border:0; cursor:pointer; font-family:inherit;
       background:linear-gradient(135deg,#fff7ed,#ffedd5); color:#7c2d12 !important;
-      font-weight:900; font-size:1rem; text-align:left; }
+      font-weight:900; font-size:1rem; text-align:left; transition:background .16s ease,color .16s ease; }
+    html:not([data-theme="light"]) .ap-acc-head {
+      background:linear-gradient(135deg,rgba(24,48,96,.92),rgba(13,29,66,.96));
+      color:#fde68a !important;
+    }
+    .ap-acc.open .ap-acc-head { border-bottom:1px solid rgba(251,191,36,.28); }
     .ap-acc-head .ap-chev { font-size:1.15rem; line-height:1; transition:transform .2s; }
     .ap-acc.open .ap-acc-head .ap-chev { transform:rotate(180deg); }
     .ap-acc-body { display:none; padding:.9rem; grid-template-columns:1fr 1fr;
@@ -1842,7 +1848,7 @@
     if(b&&(b.classList.contains('focus-mode')||b.classList.contains('quiz-clean-mode')))return false;
     return true;
   };</script>
-  <link rel="stylesheet" href="polish.css?v=20261226-portalux1" />
+  <link rel="stylesheet" href="polish.css?v=20261226-aprev1" />
 
   <style>
     /* Sanjivani Ramanujan Quiz — premium board stage (Maths Day house competition, temporary) */
@@ -2019,7 +2025,7 @@
   <!-- Navigation Header -->
   <header class="portal-header">
     <div class="brand-wrapper" style="cursor: pointer;" onclick="lpShowView('home')">
-      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261226-portalux1" alt="DP MATH WORLD logo" width="46" height="46" /></div>
+      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261226-aprev1" alt="DP MATH WORLD logo" width="46" height="46" /></div>
       <div class="portal-brand">
         <h1 id="headerPortalName">DP MATH WORLD</h1>
         <p id="headerTagline">Maths Made Easy</p>
@@ -2092,7 +2098,7 @@
 
     <section class="lp-section lp-card sb-card" id="foundationMaths">
       <div class="sb-wrap">
-        <img class="sb-img" src="images/strong-base-maths.svg?v=20261226-portalux1" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
+        <img class="sb-img" src="images/strong-base-maths.svg?v=20261226-aprev1" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
         <div class="sb-copy">
           <span class="sb-badge">LKG – CLASS 8</span>
           <h3 class="sb-title">STRONG BASE <span>MATHS</span></h3>
@@ -2416,12 +2422,12 @@
     </div><!-- /rrbView -->
     <!-- ===== Kerala PSC (LD Clerk, Malayalam-only) View ===== -->
     <div id="keralaPscView" style="display:none;">
-      <div class="lp-back-row"><button type="button" class="lp-back-btn" onclick="lpShowView('home')">← Back to Home</button></div>
+      <div class="lp-back-row"><button type="button" class="lp-back-btn" onclick="if(typeof dpAdminPreviewActive==='function'&&dpAdminPreviewActive()){dpPreviewGoHome();}else{lpShowView('home');}">← Back</button></div>
       <section class="lp-section lp-card"><div id="keralaPscRoot"></div></section>
     </div>
     <!-- ===== Kerala State Syllabus (SCERT) — Class 9 & SSLC View ===== -->
     <div id="keralaScertView" style="display:none;">
-      <div class="lp-back-row"><button type="button" class="lp-back-btn" onclick="lpShowView('home')">← Back to Home</button></div>
+      <div class="lp-back-row"><button type="button" class="lp-back-btn" onclick="if(typeof dpAdminPreviewActive==='function'&&dpAdminPreviewActive()){dpPreviewGoHome();}else{lpShowView('home');}">← Back</button></div>
       <section class="lp-section lp-card"><div id="keralaScertRoot"></div></section>
     </div>
 
@@ -2455,7 +2461,7 @@
     <div id="foundationView" style="display:none;">
       <div id="sbgTopBar">
         <button type="button" id="sbgBackBtn" onclick="sbgExitBack()">← Back</button>
-        <img class="sbg-top-logo" src="images/strong-base-maths.svg?v=20261226-portalux1" alt="Strong Base Maths — child writing on a slate" width="76" height="76" /><span class="sbg-top-title">Strong Base Maths</span>
+        <img class="sbg-top-logo" src="images/strong-base-maths.svg?v=20261226-aprev1" alt="Strong Base Maths — child writing on a slate" width="76" height="76" /><span class="sbg-top-title">Strong Base Maths</span>
         <span class="sbg-top-spacer"></span>
         <span class="sbg-top-lang" role="group" aria-label="Character language">
           <button type="button" lang="en" data-sbg-lang="en" onclick="sbgSetLang('en')">English</button>
@@ -3008,8 +3014,9 @@
             <div>
               <div style="font-weight:800; color:var(--india-navy); font-size:1rem;">👁️ Admin Preview / Test Mode</div>
               <div style="font-size:0.86rem; color:#475569; margin-top:0.25rem;">
-                Practise and check <strong>every available course</strong> — Classes 5–10 chapters, Strong Base game,
-                SSC, RRB, CTET, Monthly GK and Ramanujan Quiz — without a student profile.
+                Practise and check <strong>every available course</strong> — CBSE Classes 5–10 chapters,
+                Kerala SCERT Class 9 &amp; <strong>SSLC</strong>, Strong Base game,
+                Kerala PSC (LDC), SSC, RRB, CTET, Monthly GK and Ramanujan Quiz — without a student profile.
                 Preview scores are <strong>not saved</strong> and free-test/daily limits are not used.
                 During a preview quiz, tap <strong>🚩 Flag</strong> on any weak question; flagged questions list below.
               </div>
@@ -3219,7 +3226,7 @@
     <div class="footer-layout">
       
       <div class="teacher-profile-dock">
-        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261226-portalux1" alt="DP MATH WORLD logo" width="64" height="46" /></div>
+        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261226-aprev1" alt="DP MATH WORLD logo" width="64" height="46" /></div>
         <div class="dock-info">
           <div class="dock-name" id="dockTeacherName"></div>
           <div class="dock-subline">
@@ -3262,11 +3269,11 @@
   </footer>
 
   <!-- Existing Configuration & Question Banks -->
-  <script src="config.js?v=20261226-portalux1"></script>
+  <script src="config.js?v=20261226-aprev1"></script>
   <!-- On-Demand Question Bank Lazy Loader (~7.1 MB saved on initial homepage load) -->
   <script>
     (function () {
-      var DP_BANK_VER = "20261226-portalux1";
+      var DP_BANK_VER = "20261226-aprev1";
       var dpBankCache = {};
       function loadOne(file) {
         if (dpBankCache[file]) return dpBankCache[file];
@@ -6098,16 +6105,17 @@
         if (isHeading) {
           let key = null, title = null;
           if (/Strong Base/.test(txt)) { key = "strongbase"; title = "🌱 Strong Base Maths (LKG–Class 8)"; }
-          else if (/Class 10\b/.test(txt)) { key = "class10"; title = "🎓 Class 10 — Board Special"; }
-          else if (/Class 5\b/.test(txt)) { key = "class5"; title = "🌼 Class 5 — Maths Mela"; }
-          else if (/Class 6\b/.test(txt)) { key = "class6"; title = "🌿 Class 6 — Ganita Prakash"; }
-          else if (/Class 7\b/.test(txt)) { key = "class7"; title = "📘 Class 7 — Ganita Prakash"; }
-          else if (/Class 8\b/.test(txt)) { key = "class8"; title = "📙 Class 8 — Ganita Prakash"; }
-          else if (/Class 9\b/.test(txt)) { key = "class9"; title = "📙 Class 9 — Ganita Manjari"; }
+          else if (/Class 10\b/.test(txt)) { key = "class10"; title = "🎓 CBSE Class 10 — Board Special"; }
+          else if (/Class 5\b/.test(txt)) { key = "class5"; title = "🌼 CBSE Class 5 — Maths Mela"; }
+          else if (/Class 6\b/.test(txt)) { key = "class6"; title = "🌿 CBSE Class 6 — Ganita Prakash"; }
+          else if (/Class 7\b/.test(txt)) { key = "class7"; title = "📘 CBSE Class 7 — Ganita Prakash"; }
+          else if (/Class 8\b/.test(txt)) { key = "class8"; title = "📙 CBSE Class 8 — Ganita Prakash"; }
+          else if (/Class 9\b/.test(txt)) { key = "class9"; title = "📙 CBSE Class 9 — Ganita Manjari"; }
           else if (/SSC/.test(txt)) { key = "ssc"; title = "🏆 SSC"; }
           else if (/RRB/.test(txt)) { key = "rrb"; title = "🚆 RRB / Railways — Mathematics"; }
           else if (/CTET/.test(txt)) { key = "ctet"; title = "🎓 CTET — Paper II (Classes 6–8)"; }
-          else if (/Banking|UPSC|Kerala PSC/.test(txt)) { key = "comingsoon"; title = "🔜 Coming Soon — Banking, UPSC CSAT, Kerala PSC"; }
+          else if (/കേരള പിഎസ്‌സി|Kerala PSC/.test(txt)) { key = "keralapsc"; title = "🏛️ കേരള പിഎസ്‌സി — LD Clerk (LDC · മലയാളം മാത്രം)"; }
+          else if (/Banking|UPSC/.test(txt)) { key = "comingsoon"; title = "🔜 Coming Soon — Class 11, Class 12, Banking & UPSC CSAT"; }
           if (key) {
             current = ensure(key, title);
             // Keep sub-headings inside multi-part sections (Class Part 1/2,
@@ -6119,25 +6127,43 @@
         }
         if (current) current.nodes.push(node);
       });
-      // Monthly GK and Ramanujan Quiz live in their own views; give them
-      // sections here too so every course is reachable from one list.
-      [["gk", "🌿 Monthly GK", "Monthly GK Quiz", "Tap to practise the Monthly GK quiz.", "dpPreviewGoGk"],
-       ["ramanujan", "♟️ Ramanujan Quiz", "Sanjivani Ramanujan Quiz", "Tap to open the house quiz.", "dpPreviewGoRamanujan"]
+      // Standalone hubs (Kerala SCERT Class 9 & SSLC, Kerala PSC LDC fallback,
+      // Monthly GK, Ramanujan Quiz) get live cards here so every course on
+      // the site is reachable from Admin Preview in one tap.
+      [["scert9", "🌴 Kerala SCERT — Class 9", "Kerala SCERT — Class 9 (EN & മലയാളം മീഡിയം)", "SCERT Kerala textbook-aligned Maths practice with Quick Study Notes & unlimited generator.", "dpPreviewGoScertClass9", "LIVE ➔"],
+       ["sslc", "🎓 Kerala SSLC — Board Special", "Kerala SSLC — Maths (EN & മലയാളം മീഡിയം)", "Dedicated SSLC Maths practice aligned to the latest SCERT Kerala textbook with Quick Study Notes & unlimited generator.", "dpPreviewGoScertSslc", "LIVE ➔"],
+       ["keralapsc", "🏛️ കേരള പിഎസ്‌സി — LD Clerk (LDC · മലയാളം മാത്രം)", "കേരള പിഎസ്‌സി — LD Clerk (LDC)", "മലയാളം മാത്രം · OMR നെഗറ്റീവ് മാർക്കിംഗ് (−0.33) · 45s ടൈമർ · പഠനക്കുറിപ്പുകൾ · അനന്തമായ ഗണിത പ്രാക്ടീസ്", "dpPreviewGoKeralaPsc", "LIVE ➔"],
+       ["gk", "🌿 Monthly GK", "Monthly GK Quiz", "Tap to practise the Monthly GK quiz.", "dpPreviewGoGk", "Available ➔"],
+       ["ramanujan", "♟️ Ramanujan Quiz", "Sanjivani Ramanujan Quiz", "Tap to open the house quiz.", "dpPreviewGoRamanujan", "Available ➔"]
       ].forEach(function (spec) {
         const s = ensure(spec[0], spec[1]);
         if (!s.nodes.length) {
           const card = document.createElement("div");
           card.className = "chapter-card active-chapter";
+          if (spec[0] === "keralapsc") card.setAttribute("lang", "ml");
           card.style.cssText = "display:flex; justify-content:space-between; align-items:center; padding:1rem 1.2rem; border-radius:10px; margin-bottom:0.75rem; border:1.5px solid #fdba74; background:#fff7ed; cursor:pointer;";
           card.innerHTML = '<div><div style="font-weight:700; color:#0a194e; font-size:1rem;">' + spec[2] + '</div>' +
             '<div style="font-size:0.8rem; color:#64748b; margin-top:0.2rem;">' + spec[3] + '</div></div>' +
-            '<div><span style="font-size:0.75rem; font-weight:700; padding:0.35rem 0.8rem; border-radius:999px; white-space:nowrap; background:#dcfce7; color:#138808; border:1px solid #86efac;">Available ➔</span></div>';
+            '<div><span style="font-size:0.75rem; font-weight:700; padding:0.35rem 0.8rem; border-radius:999px; white-space:nowrap; background:#dcfce7; color:#138808; border:1px solid #86efac;">' + spec[5] + '</span></div>';
           card.onclick = function () { if (typeof window[spec[4]] === "function") window[spec[4]](); };
           s.nodes.push(card);
         }
       });
+      // Include Class 11 & Class 12 inside Coming Soon so status matches the homepage.
+      const csSec = ensure("comingsoon", "🔜 Coming Soon — Class 11, Class 12, Banking & UPSC CSAT");
+      [["Class 11 — Senior Secondary Maths (EN & മലയാളം)", "Sets, Relations & Functions, Trigonometry, Calculus, Vectors & more."],
+       ["Class 12 — Senior Secondary Maths (EN & മലയാളം)", "Board Special — Matrices, Calculus, Differential Equations, Probability & 3D Geometry."]
+      ].forEach(function (pair) {
+        const c = document.createElement("div");
+        c.className = "chapter-card disabled-chapter";
+        c.style.cssText = "display:flex; justify-content:space-between; align-items:center; padding:1rem 1.2rem; border-radius:10px; margin-bottom:0.75rem; border:1.5px solid #e2e8f0; background:#f8fafc; cursor:not-allowed;";
+        c.innerHTML = '<div><div style="font-weight:700; color:#0a194e; font-size:1rem;">' + pair[0] + '</div>' +
+          '<div style="font-size:0.8rem; color:#64748b; margin-top:0.2rem;">' + pair[1] + '</div></div>' +
+          '<div><span style="font-size:0.75rem; font-weight:700; padding:0.35rem 0.8rem; border-radius:999px; white-space:nowrap; background:#f1f5f9; color:#94a3b8; border:1px solid #e2e8f0;">Coming Soon</span></div>';
+        csSec.nodes.push(c);
+      });
       const order = ["strongbase", "class5", "class6", "class7", "class8", "class9", "class10",
-                     "ssc", "rrb", "ctet", "gk", "ramanujan", "comingsoon"];
+                     "scert9", "sslc", "ssc", "rrb", "ctet", "keralapsc", "gk", "ramanujan", "comingsoon"];
       sections.sort(function (a, b) { return order.indexOf(a.key) - order.indexOf(b.key); });
       const note = container.querySelector(".dp-portal-note");
       container.innerHTML = "";
@@ -6595,6 +6621,29 @@
       if (isMember) {
         ["banking", "upsc", "kerala-psc"].forEach(function (packId) {
           if (!visiblePacks.has(packId)) return;
+          if (packId === "kerala-psc") {
+            const pscHeading = document.createElement("div");
+            pscHeading.textContent = "🏛️ കേരള പിഎസ്‌സി — LD Clerk (LDC)";
+            pscHeading.style.cssText = "font-weight:800; color:#0a194e; font-size:1.05rem; margin:1.1rem 0 0.7rem;";
+            container.appendChild(pscHeading);
+            const pscCard = document.createElement("div");
+            pscCard.className = "chapter-card active-chapter";
+            pscCard.setAttribute("lang", "ml");
+            pscCard.style.cssText = "display:flex; justify-content:space-between; align-items:center; padding:1rem 1.2rem; border-radius:10px; margin-bottom:0.75rem; border:1.5px solid #86efac; background:#f0fdf4; cursor:pointer;";
+            pscCard.innerHTML = `
+              <div>
+                <div style="font-weight: 700; color: #0a194e; font-size: 1rem;">കേരള പിഎസ്‌സി — LD Clerk (LDC)</div>
+                <div style="font-size: 0.8rem; color: #64748b; margin-top: 0.2rem;">മലയാളം മാത്രം · OMR നെഗറ്റീവ് മാർക്കിംഗ് (−0.33) · 45s ടൈമർ · പഠനക്കുറിപ്പുകൾ · അനന്തമായ ഗണിത പ്രാക്ടീസ്</div>
+              </div>
+              <div><span style="font-size: 0.75rem; font-weight: 700; padding: 0.35rem 0.8rem; border-radius: 999px; white-space: nowrap; background:#dcfce7; color:#138808; border:1px solid #86efac;">LIVE ➔</span></div>`;
+            pscCard.onclick = function () {
+              if (typeof dpAdminPreviewActive === "function" && dpAdminPreviewActive() && typeof dpPreviewGoKeralaPsc === "function") dpPreviewGoKeralaPsc();
+              else if (typeof lpShowView === "function") lpShowView("kerala-psc");
+              else location.hash = "kerala-psc";
+            };
+            container.appendChild(pscCard);
+            return;
+          }
           const csHeading = document.createElement("div");
           csHeading.textContent = "🏆 " + trackLabel(packId, 0);
           csHeading.style.cssText = "font-weight:800; color:#0a194e; font-size:1.05rem; margin:1.1rem 0 0.7rem;";
@@ -7625,6 +7674,19 @@
       if (!dpAdminPreviewActive()) return;
       if (typeof lpShowView === "function") lpShowView("ramanujan-quiz");
     }
+    function dpPreviewGoKeralaPsc() {
+      if (!dpAdminPreviewActive()) return;
+      if (typeof isQuizLocked !== "undefined" && isQuizLocked) { alert("Finish the current preview quiz first."); return; }
+      if (typeof lpShowView === "function") lpShowView("kerala-psc");
+      if (typeof window.khRenderPsc === "function") window.khRenderPsc();
+    }
+    function dpPreviewGoScert(gKey) {
+      if (!dpAdminPreviewActive()) return;
+      if (typeof isQuizLocked !== "undefined" && isQuizLocked) { alert("Finish the current preview quiz first."); return; }
+      if (typeof window.khOpenScert === "function") window.khOpenScert(gKey === "sslc" ? "sslc" : "class9");
+    }
+    function dpPreviewGoScertClass9() { dpPreviewGoScert("class9"); }
+    function dpPreviewGoScertSslc() { dpPreviewGoScert("sslc"); }
 
     // --- Flagged questions (Admin Preview quality checks) ---
     const DP_FLAGGED_LOCAL_KEY = "dpFlaggedQuestionsLocal";
@@ -10292,7 +10354,7 @@ if (typeof module !== "undefined" && module.exports) {
     }
     function sbgSpeechHtml(line, charIdx) {
       return '<div class="sbg-speech-row"><div class="sbg-mascot-3d" aria-hidden="true">' +
-        '<img src="images/sbg-buddy-3d.png?v=20261226-portalux1" alt="" width="340" height="340" decoding="async" />' +
+        '<img src="images/sbg-buddy-3d.png?v=20261226-aprev1" alt="" width="340" height="340" decoding="async" />' +
         '</div><div class="sbg-speech" lang="' + sbgLang() + '" aria-live="polite">' +
         line + "</div></div>";
     }
@@ -10349,9 +10411,9 @@ if (typeof module !== "undefined" && module.exports) {
       }
     }
     function sbgGameIconHtml(g) {
-      if (g.id === "frog") return '<img class="sbg-gthumb" src="images/sbg-frog-3d.png?v=20261226-portalux1" alt="" width="40" height="40" decoding="async"/>';
-      if (g.id === "catch") return '<img class="sbg-gthumb" src="images/sbg-apple-3d.png?v=20261226-portalux1" alt="" width="40" height="40" decoding="async"/>';
-      if (g.id === "shop") return '<img class="sbg-gthumb" src="images/sbg-buddy-3d.png?v=20261226-portalux1" alt="" width="40" height="40" decoding="async"/>';
+      if (g.id === "frog") return '<img class="sbg-gthumb" src="images/sbg-frog-3d.png?v=20261226-aprev1" alt="" width="40" height="40" decoding="async"/>';
+      if (g.id === "catch") return '<img class="sbg-gthumb" src="images/sbg-apple-3d.png?v=20261226-aprev1" alt="" width="40" height="40" decoding="async"/>';
+      if (g.id === "shop") return '<img class="sbg-gthumb" src="images/sbg-buddy-3d.png?v=20261226-aprev1" alt="" width="40" height="40" decoding="async"/>';
       return '<span class="sbg-gico" aria-hidden="true">' + g.icon + '</span>';
     }
     function sbgRender() {
@@ -10385,9 +10447,9 @@ if (typeof module !== "undefined" && module.exports) {
         '<div class="sbg-lobby-stage" lang="' + sbgLang() + '" data-sbg-lang="' + sbgLang() + '">' +
         '<div class="sbg-studio-hero">' +
         '<div class="sbg-cast-row">' +
-        '<img class="sbg-cast-img is-side is-l" role="button" tabindex="0" title="Tap me!" onclick="sbgHeroTalk(\'catcher\')" src="images/sbg-catcher-3d.png?v=20261226-portalux1" alt="Catcher Boy" width="285" height="380" decoding="async" />' +
-        '<img class="sbg-cast-img is-main" role="button" tabindex="0" title="Tap me!" onclick="sbgHeroTalk(\'buddy\')" src="images/sbg-buddy-3d.png?v=20261226-portalux1" alt="Maths Buddy" width="340" height="340" decoding="async" />' +
-        '<img class="sbg-cast-img is-side is-r" role="button" tabindex="0" title="Tap me!" onclick="sbgHeroTalk(\'frog\')" src="images/sbg-frog-3d.png?v=20261226-portalux1" alt="Frog" width="300" height="300" decoding="async" />' +
+        '<img class="sbg-cast-img is-side is-l" role="button" tabindex="0" title="Tap me!" onclick="sbgHeroTalk(\'catcher\')" src="images/sbg-catcher-3d.png?v=20261226-aprev1" alt="Catcher Boy" width="285" height="380" decoding="async" />' +
+        '<img class="sbg-cast-img is-main" role="button" tabindex="0" title="Tap me!" onclick="sbgHeroTalk(\'buddy\')" src="images/sbg-buddy-3d.png?v=20261226-aprev1" alt="Maths Buddy" width="340" height="340" decoding="async" />' +
+        '<img class="sbg-cast-img is-side is-r" role="button" tabindex="0" title="Tap me!" onclick="sbgHeroTalk(\'frog\')" src="images/sbg-frog-3d.png?v=20261226-aprev1" alt="Frog" width="300" height="300" decoding="async" />' +
         '</div>' +
         '<div class="sbg-hero-copy">' +
         '<div class="sbg-speech-glass" lang="' + sbgLang() + '" aria-live="polite">' + sbgWelcomeLine + '</div>' +
@@ -10653,12 +10715,12 @@ if (typeof module !== "undefined" && module.exports) {
     }
     // Realistic Pixar/Disney 3D red apple asset with number overlay.
     function sbgAppleSvg() {
-      return '<img class="sbg-apple-img" src="images/sbg-apple-3d.png?v=20261226-portalux1" alt="" width="160" height="160" draggable="false" decoding="async" />';
+      return '<img class="sbg-apple-img" src="images/sbg-apple-3d.png?v=20261226-aprev1" alt="" width="160" height="160" draggable="false" decoding="async" />';
     }
     // Realistic Pixar/Disney 3D child holding open woven basket looking up.
     function sbgCatcherHtml(x) {
       return '<div class="sbg-catcher sbg-catcher-3d" id="sbgBasket" style="left:' + x + '%" aria-hidden="true">' +
-        '<img src="images/sbg-catcher-3d.png?v=20261226-portalux1" alt="" width="285" height="380" draggable="false" decoding="async" />' +
+        '<img src="images/sbg-catcher-3d.png?v=20261226-aprev1" alt="" width="285" height="380" draggable="false" decoding="async" />' +
         '</div>';
     }
     function sbgRenderCatch(feedback, celebrate) {
@@ -10945,7 +11007,7 @@ if (typeof module !== "undefined" && module.exports) {
         '<div class="sbg-pond-water">' + jumpArc +
         '<div class="sbg-frog-shadow" id="sbgFrogShadow" style="left:' + frogX + '%" aria-hidden="true"></div>' +
         '<div class="' + frogCls + '" id="sbgFrogSprite" style="left:' + frogX + '%" aria-hidden="true">' +
-        '<img src="images/sbg-frog-3d.png?v=20261226-portalux1" alt="" width="300" height="300" draggable="false" decoding="async" />' +
+        '<img src="images/sbg-frog-3d.png?v=20261226-aprev1" alt="" width="300" height="300" draggable="false" decoding="async" />' +
         '</div>' +
         '<div class="sbg-lily-row">' + padsHtml + '</div>' +
         '</div></div></div></div></div>';
@@ -11115,7 +11177,7 @@ if (typeof module !== "undefined" && module.exports) {
         '<div class="sbg-shop-stage">' +
         '<div class="sbg-shop-counter">' +
         '<div class="sbg-shop-awning" aria-hidden="true">DP MINI MART • ₹</div>' +
-        '<img class="sbg-shop-buddy" src="images/sbg-buddy-3d.png?v=20261226-portalux1" alt="" width="340" height="340" decoding="async" />' +
+        '<img class="sbg-shop-buddy" src="images/sbg-buddy-3d.png?v=20261226-aprev1" alt="" width="340" height="340" decoding="async" />' +
         '</div>' + actionBody +
         '</div></div></div></div></div>';
       var shopArena = document.getElementById("sbgShopArena");
@@ -11522,22 +11584,22 @@ if (typeof module !== "undefined" && module.exports) {
     }
     rqRenderStart();
   </script>
-  <script src="polish.js?v=20261226-portalux1" defer></script>
-  <script src="sbg-hd.js?v=20261226-portalux1" defer></script>
-  <script src="sbg-audio.js?v=20261226-portalux1" defer></script>
-  <script src="sbg-battle.js?v=20261226-portalux1" defer></script>
-  <script src="lang-banks.js?v=20261226-portalux1" defer></script>
-  <script src="i18n.js?v=20261226-portalux1" defer></script>
-  <script src="kerala-psc-questions.js?v=20261226-portalux1" defer></script>
-  <script src="kerala-psc-extra.js?v=20261226-portalux1" defer></script>
-  <script src="kerala-psc-extra2.js?v=20261226-portalux1" defer></script>
-  <script src="kerala-psc-extra3.js?v=20261226-portalux1" defer></script>
-  <script src="kerala-gen.js?v=20261226-portalux1" defer></script>
-  <script src="kerala-notes.js?v=20261226-portalux1" defer></script>
-  <script src="portal-notes.js?v=20261226-portalux1" defer></script>
-  <script src="kerala-scert-questions.js?v=20261226-portalux1" defer></script>
-  <script src="kerala-scert-ml.js?v=20261226-portalux1" defer></script>
-  <script src="kerala-hub.js?v=20261226-portalux1" defer></script>
-  <script src="pwa-register.js?v=20261226-portalux1" defer></script>
+  <script src="polish.js?v=20261226-aprev1" defer></script>
+  <script src="sbg-hd.js?v=20261226-aprev1" defer></script>
+  <script src="sbg-audio.js?v=20261226-aprev1" defer></script>
+  <script src="sbg-battle.js?v=20261226-aprev1" defer></script>
+  <script src="lang-banks.js?v=20261226-aprev1" defer></script>
+  <script src="i18n.js?v=20261226-aprev1" defer></script>
+  <script src="kerala-psc-questions.js?v=20261226-aprev1" defer></script>
+  <script src="kerala-psc-extra.js?v=20261226-aprev1" defer></script>
+  <script src="kerala-psc-extra2.js?v=20261226-aprev1" defer></script>
+  <script src="kerala-psc-extra3.js?v=20261226-aprev1" defer></script>
+  <script src="kerala-gen.js?v=20261226-aprev1" defer></script>
+  <script src="kerala-notes.js?v=20261226-aprev1" defer></script>
+  <script src="portal-notes.js?v=20261226-aprev1" defer></script>
+  <script src="kerala-scert-questions.js?v=20261226-aprev1" defer></script>
+  <script src="kerala-scert-ml.js?v=20261226-aprev1" defer></script>
+  <script src="kerala-hub.js?v=20261226-aprev1" defer></script>
+  <script src="pwa-register.js?v=20261226-aprev1" defer></script>
 </body>
 </html>
