@@ -430,10 +430,9 @@
       '<div class="bt-tug-center-line"></div>' +
       '<div class="bt-rope-wrap">' +
       '<div class="bt-rope is-3d" id="btRope" style="left:' + tugPct + '%">' +
-      '<span class="bt-rope-line" aria-hidden="true"></span>' +
-      '<img class="bt-tug-img is-left' + (st.winner === 1 ? ' is-winner' : '') + '" src="images/bt-tug-blue-3d.svg?v=20261226-vadamvali1" alt="Player 1 Team" draggable="false" decoding="async"/>' +
+      '<img class="bt-tug-img is-left' + (st.winner === 1 ? ' is-winner' : '') + '" src="images/bt-tug-blue-3d.svg?v=20261226-vadamvali2" alt="Player 1 Team" draggable="false" decoding="async"/>' +
       '<span class="bt-rope-mid"><span class="bt-red-marker" aria-hidden="true"></span></span>' +
-      '<img class="bt-tug-img is-right' + (st.winner === 2 ? ' is-winner' : '') + '" src="images/bt-tug-orange-3d.png?v=20261226-vadamvali1" alt="Player 2 Team" draggable="false" decoding="async"/>' +
+      '<img class="bt-tug-img is-right' + (st.winner === 2 ? ' is-winner' : '') + '" src="images/bt-tug-orange-3d.png?v=20261226-vadamvali2" alt="Player 2 Team" draggable="false" decoding="async"/>' +
       '</div></div>' +
       '<div class="bt-tug-score">' + Math.abs(st.tugPos) + ' / ' + st.target + '</div>' +
       '</div>';
