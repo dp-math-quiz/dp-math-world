@@ -143,6 +143,17 @@
   };
 
   window.getKeralaScertGuideHtml = function (chId, isMl, noteObj) {
+    if (window.SSLC_DEEP_GUIDES && typeof window.SSLC_DEEP_GUIDES[chId] === 'function') {
+      var deepHtml = window.SSLC_DEEP_GUIDES[chId](isMl);
+      var fExtra = (noteObj && noteObj.f && noteObj.f.length)
+        ? '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">★</span><div><h4>' +
+            (isMl ? 'ദ്രുത സൂത്രവാക്യ പട്ടിക (Quick Formula Sheet)' : 'Quick Formula Recap Sheet') +
+            '</h4></div></div><div class="sr-explain-box"><ul class="sr-ml-list">' +
+            noteObj.f.map(function (ln) { return '<li>' + ln + '</li>'; }).join('') +
+          '</ul></div></section>'
+        : '';
+      return deepHtml + fExtra;
+    }
     var extra = MAP[chId] || null;
     var fList = (noteObj && noteObj.f) ? noteObj.f : [];
     var exTxt = (noteObj && noteObj.ex) ? noteObj.ex : '';
