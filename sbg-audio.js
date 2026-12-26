@@ -205,8 +205,8 @@
         g.gain.exponentialRampToValueAtTime(0.065, ctx.currentTime + 0.6);
         src.start(); lfo.start();
         ambNode = src; ambLfo = lfo;
-      } else if (gameId === 'kite' || gameId === 'tug') {
-        // Breezy sunlit sky wind
+      } else if (gameId === 'kite' || gameId === 'tug' || gameId === 'gilli' || gameId === 'kancha') {
+        // Breezy sunlit sky wind / open village maidan breeze
         var wSrc = ctx.createBufferSource();
         wSrc.buffer = makeNoiseBuffer(ctx, 4.0);
         wSrc.loop = true;
@@ -302,6 +302,30 @@
     tone(ctx, 587, t + 0.06, 0.18, 'triangle', 0.14, 740);
   }
 
+  function gilliHit() {
+    if (!soundOn()) return;
+    var ctx = ctxGet();
+    if (!ctx) return;
+    var t = ctx.currentTime;
+    // Crisp wooden danda-on-gilli crack + flying whistle arc!
+    noiseSweep(ctx, t, 0.06, 2200, 900, 2.4, 0.28);
+    tone(ctx, 360, t, 0.08, 'square', 0.12, 160);
+    noiseSweep(ctx, t + 0.05, 0.30, 520, 1950, 1.1, 0.14);
+    tone(ctx, 587, t + 0.06, 0.20, 'triangle', 0.15, 988);
+  }
+
+  function kanchaClink() {
+    if (!soundOn()) return;
+    var ctx = ctxGet();
+    if (!ctx) return;
+    var t = ctx.currentTime;
+    // Bright crystalline glass marble knock + rolling shimmer!
+    tone(ctx, 2150, t, 0.09, 'sine', 0.18, 1780);
+    tone(ctx, 3340, t + 0.008, 0.07, 'sine', 0.10, 2900);
+    tone(ctx, 1890, t + 0.09, 0.11, 'sine', 0.11, 1520);
+    tone(ctx, 784, t + 0.12, 0.18, 'triangle', 0.09, 1046);
+  }
+
   function victoryCheer(winnerNum) {
     stopAmbient();
     if (!soundOn()) return;
@@ -362,6 +386,8 @@
     kiteWhoosh: kiteWhoosh,
     rocketTurbo: rocketTurbo,
     ropeTug: ropeTug,
+    gilliHit: gilliHit,
+    kanchaClink: kanchaClink,
     victoryCheer: victoryCheer,
     frogRibbit: frogRibbit,
     kidChime: kidChime,
