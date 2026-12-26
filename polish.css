@@ -1706,7 +1706,18 @@ body.sbg-fullscreen .sbg-game.sbg-sel{
 body.sbg-fullscreen .sbg-game.sbg-sel .sbg-gico{background:rgba(255,255,255,.24)}
 
 /* Irresistible 3D Glossy Play CTA Button */
-.sbg-cta-row{display:flex;justify-content:center;padding:.35rem 0 .2rem}
+.sbg-cta-row{display:flex;justify-content:center;align-items:center;gap:.65rem;flex-wrap:wrap;padding:.35rem 0 .2rem}
+.sb-3d-beta{
+  display:inline-flex;align-items:center;gap:.35rem;text-decoration:none;
+  padding:.62rem 1.25rem;border-radius:999px;font-weight:900;font-size:.92rem;color:#fff!important;
+  background:linear-gradient(135deg,#0284c7 0%,#2563eb 55%,#7c3aed 100%);
+  border:2px solid rgba(186,230,253,.65);
+  box-shadow:0 4px 0 #1e3a8a,0 10px 22px rgba(37,99,235,.4);
+  transition:transform .14s ease,box-shadow .14s ease;white-space:nowrap;
+}
+.sb-3d-beta:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.sb-3d-beta:active{transform:translateY(2px);box-shadow:0 2px 0 #1e3a8a}
+.sb-3d-beta.is-lobby{padding:.72rem 1.35rem;font-size:.96rem}
 body.sbg-fullscreen .sbg-play-cta{
   width:auto!important;min-width:290px!important;max-width:390px!important;
   min-height:48px!important;padding:.52rem 2.2rem!important;
