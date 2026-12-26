@@ -2704,6 +2704,40 @@ html:not([data-theme="light"]) .kpm-dot{background:rgba(15,23,42,.75);border-col
 .kpm-rev-item.is-right{border-left-color:#16a34a;background:#f0fdf4}
 .kpm-rev-item.is-wrong{border-left-color:#dc2626;background:#fef2f2}
 
+/* ---- Strong Base Arcade: Speed Timer, Best Score Badge & New Record Banner ---- */
+.sbg-best-chip{
+  display:inline-flex;align-items:center;gap:.2rem;margin-top:.22rem;
+  font-size:.66rem;font-weight:900;padding:.12rem .48rem;border-radius:999px;
+  background:#fef3c7;color:#92400e;border:1px solid #f59e0b;white-space:nowrap;flex-shrink:0;
+}
+body.sbg-fullscreen .sbg-game .sbg-best-chip{
+  margin-top:0;margin-left:auto;
+}
+.sbg-qtimer-wrap{
+  margin:.42rem 0 .25rem;display:flex;align-items:center;gap:.55rem;
+}
+.sbg-qtimer-track{
+  flex:1;height:10px;border-radius:999px;background:rgba(148,163,184,.28);overflow:hidden;
+}
+.sbg-qtimer-track i{
+  display:block;height:100%;border-radius:999px;
+  background:linear-gradient(90deg,#22c55e,#16a34a);transition:width .18s linear;
+}
+.sbg-qtimer-track i.is-warn{background:linear-gradient(90deg,#f59e0b,#d97706)}
+.sbg-qtimer-track i.is-danger{background:linear-gradient(90deg,#ef4444,#b91c1c)}
+.sbg-qtimer-num{
+  font-size:.82rem;font-weight:900;min-width:2.5rem;text-align:right;color:#1e3a8a;
+}
+html:not([data-theme="light"]) .sbg-qtimer-num{color:#fde68a}
+.sbg-qtimer-num.is-danger{color:#ef4444!important;animation:sbgPulse .5s infinite alternate}
+@keyframes sbgPulse{from{transform:scale(1)}to{transform:scale(1.12)}}
+.sbg-newbest-banner{
+  display:inline-block;margin:.45rem auto .35rem;padding:.45rem 1.25rem;border-radius:999px;
+  background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;font-weight:900;font-size:1.05rem;
+  box-shadow:0 5px 0 #9a3412,0 12px 24px rgba(234,88,12,.45);
+  animation:sbgPulse .65s infinite alternate;
+}
+
 /* =====================================================================
    Protected Visual Study Guide Reader (study-guides.js — 20261226-guide1)
    Read-only infographic sheets with copy/print protection & watermark.
