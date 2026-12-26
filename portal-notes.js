@@ -174,6 +174,7 @@
 
   window.renderPortalNotesHtml = function (chapter) {
     var c = window.getPortalChapterNotes(chapter);
+    var guide = (typeof window.dpGetGuideMeta === 'function') ? window.dpGetGuideMeta(chapter) : null;
     var isMl = document.documentElement.lang === 'ml';
     var hTitle = isMl ? '📖 പ്രധാന ആശയങ്ങളും സൂത്രവാക്യങ്ങളും (ക്വിസിന് മുമ്പ് വായിക്കൂ)' : '📖 Quick Study — Key Concepts &amp; Formulas';
     var exLbl = isMl ? '💡 ഉദാഹരണം:' : '💡 Worked Example:';
@@ -182,7 +183,23 @@
       ? '<div style="margin-top:.55rem;padding-top:.5rem;border-top:1px dashed #93c5fd;font-size:.86rem;"><strong>📌 Board Focus:</strong> ' + chapter.revision +
         (chapter.unit ? '<br><small>CBSE unit: ' + chapter.unit + ' (' + chapter.unitMarks + ' marks of 80)' + (chapter.boardFocus ? ' • ⭐ High weightage' : '') + '</small>' : '') + '</div>'
       : '';
-    return '<details class="dp-study-card" open>' +
+    var readerBanner = guide
+      ? '<div class="dp-guide-cta">' +
+          '<div class="dp-guide-cta__txt">' +
+            '<span class="dp-guide-cta__badge">✨ ILLUSTRATED · READ-ONLY · ZERO-TO-HERO</span>' +
+            '<strong>' + guide.title + '</strong>' +
+            '<small>' + guide.subtitle + ' (' + guide.readTime + ' · No download)</small>' +
+            '<div class="dp-guide-cta__chips">' + guide.topics.map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</div>' +
+          '</div>' +
+          '<button type="button" class="dp-guide-cta__btn" onclick="window.dpOpenStudyGuide()">📖 Open Full Visual Study Guide</button>' +
+          '<div class="dp-guide-cta__skip">Already studied this chapter? Scroll down and start the quiz directly ↓</div>' +
+        '</div>'
+      : '<div class="dp-guide-cta is-compact">' +
+          '<div class="dp-guide-cta__txt"><strong>📖 Read-Only Study Sheet</strong><small>Open this chapter’s formulas &amp; tips in a distraction-free reader before the quiz.</small></div>' +
+          '<button type="button" class="dp-guide-cta__btn" onclick="window.dpOpenStudyGuide()">📖 Open Study Reader</button>' +
+        '</div>';
+    return readerBanner +
+      '<details class="dp-study-card"' + (guide ? '' : ' open') + '>' +
       '<summary>' + hTitle + ' — <span>' + c.t + '</span></summary>' +
       '<div class="dp-study-body">' +
         '<ul>' + c.f.map(function (ln) { return '<li>' + ln + '</li>'; }).join('') + '</ul>' +
