@@ -195,11 +195,11 @@
           '<div class="dp-guide-cta__skip">Already studied this chapter? Scroll down and start the quiz directly ↓</div>' +
         '</div>'
       : '<div class="dp-guide-cta is-compact">' +
-          '<div class="dp-guide-cta__txt"><strong>📖 Read-Only Study Sheet</strong><small>Open this chapter’s formulas &amp; tips in a distraction-free reader before the quiz.</small></div>' +
-          '<button type="button" class="dp-guide-cta__btn" onclick="window.dpOpenStudyGuide()">📖 Open Study Reader</button>' +
+          '<div class="dp-guide-cta__txt"><span class="dp-guide-cta__badge">🔒 READ-ONLY STUDY GUIDE</span><strong>' + c.t + '</strong><small>Open key concepts, worked example &amp; exam tips before taking the quiz.</small></div>' +
+          '<button type="button" class="dp-guide-cta__btn" onclick="window.dpOpenStudyGuide()">📖 Open Study Guide</button>' +
         '</div>';
     return readerBanner +
-      '<details class="dp-study-card"' + (guide ? '' : ' open') + '>' +
+      '<details class="dp-study-card">' +
       '<summary>' + hTitle + ' — <span>' + c.t + '</span></summary>' +
       '<div class="dp-study-body">' +
         '<ul>' + c.f.map(function (ln) { return '<li>' + ln + '</li>'; }).join('') + '</ul>' +
