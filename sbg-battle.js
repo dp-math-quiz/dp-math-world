@@ -174,7 +174,7 @@
         gilli: 'images/bt-gilli-blue-3d.png',
         kancha: 'images/bt-kancha-blue-3d.png',
         spacerace: 'images/bt-rocket-blue-3d.png',
-        tug: 'images/bt-tug-blue-3d.png'
+        tug: 'images/bt-tug-blue-3d.svg'
       };
       var icoHtml = thumbMap[g.id]
         ? '<img loading="lazy" class="sbg-bthumb' + (g.id === 'tug' ? ' is-wide' : '') + '" src="' + thumbMap[g.id] + '?v=20261226-sbgalive1" alt="" width="44" height="44" decoding="async"/>'
@@ -423,16 +423,16 @@
         '<img class="bt-asset-img" src="images/bt-rocket-orange-3d.png?v=20261226-sbgalive1" alt="Orange Rocket" draggable="false" decoding="async"/></div></div>' +
         '</div>';
     }
-    var tugPct = 50 + (st.tugPos / st.target) * 30;
+    var tugPct = 50 + (st.tugPos / st.target) * 16; // 6 pulls, small natural steps, kids stay on their side
     return '<div class="bt-arena bt-tug" id="btArena">' +
       '<div class="bt-tug-goal is-p1">🔵 ' + t.p1 + '</div>' +
       '<div class="bt-tug-goal is-p2">🟠 ' + t.p2 + '</div>' +
       '<div class="bt-tug-center-line"></div>' +
       '<div class="bt-rope-wrap">' +
       '<div class="bt-rope is-3d" id="btRope" style="left:' + tugPct + '%">' +
-      '<img class="bt-tug-img is-left" src="images/bt-tug-blue-3d.png?v=20261226-sbgalive1" alt="Player 1 Team" draggable="false" decoding="async"/>' +
-      '<span class="bt-rope-mid"><span class="bt-knot">🚩</span></span>' +
-      '<img class="bt-tug-img is-right" src="images/bt-tug-orange-3d.png?v=20261226-sbgalive1" alt="Player 2 Team" draggable="false" decoding="async"/>' +
+      '<img class="bt-tug-img is-left' + (st.winner === 1 ? ' is-winner' : '') + '" src="images/bt-tug-blue-3d.svg?v=20261226-vadamvali2" alt="Player 1 Team" draggable="false" decoding="async"/>' +
+      '<span class="bt-rope-mid"><span class="bt-red-marker" aria-hidden="true"></span></span>' +
+      '<img class="bt-tug-img is-right' + (st.winner === 2 ? ' is-winner' : '') + '" src="images/bt-tug-orange-3d.png?v=20261226-vadamvali2" alt="Player 2 Team" draggable="false" decoding="async"/>' +
       '</div></div>' +
       '<div class="bt-tug-score">' + Math.abs(st.tugPos) + ' / ' + st.target + '</div>' +
       '</div>';
@@ -605,7 +605,9 @@
           st.tugPos += (pNum === 1 ? -1 : 1);
           if (global.sbgAudio) global.sbgAudio.ropeTug(); else playSfx('right');
           var rope = document.getElementById('btRope');
-          if (rope) rope.style.left = (50 + (st.tugPos / st.target) * 30) + '%';
+          if (rope) rope.style.left = (50 + (st.tugPos / st.target) * 16) + '%';
+          var arena = document.getElementById('btArena');
+          if (arena) { arena.classList.remove('bt-pull-p1', 'bt-pull-p2'); void arena.offsetWidth; arena.classList.add(pNum === 1 ? 'bt-pull-p1' : 'bt-pull-p2'); }
           var ts = document.querySelector('.bt-tug-score');
           if (ts) ts.textContent = Math.abs(st.tugPos) + ' / ' + st.target;
           if (Math.abs(st.tugPos) >= st.target) {

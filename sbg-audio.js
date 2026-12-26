@@ -262,7 +262,11 @@
         g.gain.exponentialRampToValueAtTime(0.065, ctx.currentTime + 0.6);
         src.start(); lfo.start();
         ambNode = src; ambLfo = lfo;
-      } else if (gameId === 'kite' || gameId === 'tug' || gameId === 'gilli' || gameId === 'kancha') {
+      } else if (gameId === 'tug') {
+        // Vadamvali: no wind/air loop. Quiet ground; rope strain + cheering happen on each pull.
+        ambGame = gameId;
+        return;
+      } else if (gameId === 'kite' || gameId === 'gilli' || gameId === 'kancha') {
         // Breezy sunlit sky wind with gentle paper-flutter modulation for Patangbaazi!
         if (gameId === 'kite' && playMp3('audio/sfx/kite-wind.mp3', 0.42, true)) return;
         var wSrc = ctx.createBufferSource();
@@ -360,9 +364,13 @@
     var ctx = ctxGet();
     if (!ctx) return;
     var t = ctx.currentTime;
-    tone(ctx, 160, t, 0.18, 'sawtooth', 0.09, 95);
-    noiseSweep(ctx, t, 0.14, 900, 420, 1.6, 0.16);
-    tone(ctx, 587, t + 0.06, 0.18, 'triangle', 0.14, 740);
+    // Rope creak/strain as the team heaves
+    noiseSweep(ctx, t, 0.28, 520, 240, 2.2, 0.20);
+    tone(ctx, 140, t, 0.22, 'sawtooth', 0.07, 88);
+    // Kids' effort grunt + short crowd cheer burst
+    tone(ctx, 330, t + 0.04, 0.13, 'triangle', 0.11, 262);
+    noiseSweep(ctx, t + 0.10, 0.30, 1400, 950, 0.85, 0.13);
+    tone(ctx, 659, t + 0.12, 0.16, 'triangle', 0.10, 784);
   }
 
   function gilliHit() {
