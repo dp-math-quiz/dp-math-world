@@ -94,6 +94,32 @@
     if (state.psc.showNotes) {
       stopPscTimer();
       var pNotes = (window.KERALA_NOTES && window.KERALA_NOTES.psc && window.KERALA_NOTES.psc[sub.id]) || [];
+      if (typeof window.dpOpenRawGuide === 'function') {
+        window.dpOpenRawGuide({
+          lang: 'ml',
+          badge: 'കേരള പിഎസ്‌സി LDC · READ-ONLY · ' + esc(sub.marks || ''),
+          title: sub.icon + ' ' + sub.name + ' — പഠനക്കുറിപ്പ്',
+          subtitle: 'ക്വിസ് എടുക്കുന്നതിന് മുമ്പ് ഈ പ്രധാന വസ്തുതകളും പരീക്ഷാ പോയിന്റുകളും ശ്രദ്ധയോടെ പഠിക്കൂ. (Download / Copy disabled)',
+          topics: ['പ്രധാന വസ്തുതകൾ', 'PYQ പോയിന്റുകൾ', 'OMR −0.33', '45s ടൈമർ'],
+          bodyHtml:
+            '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">1</span><div><h4>പ്രധാന പഠന പോയിന്റുകൾ (Key Revision Facts)</h4><p>ഓരോ പോയിന്റും പരീക്ഷയിൽ ആവർത്തിച്ച് ചോദിക്കുന്ന പ്രധാന വിവരങ്ങളാണ്:</p></div></div>' +
+              '<div class="sr-explain-box"><ul class="sr-ml-list">' + pNotes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></div>' +
+            '</section>' +
+            '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">2</span><div><h4>OMR പരീക്ഷാ തന്ത്രം &amp; സമയം</h4></div></div>' +
+              '<div class="sr-two-col">' +
+                '<div class="sr-mini-card is-blue"><h5>✅ ശരിയായ ഉത്തരം</h5><p>ഓരോ ശരിയായ ഉത്തരത്തിനും <strong>+1 മാർക്ക്</strong> ലഭിക്കും.</p></div>' +
+                '<div class="sr-mini-card is-amber"><h5>⚠️ നെഗറ്റീവ് മാർക്കിംഗ്</h5><p>തെറ്റിയാൽ <strong>−0.33 മാർക്ക്</strong> കുറയും. ഉറപ്പില്ലാത്തവ ഒഴിവാക്കുക!</p></div>' +
+              '</div>' +
+              '<div class="sr-callout is-gold"><strong>⏱ 45 സെക്കൻഡ് ടൈമർ:</strong> സമയം കഴിഞ്ഞാൽ ചോദ്യം unattempted ആയി കണക്കാക്കും (നെഗറ്റീവ് മാർക്ക് കുറയില്ല).</div>' +
+            '</section>',
+          ctaLabel: '✅ പഠിച്ചു കഴിഞ്ഞു — ക്വിസ് തുടങ്ങൂ →',
+          onStartQuiz: function () { window.khPscStart(sub.id); }
+        });
+        state.psc.showNotes = false;
+        state.psc.subjectId = null;
+        renderPsc();
+        return;
+      }
       root.innerHTML =
         '<div class="kh-notes-wrap">' +
           '<div class="kh-qtop"><button type="button" class="kh-mini-back" onclick="window.khPscBack()">← വിഷയങ്ങൾ</button><span class="kh-badge">' + esc(sub.marks || '') + '</span></div>' +
@@ -283,6 +309,27 @@
     if (state.scert.showNotes && !isGen) {
       var nAll = (window.KERALA_NOTES && window.KERALA_NOTES.scert && window.KERALA_NOTES.scert[ch.id]) || null;
       var noteObj = nAll ? (isMl ? nAll.ml : nAll.en) : null;
+      if (typeof window.dpOpenRawGuide === 'function' && noteObj) {
+        window.dpOpenRawGuide({
+          lang: isMl ? 'ml' : 'en',
+          badge: (gKey === 'sslc' ? 'കേരള SSLC' : 'കേരള SCERT Class 9') + ' · READ-ONLY · ' + (isMl ? 'മലയാളം മീഡിയം' : 'ENGLISH MEDIUM'),
+          title: '📖 ' + chLabel(ch),
+          subtitle: isMl ? 'SCERT കേരള പാഠപുസ്തകത്തിലെ പ്രധാന ആശയങ്ങൾ, സൂത്രവാക്യങ്ങൾ, ഉദാഹരണം & പരീക്ഷാ ടിപ്പ് (Download / Copy disabled).' : 'SCERT Kerala textbook-aligned concepts, formulas, solved example & exam tip (Download / Copy disabled).',
+          topics: isMl ? ['സൂത്രവാക്യങ്ങൾ', 'ഉദാഹരണം', 'പരീക്ഷാ ടിപ്പ്'] : ['Key Formulas', 'Solved Example', 'Exam Tip'],
+          bodyHtml:
+            '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">1</span><div><h4>' + (isMl ? 'പ്രധാന സൂത്രവാക്യങ്ങളും ആശയങ്ങളും' : 'Key Formulas &amp; Concepts') + '</h4><p>' + (isMl ? 'ക്വിസിന് മുമ്പ് ഓരോ വരിയും മനസ്സിലാക്കി വായിക്കൂ:' : 'Understand every rule below before starting the chapter quiz:') + '</p></div></div>' +
+              '<div class="sr-explain-box"><ul class="sr-ml-list">' + noteObj.f.map(function (ln) { return '<li>' + esc(ln) + '</li>'; }).join('') + '</ul></div>' +
+              '<div class="sr-solved"><h5>' + (isMl ? '💡 വിശദമായ ഉദാഹരണം (Solved Example)' : '💡 Worked Example') + '</h5><p>' + esc(noteObj.ex) + '</p></div>' +
+              '<div class="sr-callout is-gold"><strong>' + (isMl ? '⚠️ പരീക്ഷാ ടിപ്പ്:' : '⚠️ Exam Tip:') + '</strong> ' + esc(noteObj.tip) + '</div>' +
+            '</section>',
+          ctaLabel: isMl ? '✅ പഠിച്ചു കഴിഞ്ഞു — ക്വിസ് തുടങ്ങൂ →' : '✅ I Understood — Take Chapter Quiz →',
+          onStartQuiz: function () { window.khScertStart(ch.id); }
+        });
+        state.scert.showNotes = false;
+        state.scert.chapterId = null;
+        renderScert();
+        return;
+      }
       root.innerHTML =
         '<div class="kh-notes-wrap">' +
           '<div class="kh-qtop">' +
