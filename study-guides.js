@@ -227,7 +227,17 @@
 
   function findGuide(chapter) {
     var name = String((chapter && chapter.name) || '');
-    for (var i = 0; i < GUIDES.length; i++) {
+    var g = chapter && chapter.grade ? Number(chapter.grade) : 0;
+    var i;
+    if (g) {
+      for (i = 0; i < GUIDES.length; i++) {
+        if (GUIDES[i].grade === g && GUIDES[i].match.test(name)) return GUIDES[i];
+      }
+    }
+    for (i = 0; i < GUIDES.length; i++) {
+      if (!GUIDES[i].grade && GUIDES[i].match.test(name)) return GUIDES[i];
+    }
+    for (i = 0; i < GUIDES.length; i++) {
       if (GUIDES[i].match.test(name)) return GUIDES[i];
     }
     return null;
