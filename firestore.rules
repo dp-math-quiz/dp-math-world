@@ -414,6 +414,30 @@ service cloud.firestore {
         && request.resource.data.flaggedAt == request.time;
     }
 
+    // ---------- kpsc_progress (Kerala PSC LDC ticks; doc ID = member uid) ----------
+    // { uid, done: map (key -> { pct: 0..100, ts: number }), updatedAt }.
+    // Syncs a signed-in user's completed subtopic green ticks across
+    // devices. Owner reads/writes own doc only; admin may read/list/delete.
+    // RESIDUAL RISK: Firestore Rules cannot iterate over dynamic map
+    // keys to validate each entry's nested { pct, ts } shape/types/size,
+    // so an owner can store up to the 1 MiB document limit inside the
+    // 120 allowed `done` entries of their own doc (and self-report pct/ts).
+    match /kpsc_progress/{uid} {
+      function isValidKpscProgress(docUid) {
+        return request.resource.data.keys().hasOnly(
+                 ['uid', 'done', 'updatedAt'])
+          && request.resource.data.uid == docUid
+          && request.resource.data.done is map
+          && request.resource.data.done.size() <= 120
+          && request.resource.data.updatedAt == request.time;
+      }
+
+      allow get: if isOwnDoc(uid) || isAdmin();
+      allow list: if isAdmin();
+      allow create, update: if isOwnDoc(uid) && isValidKpscProgress(uid);
+      allow delete: if isAdmin();
+    }
+
     // ---------- everything else ----------
     match /{document=**} {
       allow read, write: if false;
