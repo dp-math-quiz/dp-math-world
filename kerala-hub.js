@@ -14,12 +14,28 @@
    *   Admin Preview -> all open (no save)
    *   Free Mode + logged in -> all open
    *   Active paid pack -> all open
-   *   Guest / Free tier -> first 2 subjects/chapters open, rest locked behind Login / ₹99/month) */
+   *   Registered free tier -> first 2 subjects/chapters open, rest
+   *   locked behind Premium ₹99/month. No guest mode: guests get
+   *   the login screen, never questions.) */
   function isKhFreeMode() {
     try { return typeof isFreeMode === 'function' && isFreeMode(); } catch (e) { return false; }
   }
   function isKhLoggedIn() {
-    try { return typeof activeStudent !== 'undefined' && !!activeStudent; } catch (e) { return false; }
+    // Real login only: legacy GK_OPEN guest identity never counts.
+    try {
+      return typeof activeStudent !== 'undefined' && !!activeStudent &&
+        activeStudent.pin !== 'GK_OPEN' &&
+        (activeStudent.adminPreview === true ||
+         activeStudent.studentType === 'EXTERNAL' || !!activeStudent.pin);
+    } catch (e) { return false; }
+  }
+  function khLoginGateHtml(isMl) {
+    return '<div class="kh-lock-box" style="margin:1rem auto;max-width:460px;text-align:center" lang="' + (isMl ? 'ml' : 'en') + '">' +
+      '<div style="font-size:2rem;margin-bottom:.35rem">🔐</div>' +
+      '<h4>' + (isMl ? 'ലോഗിൻ ആവശ്യമാണ്' : 'Login Required') + '</h4>' +
+      '<p>' + (isMl ? 'കളിക്കാൻ login/register ചെയ്യൂ. Trial Free Mode-ൽ login ചെയ്താൽ എല്ലാം free ആണ്.' : 'Login/register to practise. During the trial Free Mode everything is free after login.') + '</p>' +
+      '<div class="kh-lock-btns"><button type="button" class="lp-btn lp-btn-primary" onclick="if(typeof dpRequireLogin===\'function\')dpRequireLogin(\'kerala-psc\',\'kerala-psc\');">' +
+      (isMl ? '🔐 ഇപ്പോൾ ലോഗിൻ ചെയ്യൂ' : '🔐 Login / Register Free') + '</button></div></div>';
   }
   function isKhAdminPreview() {
     try { return typeof dpAdminPreviewActive === 'function' && dpAdminPreviewActive(); } catch (e) { return false; }
@@ -41,7 +57,7 @@
   function khPromptUnlock(isMl, packId) {
     var msg = isKhFreeMode()
       ? (isMl ? 'ഈ ഭാഗം തുറക്കാൻ ദയവായി സൗജന്യമായി ലോഗിൻ ചെയ്യൂ!' : 'Please login free (Launch Offer) to unlock all chapters & unlimited practice!')
-      : (isMl ? 'ഈ ഭാഗം Premium (₹99/മാസം) ആണ്! ആദ്യ 2 വിഷയങ്ങൾ ഫ്രീയായി പ്രാക്ടീസ് ചെയ്യാം.' : 'First 2 chapters are FREE preview! Login & Go Premium (₹99/month) to unlock all chapters.');
+      : (isMl ? 'ഈ ഭാഗം Premium (₹99/മാസം) ആണ്! ആദ്യ 2 വിഷയങ്ങൾ registered members-ന് free ആണ്.' : 'First 2 chapters are free for registered members. Go Premium (₹99/month) to unlock all chapters.');
     var old = document.getElementById('khLockToast');
     if (old && old.parentNode) old.parentNode.removeChild(old);
     var div = document.createElement('div');
@@ -201,6 +217,7 @@
     var root = document.getElementById('keralaPscRoot');
     var d = window.KPSC_LDC_DATA;
     if (!root || !d) return;
+    if (!isKhLoggedIn()) { root.innerHTML = khLoginGateHtml(true); return; }
     root.setAttribute('lang', 'ml');
 
     if (!state.psc.subjectId) {
@@ -212,7 +229,7 @@
         '<div class="kh-head">' +
           '<span class="lp-status lp-status-live">LIVE · ⏱ 45s/ചോദ്യം · മലയാളം മാത്രം</span>' +
           '<h3 class="lp-h">🏛️ കേരള പിഎസ്‌സി — LD Clerk (LDC)</h3>' +
-          '<p class="lp-note">' + esc(d.subtitle) + ' സബ്‌ടോപ്പിക്കുകൾ തിരിച്ച് തുടർച്ചയായി പ്രാക്ടീസ് ചെയ്യാം!' + (!pscUnlocked ? ' (ആദ്യ 2 വിഷയങ്ങൾ സൗജന്യ പ്രിവ്യൂ — ബാക്കിയുള്ളവ ലോഗിൻ/' + (isKhFreeMode() ? 'ഫ്രീ മോഡ്' : '₹99/മാസം') + ')' : '') + '</p>' +
+          '<p class="lp-note">' + esc(d.subtitle) + ' സബ്‌ടോപ്പിക്കുകൾ തിരിച്ച് തുടർച്ചയായി പ്രാക്ടീസ് ചെയ്യാം!' + (!pscUnlocked ? ' (ആദ്യ 2 വിഷയങ്ങൾ members-ന് free — ബാക്കിയുള്ളവ ലോഗിൻ/' + (isKhFreeMode() ? 'ഫ്രീ മോഡ്' : '₹99/മാസം') + ')' : '') + '</p>' +
           '<label class="kh-neg-toggle">' +
             '<input type="checkbox" ' + (state.psc.negMode ? 'checked' : '') + ' onchange="window.khPscToggleNeg(this.checked)" />' +
             '<span><strong>OMR നെഗറ്റീവ് മാർക്കിംഗ് (−0.33)</strong> ഓൺ ചെയ്യൂ</span>' +
@@ -234,7 +251,7 @@
               ? '<span class="kh-lock-pill">🔒 ' + (isKhFreeMode() ? 'ലോഗിൻ' : '₹99/മാസം') + '</span>'
               : doneCount > 0
                 ? '<span class="' + (allDone ? 'kh-done-pill' : 'kh-prog-pill') + '">' + (allDone ? '✅ ' : '') + doneCount + ' / ' + subs.length + '</span>'
-                : '<span class="kh-badge">' + (sIdx < 2 && !pscUnlocked ? '🆓 പ്രിവ്യൂ' : esc(s.marks)) + '</span>';
+                : '<span class="kh-badge">' + (sIdx < 2 && !pscUnlocked ? '🆓 Free' : esc(s.marks)) + '</span>';
             return '<div class="kh-card' + (allDone ? ' is-done' : '') + (locked ? ' is-locked' : '') + '">' +
               '<span class="kh-card-top"><span class="kh-ico">' + s.icon + '</span>' + progBadge + '</span>' +
               '<strong>' + esc(s.name) + '</strong>' +
@@ -515,6 +532,7 @@
     var root = document.getElementById('keralaScertRoot');
     var d = window.KERALA_SCERT_DATA;
     if (!root || !d) return;
+    if (!isKhLoggedIn()) { root.innerHTML = khLoginGateHtml(state.scert.medium === 'ml'); return; }
     var gKey = state.scert.grade;
     var med = state.scert.medium;
     var isMl = med === 'ml';
@@ -542,7 +560,7 @@
         '<div class="kh-head">' +
           '<span class="lp-status lp-status-live">' + esc(gBadge) + '</span>' +
           '<h3 class="lp-h">' + headingText + '</h3>' +
-          '<p class="lp-note">' + (isMl ? 'SCERT കേരള പാഠപുസ്തകത്തിലെ മലയാളം മീഡിയം പദങ്ങൾ ഉപയോഗിച്ചുള്ള അധ്യായം തിരിച്ചുള്ള പരിശീലനം. (' : 'Chapter-wise practice aligned to the latest SCERT Kerala Mathematics textbook. (') + '<strong>' + qCountTxt + '</strong>' + (!scertUnlocked ? (isMl ? ' · ആദ്യ 2 അധ്യായങ്ങൾ ഫ്രീ പ്രിവ്യൂ' : ' · First 2 chapters free preview') : '') + ')</p>' +
+          '<p class="lp-note">' + (isMl ? 'SCERT കേരള പാഠപുസ്തകത്തിലെ മലയാളം മീഡിയം പദങ്ങൾ ഉപയോഗിച്ചുള്ള അധ്യായം തിരിച്ചുള്ള പരിശീലനം. (' : 'Chapter-wise practice aligned to the latest SCERT Kerala Mathematics textbook. (') + '<strong>' + qCountTxt + '</strong>' + (!scertUnlocked ? (isMl ? ' · ആദ്യ 2 അധ്യായങ്ങൾ members-ന് free' : ' · First 2 chapters free for members') : '') + ')</p>' +
           '<div class="kh-switch-row">' +
             '<div class="kh-tabs kh-med-tabs" role="tablist" aria-label="Medium">' +
               '<button type="button" class="kh-tab kh-tab-med' + (!isMl ? ' is-active' : '') + '" onclick="window.khScertMedium(\'en\')">English Medium</button>' +
@@ -559,7 +577,7 @@
           g.chapters.map(function (c, cIdx) {
             var locked = !scertUnlocked && cIdx >= 2;
             return '<div class="kh-card' + (locked ? ' is-locked' : '') + '">' +
-              '<span class="kh-card-top"><span class="kh-ico">📐</span>' + (locked ? '<span class="kh-lock-pill">🔒 ' + (isKhFreeMode() ? (isMl ? 'ലോഗിൻ' : 'Login') : '₹99/mo') + '</span>' : '<span class="kh-badge">' + (cIdx < 2 && !scertUnlocked ? (isMl ? '🆓 പ്രിവ്യൂ' : '🆓 Preview') : esc(gName) + ' · ' + (isMl ? 'മലയാളം' : 'EN')) + '</span>') + '</span>' +
+              '<span class="kh-card-top"><span class="kh-ico">📐</span>' + (locked ? '<span class="kh-lock-pill">🔒 ' + (isKhFreeMode() ? (isMl ? 'ലോഗിൻ' : 'Login') : '₹99/mo') + '</span>' : '<span class="kh-badge">' + (cIdx < 2 && !scertUnlocked ? '🆓 Free' : esc(gName) + ' · ' + (isMl ? 'മലയാളം' : 'EN')) + '</span>') + '</span>' +
               '<strong>' + esc(chLabel(c)) + '</strong>' +
               '<span class="kh-desc" lang="' + (isMl ? 'en' : 'ml') + '">' + esc(chSub(c)) + '</span>' +
               '<div class="kh-card-btns">' +
