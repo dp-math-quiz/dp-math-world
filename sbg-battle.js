@@ -177,7 +177,7 @@
         tug: 'images/bt-tug-blue-3d.png'
       };
       var icoHtml = thumbMap[g.id]
-        ? '<img class="sbg-bthumb' + (g.id === 'tug' ? ' is-wide' : '') + '" src="' + thumbMap[g.id] + '?v=20261226-sbgalive1" alt="" width="44" height="44" decoding="async"/>'
+        ? '<img loading="lazy" class="sbg-bthumb' + (g.id === 'tug' ? ' is-wide' : '') + '" src="' + thumbMap[g.id] + '?v=20261226-sbgalive1" alt="" width="44" height="44" decoding="async"/>'
         : '<span class="sbg-bico" aria-hidden="true">' + g.icon + '</span>';
       return '<button type="button" class="sbg-battle-card' + (sel ? ' sbg-sel' : '') + '" aria-pressed="' + sel + '" onclick="sbgBattle.pickGame(\'' + g.id + '\')">' +
         icoHtml +

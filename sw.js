@@ -8,7 +8,7 @@
 'use strict';
 
 /* Bump this on each release: 'v2', 'v3', ... */
-const VERSION = '20261226-logingate1';
+const VERSION = '20261226-lazyload1';
 const STATIC_CACHE = 'dp-math-world-static-' + VERSION;
 const RUNTIME_CACHE = 'dp-math-world-runtime-' + VERSION;
 const CURRENT_CACHES = [STATIC_CACHE, RUNTIME_CACHE];
@@ -17,16 +17,17 @@ const CURRENT_CACHES = [STATIC_CACHE, RUNTIME_CACHE];
  * - questions.js (large bank; network-first below, cached after first load)
  * - images/*.svg Legends photos (compressed WebP in SVG, ~1.2 MB total; cached on first view)
  */
+/* Landing shell only (PR 2 lazy loading): section scripts
+ * (Kerala PSC/SCERT, Strong Base games, study guides, quiz
+ * language banks) are NOT precached; they load on first entry
+ * to that section and are runtime-cached below for offline
+ * re-use. 3D page / Three.js are never precached. */
 const PRECACHE_URLS = [
   './',
   './index.html',
   './style.css',
   './polish.css',
   './polish.js',
-  './sbg-hd.js',
-  './sbg-audio.js',
-  './sbg-battle.js',
-  './lang-banks.js',
   './i18n.js',
   './manifest.webmanifest',
   './icon.svg',
@@ -38,31 +39,7 @@ const PRECACHE_URLS = [
   './fonts/manjari-400-ml.woff2',
   './fonts/manjari-400-latin.woff2',
   './fonts/manjari-700-ml.woff2',
-  './fonts/manjari-700-latin.woff2',
-  './kerala-psc-questions.js',
-  './kerala-psc-extra.js',
-  './kerala-psc-extra2.js',
-  './kerala-psc-extra3.js',
-  './kerala-psc-extra4.js',
-  './kerala-psc-extra5.js',
-  './kerala-psc-subtopics.js',
-  './kerala-psc-mock.js',
-  './kerala-gen.js',
-  './kerala-notes.js',
-  './study-guides.js',
-  './study-guides-c10-a.js',
-  './study-guides-c10-b.js',
-  './study-guides-cbse.js',
-  './study-guides-exams.js',
-  './study-guides-sslc-a.js',
-  './study-guides-sslc-b.js',
-  './study-guides-c9.js',
-  './study-guides-kerala.js',
-  './study-guides-psc.js',
-  './portal-notes.js',
-  './kerala-scert-questions.js',
-  './kerala-scert-ml.js',
-  './kerala-hub.js'
+  './fonts/manjari-700-latin.woff2'
 ];
 
 /* Network-first: fresh content/logic wins; cache is the offline fallback.
@@ -99,7 +76,8 @@ const NETWORK_FIRST_PATHS = [
   /\/lang\//,
   /\/i18n\.js$/,
   /\/config\.js$/,
-  /\/manifest\.webmanifest$/
+  /\/manifest\.webmanifest$/,
+  /\/(?:kerala|sbg|study-guides|portal-notes|lang-banks)[^/]*\.js$/
 ];
 
 /* Cache-first + stale-while-revalidate: style and images. */
