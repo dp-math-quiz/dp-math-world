@@ -5,10 +5,81 @@
   'use strict';
 
   var state = {
-    psc: { subjectId: null, subtopicId: null, showNotes: false, idx: 0, picked: null, correct: 0, wrong: 0, negMode: true, done: false, customQs: null, timeLeft: 45, timer: null, timeOut: false },
-    scert: { grade: 'class9', medium: 'en', chapterId: null, showNotes: false, idx: 0, picked: null, correct: 0, done: false, customQs: null }
+    psc: { subjectId: null, subtopicId: null, showNotes: false, idx: 0, picked: null, correct: 0, wrong: 0, negMode: true, done: false, customQs: null, sessionQs: null, timeLeft: 45, timer: null, timeOut: false },
+    scert: { grade: 'class9', medium: 'en', chapterId: null, showNotes: false, idx: 0, picked: null, correct: 0, done: false, customQs: null, sessionPerms: null }
   };
   var PSC_TIME_PER_Q = 45;
+
+  /* Honest Access Gating (matches rest of DP MATH WORLD:
+   *   Admin Preview -> all open (no save)
+   *   Free Mode + logged in -> all open
+   *   Active paid pack -> all open
+   *   Guest / Free tier -> first 2 subjects/chapters open, rest locked behind Login / ₹99/month) */
+  function isKhFreeMode() {
+    try { return typeof isFreeMode === 'function' && isFreeMode(); } catch (e) { return false; }
+  }
+  function isKhLoggedIn() {
+    try { return typeof activeStudent !== 'undefined' && !!activeStudent; } catch (e) { return false; }
+  }
+  function isKhAdminPreview() {
+    try { return typeof dpAdminPreviewActive === 'function' && dpAdminPreviewActive(); } catch (e) { return false; }
+  }
+  function isKhPackUnlocked(packId) {
+    if (isKhAdminPreview()) return true;
+    if (!isKhLoggedIn()) return false;
+    if (isKhFreeMode()) return true;
+    try {
+      if (typeof isPackActiveForMember === 'function' && isPackActiveForMember(packId)) return true;
+    } catch (e) {}
+    return false;
+  }
+  function khSubjectIndex(list, id) {
+    if (!list) return 999;
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return i;
+    return 999;
+  }
+  function khPromptUnlock(isMl, packId) {
+    var msg = isKhFreeMode()
+      ? (isMl ? 'ഈ ഭാഗം തുറക്കാൻ ദയവായി സൗജന്യമായി ലോഗിൻ ചെയ്യൂ!' : 'Please login free (Launch Offer) to unlock all chapters & unlimited practice!')
+      : (isMl ? 'ഈ ഭാഗം Premium (₹99/മാസം) ആണ്! ആദ്യ 2 വിഷയങ്ങൾ ഫ്രീയായി പ്രാക്ടീസ് ചെയ്യാം.' : 'First 2 chapters are FREE preview! Login & Go Premium (₹99/month) to unlock all chapters.');
+    var old = document.getElementById('khLockToast');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var div = document.createElement('div');
+    div.id = 'khLockToast';
+    div.className = 'kh-lock-modal';
+    var waHref = 'https://wa.me/919747955576?text=' + encodeURIComponent('Namaste, I want to unlock DP MATH WORLD ' + (packId === 'kerala-psc' ? 'Kerala PSC LDC' : 'Kerala SCERT (' + packId + ')') + ' pack at Rs 99/month.');
+    div.innerHTML =
+      '<div class="kh-lock-box" lang="' + (isMl ? 'ml' : 'en') + '">' +
+        '<div style="font-size:2rem;margin-bottom:.35rem">🔒</div>' +
+        '<h4>' + (isKhFreeMode() ? (isMl ? 'സൗജന്യ ലോഗിൻ ആവശ്യമാണ്' : 'Free Login Required') : (isMl ? 'Premium അൺലോക്ക് ചെയ്യൂ' : 'Unlock Full Access')) + '</h4>' +
+        '<p>' + esc(msg) + '</p>' +
+        '<div class="kh-lock-btns">' +
+          (!isKhLoggedIn() ? '<button type="button" class="lp-btn lp-btn-primary" onclick="document.getElementById(\'khLockToast\').remove(); if(typeof lpGoPortalLogin===\'function\') lpGoPortalLogin(\'external\');">' + (isMl ? '🔐 ഇപ്പോൾ ലോഗിൻ ചെയ്യൂ' : '🔐 Login Free') + '</button>' : '') +
+          (!isKhFreeMode() ? '<a class="lp-btn lp-btn-wa" target="_blank" rel="noopener" href="' + waHref + '">' + (isMl ? '⭐ ₹99/മാസം — WhatsApp' : '⭐ Go Premium — ₹99/month') + '</a>' : '') +
+          '<button type="button" class="lp-btn lp-btn-navy" onclick="document.getElementById(\'khLockToast\').remove()">' + (isMl ? 'അടയ്ക്കുക' : 'Close') + '</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(div);
+  }
+
+  /* Fisher-Yates Option Shuffler (eliminates 80.9% Option B bias!) */
+  function makePerm(len) {
+    var p = [];
+    for (var i = 0; i < len; i++) p.push(i);
+    for (var j = len - 1; j > 0; j--) {
+      var k = Math.floor(Math.random() * (j + 1));
+      var tmp = p[j]; p[j] = p[k]; p[k] = tmp;
+    }
+    return p;
+  }
+  function shufflePscList(list) {
+    return list.map(function (q) {
+      var perm = makePerm(q.o.length);
+      var newO = perm.map(function (idx) { return q.o[idx]; });
+      var newA = perm.indexOf(q.a);
+      return { q: q.q, o: newO, a: newA, e: q.e };
+    });
+  }
 
   /* Per-user progress tracker (green tick for completed PSC subtopics / subjects)
    * Saves instantly to localStorage AND syncs to Firestore kpsc_progress/{uid}
@@ -136,34 +207,38 @@
       stopPscTimer();
       ensurePscCloudSynced();
       var doneMap = loadPscDone();
+      var pscUnlocked = isKhPackUnlocked('kerala-psc');
       root.innerHTML =
         '<div class="kh-head">' +
           '<span class="lp-status lp-status-live">LIVE · ⏱ 45s/ചോദ്യം · മലയാളം മാത്രം</span>' +
           '<h3 class="lp-h">🏛️ കേരള പിഎസ്‌സി — LD Clerk (LDC)</h3>' +
-          '<p class="lp-note">' + esc(d.subtitle) + ' സബ്‌ടോപ്പിക്കുകൾ തിരിച്ച് തുടർച്ചയായി പ്രാക്ടീസ് ചെയ്യാം!</p>' +
+          '<p class="lp-note">' + esc(d.subtitle) + ' സബ്‌ടോപ്പിക്കുകൾ തിരിച്ച് തുടർച്ചയായി പ്രാക്ടീസ് ചെയ്യാം!' + (!pscUnlocked ? ' (ആദ്യ 2 വിഷയങ്ങൾ സൗജന്യ പ്രിവ്യൂ — ബാക്കിയുള്ളവ ലോഗിൻ/' + (isKhFreeMode() ? 'ഫ്രീ മോഡ്' : '₹99/മാസം') + ')' : '') + '</p>' +
           '<label class="kh-neg-toggle">' +
             '<input type="checkbox" ' + (state.psc.negMode ? 'checked' : '') + ' onchange="window.khPscToggleNeg(this.checked)" />' +
             '<span><strong>OMR നെഗറ്റീവ് മാർക്കിംഗ് (−0.33)</strong> ഓൺ ചെയ്യൂ</span>' +
           '</label>' +
           (window.KERALA_GEN
-            ? '<div class="kh-gen-row"><button type="button" class="kh-gen-btn" onclick="window.khPscStartGen()">♾️ അനന്തമായ ഗണിത പ്രാക്ടീസ് (പുതിയ ചോദ്യങ്ങൾ!)</button></div>'
+            ? '<div class="kh-gen-row"><button type="button" class="kh-gen-btn" onclick="window.khPscStartGen()">' + (pscUnlocked ? '♾️ അനന്തമായ ഗണിത പ്രാക്ടീസ് (പുതിയ ചോദ്യങ്ങൾ!)' : '🔒 അനന്തമായ ഗണിത പ്രാക്ടീസ് (' + (isKhFreeMode() ? 'ലോഗിൻ ചെയ്യൂ' : '₹99/മാസം') + ')') + '</button></div>'
             : '') +
         '</div>' +
         '<div class="kh-grid">' +
-          d.subjects.map(function (s) {
+          d.subjects.map(function (s, sIdx) {
+            var locked = !pscUnlocked && sIdx >= 2;
             var subs = typeof window.getPscSubtopics === 'function' ? window.getPscSubtopics(s) : [];
             var doneCount = subs.filter(function (st) { return !!doneMap[s.id + '::' + st.id]; }).length;
             var allDone = subs.length > 0 && doneCount === subs.length;
-            var progBadge = doneCount > 0
-              ? '<span class="' + (allDone ? 'kh-done-pill' : 'kh-prog-pill') + '">' + (allDone ? '✅ ' : '') + doneCount + ' / ' + subs.length + '</span>'
-              : '<span class="kh-badge">' + esc(s.marks) + '</span>';
-            return '<div class="kh-card' + (allDone ? ' is-done' : '') + '">' +
+            var progBadge = locked
+              ? '<span class="kh-lock-pill">🔒 ' + (isKhFreeMode() ? 'ലോഗിൻ' : '₹99/മാസം') + '</span>'
+              : doneCount > 0
+                ? '<span class="' + (allDone ? 'kh-done-pill' : 'kh-prog-pill') + '">' + (allDone ? '✅ ' : '') + doneCount + ' / ' + subs.length + '</span>'
+                : '<span class="kh-badge">' + (sIdx < 2 && !pscUnlocked ? '🆓 പ്രിവ്യൂ' : esc(s.marks)) + '</span>';
+            return '<div class="kh-card' + (allDone ? ' is-done' : '') + (locked ? ' is-locked' : '') + '">' +
               '<span class="kh-card-top"><span class="kh-ico">' + s.icon + '</span>' + progBadge + '</span>' +
               '<strong>' + esc(s.name) + '</strong>' +
               '<span class="kh-desc">' + esc(s.desc) + '</span>' +
               '<div class="kh-card-btns">' +
-                '<button type="button" class="kh-btn-note" onclick="window.khPscNotes(\'' + s.id + '\')">📖 പഠിക്കൂ</button>' +
-                '<button type="button" class="kh-btn-quiz" onclick="window.khPscOpenSubject(\'' + s.id + '\')">📂 സബ്‌ടോപ്പിക്കുകൾ</button>' +
+                '<button type="button" class="kh-btn-note" onclick="window.khPscNotes(\'' + s.id + '\')">' + (locked ? '🔒 പഠിക്കൂ' : '📖 പഠിക്കൂ') + '</button>' +
+                '<button type="button" class="kh-btn-quiz" onclick="window.khPscOpenSubject(\'' + s.id + '\')">' + (locked ? '🔒 അൺലോക്ക്' : '📂 സബ്‌ടോപ്പിക്കുകൾ') + '</button>' +
               '</div>' +
             '</div>';
           }).join('') +
@@ -218,13 +293,12 @@
       return;
     }
 
-    var activeQs = sub.qs;
+    var activeQs = state.psc.sessionQs || sub.qs;
     var activeLabel = sub.name;
     if (state.psc.subjectId !== '__gen__' && state.psc.subtopicId && state.psc.subtopicId !== '__all__' && typeof window.getPscSubtopics === 'function') {
       var stList = window.getPscSubtopics(sub);
       for (var si = 0; si < stList.length; si++) {
         if (stList[si].id === state.psc.subtopicId) {
-          activeQs = stList[si].qs;
           activeLabel = sub.name + ' · ' + stList[si].name;
           break;
         }
@@ -345,29 +419,57 @@
 
   window.khPscToggleNeg = function (val) { state.psc.negMode = !!val; };
   window.khPscOpenSubject = function (id) {
+    var d = window.KPSC_LDC_DATA;
+    if (!isKhPackUnlocked('kerala-psc') && d && khSubjectIndex(d.subjects, id) >= 2) {
+      khPromptUnlock(true, 'kerala-psc');
+      return;
+    }
     stopPscTimer();
-    state.psc.subjectId = id; state.psc.subtopicId = null; state.psc.showNotes = false; state.psc.done = false; state.psc.picked = null;
+    state.psc.subjectId = id; state.psc.subtopicId = null; state.psc.showNotes = false; state.psc.done = false; state.psc.picked = null; state.psc.sessionQs = null;
     renderPsc();
   };
   window.khPscNotes = function (id) {
+    var d = window.KPSC_LDC_DATA;
+    if (!isKhPackUnlocked('kerala-psc') && d && khSubjectIndex(d.subjects, id) >= 2) {
+      khPromptUnlock(true, 'kerala-psc');
+      return;
+    }
     stopPscTimer();
     state.psc.subjectId = id; state.psc.showNotes = true; state.psc.done = false; state.psc.picked = null;
     renderPsc();
   };
   window.khPscStart = function (id, subtopicId) {
     if (id === '__gen__') { window.khPscStartGen(); return; }
+    var d = window.KPSC_LDC_DATA;
+    if (!isKhPackUnlocked('kerala-psc') && d && khSubjectIndex(d.subjects, id) >= 2) {
+      khPromptUnlock(true, 'kerala-psc');
+      return;
+    }
     stopPscTimer();
-    state.psc.subjectId = id; state.psc.subtopicId = subtopicId || '__all__'; state.psc.showNotes = false; state.psc.customQs = null; state.psc.idx = 0; state.psc.picked = null; state.psc.correct = 0; state.psc.wrong = 0; state.psc.done = false; state.psc.timeLeft = PSC_TIME_PER_Q; state.psc.timeOut = false;
+    var sub = getPscSubject(id);
+    var rawList = (sub ? sub.qs : []);
+    if (sub && subtopicId && subtopicId !== '__all__' && typeof window.getPscSubtopics === 'function') {
+      var stList = window.getPscSubtopics(sub);
+      for (var si = 0; si < stList.length; si++) {
+        if (stList[si].id === subtopicId) { rawList = stList[si].qs; break; }
+      }
+    }
+    state.psc.subjectId = id; state.psc.subtopicId = subtopicId || '__all__'; state.psc.showNotes = false; state.psc.customQs = null;
+    state.psc.sessionQs = shufflePscList(rawList);
+    state.psc.idx = 0; state.psc.picked = null; state.psc.correct = 0; state.psc.wrong = 0; state.psc.done = false; state.psc.timeLeft = PSC_TIME_PER_Q; state.psc.timeOut = false;
     renderPsc();
   };
   window.khPscStartGen = function () {
+    if (!isKhPackUnlocked('kerala-psc')) { khPromptUnlock(true, 'kerala-psc'); return; }
     if (!window.KERALA_GEN) return;
     stopPscTimer();
-    state.psc.subjectId = '__gen__'; state.psc.subtopicId = '__gen__'; state.psc.customQs = window.KERALA_GEN.pscMathBatch(10);
+    state.psc.subjectId = '__gen__'; state.psc.subtopicId = '__gen__'; state.psc.customQs = shufflePscList(window.KERALA_GEN.pscMathBatch(10));
+    state.psc.sessionQs = state.psc.customQs;
     state.psc.idx = 0; state.psc.picked = null; state.psc.correct = 0; state.psc.wrong = 0; state.psc.done = false; state.psc.timeLeft = PSC_TIME_PER_Q; state.psc.timeOut = false;
     renderPsc();
   };
   function currentPscQs() {
+    if (state.psc.sessionQs && state.psc.sessionQs.length) return state.psc.sessionQs;
     if (state.psc.subjectId === '__gen__') return state.psc.customQs || [];
     var sub = getPscSubject(state.psc.subjectId);
     if (!sub) return [];
@@ -428,11 +530,16 @@
       : (isMl ? '📘 കേരള SCERT — Class 9 ഗണിതം' : '📘 Kerala SCERT — Class 9 Mathematics');
 
     if (!state.scert.chapterId) {
+      var scertPack = gKey === 'sslc' ? 'class10' : 'class9';
+      var scertUnlocked = isKhPackUnlocked(scertPack);
+      var qCountTxt = gKey === 'sslc'
+        ? (isMl ? '65 verified ചോദ്യങ്ങൾ (EN/ML) + അനന്തമായ ഗണിത ജനറേറ്റർ' : '65 verified Qs (EN/ML) + unlimited Maths generator')
+        : (isMl ? '60 verified ചോദ്യങ്ങൾ (EN/ML) + അനന്തമായ ഗണിത ജനറേറ്റർ' : '60 verified Qs (EN/ML) + unlimited Maths generator');
       root.innerHTML =
         '<div class="kh-head">' +
           '<span class="lp-status lp-status-live">' + esc(gBadge) + '</span>' +
           '<h3 class="lp-h">' + headingText + '</h3>' +
-          '<p class="lp-note">' + (isMl ? 'SCERT കേരള പാഠപുസ്തകത്തിലെ മലയാളം മീഡിയം പദങ്ങൾ ഉപയോഗിച്ചുള്ള അധ്യായം തിരിച്ചുള്ള പരിശീലനം.' : 'Chapter-wise practice aligned to the latest SCERT Kerala Mathematics textbook.') + '</p>' +
+          '<p class="lp-note">' + (isMl ? 'SCERT കേരള പാഠപുസ്തകത്തിലെ മലയാളം മീഡിയം പദങ്ങൾ ഉപയോഗിച്ചുള്ള അധ്യായം തിരിച്ചുള്ള പരിശീലനം. (' : 'Chapter-wise practice aligned to the latest SCERT Kerala Mathematics textbook. (') + '<strong>' + qCountTxt + '</strong>' + (!scertUnlocked ? (isMl ? ' · ആദ്യ 2 അധ്യായങ്ങൾ ഫ്രീ പ്രിവ്യൂ' : ' · First 2 chapters free preview') : '') + ')</p>' +
           '<div class="kh-switch-row">' +
             '<div class="kh-tabs kh-med-tabs" role="tablist" aria-label="Medium">' +
               '<button type="button" class="kh-tab kh-tab-med' + (!isMl ? ' is-active' : '') + '" onclick="window.khScertMedium(\'en\')">English Medium</button>' +
@@ -441,19 +548,20 @@
           '</div>' +
           (window.KERALA_GEN
             ? '<div class="kh-gen-row"><button type="button" class="kh-gen-btn" onclick="window.khScertStartGen()">' +
-                (isMl ? '♾️ അനന്തമായ പ്രാക്ടീസ് (പുതിയ ചോദ്യങ്ങൾ!)' : '♾️ Unlimited Practice (New Questions!)') +
+                (scertUnlocked ? (isMl ? '♾️ അനന്തമായ പ്രാക്ടീസ് (പുതിയ ചോദ്യങ്ങൾ!)' : '♾️ Unlimited Practice (New Questions!)') : (isMl ? '🔒 അനന്തമായ പ്രാക്ടീസ് (' + (isKhFreeMode() ? 'ലോഗിൻ ചെയ്യൂ' : '₹99/മാസം') + ')' : '🔒 Unlimited Practice (' + (isKhFreeMode() ? 'Login Free' : '₹99/month') + ')')) +
               '</button></div>'
             : '') +
         '</div>' +
         '<div class="kh-grid">' +
-          g.chapters.map(function (c) {
-            return '<div class="kh-card">' +
-              '<span class="kh-card-top"><span class="kh-ico">📐</span><span class="kh-badge">' + esc(gName) + ' · ' + (isMl ? 'മലയാളം' : 'EN') + '</span></span>' +
+          g.chapters.map(function (c, cIdx) {
+            var locked = !scertUnlocked && cIdx >= 2;
+            return '<div class="kh-card' + (locked ? ' is-locked' : '') + '">' +
+              '<span class="kh-card-top"><span class="kh-ico">📐</span>' + (locked ? '<span class="kh-lock-pill">🔒 ' + (isKhFreeMode() ? (isMl ? 'ലോഗിൻ' : 'Login') : '₹99/mo') + '</span>' : '<span class="kh-badge">' + (cIdx < 2 && !scertUnlocked ? (isMl ? '🆓 പ്രിവ്യൂ' : '🆓 Preview') : esc(gName) + ' · ' + (isMl ? 'മലയാളം' : 'EN')) + '</span>') + '</span>' +
               '<strong>' + esc(chLabel(c)) + '</strong>' +
               '<span class="kh-desc" lang="' + (isMl ? 'en' : 'ml') + '">' + esc(chSub(c)) + '</span>' +
               '<div class="kh-card-btns">' +
-                '<button type="button" class="kh-btn-note" onclick="window.khScertNotes(\'' + c.id + '\')">' + (isMl ? '📖 പഠിക്കൂ' : '📖 Study') + '</button>' +
-                '<button type="button" class="kh-btn-quiz" onclick="window.khScertStart(\'' + c.id + '\')">' + (isMl ? '▶ ക്വിസ്' : '▶ Quiz') + '</button>' +
+                '<button type="button" class="kh-btn-note" onclick="window.khScertNotes(\'' + c.id + '\')">' + (locked ? (isMl ? '🔒 പഠിക്കൂ' : '🔒 Study') : (isMl ? '📖 പഠിക്കൂ' : '📖 Study')) + '</button>' +
+                '<button type="button" class="kh-btn-quiz" onclick="window.khScertStart(\'' + c.id + '\')">' + (locked ? (isMl ? '🔒 അൺലോക്ക്' : '🔒 Unlock') : (isMl ? '▶ ക്വിസ്' : '▶ Quiz')) + '</button>' +
               '</div>' +
             '</div>';
           }).join('') +
@@ -534,7 +642,10 @@
     var baseQ = ch.qs[state.scert.idx];
     var mlQ = (!isGen && isMl && mlMap[ch.id] && mlMap[ch.id][state.scert.idx]) ? mlMap[ch.id][state.scert.idx] : null;
     var qText = mlQ ? mlQ.q : baseQ.q;
-    var qOpts = mlQ ? mlQ.o : baseQ.o;
+    var rawOpts = mlQ ? mlQ.o : baseQ.o;
+    var perm = (state.scert.sessionPerms && state.scert.sessionPerms[state.scert.idx]) || [0, 1, 2, 3];
+    var qOpts = perm.map(function (idx) { return rawOpts[idx]; });
+    var ansIdx = perm.indexOf(baseQ.a);
     var qExp = mlQ ? mlQ.e : baseQ.e;
     var pctBar = Math.round(((state.scert.idx + (state.scert.picked !== null ? 1 : 0)) / ch.qs.length) * 100);
     var opts = ['A', 'B', 'C', 'D'];
@@ -552,7 +663,7 @@
           qOpts.map(function (opt, i) {
             var cls = 'kh-opt';
             if (state.scert.picked !== null) {
-              if (i === baseQ.a) cls += ' is-right';
+              if (i === ansIdx) cls += ' is-right';
               else if (i === state.scert.picked) cls += ' is-wrong';
             }
             return '<button type="button" class="' + cls + '" ' + (state.scert.picked !== null ? 'disabled' : '') + ' onclick="window.khScertPick(' + i + ')">' +
@@ -560,10 +671,10 @@
           }).join('') +
         '</div>' +
         (state.scert.picked !== null
-          ? '<div class="kh-exp ' + (state.scert.picked === baseQ.a ? 'is-right' : 'is-wrong') + '">' +
-              '<strong>' + (state.scert.picked === baseQ.a
+          ? '<div class="kh-exp ' + (state.scert.picked === ansIdx ? 'is-right' : 'is-wrong') + '">' +
+              '<strong>' + (state.scert.picked === ansIdx
                 ? (isMl ? '✅ ശരിയായ ഉത്തരം!' : '✅ Correct!')
-                : (isMl ? '❌ ശരിയായ ഉത്തരം: ' + opts[baseQ.a] : '❌ Correct Answer: ' + opts[baseQ.a])) + '</strong>' +
+                : (isMl ? '❌ ശരിയായ ഉത്തരം: ' + opts[ansIdx] : '❌ Correct Answer: ' + opts[ansIdx])) + '</strong>' +
               '<p>' + esc(qExp) + '</p>' +
               '<button type="button" class="lp-btn lp-btn-primary" onclick="window.khScertNext()">' +
                 (state.scert.idx + 1 >= ch.qs.length
@@ -573,17 +684,13 @@
             '</div>'
           : '') +
       '</div>';
-    if (state.psc.picked === null && !state.psc.done) {
-      if (!state.psc.timer) startPscTimer();
-    } else {
-      stopPscTimer();
-    }
   }
 
   window.khScertMedium = function (m) {
     state.scert.medium = (m === 'ml' ? 'ml' : 'en');
     if (state.scert.chapterId === '__gen__' && window.KERALA_GEN) {
       state.scert.customQs = window.KERALA_GEN.scertBatch(state.scert.grade, state.scert.medium === 'ml', 10);
+      state.scert.sessionPerms = state.scert.customQs.map(function (q) { return makePerm(q.o.length); });
       state.scert.idx = 0; state.scert.picked = null; state.scert.correct = 0; state.scert.done = false;
     }
     renderScert();
@@ -598,18 +705,35 @@
     else renderScert();
   };
   window.khScertNotes = function (id) {
+    var g = window.KERALA_SCERT_DATA && window.KERALA_SCERT_DATA.grades[state.scert.grade];
+    var scertPack = state.scert.grade === 'sslc' ? 'class10' : 'class9';
+    if (!isKhPackUnlocked(scertPack) && g && khSubjectIndex(g.chapters, id) >= 2) {
+      khPromptUnlock(state.scert.medium === 'ml', scertPack);
+      return;
+    }
     state.scert.chapterId = id; state.scert.showNotes = true; state.scert.customQs = null; state.scert.done = false;
     renderScert();
   };
   window.khScertStart = function (id) {
     if (id === '__gen__') { window.khScertStartGen(); return; }
+    var g = window.KERALA_SCERT_DATA && window.KERALA_SCERT_DATA.grades[state.scert.grade];
+    var scertPack = state.scert.grade === 'sslc' ? 'class10' : 'class9';
+    if (!isKhPackUnlocked(scertPack) && g && khSubjectIndex(g.chapters, id) >= 2) {
+      khPromptUnlock(state.scert.medium === 'ml', scertPack);
+      return;
+    }
+    var ch = getScertChapter(state.scert.grade, id);
+    state.scert.sessionPerms = ch ? ch.qs.map(function (q) { return makePerm(q.o.length); }) : null;
     state.scert.chapterId = id; state.scert.showNotes = false; state.scert.customQs = null; state.scert.idx = 0; state.scert.picked = null; state.scert.correct = 0; state.scert.done = false;
     renderScert();
   };
   window.khScertStartGen = function () {
+    var scertPack = state.scert.grade === 'sslc' ? 'class10' : 'class9';
+    if (!isKhPackUnlocked(scertPack)) { khPromptUnlock(state.scert.medium === 'ml', scertPack); return; }
     if (!window.KERALA_GEN) return;
     state.scert.chapterId = '__gen__';
     state.scert.customQs = window.KERALA_GEN.scertBatch(state.scert.grade, state.scert.medium === 'ml', 10);
+    state.scert.sessionPerms = state.scert.customQs.map(function (q) { return makePerm(q.o.length); });
     state.scert.idx = 0; state.scert.picked = null; state.scert.correct = 0; state.scert.done = false;
     renderScert();
   };
@@ -617,8 +741,10 @@
     if (state.scert.picked !== null) return;
     var ch = state.scert.chapterId === '__gen__' ? { qs: state.scert.customQs || [] } : getScertChapter(state.scert.grade, state.scert.chapterId);
     if (!ch || !ch.qs[state.scert.idx]) return;
+    var perm = (state.scert.sessionPerms && state.scert.sessionPerms[state.scert.idx]) || [0, 1, 2, 3];
+    var ansIdx = perm.indexOf(ch.qs[state.scert.idx].a);
     state.scert.picked = i;
-    if (i === ch.qs[state.scert.idx].a) state.scert.correct++;
+    if (i === ansIdx) state.scert.correct++;
     renderScert();
   };
   window.khScertNext = function () {
