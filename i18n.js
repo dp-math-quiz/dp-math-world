@@ -20,12 +20,12 @@
       btnSignOut: 'Sign Out',
       heroH2: 'Maths Practice for LKG–Class 12<br/>and Competitive Exams',
       heroSub: 'Chapter-wise tests • Instant scores • Explanations • Weak-area reports',
-      heroLead: 'Practice maths at home, without tuition timings. Login and try a free 10-question test for your class or exam, and see your score and weak areas instantly.',
+      heroLead: 'Practice maths at home, without tuition timings. Login free, explore the first 2 chapters of your class or exam, and see your score and weak areas instantly.',
       heroTrust: 'Crafted by Educators · <strong>Dedicated to the World of Mathematics</strong>',
-      ctaTryFree: '▶ Try Free',
       ctaExploreClasses: 'Explore LKG–Class 12',
-      entryTryDesc: '10 Questions • For all grades • SSC • CTET',
-      entryTryBtn: 'Try Free',
+      entry3dTitle: '🎮 3D Maths Game',
+      entry3dDesc: 'Beta · Vallam Kali',
+      entry3dBtn: 'Play — Login Free',
       entryMemberTitle: '👤 Member Login',
       entryMemberDesc: 'For outside students & aspirants. Continue with Google.',
       entryMemberBtn: 'Member Login',
@@ -45,7 +45,7 @@
       backHome: '← Back to Home',
       loginPractice: 'Login to Practice',
       goPremium: '⭐ Login & Explore',
-      tryFreeShort: 'Try Free',
+      loginFreeShort: 'Login Free',
       exploreSsc: 'Explore SSC Topics',
       exploreCtet: 'Explore CTET Sections',
       exploreRrb: 'Explore RRB Topics',
@@ -64,12 +64,12 @@
       btnSignOut: 'साइन आउट',
       heroH2: 'LKG–कक्षा 12 और प्रतियोगी परीक्षाओं के लिए<br/>गणित अभ्यास',
       heroSub: 'अध्यायवार टेस्ट • तुरंत स्कोर • व्याख्या • कमज़ोर विषयों की रिपोर्ट',
-      heroLead: 'बिना ट्यूशन समय के घर पर ही गणित का अभ्यास करें। लॉगिन करें, अपनी कक्षा या परीक्षा का मुफ़्त 10-सवालों वाला टेस्ट दें और तुरंत अपना स्कोर जानें।',
+      heroLead: 'बिना ट्यूशन समय के घर पर ही गणित का अभ्यास करें। मुफ़्त लॉगिन करें, अपनी कक्षा या परीक्षा के पहले 2 अध्याय देखें और तुरंत अपना स्कोर जानें।',
       heroTrust: 'शिक्षकों द्वारा निर्मित · <strong>गणित की दुनिया को समर्पित</strong>',
-      ctaTryFree: '▶ मुफ़्त टेस्ट दें',
       ctaExploreClasses: 'LKG–कक्षा 12 देखें',
-      entryTryDesc: '10 सवाल • सभी कक्षाएँ • SSC • CTET',
-      entryTryBtn: 'मुफ़्त टेस्ट',
+      entry3dTitle: '🎮 3D Maths Game',
+      entry3dDesc: 'Beta · Vallam Kali',
+      entry3dBtn: 'खेलें — मुफ़्त लॉगिन',
       entryMemberTitle: '👤 सदस्य लॉगिन',
       entryMemberDesc: 'बाहरी छात्रों और अभ्यर्थियों के लिए। Google से आगे बढ़ें।',
       entryMemberBtn: 'सदस्य लॉगिन',
@@ -89,7 +89,7 @@
       backHome: '← होम पर वापस',
       loginPractice: 'अभ्यास हेतु लॉगिन',
       goPremium: '⭐ लॉगिन करके देखें',
-      tryFreeShort: 'मुफ़्त टेस्ट',
+      loginFreeShort: 'मुफ़्त लॉगिन',
       exploreSsc: 'SSC विषय देखें',
       exploreCtet: 'CTET सेक्शन देखें',
       exploreRrb: 'RRB विषय देखें',
@@ -108,12 +108,12 @@
       btnSignOut: 'സൈൻ ഔട്ട്',
       heroH2: 'LKG–ക്ലാസ് 12 & മത്സരപരീക്ഷകൾക്കായുള്ള<br/>ഗണിത പരിശീലനം',
       heroSub: 'ചാപ്റ്റർ തിരിച്ചുള്ള ടെസ്റ്റുകൾ • ഉടനടി സ്കോർ • വിശദീകരണങ്ങൾ • പുരോഗതി റിപ്പോർട്ട്',
-      heroLead: 'ട്യൂഷൻ സമയമില്ലാതെ വീട്ടിലിരുന്ന് ഗണിതം പരിശീലിക്കാം. ലോഗിൻ ചെയ്ത് നിങ്ങളുടെ ക്ലാസിന്റെയോ പരീക്ഷയുടെയോ 10 ചോദ്യങ്ങളുള്ള സൗജന്യ ടെസ്റ്റ് എടുത്ത് സ്കോർ ഉടൻ അറിയൂ.',
+      heroLead: 'ട്യൂഷൻ സമയമില്ലാതെ വീട്ടിലിരുന്ന് ഗണിതം പരിശീലിക്കാം. സൗജന്യമായി ലോഗിൻ ചെയ്ത് നിങ്ങളുടെ ക്ലാസിന്റെയോ പരീക്ഷയുടെയോ ആദ്യ 2 അധ്യായങ്ങൾ explore ചെയ്ത് സ്കോർ ഉടൻ അറിയൂ.',
       heroTrust: 'അധ്യാപകർ തയ്യാറാക്കിയത് · <strong>ഗണിതലോകത്തിനായി സമർപ്പിച്ചത്</strong>',
-      ctaTryFree: '▶ സൗജന്യമായി പരീക്ഷിക്കൂ',
       ctaExploreClasses: 'LKG–ക്ലാസ് 12 കാണൂ',
-      entryTryDesc: '10 ചോദ്യങ്ങൾ • എല്ലാ ക്ലാസുകൾക്കും • SSC • CTET',
-      entryTryBtn: 'സൗജന്യ ടെസ്റ്റ്',
+      entry3dTitle: '🎮 3D Maths Game',
+      entry3dDesc: 'Beta · Vallam Kali',
+      entry3dBtn: 'കളിക്കുക — സൗജന്യ ലോഗിൻ',
       entryMemberTitle: '👤 മെമ്പർ ലോഗിൻ',
       entryMemberDesc: 'പുറത്തുള്ള വിദ്യാർത്ഥികൾക്കും ഉദ്യോഗാർത്ഥികൾക്കും. Google വഴി ലോഗിൻ ചെയ്യാം.',
       entryMemberBtn: 'മെമ്പർ ലോഗിൻ',
@@ -133,7 +133,7 @@
       backHome: '← ഹോമിലേക്ക് മടങ്ങൂ',
       loginPractice: 'പരിശീലിക്കാൻ ലോഗിൻ',
       goPremium: '⭐ Login ചെയ്ത് explore ചെയ്യൂ',
-      tryFreeShort: 'സൗജന്യ ടെസ്റ്റ്',
+      loginFreeShort: 'സൗജന്യ ലോഗിൻ',
       exploreSsc: 'SSC വിഷയങ്ങൾ കാണൂ',
       exploreCtet: 'CTET വിഭാഗങ്ങൾ കാണൂ',
       exploreRrb: 'RRB വിഷയങ്ങൾ കാണൂ',
@@ -152,12 +152,12 @@
       btnSignOut: 'வெளியேறு',
       heroH2: 'LKG–வகுப்பு 12 மற்றும் போட்டித் தேர்வுகளுக்கான<br/>கணிதப் பயிற்சி',
       heroSub: 'அத்தியாய வாரியான தேர்வுகள் • உடனடி மதிப்பெண் • விளக்கங்கள் • முன்னேற்ற அறிக்கை',
-      heroLead: 'டியூஷன் நேரமின்றி வீட்டிலிருந்தே கணிதம் பழகுங்கள். உள்நுழைந்து 10 கேள்விகள் கொண்ட இலவச தேர்வை எழுதி உடனடியாக மதிப்பெண்ணை அறியுங்கள்.',
+      heroLead: 'டியூஷன் நேரமின்றி வீட்டிலிருந்தே கணிதம் பழகுங்கள். இலவசமாக உள்நுழைந்து உங்கள் வகுப்பு அல்லது தேர்வின் முதல் 2 அத்தியாயங்களைப் பார்த்து உடனடியாக மதிப்பெண்ணை அறியுங்கள்.',
       heroTrust: 'ஆசிரியர்களால் உருவாக்கப்பட்டது · <strong>கணித உலகிற்கு சமர்ப்பிக்கப்பட்டது</strong>',
-      ctaTryFree: '▶ இலவசமாக முயற்சி செய்க',
       ctaExploreClasses: 'LKG–வகுப்பு 12 காண்க',
-      entryTryDesc: '10 கேள்விகள் • அனைத்து வகுப்புகள் • SSC • CTET',
-      entryTryBtn: 'இலவச தேர்வு',
+      entry3dTitle: '🎮 3D Maths Game',
+      entry3dDesc: 'Beta · Vallam Kali',
+      entry3dBtn: 'விளையாடு — இலவச உள்நுழைவு',
       entryMemberTitle: '👤 உறுப்பினர் உள்நுழைவு',
       entryMemberDesc: 'வெளி மாணவர்கள் மற்றும் போட்டித் தேர்வு எழுதுவோருக்கு. Google மூலம் தொடரவும்.',
       entryMemberBtn: 'உள்நுழைக',
@@ -177,7 +177,7 @@
       backHome: '← முகப்புக்குத் திரும்பு',
       loginPractice: 'பயிற்சிக்கு உள்நுழைக',
       goPremium: '⭐ உள்நுழைந்து பார்க்கவும்',
-      tryFreeShort: 'இலவச தேர்வு',
+      loginFreeShort: 'இலவச உள்நுழைவு',
       exploreSsc: 'SSC தலைப்புகள்',
       exploreCtet: 'CTET பிரிவுகள்',
       exploreRrb: 'RRB தலைப்புகள்',
@@ -196,12 +196,12 @@
       btnSignOut: 'సైన్ అవుట్',
       heroH2: 'LKG–తరగతి 12 మరియు పోటీ పరీక్షల కోసం<br/>గణిత సాధన',
       heroSub: 'అధ్యాయాల వారీగా పరీక్షలు • తక్షణ స్కోరు • వివరణలు • పురోగతి నివేదిక',
-      heroLead: 'ట్యూషన్ సమయం లేకుండా ఇంటి నుంచే గణితం సాధన చేయండి. లాగిన్ అయి 10 ప్రశ్నల ఉచిత పరీక్ష రాసి తక్షణమే మీ స్కోరు తెలుసుకోండి.',
+      heroLead: 'ట్యూషన్ సమయం లేకుండా ఇంటి నుంచే గణితం సాధన చేయండి. ఉచితంగా లాగిన్ అయి మీ తరగతి లేదా పరీక్ష మొదటి 2 అధ్యాయాలు చూసి తక్షణమే మీ స్కోరు తెలుసుకోండి.',
       heroTrust: 'ఉపాధ్యాయులచే రూపొందించబడింది · <strong>గణిత ప్రపంచానికి అంకితం</strong>',
-      ctaTryFree: '▶ ఉచితంగా ప్రయత్నించండి',
       ctaExploreClasses: 'LKG–తరగతి 12 చూడండి',
-      entryTryDesc: '10 ప్రశ్నలు • అన్ని తరగతులు • SSC • CTET',
-      entryTryBtn: 'ఉచిత పరీక్ష',
+      entry3dTitle: '🎮 3D Maths Game',
+      entry3dDesc: 'Beta · Vallam Kali',
+      entry3dBtn: 'ఆడండి — ఉచిత లాగిన్',
       entryMemberTitle: '👤 సభ్యుల లాగిన్',
       entryMemberDesc: 'బయటి విద్యార్థులు మరియు అభ్యర్థుల కోసం. Google తో కొనసాగండి.',
       entryMemberBtn: 'లాగిన్',
@@ -221,7 +221,7 @@
       backHome: '← హోమ్‌కు తిరిగి వెళ్ళండి',
       loginPractice: 'సాధనకు లాగిన్',
       goPremium: '⭐ లాగిన్ చేసి చూడండి',
-      tryFreeShort: 'ఉచిత పరీక్ష',
+      loginFreeShort: 'ఉచిత లాగిన్',
       exploreSsc: 'SSC అంశాలు',
       exploreCtet: 'CTET విభాగాలు',
       exploreRrb: 'RRB అంశాలు',
@@ -285,13 +285,13 @@
     setText('.lp-hero > .lp-sub', t.heroSub);
     setText('.lp-hero > p.lp-lead', t.heroLead);
     setHtml('.lp-hero > p.lp-trust', t.heroTrust);
-    setText('.lp-hero .lp-cta-row a.lp-btn-primary', t.ctaTryFree);
     setText('.lp-hero .lp-cta-row a.lp-btn-ghost', t.ctaExploreClasses);
 
     var entries = document.querySelectorAll('.lp-hero .lp-entry');
     if (entries[0]) {
-      var s0 = entries[0].querySelector('span'); if (s0) s0.textContent = t.entryTryDesc;
-      var a0 = entries[0].querySelector('a'); if (a0) a0.textContent = t.entryTryBtn;
+      var st0 = entries[0].querySelector('strong'); if (st0) st0.textContent = t.entry3dTitle;
+      var s0 = entries[0].querySelector('span'); if (s0) s0.textContent = t.entry3dDesc;
+      var a0 = entries[0].querySelector('a'); if (a0) a0.textContent = t.entry3dBtn;
     }
     if (entries[1]) {
       var st1 = entries[1].querySelector('strong'); if (st1) st1.textContent = t.entryMemberTitle;
@@ -320,7 +320,7 @@
     document.querySelectorAll('#schoolMaths .lp-tile:not(#kerala-scert-9-card):not(#kerala-sslc-card) .lp-btn-primary').forEach(function (b) { b.textContent = t.loginPractice; });
     document.querySelectorAll('#schoolMaths .lp-tile:not(#class-11):not(#class-12) .lp-btn-wa, #competitiveExams .lp-tile:not(#exam-banking):not(#exam-upsc):not(#exam-kerala-psc) .lp-btn-wa').forEach(function (a) { a.textContent = t.goPremium; });
     document.querySelectorAll('#class-11 .lp-btn-wa, #class-12 .lp-btn-wa').forEach(function (a) { a.textContent = t.joinWaitlist; });
-    document.querySelectorAll('#competitiveExams .lp-btn-navy').forEach(function (b) { b.textContent = t.tryFreeShort; });
+    document.querySelectorAll('#competitiveExams .lp-btn-navy').forEach(function (b) { b.textContent = t.loginFreeShort; });
     document.querySelectorAll('#competitiveExams button[onclick*="ssc"]').forEach(function (b) { if (b.classList.contains('lp-btn-primary')) b.textContent = t.exploreSsc; });
     document.querySelectorAll('#competitiveExams button[onclick*="ctet"]').forEach(function (b) { if (b.classList.contains('lp-btn-primary')) b.textContent = t.exploreCtet; });
     document.querySelectorAll('#competitiveExams button[onclick*="rrb"]').forEach(function (b) { if (b.classList.contains('lp-btn-primary')) b.textContent = t.exploreRrb; });
@@ -343,7 +343,7 @@
     document.querySelectorAll('#sscTopics .dp-ws-tab').forEach(function (b, i) { if (t.sscTabs[i]) b.textContent = t.sscTabs[i]; });
     document.querySelectorAll('#ctetStructure .dp-ws-tab').forEach(function (b, i) { if (t.ctetTabs[i]) b.textContent = t.ctetTabs[i]; });
     document.querySelectorAll('#sscTopics .lp-tile .lp-btn-primary, #rrbTopics .lp-tile .lp-btn-primary').forEach(function (b) { b.textContent = t.startTopicTest; });
-    document.querySelectorAll('#sscTopics .lp-tile .lp-btn-navy, #rrbTopics .lp-tile .lp-btn-navy, #ctetStructure .lp-tile .lp-btn-navy').forEach(function (b) { b.textContent = t.tryFreeShort; });
+    document.querySelectorAll('#sscTopics .lp-tile .lp-btn-navy, #rrbTopics .lp-tile .lp-btn-navy, #ctetStructure .lp-tile .lp-btn-navy').forEach(function (b) { b.textContent = t.loginFreeShort; });
 
     // Footer tagline
     var fTag = document.querySelector('#portalFooter .footer-rights > span:first-of-type');
