@@ -106,7 +106,7 @@
     let lang = 'en';
     const UI = {
       en: { back:'← Strong Base', langSwitch:'മലയാളം', title:'🪁 3D Patangbaazi',
-        sub:'Sunset kite festival! Golden sky, fluttering cloth kite, curved string, swaying trees, festival bunting & rival kites. Answer maths to pull your kite higher!',
+        sub:'Golden afternoon kite festival! Bright sky, fluttering cloth kite, curved string, swaying trees, festival bunting & rival kites. Answer maths to pull your kite higher!',
         easy:'🟢 Easy', mod:'🟡 Moderate', hard:'🔴 Hard', start:'▶ Start Kite Fight', again:'🔄 Fly Again', loading:'⏳ Loading 3D…',
         hint:'⌨️ Keyboard: ← → ↑ ↓ to pick · Enter / Space (or 1–4) to Pull!',
         vsComputer:'🤖 Play with Computer', vsPlayer:'👥 Play with Another Player',
@@ -326,11 +326,11 @@
       renderer.shadowMap.enabled = Q.shadow > 0;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.18;
+      renderer.toneMappingExposure = 1.52;
       renderer.outputColorSpace = THREE.SRGBColorSpace;
 
       scene = new THREE.Scene();
-      scene.fog = new THREE.FogExp2(0xeec39a, 0.0034);
+      scene.fog = new THREE.FogExp2(0xf6d9ae, 0.0022);
       camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.3, 520);
       camera.position.set(0, 5.5, 17);
 
@@ -471,9 +471,9 @@
         for (let i = 0; i < 46; i++) {
           const x = 34 + RND() * (w - 68), y = 44 + RND() * 42, r = 16 + RND() * 34;
           const grad = g.createRadialGradient(x, y, 0, x, y, r);
-          grad.addColorStop(0, 'rgba(255,238,232,0.34)');
-          grad.addColorStop(0.65, 'rgba(255,205,190,0.18)');
-          grad.addColorStop(1, 'rgba(255,190,180,0)');
+          grad.addColorStop(0, 'rgba(255,255,255,0.5)');
+          grad.addColorStop(0.65, 'rgba(255,240,225,0.28)');
+          grad.addColorStop(1, 'rgba(255,235,220,0)');
           g.fillStyle = grad;
           g.beginPath(); g.ellipse(x, y, r * 1.5, r * 0.62, 0, 0, 7); g.fill();
         }
@@ -503,32 +503,32 @@
       const skyMat = new THREE.ShaderMaterial({
         side: THREE.BackSide, depthWrite: false, fog: false,
         uniforms: {
-          topColor: { value: new THREE.Color(0x35497a) },
-          midColor: { value: new THREE.Color(0xb96a72) },
-          horizonColor: { value: new THREE.Color(0xffb347) },
-          sunDir: { value: new THREE.Vector3(-0.45, 0.16, -1).normalize() }
+          topColor: { value: new THREE.Color(0x3f93d8) },
+          midColor: { value: new THREE.Color(0xa8d4f0) },
+          horizonColor: { value: new THREE.Color(0xffe0a0) },
+          sunDir: { value: new THREE.Vector3(-0.45, 0.34, -1).normalize() }
         },
         vertexShader: 'varying vec3 vW; void main(){ vec4 wp = modelMatrix * vec4(position,1.0); vW = wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp; }',
         fragmentShader: [
           'uniform vec3 topColor, midColor, horizonColor, sunDir; varying vec3 vW;',
           'void main(){ vec3 d = normalize(vW); float h = d.y;',
-          ' vec3 col = h < 0.16 ? mix(horizonColor, midColor, clamp(h/0.16,0.0,1.0)) : mix(midColor, topColor, clamp((h-0.16)/0.6,0.0,1.0));',
+          ' vec3 col = h < 0.07 ? mix(horizonColor, midColor, clamp(h/0.07,0.0,1.0)) : mix(midColor, topColor, clamp((h-0.07)/0.34,0.0,1.0));',
           ' float s = max(dot(d, normalize(sunDir)), 0.0);',
-          ' col += vec3(1.0,0.62,0.25) * pow(s, 18.0) * 0.55;',
-          ' col += vec3(1.0,0.85,0.55) * pow(s, 220.0) * 1.4;',
+          ' col += vec3(1.0,0.72,0.38) * pow(s, 10.0) * 0.42;',
+          ' col += vec3(1.0,0.88,0.6) * pow(s, 320.0) * 0.9;',
           ' gl_FragColor = vec4(col,1.0); }'
         ].join('\n')
       });
       scene.add(new THREE.Mesh(new THREE.SphereGeometry(380, 28, 18), skyMat));
       const sunDisc = new THREE.Mesh(new THREE.SphereGeometry(13, 20, 16),
         new THREE.MeshBasicMaterial({ color: 0xffe9b0, fog: false }));
-      sunDisc.position.set(-95, 30, -215); sunDisc.scale.setScalar(0.72);
+      sunDisc.position.set(-88, 66, -215); sunDisc.scale.setScalar(0.42);
       scene.add(sunDisc);
     }
     function buildLights() {
-      scene.add(new THREE.HemisphereLight(0xffd9a0, 0x2f6b33, 0.95));
-      const sun = new THREE.DirectionalLight(0xffb45e, 2.3);
-      sun.position.set(-42, 30, -55);
+      scene.add(new THREE.HemisphereLight(0xcfe8ff, 0x4a8a44, 1.35));
+      const sun = new THREE.DirectionalLight(0xffd9a3, 2.9);
+      sun.position.set(-42, 58, -55);
       if (Q.shadow > 0) {
         sun.castShadow = true;
         sun.shadow.mapSize.set(Q.shadow, Q.shadow);
@@ -537,7 +537,7 @@
         sun.shadow.camera.near = 5; sun.shadow.camera.far = 190;
       }
       scene.add(sun);
-      const fill = new THREE.DirectionalLight(0x93c5fd, 0.35);
+      const fill = new THREE.DirectionalLight(0xbfe0ff, 0.75);
       fill.position.set(30, 24, 40);
       scene.add(fill);
     }
@@ -887,78 +887,223 @@
 
     function buildKid(shirt, pants, kind) {
       const g = new THREE.Group();
-      const skin = new THREE.MeshStandardMaterial({ color: 0xb07a4f, roughness: 0.65 });
-      const shirtMat = new THREE.MeshStandardMaterial({ color: shirt, roughness: 0.8 });
-      const pantsMat = new THREE.MeshStandardMaterial({ color: pants, roughness: 0.85 });
-      const hairMat = new THREE.MeshStandardMaterial({ color: 0x241612, roughness: 0.9 });
-      // Legs braced
-      [-1, 1].forEach(s => {
-        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.16, 0.95, 8), pantsMat);
-        leg.position.set(s * 0.24, 0.48, s > 0 ? 0.14 : -0.1);
-        leg.rotation.x = s > 0 ? 0.28 : -0.2; leg.castShadow = true; g.add(leg);
-        const shoe = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.13, 0.42),
-          new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.6 }));
-        shoe.position.set(s * 0.24, 0.07, (s > 0 ? 0.3 : -0.2)); shoe.castShadow = true; g.add(shoe);
-      });
-      const torsoG = new THREE.Group(); torsoG.position.y = 0.95; g.add(torsoG);
-      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.42, 0.92, 12), shirtMat);
-      torso.position.y = 0.46; torso.castShadow = true; torsoG.add(torso);
-      const headG = new THREE.Group(); headG.position.y = 1.22; torsoG.add(headG);
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.36, 18, 14), skin);
-      head.castShadow = true; headG.add(head);
-      const hair = new THREE.Mesh(new THREE.SphereGeometry(0.375, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.52), hairMat);
-      hair.position.y = 0.05; hair.rotation.x = -0.35; headG.add(hair);
-      if (kind === 'girl') {
-        [-1, 1].forEach(s => {
-          const braid = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.05, 0.72, 7), hairMat);
-          braid.position.set(s * 0.34, -0.32, -0.08); braid.rotation.z = s * 0.35; headG.add(braid);
-          const tie = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 8),
-            new THREE.MeshStandardMaterial({ color: 0xec4899 }));
-          tie.position.set(s * 0.47, -0.66, -0.08); headG.add(tie);
+      const skinTone = kind === 'girl' ? 0xa96b42 : 0x9c6238;
+      const skin = new THREE.MeshStandardMaterial({ color: skinTone, roughness: 0.55 });
+      const skinLight = new THREE.MeshStandardMaterial({ color: 0xc08355, roughness: 0.55 });
+      const shirtMat = new THREE.MeshStandardMaterial({ color: shirt, roughness: 0.82 });
+      const shirtDark = new THREE.MeshStandardMaterial({ color: new THREE.Color(shirt).multiplyScalar(0.72), roughness: 0.85 });
+      const pantsMat = new THREE.MeshStandardMaterial({ color: pants, roughness: 0.88 });
+      const hairMat = new THREE.MeshStandardMaterial({ color: 0x1d120c, roughness: 0.72 });
+      const whiteMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.35 });
+      const M = (geo, mat, x, y, z, parent) => {
+        const m = new THREE.Mesh(geo, mat);
+        m.position.set(x || 0, y || 0, z || 0);
+        m.castShadow = true;
+        (parent || g).add(m);
+        return m;
+      };
+      const ball = (r, mat, x, y, z, parent, sx, sy, sz) => {
+        const m = M(new THREE.SphereGeometry(r, 20, 16), mat, x, y, z, parent);
+        m.scale.set(sx || 1, sy || 1, sz || 1);
+        return m;
+      };
+      const limb = (r1, r2, len, mat, parent) => {
+        const geo = new THREE.CylinderGeometry(r1, r2, len, 12);
+        geo.translate(0, -len / 2, 0);
+        return M(geo, mat, 0, 0, 0, parent);
+      };
+
+      // ---- Legs: thigh + shin with knees, socks, detailed shoes ----
+      const legs = [];
+      [-1, 1].forEach(side => {
+        const hip = new THREE.Group();
+        hip.position.set(side * 0.19, 0.98, side > 0 ? 0.1 : -0.08);
+        g.add(hip);
+        limb(0.155, 0.125, 0.5, pantsMat, hip);                       // thigh (pants)
+        const knee = new THREE.Group(); knee.position.y = -0.5; hip.add(knee);
+        ball(0.115, pantsMat, 0, 0, 0.01, knee);                      // knee
+        limb(0.105, 0.085, 0.42, skin, knee);                         // shin (skin)
+        const sock = M(new THREE.CylinderGeometry(0.095, 0.09, 0.14, 12), whiteMat, 0, -0.4, 0, knee);
+        sock.castShadow = false;
+        const shoeG = new THREE.Group(); shoeG.position.set(0, -0.48, 0.05); knee.add(shoeG);
+        const shoeMat = new THREE.MeshStandardMaterial({ color: kind === 'girl' ? 0xec4899 : 0x2563eb, roughness: 0.5 });
+        const sole = ball(0.14, whiteMat, 0, -0.045, 0.06, shoeG, 0.85, 0.42, 1.75);
+        ball(0.13, shoeMat, 0, 0.01, 0.05, shoeG, 0.82, 0.62, 1.6);  // shoe body
+        ball(0.1, shoeMat, 0, 0.035, -0.08, shoeG, 0.85, 0.8, 0.9);  // heel
+        [-0.02, 0.05, 0.12].forEach(z => {                            // laces
+          const lace = M(new THREE.BoxGeometry(0.13, 0.022, 0.035), whiteMat, 0, 0.085, z, shoeG);
+          lace.rotation.x = -0.35; lace.castShadow = false;
         });
+        hip.rotation.x = side > 0 ? 0.34 : -0.3;                      // braced stance
+        knee.rotation.x = side > 0 ? -0.22 : 0.3;
+        legs.push({ hip, knee });
+      });
+
+      // ---- Torso: shaped shirt with collar, stripe, folds ----
+      const torsoG = new THREE.Group(); torsoG.position.y = 0.95; g.add(torsoG);
+      const hips = ball(0.34, pantsMat, 0, 0.06, 0, torsoG, 1.05, 0.72, 0.88);
+      const torso = M(new THREE.CylinderGeometry(0.3, 0.37, 0.82, 20), shirtMat, 0, 0.52, 0, torsoG);
+      torso.scale.z = 0.82;
+      ball(0.3, shirtMat, 0, 0.9, 0, torsoG, 1.12, 0.62, 0.85);       // shoulders/chest
+      const collar = M(new THREE.TorusGeometry(0.16, 0.045, 10, 22), shirtDark, 0, 0.98, 0.02, torsoG);
+      collar.rotation.x = Math.PI / 2 - 0.25;
+      const stripe = M(new THREE.CylinderGeometry(0.345, 0.365, 0.13, 20, 1, true), whiteMat, 0, 0.34, 0, torsoG);
+      stripe.scale.z = 0.83; stripe.castShadow = false;
+      [-0.16, 0, 0.16].forEach(x => {                                 // cloth fold shading
+        const fold = M(new THREE.CylinderGeometry(0.02, 0.03, 0.62, 6), shirtDark, x, 0.5, 0.27 - Math.abs(x) * 0.35, torsoG);
+        fold.rotation.z = x * 0.7; fold.castShadow = false;
+      });
+      const neck = M(new THREE.CylinderGeometry(0.11, 0.13, 0.22, 12), skin, 0, 1.06, 0, torsoG);
+
+      // ---- Head: shaped face, full features ----
+      const headG = new THREE.Group(); headG.position.y = 1.38; torsoG.add(headG);
+      const head = ball(0.38, skin, 0, 0, 0, headG, 0.94, 1.08, 0.98);        // skull
+      ball(0.26, skin, 0, -0.16, 0.07, headG, 0.92, 0.85, 0.9);               // jaw/cheeks mass
+      const cheekMat = new THREE.MeshStandardMaterial({ color: 0xc46a4a, roughness: 0.7, transparent: true, opacity: 0.55 });
+      const cheeks = [-1, 1].map(side => {
+        const c = ball(0.085, cheekMat, side * 0.19, -0.1, 0.26, headG, 1, 0.8, 0.45);
+        c.castShadow = false; return c;
+      });
+      // Ears with inner ear
+      [-1, 1].forEach(side => {
+        ball(0.085, skin, side * 0.325, -0.02, 0, headG, 0.45, 0.85, 0.65);
+        ball(0.045, skinLight, side * 0.35, -0.02, 0.015, headG, 0.35, 0.7, 0.5);
+      });
+      // Nose: bridge + tip + nostrils
+      const nose = ball(0.055, skinLight, 0, -0.05, 0.335, headG, 0.85, 1.25, 0.9);
+      ball(0.062, skin, 0, -0.115, 0.325, headG, 1.15, 0.7, 0.8);
+      [-1, 1].forEach(side => ball(0.016, hairMat, side * 0.032, -0.135, 0.365, headG, 1, 0.7, 0.5));
+      // Eyes: white, iris, pupil, highlight, lids, lashes, brows
+      const eyes = [];
+      [-1, 1].forEach(side => {
+        const eyeG = new THREE.Group();
+        eyeG.position.set(side * 0.14, 0.08, 0.325);
+        headG.add(eyeG);
+        const white = ball(0.078, whiteMat, 0, 0, 0, eyeG, 1.05, 1.18, 0.55);
+        white.castShadow = false;
+        const irisG = new THREE.Group(); irisG.position.z = 0.028; eyeG.add(irisG);
+        const iris = ball(0.043, new THREE.MeshStandardMaterial({ color: 0x4a2c14, roughness: 0.25 }), 0, 0.008, 0, irisG, 1, 1.15, 0.5);
+        iris.castShadow = false;
+        ball(0.017, new THREE.MeshBasicMaterial({ color: 0x0a0a0a }), 0, 0.01, 0.014, irisG, 1, 1.2, 0.5);
+        ball(0.009, new THREE.MeshBasicMaterial({ color: 0xffffff }), 0.012, 0.026, 0.024, irisG);
+        const lid = ball(0.066, skin, 0, 0.028, 0.012, eyeG, 1.08, 0.62, 0.5); // upper lid (blink)
+        lid.castShadow = false;
+        const lash = M(new THREE.TorusGeometry(0.062, 0.011, 6, 16, Math.PI * 0.95), hairMat, 0, 0.035, 0.032, eyeG);
+        lash.rotation.z = Math.PI * 0.03; lash.castShadow = false;
+        const brow = M(new THREE.TorusGeometry(0.075, 0.018, 6, 14, Math.PI * 0.72), hairMat, side * 0.005, 0.135, 0.03, eyeG);
+        brow.rotation.z = Math.PI * 0.14; brow.rotation.y = side * -0.18; brow.castShadow = false;
+        eyes.push({ eyeG, irisG, lid, brow, side });
+      });
+      // Mouth: lips + inner mouth + teeth + tongue (animated open/close)
+      const mouthG = new THREE.Group(); mouthG.position.set(0, -0.24, 0.335); mouthG.scale.setScalar(1.25); headG.add(mouthG);
+      const lipMat = new THREE.MeshStandardMaterial({ color: 0xa34a3a, roughness: 0.5 });
+      const mouthInner = ball(0.075, new THREE.MeshStandardMaterial({ color: 0x5e1f1a, roughness: 0.6 }), 0, -0.012, -0.012, mouthG, 1.25, 0.72, 0.55);
+      mouthInner.castShadow = false;
+      const teeth = M(new THREE.BoxGeometry(0.11, 0.035, 0.02), whiteMat, 0, 0.018, 0.026, mouthG);
+      teeth.castShadow = false;
+      const tongue = ball(0.05, new THREE.MeshStandardMaterial({ color: 0xd96a6a, roughness: 0.45 }), 0, -0.038, 0.012, mouthG, 1.15, 0.5, 0.7);
+      tongue.castShadow = false;
+      const lipTop = M(new THREE.TorusGeometry(0.082, 0.02, 8, 20, Math.PI), lipMat, 0, 0.012, 0.03, mouthG);
+      lipTop.rotation.z = 0; lipTop.scale.set(1.15, 0.62, 1); lipTop.castShadow = false;
+      const lipBot = M(new THREE.TorusGeometry(0.08, 0.023, 8, 20, Math.PI), lipMat, 0, -0.03, 0.032, mouthG);
+      lipBot.rotation.z = Math.PI; lipBot.scale.set(1.12, 0.7, 1); lipBot.castShadow = false;
+      // Hair: shaped cap + fringe strands; girl braid segments + ties; boy side sweep
+      const hairCap = ball(0.365, hairMat, 0, 0.075, -0.035, headG, 0.98, 1.02, 1.0);
+      hairCap.geometry = new THREE.SphereGeometry(0.365, 24, 18, 0, Math.PI * 2, 0, Math.PI * 0.58);
+      hairCap.rotation.x = -0.42;
+      for (let i = 0; i < 7; i++) { // fringe
+        const a = -0.75 + i * 0.25;
+        const strand = ball(0.075, hairMat, Math.sin(a) * 0.27, 0.27 - Math.abs(a) * 0.05, Math.cos(a) * 0.27, headG, 0.75, 1.15, 0.75);
+        strand.rotation.z = -a * 0.5;
       }
-      // Eyes looking up at kite
-      [-1, 1].forEach(s => {
-        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8),
-          new THREE.MeshBasicMaterial({ color: 0x1f2937 }));
-        eye.position.set(s * 0.13, 0.06, 0.33); headG.add(eye);
-      });
-      const smile = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.022, 6, 12, Math.PI),
-        new THREE.MeshBasicMaterial({ color: 0x7c2d12 }));
-      smile.position.set(0, -0.1, 0.33); smile.rotation.z = Math.PI; headG.add(smile);
-      headG.rotation.x = -0.42; // look up
-      // Arms holding spool, shoulder pivots for pull animation
+      if (kind === 'girl') {
+        [-1, 1].forEach(side => {
+          for (let i = 0; i < 6; i++) { // segmented braid
+            const seg = ball(0.085 - i * 0.008, hairMat,
+              side * (0.33 + i * 0.022) + (i % 2 ? side * 0.018 : -side * 0.018),
+              -0.08 - i * 0.115, -0.1 - i * 0.012, headG, 0.95, 1.05, 0.95);
+            seg.rotation.z = side * (i % 2 ? 0.4 : -0.4);
+          }
+          const tie = M(new THREE.TorusGeometry(0.055, 0.028, 8, 14),
+            new THREE.MeshStandardMaterial({ color: 0xec4899, roughness: 0.6 }),
+            side * 0.465, -0.72, -0.17, headG);
+          tie.rotation.x = Math.PI / 2;
+          ball(0.05, hairMat, side * 0.475, -0.82, -0.18, headG, 0.8, 1.3, 0.8); // braid tip
+        });
+        const clip = ball(0.045, new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.4 }), 0.2, 0.3, 0.22, headG, 1.4, 0.5, 0.7);
+        clip.rotation.z = -0.5;
+      } else {
+        for (let i = 0; i < 5; i++) { // boy swept fringe tufts
+          const tuft = ball(0.09, hairMat, -0.18 + i * 0.1, 0.33, 0.2 - Math.abs(i - 2) * 0.03, headG, 0.8, 0.75, 0.9);
+          tuft.rotation.z = -0.55 + i * 0.16;
+        }
+      }
+      headG.rotation.x = -0.3;
+
+      // ---- Arms: upper + forearm with elbow, hand with fingers on spool ----
       const arms = [];
-      [-1, 1].forEach(s => {
+      [-1, 1].forEach(side => {
         const shoulder = new THREE.Group();
-        shoulder.position.set(s * 0.4, 0.82, 0.05);
-        const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.12, 0.78, 8), skin);
-        arm.position.y = -0.36; arm.castShadow = true; shoulder.add(arm);
-        const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.15, 0.3, 8), shirtMat);
-        sleeve.position.y = -0.12; shoulder.add(sleeve);
-        const hand = new THREE.Mesh(new THREE.SphereGeometry(0.11, 9, 8), skin);
-        hand.position.y = -0.76; shoulder.add(hand);
-        shoulder.rotation.x = -1.05; shoulder.rotation.z = s * -0.28;
-        torsoG.add(shoulder); arms.push(shoulder);
+        shoulder.position.set(side * 0.37, 0.86, 0.04);
+        torsoG.add(shoulder);
+        ball(0.155, shirtMat, 0, -0.02, 0, shoulder);                    // shoulder cap
+        limb(0.115, 0.095, 0.34, shirtMat, shoulder);                    // sleeve upper arm
+        const elbow = new THREE.Group(); elbow.position.y = -0.34; shoulder.add(elbow);
+        ball(0.09, skin, 0, 0, 0, elbow);                                // elbow
+        limb(0.085, 0.068, 0.36, skin, elbow);                           // forearm
+        const wrist = new THREE.Group(); wrist.position.y = -0.38; elbow.add(wrist);
+        const palm = ball(0.095, skin, 0, -0.03, 0.01, wrist, 0.92, 1.12, 0.62);
+        const fingers = [];
+        for (let fi = 0; fi < 4; fi++) {                                 // four fingers curled
+          const fx = -0.055 + fi * 0.037;
+          const f1 = new THREE.Group(); f1.position.set(fx, -0.115, 0.035); wrist.add(f1);
+          limb(0.021, 0.018, 0.075, skin, f1);
+          const f2 = new THREE.Group(); f2.position.y = -0.075; f1.add(f2);
+          limb(0.017, 0.014, 0.06, skin, f2);
+          ball(0.016, skinLight, 0, -0.062, 0.004, f2);                  // fingertip
+          const nail = ball(0.013, new THREE.MeshStandardMaterial({ color: 0xe8c4ae, roughness: 0.4 }), 0, -0.05, 0.016, f2, 0.9, 1.15, 0.45);
+          nail.castShadow = false;
+          f1.rotation.x = -1.55; f2.rotation.x = -1.15;                  // grip curl
+          fingers.push({ f1, f2 });
+        }
+        const thumb = new THREE.Group(); thumb.position.set(side * -0.085, -0.055, 0.045); wrist.add(thumb);
+        limb(0.024, 0.019, 0.085, skin, thumb);
+        const thumb2 = new THREE.Group(); thumb2.position.y = -0.085; thumb.add(thumb2);
+        limb(0.018, 0.015, 0.06, skin, thumb2);
+        thumb.rotation.set(-0.9, 0, side * 0.85); thumb2.rotation.x = -0.8;
+        shoulder.rotation.x = -0.92; shoulder.rotation.z = side * -0.34;
+        elbow.rotation.x = -0.62;
+        arms.push({ shoulder, elbow, wrist, fingers, side });
       });
-      // Spool (charkhi) between hands
+
+      // ---- Spool (charkhi) with wound string, handles ----
       const spool = new THREE.Group();
-      const drum = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.5, 12),
-        new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.55 }));
-      drum.rotation.z = Math.PI / 2; spool.add(drum);
-      [-0.28, 0.28].forEach(x => {
-        const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.05, 14),
-          new THREE.MeshStandardMaterial({ color: 0xdb2777, roughness: 0.6 }));
-        disc.rotation.z = Math.PI / 2; disc.position.x = x; spool.add(disc);
+      const woodMat = new THREE.MeshStandardMaterial({ color: 0x9a6a38, roughness: 0.7 });
+      const drum = M(new THREE.CylinderGeometry(0.15, 0.15, 0.46, 16),
+        new THREE.MeshStandardMaterial({ color: 0xf3e5c3, roughness: 0.85 }), 0, 0, 0, spool);
+      drum.rotation.z = Math.PI / 2;
+      for (let i = 0; i < 9; i++) { // wound string ridges
+        const ring = M(new THREE.TorusGeometry(0.152, 0.012, 6, 20), whiteMat, -0.18 + i * 0.045, 0, 0, spool);
+        ring.rotation.y = Math.PI / 2; ring.castShadow = false;
+      }
+      [-0.27, 0.27].forEach(x => {
+        const disc = M(new THREE.CylinderGeometry(0.26, 0.26, 0.045, 20), woodMat, x, 0, 0, spool);
+        disc.rotation.z = Math.PI / 2;
+        const rim = M(new THREE.TorusGeometry(0.26, 0.022, 8, 24),
+          new THREE.MeshStandardMaterial({ color: 0xdb2777, roughness: 0.55 }), x, 0, 0, spool);
+        rim.rotation.y = Math.PI / 2;
+        const handle = M(new THREE.CylinderGeometry(0.035, 0.035, 0.16, 10), woodMat, x + Math.sign(x) * 0.09, 0, 0, spool);
+        handle.rotation.z = Math.PI / 2;
       });
-      spool.position.set(0, 1.62, 0.72);
+      spool.position.set(0, 1.42, 0.82); spool.scale.setScalar(0.88);
+      spool.rotation.x = 0.25;
       g.add(spool);
-      return { group: g, torsoG, headG, arms, spool };
+      return { group: g, torsoG, headG, arms, legs, spool, eyes, cheeks, mouthG, mouthInner, teeth, tongue, lipTop, lipBot, kind };
     }
     function buildPlayer(x, shirt, kiteA, kiteB, kind) {
       const kid = buildKid(shirt, 0x1e3a8a, kind);
-      kid.group.scale.setScalar(1.42);
-      kid.group.position.set(x, 0, 3.4);
+      kid.group.scale.setScalar(1.55);
+      kid.group.position.set(x, 0, 4.2);
       kid.group.rotation.y = x < 0 ? 0.32 : -0.32;
       scene.add(kid.group);
       const kite = kiteMesh(kiteA, kiteB, 1.95);
@@ -969,7 +1114,7 @@
       scene.add(string);
       return {
         kid, kite, string, baseX: x, score: 0, height: 0, targetH: 0,
-        phase: Math.random() * 6.28, pullT: 0, dipT: 0, fightT: 0, celebrateT: 0
+        phase: Math.random() * 6.28, pullT: 0, dipT: 0, fightT: 0, celebrateT: 0, joyT: 0, sadT: 0, talkT: 0, blinkT: 1 + Math.random() * 2.5, blink: 0
       };
     }
     function spoolWorld(p) {
@@ -1046,7 +1191,7 @@
       const p = players[idx];
       p.score++;
       p.targetH = p.score / targetScore;
-      p.pullT = 1;
+      p.pullT = 1; p.joyT = 1; p.talkT = 0.9;
       if (p.score === 4 || p.score === 7) kiteFight(p);
       updateHud();
       if (p.score >= targetScore) { setTimeout(() => finish(idx), 650); return true; }
@@ -1055,7 +1200,8 @@
     function finish(winnerIdx) {
       gameActive = false;
       if (rivalTimer) { clearInterval(rivalTimer); rivalTimer = null; }
-      players[winnerIdx].celebrateT = 3;
+      players[winnerIdx].celebrateT = 3; players[winnerIdx].joyT = 3; players[winnerIdx].talkT = 2.4;
+      players[1 - winnerIdx].sadT = 2;
       spawnSparkles(players[winnerIdx].kite.group.position, 0xf472b6);
       $('quizDock').style.display = 'none';
       const t = UI[lang], win = winnerIdx === 0;
@@ -1083,7 +1229,7 @@
         btns[idx].classList.add('is-wrong');
         const rightIdx = curQ.options.indexOf(curQ.answer);
         if (rightIdx >= 0) btns[rightIdx].classList.add('is-right');
-        players[activeIdx].dipT = 1;
+        players[activeIdx].dipT = 1; players[activeIdx].sadT = 1.1;
         $('qStatus').textContent = UI[lang].miss;
         $('qStatus').style.color = '#fca5a5';
         playZing(false);
@@ -1097,7 +1243,7 @@
       unlockAudio();
       if (windGain && audioCtx && soundOn) windGain.gain.setTargetAtTime(0.055, audioCtx.currentTime, 0.2);
       turn = 1;
-      players.forEach(p => { p.score = 0; p.height = 0; p.targetH = 0; p.pullT = 0; p.dipT = 0; p.fightT = 0; });
+      players.forEach(p => { p.score = 0; p.height = 0; p.targetH = 0; p.pullT = 0; p.dipT = 0; p.fightT = 0; p.joyT = 0; p.sadT = 0; p.talkT = 0; });
       $('startOverlay').style.display = 'none';
       $('raceBar').style.display = 'flex';
       $('quizDock').style.display = 'block';
@@ -1116,7 +1262,7 @@
             rivalTimer = setInterval(() => {
               if (!gameActive || document.hidden) return;
               if (Math.random() < bot.acc) { playZing(true); scorePoint(1); }
-              else players[1].dipT = 1;
+              else { players[1].dipT = 1; players[1].sadT = 1.1; }
             }, bot.ms);
           }
         } else { clearInterval(cdt); cd.style.display = 'none'; }
@@ -1281,16 +1427,71 @@
         p.kite.group.rotation.x = -0.22 + Math.cos(t * 1.8 + p.phase) * 0.14 * motion;
         bendKite(p.kite, t, p.phase, 1 + p.pullT);
         updateString(p, t, gust);
-        // Kid pull / celebrate animation
+        // Kid realistic animation: breathing, pull effort, expressions, blink, speech, jumps
         const pull = p.pullT;
-        p.kid.torsoG.rotation.x = -0.08 - pull * 0.34 + Math.sin(t * 2 + p.phase) * 0.03 * motion;
+        p.joyT = Math.max(0, p.joyT - dt); p.sadT = Math.max(0, p.sadT - dt); p.talkT = Math.max(0, p.talkT - dt);
+        const joy = Math.min(1, p.joyT), sad = Math.min(1, p.sadT);
+        const celebrate = p.celebrateT > 0;
+        const breathe = Math.sin(t * 2.1 + p.phase) * 0.018 * motion;
+        p.kid.torsoG.rotation.x = -0.08 - pull * 0.36 + breathe + sad * 0.16 - joy * 0.06;
+        p.kid.torsoG.rotation.z = Math.sin(t * 1.7 + p.phase) * 0.025 * motion + pull * 0.05;
+        p.kid.torsoG.position.y = 0.95 + breathe * 0.6;
         p.kid.arms.forEach((arm, ai) => {
-          arm.rotation.x = -1.05 - pull * (ai === 0 ? 0.75 : 0.35) + Math.sin(t * 3.2 + p.phase + ai * 1.7) * 0.09 * motion;
+          const lead = ai === 0 ? 1 : 0.55;
+          if (celebrate) { // arms up celebrating
+            arm.shoulder.rotation.x = -2.75 + Math.sin(t * 10 + ai * 2.4) * 0.28 * motion;
+            arm.shoulder.rotation.z = arm.side * -0.55;
+            arm.elbow.rotation.x = -0.25 + Math.sin(t * 10 + ai * 2.4) * 0.2 * motion;
+          } else {
+            arm.shoulder.rotation.x = -0.92 - pull * 0.72 * lead + Math.sin(t * 3.2 + p.phase + ai * 1.7) * 0.085 * motion + sad * 0.22;
+            arm.shoulder.rotation.z = arm.side * (-0.34 - pull * 0.1);
+            arm.elbow.rotation.x = -0.62 - pull * 0.55 * lead + Math.sin(t * 3.2 + p.phase + ai * 1.7 + 0.6) * 0.12 * motion;
+          }
+          arm.wrist.rotation.x = Math.sin(t * 5 + p.phase + ai * 2) * (0.08 + pull * 0.3) * motion;
+          arm.fingers.forEach((fg, fi) => { // fingers tighten on pull, flutter on celebrate
+            const grip = celebrate ? 0.55 + Math.sin(t * 12 + fi) * 0.3 : 1 + pull * 0.35;
+            fg.f1.rotation.x = -1.55 * grip; fg.f2.rotation.x = -1.15 * grip;
+          });
+        });
+        p.kid.legs.forEach((leg, li) => { // knees bend with pull / jump crouch
+          leg.hip.rotation.x = (li === 1 ? 0.34 : -0.3) + pull * (li === 1 ? 0.18 : -0.14);
+          leg.knee.rotation.x = (li === 1 ? -0.22 : 0.3) + pull * (li === 1 ? -0.2 : 0.16);
         });
         p.kid.spool.rotation.x += dt * (1.2 + pull * 14);
-        p.kid.headG.rotation.x = -0.42 - p.height * 0.22 + Math.sin(t * 1.6 + p.phase) * 0.05 * motion;
+        p.kid.spool.position.y = 1.42 + pull * 0.14 + Math.sin(t * 3.2 + p.phase) * 0.02 * motion - sad * 0.1;
+        // Head tracks own kite; sad looks down, celebrate looks up at crowd
+        const kiteDir = Math.atan2(p.kite.group.position.x - p.kid.group.position.x, 26);
+        p.kid.headG.rotation.x = -0.3 - p.height * 0.2 + Math.sin(t * 1.6 + p.phase) * 0.04 * motion + sad * 0.5 - joy * 0.12;
+        p.kid.headG.rotation.y = THREE.MathUtils.clamp(kiteDir, -0.4, 0.4) + Math.sin(t * 0.9 + p.phase) * 0.06 * motion;
+        p.kid.headG.rotation.z = Math.sin(t * 1.3 + p.phase) * 0.035 * motion + sad * 0.09;
+        // Blink cycle
+        p.blinkT -= dt;
+        if (p.blinkT <= 0) { p.blink = 1; p.blinkT = 1.6 + Math.random() * 2.8; }
+        p.blink = Math.max(0, p.blink - dt * 7);
+        const blinkAmt = Math.sin(Math.min(1, p.blink) * Math.PI);
+        p.kid.eyes.forEach(eye => {
+          eye.lid.scale.y = 0.62 + blinkAmt * 1.15;             // lid closes
+          eye.lid.position.y = 0.028 - blinkAmt * 0.045;
+          eye.irisG.position.x = THREE.MathUtils.clamp(kiteDir * 0.05, -0.02, 0.02);
+          eye.irisG.position.y = 0.014 + p.height * 0.012 - sad * 0.016 + joy * 0.006;
+          eye.brow.position.y = 0.135 + joy * 0.028 - sad * 0.02 - pull * 0.012; // brows: joy up, sad/effort down
+          eye.brow.rotation.z = Math.PI * 0.14 + eye.side * (sad * 0.34 - joy * 0.1);
+        });
+        // Mouth: smile / effort grimace / sad / speech movement
+        const talking = p.talkT > 0 ? (0.5 + 0.5 * Math.sin(t * 17 + p.phase)) : 0;
+        const open = Math.min(1, joy * 0.75 + talking * 0.65 + pull * 0.3);
+        p.kid.mouthG.scale.set(1 + joy * 0.28 - sad * 0.18, 0.55 + open * 1.05 - sad * 0.22, 1);
+        p.kid.mouthG.rotation.z = sad * 0.0;
+        p.kid.mouthG.position.y = -0.24 + joy * 0.012 - sad * 0.02;
+        p.kid.lipBot.position.y = -0.03 - open * 0.035;
+        p.kid.teeth.visible = open > 0.18;
+        p.kid.tongue.visible = open > 0.42;
+        p.kid.cheeks.forEach(c => { c.material.opacity = 0.4 + joy * 0.45; c.scale.setScalar(1 + joy * 0.22); });
         p.kid.group.position.x = p.baseX * (camera.aspect < 0.85 ? 0.66 : 1);
-        p.kid.group.position.y = p.celebrateT > 0 ? Math.abs(Math.sin(t * 9)) * 0.34 : 0;
+        const jump = celebrate ? Math.abs(Math.sin(t * 8.5 + p.phase)) * 0.42
+          : (joy > 0.55 ? Math.abs(Math.sin((1 - joy) * Math.PI)) * 0.2 : 0); // correct-answer hop
+        p.kid.group.position.y = jump * motion;
+        p.kid.group.rotation.y = (p.baseX < 0 ? 0.32 : -0.32) + (celebrate ? Math.sin(t * 4.2 + p.phase) * 0.22 * motion : 0);
       });
 
       // Cameras: Kid / Kite / Festival wide
