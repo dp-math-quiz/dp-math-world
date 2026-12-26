@@ -19,6 +19,17 @@
   var ambLfo = null;
   var ambGame = null;
   var chendaTimer = null;
+  var pendingTimers = [];
+  var audioGen = 0;
+  function later(fn, ms) {
+    var gen = audioGen;
+    var id = setTimeout(function () {
+      pendingTimers = pendingTimers.filter(function (x) { return x !== id; });
+      if (gen === audioGen) fn();
+    }, ms);
+    pendingTimers.push(id);
+    return id;
+  }
 
   /* ---- Pro Hybrid Real Audio Layer (46 live Gemini TTS clips — ₹0 studio quality!) ----
    * VOICE_MANIFEST lists exact uploaded WAV clips so missing clips NEVER trigger 404 errors.
@@ -214,7 +225,7 @@
         global.speechSynthesis.speak(u);
       } catch (e) {}
     };
-    if (delay > 0) setTimeout(run, delay);
+    if (delay > 0) later(run, delay);
     else run();
   }
 
@@ -222,6 +233,19 @@
     try { if (activeVoiceEl && activeVoiceEl.pause) { activeVoiceEl.pause(); activeVoiceEl.currentTime = 0; } } catch (e) {}
     activeVoiceEl = null;
     try { if ('speechSynthesis' in global) global.speechSynthesis.cancel(); } catch (e) {}
+  }
+
+  /* Central audio stop (Dibin 2026-12-26): voice/TTS, clips, ambient
+   * loops and every delayed voice timer stop immediately on exit. */
+  function stopAll() {
+    audioGen++;
+    pendingTimers.forEach(function (id) { clearTimeout(id); });
+    pendingTimers = [];
+    stopAmbient();
+    stopVoice();
+    Object.keys(mp3Cache).forEach(function (k) {
+      try { mp3Cache[k].pause(); mp3Cache[k].currentTime = 0; } catch (e) {}
+    });
   }
 
   /* ---- Looping Ambient Soundscapes ---- */
@@ -414,7 +438,7 @@
     }
     var winClip = winnerNum === 1 ? 'p1-wins' : 'p2-wins';
     var phrase = winnerNum === 1 ? 'Player 1 wins!' : 'Player 2 wins!';
-    setTimeout(function () { if (!playVoiceClip(winClip)) speak(phrase, 1.10, 1.72); }, 320);
+    later(function () { if (!playVoiceClip(winClip)) speak(phrase, 1.10, 1.72); }, 320);
   }
 
   function countdownStep(n) {
@@ -444,15 +468,14 @@
   }
 
   function syncMute() {
-    if (!soundOn()) {
-      stopAmbient();
-      stopVoice();
-    }
+    if (!soundOn()) stopAll();
   }
 
   global.sbgAudio = {
     startAmbient: startAmbient,
     stopAmbient: stopAmbient,
+    stopVoice: stopVoice,
+    stopAll: stopAll,
     startChendaSprint: startChendaSprint,
     countdownStep: countdownStep,
     oarSplash: oarSplash,
