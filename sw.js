@@ -8,7 +8,7 @@
 'use strict';
 
 /* Bump this on each release: 'v2', 'v3', ... */
-const VERSION = '20261226-guide2';
+const VERSION = '20261226-c10guides';
 const STATIC_CACHE = 'dp-math-world-static-' + VERSION;
 const RUNTIME_CACHE = 'dp-math-world-runtime-' + VERSION;
 const CURRENT_CACHES = [STATIC_CACHE, RUNTIME_CACHE];
@@ -46,6 +46,8 @@ const PRECACHE_URLS = [
   './kerala-gen.js',
   './kerala-notes.js',
   './study-guides.js',
+  './study-guides-c10-a.js',
+  './study-guides-c10-b.js',
   './study-guides-cbse.js',
   './study-guides-exams.js',
   './portal-notes.js',
@@ -70,6 +72,8 @@ const NETWORK_FIRST_PATHS = [
   /\/polish\.css$/,
   /\/polish\.js$/,
   /\/study-guides\.js$/,
+  /\/study-guides-c10-a\.js$/,
+  /\/study-guides-c10-b\.js$/,
   /\/study-guides-cbse\.js$/,
   /\/study-guides-exams\.js$/,
   /\/portal-notes\.js$/,
