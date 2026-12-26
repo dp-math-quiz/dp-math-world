@@ -23,7 +23,9 @@
       heroLead: 'Practice maths at home, without tuition timings. Login free, explore the first 2 chapters of your class or exam, and see your score and weak areas instantly.',
       heroTrust: 'Crafted by Educators · <strong>Dedicated to the World of Mathematics</strong>',
       entry3dTitle: '🎮 3D Maths Game',
-      entry3dDesc: 'Beta · Vallam Kali',
+      entry3dDesc: 'Beta · Vallam Kali + Patangbaazi',
+      entry3dVallam: '🚤 Vallam Kali',
+      entry3dPatang: '🪁 Patangbaazi',
       entry3dBtn: 'Play — Login Free',
       entryMemberTitle: '👤 Member Login',
       entryMemberDesc: 'For outside students & aspirants. Continue with Google.',
@@ -66,7 +68,9 @@
       heroLead: 'बिना ट्यूशन समय के घर पर ही गणित का अभ्यास करें। मुफ़्त लॉगिन करें, अपनी कक्षा या परीक्षा के पहले 2 अध्याय देखें और तुरंत अपना स्कोर जानें।',
       heroTrust: 'शिक्षकों द्वारा निर्मित · <strong>गणित की दुनिया को समर्पित</strong>',
       entry3dTitle: '🎮 3D Maths Game',
-      entry3dDesc: 'Beta · Vallam Kali',
+      entry3dDesc: 'Beta · Vallam Kali + Patangbaazi',
+      entry3dVallam: '🚤 Vallam Kali',
+      entry3dPatang: '🪁 Patangbaazi',
       entry3dBtn: 'खेलें — मुफ़्त लॉगिन',
       entryMemberTitle: '👤 सदस्य लॉगिन',
       entryMemberDesc: 'बाहरी छात्रों और अभ्यर्थियों के लिए। Google से आगे बढ़ें।',
@@ -109,7 +113,9 @@
       heroLead: 'ട്യൂഷൻ സമയമില്ലാതെ വീട്ടിലിരുന്ന് ഗണിതം പരിശീലിക്കാം. സൗജന്യമായി ലോഗിൻ ചെയ്ത് നിങ്ങളുടെ ക്ലാസിന്റെയോ പരീക്ഷയുടെയോ ആദ്യ 2 അധ്യായങ്ങൾ explore ചെയ്ത് സ്കോർ ഉടൻ അറിയൂ.',
       heroTrust: 'അധ്യാപകർ തയ്യാറാക്കിയത് · <strong>ഗണിതലോകത്തിനായി സമർപ്പിച്ചത്</strong>',
       entry3dTitle: '🎮 3D Maths Game',
-      entry3dDesc: 'Beta · Vallam Kali',
+      entry3dDesc: 'Beta · Vallam Kali + Patangbaazi',
+      entry3dVallam: '🚤 Vallam Kali',
+      entry3dPatang: '🪁 Patangbaazi',
       entry3dBtn: 'കളിക്കുക — സൗജന്യ ലോഗിൻ',
       entryMemberTitle: '👤 മെമ്പർ ലോഗിൻ',
       entryMemberDesc: 'പുറത്തുള്ള വിദ്യാർത്ഥികൾക്കും ഉദ്യോഗാർത്ഥികൾക്കും. Google വഴി ലോഗിൻ ചെയ്യാം.',
@@ -152,7 +158,9 @@
       heroLead: 'டியூஷன் நேரமின்றி வீட்டிலிருந்தே கணிதம் பழகுங்கள். இலவசமாக உள்நுழைந்து உங்கள் வகுப்பு அல்லது தேர்வின் முதல் 2 அத்தியாயங்களைப் பார்த்து உடனடியாக மதிப்பெண்ணை அறியுங்கள்.',
       heroTrust: 'ஆசிரியர்களால் உருவாக்கப்பட்டது · <strong>கணித உலகிற்கு சமர்ப்பிக்கப்பட்டது</strong>',
       entry3dTitle: '🎮 3D Maths Game',
-      entry3dDesc: 'Beta · Vallam Kali',
+      entry3dDesc: 'Beta · Vallam Kali + Patangbaazi',
+      entry3dVallam: '🚤 Vallam Kali',
+      entry3dPatang: '🪁 Patangbaazi',
       entry3dBtn: 'விளையாடு — இலவச உள்நுழைவு',
       entryMemberTitle: '👤 உறுப்பினர் உள்நுழைவு',
       entryMemberDesc: 'வெளி மாணவர்கள் மற்றும் போட்டித் தேர்வு எழுதுவோருக்கு. Google மூலம் தொடரவும்.',
@@ -195,7 +203,9 @@
       heroLead: 'ట్యూషన్ సమయం లేకుండా ఇంటి నుంచే గణితం సాధన చేయండి. ఉచితంగా లాగిన్ అయి మీ తరగతి లేదా పరీక్ష మొదటి 2 అధ్యాయాలు చూసి తక్షణమే మీ స్కోరు తెలుసుకోండి.',
       heroTrust: 'ఉపాధ్యాయులచే రూపొందించబడింది · <strong>గణిత ప్రపంచానికి అంకితం</strong>',
       entry3dTitle: '🎮 3D Maths Game',
-      entry3dDesc: 'Beta · Vallam Kali',
+      entry3dDesc: 'Beta · Vallam Kali + Patangbaazi',
+      entry3dVallam: '🚤 Vallam Kali',
+      entry3dPatang: '🪁 Patangbaazi',
       entry3dBtn: 'ఆడండి — ఉచిత లాగిన్',
       entryMemberTitle: '👤 సభ్యుల లాగిన్',
       entryMemberDesc: 'బయటి విద్యార్థులు మరియు అభ్యర్థుల కోసం. Google తో కొనసాగండి.',
@@ -285,7 +295,9 @@
     if (entries[0]) {
       var st0 = entries[0].querySelector('strong'); if (st0) st0.textContent = t.entry3dTitle;
       var s0 = entries[0].querySelector('span'); if (s0) s0.textContent = t.entry3dDesc;
-      var a0 = entries[0].querySelector('a'); if (a0) a0.textContent = t.entry3dBtn;
+      var a0 = entries[0].querySelectorAll('.lp-3d-choices a');
+      if (a0[0]) a0[0].textContent = t.entry3dVallam || '🚤 Vallam Kali';
+      if (a0[1]) a0[1].textContent = t.entry3dPatang || '🪁 Patangbaazi';
     }
     if (entries[1]) {
       var st1 = entries[1].querySelector('strong'); if (st1) st1.textContent = t.entryMemberTitle;
