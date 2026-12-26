@@ -2312,6 +2312,25 @@ html:not([data-theme="light"]) .kh-btn-note{background:rgba(56,189,248,.16);colo
 .kh-note-tip{
   padding:.75rem 1rem;border-radius:12px;background:#fef3c7;border-left:4px solid #f59e0b;color:#78350f;font-size:.92rem;
 }
+/* Universal Pre-Quiz Quick Study Card (#boardRevisionBox — Classes 5–10, SSC, CTET, RRB) */
+#boardRevisionBox{
+  padding:0!important;border:none!important;background:transparent!important;
+}
+.dp-study-card{
+  background:#eff6ff;border:1.5px solid #93c5fd;border-radius:14px;overflow:hidden;
+  color:#0f172a;box-shadow:0 4px 12px rgba(37,99,235,.08);
+}
+.dp-study-card summary{
+  padding:.82rem 1.05rem;font-weight:800;font-size:.93rem;color:#1e3a8a;
+  cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;
+  background:linear-gradient(135deg,#dbeafe,#eff6ff);
+}
+.dp-study-card summary span{color:#0f172a;font-weight:700}
+.dp-study-body{padding:.85rem 1.05rem;display:flex;flex-direction:column;gap:.55rem;font-size:.9rem;line-height:1.5}
+.dp-study-body ul{margin:0;padding-left:1.25rem;color:#1e293b}
+.dp-study-body li{margin-bottom:.28rem}
+.dp-study-ex{background:#ffffff;border-left:4px solid #2563eb;padding:.52rem .75rem;border-radius:8px;color:#1e3a8a}
+.dp-study-tip{background:#fef3c7;border-left:4px solid #f59e0b;padding:.52rem .75rem;border-radius:8px;color:#78350f}
 .kh-head{text-align:center;margin-bottom:1.15rem}
 .kh-head .lp-h{margin:.45rem 0 .35rem}
 .kh-neg-toggle{
