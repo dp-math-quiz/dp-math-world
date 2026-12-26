@@ -2,16 +2,16 @@
 
 const TEACHER_PROFILE = {
   portalName: "DP MATH WORLD",
-  portalTagline: "Secondary Mathematics Assessment Portal • Grades 7–10",
-  gradeCoverage: "Grades 7–10",
+  portalTagline: "Maths Made Easy • LKG–Class 12 & Competitive Exams",
+  gradeCoverage: "LKG–Class 12",
 
   // Teacher Credentials & Bottom-Left Profile Dock
-  name: "Dibin P Haridas",
-  designation: "TGT Mathematics",
-  school: "Sanjivani International School",
+  name: "Dibin P",
+  designation: "Mathematics Teacher",
+  school: "",
   subject: "Mathematics",
-  address: "Survey no. 472 Pimpalwadi Rui Shiv Road, Pimpalwadi Rd, At, Shirdi, Maharashtra 423109",
-  contactNumber: "+91 9747955576",
+  address: "Malappuram, Kerala",
+  contactNumber: "",
 
   // Verified Social Links
   instagramUrl: "https://www.instagram.com/dp_math_world?stkn=MW5jbHdieG1ldzlkdQ%3D%3D&utm_source=qr",

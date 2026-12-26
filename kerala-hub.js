@@ -6,7 +6,7 @@
 
   var state = {
     psc: { subjectId: null, subtopicId: null, showNotes: false, idx: 0, picked: null, correct: 0, wrong: 0, negMode: true, done: false, customQs: null, sessionQs: null, timeLeft: 45, timer: null, timeOut: false },
-    scert: { grade: 'class9', medium: 'en', chapterId: null, showNotes: false, idx: 0, picked: null, correct: 0, done: false, customQs: null, sessionPerms: null }
+    scert: { grade: 'class9', medium: 'en', chapterId: null, showNotes: false, idx: 0, picked: null, correct: 0, done: false, customQs: null, sessionQs: null, sessionPerms: null }
   };
   var PSC_TIME_PER_Q = 45;
 
@@ -14,8 +14,11 @@
    *   Admin Preview -> all open (no save)
    *   Free Mode + logged in -> all open
    *   Active paid pack -> all open
-   *   Registered free tier -> first 2 subjects/chapters open, rest
-   *   locked behind Premium ₹99/month. No guest mode: guests get
+   *   Registered free tier -> first 2 subjects/chapters open,
+   *   1 quiz/day, max 10 questions (same daily_free_quiz server
+   *   claim as classes), rest locked behind Premium ₹99/month.
+   *   SCERT has its own pack (kerala-scert); Class 9/10 Premium
+   *   also unlocks SCERT as a bonus. No guest mode: guests get
    *   the login screen, never questions.) */
   function isKhFreeMode() {
     try { return typeof isFreeMode === 'function' && isFreeMode(); } catch (e) { return false; }
@@ -49,6 +52,51 @@
     } catch (e) {}
     return false;
   }
+  function khScertUnlocked(gKey) {
+    // Own SCERT pack, or Class 9 / Class 10 Premium as bonus.
+    if (isKhPackUnlocked('kerala-scert')) return true;
+    return isKhPackUnlocked(gKey === 'sslc' ? 'class10' : 'class9');
+  }
+  function khIsFreeTierMember() {
+    // Payment Mode registered member without Premium for this hub:
+    // daily 1-quiz / 10-question cap applies (classes model).
+    if (isKhAdminPreview() || isKhFreeMode() || !isKhLoggedIn()) return false;
+    try {
+      return typeof activeStudent !== 'undefined' && !!activeStudent &&
+        activeStudent.studentType === 'EXTERNAL';
+    } catch (e) { return false; }
+  }
+  async function khClaimDailyFreeQuiz(isMl) {
+    // Same server-enforced daily_free_quiz claim as class quizzes.
+    if (!khIsFreeTierMember()) return true;
+    var uid = '';
+    try { uid = (activeStudent && activeStudent.uid) || ''; } catch (e) {}
+    if (!uid || typeof window.firebaseClaimDailyFreeQuiz !== 'function' ||
+        typeof istDateString !== 'function') {
+      alert(isMl ? '⚠️ Free quiz ഇപ്പോൾ verify ചെയ്യാൻ കഴിഞ്ഞില്ല. കുറച്ച് കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കൂ.'
+                 : '⚠️ Free quiz could not be verified just now. Please wait a few seconds and try again.');
+      return false;
+    }
+    try {
+      var result = await window.firebaseClaimDailyFreeQuiz(uid, istDateString());
+      if (result && result.allowed) return true;
+      alert(isMl ? '🌙 ഇന്നത്തെ free quiz കഴിഞ്ഞു. Free members-ന് ദിവസം 1 quiz (10 ചോദ്യങ്ങൾ) — നാളെ വരൂ, അല്ലെങ്കിൽ Premium (₹99/മാസം) എടുക്കൂ.'
+                 : "🌙 Today's free quiz is done. Free members get 1 quiz (10 questions) per day — come back tomorrow, or Go Premium (₹99/month) for unlimited quizzes.");
+      return false;
+    } catch (err) {
+      console.warn('Kerala hub daily free quiz claim failed.', err);
+      alert(isMl ? '⚠️ Free quiz verify ചെയ്യാൻ കഴിഞ്ഞില്ല. Internet check ചെയ്ത് വീണ്ടും ശ്രമിക്കൂ.'
+                 : '⚠️ Free quiz could not be verified just now. Check your internet and try again.');
+      return false;
+    }
+  }
+  function khFlagBtnHtml(id) {
+    if (!isKhAdminPreview()) return '';
+    return '<button type="button" class="kh-mini-back" id="' + id +
+      '" style="border-color:#fca5a5;background:#fef2f2;color:#b91c1c" onclick="window.' +
+      (id === 'khPscFlagBtn' ? 'khPscFlagCurrent' : 'khScertFlagCurrent') +
+      '()">🚩 Flag</button>';
+  }
   function khSubjectIndex(list, id) {
     if (!list) return 999;
     for (var i = 0; i < list.length; i++) if (list[i].id === id) return i;
@@ -63,7 +111,7 @@
     var div = document.createElement('div');
     div.id = 'khLockToast';
     div.className = 'kh-lock-modal';
-    var waHref = 'https://wa.me/919747955576?text=' + encodeURIComponent('Namaste, I want to unlock DP MATH WORLD ' + (packId === 'kerala-psc' ? 'Kerala PSC LDC' : 'Kerala SCERT (' + packId + ')') + ' pack at Rs 99/month.');
+    var waHref = 'https://wa.me/919747955576?text=' + encodeURIComponent('Namaste, I want to unlock DP MATH WORLD ' + (packId === 'kerala-psc' ? 'Kerala PSC LDC' : 'Kerala SCERT (Class 9 / SSLC)') + ' pack at Rs 99/month.');
     div.innerHTML =
       '<div class="kh-lock-box" lang="' + (isMl ? 'ml' : 'en') + '">' +
         '<div style="font-size:2rem;margin-bottom:.35rem">🔒</div>' +
@@ -135,6 +183,7 @@
     return merged;
   }
   function savePscDone(subjectId, subtopicId, pct) {
+    if (isKhAdminPreview()) return; // preview: no local/cloud save
     try {
       var map = loadPscDone();
       var k = subjectId + '::' + (subtopicId || '__all__');
@@ -150,6 +199,7 @@
     } catch (e) {}
   }
   function ensurePscCloudSynced() {
+    if (isKhAdminPreview()) return;
     var uid = currentPscUid();
     if (!uid || typeof window.firebaseGetKpscProgress !== 'function') return;
     if (cloudSync.uid === uid && (cloudSync.loaded || cloudSync.loading)) return;
@@ -406,6 +456,7 @@
           '<span class="kh-qtitle">' + sub.icon + ' ' + esc(activeLabel) + ' · ' + (state.psc.idx + 1) + ' / ' + activeQs.length + '</span>' +
           '<span class="kh-timer' + (state.psc.timeLeft <= 8 ? ' is-danger' : state.psc.timeLeft <= 15 ? ' is-warn' : '') + '" id="khPscTimer">⏱ ' + Math.max(0, state.psc.timeLeft) + 's</span>' +
           '<span class="kh-qscore">✅ ' + state.psc.correct + ' · ❌ ' + state.psc.wrong + '</span>' +
+          khFlagBtnHtml('khPscFlagBtn') +
         '</div>' +
         '<div class="kh-prog"><i style="width:' + pctBar + '%"></i></div>' +
         '<div class="kh-qtext">' + esc(q.q) + '</div>' +
@@ -458,13 +509,15 @@
     state.psc.subjectId = id; state.psc.showNotes = true; state.psc.done = false; state.psc.picked = null;
     renderPsc();
   };
-  window.khPscStart = function (id, subtopicId) {
+  window.khPscStart = async function (id, subtopicId) {
     if (id === '__gen__') { window.khPscStartGen(); return; }
     var d = window.KPSC_LDC_DATA;
     if (!isKhPackUnlocked('kerala-psc') && d && khSubjectIndex(d.subjects, id) >= 2) {
       khPromptUnlock(true, 'kerala-psc');
       return;
     }
+    var pscFreeTier = !isKhPackUnlocked('kerala-psc');
+    if (pscFreeTier && !(await khClaimDailyFreeQuiz(true))) return;
     stopPscTimer();
     var sub = getPscSubject(id);
     var rawList = (sub ? sub.qs : []);
@@ -476,6 +529,7 @@
     }
     state.psc.subjectId = id; state.psc.subtopicId = subtopicId || '__all__'; state.psc.showNotes = false; state.psc.customQs = null;
     state.psc.sessionQs = shufflePscList(rawList);
+    if (pscFreeTier) state.psc.sessionQs = state.psc.sessionQs.slice(0, 10);
     state.psc.idx = 0; state.psc.picked = null; state.psc.correct = 0; state.psc.wrong = 0; state.psc.done = false; state.psc.timeLeft = PSC_TIME_PER_Q; state.psc.timeOut = false;
     renderPsc();
   };
@@ -551,8 +605,7 @@
       : (isMl ? '📘 കേരള SCERT — Class 9 ഗണിതം' : '📘 Kerala SCERT — Class 9 Mathematics');
 
     if (!state.scert.chapterId) {
-      var scertPack = gKey === 'sslc' ? 'class10' : 'class9';
-      var scertUnlocked = isKhPackUnlocked(scertPack);
+      var scertUnlocked = khScertUnlocked(gKey);
       var qCountTxt = gKey === 'sslc'
         ? (isMl ? '65 verified ചോദ്യങ്ങൾ (EN/ML) + അനന്തമായ ഗണിത ജനറേറ്റർ' : '65 verified Qs (EN/ML) + unlimited Maths generator')
         : (isMl ? '60 verified ചോദ്യങ്ങൾ (EN/ML) + അനന്തമായ ഗണിത ജനറേറ്റർ' : '60 verified Qs (EN/ML) + unlimited Maths generator');
@@ -591,9 +644,12 @@
     }
 
     var isGen = state.scert.chapterId === '__gen__';
+    var chFull = isGen ? null : getScertChapter(gKey, state.scert.chapterId);
     var ch = isGen
       ? { id: '__gen__', name: isMl ? 'അനന്തമായ പ്രാക്ടീസ്' : 'Unlimited Practice', ml: 'അനന്തമായ പ്രാക്ടീസ്', qs: state.scert.customQs || [] }
-      : getScertChapter(gKey, state.scert.chapterId);
+      : (chFull && state.scert.sessionQs
+          ? { id: chFull.id, name: chFull.name, ml: chFull.ml, qs: state.scert.sessionQs }
+          : chFull);
     if (!ch || !ch.qs.length) { state.scert.chapterId = null; renderScert(); return; }
 
     if (state.scert.showNotes && !isGen) {
@@ -677,6 +733,7 @@
           '<span class="kh-qtitle">' + esc(chLabel(ch)) + ' · ' + (isMl ? 'ചോദ്യം ' : 'Q ') + (state.scert.idx + 1) + ' / ' + ch.qs.length + '</span>' +
           '<button type="button" class="kh-mini-back kh-med-inline" onclick="window.khScertMedium(\'' + (isMl ? 'en' : 'ml') + '\')">' + (isMl ? '🌐 English' : '🌐 മലയാളം') + '</button>' +
           '<span class="kh-qscore">✅ ' + state.scert.correct + '</span>' +
+          khFlagBtnHtml('khScertFlagBtn') +
         '</div>' +
         '<div class="kh-prog"><i style="width:' + pctBar + '%"></i></div>' +
         '<div class="kh-qtext">' + esc(qText) + '</div>' +
@@ -716,43 +773,44 @@
     }
     renderScert();
   };
-  window.khScertGrade = function (gKey) { state.scert.grade = gKey; state.scert.chapterId = null; state.scert.customQs = null; renderScert(); };
+  window.khScertGrade = function (gKey) { state.scert.grade = gKey; state.scert.chapterId = null; state.scert.customQs = null; state.scert.sessionQs = null; renderScert(); };
   window.khOpenScert = function (gKey) {
     state.scert.grade = (gKey === 'sslc' ? 'sslc' : 'class9');
     state.scert.chapterId = null;
     state.scert.customQs = null;
+    state.scert.sessionQs = null;
     state.scert.done = false;
     if (typeof window.lpShowView === 'function') window.lpShowView('kerala-scert');
     else renderScert();
   };
   window.khScertNotes = function (id) {
     var g = window.KERALA_SCERT_DATA && window.KERALA_SCERT_DATA.grades[state.scert.grade];
-    var scertPack = state.scert.grade === 'sslc' ? 'class10' : 'class9';
-    if (!isKhPackUnlocked(scertPack) && g && khSubjectIndex(g.chapters, id) >= 2) {
-      khPromptUnlock(state.scert.medium === 'ml', scertPack);
+    if (!khScertUnlocked(state.scert.grade) && g && khSubjectIndex(g.chapters, id) >= 2) {
+      khPromptUnlock(state.scert.medium === 'ml', 'kerala-scert');
       return;
     }
     state.scert.chapterId = id; state.scert.showNotes = true; state.scert.customQs = null; state.scert.done = false;
     renderScert();
   };
-  window.khScertStart = function (id) {
+  window.khScertStart = async function (id) {
     if (id === '__gen__') { window.khScertStartGen(); return; }
     var g = window.KERALA_SCERT_DATA && window.KERALA_SCERT_DATA.grades[state.scert.grade];
-    var scertPack = state.scert.grade === 'sslc' ? 'class10' : 'class9';
-    if (!isKhPackUnlocked(scertPack) && g && khSubjectIndex(g.chapters, id) >= 2) {
-      khPromptUnlock(state.scert.medium === 'ml', scertPack);
+    if (!khScertUnlocked(state.scert.grade) && g && khSubjectIndex(g.chapters, id) >= 2) {
+      khPromptUnlock(state.scert.medium === 'ml', 'kerala-scert');
       return;
     }
+    var scertFreeTier = !khScertUnlocked(state.scert.grade);
+    if (scertFreeTier && !(await khClaimDailyFreeQuiz(state.scert.medium === 'ml'))) return;
     var ch = getScertChapter(state.scert.grade, id);
-    state.scert.sessionPerms = ch ? ch.qs.map(function (q) { return makePerm(q.o.length); }) : null;
+    state.scert.sessionQs = ch ? (scertFreeTier ? ch.qs.slice(0, 10) : ch.qs.slice()) : null;
+    state.scert.sessionPerms = state.scert.sessionQs ? state.scert.sessionQs.map(function (q) { return makePerm(q.o.length); }) : null;
     state.scert.chapterId = id; state.scert.showNotes = false; state.scert.customQs = null; state.scert.idx = 0; state.scert.picked = null; state.scert.correct = 0; state.scert.done = false;
     renderScert();
   };
   window.khScertStartGen = function () {
-    var scertPack = state.scert.grade === 'sslc' ? 'class10' : 'class9';
-    if (!isKhPackUnlocked(scertPack)) { khPromptUnlock(state.scert.medium === 'ml', scertPack); return; }
+    if (!khScertUnlocked(state.scert.grade)) { khPromptUnlock(state.scert.medium === 'ml', 'kerala-scert'); return; }
     if (!window.KERALA_GEN) return;
-    state.scert.chapterId = '__gen__';
+    state.scert.chapterId = '__gen__'; state.scert.sessionQs = null;
     state.scert.customQs = window.KERALA_GEN.scertBatch(state.scert.grade, state.scert.medium === 'ml', 10);
     state.scert.sessionPerms = state.scert.customQs.map(function (q) { return makePerm(q.o.length); });
     state.scert.idx = 0; state.scert.picked = null; state.scert.correct = 0; state.scert.done = false;
@@ -760,7 +818,8 @@
   };
   window.khScertPick = function (i) {
     if (state.scert.picked !== null) return;
-    var ch = state.scert.chapterId === '__gen__' ? { qs: state.scert.customQs || [] } : getScertChapter(state.scert.grade, state.scert.chapterId);
+    var ch = state.scert.chapterId === '__gen__' ? { qs: state.scert.customQs || [] }
+      : { qs: state.scert.sessionQs || (getScertChapter(state.scert.grade, state.scert.chapterId) || {}).qs || [] };
     if (!ch || !ch.qs[state.scert.idx]) return;
     var perm = (state.scert.sessionPerms && state.scert.sessionPerms[state.scert.idx]) || [0, 1, 2, 3];
     var ansIdx = perm.indexOf(ch.qs[state.scert.idx].a);
@@ -769,14 +828,49 @@
     renderScert();
   };
   window.khScertNext = function () {
-    var ch = state.scert.chapterId === '__gen__' ? { qs: state.scert.customQs || [] } : getScertChapter(state.scert.grade, state.scert.chapterId);
+    var ch = state.scert.chapterId === '__gen__' ? { qs: state.scert.customQs || [] }
+      : { qs: state.scert.sessionQs || (getScertChapter(state.scert.grade, state.scert.chapterId) || {}).qs || [] };
     if (!ch) return;
     if (state.scert.idx + 1 >= ch.qs.length) state.scert.done = true;
     else { state.scert.idx++; state.scert.picked = null; }
     renderScert();
   };
-  window.khScertBack = function () { state.scert.chapterId = null; state.scert.showNotes = false; renderScert(); };
+  window.khScertBack = function () { state.scert.chapterId = null; state.scert.sessionQs = null; state.scert.showNotes = false; renderScert(); };
 
+  window.khPscFlagCurrent = function () {
+    if (typeof window.dpFlagQuestionPayload !== 'function') return;
+    var list = currentPscQs();
+    var q = list && list[state.psc.idx];
+    if (!q) return;
+    var sub = getPscSubject(state.psc.subjectId);
+    window.dpFlagQuestionPayload({
+      course: 'kerala-psc',
+      chapter: sub ? sub.name : 'Kerala PSC',
+      topic: state.psc.subtopicId || '',
+      question: q.q || '', options: q.o || [],
+      correct: (typeof q.a === 'number') ? q.a : 0,
+      explanation: q.e || ''
+    }, document.getElementById('khPscFlagBtn'));
+  };
+  window.khScertFlagCurrent = function () {
+    if (typeof window.dpFlagQuestionPayload !== 'function') return;
+    var ch = getScertChapter(state.scert.grade, state.scert.chapterId);
+    var list = state.scert.sessionQs || (ch && ch.qs) || [];
+    var q = list[state.scert.idx];
+    if (!q) return;
+    var isMl = state.scert.medium === 'ml';
+    var mlMap = window.KERALA_SCERT_ML || {};
+    var mlQ = (isMl && ch && mlMap[ch.id] && mlMap[ch.id][state.scert.idx]) ? mlMap[ch.id][state.scert.idx] : null;
+    window.dpFlagQuestionPayload({
+      course: 'kerala-scert',
+      chapter: ch ? ch.name : 'Kerala SCERT',
+      topic: state.scert.grade + (isMl ? ' · ML' : ' · EN'),
+      question: mlQ ? mlQ.q : (q.q || ''),
+      options: mlQ ? mlQ.o : (q.o || []),
+      correct: (typeof q.a === 'number') ? q.a : 0,
+      explanation: mlQ ? mlQ.e : (q.e || '')
+    }, document.getElementById('khScertFlagBtn'));
+  };
   window.khCheckPscAccess = function () {
     if (isKhPackUnlocked('kerala-psc')) return true;
     khPromptUnlock(true, 'kerala-psc');
