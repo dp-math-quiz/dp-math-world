@@ -233,6 +233,47 @@
     return null;
   }
 
+  window.DP_STUDY_REGISTER = function (list) {
+    if (!Array.isArray(list)) return;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i] && list[i].match && typeof list[i].html === 'function') {
+        GUIDES.push(list[i]);
+      }
+    }
+  };
+
+  window.dpOpenRawGuide = function (spec) {
+    if (!spec) return;
+    var m = ensureModal();
+    var titleEl = document.getElementById('dpSrTitle');
+    var contentEl = document.getElementById('dpSrContent');
+    var scroller = document.getElementById('dpSrScroll');
+    var bar = document.getElementById('dpSrProgBar');
+    var sheet = document.getElementById('dpSrSheet');
+    if (sheet) sheet.setAttribute('lang', spec.lang === 'ml' ? 'ml' : 'en');
+    titleEl.textContent = spec.title || 'Study Guide';
+    var footerBtn = m.querySelector('.dp-sr-start-btn');
+    if (footerBtn) {
+      footerBtn.textContent = spec.ctaLabel || (spec.lang === 'ml' ? '✅ പഠിച്ചു കഴിഞ്ഞു — ക്വിസ് തുടങ്ങൂ →' : '✅ I Understood — Go to Quiz →');
+      footerBtn.onclick = function () {
+        window.dpCloseStudyGuide(false);
+        if (typeof spec.onStartQuiz === 'function') spec.onStartQuiz();
+      };
+    }
+    contentEl.innerHTML =
+      '<div class="sr-hero">' +
+        '<span class="sr-badge">' + (spec.badge || 'READ-ONLY VISUAL STUDY GUIDE') + '</span>' +
+        '<h2>' + (spec.title || '') + '</h2>' +
+        (spec.subtitle ? '<p>' + spec.subtitle + '</p>' : '') +
+        (spec.topics && spec.topics.length ? '<div class="sr-chips">' + spec.topics.map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</div>' : '') +
+      '</div>' + (spec.bodyHtml || '');
+    contentEl.style.fontSize = fontScale + '%';
+    if (scroller) scroller.scrollTop = 0;
+    if (bar) bar.style.width = '0%';
+    m.style.display = 'flex';
+    document.body.classList.add('dp-sr-open');
+  };
+
   function ensureModal() {
     var m = document.getElementById('dpStudyModal');
     if (m) return m;
