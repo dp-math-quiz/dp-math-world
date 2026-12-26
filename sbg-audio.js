@@ -20,13 +20,22 @@
   var ambGame = null;
   var chendaTimer = null;
 
-  /* ---- Pro Hybrid Real MP3 Audio Layer (drop-in ready!) ----
-   * Set REAL_AUDIO_ENABLED = true once you upload studio/AI .mp3 clips to audio/
-   * Zero 404 console spam while disabled; seamless fallback to Web Audio SFX! */
-  var REAL_AUDIO_ENABLED = false;
+  /* ---- Pro Hybrid Real Audio Layer (46 live Gemini TTS clips — ₹0 studio quality!) ----
+   * VOICE_MANIFEST lists exact uploaded WAV clips so missing clips NEVER trigger 404 errors.
+   * Drop SFX .mp3 files into audio/sfx/ and set REAL_SFX_ENABLED = true anytime. */
+  var REAL_SFX_ENABLED = false;
+  var VOICE_MANIFEST = {
+    ml: ['countdown-1','countdown-2','countdown-3','countdown-go','new-best','nice-catch','p1-wins','p2-wins','praise-1','praise-2','streak'],
+    en: ['countdown-1','countdown-2','countdown-3','countdown-go','new-best','nice-catch','p1-wins','p2-wins','praise-1','praise-2','streak'],
+    hi: ['countdown-1','countdown-2','countdown-3','countdown-go','new-best','nice-catch','p1-wins','p2-wins','praise-1','praise-2','streak'],
+    ta: ['countdown-1','countdown-2','countdown-3','countdown-go','new-best','nice-catch','p1-wins','praise-1','praise-2','streak'],
+    te: ['countdown-2','countdown-3','streak']
+  };
+  var AUDIO_VER = '20261226-sbgvoice1';
   var mp3Cache = {};
+  var activeVoiceEl = null;
   function playMp3(path, vol, loop) {
-    if (!REAL_AUDIO_ENABLED || !soundOn()) return false;
+    if (!REAL_SFX_ENABLED || !soundOn()) return false;
     try {
       var a = mp3Cache[path];
       if (!a) { a = new Audio(path); a.preload = 'auto'; mp3Cache[path] = a; }
@@ -37,6 +46,33 @@
       if (p && p.catch) p.catch(function () {});
       return true;
     } catch (e) { return false; }
+  }
+  function playVoiceClip(name) {
+    if (!soundOn()) return false;
+    var lang = typeof global.sbgLang === 'function' ? global.sbgLang() : 'en';
+    var list = VOICE_MANIFEST[lang] || [];
+    if (list.indexOf(name) === -1) return false;
+    try {
+      stopVoice();
+      var path = 'audio/voice/' + lang + '/' + name + '.wav?v=' + AUDIO_VER;
+      var a = mp3Cache[path];
+      if (!a) { a = new Audio(path); a.preload = 'auto'; mp3Cache[path] = a; }
+      a.volume = 0.98;
+      a.currentTime = 0;
+      activeVoiceEl = a;
+      var p = a.play();
+      if (p && p.catch) p.catch(function () {});
+      return true;
+    } catch (e) { return false; }
+  }
+  function playCheer(kind, streak) {
+    if (!soundOn()) return false;
+    var clip = 'praise-1';
+    if (kind === 'newbest') clip = 'new-best';
+    else if (kind === 'catch') clip = 'nice-catch';
+    else if (streak >= 3) clip = 'streak';
+    else clip = Math.random() < 0.5 ? 'praise-1' : 'praise-2';
+    return playVoiceClip(clip);
   }
 
   function soundOn() {
@@ -183,6 +219,8 @@
   }
 
   function stopVoice() {
+    try { if (activeVoiceEl && activeVoiceEl.pause) { activeVoiceEl.pause(); activeVoiceEl.currentTime = 0; } } catch (e) {}
+    activeVoiceEl = null;
     try { if ('speechSynthesis' in global) global.speechSynthesis.cancel(); } catch (e) {}
   }
 
@@ -366,8 +404,9 @@
         noiseSweep(ctx, t + 0.15 + c * 0.11, 0.24, 1200 + (c % 3) * 350, 900, 0.85, 0.14);
       }
     }
+    var winClip = winnerNum === 1 ? 'p1-wins' : 'p2-wins';
     var phrase = winnerNum === 1 ? 'Player 1 wins!' : 'Player 2 wins!';
-    setTimeout(function () { speak(phrase, 1.10, 1.72); }, 320);
+    setTimeout(function () { if (!playVoiceClip(winClip)) speak(phrase, 1.10, 1.72); }, 320);
   }
 
   function countdownStep(n) {
@@ -382,8 +421,9 @@
         tone(ctx, 1318, t + 0.06, 0.36, 'sine', 0.15);
       }
     }
+    var cdClip = n === 3 ? 'countdown-3' : n === 2 ? 'countdown-2' : n === 1 ? 'countdown-1' : 'countdown-go';
     var word = n === 3 ? 'Three' : n === 2 ? 'Two' : n === 1 ? 'One' : 'Go!';
-    speak(word, 1.12, n === 0 ? 1.82 : 1.66);
+    if (!playVoiceClip(cdClip)) speak(word, 1.12, n === 0 ? 1.82 : 1.66);
   }
 
   function wrong() {
@@ -419,11 +459,9 @@
     wrong: wrong,
     speak: speak,
     playMp3: playMp3,
-    playVoiceClip: function (name) {
-      var lang = typeof global.sbgLang === 'function' ? global.sbgLang() : 'en';
-      return playMp3('audio/voice/' + lang + '/' + name + '.mp3', 0.95, false);
-    },
-    setRealAudioEnabled: function (on) { REAL_AUDIO_ENABLED = !!on; },
+    playVoiceClip: playVoiceClip,
+    playCheer: playCheer,
+    setRealAudioEnabled: function (on) { REAL_SFX_ENABLED = !!on; },
     syncMute: syncMute
   };
 })(window);
