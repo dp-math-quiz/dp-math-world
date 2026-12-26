@@ -168,8 +168,13 @@
     var t = T();
     return '<div class="sbg-battle-grid">' + BATTLE_GAMES.map(function (g) {
       var sel = pickedGame === g.id;
+      var icoHtml = g.id === 'boat'
+        ? '<img class="sbg-bthumb" src="images/bt-boat-blue-3d.png?v=20261226-sbg3dart1" alt="" width="44" height="44" decoding="async"/>'
+        : g.id === 'tug'
+        ? '<img class="sbg-bthumb is-wide" src="images/bt-tug-blue-3d.png?v=20261226-sbg3dart1" alt="" width="50" height="44" decoding="async"/>'
+        : '<span class="sbg-bico" aria-hidden="true">' + g.icon + '</span>';
       return '<button type="button" class="sbg-battle-card' + (sel ? ' sbg-sel' : '') + '" aria-pressed="' + sel + '" onclick="sbgBattle.pickGame(\'' + g.id + '\')">' +
-        '<span class="sbg-bico" aria-hidden="true">' + g.icon + '</span>' +
+        icoHtml +
         '<b>' + (t[g.id] || g.name) + '</b>' +
         '<span>' + g.sub + '</span></button>';
     }).join('') + '</div>';
@@ -350,9 +355,13 @@
         '<div class="bt-finish-line"><span>🏁 FINISH · ' + st.target + '</span></div>' +
         '<div class="bt-bank is-l" aria-hidden="true">🌴<br/>🌴<br/>🌴<br/>🌴</div>' +
         '<div class="bt-bank is-r" aria-hidden="true">🌴<br/>🌴<br/>🌴<br/>🌴</div>' +
-        '<div class="bt-lane bt-lane-1"><div class="bt-mover bt-mover-boat" id="btMover1" style="bottom:' + p1Pct + '%">' + chundanVallamSvg('#0284c7', '#38bdf8', 'b1') + '</div></div>' +
+        '<div class="bt-lane bt-lane-1"><div class="bt-mover bt-mover-boat is-3d" id="btMover1" style="bottom:' + p1Pct + '%">' +
+        '<span class="bt-boat-wake" aria-hidden="true"></span>' +
+        '<img class="bt-boat-img" src="images/bt-boat-blue-3d.png?v=20261226-sbg3dart1" alt="Blue Chundan Vallam" draggable="false" decoding="async"/></div></div>' +
         '<div class="bt-lane-divider"></div>' +
-        '<div class="bt-lane bt-lane-2"><div class="bt-mover bt-mover-boat" id="btMover2" style="bottom:' + p2Pct + '%">' + chundanVallamSvg('#ea580c', '#fbbf24', 'b2') + '</div></div>' +
+        '<div class="bt-lane bt-lane-2"><div class="bt-mover bt-mover-boat is-3d" id="btMover2" style="bottom:' + p2Pct + '%">' +
+        '<span class="bt-boat-wake" aria-hidden="true"></span>' +
+        '<img class="bt-boat-img" src="images/bt-boat-orange-3d.png?v=20261226-sbg3dart1" alt="Orange Chundan Vallam" draggable="false" decoding="async"/></div></div>' +
         '</div>';
     }
     if (st.game === 'kite') {
@@ -373,16 +382,16 @@
         '<div class="bt-lane"><div class="bt-mover" id="btMover2" style="bottom:' + p2Pct + '%">' + rocketSvg('#fbbf24', '#dc2626', 'r2') + '</div></div>' +
         '</div>';
     }
-    var tugPct = 50 + (st.tugPos / st.target) * 34;
+    var tugPct = 50 + (st.tugPos / st.target) * 30;
     return '<div class="bt-arena bt-tug" id="btArena">' +
       '<div class="bt-tug-goal is-p1">🔵 ' + t.p1 + '</div>' +
       '<div class="bt-tug-goal is-p2">🟠 ' + t.p2 + '</div>' +
       '<div class="bt-tug-center-line"></div>' +
       '<div class="bt-rope-wrap">' +
-      '<div class="bt-rope" id="btRope" style="left:' + tugPct + '%">' +
-      '<span class="bt-team is-left">🧑‍🤝‍🧑</span>' +
-      '<span class="bt-knot">🚩</span>' +
-      '<span class="bt-team is-right">🧑‍🤝‍🧑</span>' +
+      '<div class="bt-rope is-3d" id="btRope" style="left:' + tugPct + '%">' +
+      '<img class="bt-tug-img is-left" src="images/bt-tug-blue-3d.png?v=20261226-sbg3dart1" alt="Player 1 Team" draggable="false" decoding="async"/>' +
+      '<span class="bt-rope-mid"><span class="bt-knot">🚩</span></span>' +
+      '<img class="bt-tug-img is-right" src="images/bt-tug-orange-3d.png?v=20261226-sbg3dart1" alt="Player 2 Team" draggable="false" decoding="async"/>' +
       '</div></div>' +
       '<div class="bt-tug-score">' + Math.abs(st.tugPos) + ' / ' + st.target + '</div>' +
       '</div>';
@@ -555,7 +564,7 @@
           st.tugPos += (pNum === 1 ? -1 : 1);
           if (global.sbgAudio) global.sbgAudio.ropeTug(); else playSfx('right');
           var rope = document.getElementById('btRope');
-          if (rope) rope.style.left = (50 + (st.tugPos / st.target) * 34) + '%';
+          if (rope) rope.style.left = (50 + (st.tugPos / st.target) * 30) + '%';
           var ts = document.querySelector('.bt-tug-score');
           if (ts) ts.textContent = Math.abs(st.tugPos) + ' / ' + st.target;
           if (Math.abs(st.tugPos) >= st.target) {
