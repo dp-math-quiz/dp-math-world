@@ -218,7 +218,10 @@
             '<span><strong>OMR നെഗറ്റീവ് മാർക്കിംഗ് (−0.33)</strong> ഓൺ ചെയ്യൂ</span>' +
           '</label>' +
           (window.KERALA_GEN
-            ? '<div class="kh-gen-row"><button type="button" class="kh-gen-btn" onclick="window.khPscStartGen()">' + (pscUnlocked ? '♾️ അനന്തമായ ഗണിത പ്രാക്ടീസ് (പുതിയ ചോദ്യങ്ങൾ!)' : '🔒 അനന്തമായ ഗണിത പ്രാക്ടീസ് (' + (isKhFreeMode() ? 'ലോഗിൻ ചെയ്യൂ' : '₹99/മാസം') + ')') + '</button></div>'
+            ? '<div class="kh-gen-row" style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center">' +
+                '<button type="button" class="kh-gen-btn" onclick="window.khPscStartGen()">' + (pscUnlocked ? '♾️ അനന്തമായ ഗണിത പ്രാക്ടീസ് (പുതിയ ചോദ്യങ്ങൾ!)' : '🔒 അനന്തമായ ഗണിത പ്രാക്ടീസ് (' + (isKhFreeMode() ? 'ലോഗിൻ ചെയ്യൂ' : '₹99/മാസം') + ')') + '</button>' +
+                (typeof window.khStartPscMock === 'function' ? '<button type="button" class="kh-gen-btn kpm-launch-btn" onclick="window.khStartPscMock()">' + (pscUnlocked ? '📝 100-Q ഫുൾ മോക്ക് ടെസ്റ്റ് (75 മിനിറ്റ് · OMR)' : '🔒 100-Q മോക്ക് ടെസ്റ്റ് (' + (isKhFreeMode() ? 'ലോഗിൻ ചെയ്യൂ' : '₹99/മാസം') + ')') + '</button>' : '') +
+              '</div>'
             : '') +
         '</div>' +
         '<div class="kh-grid">' +
@@ -756,6 +759,11 @@
   };
   window.khScertBack = function () { state.scert.chapterId = null; state.scert.showNotes = false; renderScert(); };
 
+  window.khCheckPscAccess = function () {
+    if (isKhPackUnlocked('kerala-psc')) return true;
+    khPromptUnlock(true, 'kerala-psc');
+    return false;
+  };
   window.khRenderPsc = renderPsc;
   window.khRenderScert = renderScert;
   // Auto-render if user landed directly on #kerala-psc or #kerala-scert before deferred scripts ran
