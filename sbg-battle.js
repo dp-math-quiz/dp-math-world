@@ -12,6 +12,8 @@
   var BATTLE_GAMES = [
     { id: 'boat', icon: '🚤', name: 'Vallam Kali', sub: 'Kerala Boat Race · First to 10', target: 10 },
     { id: 'kite', icon: '🪁', name: 'Patangbaazi', sub: 'Kite Battle · First to 10', target: 10 },
+    { id: 'gilli', icon: '🪵', name: 'Gilli Danda', sub: 'Village Classic · First to 10', target: 10 },
+    { id: 'kancha', icon: '🔮', name: 'Kancha', sub: 'Glass Marbles · First to 10', target: 10 },
     { id: 'spacerace', icon: '🚀', name: 'Space Race', sub: 'Rocket Duel · First to 10', target: 10 },
     { id: 'tug', icon: '🪢', name: 'Vadamvali', sub: 'Tug of War · Pull 6', target: 6 }
   ];
@@ -25,9 +27,11 @@
       pickBattle: 'PICK A 2-PLAYER BATTLE', startBattle: 'Start Battle',
       boatGoal: 'Row your Chundan Vallam to the finish! First to 10 wins!',
       kiteGoal: 'Soar your festive Patang higher! First to 10 wins!',
+      gilliGoal: 'Flip your Gilli past the 100m flag! First to 10 wins!',
+      kanchaGoal: 'Roll your glass Kancha into the golden ring! First to 10 wins!',
       spaceGoal: 'Blast your rocket to the Moon first! First to 10 wins!',
       tugGoal: 'Pull the golden knot to your side! Pull 6 to win!',
-      boat: 'Vallam Kali', kite: 'Patangbaazi', spacerace: 'Space Race', tug: 'Vadamvali',
+      boat: 'Vallam Kali', kite: 'Patangbaazi', gilli: 'Gilli Danda', kancha: 'Kancha', spacerace: 'Space Race', tug: 'Vadamvali',
       cdGo: 'GO! 🏁'
     },
     ml: {
@@ -38,9 +42,11 @@
       pickBattle: '2-പ്ലെയർ ഗെയിം തിരഞ്ഞെടുക്കൂ', startBattle: 'മത്സരം തുടങ്ങൂ',
       boatGoal: 'ചുണ്ടൻവള്ളം ആദ്യം ഫിനിഷിലെത്തിക്കൂ! ആദ്യം 10!',
       kiteGoal: 'നിങ്ങളുടെ പട്ടം ഉയരത്തിൽ പറത്തൂ! ആദ്യം 10!',
+      gilliGoal: 'ഗില്ലി അടിച്ച് 100m കൊടിയിലേക്ക് എത്തിക്കൂ! ആദ്യം 10!',
+      kanchaGoal: 'നിങ്ങളുടെ ഗോലി സ്വർണ്ണ വട്ടത്തിലേക്ക് ഉരുട്ടൂ! ആദ്യം 10!',
       spaceGoal: 'റോക്കറ്റ് ആദ്യം ചന്ദ്രനിൽ എത്തിക്കൂ! ആദ്യം 10!',
       tugGoal: 'കയർ നിങ്ങളുടെ ഭാഗത്തേക്ക് വലിക്കൂ! 6 വലിച്ചാൽ വിജയം!',
-      boat: 'വള്ളംകളി', kite: 'പട്ടംപറത്തൽ', spacerace: 'സ്പേസ് റേസ്', tug: 'വടംവലി',
+      boat: 'വള്ളംകളി', kite: 'പട്ടംപറത്തൽ', gilli: 'ഗില്ലി ദണ്ഡ', kancha: 'ഗോലികളി (കഞ്ചാ)', spacerace: 'സ്പേസ് റേസ്', tug: 'വടംവലി',
       cdGo: 'GO! 🏁'
     },
     hi: {
@@ -51,9 +57,11 @@
       pickBattle: '2-प्लेयर बैटल चुनें', startBattle: 'बैटल शुरू करें',
       boatGoal: 'अपनी नाव पहले फ़िनिश तक पहुँचाएँ! पहले 10!',
       kiteGoal: 'अपनी पतंग सबसे ऊँची उड़ाएँ! पहले 10!',
+      gilliGoal: 'डंडे से गिल्ली को 100m झंडे तक उड़ाएँ! पहले 10!',
+      kanchaGoal: 'अपना कंचा सुनहरे गोल घेरे में पहुँचाएँ! पहले 10!',
       spaceGoal: 'अपना रॉकेट पहले चाँद पर पहुँचाएँ! पहले 10!',
       tugGoal: 'रस्सी अपनी ओर खींचें! 6 पर जीत!',
-      boat: 'बोट रेस', kite: 'पतंगबाज़ी', spacerace: 'स्पेस रेस', tug: 'रस्साकशी',
+      boat: 'बोट रेस', kite: 'पतंगबाज़ी', gilli: 'गिल्ली-डंडा', kancha: 'कंचा (गोली)', spacerace: 'स्पेस रेस', tug: 'रस्साकशी',
       cdGo: 'GO! 🏁'
     },
     ta: {
@@ -64,9 +72,11 @@
       pickBattle: '2-வீரர் போட்டியைத் தேர்ந்தெடுக்கவும்', startBattle: 'போட்டியைத் தொடங்கு',
       boatGoal: 'படகை முதலில் இலக்கிற்குச் செலுத்துங்கள்! முதலில் 10!',
       kiteGoal: 'உங்கள் பட்டத்தை உயரப் பறக்கவிடுங்கள்! முதலில் 10!',
+      gilliGoal: 'கிட்டிப்புல்லை 100m கொடி வரை அடியுங்கள்! முதலில் 10!',
+      kanchaGoal: 'உங்கள் கோலிக்குண்டை தங்க வளையத்திற்குள் உருட்டுங்கள்! முதலில் 10!',
       spaceGoal: 'ராக்கெட்டை நிலவுக்கு முதலில் அனுப்புங்கள்! முதலில் 10!',
       tugGoal: 'கயிற்றை உங்கள் பக்கம் இழுங்கள்! 6 இல் வெற்றி!',
-      boat: 'படகுப் போட்டி', kite: 'பட்டம் பறத்தல்', spacerace: 'விண்வெளிப் போட்டி', tug: 'கயிறு இழுத்தல்',
+      boat: 'படகுப் போட்டி', kite: 'பட்டம் பறத்தல்', gilli: 'கில்லி தண்டா', kancha: 'கோலிக்குண்டு', spacerace: 'விண்வெளிப் போட்டி', tug: 'கயிறு இழுத்தல்',
       cdGo: 'GO! 🏁'
     },
     te: {
@@ -77,9 +87,11 @@
       pickBattle: '2-ప్లేయర్ గేమ్ ఎంచుకోండి', startBattle: 'బ్యాటిల్ ప్రారంభించు',
       boatGoal: 'మీ పడవను ముందుగా గమ్యానికి చేర్చండి! ముందుగా 10!',
       kiteGoal: 'మీ గాలిపటాన్ని ఎత్తుకు ఎగరవేయండి! ముందుగా 10!',
+      gilliGoal: 'గిల్లిని 100m జెండా వద్దకు కొట్టండి! ముందుగా 10!',
+      kanchaGoal: 'మీ గోలీని బంగారు వలయంలోకి దొర్లించండి! ముందుగా 10!',
       spaceGoal: 'రాకెట్‌ను ముందుగా చంద్రుని వద్దకు పంపండి! ముందుగా 10!',
       tugGoal: 'తాడును మీ వైపు లాగండి! 6 తో విజయం!',
-      boat: 'బోట్ రేస్', kite: 'పతంగుల పోటీ', spacerace: 'స్పేస్ రేస్', tug: 'తాడులాగుడు',
+      boat: 'బోట్ రేస్', kite: 'పతంగుల పోటీ', gilli: 'గిల్లి దండ', kancha: 'గోలీల ఆట', spacerace: 'స్పేస్ రేస్', tug: 'తాడులాగుడు',
       cdGo: 'GO! 🏁'
     }
   };
@@ -266,10 +278,72 @@
       '<ellipse cx="31.5" cy="51.5" rx="2.2" ry="3.4" fill="rgba(255,255,255,.7)" transform="rotate(-22 31.5 51.5)"/></svg>';
   }
 
+  /* Glossy 3D-shaded Hindi-heartland Gilli (double-tapered wooden peg) + motion trail */
+  function gilliSvg(c1, c2, uid) {
+    return '<svg viewBox="0 0 84 84" aria-hidden="true">' +
+      '<defs>' +
+      '<linearGradient id="gl' + uid + '" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0%" stop-color="#fde68a"/><stop offset="48%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/></linearGradient>' +
+      '<linearGradient id="gband' + uid + '" x1="0" y1="0" x2="1" y2="0">' +
+      '<stop offset="0%" stop-color="' + c1 + '"/><stop offset="100%" stop-color="' + c2 + '"/></linearGradient>' +
+      '</defs>' +
+      '<ellipse cx="42" cy="70" rx="22" ry="6" fill="rgba(67,20,7,0.28)"/>' +
+      '<path d="M22 60 Q42 74 62 60" fill="none" stroke="rgba(254,240,138,0.65)" stroke-width="3" stroke-dasharray="4 4"/>' +
+      '<g transform="rotate(-24 42 40)">' +
+      '<polygon points="8,40 22,29 62,29 76,40 62,51 22,51" fill="url(#gl' + uid + ')" stroke="#fef3c7" stroke-width="1.8"/>' +
+      '<rect x="31" y="29" width="22" height="22" fill="url(#gband' + uid + ')"/>' +
+      '<rect x="39" y="29" width="6" height="22" fill="#fde047" opacity="0.88"/>' +
+      '<line x1="20" y1="34" x2="64" y2="34" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round"/>' +
+      '</g></svg>';
+  }
+
+  /* Glossy 3D Translucent Glass Kancha (Cat's-eye Marble) */
+  function kanchaSvg(c1, c2, uid) {
+    return '<svg viewBox="0 0 80 80" aria-hidden="true">' +
+      '<defs>' +
+      '<radialGradient id="kn' + uid + '" cx="32%" cy="28%" r="72%">' +
+      '<stop offset="0%" stop-color="#ffffff"/><stop offset="28%" stop-color="' + c1 + '"/>' +
+      '<stop offset="76%" stop-color="' + c2 + '"/><stop offset="100%" stop-color="#0f172a"/></radialGradient>' +
+      '<linearGradient id="krib' + uid + '" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#ffffff"/><stop offset="100%" stop-color="' + c1 + '"/></linearGradient>' +
+      '</defs>' +
+      '<ellipse cx="40" cy="68" rx="22" ry="6" fill="rgba(15,23,42,0.34)"/>' +
+      '<circle cx="40" cy="39" r="27" fill="url(#kn' + uid + ')" stroke="rgba(255,255,255,0.7)" stroke-width="2"/>' +
+      '<path d="M22 44 Q40 24 58 34 Q42 54 22 44 Z" fill="url(#krib' + uid + ')" opacity="0.82"/>' +
+      '<path d="M27 52 Q42 40 54 48" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2.5" stroke-linecap="round"/>' +
+      '<ellipse cx="30" cy="26" rx="8" ry="5" fill="rgba(255,255,255,0.78)" transform="rotate(-28 30 26)"/>' +
+      '<circle cx="47" cy="24" r="2.6" fill="rgba(255,255,255,0.75)"/>' +
+      '</svg>';
+  }
+
   function centerArenaHtml(st) {
     var t = T();
     var p1Pct = Math.min(78, 3 + (st.p1.score / st.target) * 75);
     var p2Pct = Math.min(78, 3 + (st.p2.score / st.target) * 75);
+
+    if (st.game === 'gilli') {
+      var ticks = '<div class="bt-gilli-ticks" aria-hidden="true"><span>100m</span><span>75m</span><span>50m</span><span>25m</span><span>0m</span></div>';
+      return '<div class="bt-arena bt-gilli" id="btArena">' +
+        '<div class="bt-finish-line is-gilli"><span>🚩 100m BOUNDARY · ' + st.target + '</span></div>' +
+        ticks +
+        '<div class="bt-lane"><div class="bt-danda" style="bottom:2%"></div>' +
+        '<div class="bt-mover bt-mover-gilli" id="btMover1" style="bottom:' + p1Pct + '%">' + gilliSvg('#38bdf8', '#1d4ed8', 'g1') + '</div></div>' +
+        '<div class="bt-lane-divider is-gilli"></div>' +
+        '<div class="bt-lane"><div class="bt-danda is-p2" style="bottom:2%"></div>' +
+        '<div class="bt-mover bt-mover-gilli" id="btMover2" style="bottom:' + p2Pct + '%">' + gilliSvg('#fb923c', '#dc2626', 'g2') + '</div></div>' +
+        '</div>';
+    }
+    if (st.game === 'kancha') {
+      return '<div class="bt-arena bt-kancha" id="btArena">' +
+        '<div class="bt-kancha-pit" aria-hidden="true"><span>🏆 ' + st.target + '</span></div>' +
+        '<div class="bt-kancha-ring" aria-hidden="true"></div>' +
+        '<div class="bt-lane"><div class="bt-kancha-track" id="btStr1" style="height:' + (p1Pct + 4) + '%"></div>' +
+        '<div class="bt-mover bt-mover-kancha" id="btMover1" style="bottom:' + p1Pct + '%">' + kanchaSvg('#38bdf8', '#1e40af', 'kn1') + '</div></div>' +
+        '<div class="bt-lane-divider is-kancha"></div>' +
+        '<div class="bt-lane"><div class="bt-kancha-track is-p2" id="btStr2" style="height:' + (p2Pct + 4) + '%"></div>' +
+        '<div class="bt-mover bt-mover-kancha" id="btMover2" style="bottom:' + p2Pct + '%">' + kanchaSvg('#fb7185', '#b91c1c', 'kn2') + '</div></div>' +
+        '</div>';
+    }
 
     if (st.game === 'boat') {
       return '<div class="bt-arena bt-boat" id="btArena">' +
@@ -494,13 +568,20 @@
           if (global.sbgAudio) {
             if (st.game === 'boat') global.sbgAudio.oarSplash(p.score >= 7);
             else if (st.game === 'kite') global.sbgAudio.kiteWhoosh();
+            else if (st.game === 'gilli' && typeof global.sbgAudio.gilliHit === 'function') global.sbgAudio.gilliHit();
+            else if (st.game === 'kancha' && typeof global.sbgAudio.kanchaClink === 'function') global.sbgAudio.kanchaClink();
             else global.sbgAudio.rocketTurbo();
           } else {
             playSfx(st.game === 'boat' ? 'boat' : st.game === 'kite' ? 'kite' : 'rocket');
           }
           var pct = Math.min(78, 3 + (p.score / st.target) * 75);
           var mv = document.getElementById('btMover' + pNum);
-          if (mv) mv.style.bottom = pct + '%';
+          if (mv) {
+            mv.style.bottom = pct + '%';
+            mv.classList.remove('bt-hit-pop');
+            void mv.offsetWidth;
+            mv.classList.add('bt-hit-pop');
+          }
           var ks = document.getElementById('btStr' + pNum);
           if (ks) ks.style.height = (pct + 6) + '%';
           if (p.score >= st.target) {
