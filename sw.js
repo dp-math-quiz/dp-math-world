@@ -8,7 +8,7 @@
 'use strict';
 
 /* Bump this on each release: 'v2', 'v3', ... */
-const VERSION = '20261226-examsvg';
+const VERSION = '20261226-pscmock1';
 const STATIC_CACHE = 'dp-math-world-static-' + VERSION;
 const RUNTIME_CACHE = 'dp-math-world-runtime-' + VERSION;
 const CURRENT_CACHES = [STATIC_CACHE, RUNTIME_CACHE];
@@ -46,6 +46,7 @@ const PRECACHE_URLS = [
   './kerala-psc-extra4.js',
   './kerala-psc-extra5.js',
   './kerala-psc-subtopics.js',
+  './kerala-psc-mock.js',
   './kerala-gen.js',
   './kerala-notes.js',
   './study-guides.js',
@@ -93,6 +94,7 @@ const NETWORK_FIRST_PATHS = [
   /\/kerala-notes\.js$/,
   /\/kerala-hub\.js$/,
   /\/kerala-psc-subtopics\.js$/,
+  /\/kerala-psc-mock\.js$/,
   /\/lang-banks\.js$/,
   /\/lang\//,
   /\/i18n\.js$/,
