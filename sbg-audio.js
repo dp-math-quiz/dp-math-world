@@ -124,9 +124,9 @@
     else if (who === 'buddy') { kidChime(false); delay = 120; }
 
     var profile = who === 'frog' ? { rate: 1.14, pitch: 1.92 }
-      : who === 'catcher' ? { rate: 1.10, pitch: 1.78 }
-      : who === 'buddy' ? { rate: 1.04, pitch: 1.42 }
-      : { rate: rate || 1.06, pitch: pitch || 1.38 };
+      : who === 'catcher' ? { rate: 1.12, pitch: 1.82 }
+      : who === 'buddy' ? { rate: 1.08, pitch: 1.62 }
+      : { rate: rate || 1.08, pitch: pitch || 1.68 };
 
     var run = function () {
       if (!soundOn()) return;
@@ -147,9 +147,9 @@
           if (v.lang && v.lang.toLowerCase().indexOf(code) === 0) {
             if (!match) match = v;
             var nm = String(v.name || '').toLowerCase();
-            if (/female|woman|girl|lekha|sobhana|vani|kalpana|shruti|pallavi|heera|zira|samantha|aria|google/.test(nm)) {
+            if (/kid|child|girl|female|woman|lekha|sobhana|vani|kalpana|shruti|pallavi|heera|zira|samantha|aria|google/.test(nm)) {
               femaleMatch = v;
-              if (/female|girl|lekha|sobhana|vani|kalpana|shruti|pallavi|heera|zira|samantha|aria/.test(nm)) break;
+              if (/kid|child|girl|female|lekha|sobhana|vani|kalpana|shruti|pallavi|heera|zira|samantha|aria/.test(nm)) break;
             }
           }
         }
@@ -318,7 +318,7 @@
       }
     }
     var phrase = winnerNum === 1 ? 'Player 1 wins!' : 'Player 2 wins!';
-    setTimeout(function () { speak(phrase, 1.0, 1.12); }, 320);
+    setTimeout(function () { speak(phrase, 1.10, 1.72); }, 320);
   }
 
   function countdownStep(n) {
@@ -334,7 +334,7 @@
       }
     }
     var word = n === 3 ? 'Three' : n === 2 ? 'Two' : n === 1 ? 'One' : 'Go!';
-    speak(word, 1.15, n === 0 ? 1.25 : 1.05);
+    speak(word, 1.12, n === 0 ? 1.82 : 1.66);
   }
 
   function wrong() {
