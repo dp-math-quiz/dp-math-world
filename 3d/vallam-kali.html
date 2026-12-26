@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>DP MATH WORLD 3D — Vallam Kali (Kerala Snake Boat Race)</title>
+  <link rel="icon" href="../icon.svg" type="image/svg+xml" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #0b2545; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: #fff; touch-action: manipulation; }
+    #c3d { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+    /* Top Minimal HUD */
+    .hud-top {
+      position: fixed; top: 10px; left: 10px; right: 10px; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      pointer-events: none;
+    }
+    .hud-top > * { pointer-events: auto; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(6, 20, 44, 0.72); backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(254, 240, 138, 0.42); border-radius: 999px;
+      padding: 6px 13px; color: #fff; font-weight: 800; font-size: 0.84rem;
+      text-decoration: none; cursor: pointer; font-family: inherit;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+    .pill:hover { background: rgba(12, 34, 72, 0.9); border-color: #fde047; }
+    .hud-right { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+
+    /* Live Race Progress Bar */
+    .race-bar {
+      position: fixed; top: 54px; left: 50%; transform: translateX(-50%); z-index: 18;
+      width: min(460px, calc(100% - 24px));
+      background: rgba(6, 20, 44, 0.68); backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(255,255,255,0.22); border-radius: 999px;
+      padding: 6px 12px; display: none; flex-direction: column; gap: 4px;
+    }
+    .race-track { position: relative; height: 10px; border-radius: 999px; background: rgba(255,255,255,0.16); }
+    .race-dot {
+      position: absolute; top: 50%; transform: translate(-50%, -50%);
+      width: 18px; height: 18px; border-radius: 50%; border: 2px solid #fff;
+      font-size: 10px; display: flex; align-items: center; justify-content: center;
+      transition: left 0.35s cubic-bezier(.22,1,.36,1); box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+    }
+    .race-dot.p1 { background: #0284c7; z-index: 2; }
+    .race-dot.p2 { background: #ea580c; z-index: 1; }
+    .race-meta { display: flex; justify-content: space-between; font-size: 0.72rem; font-weight: 800; color: #fde68a; }
+
+    /* Start / Victory Overlay */
+    .overlay {
+      position: fixed; inset: 0; z-index: 30;
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+      background: radial-gradient(circle at 50% 45%, rgba(6, 20, 44, 0.32), rgba(3, 12, 28, 0.78));
+    }
+    .card {
+      width: min(460px, 100%);
+      background: linear-gradient(160deg, rgba(11, 29, 64, 0.92), rgba(6, 18, 40, 0.95));
+      border: 2px solid rgba(251, 191, 36, 0.65); border-radius: 26px;
+      padding: 22px 24px; text-align: center;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.2);
+    }
+    .badge {
+      display: inline-block; font-size: 0.68rem; font-weight: 900; letter-spacing: 0.08em;
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
+      background: linear-gradient(135deg, #fde047, #f59e0b); color: #451a03;
+    }
+    .card h1 { font-size: 1.75rem; color: #fef08a; margin-bottom: 6px; text-shadow: 0 2px 10px rgba(0,0,0,0.4); }
+    .card p { font-size: 0.92rem; color: #dbeafe; line-height: 1.48; margin-bottom: 14px; }
+    .diff-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .diff-btn {
+      border: 1.5px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.08);
+      color: #e2e8f0; border-radius: 999px; padding: 7px 14px; font-weight: 800; font-size: 0.82rem;
+      cursor: pointer; font-family: inherit;
+    }
+    .diff-btn.is-on { background: #0284c7; border-color: #7dd3fc; color: #fff; box-shadow: 0 0 14px rgba(56,189,248,0.45); }
+    .start-btn {
+      border: none; border-radius: 999px; padding: 13px 34px; cursor: pointer; font-family: inherit;
+      font-size: 1.08rem; font-weight: 900; color: #fff;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      box-shadow: 0 6px 0 #9a3412, 0 14px 26px rgba(234,88,12,0.45);
+      transition: transform 0.12s ease;
+    }
+    .start-btn:hover { transform: translateY(-2px); }
+    .start-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #9a3412; }
+    .hint-keys { margin-top: 12px; font-size: 0.76rem; color: #93c5fd; font-weight: 700; }
+
+    /* Bottom Floating Maths Panel */
+    .quiz-dock {
+      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 22;
+      width: min(560px, calc(100% - 20px));
+      background: rgba(6, 20, 44, 0.78); backdrop-filter: blur(10px);
+      border: 2px solid rgba(251, 191, 36, 0.55); border-radius: 22px;
+      padding: 12px 14px; display: none;
+      box-shadow: 0 18px 44px rgba(0,0,0,0.52);
+    }
+    .q-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .q-text { font-size: 1.55rem; font-weight: 950; color: #fef08a; letter-spacing: 0.02em; }
+    .q-status { font-size: 0.8rem; font-weight: 800; color: #86efac; min-height: 1.1em; }
+    .opt-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .opt-btn {
+      position: relative; border: 2px solid rgba(255,255,255,0.28); border-radius: 15px;
+      padding: 11px 6px; font-size: 1.28rem; font-weight: 900; color: #fff; cursor: pointer; font-family: inherit;
+      background: linear-gradient(180deg, #1d4ed8, #1e3a8a);
+      box-shadow: 0 5px 0 #0f172a; transition: transform 0.1s ease, border-color 0.1s ease;
+    }
+    .opt-btn small {
+      position: absolute; top: 4px; left: 7px; font-size: 0.62rem; font-weight: 800; opacity: 0.72;
+    }
+    .opt-btn.is-focus { border-color: #fde047; box-shadow: 0 0 0 3px rgba(253,224,71,0.55), 0 5px 0 #0f172a; transform: translateY(-3px); }
+    .opt-btn.is-right { background: linear-gradient(180deg, #22c55e, #15803d) !important; border-color: #bbf7d0 !important; }
+    .opt-btn.is-wrong { background: linear-gradient(180deg, #ef4444, #991b1b) !important; border-color: #fecaca !important; }
+    .opt-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #0f172a; }
+
+    /* Countdown Center Pop */
+    .cd-pop {
+      position: fixed; inset: 0; z-index: 25; display: none; align-items: center; justify-content: center;
+      pointer-events: none; font-size: 5.5rem; font-weight: 950; color: #fde047;
+      text-shadow: 0 8px 30px rgba(0,0,0,0.65), 0 0 40px rgba(250,204,21,0.65);
+    }
+
+    @media (max-width: 520px) {
+      .opt-grid { grid-template-columns: repeat(2, 1fr); }
+      .q-text { font-size: 1.32rem; }
+      .opt-btn { padding: 10px 6px; font-size: 1.18rem; }
+    }
+  </style>
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <canvas id="c3d" aria-label="3D Kerala Snake Boat Race"></canvas>
+
+  <div class="hud-top">
+    <a class="pill" href="../" id="backLink">← DP MATH WORLD</a>
+    <div class="hud-right">
+      <button type="button" class="pill" id="camBtn" title="Switch Camera">🎥 Chase</button>
+      <button type="button" class="pill" id="langBtn">മലയാളം</button>
+      <button type="button" class="pill" id="muteBtn" aria-pressed="true">🔊</button>
+    </div>
+  </div>
+
+  <div class="race-bar" id="raceBar">
+    <div class="race-meta">
+      <span id="p1Meta">🔵 YOU: 0 / 10</span>
+      <span id="distMeta">0m / 120m</span>
+      <span id="p2Meta">🟠 RIVAL: 0 / 10</span>
+    </div>
+    <div class="race-track">
+      <div class="race-dot p1" id="dot1" style="left:2%">🚣</div>
+      <div class="race-dot p2" id="dot2" style="left:2%">🚣</div>
+    </div>
+  </div>
+
+  <div class="cd-pop" id="cdPop">3</div>
+
+  <div class="quiz-dock" id="quizDock">
+    <div class="q-head">
+      <div class="q-text" id="qText">7 + 5 = ?</div>
+      <div class="q-status" id="qStatus">Row fast!</div>
+    </div>
+    <div class="opt-grid" id="optGrid"></div>
+  </div>
+
+  <div class="overlay" id="startOverlay">
+    <div class="card">
+      <div class="badge">THREE.JS REAL-TIME 3D PROTOTYPE</div>
+      <h1 id="ovTitle">🚤 3D Vallam Kali</h1>
+      <p id="ovSub">Real 3D Kerala backwaters with undulating waves, swaying riverbank grass, coconut palms, articulated rowing crews &amp; splashing water droplets!</p>
+      <div class="diff-row" id="diffRow">
+        <button type="button" class="diff-btn is-on" data-diff="1">🟢 Easy</button>
+        <button type="button" class="diff-btn" data-diff="2">🟡 Moderate</button>
+        <button type="button" class="diff-btn" data-diff="3">🔴 Hard</button>
+      </div>
+      <button type="button" class="start-btn" id="startBtn">▶ Start 3D Race</button>
+      <div class="hint-keys" id="ovHint">⌨️ Keyboard: ← → ↑ ↓ to move · Enter / Space (or 1–4) to Row!</div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    // ---------- Bilingual UI ----------
+    let lang = 'en';
+    const UI = {
+      en: {
+        back: '← DP MATH WORLD', langSwitch: 'മലയാളം',
+        title: '🚤 3D Vallam Kali',
+        sub: 'Real 3D Kerala backwaters with undulating waves, 2,400+ swaying grass blades, coconut palms, animated rowing crews & splashing water droplets!',
+        easy: '🟢 Easy', mod: '🟡 Moderate', hard: '🔴 Hard',
+        start: '▶ Start 3D Race', again: '🔄 Race Again',
+        hint: '⌨️ Keyboard: ← → ↑ ↓ to pick · Enter / Space (or 1–4) to Row!',
+        you: '🔵 YOU', rival: '🟠 RIVAL', row: 'Answer to row faster!',
+        good: '⚡ TURBO ROWING!', miss: 'Splash! Try the next one!',
+        winT: '🏆 Champion!', winS: 'Your Chundan Vallam crossed the finish first!',
+        loseT: '👏 Great Race!', loseS: 'So close! Row again to beat the rival boat!',
+        go: 'GO!'
+      },
+      ml: {
+        back: '← DP MATH WORLD', langSwitch: 'English',
+        title: '🚤 3D വള്ളംകളി',
+        sub: 'ഒഴുകുന്ന 3D പുഴ, കാറ്റിലാടുന്ന 2,400+ പുൽക്കൊടികൾ, തെങ്ങുകൾ, തുഴയുന്ന സംഘം, തെറിക്കുന്ന വെള്ളത്തുള്ളികൾ — യഥാർത്ഥ 3D വള്ളംകളി!',
+        easy: '🟢 ഈസി', mod: '🟡 മോഡറേറ്റ്', hard: '🔴 ഹാർഡ്',
+        start: '▶ 3D മത്സരം തുടങ്ങൂ', again: '🔄 വീണ്ടും കളിക്കൂ',
+        hint: '⌨️ കീബോർഡ്: ← → ↑ ↓ തിരഞ്ഞെടുക്കൂ · Enter / Space (അല്ലെങ്കിൽ 1–4) തുഴയൂ!',
+        you: '🔵 നിങ്ങൾ', rival: '🟠 എതിരാളി', row: 'വേഗം തുഴയാൻ ഉത്തരം പറയൂ!',
+        good: '⚡ സൂപ്പർ തുഴച്ചിൽ!', miss: 'അടുത്ത ചോദ്യത്തിൽ പിടിക്കാം!',
+        winT: '🏆 വിജയി!', winS: 'നിങ്ങളുടെ ചുണ്ടൻവള്ളം ആദ്യം ഫിനിഷിലെത്തി!',
+        loseT: '👏 നല്ല മത്സരം!', loseS: 'അടുത്ത തവണ തീർച്ചയായും ജയിക്കാം!',
+        go: 'പോ!'
+      }
+    };
+
+    const $ = id => document.getElementById(id);
+    let soundOn = true, audioCtx = null, waterGain = null, chendaTimer = null;
+
+    function unlockAudio() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) {
+          audioCtx = new AC();
+          // Looping realistic river water bed
+          const bufLen = audioCtx.sampleRate * 3;
+          const buf = audioCtx.createBuffer(1, bufLen, audioCtx.sampleRate);
+          const d = buf.getChannelData(0);
+          let last = 0;
+          for (let i = 0; i < bufLen; i++) {
+            last = (last + 0.055 * (Math.random() * 2 - 1)) / 1.055;
+            d[i] = last * 2.8;
+          }
+          const src = audioCtx.createBufferSource();
+          src.buffer = buf; src.loop = true;
+          const lp = audioCtx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 540;
+          const lfo = audioCtx.createOscillator(); lfo.frequency.value = 0.35;
+          const lfoG = audioCtx.createGain(); lfoG.gain.value = 230;
+          lfo.connect(lfoG); lfoG.connect(lp.frequency);
+          waterGain = audioCtx.createGain(); waterGain.gain.value = soundOn ? 0.08 : 0;
+          src.connect(lp); lp.connect(waterGain); waterGain.connect(audioCtx.destination);
+          src.start(); lfo.start();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+      } catch {}
+    }
+    function playSplash(turbo) {
+      if (!soundOn || !audioCtx) return;
+      const t = audioCtx.currentTime;
+      const bufLen = Math.floor(audioCtx.sampleRate * (turbo ? 0.42 : 0.28));
+      const buf = audioCtx.createBuffer(1, bufLen, audioCtx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < bufLen; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / bufLen);
+      const src = audioCtx.createBufferSource(); src.buffer = buf;
+      const bp = audioCtx.createBiquadFilter(); bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(turbo ? 1350 : 950, t);
+      bp.frequency.exponentialRampToValueAtTime(340, t + (turbo ? 0.4 : 0.26));
+      bp.Q.value = 0.9;
+      const g = audioCtx.createGain(); g.gain.setValueAtTime(turbo ? 0.28 : 0.14, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + (turbo ? 0.4 : 0.26));
+      src.connect(bp); bp.connect(g); g.connect(audioCtx.destination);
+      src.start(t);
+      if (turbo) {
+        const o = audioCtx.createOscillator(); const og = audioCtx.createGain();
+        o.type = 'triangle'; o.frequency.setValueAtTime(523, t);
+        o.frequency.exponentialRampToValueAtTime(880, t + 0.18);
+        og.gain.setValueAtTime(0.14, t); og.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+        o.connect(og); og.connect(audioCtx.destination); o.start(t); o.stop(t + 0.24);
+      }
+    }
+    function playBeep(freq, dur) {
+      if (!soundOn || !audioCtx) return;
+      const t = audioCtx.currentTime;
+      const o = audioCtx.createOscillator(); const g = audioCtx.createGain();
+      o.type = 'triangle'; o.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.18, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + dur + 0.03);
+    }
+    function playChendaBeat() {
+      if (!soundOn || !audioCtx) return;
+      const t = audioCtx.currentTime;
+      const o = audioCtx.createOscillator(); const g = audioCtx.createGain();
+      o.type = 'triangle'; o.frequency.setValueAtTime(145, t);
+      o.frequency.exponentialRampToValueAtTime(68, t + 0.1);
+      g.gain.setValueAtTime(0.16, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+      o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + 0.14);
+    }
+    function stopChenda() { if (chendaTimer) { clearInterval(chendaTimer); chendaTimer = null; } }
+    function startChenda() { if (!chendaTimer) chendaTimer = setInterval(() => { if (gameActive && soundOn) playChendaBeat(); }, 340); }
+
+    // ---------- Three.js World Setup ----------
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas: $('c3d'), antialias: true, powerPreference: 'high-performance' });
+    } catch {
+      $('ovSub').textContent = 'WebGL 3D is not supported on this device/browser.';
+      $('startBtn').style.display = 'none';
+      throw new Error('No WebGL');
+    }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x6ec3f5);
+    scene.fog = new THREE.FogExp2(0xd8ecfa, 0.0082);
+
+    const camera = new THREE.PerspectiveCamera(54, window.innerWidth / window.innerHeight, 0.3, 360);
+    camera.position.set(0, 7.5, 16);
+
+    // Golden Hour Tropical Lighting
+    const hemiLight = new THREE.HemisphereLight(0xfff4d6, 0x265947, 0.95);
+    scene.add(hemiLight);
+    const sun = new THREE.DirectionalLight(0xffe7ad, 2.15);
+    sun.position.set(36, 48, -40);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(1024, 1024);
+    sun.shadow.camera.near = 10; sun.shadow.camera.far = 220;
+    const sc = 70; sun.shadow.camera.left = -sc; sun.shadow.camera.right = sc; sun.shadow.camera.top = sc; sun.shadow.camera.bottom = -sc;
+    scene.add(sun);
+
+    // Sun Disc
+    const sunDisc = new THREE.Mesh(
+      new THREE.SphereGeometry(9, 20, 16),
+      new THREE.MeshBasicMaterial({ color: 0xfff3c4, fog: false })
+    );
+    sunDisc.position.set(90, 58, -210);
+    scene.add(sunDisc);
+
+    // ---------- Undulating 3D Kerala River ----------
+    const RACE_LEN = 120;
+    const waterGeo = new THREE.PlaneGeometry(52, 260, 44, 110);
+    waterGeo.rotateX(-Math.PI / 2);
+    const waterBaseY = waterGeo.attributes.position.array.slice();
+    const waterMat = new THREE.MeshStandardMaterial({
+      color: 0x0e7c86, roughness: 0.16, metalness: 0.25,
+      flatShading: false
+    });
+    const water = new THREE.Mesh(waterGeo, waterMat);
+    water.position.set(0, 0, -RACE_LEN * 0.45);
+    water.receiveShadow = true;
+    scene.add(water);
+
+    // Lane Divider Buoys
+    const buoyGeo = new THREE.SphereGeometry(0.28, 12, 10);
+    const buoyMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.35 });
+    for (let z = 6; z > -RACE_LEN - 10; z -= 8) {
+      const b = new THREE.Mesh(buoyGeo, buoyMat);
+      b.position.set(0, 0.14, z);
+      scene.add(b);
+    }
+
+    // ---------- Sculpted Soil Riverbanks ----------
+    function makeBank(side) {
+      const geo = new THREE.PlaneGeometry(34, 260, 20, 60);
+      geo.rotateX(-Math.PI / 2);
+      const p = geo.attributes.position;
+      const colors = [];
+      for (let i = 0; i < p.count; i++) {
+        const lx = p.getX(i);
+        const lz = p.getZ(i);
+        const distFromWater = side === -1 ? (17 - lx) : (lx + 17);
+        let h = Math.max(-0.5, (distFromWater / 12) * 2.1 - 0.35);
+        h += Math.sin(lz * 0.08 + side) * 0.32 + Math.cos(lx * 0.22 + lz * 0.12) * 0.18;
+        p.setY(i, h);
+        // Mud near shoreline -> lush soil/grass higher up
+        if (distFromWater < 2.8) colors.push(0.45, 0.31, 0.18);
+        else if (distFromWater < 5.5) colors.push(0.28, 0.46, 0.19);
+        else colors.push(0.18, 0.48, 0.16);
+      }
+      geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+      geo.computeVertexNormals();
+      const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92 });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(side * 33, 0, -RACE_LEN * 0.45);
+      mesh.receiveShadow = true;
+      scene.add(mesh);
+      return mesh;
+    }
+    makeBank(-1); makeBank(1);
+
+    // ---------- 2,400+ Real Individual Swaying 3D Grass Blades (InstancedMesh!) ----------
+    const GRASS_COUNT = 2400;
+    const bladeGeo = new THREE.ConeGeometry(0.08, 0.85, 3);
+    bladeGeo.translate(0, 0.42, 0);
+    const bladeMat = new THREE.MeshStandardMaterial({ color: 0x3b8c2a, roughness: 0.82 });
+    const grass = new THREE.InstancedMesh(bladeGeo, bladeMat, GRASS_COUNT);
+    const grassMeta = [];
+    const dummy = new THREE.Object3D();
+    const gColor = new THREE.Color();
+    for (let i = 0; i < GRASS_COUNT; i++) {
+      const side = i % 2 === 0 ? -1 : 1;
+      const dist = 1.4 + Math.pow(Math.random(), 0.78) * 18;
+      const x = side * (16.2 + dist);
+      const z = 14 - Math.random() * 195;
+      const y = Math.max(-0.08, (dist / 12) * 2.1 - 0.48) + Math.sin(z * 0.08 + side) * 0.25;
+      const s = 0.55 + Math.random() * 1.45;
+      const yaw = Math.random() * Math.PI * 2;
+      const phase = Math.random() * Math.PI * 2;
+      grassMeta.push({ x, y, z, s, yaw, phase });
+      dummy.position.set(x, y, z);
+      dummy.rotation.set(0, yaw, 0);
+      dummy.scale.set(0.8 + Math.random() * 0.5, s, 0.8);
+      dummy.updateMatrix();
+      grass.setMatrixAt(i, dummy.matrix);
+      gColor.setHSL(0.24 + Math.random() * 0.08, 0.55 + Math.random() * 0.22, 0.26 + Math.random() * 0.18);
+      grass.setColorAt(i, gColor);
+    }
+    grass.instanceMatrix.needsUpdate = true;
+    grass.instanceColor.needsUpdate = true;
+    scene.add(grass);
+
+    // Shoreline Pebbles / Rocks
+    const rockGeo = new THREE.DodecahedronGeometry(0.32, 0);
+    const rockMat = new THREE.MeshStandardMaterial({ color: 0x6b7280, roughness: 0.9 });
+    for (let i = 0; i < 65; i++) {
+      const side = i % 2 === 0 ? -1 : 1;
+      const rk = new THREE.Mesh(rockGeo, rockMat);
+      rk.position.set(side * (16.4 + Math.random() * 3.8), -0.05 + Math.random() * 0.25, 10 - Math.random() * 170);
+      rk.scale.set(0.8 + Math.random() * 1.4, 0.45 + Math.random() * 0.5, 0.8 + Math.random() * 1.2);
+      rk.rotation.set(Math.random(), Math.random(), Math.random());
+      scene.add(rk);
+    }
+
+    // ---------- 3D Kerala Coconut Palms ----------
+    const palms = [];
+    const trunkMat = new THREE.MeshStandardMaterial({ color: 0x6f4e37, roughness: 0.92 });
+    const frondMat = new THREE.MeshStandardMaterial({ color: 0x1e6f2d, roughness: 0.65, side: THREE.DoubleSide });
+    const cocoMat = new THREE.MeshStandardMaterial({ color: 0x7c4a19, roughness: 0.75 });
+    function addPalm(x, z, side) {
+      const g = new THREE.Group();
+      const h = 7.5 + Math.random() * 3.8;
+      const lean = -side * (0.28 + Math.random() * 0.18);
+      const segs = 7;
+      let cx = 0, cy = 0;
+      for (let s = 0; s < segs; s++) {
+        const seg = new THREE.Mesh(new THREE.CylinderGeometry(0.24 - s * 0.02, 0.28 - s * 0.02, h / segs + 0.15, 7), trunkMat);
+        seg.position.set(cx, cy + h / (segs * 2), 0);
+        seg.rotation.z = lean * (s / segs);
+        seg.castShadow = true;
+        g.add(seg);
+        cx += Math.sin(-lean * (s / segs)) * (h / segs);
+        cy += Math.cos(lean * (s / segs)) * (h / segs);
+      }
+      const crown = new THREE.Group();
+      crown.position.set(cx, cy, 0);
+      for (let f = 0; f < 9; f++) {
+        const fr = new THREE.Mesh(new THREE.ConeGeometry(0.65, 4.4, 4), frondMat);
+        fr.scale.set(1, 1, 0.18);
+        fr.rotation.order = 'YXZ';
+        fr.rotation.y = (f / 9) * Math.PI * 2;
+        fr.rotation.x = 1.18 + Math.random() * 0.25;
+        fr.position.set(Math.sin(fr.rotation.y) * 1.9, -0.3, Math.cos(fr.rotation.y) * 1.9);
+        crown.add(fr);
+      }
+      for (let c = 0; c < 3; c++) {
+        const co = new THREE.Mesh(new THREE.SphereGeometry(0.22, 8, 8), cocoMat);
+        co.position.set(Math.cos(c * 2.1) * 0.34, -0.35, Math.sin(c * 2.1) * 0.34);
+        crown.add(co);
+      }
+      g.add(crown);
+      g.position.set(x, 0.8, z);
+      scene.add(g);
+      palms.push({ crown, phase: Math.random() * Math.PI * 2 });
+    }
+    for (let z = 6; z > -RACE_LEN - 26; z -= 10) {
+      addPalm(-21 - Math.random() * 6, z + Math.random() * 3, -1);
+      addPalm(21 + Math.random() * 6, z + Math.random() * 3, 1);
+    }
+
+    // ---------- Finish Arch ----------
+    const arch = new THREE.Group();
+    const poleMat = new THREE.MeshStandardMaterial({ color: 0xfef08a, metalness: 0.5, roughness: 0.35 });
+    const lp = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.42, 11, 10), poleMat); lp.position.set(-16, 5.5, 0);
+    const rp = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.42, 11, 10), poleMat); rp.position.set(16, 5.5, 0);
+    const banner = new THREE.Mesh(
+      new THREE.BoxGeometry(32.5, 1.5, 0.45),
+      new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.5 })
+    ); banner.position.set(0, 10.2, 0);
+    const stripe = new THREE.Mesh(
+      new THREE.BoxGeometry(32.6, 0.4, 0.5),
+      new THREE.MeshStandardMaterial({ color: 0xfde047, roughness: 0.3 })
+    ); stripe.position.set(0, 10.2, 0);
+    arch.add(lp, rp, banner, stripe);
+    arch.position.set(0, 0, -RACE_LEN);
+    scene.add(arch);
+
+    // Floating Clouds & White Birds
+    const clouds = [];
+    const cloudMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 });
+    for (let i = 0; i < 12; i++) {
+      const c = new THREE.Group();
+      for (let p = 0; p < 3; p++) {
+        const puff = new THREE.Mesh(new THREE.SphereGeometry(2.6 + Math.random() * 1.4, 10, 8), cloudMat);
+        puff.position.set((p - 1) * 2.4, Math.random() * 0.8, 0);
+        puff.scale.set(1.2, 0.55, 0.85);
+        c.add(puff);
+      }
+      c.position.set((Math.random() - 0.5) * 140, 26 + Math.random() * 14, -Math.random() * 200 + 20);
+      scene.add(c);
+      clouds.push({ g: c, spd: 0.6 + Math.random() * 0.7 });
+    }
+    const birds = [];
+    const birdMat = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide });
+    for (let i = 0; i < 6; i++) {
+      const bg = new THREE.Group();
+      const lw = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.25), birdMat); lw.position.x = -0.55;
+      const rw = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.25), birdMat); rw.position.x = 0.55;
+      bg.add(lw, rw);
+      bg.position.set((Math.random() - 0.5) * 50, 11 + Math.random() * 7, -20 - Math.random() * 90);
+      scene.add(bg);
+      birds.push({ g: bg, lw, rw, phase: Math.random() * 6.28, baseZ: bg.position.z });
+    }
+
+    // ---------- Articulated 3D Chundan Vallam (Snake Boat) Builder ----------
+    function buildChundanVallam(jerseyHex, laneX) {
+      const boat = new THREE.Group();
+      const hullMat = new THREE.MeshStandardMaterial({ color: 0x4b2410, roughness: 0.36, metalness: 0.12 });
+      const goldMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.24, metalness: 0.75 });
+      const jerseyMat = new THREE.MeshStandardMaterial({ color: jerseyHex, roughness: 0.6 });
+      const skinMat = new THREE.MeshStandardMaterial({ color: 0xd08c60, roughness: 0.7 });
+      const whiteMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.8 });
+      const oarMat = new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.55 });
+
+      // Sleek carved hull
+      const hull = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.72, 11.5, 14), hullMat);
+      hull.rotation.x = Math.PI / 2;
+      hull.scale.set(1.0, 1.0, 0.52);
+      hull.position.y = 0.32;
+      hull.castShadow = true;
+      boat.add(hull);
+
+      // Raised gilded prow (Aniyam) & curved stern finial (Amaram)
+      const prow = new THREE.Mesh(new THREE.ConeGeometry(0.62, 3.2, 10), goldMat);
+      prow.rotation.x = -Math.PI * 0.41;
+      prow.position.set(0, 1.08, -6.5);
+      boat.add(prow);
+
+      const stern = new THREE.Mesh(new THREE.ConeGeometry(0.55, 2.7, 10), goldMat);
+      stern.rotation.x = Math.PI * 0.38;
+      stern.position.set(0, 1.35, 6.2);
+      boat.add(stern);
+
+      // Golden side rails
+      [-0.86, 0.86].forEach(rx => {
+        const rail = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.12, 10.6), goldMat);
+        rail.position.set(rx, 0.68, 0);
+        boat.add(rail);
+      });
+
+      // 6 pairs of animated rowers + wooden oars
+      const oars = [], torsos = [];
+      for (let i = 0; i < 6; i++) {
+        const rz = -3.8 + i * 1.48;
+        [-0.45, 0.45].forEach((rx, sIdx) => {
+          const side = sIdx === 0 ? -1 : 1;
+          const rGroup = new THREE.Group();
+          rGroup.position.set(rx, 0.78, rz);
+          const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.25, 0.68, 8), jerseyMat);
+          torso.position.y = 0.32; torso.castShadow = true;
+          const head = new THREE.Mesh(new THREE.SphereGeometry(0.21, 10, 8), skinMat);
+          head.position.y = 0.82;
+          const band = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.045, 6, 12), whiteMat);
+          band.rotation.x = Math.PI / 2; band.position.y = 0.88;
+          rGroup.add(torso, head, band);
+          boat.add(rGroup);
+          torsos.push({ g: rGroup, phase: i * 0.35 });
+
+          // Articulated oar pivot
+          const pivot = new THREE.Group();
+          pivot.position.set(side * 0.88, 0.72, rz);
+          const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.04, 2.35, 6), oarMat);
+          shaft.rotation.z = side * Math.PI * 0.42;
+          shaft.position.set(side * 1.0, -0.35, 0);
+          const blade = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.05, 0.24), oarMat);
+          blade.position.set(side * 2.1, -0.68, 0);
+          blade.rotation.z = side * -0.25;
+          pivot.add(shaft, blade);
+          boat.add(pivot);
+          oars.push({ pivot, side, phase: i * 0.35 });
+        });
+      }
+
+      // Helmsman (Amarakkaran) at stern
+      const helm = new THREE.Group();
+      helm.position.set(0, 1.02, 5.1);
+      const hT = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.26, 0.85, 8), jerseyMat); hT.position.y = 0.42;
+      const hH = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8), skinMat); hH.position.y = 1.02;
+      const hO = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.045, 2.8, 6), goldMat);
+      hO.rotation.x = 0.55; hO.position.set(0.35, 0.15, 1.05);
+      helm.add(hT, hH, hO);
+      boat.add(helm);
+
+      boat.position.set(laneX, 0.05, 0);
+      scene.add(boat);
+      return { group: boat, oars, torsos, laneX, z: 0, speed: 0, turbo: 0, score: 0, rowPhase: 0 };
+    }
+
+    const boat1 = buildChundanVallam(0x0284c7, -5.2);
+    const boat2 = buildChundanVallam(0xea580c, 5.2);
+
+    // ---------- 3D Splashing Water Droplet Particles ----------
+    const drops = [];
+    const dropGeo = new THREE.SphereGeometry(0.11, 6, 6);
+    const dropMat = new THREE.MeshBasicMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.88 });
+    function spawnSplash(x, y, z, count, power) {
+      for (let i = 0; i < count; i++) {
+        if (drops.length > 180) break;
+        const m = new THREE.Mesh(dropGeo, dropMat);
+        m.position.set(x + (Math.random() - 0.5) * 0.8, y + 0.15, z + (Math.random() - 0.5) * 1.0);
+        const s = 0.6 + Math.random() * 0.9 * power;
+        m.scale.setScalar(s);
+        scene.add(m);
+        drops.push({
+          m,
+          vx: (Math.random() - 0.5) * 4.2 * power,
+          vy: (2.4 + Math.random() * 3.8) * power,
+          vz: (Math.random() - 0.2) * 3.0,
+          life: 0.55 + Math.random() * 0.35
+        });
+      }
+    }
+
+    // ---------- Maths Quiz & Game Logic ----------
+    let diff = 1, targetScore = 10, gameActive = false, rivalTimer = null;
+    let curQ = null, focusIdx = 0, locked = false, camMode = 0;
+    const camNames = ['🎥 Chase', '🎥 Side', '🎥 Drone'];
+
+    function genQ() {
+      const maxA = diff === 1 ? 10 : diff === 2 ? 20 : 40;
+      const ops = diff === 1 ? ['+', '−'] : diff === 2 ? ['+', '−', '×'] : ['+', '−', '×'];
+      const op = ops[Math.floor(Math.random() * ops.length)];
+      let a, b, ans;
+      if (op === '+') { a = 2 + Math.floor(Math.random() * maxA); b = 2 + Math.floor(Math.random() * maxA); ans = a + b; }
+      else if (op === '−') { a = 5 + Math.floor(Math.random() * maxA); b = 1 + Math.floor(Math.random() * (a - 1)); ans = a - b; }
+      else { a = 2 + Math.floor(Math.random() * (diff === 2 ? 9 : 12)); b = 2 + Math.floor(Math.random() * 9); ans = a * b; }
+      const set = new Set([ans]);
+      while (set.size < 4) {
+        const delta = (Math.floor(Math.random() * 7) + 1) * (Math.random() < 0.5 ? -1 : 1);
+        if (ans + delta >= 0) set.add(ans + delta);
+      }
+      return { text: `${a} ${op} ${b} = ?`, answer: ans, options: [...set].sort(() => Math.random() - 0.5) };
+    }
+
+    function renderQ() {
+      curQ = genQ(); locked = false; focusIdx = 0;
+      $('qText').textContent = curQ.text;
+      $('qStatus').textContent = UI[lang].row;
+      $('qStatus').style.color = '#86efac';
+      $('optGrid').innerHTML = curQ.options.map((v, i) =>
+        `<button type="button" class="opt-btn${i === focusIdx ? ' is-focus' : ''}" data-i="${i}"><small>${i + 1}</small>${v}</button>`
+      ).join('');
+      [...$('optGrid').children].forEach((btn, i) => {
+        btn.addEventListener('click', () => answer(i));
+      });
+    }
+    function updateFocus() {
+      [...$('optGrid').children].forEach((b, i) => b.classList.toggle('is-focus', i === focusIdx));
+    }
+    function updateHud() {
+      const t = UI[lang];
+      $('p1Meta').textContent = `${t.you}: ${boat1.score} / ${targetScore}`;
+      $('p2Meta').textContent = `${t.rival}: ${boat2.score} / ${targetScore}`;
+      const meters = Math.min(RACE_LEN, Math.round(Math.abs(boat1.z)));
+      $('distMeta').textContent = `${meters}m / ${RACE_LEN}m`;
+      $('dot1').style.left = Math.min(98, 2 + (boat1.score / targetScore) * 96) + '%';
+      $('dot2').style.left = Math.min(98, 2 + (boat2.score / targetScore) * 96) + '%';
+    }
+
+    function finish(win) {
+      gameActive = false; stopChenda();
+      if (rivalTimer) { clearInterval(rivalTimer); rivalTimer = null; }
+      $('quizDock').style.display = 'none';
+      const t = UI[lang];
+      $('ovTitle').textContent = win ? t.winT : t.loseT;
+      $('ovSub').textContent = `${win ? t.winS : t.loseS}  (${boat1.score} – ${boat2.score})`;
+      $('startBtn').textContent = t.again;
+      $('startOverlay').style.display = 'flex';
+      playBeep(win ? 1046 : 440, 0.45);
+    }
+
+    function answer(idx) {
+      if (!gameActive || locked || !curQ) return;
+      locked = true;
+      const btns = [...$('optGrid').children];
+      const val = curQ.options[idx];
+      if (val === curQ.answer) {
+        btns[idx].classList.add('is-right');
+        boat1.score++;
+        boat1.turbo = Math.min(3.5, boat1.turbo + 2.2);
+        $('qStatus').textContent = UI[lang].good;
+        $('qStatus').style.color = '#fde047';
+        playSplash(true);
+        spawnSplash(boat1.laneX - 2.3, 0.1, boat1.z, 14, 1.35);
+        spawnSplash(boat1.laneX + 2.3, 0.1, boat1.z, 14, 1.35);
+        if (boat1.score >= 7) startChenda();
+        updateHud();
+        if (boat1.score >= targetScore) { setTimeout(() => finish(true), 600); return; }
+        setTimeout(renderQ, 420);
+      } else {
+        btns[idx].classList.add('is-wrong');
+        const rightIdx = curQ.options.indexOf(curQ.answer);
+        if (rightIdx >= 0) btns[rightIdx].classList.add('is-right');
+        $('qStatus').textContent = UI[lang].miss;
+        $('qStatus').style.color = '#fca5a5';
+        playBeep(210, 0.25);
+        setTimeout(renderQ, 750);
+      }
+    }
+
+    function startRace() {
+      unlockAudio();
+      boat1.score = 0; boat2.score = 0;
+      boat1.z = 0; boat2.z = 0; boat1.turbo = 0; boat2.turbo = 0;
+      boat1.group.position.z = 0; boat2.group.position.z = 0;
+      stopChenda();
+      $('startOverlay').style.display = 'none';
+      $('raceBar').style.display = 'flex';
+      $('quizDock').style.display = 'block';
+      updateHud(); renderQ();
+      const cd = $('cdPop'); cd.style.display = 'flex';
+      let n = 3; cd.textContent = '3'; playBeep(523, 0.16);
+      const cdt = setInterval(() => {
+        n--;
+        if (n > 0) { cd.textContent = String(n); playBeep(n === 2 ? 622 : 740, 0.16); }
+        else if (n === 0) {
+          cd.textContent = UI[lang].go; playBeep(1046, 0.3);
+          gameActive = true;
+          const rivalMs = diff === 1 ? 4600 : diff === 2 ? 3400 : 2500;
+          if (rivalTimer) clearInterval(rivalTimer);
+          rivalTimer = setInterval(() => {
+            if (!gameActive) return;
+            boat2.score++;
+            boat2.turbo = Math.min(3.0, boat2.turbo + 1.9);
+            spawnSplash(boat2.laneX - 2.2, 0.1, boat2.z, 8, 1.0);
+            spawnSplash(boat2.laneX + 2.2, 0.1, boat2.z, 8, 1.0);
+            updateHud();
+            if (boat2.score >= targetScore) finish(false);
+          }, rivalMs);
+        } else {
+          clearInterval(cdt); cd.style.display = 'none';
+        }
+      }, 780);
+    }
+
+    // ---------- UI & Full Keyboard Arrow Controls ----------
+    function applyLang() {
+      const t = UI[lang];
+      $('backLink').textContent = t.back;
+      $('langBtn').textContent = t.langSwitch;
+      $('ovTitle').textContent = t.title;
+      $('ovSub').textContent = t.sub;
+      $('ovHint').textContent = t.hint;
+      const dBtns = $('diffRow').children;
+      dBtns[0].textContent = t.easy; dBtns[1].textContent = t.mod; dBtns[2].textContent = t.hard;
+      $('startBtn').textContent = t.start;
+      updateHud();
+    }
+    $('langBtn').onclick = () => { lang = lang === 'en' ? 'ml' : 'en'; applyLang(); };
+    $('camBtn').onclick = () => { camMode = (camMode + 1) % 3; $('camBtn').textContent = camNames[camMode]; };
+    $('muteBtn').onclick = () => {
+      soundOn = !soundOn;
+      $('muteBtn').textContent = soundOn ? '🔊' : '🔇';
+      $('muteBtn').setAttribute('aria-pressed', String(soundOn));
+      if (waterGain && audioCtx) waterGain.gain.setTargetAtTime(soundOn ? 0.08 : 0, audioCtx.currentTime, 0.15);
+    };
+    [...$('diffRow').children].forEach(b => {
+      b.onclick = () => {
+        diff = Number(b.dataset.diff);
+        [...$('diffRow').children].forEach(x => x.classList.toggle('is-on', x === b));
+      };
+    });
+    $('startBtn').onclick = startRace;
+
+    window.addEventListener('keydown', e => {
+      if (!gameActive || locked) return;
+      const cols = window.innerWidth <= 520 ? 2 : 4;
+      if (e.key === 'ArrowRight') { focusIdx = (focusIdx + 1) % 4; updateFocus(); e.preventDefault(); }
+      else if (e.key === 'ArrowLeft') { focusIdx = (focusIdx + 3) % 4; updateFocus(); e.preventDefault(); }
+      else if (e.key === 'ArrowDown') { focusIdx = (focusIdx + cols) % 4; updateFocus(); e.preventDefault(); }
+      else if (e.key === 'ArrowUp') { focusIdx = (focusIdx + 4 - cols) % 4; updateFocus(); e.preventDefault(); }
+      else if (e.key === 'Enter' || e.key === ' ') { answer(focusIdx); e.preventDefault(); }
+      else if (['1', '2', '3', '4'].includes(e.key)) { answer(Number(e.key) - 1); }
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // ---------- Main 60 FPS Animation Loop ----------
+    const clock = new THREE.Clock();
+    let lastSplashT = 0, frameN = 0;
+
+    function animate() {
+      requestAnimationFrame(animate);
+      frameN++;
+      const dt = Math.min(0.05, clock.getDelta());
+      const t = clock.elapsedTime;
+
+      // 1. Real undulating 3D water surface with shimmering sun normals
+      const wp = waterGeo.attributes.position.array;
+      for (let i = 0; i < wp.length; i += 3) {
+        const x = waterBaseY[i], z = waterBaseY[i + 2];
+        wp[i + 1] = Math.sin(x * 0.28 + t * 2.1) * 0.14 + Math.cos(z * 0.18 + t * 2.6) * 0.16;
+      }
+      waterGeo.attributes.position.needsUpdate = true;
+      if (frameN % 3 === 0) waterGeo.computeVertexNormals();
+
+      // 2. Swaying 2,400+ individual grass blades in the wind!
+      for (let i = 0; i < GRASS_COUNT; i++) {
+        const gm = grassMeta[i];
+        dummy.position.set(gm.x, gm.y, gm.z);
+        const sway = Math.sin(t * 2.2 + gm.phase + gm.z * 0.12) * 0.22;
+        dummy.rotation.set(sway * 0.5, gm.yaw, sway);
+        dummy.scale.set(1, gm.s, 1);
+        dummy.updateMatrix();
+        grass.setMatrixAt(i, dummy.matrix);
+      }
+      grass.instanceMatrix.needsUpdate = true;
+
+      // 3. Swaying coconut palm crowns, clouds & flapping birds
+      for (const p of palms) { p.crown.rotation.z = Math.sin(t * 1.4 + p.phase) * 0.06; p.crown.rotation.x = Math.cos(t * 1.1 + p.phase) * 0.04; }
+      for (const c of clouds) { c.g.position.x += c.spd * dt; if (c.g.position.x > 80) c.g.position.x = -80; }
+      for (const b of birds) {
+        const flap = Math.sin(t * 9 + b.phase) * 0.55;
+        b.lw.rotation.z = flap; b.rw.rotation.z = -flap;
+        b.g.position.z = b.baseZ - (t * 2.5) % 80;
+      }
+
+      // 4. Synchronized rowing animation & smooth forward progression
+      [boat1, boat2].forEach(b => {
+        const targetZ = -(b.score / targetScore) * RACE_LEN;
+        b.turbo = Math.max(0, b.turbo - dt * 1.4);
+        b.z += (targetZ - b.z) * Math.min(1, dt * (2.6 + b.turbo * 1.4));
+        b.group.position.z = b.z;
+        b.group.position.y = 0.06 + Math.sin(t * 3.1 + b.laneX) * 0.09;
+        b.group.rotation.z = Math.sin(t * 2.4 + b.laneX) * 0.032;
+        b.rowPhase += dt * (3.8 + b.turbo * 3.4);
+        for (const o of b.oars) {
+          o.pivot.rotation.y = o.side * Math.sin(b.rowPhase + o.phase) * 0.52;
+          o.pivot.rotation.x = Math.cos(b.rowPhase + o.phase) * 0.18;
+        }
+        for (const tr of b.torsos) {
+          tr.g.rotation.x = Math.sin(b.rowPhase + tr.phase) * 0.22;
+        }
+      });
+
+      // Ambient gentle oar splashes
+      if (t - lastSplashT > 0.65) {
+        lastSplashT = t;
+        spawnSplash(boat1.laneX - 2.1, 0.05, boat1.z + (Math.random() - 0.5) * 3, 2, 0.65);
+        spawnSplash(boat2.laneX + 2.1, 0.05, boat2.z + (Math.random() - 0.5) * 3, 2, 0.65);
+      }
+
+      // 5. Update 3D water droplet particles
+      for (let i = drops.length - 1; i >= 0; i--) {
+        const d = drops[i];
+        d.life -= dt;
+        d.vy -= 11.5 * dt;
+        d.m.position.x += d.vx * dt;
+        d.m.position.y += d.vy * dt;
+        d.m.position.z += d.vz * dt;
+        if (d.life <= 0 || d.m.position.y < -0.3) {
+          scene.remove(d.m);
+          drops.splice(i, 1);
+        }
+      }
+
+      // 6. Smooth Dynamic Camera (Chase / Side Broadcast / Drone)
+      const focusZ = boat1.z;
+      const desired = camMode === 0
+        ? new THREE.Vector3(boat1.laneX * 0.45, 6.8 + boat1.turbo * 0.6, focusZ + 14.5 + boat1.turbo * 1.4)
+        : camMode === 1
+        ? new THREE.Vector3(21, 5.2, focusZ + 2)
+        : new THREE.Vector3(0, 22, focusZ + 16);
+      camera.position.lerp(desired, Math.min(1, dt * 3.2));
+      camera.lookAt(camMode === 0 ? boat1.laneX * 0.25 : 0, 1.3, focusZ - 8);
+
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>
