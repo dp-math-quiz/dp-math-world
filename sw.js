@@ -8,7 +8,7 @@
 'use strict';
 
 /* Bump this on each release: 'v2', 'v3', ... */
-const VERSION = '20261226-sslcdeep';
+const VERSION = '20261226-pscguides';
 const STATIC_CACHE = 'dp-math-world-static-' + VERSION;
 const RUNTIME_CACHE = 'dp-math-world-runtime-' + VERSION;
 const CURRENT_CACHES = [STATIC_CACHE, RUNTIME_CACHE];
@@ -56,6 +56,7 @@ const PRECACHE_URLS = [
   './study-guides-sslc-a.js',
   './study-guides-sslc-b.js',
   './study-guides-kerala.js',
+  './study-guides-psc.js',
   './portal-notes.js',
   './kerala-scert-questions.js',
   './kerala-scert-ml.js',
@@ -85,6 +86,7 @@ const NETWORK_FIRST_PATHS = [
   /\/study-guides-sslc-a\.js$/,
   /\/study-guides-sslc-b\.js$/,
   /\/study-guides-kerala\.js$/,
+  /\/study-guides-psc\.js$/,
   /\/portal-notes\.js$/,
   /\/kerala-notes\.js$/,
   /\/kerala-hub\.js$/,
