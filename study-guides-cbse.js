@@ -157,6 +157,15 @@
       html: function () {
         return '' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">1</span><div><h4>Congruent (≅) vs Similar (∼)</h4><p><strong>Congruent</strong> = exact same shape AND exact same size. <strong>Similar</strong> = same shape (equal angles), sides in proportion (zoomed copy!).</p></div></div>' +
+          '<div class="sr-svg-box"><svg viewBox="0 0 640 130" width="100%" role="img" aria-label="Angle sum 180 and 3-4-5 right triangle">' +
+            '<polygon points="75,108 245,108 165,24" fill="#eff6ff" stroke="#2563eb" stroke-width="2.4"/>' +
+            '<text x="165" y="18" text-anchor="middle" fill="#1e3a8a" font-size="11.5" font-weight="800">∠A</text><text x="64" y="114" fill="#1e3a8a" font-size="11.5" font-weight="800">∠B</text><text x="252" y="114" fill="#1e3a8a" font-size="11.5" font-weight="800">∠C</text>' +
+            '<text x="162" y="92" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="800">∠A+∠B+∠C = 180°</text>' +
+            '<polygon points="385,108 515,108 515,24" fill="#dcfce7" stroke="#16a34a" stroke-width="2.4"/>' +
+            '<rect x="501" y="94" width="14" height="14" fill="none" stroke="#334155" stroke-width="1.6"/>' +
+            '<text x="450" y="124" text-anchor="middle" fill="#166534" font-size="12" font-weight="800">4</text><text x="526" y="70" fill="#166534" font-size="12" font-weight="800">3</text><text x="436" y="60" fill="#dc2626" font-size="13" font-weight="900">5</text>' +
+            '<text x="568" y="66" fill="#0f172a" font-size="11" font-weight="800">3²+4² = 5²</text><text x="568" y="82" fill="#475569" font-size="10.5">9+16 = 25</text>' +
+          '</svg></div>' +
           '<table class="sr-table"><thead><tr><th>Property</th><th>Criteria</th><th>Side / Area Ratio</th></tr></thead><tbody>' +
             '<tr><td><strong>Congruence (≅)</strong></td><td>SSS, SAS, ASA, AAS, RHS</td><td>Sides 1:1 · Areas 1:1</td></tr>' +
             '<tr><td><strong>Similarity (∼)</strong></td><td>AAA (AA), SSS, SAS</td><td>Sides a:b ⇒ <strong>Areas a²:b²</strong></td></tr>' +
@@ -226,6 +235,19 @@
       html: function () {
         return '' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">1</span><div><h4>Core Circle &amp; Tangent Theorems</h4></div></div>' +
+          '<div class="sr-svg-box"><svg viewBox="0 0 640 155" width="100%" role="img" aria-label="Circle anatomy: radius, diameter, chord, arc, tangent">' +
+            '<circle cx="195" cy="78" r="56" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2.5"/>' +
+            '<circle cx="195" cy="78" r="4" fill="#0f172a"/><text x="180" y="75" fill="#0f172a" font-size="11.5" font-weight="800">O</text>' +
+            '<line x1="195" y1="78" x2="251" y2="78" stroke="#2563eb" stroke-width="2.4"/><text x="220" y="72" fill="#1e3a8a" font-size="11" font-weight="800">r</text>' +
+            '<line x1="149" y1="45" x2="241" y2="45" stroke="#16a34a" stroke-width="2.4"/><text x="195" y="38" text-anchor="middle" fill="#166534" font-size="11" font-weight="800">Chord</text>' +
+            '<line x1="251" y1="22" x2="251" y2="134" stroke="#dc2626" stroke-width="2.8"/><text x="260" y="42" fill="#dc2626" font-size="11" font-weight="800">Tangent</text>' +
+            '<rect x="239" y="78" width="12" height="12" fill="none" stroke="#334155" stroke-width="1.5"/>' +
+            '<rect x="335" y="20" width="285" height="114" rx="12" fill="#fefce8" stroke="#eab308" stroke-width="2"/>' +
+            '<text x="477" y="48" text-anchor="middle" fill="#854d0e" font-size="12.5" font-weight="800">Circle Quick Facts</text>' +
+            '<text x="477" y="72" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700">Diameter d = 2r (longest chord!)</text>' +
+            '<text x="477" y="95" text-anchor="middle" fill="#15803d" font-size="11.5" font-weight="700">Circumference C = 2πr = πd</text>' +
+            '<text x="477" y="118" text-anchor="middle" fill="#dc2626" font-size="11.5" font-weight="700">Tangent ⊥ Radius (90°) always</text>' +
+          '</svg></div>' +
           '<div class="sr-steps">' +
             '<div><b>Rule 1</b> A tangent touches a circle at <strong>exactly 1 point</strong> and is ALWAYS <strong>perpendicular (90°)</strong> to the radius at that point!</div>' +
             '<div><b>Rule 2</b> Two tangents drawn from the same external point P have <strong>equal length (PA = PB)</strong>.</div>' +
@@ -249,6 +271,12 @@
       html: function () {
         return '' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">1</span><div><h4>3D Solids Master Formula Table</h4><p><strong>CSA</strong> = Curved/Lateral surface (walls only). <strong>TSA</strong> = Total surface (walls + top + bottom).</p></div></div>' +
+          '<div class="sr-svg-box"><svg viewBox="0 0 640 100" width="100%" role="img" aria-label="2D and 3D shape gallery">' +
+            '<rect x="28" y="28" width="54" height="44" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><rect x="42" y="16" width="54" height="44" fill="rgba(37,99,235,0.22)" stroke="#1e3a8a" stroke-width="1.8"/><text x="62" y="90" text-anchor="middle" fill="#1e3a8a" font-size="11" font-weight="800">Cuboid / Cube</text>' +
+            '<ellipse cx="220" cy="24" rx="34" ry="10" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/><line x1="186" y1="24" x2="186" y2="68" stroke="#16a34a" stroke-width="2"/><line x1="254" y1="24" x2="254" y2="68" stroke="#16a34a" stroke-width="2"/><path d="M186 68 A34 10 0 0 0 254 68" fill="none" stroke="#16a34a" stroke-width="2"/><text x="220" y="90" text-anchor="middle" fill="#166534" font-size="11" font-weight="800">Cylinder</text>' +
+            '<polygon points="380,14 342,68 418,68" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><ellipse cx="380" cy="68" rx="38" ry="8" fill="rgba(245,158,11,0.3)" stroke="#b45309" stroke-width="1.8"/><text x="380" y="90" text-anchor="middle" fill="#92400e" font-size="11" font-weight="800">Cone</text>' +
+            '<circle cx="535" cy="44" r="30" fill="#fee2e2" stroke="#dc2626" stroke-width="2.2"/><ellipse cx="535" cy="44" rx="30" ry="10" fill="none" stroke="#991b1b" stroke-width="1.5" stroke-dasharray="4,3"/><text x="535" y="90" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="800">Sphere</text>' +
+          '</svg></div>' +
           '<table class="sr-table"><thead><tr><th>Solid</th><th>CSA / LSA</th><th>TSA</th><th>Volume</th></tr></thead><tbody>' +
             '<tr><td><strong>Cuboid</strong></td><td>2h(l + b)</td><td>2(lb + bh + hl)</td><td>l × b × h</td></tr>' +
             '<tr><td><strong>Cube</strong></td><td>4a²</td><td>6a²</td><td>a³</td></tr>' +
@@ -298,6 +326,14 @@
       html: function () {
         return '' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">1</span><div><h4>Fraction Operations Step-by-Step</h4><p>A fraction <strong>a/b</strong> means <em>a equal parts out of b total equal parts</em> (b ≠ 0).</p></div></div>' +
+          '<div class="sr-svg-box"><svg viewBox="0 0 640 130" width="100%" role="img" aria-label="Equivalent fractions 1/2 equals 2/4 equals 3/6">' +
+            '<rect x="20" y="24" width="170" height="44" rx="6" fill="#e2e8f0" stroke="#334155" stroke-width="2"/><rect x="20" y="24" width="85" height="44" rx="6" fill="#2563eb"/><text x="105" y="92" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="800">1 / 2</text>' +
+            '<text x="212" y="52" text-anchor="middle" fill="#0f172a" font-size="18" font-weight="900">=</text>' +
+            '<rect x="235" y="24" width="170" height="44" rx="6" fill="#e2e8f0" stroke="#334155" stroke-width="2"/><rect x="235" y="24" width="85" height="44" rx="6" fill="#16a34a"/><line x1="277.5" y1="24" x2="277.5" y2="68" stroke="#fff" stroke-width="2"/><line x1="320" y1="24" x2="320" y2="68" stroke="#334155" stroke-width="1.5"/><line x1="362.5" y1="24" x2="362.5" y2="68" stroke="#334155" stroke-width="1.5"/><text x="320" y="92" text-anchor="middle" fill="#166534" font-size="13" font-weight="800">2 / 4</text>' +
+            '<text x="427" y="52" text-anchor="middle" fill="#0f172a" font-size="18" font-weight="900">=</text>' +
+            '<rect x="450" y="24" width="170" height="44" rx="6" fill="#e2e8f0" stroke="#334155" stroke-width="2"/><rect x="450" y="24" width="85" height="44" rx="6" fill="#ea580c"/><line x1="478" y1="24" x2="478" y2="68" stroke="#fff" stroke-width="1.8"/><line x1="506" y1="24" x2="506" y2="68" stroke="#fff" stroke-width="1.8"/><line x1="535" y1="24" x2="535" y2="68" stroke="#334155" stroke-width="1.5"/><line x1="563" y1="24" x2="563" y2="68" stroke="#334155" stroke-width="1.5"/><line x1="591" y1="24" x2="591" y2="68" stroke="#334155" stroke-width="1.5"/><text x="535" y="92" text-anchor="middle" fill="#c2410c" font-size="13" font-weight="800">3 / 6 (= 0.5)</text>' +
+            '<text x="320" y="118" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="700">Multiply top &amp; bottom by the same number ⇒ Equivalent Fraction (same shaded size!)</text>' +
+          '</svg></div>' +
           '<div class="sr-steps">' +
             '<div><b>Add / Sub</b> Same denominator? Combine tops directly. Different denominators? Take <strong>LCM</strong> first! (e.g. <code>2/3 + 1/6 = 4/6 + 1/6 = 5/6</code>)</div>' +
             '<div><b>Multiply</b> Top × Top, Bottom × Bottom. Simplify early! (e.g. <code>2/3 × 3/5 = 2/5</code>)</div>' +
@@ -320,6 +356,24 @@
       html: function () {
         return '' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">1</span><div><h4>Number Line Rule</h4><p>Moving <strong>RIGHT → increases (+)</strong>. Moving <strong>LEFT ← decreases (−)</strong>. That’s why <strong>−2 is GREATER than −7</strong>!</p></div></div>' +
+          '<div class="sr-svg-box"><svg viewBox="0 0 640 110" width="100%" role="img" aria-label="Integers number line from minus 5 to plus 5">' +
+            '<line x1="40" y1="56" x2="600" y2="56" stroke="#0f172a" stroke-width="3"/>' +
+            '<polygon points="40,56 54,48 54,64" fill="#dc2626"/><polygon points="600,56 586,48 586,64" fill="#16a34a"/>' +
+            '<text x="150" y="24" text-anchor="middle" fill="#dc2626" font-size="11.5" font-weight="800">← Subtract / Smaller (−)</text>' +
+            '<text x="490" y="24" text-anchor="middle" fill="#16a34a" font-size="11.5" font-weight="800">Add / Bigger (+) →</text>' +
+            '<circle cx="90" cy="56" r="5" fill="#dc2626"/><text x="90" y="80" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="800">−5</text>' +
+            '<circle cx="136" cy="56" r="5" fill="#dc2626"/><text x="136" y="80" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="800">−4</text>' +
+            '<circle cx="182" cy="56" r="5" fill="#dc2626"/><text x="182" y="80" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="800">−3</text>' +
+            '<circle cx="228" cy="56" r="6.5" fill="#f59e0b" stroke="#78350f" stroke-width="1.5"/><text x="228" y="80" text-anchor="middle" fill="#78350f" font-size="12" font-weight="900">−2</text>' +
+            '<circle cx="274" cy="56" r="5" fill="#dc2626"/><text x="274" y="80" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="800">−1</text>' +
+            '<circle cx="320" cy="56" r="7" fill="#0f172a"/><text x="320" y="82" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="900">0</text>' +
+            '<circle cx="366" cy="56" r="5" fill="#16a34a"/><text x="366" y="80" text-anchor="middle" fill="#166534" font-size="12" font-weight="800">+1</text>' +
+            '<circle cx="412" cy="56" r="5" fill="#16a34a"/><text x="412" y="80" text-anchor="middle" fill="#166534" font-size="12" font-weight="800">+2</text>' +
+            '<circle cx="458" cy="56" r="5" fill="#16a34a"/><text x="458" y="80" text-anchor="middle" fill="#166534" font-size="12" font-weight="800">+3</text>' +
+            '<circle cx="504" cy="56" r="5" fill="#16a34a"/><text x="504" y="80" text-anchor="middle" fill="#166534" font-size="12" font-weight="800">+4</text>' +
+            '<circle cx="550" cy="56" r="5" fill="#16a34a"/><text x="550" y="80" text-anchor="middle" fill="#166534" font-size="12" font-weight="800">+5</text>' +
+            '<text x="320" y="102" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="700">Example: −2 sits RIGHT of −5 ⇒ −2 &gt; −5!</text>' +
+          '</svg></div>' +
           '<div class="sr-formula-banner">(+)(+) = + &nbsp;|&nbsp; (−)(−) = + &nbsp;|&nbsp; (+)(−) = − &nbsp;|&nbsp; (−)(+) = −</div>' +
           '<div class="sr-two-col">' +
             '<div class="sr-mini-card is-blue"><h5>Addition / Subtraction</h5><p>Same signs: <strong>ADD</strong> &amp; keep sign.<br>Different signs: <strong>SUBTRACT</strong> &amp; keep larger number’s sign!<br><em>e.g.</em> −8 + 5 = −3</p></div>' +
@@ -340,6 +394,16 @@
       html: function () {
         return '' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">1</span><div><h4>Core Commercial Maths Formulas</h4></div></div>' +
+          '<div class="sr-svg-box"><svg viewBox="0 0 640 105" width="100%" role="img" aria-label="CP to Profit or Loss to SP and MP to Discount to SP flow">' +
+            '<rect x="20" y="28" width="115" height="48" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="77" y="57" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="900">CP (Buy)</text>' +
+            '<line x1="135" y1="52" x2="225" y2="52" stroke="#16a34a" stroke-width="2.6"/><polygon points="225,46 236,52 225,58" fill="#16a34a"/>' +
+            '<text x="180" y="42" text-anchor="middle" fill="#15803d" font-size="10.5" font-weight="800">+Profit% / −Loss%</text>' +
+            '<rect x="240" y="28" width="135" height="48" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2.4"/><text x="307" y="57" text-anchor="middle" fill="#166534" font-size="13" font-weight="900">SP (Selling)</text>' +
+            '<line x1="475" y1="52" x2="386" y2="52" stroke="#dc2626" stroke-width="2.6"/><polygon points="386,46 375,52 386,58" fill="#dc2626"/>' +
+            '<text x="430" y="42" text-anchor="middle" fill="#991b1b" font-size="10.5" font-weight="800">−Discount%</text>' +
+            '<rect x="478" y="28" width="140" height="48" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="548" y="57" text-anchor="middle" fill="#92400e" font-size="13" font-weight="900">MP (Tag Price)</text>' +
+            '<text x="320" y="96" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="700">Profit/Loss % is ALWAYS on CP  ·  Discount % is ALWAYS on MP!</text>' +
+          '</svg></div>' +
           '<table class="sr-table"><thead><tr><th>Topic</th><th>Formula</th><th>Base / Trap</th></tr></thead><tbody>' +
             '<tr><td><strong>% Change</strong></td><td>(Change ÷ Original) × 100</td><td>ALWAYS divide by <u>Original</u>!</td></tr>' +
             '<tr><td><strong>Profit / Loss %</strong></td><td>(Profit or Loss ÷ CP) × 100</td><td>ALWAYS on Cost Price (CP)!</td></tr>' +
@@ -363,6 +427,21 @@
       html: function () {
         return '' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">1</span><div><h4>Angle Pairs &amp; Polygon Master Rules</h4></div></div>' +
+          '<div class="sr-svg-box"><svg viewBox="0 0 640 150" width="100%" role="img" aria-label="Parallel lines cut by a transversal">' +
+            '<line x1="60" y1="45" x2="340" y2="45" stroke="#2563eb" stroke-width="3"/><text x="44" y="50" fill="#1e3a8a" font-size="12" font-weight="800">l</text>' +
+            '<line x1="60" y1="108" x2="340" y2="108" stroke="#2563eb" stroke-width="3"/><text x="44" y="113" fill="#1e3a8a" font-size="12" font-weight="800">m</text>' +
+            '<line x1="150" y1="12" x2="255" y2="138" stroke="#dc2626" stroke-width="2.8"/>' +
+            '<circle cx="177" cy="45" r="4" fill="#0f172a"/><circle cx="230" cy="108" r="4" fill="#0f172a"/>' +
+            '<text x="193" y="38" fill="#dc2626" font-size="12" font-weight="800">a</text>' +
+            '<text x="159" y="61" fill="#16a34a" font-size="12" font-weight="800">b</text>' +
+            '<text x="246" y="101" fill="#dc2626" font-size="12" font-weight="800">a</text>' +
+            '<text x="210" y="124" fill="#16a34a" font-size="12" font-weight="800">b</text>' +
+            '<rect x="375" y="18" width="245" height="114" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>' +
+            '<text x="497" y="45" text-anchor="middle" fill="#1e3a8a" font-size="12.5" font-weight="800">When l ∥ m:</text>' +
+            '<text x="497" y="68" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700">Corresponding: a = a, b = b</text>' +
+            '<text x="497" y="90" text-anchor="middle" fill="#15803d" font-size="11.5" font-weight="700">Alternate Interior (Z): equal!</text>' +
+            '<text x="497" y="112" text-anchor="middle" fill="#991b1b" font-size="11.5" font-weight="700">Co-interior (C): a + b = 180°</text>' +
+          '</svg></div>' +
           '<div class="sr-formula-banner">Interior Sum = (n − 2) × 180° &nbsp;|&nbsp; Exterior Sum (ALL polygons) = 360°</div>' +
           '<div class="sr-steps">' +
             '<div><b>Linear Pair</b> Two adjacent angles on a straight line sum to <strong>180°</strong>.</div>' +
@@ -385,6 +464,18 @@
       html: function () {
         return '' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">1</span><div><h4>Must-Memorize Identities &amp; Laws of Exponents</h4></div></div>' +
+          '<div class="sr-svg-box"><svg viewBox="0 0 640 160" width="100%" role="img" aria-label="Visual geometric proof of (a+b) squared equals a squared plus 2ab plus b squared">' +
+            '<rect x="120" y="16" width="84" height="84" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2"/><text x="162" y="63" text-anchor="middle" fill="#1e3a8a" font-size="16" font-weight="900">a²</text>' +
+            '<rect x="204" y="16" width="46" height="84" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/><text x="227" y="63" text-anchor="middle" fill="#92400e" font-size="13" font-weight="800">ab</text>' +
+            '<rect x="120" y="100" width="84" height="44" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/><text x="162" y="127" text-anchor="middle" fill="#92400e" font-size="13" font-weight="800">ab</text>' +
+            '<rect x="204" y="100" width="46" height="44" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"/><text x="227" y="127" text-anchor="middle" fill="#166534" font-size="13" font-weight="900">b²</text>' +
+            '<text x="162" y="12" text-anchor="middle" fill="#1e3a8a" font-size="11" font-weight="800">a</text><text x="227" y="12" text-anchor="middle" fill="#166534" font-size="11" font-weight="800">b</text>' +
+            '<text x="108" y="62" text-anchor="end" fill="#1e3a8a" font-size="11" font-weight="800">a</text><text x="108" y="126" text-anchor="end" fill="#166534" font-size="11" font-weight="800">b</text>' +
+            '<rect x="305" y="34" width="310" height="92" rx="12" fill="#0f234c" stroke="#f59e0b" stroke-width="2"/>' +
+            '<text x="460" y="66" text-anchor="middle" fill="#fde68a" font-size="15" font-weight="900">(a + b)² = a² + 2ab + b²</text>' +
+            '<text x="460" y="96" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="700">Look at the square! Area = a² + ab + ab + b²</text>' +
+            '<text x="460" y="114" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="700">NEVER forget the middle 2ab!</text>' +
+          '</svg></div>' +
           '<div class="sr-two-col">' +
             '<div class="sr-mini-card is-blue"><h5>Algebraic Identities</h5><p>(a+b)² = a² + 2ab + b²<br>(a−b)² = a² − 2ab + b²<br>a² − b² = (a+b)(a−b)<br>(x+a)(x+b) = x² + (a+b)x + ab</p></div>' +
             '<div class="sr-mini-card is-amber"><h5>Laws of Exponents</h5><p>aᵐ · aⁿ = aᵐ⁺ⁿ<br>aᵐ ÷ aⁿ = aᵐ⁻ⁿ<br>(aᵐ)ⁿ = aᵐⁿ<br>a⁰ = 1 &nbsp;|&nbsp; a⁻ⁿ = 1/aⁿ</p></div>' +
