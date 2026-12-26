@@ -10,7 +10,18 @@
   };
   var PSC_TIME_PER_Q = 45;
 
-  /* Per-user progress tracker (green tick for completed PSC subtopics / subjects) */
+  /* Per-user progress tracker (green tick for completed PSC subtopics / subjects)
+   * Saves instantly to localStorage AND syncs to Firestore kpsc_progress/{uid}
+   * for signed-in Google members so green ticks follow them across devices. */
+  var cloudSync = { uid: '', loaded: false, loading: false };
+  function currentPscUid() {
+    try {
+      if (typeof activeStudent !== 'undefined' && activeStudent && activeStudent.uid && !activeStudent.adminPreview) {
+        return String(activeStudent.uid);
+      }
+    } catch (e) {}
+    return '';
+  }
   function pscProgressKey() {
     var uid = '';
     try {
@@ -24,13 +35,56 @@
     try { return JSON.parse(localStorage.getItem(pscProgressKey()) || '{}') || {}; }
     catch (e) { return {}; }
   }
+  function mergePscMaps(localMap, remoteMap) {
+    var merged = Object.assign({}, localMap || {});
+    Object.keys(remoteMap || {}).forEach(function (k) {
+      var r = remoteMap[k];
+      var l = merged[k];
+      if (!r || typeof r !== 'object') return;
+      if (!l || (Number(r.ts || 0) >= Number(l.ts || 0))) {
+        merged[k] = { pct: Math.max(0, Math.min(100, Number(r.pct || 0))), ts: Number(r.ts || 0) };
+      }
+    });
+    return merged;
+  }
   function savePscDone(subjectId, subtopicId, pct) {
     try {
       var map = loadPscDone();
       var k = subjectId + '::' + (subtopicId || '__all__');
-      map[k] = { pct: pct, ts: Date.now() };
+      var cleanPct = Math.max(0, Math.min(100, Math.round(Number(pct || 0))));
+      map[k] = { pct: cleanPct, ts: Date.now() };
       localStorage.setItem(pscProgressKey(), JSON.stringify(map));
+      var uid = currentPscUid();
+      if (uid && typeof window.firebaseSaveKpscProgress === 'function') {
+        window.firebaseSaveKpscProgress(uid, map).catch(function (err) {
+          console.warn('KPSC cloud save skipped (publish updated firestore.rules):', err && err.code);
+        });
+      }
     } catch (e) {}
+  }
+  function ensurePscCloudSynced() {
+    var uid = currentPscUid();
+    if (!uid || typeof window.firebaseGetKpscProgress !== 'function') return;
+    if (cloudSync.uid === uid && (cloudSync.loaded || cloudSync.loading)) return;
+    cloudSync.uid = uid;
+    cloudSync.loading = true;
+    cloudSync.loaded = false;
+    window.firebaseGetKpscProgress(uid).then(function (data) {
+      cloudSync.loading = false;
+      cloudSync.loaded = true;
+      var remoteDone = (data && data.done && typeof data.done === 'object') ? data.done : null;
+      if (!remoteDone) return;
+      var localMap = loadPscDone();
+      var merged = mergePscMaps(localMap, remoteDone);
+      localStorage.setItem(pscProgressKey(), JSON.stringify(merged));
+      var pscView = document.getElementById('keralaPscView');
+      if (pscView && pscView.style.display !== 'none' && !state.psc.done && state.psc.picked === null && !state.psc.showNotes) {
+        renderPsc();
+      }
+    }).catch(function () {
+      cloudSync.loading = false;
+      cloudSync.loaded = true;
+    });
   }
 
   function stopPscTimer() {
@@ -80,6 +134,7 @@
 
     if (!state.psc.subjectId) {
       stopPscTimer();
+      ensurePscCloudSynced();
       var doneMap = loadPscDone();
       root.innerHTML =
         '<div class="kh-head">' +
