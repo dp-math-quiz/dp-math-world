@@ -2674,6 +2674,36 @@ html:not([data-theme="light"]) .kh-lock-pill{
 .kh-lock-box p{margin:0 0 1rem;font-size:.92rem;color:#475569;line-height:1.55}
 .kh-lock-btns{display:flex;gap:.55rem;flex-wrap:wrap;justify-content:center}
 
+/* ---- Kerala PSC 100-Question Full OMR Mock Test ---- */
+.kpm-launch-btn{
+  background:linear-gradient(135deg,#dc2626,#b91c1c)!important;
+  box-shadow:0 4px 0 #7f1d1d,0 10px 20px rgba(220,38,38,.32)!important;
+}
+.kpm-submit-btn{
+  border:none;border-radius:999px;padding:.42rem .92rem;font-weight:900;font-size:.82rem;
+  color:#fff;cursor:pointer;background:linear-gradient(135deg,#16a34a,#15803d);
+  box-shadow:0 3px 0 #14532d;font-family:inherit;
+}
+.kh-opt.is-selected{
+  background:#dbeafe!important;border-color:#2563eb!important;color:#1e3a8a!important;
+  box-shadow:0 0 0 2px rgba(37,99,235,.32)!important;
+}
+.kpm-nav{display:flex;gap:.55rem;flex-wrap:wrap;justify-content:space-between;align-items:center;margin:.9rem 0}
+.kpm-palette-wrap{margin-top:1rem;padding-top:.85rem;border-top:1.5px dashed rgba(148,163,184,.4)}
+.kpm-pal-head{font-size:.82rem;font-weight:700;margin-bottom:.5rem;opacity:.85}
+.kpm-palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:.32rem}
+.kpm-dot{
+  height:34px;border-radius:8px;border:1.5px solid #cbd5e1;background:#f1f5f9;color:#334155;
+  font-weight:800;font-size:.78rem;cursor:pointer;font-family:inherit;
+}
+html:not([data-theme="light"]) .kpm-dot{background:rgba(15,23,42,.75);border-color:rgba(255,255,255,.22);color:#cbd5e1}
+.kpm-dot.is-ans{background:#16a34a!important;border-color:#15803d!important;color:#fff!important}
+.kpm-dot.is-cur{outline:2.5px solid #f59e0b;outline-offset:1px}
+.kpm-review{margin-top:1rem;text-align:left;display:flex;flex-direction:column;gap:.5rem;max-height:55vh;overflow-y:auto}
+.kpm-rev-item{padding:.68rem .88rem;border-radius:11px;border-left:5px solid #94a3b8;background:#f8fafc;color:#0f172a;font-size:.86rem}
+.kpm-rev-item.is-right{border-left-color:#16a34a;background:#f0fdf4}
+.kpm-rev-item.is-wrong{border-left-color:#dc2626;background:#fef2f2}
+
 /* =====================================================================
    Protected Visual Study Guide Reader (study-guides.js — 20261226-guide1)
    Read-only infographic sheets with copy/print protection & watermark.
