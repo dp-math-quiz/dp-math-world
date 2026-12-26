@@ -74,6 +74,11 @@
       cursor: pointer; font-family: inherit;
     }
     .diff-btn.is-on { background: #0284c7; border-color: #7dd3fc; color: #fff; box-shadow: 0 0 14px rgba(56,189,248,0.45); }
+    .diff-btn.is-locked { opacity: 0.55; cursor: not-allowed; }
+    .gate-note { font-size: 0.84rem; color: #fde68a; font-weight: 800; margin-bottom: 12px; line-height: 1.45; }
+    .gate-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+    .gate-link { display: inline-block; border-radius: 999px; padding: 11px 22px; font-weight: 900; font-size: 0.95rem; text-decoration: none; color: #fff; background: linear-gradient(135deg,#0284c7,#1d4ed8); box-shadow: 0 5px 0 #0c2a5e; }
+    .gate-link.wa { background: linear-gradient(135deg,#22c55e,#15803d); box-shadow: 0 5px 0 #14532d; }
     .start-btn {
       border: none; border-radius: 999px; padding: 13px 34px; cursor: pointer; font-family: inherit;
       font-size: 1.08rem; font-weight: 900; color: #fff;
@@ -133,7 +138,7 @@
   <canvas id="c3d" aria-label="3D Kerala Snake Boat Race"></canvas>
 
   <div class="hud-top">
-    <a class="pill" href="../" id="backLink">← DP MATH WORLD</a>
+    <a class="pill" href="../#foundation" id="backLink">← Strong Base</a>
     <div class="hud-right">
       <button type="button" class="pill" id="camBtn" title="Switch Camera">🎥 Chase</button>
       <button type="button" class="pill" id="langBtn">മലയാളം</button>
@@ -173,7 +178,9 @@
         <button type="button" class="diff-btn" data-diff="2">🟡 Moderate</button>
         <button type="button" class="diff-btn" data-diff="3">🔴 Hard</button>
       </div>
+      <p class="gate-note" id="gateNote" style="display:none"></p>
       <button type="button" class="start-btn" id="startBtn">▶ Start 3D Race</button>
+      <div class="gate-actions" id="gateActions" style="display:none"></div>
       <div class="hint-keys" id="ovHint">⌨️ Keyboard: ← → ↑ ↓ to move · Enter / Space (or 1–4) to Row!</div>
     </div>
   </div>
@@ -185,7 +192,7 @@
     let lang = 'en';
     const UI = {
       en: {
-        back: '← DP MATH WORLD', langSwitch: 'മലയാളം',
+        back: '← Strong Base', langSwitch: 'മലയാളം',
         title: '🚤 3D Vallam Kali',
         sub: 'Real GLSL Kerala backwaters with Fresnel sun reflections, V-wake foam, 3,200+ swaying grass blades, tiled-roof houses, lotus blooms & rowing crews!',
         easy: '🟢 Easy', mod: '🟡 Moderate', hard: '🔴 Hard',
@@ -195,10 +202,15 @@
         good: '⚡ TURBO ROWING!', miss: 'Splash! Try the next one!',
         winT: '🏆 Champion!', winS: 'Your Chundan Vallam crossed the finish first!',
         loseT: '👏 Great Race!', loseS: 'So close! Row again to beat the rival boat!',
-        go: 'GO!'
+        go: 'GO!',
+        loginT: '🔐 Login Required', loginS: '3D Vallam Kali is for registered members. Login/register free — during the trial Free Mode everything is free after login.',
+        loginBtn: '🔐 Login / Register Free', backSb: '← Strong Base',
+        teaserNote: '🆓 Free teaser: one Easy race today. Moderate/Hard and unlimited races are in the Strong Base Premium bundle (₹299/year).',
+        teaserDoneT: '🔒 Teaser Used Today', teaserDoneS: 'Your free Easy race for today is done. Come back tomorrow, or unlock unlimited 3D races with Strong Base Premium (₹299/year).',
+        premiumBtn: '⭐ Go Premium — ₹299/year', lobbyBtn: '🎮 Strong Base Lobby'
       },
       ml: {
-        back: '← DP MATH WORLD', langSwitch: 'English',
+        back: '← Strong Base', langSwitch: 'English',
         title: '🚤 3D വള്ളംകളി',
         sub: 'സൂര്യപ്രകാശം തിളങ്ങുന്ന 3D പുഴ, V-wake പത, കാറ്റിലാടുന്ന 3,200+ പുൽക്കൊടികൾ, ഓടിട്ട വീടുകൾ, താമരപ്പൂക്കൾ, തുഴയുന്ന സംഘം!',
         easy: '🟢 ഈസി', mod: '🟡 മോഡറേറ്റ്', hard: '🔴 ഹാർഡ്',
@@ -208,11 +220,107 @@
         good: '⚡ സൂപ്പർ തുഴച്ചിൽ!', miss: 'അടുത്ത ചോദ്യത്തിൽ പിടിക്കാം!',
         winT: '🏆 വിജയി!', winS: 'നിങ്ങളുടെ ചുണ്ടൻവള്ളം ആദ്യം ഫിനിഷിലെത്തി!',
         loseT: '👏 നല്ല മത്സരം!', loseS: 'അടുത്ത തവണ തീർച്ചയായും ജയിക്കാം!',
-        go: 'പോ!'
+        go: 'പോ!',
+        loginT: '🔐 ലോഗിൻ ആവശ്യമാണ്', loginS: '3D വള്ളംകളി registered members-ന് മാത്രം. സൗജന്യമായി login/register ചെയ്യൂ — trial Free Mode-ൽ login ചെയ്താൽ എല്ലാം free ആണ്.',
+        loginBtn: '🔐 Login / Register Free', backSb: '← Strong Base',
+        teaserNote: '🆓 Free teaser: ഇന്ന് ഒരു Easy race. Moderate/Hard-ഉം unlimited races-ഉം Strong Base Premium bundle-ൽ (₹299/year).',
+        teaserDoneT: '🔒 ഇന്നത്തെ Teaser കഴിഞ്ഞു', teaserDoneS: 'ഇന്നത്തെ free Easy race കഴിഞ്ഞു. നാളെ വീണ്ടും വരൂ, അല്ലെങ്കിൽ Strong Base Premium (₹299/year) എടുത്ത് unlimited 3D races unlock ചെയ്യൂ.',
+        premiumBtn: '⭐ Go Premium — ₹299/year', lobbyBtn: '🎮 Strong Base Lobby'
       }
     };
 
     const $ = id => document.getElementById(id);
+
+    // ---------- No guest mode gate (Dibin, 2026-12-26) ----------
+    // Main site refreshes dp3dAccess_v1 (level full|teaser, 30-day
+    // expiry) on login/restore, so a returning logged-in user
+    // opening this direct link is recognised without re-login and
+    // without loading the Firebase SDK here. School PIN device
+    // session is also recognised directly. No valid flag/session
+    // = login screen, never play. Client-side access control,
+    // not DRM (same as the rest of the site's gating).
+    function istToday() {
+      try {
+        return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata',
+          year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      } catch (e) { return new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10); }
+    }
+    function readGateAccess() {
+      try {
+        var school = JSON.parse(localStorage.getItem('dpMathSchoolSession_v1') || 'null');
+        if (school && school.expiresAt && Date.now() < Number(school.expiresAt)) return 'full';
+      } catch (e) {}
+      try {
+        var rec = JSON.parse(localStorage.getItem('dp3dAccess_v1') || 'null');
+        if (rec && rec.expiresAt && Date.now() < Number(rec.expiresAt) &&
+            (rec.level === 'full' || rec.level === 'teaser')) return rec.level;
+      } catch (e) {}
+      return 'login';
+    }
+    const gateAccess = readGateAccess();
+    const TEASER_KEY = 'dp3dTeaserUsed_v1';
+    function teaserUsedToday() {
+      try { return localStorage.getItem(TEASER_KEY) === istToday(); } catch (e) { return false; }
+    }
+    function markTeaserUsed() {
+      try { localStorage.setItem(TEASER_KEY, istToday()); } catch (e) {}
+    }
+    function gateAllowsRace() {
+      if (gateAccess === 'full') return true;
+      if (gateAccess === 'teaser') return diff === 1 && !teaserUsedToday();
+      return false;
+    }
+    function applyGateUi() {
+      const t = UI[lang];
+      const note = $('gateNote'), actions = $('gateActions');
+      const dBtns = [...$('diffRow').children];
+      if (gateAccess === 'login') {
+        $('ovTitle').textContent = t.loginT;
+        $('ovSub').textContent = t.loginS;
+        $('diffRow').style.display = 'none';
+        $('startBtn').style.display = 'none';
+        $('ovHint').style.display = 'none';
+        note.style.display = 'none';
+        actions.style.display = 'flex';
+        actions.innerHTML =
+          '<a class="gate-link" id="gateLoginBtn" href="../#member-login">' + t.loginBtn + '</a>' +
+          '<a class="gate-link" href="../#foundation">' + t.lobbyBtn + '</a>';
+        const lb = $('gateLoginBtn');
+        if (lb) lb.onclick = () => {
+          try { sessionStorage.setItem('dpPendingView_v1', '3d'); } catch (e) {}
+        };
+        return;
+      }
+      if (gateAccess === 'teaser') {
+        dBtns.forEach(b => {
+          const locked = Number(b.dataset.diff) > 1;
+          b.classList.toggle('is-locked', locked);
+          b.setAttribute('aria-disabled', String(locked));
+          if (locked && !b.textContent.includes('🔒')) b.textContent += ' 🔒';
+        });
+        diff = 1;
+        dBtns.forEach(x => x.classList.toggle('is-on', Number(x.dataset.diff) === 1));
+        if (teaserUsedToday()) {
+          $('ovTitle').textContent = t.teaserDoneT;
+          $('ovSub').textContent = t.teaserDoneS;
+          $('diffRow').style.display = 'none';
+          $('startBtn').style.display = 'none';
+          $('ovHint').style.display = 'none';
+          note.style.display = 'none';
+          actions.style.display = 'flex';
+          actions.innerHTML =
+            '<a class="gate-link wa" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=' +
+            encodeURIComponent('Namaste, I want the DP MATH WORLD Strong Base Maths Bundle at Rs 299 for one year. Please share payment details.') +
+            '">' + t.premiumBtn + '</a>' +
+            '<a class="gate-link" href="../#foundation">' + t.lobbyBtn + '</a>';
+        } else {
+          note.textContent = t.teaserNote;
+          note.style.display = 'block';
+          actions.style.display = 'none';
+        }
+      }
+    }
+
     let soundOn = true, audioCtx = null, waterGain = null, chendaTimer = null;
 
     function unlockAudio() {
@@ -786,6 +894,7 @@
       $('ovSub').textContent = `${win ? t.winS : t.loseS}  (${boat1.score} – ${boat2.score})`;
       $('startBtn').textContent = t.again;
       $('startOverlay').style.display = 'flex';
+      if (gateAccess === 'teaser') applyGateUi();
       playBeep(win ? 1046 : 440, 0.45);
     }
 
@@ -819,6 +928,8 @@
     }
 
     function startRace() {
+      if (!gateAllowsRace()) { applyGateUi(); $('startOverlay').style.display = 'flex'; return; }
+      if (gateAccess === 'teaser') markTeaserUsed();
       unlockAudio();
       boat1.score = 0; boat2.score = 0;
       boat1.z = 0; boat2.z = 0; boat1.turbo = 0; boat2.turbo = 0;
@@ -866,7 +977,8 @@
       $('startBtn').textContent = t.start;
       updateHud();
     }
-    $('langBtn').onclick = () => { lang = lang === 'en' ? 'ml' : 'en'; applyLang(); };
+    $('langBtn').onclick = () => { lang = lang === 'en' ? 'ml' : 'en'; applyLang(); applyGateUi(); };
+    applyGateUi();
     $('camBtn').onclick = () => { camMode = (camMode + 1) % 3; $('camBtn').textContent = camNames[camMode]; };
     $('muteBtn').onclick = () => {
       soundOn = !soundOn;
@@ -876,6 +988,8 @@
     };
     [...$('diffRow').children].forEach(b => {
       b.onclick = () => {
+        if (gateAccess === 'teaser' && Number(b.dataset.diff) > 1) return;
+        if (gateAccess === 'login') return;
         diff = Number(b.dataset.diff);
         [...$('diffRow').children].forEach(x => x.classList.toggle('is-on', x === b));
       };
