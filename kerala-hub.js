@@ -5,10 +5,33 @@
   'use strict';
 
   var state = {
-    psc: { subjectId: null, showNotes: false, idx: 0, picked: null, correct: 0, wrong: 0, negMode: true, done: false, customQs: null, timeLeft: 45, timer: null, timeOut: false },
+    psc: { subjectId: null, subtopicId: null, showNotes: false, idx: 0, picked: null, correct: 0, wrong: 0, negMode: true, done: false, customQs: null, timeLeft: 45, timer: null, timeOut: false },
     scert: { grade: 'class9', medium: 'en', chapterId: null, showNotes: false, idx: 0, picked: null, correct: 0, done: false, customQs: null }
   };
   var PSC_TIME_PER_Q = 45;
+
+  /* Per-user progress tracker (green tick for completed PSC subtopics / subjects) */
+  function pscProgressKey() {
+    var uid = '';
+    try {
+      if (typeof activeStudent !== 'undefined' && activeStudent && (activeStudent.uid || activeStudent.email)) {
+        uid = String(activeStudent.uid || activeStudent.email).toLowerCase().replace(/[^a-z0-9]/g, '');
+      }
+    } catch (e) {}
+    return 'dpKpscDone_v1_' + (uid || 'guest');
+  }
+  function loadPscDone() {
+    try { return JSON.parse(localStorage.getItem(pscProgressKey()) || '{}') || {}; }
+    catch (e) { return {}; }
+  }
+  function savePscDone(subjectId, subtopicId, pct) {
+    try {
+      var map = loadPscDone();
+      var k = subjectId + '::' + (subtopicId || '__all__');
+      map[k] = { pct: pct, ts: Date.now() };
+      localStorage.setItem(pscProgressKey(), JSON.stringify(map));
+    } catch (e) {}
+  }
 
   function stopPscTimer() {
     if (state.psc.timer) { clearInterval(state.psc.timer); state.psc.timer = null; }
@@ -57,11 +80,12 @@
 
     if (!state.psc.subjectId) {
       stopPscTimer();
+      var doneMap = loadPscDone();
       root.innerHTML =
         '<div class="kh-head">' +
           '<span class="lp-status lp-status-live">LIVE · ⏱ 45s/ചോദ്യം · മലയാളം മാത്രം</span>' +
           '<h3 class="lp-h">🏛️ കേരള പിഎസ്‌സി — LD Clerk (LDC)</h3>' +
-          '<p class="lp-note">' + esc(d.subtitle) + '</p>' +
+          '<p class="lp-note">' + esc(d.subtitle) + ' സബ്‌ടോപ്പിക്കുകൾ തിരിച്ച് തുടർച്ചയായി പ്രാക്ടീസ് ചെയ്യാം!</p>' +
           '<label class="kh-neg-toggle">' +
             '<input type="checkbox" ' + (state.psc.negMode ? 'checked' : '') + ' onchange="window.khPscToggleNeg(this.checked)" />' +
             '<span><strong>OMR നെഗറ്റീവ് മാർക്കിംഗ് (−0.33)</strong> ഓൺ ചെയ്യൂ</span>' +
@@ -72,13 +96,19 @@
         '</div>' +
         '<div class="kh-grid">' +
           d.subjects.map(function (s) {
-            return '<div class="kh-card">' +
-              '<span class="kh-card-top"><span class="kh-ico">' + s.icon + '</span><span class="kh-badge">' + esc(s.marks) + '</span></span>' +
+            var subs = typeof window.getPscSubtopics === 'function' ? window.getPscSubtopics(s) : [];
+            var doneCount = subs.filter(function (st) { return !!doneMap[s.id + '::' + st.id]; }).length;
+            var allDone = subs.length > 0 && doneCount === subs.length;
+            var progBadge = doneCount > 0
+              ? '<span class="' + (allDone ? 'kh-done-pill' : 'kh-prog-pill') + '">' + (allDone ? '✅ ' : '') + doneCount + ' / ' + subs.length + '</span>'
+              : '<span class="kh-badge">' + esc(s.marks) + '</span>';
+            return '<div class="kh-card' + (allDone ? ' is-done' : '') + '">' +
+              '<span class="kh-card-top"><span class="kh-ico">' + s.icon + '</span>' + progBadge + '</span>' +
               '<strong>' + esc(s.name) + '</strong>' +
               '<span class="kh-desc">' + esc(s.desc) + '</span>' +
               '<div class="kh-card-btns">' +
                 '<button type="button" class="kh-btn-note" onclick="window.khPscNotes(\'' + s.id + '\')">📖 പഠിക്കൂ</button>' +
-                '<button type="button" class="kh-btn-quiz" onclick="window.khPscStart(\'' + s.id + '\')">▶ ക്വിസ്</button>' +
+                '<button type="button" class="kh-btn-quiz" onclick="window.khPscOpenSubject(\'' + s.id + '\')">📂 സബ്‌ടോപ്പിക്കുകൾ</button>' +
               '</div>' +
             '</div>';
           }).join('') +
@@ -90,6 +120,61 @@
       ? { id: '__gen__', name: 'അനന്തമായ ഗണിത പ്രാക്ടീസ്', icon: '♾️', qs: state.psc.customQs || [] }
       : getPscSubject(state.psc.subjectId);
     if (!sub || !sub.qs.length) { state.psc.subjectId = null; renderPsc(); return; }
+
+    /* Subtopic Picker Screen inside each subject */
+    if (!state.psc.showNotes && state.psc.subjectId !== '__gen__' && !state.psc.subtopicId) {
+      stopPscTimer();
+      var doneMapSub = loadPscDone();
+      var subtopics = typeof window.getPscSubtopics === 'function' ? window.getPscSubtopics(sub) : [];
+      var fullDone = doneMapSub[sub.id + '::__all__'];
+      root.innerHTML =
+        '<div class="kh-sub-bar">' +
+          '<button type="button" class="kh-mini-back" onclick="window.khPscBack()">← എല്ലാ വിഷയങ്ങളും</button>' +
+          '<button type="button" class="kh-btn-note" style="flex:0 0 auto;padding:.45rem .95rem" onclick="window.khPscNotes(\'' + sub.id + '\')">📖 പഠനക്കുറിപ്പ്</button>' +
+        '</div>' +
+        '<div class="kh-head">' +
+          '<span class="lp-status lp-status-live">' + esc(sub.marks || '') + ' · സബ്‌ടോപ്പിക്ക് തിരഞ്ഞെടുക്കൂ</span>' +
+          '<h3 class="lp-h">' + sub.icon + ' ' + esc(sub.name) + '</h3>' +
+          '<p class="lp-note">ഓരോ സബ്‌ടോപ്പിക്കും പ്രത്യേകം പ്രാക്ടീസ് ചെയ്യാം. പൂർത്തിയാക്കിയ ഭാഗങ്ങളിൽ <strong>✅ ഗ്രീൻ ടിക്ക്</strong> തെളിയും!</p>' +
+        '</div>' +
+        '<div class="kh-grid">' +
+          subtopics.map(function (st) {
+            var dInfo = doneMapSub[sub.id + '::' + st.id];
+            return '<div class="kh-card' + (dInfo ? ' is-done' : '') + '">' +
+              '<span class="kh-card-top"><span class="kh-ico">' + st.icon + '</span>' +
+                (dInfo ? '<span class="kh-done-pill">✅ പൂർത്തിയായി · ' + dInfo.pct + '%</span>' : '<span class="kh-badge">Ready</span>') +
+              '</span>' +
+              '<strong>' + esc(st.name) + '</strong>' +
+              '<div class="kh-card-btns">' +
+                '<button type="button" class="kh-btn-quiz" onclick="window.khPscStart(\'' + sub.id + '\',\'' + st.id + '\')">' + (dInfo ? '🔄 വീണ്ടും പ്രാക്ടീസ്' : '▶ പ്രാക്ടീസ് തുടങ്ങൂ') + '</button>' +
+              '</div>' +
+            '</div>';
+          }).join('') +
+          '<div class="kh-card' + (fullDone ? ' is-done' : '') + '">' +
+            '<span class="kh-card-top"><span class="kh-ico">🎯</span>' +
+              (fullDone ? '<span class="kh-done-pill">✅ പൂർത്തിയായി · ' + fullDone.pct + '%</span>' : '<span class="kh-badge">FULL</span>') +
+            '</span>' +
+            '<strong>' + esc(sub.name) + ' — എല്ലാം ഒന്നിച്ച് (Mixed)</strong>' +
+            '<div class="kh-card-btns">' +
+              '<button type="button" class="kh-btn-quiz" onclick="window.khPscStart(\'' + sub.id + '\',\'__all__\')">▶ ഫുൾ മിക്സ് ക്വിസ്</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      return;
+    }
+
+    var activeQs = sub.qs;
+    var activeLabel = sub.name;
+    if (state.psc.subjectId !== '__gen__' && state.psc.subtopicId && state.psc.subtopicId !== '__all__' && typeof window.getPscSubtopics === 'function') {
+      var stList = window.getPscSubtopics(sub);
+      for (var si = 0; si < stList.length; si++) {
+        if (stList[si].id === state.psc.subtopicId) {
+          activeQs = stList[si].qs;
+          activeLabel = sub.name + ' · ' + stList[si].name;
+          break;
+        }
+      }
+    }
 
     if (state.psc.showNotes) {
       stopPscTimer();
@@ -138,32 +223,35 @@
       stopPscTimer();
       var raw = state.psc.correct - (state.psc.negMode ? state.psc.wrong * (1 / 3) : 0);
       var finalScore = Math.max(0, raw).toFixed(2);
-      var pct = Math.round((state.psc.correct / sub.qs.length) * 100);
+      var pct = Math.round((state.psc.correct / activeQs.length) * 100);
+      if (state.psc.subjectId !== '__gen__') savePscDone(sub.id, state.psc.subtopicId || '__all__', pct);
       root.innerHTML =
         '<div class="kh-done">' +
           '<div class="kh-trophy">' + (pct >= 75 ? '🏆' : pct >= 50 ? '🎯' : '💪') + '</div>' +
-          '<h3>' + esc(sub.name) + ' — ഫലം</h3>' +
+          '<h3>' + esc(activeLabel) + ' — ഫലം</h3>' +
           '<div class="kh-score-grid">' +
             '<div><b>' + state.psc.correct + '</b><span>ശരി (+1)</span></div>' +
             '<div><b>' + state.psc.wrong + '</b><span>തെറ്റ്' + (state.psc.negMode ? ' (−0.33)' : '') + '</span></div>' +
-            '<div class="is-main"><b>' + (state.psc.negMode ? finalScore : state.psc.correct) + ' / ' + sub.qs.length + '</b><span>' + (state.psc.negMode ? 'OMR സ്കോർ' : 'ആകെ മാർക്ക്') + '</span></div>' +
+            '<div class="is-main"><b>' + (state.psc.negMode ? finalScore : state.psc.correct) + ' / ' + activeQs.length + '</b><span>' + (state.psc.negMode ? 'OMR സ്കോർ' : 'ആകെ മാർക്ക്') + '</span></div>' +
           '</div>' +
           '<div class="kh-done-btns">' +
-            '<button type="button" class="lp-btn lp-btn-primary" onclick="window.khPscStart(\'' + sub.id + '\')">🔄 വീണ്ടും ശ്രമിക്കൂ</button>' +
+            '<button type="button" class="lp-btn lp-btn-primary" onclick="window.khPscStart(\'' + sub.id + '\',\'' + (state.psc.subtopicId || '__all__') + '\')">🔄 വീണ്ടും ശ്രമിക്കൂ</button>' +
+            (state.psc.subjectId !== '__gen__' ? '<button type="button" class="lp-btn lp-btn-navy" onclick="window.khPscOpenSubject(\'' + sub.id + '\')">📂 മറ്റ് സബ്‌ടോപ്പിക്കുകൾ</button>' : '') +
             '<button type="button" class="lp-btn lp-btn-navy" onclick="window.khPscBack()">📚 മറ്റ് വിഷയങ്ങൾ</button>' +
           '</div>' +
         '</div>';
       return;
     }
 
-    var q = sub.qs[state.psc.idx];
-    var pctBar = Math.round(((state.psc.idx + (state.psc.picked !== null ? 1 : 0)) / sub.qs.length) * 100);
+    var q = activeQs[state.psc.idx];
+    if (!q) { state.psc.idx = 0; q = activeQs[0]; }
+    var pctBar = Math.round(((state.psc.idx + (state.psc.picked !== null ? 1 : 0)) / activeQs.length) * 100);
     var opts = ['A', 'B', 'C', 'D'];
     root.innerHTML =
       '<div class="kh-quiz">' +
         '<div class="kh-qtop">' +
-          '<button type="button" class="kh-mini-back" onclick="window.khPscBack()">← വിഷയങ്ങൾ</button>' +
-          '<span class="kh-qtitle">' + sub.icon + ' ' + esc(sub.name) + ' · ' + (state.psc.idx + 1) + ' / ' + sub.qs.length + '</span>' +
+          '<button type="button" class="kh-mini-back" onclick="' + (state.psc.subjectId === '__gen__' ? 'window.khPscBack()' : 'window.khPscOpenSubject(\'' + sub.id + '\')') + '">← ' + (state.psc.subjectId === '__gen__' ? 'വിഷയങ്ങൾ' : 'സബ്‌ടോപ്പിക്കുകൾ') + '</button>' +
+          '<span class="kh-qtitle">' + sub.icon + ' ' + esc(activeLabel) + ' · ' + (state.psc.idx + 1) + ' / ' + activeQs.length + '</span>' +
           '<span class="kh-timer' + (state.psc.timeLeft <= 8 ? ' is-danger' : state.psc.timeLeft <= 15 ? ' is-warn' : '') + '" id="khPscTimer">⏱ ' + Math.max(0, state.psc.timeLeft) + 's</span>' +
           '<span class="kh-qscore">✅ ' + state.psc.correct + ' · ❌ ' + state.psc.wrong + '</span>' +
         '</div>' +
@@ -185,7 +273,7 @@
               '<strong>' + (state.psc.timeOut ? '⏰ സമയം കഴിഞ്ഞു! ശരിയായ ഉത്തരം: ' + opts[q.a] : state.psc.picked === q.a ? '✅ ശരിയായ ഉത്തരം!' : '❌ തെറ്റിപ്പോയി! ശരിയായ ഉത്തരം: ' + opts[q.a]) + '</strong>' +
               '<p>' + esc(q.e) + '</p>' +
               '<button type="button" class="lp-btn lp-btn-primary" onclick="window.khPscNext()">' +
-                (state.psc.idx + 1 >= sub.qs.length ? '📊 ഫലം കാണൂ' : 'അടുത്ത ചോദ്യം →') +
+                (state.psc.idx + 1 >= activeQs.length ? '📊 ഫലം കാണൂ' : 'അടുത്ത ചോദ്യം →') +
               '</button>' +
             '</div>'
           : '') +
@@ -198,44 +286,59 @@
   }
 
   window.khPscToggleNeg = function (val) { state.psc.negMode = !!val; };
+  window.khPscOpenSubject = function (id) {
+    stopPscTimer();
+    state.psc.subjectId = id; state.psc.subtopicId = null; state.psc.showNotes = false; state.psc.done = false; state.psc.picked = null;
+    renderPsc();
+  };
   window.khPscNotes = function (id) {
     stopPscTimer();
     state.psc.subjectId = id; state.psc.showNotes = true; state.psc.done = false; state.psc.picked = null;
     renderPsc();
   };
-  window.khPscStart = function (id) {
+  window.khPscStart = function (id, subtopicId) {
     if (id === '__gen__') { window.khPscStartGen(); return; }
     stopPscTimer();
-    state.psc.subjectId = id; state.psc.showNotes = false; state.psc.customQs = null; state.psc.idx = 0; state.psc.picked = null; state.psc.correct = 0; state.psc.wrong = 0; state.psc.done = false; state.psc.timeLeft = PSC_TIME_PER_Q; state.psc.timeOut = false;
+    state.psc.subjectId = id; state.psc.subtopicId = subtopicId || '__all__'; state.psc.showNotes = false; state.psc.customQs = null; state.psc.idx = 0; state.psc.picked = null; state.psc.correct = 0; state.psc.wrong = 0; state.psc.done = false; state.psc.timeLeft = PSC_TIME_PER_Q; state.psc.timeOut = false;
     renderPsc();
   };
   window.khPscStartGen = function () {
     if (!window.KERALA_GEN) return;
     stopPscTimer();
-    state.psc.subjectId = '__gen__'; state.psc.customQs = window.KERALA_GEN.pscMathBatch(10);
+    state.psc.subjectId = '__gen__'; state.psc.subtopicId = '__gen__'; state.psc.customQs = window.KERALA_GEN.pscMathBatch(10);
     state.psc.idx = 0; state.psc.picked = null; state.psc.correct = 0; state.psc.wrong = 0; state.psc.done = false; state.psc.timeLeft = PSC_TIME_PER_Q; state.psc.timeOut = false;
     renderPsc();
   };
+  function currentPscQs() {
+    if (state.psc.subjectId === '__gen__') return state.psc.customQs || [];
+    var sub = getPscSubject(state.psc.subjectId);
+    if (!sub) return [];
+    if (state.psc.subtopicId && state.psc.subtopicId !== '__all__' && typeof window.getPscSubtopics === 'function') {
+      var stList = window.getPscSubtopics(sub);
+      for (var i = 0; i < stList.length; i++) if (stList[i].id === state.psc.subtopicId) return stList[i].qs;
+    }
+    return sub.qs;
+  }
   window.khPscPick = function (i) {
     if (state.psc.picked !== null) return;
-    var sub = state.psc.subjectId === '__gen__' ? { qs: state.psc.customQs || [] } : getPscSubject(state.psc.subjectId);
-    if (!sub || !sub.qs[state.psc.idx]) return;
+    var list = currentPscQs();
+    if (!list || !list[state.psc.idx]) return;
     stopPscTimer();
     state.psc.picked = i;
     state.psc.timeOut = false;
-    if (i === sub.qs[state.psc.idx].a) state.psc.correct++;
+    if (i === list[state.psc.idx].a) state.psc.correct++;
     else state.psc.wrong++;
     renderPsc();
   };
   window.khPscNext = function () {
     stopPscTimer();
-    var sub = state.psc.subjectId === '__gen__' ? { qs: state.psc.customQs || [] } : getPscSubject(state.psc.subjectId);
-    if (!sub) return;
-    if (state.psc.idx + 1 >= sub.qs.length) state.psc.done = true;
+    var list = currentPscQs();
+    if (!list || !list.length) return;
+    if (state.psc.idx + 1 >= list.length) state.psc.done = true;
     else { state.psc.idx++; state.psc.picked = null; state.psc.timeLeft = PSC_TIME_PER_Q; state.psc.timeOut = false; }
     renderPsc();
   };
-  window.khPscBack = function () { stopPscTimer(); state.psc.subjectId = null; state.psc.showNotes = false; renderPsc(); };
+  window.khPscBack = function () { stopPscTimer(); state.psc.subjectId = null; state.psc.subtopicId = null; state.psc.showNotes = false; renderPsc(); };
 
   /* ---------------- KERALA SCERT (Class 9 & SSLC) ---------------- */
   function getScertChapter(grade, id) {
