@@ -8,7 +8,7 @@
 'use strict';
 
 /* Bump this on each release: 'v2', 'v3', ... */
-const VERSION = '20261226-seo1';
+const VERSION = '20261226-pnotes1';
 const STATIC_CACHE = 'dp-math-world-static-' + VERSION;
 const RUNTIME_CACHE = 'dp-math-world-runtime-' + VERSION;
 const CURRENT_CACHES = [STATIC_CACHE, RUNTIME_CACHE];
@@ -45,6 +45,7 @@ const PRECACHE_URLS = [
   './kerala-psc-extra3.js',
   './kerala-gen.js',
   './kerala-notes.js',
+  './portal-notes.js',
   './kerala-scert-questions.js',
   './kerala-scert-ml.js',
   './kerala-hub.js'
