@@ -32,6 +32,7 @@
       spaceGoal: 'Blast your rocket to the Moon first! First to 10 wins!',
       tugGoal: 'Pull the golden knot to your side! Pull 6 to win!',
       boat: 'Vallam Kali', kite: 'Patangbaazi', gilli: 'Gilli Danda', kancha: 'Kancha', spacerace: 'Space Race', tug: 'Vadamvali',
+      vsComputer: 'Play with Computer', vsPlayer: 'Play with Another Player', computer: 'Computer', thinking: '🤖 thinking…',
       cdGo: 'GO! 🏁'
     },
     ml: {
@@ -47,6 +48,7 @@
       spaceGoal: 'റോക്കറ്റ് ആദ്യം ചന്ദ്രനിൽ എത്തിക്കൂ! ആദ്യം 10!',
       tugGoal: 'കയർ നിങ്ങളുടെ ഭാഗത്തേക്ക് വലിക്കൂ! 6 വലിച്ചാൽ വിജയം!',
       boat: 'വള്ളംകളി', kite: 'പട്ടംപറത്തൽ', gilli: 'ഗില്ലി ദണ്ഡ', kancha: 'ഗോലികളി (കഞ്ചാ)', spacerace: 'സ്പേസ് റേസ്', tug: 'വടംവലി',
+      vsComputer: 'Computer-നോട് കളിക്കൂ', vsPlayer: 'മറ്റൊരു കളിക്കാരനോട്', computer: 'Computer', thinking: '🤖 ആലോചിക്കുന്നു…',
       cdGo: 'GO! 🏁'
     },
     hi: {
@@ -100,6 +102,13 @@
   function T() { return BATTLE_TEXT[getLang()] || BATTLE_TEXT.en; }
 
   var mode = 'single';
+  var opponent = 'player'; // 'player' = same-device 2P (classroom PIN default, unchanged); 'computer' = bot
+  var botTimers = [];
+  var BOT_LEVELS = {
+    1: { minMs: 4500, maxMs: 7000, accuracy: 0.55 },
+    2: { minMs: 3200, maxMs: 4800, accuracy: 0.75 },
+    3: { minMs: 2000, maxMs: 3200, accuracy: 0.90 }
+  };
   var pickedGame = 'boat';
   var difficulty = 1; // 1 = Easy, 2 = Moderate, 3 = Hard
   var battle = null;
@@ -186,6 +195,43 @@
     }).join('') + '</div>';
   }
 
+  function opponentSwitchHtml() {
+    var t = T();
+    return '<div class="sbg-mode-switch sbg-opp-switch" role="tablist" aria-label="Opponent">' +
+      '<button type="button" role="tab" aria-selected="' + (opponent === 'computer') + '" class="' + (opponent === 'computer' ? 'is-active' : '') + '" onclick="sbgBattle.setOpponent(\'computer\')">🤖 ' + (t.vsComputer || 'Play with Computer') + '</button>' +
+      '<button type="button" role="tab" aria-selected="' + (opponent === 'player') + '" class="' + (opponent === 'player' ? 'is-active is-battle' : '') + '" onclick="sbgBattle.setOpponent(\'player\')">👥 ' + (t.vsPlayer || 'Play with Another Player') + '</button>' +
+      '</div>';
+  }
+  function setOpponent(next) {
+    opponent = (next === 'computer') ? 'computer' : 'player';
+    if (typeof global.sbgRender === 'function') global.sbgRender();
+  }
+  function clearBotTimers() {
+    botTimers.forEach(function (id) { clearTimeout(id); });
+    botTimers = [];
+  }
+  function botDelayMs(level, rand) {
+    var L = BOT_LEVELS[level] || BOT_LEVELS[1];
+    return Math.round(L.minMs + (rand === undefined ? Math.random() : rand) * (L.maxMs - L.minMs));
+  }
+  function scheduleBot() {
+    clearBotTimers();
+    if (!battle || battle.opponent !== 'computer' || battle.winner || battle.countdown !== null) return;
+    var id = setTimeout(botAnswer, botDelayMs(battle.difficulty));
+    botTimers.push(id);
+  }
+  function botAnswer() {
+    var st = battle;
+    if (!st || st.opponent !== 'computer' || st.winner || st.countdown !== null) return;
+    var L = BOT_LEVELS[st.difficulty] || BOT_LEVELS[1];
+    var correct = Math.random() < L.accuracy;
+    var ans = st.p2.q.answer;
+    st.p2.input = String(correct ? ans : ans + (Math.random() < 0.5 ? 1 : -1));
+    var inEl = document.getElementById('btIn2');
+    if (inEl) inEl.innerHTML = st.p2.input;
+    var id = setTimeout(function () { key(2, 'GO', null, true); }, 380);
+    botTimers.push(id);
+  }
   function setMode(next) {
     mode = (next === 'battle') ? 'battle' : 'single';
     if (typeof global.sbgRender === 'function') global.sbgRender();
@@ -426,7 +472,7 @@
     var tugPct = 50 + (st.tugPos / st.target) * 16; // 6 pulls, small natural steps, kids stay on their side
     return '<div class="bt-arena bt-tug" id="btArena">' +
       '<div class="bt-tug-goal is-p1">🔵 ' + t.p1 + '</div>' +
-      '<div class="bt-tug-goal is-p2">🟠 ' + t.p2 + '</div>' +
+      '<div class="bt-tug-goal is-p2">' + (st.opponent === 'computer' ? '🤖 ' + (t.computer || 'Computer') : '🟠 ' + t.p2) + '</div>' +
       '<div class="bt-tug-center-line"></div>' +
       '<div class="bt-rope-wrap">' +
       '<div class="bt-rope is-3d" id="btRope" style="left:' + tugPct + '%">' +
@@ -443,14 +489,16 @@
     var p = pNum === 1 ? st.p1 : st.p2;
     var allowNeg = st.section === 'integers';
     var keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', 'GO'];
+    var isBot = pNum === 2 && st.opponent === 'computer';
     var kHtml = keys.map(function (k) {
       var cls = 'bt-key' + (k === 'C' ? ' is-clear' : k === 'GO' ? ' is-go' : '');
-      return '<button type="button" class="' + cls + '" onpointerdown="sbgBattle.key(' + pNum + ',\'' + k + '\',event)">' + (k === 'C' ? t.clear : k === 'GO' ? t.go : k) + '</button>';
+      return '<button type="button" class="' + cls + '"' + (isBot ? ' disabled aria-disabled="true"' : '') + ' onpointerdown="sbgBattle.key(' + pNum + ',\'' + k + '\',event)">' + (k === 'C' ? t.clear : k === 'GO' ? t.go : k) + '</button>';
     }).join('');
     var negBtn = allowNeg ? '<button type="button" class="bt-neg-btn" onpointerdown="sbgBattle.key(' + pNum + ',\'-\',event)">± Negative (−)</button>' : '';
     var scoreText = st.game === 'tug' ? (t.score + ': ' + p.score) : (t.score + ': ' + p.score + ' / ' + st.target);
-    return '<div class="bt-pad bt-p' + pNum + '" id="btPad' + pNum + '">' +
-      '<div class="bt-p-badge">' + (pNum === 1 ? '🔵 ' + t.p1 : '🟠 ' + t.p2) + '</div>' +
+    return '<div class="bt-pad bt-p' + pNum + (isBot ? ' is-bot' : '') + '" id="btPad' + pNum + '">' +
+      '<div class="bt-p-badge">' + (pNum === 1 ? '🔵 ' + t.p1 : isBot ? '🤖 ' + (t.computer || 'Computer') : '🟠 ' + t.p2) + '</div>' +
+      (isBot ? '<div class="bt-bot-thinking">' + (t.thinking || '🤖 thinking…') + '</div>' : '') +
       '<div class="bt-q" id="btQ' + pNum + '">' + p.q.text + '</div>' +
       '<div class="bt-input" id="btIn' + pNum + '" aria-live="polite">' + (p.input || '&nbsp;') + '</div>' +
       '<div class="bt-keys">' + kHtml + '</div>' + negBtn +
@@ -480,13 +528,13 @@
 
     var winHtml = '';
     if (st.winner) {
-      var wName = st.winner === 1 ? ('🔵 ' + t.p1) : ('🟠 ' + t.p2);
+      var wName = st.winner === 1 ? ('🔵 ' + t.p1) : st.opponent === 'computer' ? ('🤖 ' + (t.computer || 'Computer')) : ('🟠 ' + t.p2);
       winHtml = '<div class="bt-win-overlay">' +
         (typeof global.sbgConfetti === 'function' ? global.sbgConfetti() : '') +
         '<div class="bt-win-card">' +
         '<div class="bt-win-trophy">🏆</div>' +
         '<h2>' + wName + ' ' + t.wins + '</h2>' +
-        '<p>' + t.p1 + ': <b>' + st.p1.score + '</b> &nbsp;•&nbsp; ' + t.p2 + ': <b>' + st.p2.score + '</b></p>' +
+        '<p>' + t.p1 + ': <b>' + st.p1.score + '</b> &nbsp;•&nbsp; ' + (st.opponent === 'computer' ? (t.computer || 'Computer') : t.p2) + ': <b>' + st.p2.score + '</b></p>' +
         '<div class="bt-win-btns">' +
         '<button type="button" class="sbg-play-cta" onclick="sbgBattle.rematch()">🔄 ' + t.rematch + '</button>' +
         '<button type="button" class="bt-lobby-btn" onclick="sbgBattle.quit()">← ' + t.lobby + '</button>' +
@@ -531,6 +579,7 @@
         clearInterval(cdTimer); cdTimer = null;
         battle.countdown = null;
         if (ov && ov.parentNode) ov.parentNode.removeChild(ov);
+        scheduleBot();
       }
     }, 900);
   }
@@ -540,7 +589,9 @@
     var gId = gameId || pickedGame || 'boat';
     var meta = BATTLE_GAMES.filter(function (g) { return g.id === gId; })[0] || BATTLE_GAMES[0];
     pickedGame = meta.id;
+    clearBotTimers();
     battle = {
+      opponent: opponent,
       game: meta.id,
       target: meta.target,
       difficulty: difficulty,
@@ -564,7 +615,11 @@
 
   function quit() {
     if (cdTimer) { clearInterval(cdTimer); cdTimer = null; }
-    if (global.sbgAudio) { global.sbgAudio.stopAmbient(); }
+    clearBotTimers();
+    if (global.sbgAudio) {
+      if (typeof global.sbgAudio.stopAll === 'function') global.sbgAudio.stopAll();
+      else global.sbgAudio.stopAmbient();
+    }
     battle = null;
     var player = document.getElementById('fmPlayer');
     var setup = document.getElementById('fmSetup');
@@ -583,10 +638,11 @@
     setTimeout(function () { el.classList.remove(cls); }, 360);
   }
 
-  function key(pNum, k, ev) {
+  function key(pNum, k, ev, fromBot) {
     if (ev) { ev.preventDefault(); ev.stopPropagation(); }
     var st = battle;
     if (!st || st.winner || st.countdown !== null) return;
+    if (pNum === 2 && st.opponent === 'computer' && !fromBot) return;
     var p = pNum === 1 ? st.p1 : st.p2;
     var t = T();
 
@@ -663,10 +719,18 @@
 
     var inEl = document.getElementById('btIn' + pNum);
     if (inEl) inEl.innerHTML = p.input || '&nbsp;';
+    if (fromBot && k === 'GO' && battle && !battle.winner) scheduleBot();
+    if (battle && battle.winner) clearBotTimers();
   }
 
   global.sbgBattle = {
     getMode: function () { return mode; },
+    getOpponent: function () { return opponent; },
+    setOpponent: setOpponent,
+    opponentSwitchHtml: opponentSwitchHtml,
+    BOT_LEVELS: BOT_LEVELS,
+    botDelayMs: botDelayMs,
+    stopAll: function () { clearBotTimers(); if (cdTimer) { clearInterval(cdTimer); cdTimer = null; } },
     getDifficulty: function () { return difficulty; },
     getPickedGame: function () { return pickedGame; },
     isActive: function () { return !!battle; },

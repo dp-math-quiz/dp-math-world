@@ -89,6 +89,11 @@
     .start-btn:hover { transform: translateY(-2px); }
     .start-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #9a3412; }
     .hint-keys { margin-top: 12px; font-size: 0.76rem; color: #93c5fd; font-weight: 700; }
+    .mode-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .name-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .name-in { border: 1.5px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.1); color: #fff;
+      border-radius: 999px; padding: 8px 14px; font-weight: 800; font-family: inherit; width: 150px; text-align: center; }
+    .name-in::placeholder { color: #93c5fd; }
 
     /* Bottom Floating Maths Panel */
     .quiz-dock {
@@ -173,6 +178,14 @@
       <div class="badge">THREE.JS REAL-TIME 3D PROTOTYPE</div>
       <h1 id="ovTitle">🚤 3D Vallam Kali</h1>
       <p id="ovSub">Real 3D Kerala backwaters with undulating waves, swaying riverbank grass, coconut palms, articulated rowing crews &amp; splashing water droplets!</p>
+      <div class="mode-row" id="modeRow">
+        <button type="button" class="diff-btn is-on" data-mode="computer">🤖 Play with Computer</button>
+        <button type="button" class="diff-btn" data-mode="player">👥 Play with Another Player</button>
+      </div>
+      <div class="name-row" id="nameRow">
+        <input class="name-in" id="team1Name" maxlength="18" placeholder="🔵 Team 1 name" autocomplete="off" />
+        <input class="name-in" id="team2Name" maxlength="18" placeholder="🤖 Computer" autocomplete="off" disabled />
+      </div>
       <div class="diff-row" id="diffRow">
         <button type="button" class="diff-btn is-on" data-diff="1">🟢 Easy</button>
         <button type="button" class="diff-btn" data-diff="2">🟡 Moderate</button>
@@ -199,6 +212,9 @@
         start: '▶ Start 3D Race', again: '🔄 Race Again',
         hint: '⌨️ Keyboard: ← → ↑ ↓ to pick · Enter / Space (or 1–4) to Row!',
         you: '🔵 YOU', rival: '🟠 RIVAL', row: 'Answer to row faster!',
+        vsComputer: '🤖 Play with Computer', vsPlayer: '👥 Play with Another Player',
+        team1Ph: '🔵 Team 1 name', team2Ph: '🟠 Team 2 name', computer: '🤖 Computer',
+        turn: 'turn — answer to row!',
         good: '⚡ TURBO ROWING!', miss: 'Splash! Try the next one!',
         winT: '🏆 Champion!', winS: 'Your Chundan Vallam crossed the finish first!',
         loseT: '👏 Great Race!', loseS: 'So close! Row again to beat the rival boat!',
@@ -216,6 +232,9 @@
         start: '▶ 3D മത്സരം തുടങ്ങൂ', again: '🔄 വീണ്ടും കളിക്കൂ',
         hint: '⌨️ കീബോർഡ്: ← → ↑ ↓ തിരഞ്ഞെടുക്കൂ · Enter / Space (അല്ലെങ്കിൽ 1–4) തുഴയൂ!',
         you: '🔵 നിങ്ങൾ', rival: '🟠 എതിരാളി', row: 'വേഗം തുഴയാൻ ഉത്തരം പറയൂ!',
+        vsComputer: '🤖 Computer-നോട് കളിക്കൂ', vsPlayer: '👥 മറ്റൊരു കളിക്കാരനോട്',
+        team1Ph: '🔵 Team 1 പേര്', team2Ph: '🟠 Team 2 പേര്', computer: '🤖 Computer',
+        turn: 'ഊഴം — ഉത്തരം പറഞ്ഞ് തുഴയൂ!',
         good: '⚡ സൂപ്പർ തുഴച്ചിൽ!', miss: 'അടുത്ത ചോദ്യത്തിൽ പിടിക്കാം!',
         winT: '🏆 വിജയി!', winS: 'നിങ്ങളുടെ ചുണ്ടൻവള്ളം ആദ്യം ഫിനിഷിലെത്തി!',
         loseT: '👏 നല്ല മത്സരം!', loseS: 'അടുത്ത തവണ തീർച്ചയായും ജയിക്കാം!',
@@ -272,6 +291,8 @@
         $('ovTitle').textContent = t.loginT;
         $('ovSub').textContent = t.loginS;
         $('diffRow').style.display = 'none';
+        $('modeRow').style.display = 'none';
+        $('nameRow').style.display = 'none';
         $('startBtn').style.display = 'none';
         $('ovHint').style.display = 'none';
         note.style.display = 'none';
@@ -820,6 +841,19 @@
 
     // ---------- Maths Quiz & Game Logic ----------
     let diff = 1, targetScore = 10, gameActive = false, rivalTimer = null;
+    let raceMode = 'computer', turn = 1;
+    const BOT = { 1: { ms: 4600, acc: 0.60 }, 2: { ms: 3400, acc: 0.80 }, 3: { ms: 2500, acc: 0.92 } };
+    function teamName(n) {
+      const v = ($(n === 1 ? 'team1Name' : 'team2Name').value || '').trim();
+      if (n === 2 && raceMode === 'computer') return UI[lang].computer;
+      return v || (n === 1 ? '🔵 Team 1' : '🟠 Team 2');
+    }
+    function stopAllAudio3d() {
+      stopChenda();
+      if (rivalTimer) { clearInterval(rivalTimer); rivalTimer = null; }
+      if (waterGain && audioCtx) { try { waterGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.05); } catch (e) {} }
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+    }
     let curQ = null, focusIdx = 0, locked = false, camMode = 0;
     const camNames = ['🎥 Chase', '🎥 Side', '🎥 Drone'];
 
@@ -842,7 +876,8 @@
     function renderQ() {
       curQ = genQ(); locked = false; focusIdx = 0;
       $('qText').textContent = curQ.text;
-      $('qStatus').textContent = UI[lang].row;
+      $('qStatus').textContent = raceMode === 'player'
+        ? `${teamName(turn)} ${UI[lang].turn}` : UI[lang].row;
       $('qStatus').style.color = '#86efac';
       $('optGrid').innerHTML = curQ.options.map((v, i) =>
         `<button type="button" class="opt-btn${i === focusIdx ? ' is-focus' : ''}" data-i="${i}"><small>${i + 1}</small>${v}</button>`
@@ -856,21 +891,22 @@
     }
     function updateHud() {
       const t = UI[lang];
-      $('p1Meta').textContent = `${t.you}: ${boat1.score} / ${targetScore}`;
-      $('p2Meta').textContent = `${t.rival}: ${boat2.score} / ${targetScore}`;
+      $('p1Meta').textContent = `${teamName(1)}: ${boat1.score} / ${targetScore}`;
+      $('p2Meta').textContent = `${teamName(2)}: ${boat2.score} / ${targetScore}`;
       const meters = Math.min(RACE_LEN, Math.round(Math.abs(boat1.z)));
       $('distMeta').textContent = `${meters}m / ${RACE_LEN}m`;
       $('dot1').style.left = Math.min(98, 2 + (boat1.score / targetScore) * 96) + '%';
       $('dot2').style.left = Math.min(98, 2 + (boat2.score / targetScore) * 96) + '%';
     }
 
-    function finish(win) {
+    function finish(win, winnerBoat) {
       gameActive = false; stopChenda();
       if (rivalTimer) { clearInterval(rivalTimer); rivalTimer = null; }
+      const winnerName = winnerBoat ? teamName(winnerBoat) : (win ? teamName(1) : teamName(2));
       $('quizDock').style.display = 'none';
       const t = UI[lang];
-      $('ovTitle').textContent = win ? t.winT : t.loseT;
-      $('ovSub').textContent = `${win ? t.winS : t.loseS}  (${boat1.score} – ${boat2.score})`;
+      $('ovTitle').textContent = raceMode === 'player' ? `🏆 ${winnerName}` : (win ? t.winT : t.loseT);
+      $('ovSub').textContent = `${raceMode === 'player' ? winnerName + ' 🏆' : (win ? t.winS : t.loseS)}  (${boat1.score} – ${boat2.score})`;
       $('startBtn').textContent = t.again;
       $('startOverlay').style.display = 'flex';
       if (gateAccess === 'teaser') applyGateUi();
@@ -882,18 +918,21 @@
       locked = true;
       const btns = [...$('optGrid').children];
       const val = curQ.options[idx];
+      const activeBoat = (raceMode === 'player' && turn === 2) ? boat2 : boat1;
+      const activeNum = activeBoat === boat2 ? 2 : 1;
       if (val === curQ.answer) {
         btns[idx].classList.add('is-right');
-        boat1.score++;
-        boat1.turbo = Math.min(3.5, boat1.turbo + 2.2);
+        activeBoat.score++;
+        activeBoat.turbo = Math.min(3.5, activeBoat.turbo + 2.2);
         $('qStatus').textContent = UI[lang].good;
         $('qStatus').style.color = '#fde047';
         playSplash(true);
-        spawnSplash(boat1.laneX - 2.3, 0.1, boat1.z, 14, 1.35);
-        spawnSplash(boat1.laneX + 2.3, 0.1, boat1.z, 14, 1.35);
-        if (boat1.score >= 7) startChenda();
+        spawnSplash(activeBoat.laneX - 2.3, 0.1, activeBoat.z, 14, 1.35);
+        spawnSplash(activeBoat.laneX + 2.3, 0.1, activeBoat.z, 14, 1.35);
+        if (activeBoat.score >= 7) startChenda();
         updateHud();
-        if (boat1.score >= targetScore) { setTimeout(() => finish(true), 600); return; }
+        if (activeBoat.score >= targetScore) { setTimeout(() => finish(activeNum === 1, activeNum), 600); return; }
+        if (raceMode === 'player') turn = turn === 1 ? 2 : 1;
         setTimeout(renderQ, 420);
       } else {
         btns[idx].classList.add('is-wrong');
@@ -902,6 +941,7 @@
         $('qStatus').textContent = UI[lang].miss;
         $('qStatus').style.color = '#fca5a5';
         playBeep(210, 0.25);
+        if (raceMode === 'player') turn = turn === 1 ? 2 : 1;
         setTimeout(renderQ, 750);
       }
     }
@@ -909,6 +949,7 @@
     function startRace() {
       if (!gateAllowsRace()) { applyGateUi(); $('startOverlay').style.display = 'flex'; return; }
       unlockAudio();
+      turn = 1;
       boat1.score = 0; boat2.score = 0;
       boat1.z = 0; boat2.z = 0; boat1.turbo = 0; boat2.turbo = 0;
       boat1.group.position.z = 0; boat2.group.position.z = 0;
@@ -925,17 +966,21 @@
         else if (n === 0) {
           cd.textContent = UI[lang].go; playBeep(1046, 0.3);
           gameActive = true;
-          const rivalMs = diff === 1 ? 4600 : diff === 2 ? 3400 : 2500;
           if (rivalTimer) clearInterval(rivalTimer);
-          rivalTimer = setInterval(() => {
-            if (!gameActive) return;
-            boat2.score++;
-            boat2.turbo = Math.min(3.0, boat2.turbo + 1.9);
-            spawnSplash(boat2.laneX - 2.2, 0.1, boat2.z, 8, 1.0);
-            spawnSplash(boat2.laneX + 2.2, 0.1, boat2.z, 8, 1.0);
-            updateHud();
-            if (boat2.score >= targetScore) finish(false);
-          }, rivalMs);
+          if (raceMode === 'computer') {
+            const bot = BOT[diff] || BOT[1];
+            rivalTimer = setInterval(() => {
+              if (!gameActive) return;
+              if (Math.random() < bot.acc) {
+                boat2.score++;
+                boat2.turbo = Math.min(3.0, boat2.turbo + 1.9);
+                spawnSplash(boat2.laneX - 2.2, 0.1, boat2.z, 8, 1.0);
+                spawnSplash(boat2.laneX + 2.2, 0.1, boat2.z, 8, 1.0);
+                updateHud();
+                if (boat2.score >= targetScore) finish(false, 2);
+              }
+            }, bot.ms);
+          }
         } else {
           clearInterval(cdt); cd.style.display = 'none';
         }
@@ -953,6 +998,10 @@
       const dBtns = $('diffRow').children;
       dBtns[0].textContent = t.easy; dBtns[1].textContent = t.mod; dBtns[2].textContent = t.hard;
       $('startBtn').textContent = t.start;
+      const mBtns = $('modeRow').children;
+      mBtns[0].textContent = t.vsComputer; mBtns[1].textContent = t.vsPlayer;
+      $('team1Name').placeholder = t.team1Ph;
+      $('team2Name').placeholder = raceMode === 'computer' ? t.computer : t.team2Ph;
       updateHud();
     }
     $('langBtn').onclick = () => { lang = lang === 'en' ? 'ml' : 'en'; applyLang(); applyGateUi(); };
@@ -973,6 +1022,19 @@
       };
     });
     $('startBtn').onclick = startRace;
+    [...$('modeRow').children].forEach(b => {
+      b.onclick = () => {
+        raceMode = b.dataset.mode === 'player' ? 'player' : 'computer';
+        [...$('modeRow').children].forEach(x => x.classList.toggle('is-on', x === b));
+        const t2 = $('team2Name');
+        t2.disabled = raceMode === 'computer';
+        t2.placeholder = raceMode === 'computer' ? UI[lang].computer : UI[lang].team2Ph;
+        updateHud();
+      };
+    });
+    $('backLink').addEventListener('click', stopAllAudio3d);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stopAllAudio3d(); });
+    window.addEventListener('pagehide', stopAllAudio3d);
 
     window.addEventListener('keydown', e => {
       if (!gameActive || locked) return;
