@@ -37,7 +37,7 @@
       schoolHeading: '📚 School Maths — Classes 5 to 12',
       schoolNote: 'Chapter-wise practice tests with instant scores and explanations. Only classes marked “Available” have live tests today.',
       compHeading: '🏆 Competitive Exams',
-      compNote: 'Focused topic-wise tests with instant scores, explanations, and weak-area reports. Login free and explore — first 2 topics free, with a free 10-question test.',
+      compNote: 'Focused topic-wise tests with instant scores, explanations, and weak-area reports. Login free and explore — first 2 topics free.',
       pricingHeading: '🆓 Start Free — Login & Explore',
       legendsEyebrow: 'HERITAGE OF BHARAT',
       legendsTitle: 'Legends of Indian Mathematics',
