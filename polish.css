@@ -2654,6 +2654,25 @@ html:not([data-theme="light"]) .kh-prog-pill{
   display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap;
   margin-bottom:.9rem;padding-bottom:.65rem;border-bottom:1.5px dashed rgba(148,163,184,.4);
 }
+.kh-card.is-locked{opacity:.9;border-style:dashed!important}
+.kh-lock-pill{
+  display:inline-flex;align-items:center;gap:.24rem;font-size:.72rem;font-weight:800;
+  padding:.18rem .58rem;border-radius:999px;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;
+}
+html:not([data-theme="light"]) .kh-lock-pill{
+  background:rgba(220,38,38,.20);color:#fecaca;border-color:rgba(248,113,113,.45);
+}
+.kh-lock-modal{
+  position:fixed;inset:0;z-index:10100;background:rgba(2,6,23,.72);backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;padding:1rem;
+}
+.kh-lock-box{
+  width:min(420px,100%);background:#ffffff;color:#0f172a;border-radius:20px;padding:1.5rem 1.35rem;
+  text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.5);border:2px solid #f59e0b;
+}
+.kh-lock-box h4{margin:0 0 .45rem;font-size:1.18rem;color:#0a194e}
+.kh-lock-box p{margin:0 0 1rem;font-size:.92rem;color:#475569;line-height:1.55}
+.kh-lock-btns{display:flex;gap:.55rem;flex-wrap:wrap;justify-content:center}
 
 /* =====================================================================
    Protected Visual Study Guide Reader (study-guides.js — 20261226-guide1)
