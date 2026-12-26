@@ -177,7 +177,7 @@
         tug: 'images/bt-tug-blue-3d.png'
       };
       var icoHtml = thumbMap[g.id]
-        ? '<img class="sbg-bthumb' + (g.id === 'tug' ? ' is-wide' : '') + '" src="' + thumbMap[g.id] + '?v=20261226-sbg3dpack2" alt="" width="44" height="44" decoding="async"/>'
+        ? '<img class="sbg-bthumb' + (g.id === 'tug' ? ' is-wide' : '') + '" src="' + thumbMap[g.id] + '?v=20261226-sbgalive1" alt="" width="44" height="44" decoding="async"/>'
         : '<span class="sbg-bico" aria-hidden="true">' + g.icon + '</span>';
       return '<button type="button" class="sbg-battle-card' + (sel ? ' sbg-sel' : '') + '" aria-pressed="' + sel + '" onclick="sbgBattle.pickGame(\'' + g.id + '\')">' +
         icoHtml +
@@ -339,11 +339,11 @@
         ticks +
         '<div class="bt-lane"><div class="bt-danda" style="bottom:2%"></div>' +
         '<div class="bt-mover bt-mover-gilli is-3d" id="btMover1" style="bottom:' + p1Pct + '%">' +
-        '<img class="bt-asset-img" src="images/bt-gilli-blue-3d.png?v=20261226-sbg3dpack2" alt="Blue Gilli" draggable="false" decoding="async"/></div></div>' +
+        '<img class="bt-asset-img" src="images/bt-gilli-blue-3d.png?v=20261226-sbgalive1" alt="Blue Gilli" draggable="false" decoding="async"/></div></div>' +
         '<div class="bt-lane-divider is-gilli"></div>' +
         '<div class="bt-lane"><div class="bt-danda is-p2" style="bottom:2%"></div>' +
         '<div class="bt-mover bt-mover-gilli is-3d" id="btMover2" style="bottom:' + p2Pct + '%">' +
-        '<img class="bt-asset-img" src="images/bt-gilli-orange-3d.png?v=20261226-sbg3dpack2" alt="Orange Gilli" draggable="false" decoding="async"/></div></div>' +
+        '<img class="bt-asset-img" src="images/bt-gilli-orange-3d.png?v=20261226-sbgalive1" alt="Orange Gilli" draggable="false" decoding="async"/></div></div>' +
         '</div>';
     }
     if (st.game === 'kancha') {
@@ -352,11 +352,11 @@
         '<div class="bt-kancha-ring" aria-hidden="true"></div>' +
         '<div class="bt-lane"><div class="bt-kancha-track" id="btStr1" style="height:' + (p1Pct + 4) + '%"></div>' +
         '<div class="bt-mover bt-mover-kancha is-3d" id="btMover1" style="bottom:' + p1Pct + '%">' +
-        '<img class="bt-asset-img" src="images/bt-kancha-blue-3d.png?v=20261226-sbg3dpack2" alt="Blue Kancha" draggable="false" decoding="async"/></div></div>' +
+        '<img class="bt-asset-img" src="images/bt-kancha-blue-3d.png?v=20261226-sbgalive1" alt="Blue Kancha" draggable="false" decoding="async"/></div></div>' +
         '<div class="bt-lane-divider is-kancha"></div>' +
         '<div class="bt-lane"><div class="bt-kancha-track is-p2" id="btStr2" style="height:' + (p2Pct + 4) + '%"></div>' +
         '<div class="bt-mover bt-mover-kancha is-3d" id="btMover2" style="bottom:' + p2Pct + '%">' +
-        '<img class="bt-asset-img" src="images/bt-kancha-orange-3d.png?v=20261226-sbg3dpack2" alt="Orange Kancha" draggable="false" decoding="async"/></div></div>' +
+        '<img class="bt-asset-img" src="images/bt-kancha-orange-3d.png?v=20261226-sbgalive1" alt="Orange Kancha" draggable="false" decoding="async"/></div></div>' +
         '</div>';
     }
 
@@ -367,33 +367,60 @@
         '<div class="bt-bank is-r" aria-hidden="true">🌴<br/>🌴<br/>🌴<br/>🌴</div>' +
         '<div class="bt-lane bt-lane-1"><div class="bt-mover bt-mover-boat is-3d" id="btMover1" style="bottom:' + p1Pct + '%">' +
         '<span class="bt-boat-wake" aria-hidden="true"></span>' +
-        '<img class="bt-boat-img" src="images/bt-boat-blue-3d.png?v=20261226-sbg3dpack2" alt="Blue Chundan Vallam" draggable="false" decoding="async"/></div></div>' +
+        '<img class="bt-boat-img" src="images/bt-boat-blue-3d.png?v=20261226-sbgalive1" alt="Blue Chundan Vallam" draggable="false" decoding="async"/></div></div>' +
         '<div class="bt-lane-divider"></div>' +
         '<div class="bt-lane bt-lane-2"><div class="bt-mover bt-mover-boat is-3d" id="btMover2" style="bottom:' + p2Pct + '%">' +
         '<span class="bt-boat-wake" aria-hidden="true"></span>' +
-        '<img class="bt-boat-img" src="images/bt-boat-orange-3d.png?v=20261226-sbg3dpack2" alt="Orange Chundan Vallam" draggable="false" decoding="async"/></div></div>' +
+        '<img class="bt-boat-img" src="images/bt-boat-orange-3d.png?v=20261226-sbgalive1" alt="Orange Chundan Vallam" draggable="false" decoding="async"/></div></div>' +
         '</div>';
     }
+  /* Cute illustrated kid standing at the bottom holding the wooden Charkhi (kite spool) */
+  function kiteKidSvg(jersey, uid) {
+    return '<svg class="bt-kite-kid" viewBox="0 0 64 78" aria-hidden="true">' +
+      // Legs & shoes
+      '<rect x="22" y="54" width="7" height="18" rx="3.5" fill="#1e293b"/>' +
+      '<rect x="35" y="54" width="7" height="18" rx="3.5" fill="#1e293b"/>' +
+      '<ellipse cx="25" cy="73" rx="5.5" ry="3.2" fill="#f8fafc"/>' +
+      '<ellipse cx="39" cy="73" rx="5.5" ry="3.2" fill="#f8fafc"/>' +
+      // Shirt/body leaning back cheerfully
+      '<rect x="19" y="31" width="26" height="25" rx="9" fill="' + jersey + '" stroke="#fff" stroke-width="1.5"/>' +
+      // Head looking up at the kite!
+      '<circle cx="32" cy="19" r="12" fill="#f2c49b"/>' +
+      '<path d="M20 17 Q24 5 36 8 Q44 9 44 18 Q36 12 20 17 Z" fill="#1f130d"/>' +
+      '<circle cx="29" cy="17" r="1.8" fill="#1f130d"/><circle cx="37" cy="17" r="1.8" fill="#1f130d"/>' +
+      '<path d="M29 24 Q33 27 37 23" fill="none" stroke="#9a3412" stroke-width="1.6" stroke-linecap="round"/>' +
+      // Raised arms holding Charkhi (wooden kite spool)
+      '<line x1="42" y1="36" x2="50" y2="26" stroke="' + jersey + '" stroke-width="6" stroke-linecap="round"/>' +
+      '<line x1="22" y1="38" x2="46" y2="30" stroke="' + jersey + '" stroke-width="5" stroke-linecap="round"/>' +
+      '<g class="bt-charkhi">' +
+      '<circle cx="51" cy="25" r="7" fill="#d97706" stroke="#fef3c7" stroke-width="1.6"/>' +
+      '<rect x="49" y="19" width="4" height="12" rx="1" fill="#fef08a"/>' +
+      '</g></svg>';
+  }
+
     if (st.game === 'kite') {
       return '<div class="bt-arena bt-kite" id="btArena">' +
+        '<div class="bt-clouds" aria-hidden="true"><span>☁️</span><span>☁️</span><span>☁️</span></div>' +
         '<div class="bt-finish-line is-sky"><span>☁️ SKY TOP · ' + st.target + '</span></div>' +
-        '<div class="bt-lane"><div class="bt-kite-string" id="btStr1" style="height:' + (p1Pct + 6) + '%"></div>' +
-        '<div class="bt-mover bt-mover-kite is-3d" id="btMover1" style="bottom:' + p1Pct + '%">' +
-        '<img class="bt-asset-img" src="images/bt-kite-blue-3d.png?v=20261226-sbg3dpack2" alt="Blue Patang" draggable="false" decoding="async"/></div></div>' +
+        '<div class="bt-lane"><div class="bt-kite-string" id="btStr1" style="height:' + (p1Pct + 8) + '%"></div>' +
+        '<div class="bt-mover bt-mover-kite is-3d" id="btMover1" style="bottom:' + Math.max(12, p1Pct) + '%">' +
+        '<img class="bt-asset-img bt-kite-float" src="images/bt-kite-blue-3d.png?v=20261226-sbgalive1" alt="Blue Patang" draggable="false" decoding="async"/></div>' +
+        kiteKidSvg('#0284c7', 'kk1') + '</div>' +
         '<div class="bt-lane-divider is-kite"></div>' +
-        '<div class="bt-lane"><div class="bt-kite-string" id="btStr2" style="height:' + (p2Pct + 6) + '%"></div>' +
-        '<div class="bt-mover bt-mover-kite is-3d" id="btMover2" style="bottom:' + p2Pct + '%">' +
-        '<img class="bt-asset-img" src="images/bt-kite-orange-3d.png?v=20261226-sbg3dpack2" alt="Orange Patang" draggable="false" decoding="async"/></div></div>' +
+        '<div class="bt-lane"><div class="bt-kite-string is-p2" id="btStr2" style="height:' + (p2Pct + 8) + '%"></div>' +
+        '<div class="bt-mover bt-mover-kite is-3d" id="btMover2" style="bottom:' + Math.max(12, p2Pct) + '%">' +
+        '<img class="bt-asset-img bt-kite-float is-delay" src="images/bt-kite-orange-3d.png?v=20261226-sbgalive1" alt="Orange Patang" draggable="false" decoding="async"/></div>' +
+        kiteKidSvg('#ea580c', 'kk2') + '</div>' +
         '</div>';
     }
     if (st.game === 'spacerace') {
       return '<div class="bt-arena bt-space" id="btArena">' +
         '<div class="bt-moon">🌕</div>' +
         '<div class="bt-lane"><div class="bt-mover bt-mover-rocket is-3d" id="btMover1" style="bottom:' + p1Pct + '%">' +
-        '<img class="bt-asset-img" src="images/bt-rocket-blue-3d.png?v=20261226-sbg3dpack2" alt="Blue Rocket" draggable="false" decoding="async"/></div></div>' +
+        '<img class="bt-asset-img" src="images/bt-rocket-blue-3d.png?v=20261226-sbgalive1" alt="Blue Rocket" draggable="false" decoding="async"/></div></div>' +
         '<div class="bt-lane-divider is-space"></div>' +
         '<div class="bt-lane"><div class="bt-mover bt-mover-rocket is-3d" id="btMover2" style="bottom:' + p2Pct + '%">' +
-        '<img class="bt-asset-img" src="images/bt-rocket-orange-3d.png?v=20261226-sbg3dpack2" alt="Orange Rocket" draggable="false" decoding="async"/></div></div>' +
+        '<img class="bt-asset-img" src="images/bt-rocket-orange-3d.png?v=20261226-sbgalive1" alt="Orange Rocket" draggable="false" decoding="async"/></div></div>' +
         '</div>';
     }
     var tugPct = 50 + (st.tugPos / st.target) * 30;
@@ -403,9 +430,9 @@
       '<div class="bt-tug-center-line"></div>' +
       '<div class="bt-rope-wrap">' +
       '<div class="bt-rope is-3d" id="btRope" style="left:' + tugPct + '%">' +
-      '<img class="bt-tug-img is-left" src="images/bt-tug-blue-3d.png?v=20261226-sbg3dpack2" alt="Player 1 Team" draggable="false" decoding="async"/>' +
+      '<img class="bt-tug-img is-left" src="images/bt-tug-blue-3d.png?v=20261226-sbgalive1" alt="Player 1 Team" draggable="false" decoding="async"/>' +
       '<span class="bt-rope-mid"><span class="bt-knot">🚩</span></span>' +
-      '<img class="bt-tug-img is-right" src="images/bt-tug-orange-3d.png?v=20261226-sbg3dpack2" alt="Player 2 Team" draggable="false" decoding="async"/>' +
+      '<img class="bt-tug-img is-right" src="images/bt-tug-orange-3d.png?v=20261226-sbgalive1" alt="Player 2 Team" draggable="false" decoding="async"/>' +
       '</div></div>' +
       '<div class="bt-tug-score">' + Math.abs(st.tugPos) + ' / ' + st.target + '</div>' +
       '</div>';
@@ -600,10 +627,14 @@
           var pct = Math.min(78, 3 + (p.score / st.target) * 75);
           var mv = document.getElementById('btMover' + pNum);
           if (mv) {
-            mv.style.bottom = pct + '%';
-            mv.classList.remove('bt-hit-pop');
+            mv.style.bottom = (st.game === 'kite' ? Math.max(12, pct) : pct) + '%';
+            var popCls = st.game === 'gilli' ? 'bt-gilli-spin'
+              : st.game === 'kancha' ? 'bt-kancha-roll'
+              : st.game === 'kite' ? 'bt-kite-surge'
+              : 'bt-hit-pop';
+            mv.classList.remove('bt-hit-pop', 'bt-gilli-spin', 'bt-kancha-roll', 'bt-kite-surge');
             void mv.offsetWidth;
-            mv.classList.add('bt-hit-pop');
+            mv.classList.add(popCls);
           }
           var ks = document.getElementById('btStr' + pNum);
           if (ks) ks.style.height = (pct + 6) + '%';
