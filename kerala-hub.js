@@ -5,8 +5,8 @@
   'use strict';
 
   var state = {
-    psc: { subjectId: null, idx: 0, picked: null, correct: 0, wrong: 0, negMode: true, done: false, customQs: null, timeLeft: 45, timer: null, timeOut: false },
-    scert: { grade: 'class9', medium: 'en', chapterId: null, idx: 0, picked: null, correct: 0, done: false, customQs: null }
+    psc: { subjectId: null, showNotes: false, idx: 0, picked: null, correct: 0, wrong: 0, negMode: true, done: false, customQs: null, timeLeft: 45, timer: null, timeOut: false },
+    scert: { grade: 'class9', medium: 'en', chapterId: null, showNotes: false, idx: 0, picked: null, correct: 0, done: false, customQs: null }
   };
   var PSC_TIME_PER_Q = 45;
 
@@ -72,12 +72,15 @@
         '</div>' +
         '<div class="kh-grid">' +
           d.subjects.map(function (s) {
-            return '<button type="button" class="kh-card" onclick="window.khPscStart(\'' + s.id + '\')">' +
+            return '<div class="kh-card">' +
               '<span class="kh-card-top"><span class="kh-ico">' + s.icon + '</span><span class="kh-badge">' + esc(s.marks) + '</span></span>' +
               '<strong>' + esc(s.name) + '</strong>' +
               '<span class="kh-desc">' + esc(s.desc) + '</span>' +
-              '<span class="kh-meta">തുടങ്ങൂ →</span>' +
-            '</button>';
+              '<div class="kh-card-btns">' +
+                '<button type="button" class="kh-btn-note" onclick="window.khPscNotes(\'' + s.id + '\')">📖 പഠിക്കൂ</button>' +
+                '<button type="button" class="kh-btn-quiz" onclick="window.khPscStart(\'' + s.id + '\')">▶ ക്വിസ്</button>' +
+              '</div>' +
+            '</div>';
           }).join('') +
         '</div>';
       return;
@@ -87,6 +90,23 @@
       ? { id: '__gen__', name: 'അനന്തമായ ഗണിത പ്രാക്ടീസ്', icon: '♾️', qs: state.psc.customQs || [] }
       : getPscSubject(state.psc.subjectId);
     if (!sub || !sub.qs.length) { state.psc.subjectId = null; renderPsc(); return; }
+
+    if (state.psc.showNotes) {
+      stopPscTimer();
+      var pNotes = (window.KERALA_NOTES && window.KERALA_NOTES.psc && window.KERALA_NOTES.psc[sub.id]) || [];
+      root.innerHTML =
+        '<div class="kh-notes-wrap">' +
+          '<div class="kh-qtop"><button type="button" class="kh-mini-back" onclick="window.khPscBack()">← വിഷയങ്ങൾ</button><span class="kh-badge">' + esc(sub.marks || '') + '</span></div>' +
+          '<h3 class="kh-notes-title">' + sub.icon + ' ' + esc(sub.name) + ' — പ്രധാന പോയിന്റുകൾ</h3>' +
+          '<p class="kh-notes-sub">ക്വിസ് എടുക്കുന്നതിന് മുമ്പ് ഈ 1-മിനിറ്റ് റിവിഷൻ കാർഡ് വായിച്ച് ഓർക്കുക:</p>' +
+          '<ul class="kh-notes-list">' + pNotes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' +
+          '<div class="kh-done-btns">' +
+            '<button type="button" class="lp-btn lp-btn-primary" onclick="window.khPscStart(\'' + sub.id + '\')">▶ ഇനി ക്വിസ് എടുക്കൂ →</button>' +
+            '<button type="button" class="lp-btn lp-btn-navy" onclick="window.khPscBack()">📚 മറ്റ് വിഷയങ്ങൾ</button>' +
+          '</div>' +
+        '</div>';
+      return;
+    }
 
     if (state.psc.done) {
       stopPscTimer();
@@ -152,10 +172,15 @@
   }
 
   window.khPscToggleNeg = function (val) { state.psc.negMode = !!val; };
+  window.khPscNotes = function (id) {
+    stopPscTimer();
+    state.psc.subjectId = id; state.psc.showNotes = true; state.psc.done = false; state.psc.picked = null;
+    renderPsc();
+  };
   window.khPscStart = function (id) {
     if (id === '__gen__') { window.khPscStartGen(); return; }
     stopPscTimer();
-    state.psc.subjectId = id; state.psc.customQs = null; state.psc.idx = 0; state.psc.picked = null; state.psc.correct = 0; state.psc.wrong = 0; state.psc.done = false; state.psc.timeLeft = PSC_TIME_PER_Q; state.psc.timeOut = false;
+    state.psc.subjectId = id; state.psc.showNotes = false; state.psc.customQs = null; state.psc.idx = 0; state.psc.picked = null; state.psc.correct = 0; state.psc.wrong = 0; state.psc.done = false; state.psc.timeLeft = PSC_TIME_PER_Q; state.psc.timeOut = false;
     renderPsc();
   };
   window.khPscStartGen = function () {
@@ -184,7 +209,7 @@
     else { state.psc.idx++; state.psc.picked = null; state.psc.timeLeft = PSC_TIME_PER_Q; state.psc.timeOut = false; }
     renderPsc();
   };
-  window.khPscBack = function () { stopPscTimer(); state.psc.subjectId = null; renderPsc(); };
+  window.khPscBack = function () { stopPscTimer(); state.psc.subjectId = null; state.psc.showNotes = false; renderPsc(); };
 
   /* ---------------- KERALA SCERT (Class 9 & SSLC) ---------------- */
   function getScertChapter(grade, id) {
@@ -235,12 +260,15 @@
         '</div>' +
         '<div class="kh-grid">' +
           g.chapters.map(function (c) {
-            return '<button type="button" class="kh-card" onclick="window.khScertStart(\'' + c.id + '\')">' +
+            return '<div class="kh-card">' +
               '<span class="kh-card-top"><span class="kh-ico">📐</span><span class="kh-badge">' + esc(gName) + ' · ' + (isMl ? 'മലയാളം' : 'EN') + '</span></span>' +
               '<strong>' + esc(chLabel(c)) + '</strong>' +
               '<span class="kh-desc" lang="' + (isMl ? 'en' : 'ml') + '">' + esc(chSub(c)) + '</span>' +
-              '<span class="kh-meta">' + (isMl ? 'തുടങ്ങൂ →' : 'Start →') + '</span>' +
-            '</button>';
+              '<div class="kh-card-btns">' +
+                '<button type="button" class="kh-btn-note" onclick="window.khScertNotes(\'' + c.id + '\')">' + (isMl ? '📖 പഠിക്കൂ' : '📖 Study') + '</button>' +
+                '<button type="button" class="kh-btn-quiz" onclick="window.khScertStart(\'' + c.id + '\')">' + (isMl ? '▶ ക്വിസ്' : '▶ Quiz') + '</button>' +
+              '</div>' +
+            '</div>';
           }).join('') +
         '</div>';
       return;
@@ -251,6 +279,30 @@
       ? { id: '__gen__', name: isMl ? 'അനന്തമായ പ്രാക്ടീസ്' : 'Unlimited Practice', ml: 'അനന്തമായ പ്രാക്ടീസ്', qs: state.scert.customQs || [] }
       : getScertChapter(gKey, state.scert.chapterId);
     if (!ch || !ch.qs.length) { state.scert.chapterId = null; renderScert(); return; }
+
+    if (state.scert.showNotes && !isGen) {
+      var nAll = (window.KERALA_NOTES && window.KERALA_NOTES.scert && window.KERALA_NOTES.scert[ch.id]) || null;
+      var noteObj = nAll ? (isMl ? nAll.ml : nAll.en) : null;
+      root.innerHTML =
+        '<div class="kh-notes-wrap">' +
+          '<div class="kh-qtop">' +
+            '<button type="button" class="kh-mini-back" onclick="window.khScertBack()">← ' + esc(gName) + '</button>' +
+            '<button type="button" class="kh-mini-back kh-med-inline" onclick="window.khScertMedium(\'' + (isMl ? 'en' : 'ml') + '\')">' + (isMl ? '🌐 English' : '🌐 മലയാളം') + '</button>' +
+          '</div>' +
+          '<h3 class="kh-notes-title">📖 ' + esc(chLabel(ch)) + '</h3>' +
+          (noteObj
+            ? '<div class="kh-note-sec"><h4>' + (isMl ? 'പ്രധാന സൂത്രവാക്യങ്ങളും ആശയങ്ങളും' : 'Key Formulas &amp; Concepts') + '</h4>' +
+                '<ul class="kh-notes-list">' + noteObj.f.map(function (ln) { return '<li>' + esc(ln) + '</li>'; }).join('') + '</ul></div>' +
+              '<div class="kh-note-ex"><strong>' + (isMl ? '💡 ഉദാഹരണം:' : '💡 Solved Example:') + '</strong> ' + esc(noteObj.ex) + '</div>' +
+              '<div class="kh-note-tip"><strong>' + (isMl ? '⚠️ പരീക്ഷാ ടിപ്പ്:' : '⚠️ Exam Tip:') + '</strong> ' + esc(noteObj.tip) + '</div>'
+            : '<p class="kh-notes-sub">' + (isMl ? 'ചാപ്റ്റർ ക്വിസ് നേരിട്ട് തുടങ്ങൂ.' : 'Ready to practice this chapter!') + '</p>') +
+          '<div class="kh-done-btns" style="margin-top:1rem">' +
+            '<button type="button" class="lp-btn lp-btn-primary" onclick="window.khScertStart(\'' + ch.id + '\')">' + (isMl ? '▶ ഇനി ക്വിസ് എടുക്കൂ →' : '▶ Take Chapter Quiz →') + '</button>' +
+            '<button type="button" class="lp-btn lp-btn-navy" onclick="window.khScertBack()">' + (isMl ? '📚 എല്ലാ അധ്യായങ്ങളും' : '📚 All Chapters') + '</button>' +
+          '</div>' +
+        '</div>';
+      return;
+    }
 
     if (state.scert.done) {
       var pct = Math.round((state.scert.correct / ch.qs.length) * 100);
@@ -335,9 +387,13 @@
     if (typeof window.lpShowView === 'function') window.lpShowView('kerala-scert');
     else renderScert();
   };
+  window.khScertNotes = function (id) {
+    state.scert.chapterId = id; state.scert.showNotes = true; state.scert.customQs = null; state.scert.done = false;
+    renderScert();
+  };
   window.khScertStart = function (id) {
     if (id === '__gen__') { window.khScertStartGen(); return; }
-    state.scert.chapterId = id; state.scert.customQs = null; state.scert.idx = 0; state.scert.picked = null; state.scert.correct = 0; state.scert.done = false;
+    state.scert.chapterId = id; state.scert.showNotes = false; state.scert.customQs = null; state.scert.idx = 0; state.scert.picked = null; state.scert.correct = 0; state.scert.done = false;
     renderScert();
   };
   window.khScertStartGen = function () {
@@ -362,7 +418,7 @@
     else { state.scert.idx++; state.scert.picked = null; }
     renderScert();
   };
-  window.khScertBack = function () { state.scert.chapterId = null; renderScert(); };
+  window.khScertBack = function () { state.scert.chapterId = null; state.scert.showNotes = false; renderScert(); };
 
   window.khRenderPsc = renderPsc;
   window.khRenderScert = renderScert;
