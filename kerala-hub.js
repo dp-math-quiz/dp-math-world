@@ -310,18 +310,20 @@
       var nAll = (window.KERALA_NOTES && window.KERALA_NOTES.scert && window.KERALA_NOTES.scert[ch.id]) || null;
       var noteObj = nAll ? (isMl ? nAll.ml : nAll.en) : null;
       if (typeof window.dpOpenRawGuide === 'function' && noteObj) {
+        var kBodyHtml = (typeof window.getKeralaScertGuideHtml === 'function')
+          ? window.getKeralaScertGuideHtml(ch.id, isMl, noteObj)
+          : '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">1</span><div><h4>' + (isMl ? 'പ്രധാന സൂത്രവാക്യങ്ങളും ആശയങ്ങളും' : 'Key Formulas &amp; Concepts') + '</h4></div></div>' +
+              '<div class="sr-explain-box"><ul class="sr-ml-list">' + noteObj.f.map(function (ln) { return '<li>' + esc(ln) + '</li>'; }).join('') + '</ul></div>' +
+              '<div class="sr-solved"><h5>' + (isMl ? '💡 വിശദമായ ഉദാഹരണം' : '💡 Worked Example') + '</h5><p>' + esc(noteObj.ex) + '</p></div>' +
+              '<div class="sr-callout is-gold"><strong>' + (isMl ? '⚠️ പരീക്ഷാ ടിപ്പ്:' : '⚠️ Exam Tip:') + '</strong> ' + esc(noteObj.tip) + '</div>' +
+            '</section>';
         window.dpOpenRawGuide({
           lang: isMl ? 'ml' : 'en',
           badge: (gKey === 'sslc' ? 'കേരള SSLC' : 'കേരള SCERT Class 9') + ' · READ-ONLY · ' + (isMl ? 'മലയാളം മീഡിയം' : 'ENGLISH MEDIUM'),
           title: '📖 ' + chLabel(ch),
-          subtitle: isMl ? 'SCERT കേരള പാഠപുസ്തകത്തിലെ പ്രധാന ആശയങ്ങൾ, സൂത്രവാക്യങ്ങൾ, ഉദാഹരണം & പരീക്ഷാ ടിപ്പ് (Download / Copy disabled).' : 'SCERT Kerala textbook-aligned concepts, formulas, solved example & exam tip (Download / Copy disabled).',
-          topics: isMl ? ['സൂത്രവാക്യങ്ങൾ', 'ഉദാഹരണം', 'പരീക്ഷാ ടിപ്പ്'] : ['Key Formulas', 'Solved Example', 'Exam Tip'],
-          bodyHtml:
-            '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">1</span><div><h4>' + (isMl ? 'പ്രധാന സൂത്രവാക്യങ്ങളും ആശയങ്ങളും' : 'Key Formulas &amp; Concepts') + '</h4><p>' + (isMl ? 'ക്വിസിന് മുമ്പ് ഓരോ വരിയും മനസ്സിലാക്കി വായിക്കൂ:' : 'Understand every rule below before starting the chapter quiz:') + '</p></div></div>' +
-              '<div class="sr-explain-box"><ul class="sr-ml-list">' + noteObj.f.map(function (ln) { return '<li>' + esc(ln) + '</li>'; }).join('') + '</ul></div>' +
-              '<div class="sr-solved"><h5>' + (isMl ? '💡 വിശദമായ ഉദാഹരണം (Solved Example)' : '💡 Worked Example') + '</h5><p>' + esc(noteObj.ex) + '</p></div>' +
-              '<div class="sr-callout is-gold"><strong>' + (isMl ? '⚠️ പരീക്ഷാ ടിപ്പ്:' : '⚠️ Exam Tip:') + '</strong> ' + esc(noteObj.tip) + '</div>' +
-            '</section>',
+          subtitle: isMl ? 'SCERT കേരള പാഠപുസ്തകത്തിലെ ചിത്രങ്ങൾ, ആശയങ്ങൾ, സൂത്രവാക്യങ്ങൾ, ഉദാഹരണം & പരീക്ഷാ ടിപ്പ് (Download / Copy disabled).' : 'SCERT Kerala textbook-aligned visual diagrams, concepts, formulas, worked example & exam tip (Download / Copy disabled).',
+          topics: isMl ? ['SVG ചിത്രം', 'സൂത്രവാക്യങ്ങൾ', 'ഉദാഹരണം', 'പരീക്ഷാ ടിപ്പ്'] : ['Visual SVG', 'Key Formulas', 'Solved Example', 'Exam Tip'],
+          bodyHtml: kBodyHtml,
           ctaLabel: isMl ? '✅ പഠിച്ചു കഴിഞ്ഞു — ക്വിസ് തുടങ്ങൂ →' : '✅ I Understood — Take Chapter Quiz →',
           onStartQuiz: function () { window.khScertStart(ch.id); }
         });
