@@ -187,7 +187,7 @@
       en: {
         back: '← DP MATH WORLD', langSwitch: 'മലയാളം',
         title: '🚤 3D Vallam Kali',
-        sub: 'Real 3D Kerala backwaters with undulating waves, 2,400+ swaying grass blades, coconut palms, animated rowing crews & splashing water droplets!',
+        sub: 'Real GLSL Kerala backwaters with Fresnel sun reflections, V-wake foam, 3,200+ swaying grass blades, tiled-roof houses, lotus blooms & rowing crews!',
         easy: '🟢 Easy', mod: '🟡 Moderate', hard: '🔴 Hard',
         start: '▶ Start 3D Race', again: '🔄 Race Again',
         hint: '⌨️ Keyboard: ← → ↑ ↓ to pick · Enter / Space (or 1–4) to Row!',
@@ -200,7 +200,7 @@
       ml: {
         back: '← DP MATH WORLD', langSwitch: 'English',
         title: '🚤 3D വള്ളംകളി',
-        sub: 'ഒഴുകുന്ന 3D പുഴ, കാറ്റിലാടുന്ന 2,400+ പുൽക്കൊടികൾ, തെങ്ങുകൾ, തുഴയുന്ന സംഘം, തെറിക്കുന്ന വെള്ളത്തുള്ളികൾ — യഥാർത്ഥ 3D വള്ളംകളി!',
+        sub: 'സൂര്യപ്രകാശം തിളങ്ങുന്ന 3D പുഴ, V-wake പത, കാറ്റിലാടുന്ന 3,200+ പുൽക്കൊടികൾ, ഓടിട്ട വീടുകൾ, താമരപ്പൂക്കൾ, തുഴയുന്ന സംഘം!',
         easy: '🟢 ഈസി', mod: '🟡 മോഡറേറ്റ്', hard: '🔴 ഹാർഡ്',
         start: '▶ 3D മത്സരം തുടങ്ങൂ', again: '🔄 വീണ്ടും കളിക്കൂ',
         hint: '⌨️ കീബോർഡ്: ← → ↑ ↓ തിരഞ്ഞെടുക്കൂ · Enter / Space (അല്ലെങ്കിൽ 1–4) തുഴയൂ!',
@@ -304,8 +304,21 @@
     renderer.toneMappingExposure = 1.08;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x6ec3f5);
-    scene.fog = new THREE.FogExp2(0xd8ecfa, 0.0082);
+    scene.fog = new THREE.FogExp2(0xe8d9be, 0.0068);
+
+    // Golden-hour Kerala gradient sky dome
+    const skyGeo = new THREE.SphereGeometry(290, 24, 16);
+    const skyMat = new THREE.ShaderMaterial({
+      side: THREE.BackSide, depthWrite: false,
+      uniforms: {
+        topColor: { value: new THREE.Color(0x1d68b5) },
+        midColor: { value: new THREE.Color(0x7ec8e3) },
+        horizonColor: { value: new THREE.Color(0xffdfa8) }
+      },
+      vertexShader: 'varying vec3 vW; void main(){ vec4 wp = modelMatrix * vec4(position,1.0); vW = wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp; }',
+      fragmentShader: 'uniform vec3 topColor, midColor, horizonColor; varying vec3 vW; void main(){ float h = normalize(vW).y; vec3 col = h < 0.18 ? mix(horizonColor, midColor, clamp(h/0.18,0.0,1.0)) : mix(midColor, topColor, clamp((h-0.18)/0.55,0.0,1.0)); gl_FragColor = vec4(col,1.0); }'
+    });
+    scene.add(new THREE.Mesh(skyGeo, skyMat));
 
     const camera = new THREE.PerspectiveCamera(54, window.innerWidth / window.innerHeight, 0.3, 360);
     camera.position.set(0, 7.5, 16);
@@ -329,18 +342,70 @@
     sunDisc.position.set(90, 58, -210);
     scene.add(sunDisc);
 
-    // ---------- Undulating 3D Kerala River ----------
+    // ---------- Custom GLSL Kerala Backwater Shader (Fresnel + Sun Sparkles + Shore Blend!) ----------
     const RACE_LEN = 120;
-    const waterGeo = new THREE.PlaneGeometry(52, 260, 44, 110);
+    const waterGeo = new THREE.PlaneGeometry(52, 260, 56, 128);
     waterGeo.rotateX(-Math.PI / 2);
-    const waterBaseY = waterGeo.attributes.position.array.slice();
-    const waterMat = new THREE.MeshStandardMaterial({
-      color: 0x0e7c86, roughness: 0.16, metalness: 0.25,
-      flatShading: false
+    const waterUniforms = {
+      uTime: { value: 0 },
+      uSunDir: { value: new THREE.Vector3(36, 48, -40).normalize() },
+      uBoat1Z: { value: 0 }, uBoat2Z: { value: 0 },
+      uDeep: { value: new THREE.Color(0x064e5c) },
+      uShallow: { value: new THREE.Color(0x1aa69c) },
+      uSky: { value: new THREE.Color(0xffe7b8) }
+    };
+    const waterMat = new THREE.ShaderMaterial({
+      uniforms: waterUniforms, transparent: true,
+      vertexShader: `
+        uniform float uTime;
+        varying vec3 vWorld;
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          vec3 p = position;
+          float w = sin(p.x * 0.36 + uTime * 2.1) * 0.13
+                  + cos(p.z * 0.24 + uTime * 2.7) * 0.15
+                  + sin((p.x + p.z) * 0.55 - uTime * 3.1) * 0.05;
+          p.y += w;
+          vec4 wp = modelMatrix * vec4(p, 1.0);
+          vWorld = wp.xyz;
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }`,
+      fragmentShader: `
+        uniform float uTime, uBoat1Z, uBoat2Z;
+        uniform vec3 uSunDir, uDeep, uShallow, uSky;
+        varying vec3 vWorld;
+        float ripple(vec2 p) {
+          return sin(p.x * 1.4 + uTime * 2.2) * cos(p.y * 1.1 - uTime * 1.8)
+               + 0.5 * sin(p.x * 2.8 - uTime * 3.3 + p.y * 1.9);
+        }
+        float wake(vec2 w, float bx, float bz) {
+          float behind = w.y - bz;
+          if (behind < -3.0 || behind > 22.0) return 0.0;
+          float spread = 0.75 + max(0.0, behind) * 0.22;
+          float edge = abs(abs(w.x - bx) - spread);
+          float vLine = smoothstep(0.65, 0.0, edge) * smoothstep(22.0, 0.0, behind);
+          float core = smoothstep(1.2, 0.0, abs(w.x - bx)) * smoothstep(11.0, 0.0, behind) * 0.45;
+          return clamp(vLine + core, 0.0, 1.0);
+        }
+        void main() {
+          float shore = smoothstep(17.5, 11.5, abs(vWorld.x));
+          vec3 base = mix(uShallow, uDeep, shore);
+          float r = ripple(vWorld.xz * 0.6);
+          vec3 n = normalize(vec3(r * 0.14, 1.0, r * 0.12));
+          vec3 v = normalize(cameraPosition - vWorld);
+          float fresnel = pow(1.0 - max(dot(n, v), 0.0), 2.6);
+          vec3 h = normalize(uSunDir + v);
+          float spec = pow(max(dot(n, h), 0.0), 72.0) * 1.35;
+          float shoreFoam = smoothstep(14.8, 16.5, abs(vWorld.x)) * (0.45 + 0.3 * sin(vWorld.z * 0.9 + uTime * 2.4));
+          float boatFoam = max(wake(vWorld.xz, -5.2, uBoat1Z), wake(vWorld.xz, 5.2, uBoat2Z));
+          vec3 col = mix(base, uSky, fresnel * 0.48) + vec3(1.0, 0.95, 0.78) * spec;
+          col = mix(col, vec3(0.95, 0.98, 1.0), clamp(shoreFoam * 0.5 + boatFoam * 0.72, 0.0, 0.85));
+          gl_FragColor = vec4(col, 0.95);
+        }`
     });
     const water = new THREE.Mesh(waterGeo, waterMat);
     water.position.set(0, 0, -RACE_LEN * 0.45);
-    water.receiveShadow = true;
     scene.add(water);
 
     // Lane Divider Buoys
@@ -381,8 +446,8 @@
     }
     makeBank(-1); makeBank(1);
 
-    // ---------- 2,400+ Real Individual Swaying 3D Grass Blades (InstancedMesh!) ----------
-    const GRASS_COUNT = 2400;
+    // ---------- 3,200+ Real Individual Swaying 3D Grass Blades (InstancedMesh!) ----------
+    const GRASS_COUNT = 3200;
     const bladeGeo = new THREE.ConeGeometry(0.08, 0.85, 3);
     bladeGeo.translate(0, 0.42, 0);
     const bladeMat = new THREE.MeshStandardMaterial({ color: 0x3b8c2a, roughness: 0.82 });
@@ -422,6 +487,44 @@
       rk.scale.set(0.8 + Math.random() * 1.4, 0.45 + Math.random() * 0.5, 0.8 + Math.random() * 1.2);
       rk.rotation.set(Math.random(), Math.random(), Math.random());
       scene.add(rk);
+    }
+
+    // Shoreline Lotus Pads & Pink Blooms + Kerala Tiled-Roof Houses!
+    const padGeo = new THREE.CylinderGeometry(0.52, 0.52, 0.04, 12, 1, false, 0.25, Math.PI * 1.85);
+    const padMat = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.65 });
+    const lotusMat = new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.45 });
+    for (let i = 0; i < 48; i++) {
+      const side = i % 2 === 0 ? -1 : 1;
+      const lx = side * (12.8 + Math.random() * 2.8);
+      const lz = 8 - Math.random() * 145;
+      const pad = new THREE.Mesh(padGeo, padMat);
+      pad.position.set(lx, 0.06, lz); pad.rotation.y = Math.random() * 6.28;
+      pad.scale.setScalar(0.75 + Math.random() * 0.65);
+      scene.add(pad);
+      if (i % 4 === 0) {
+        const fl = new THREE.Mesh(new THREE.OctahedronGeometry(0.19, 1), lotusMat);
+        fl.position.set(lx, 0.19, lz); fl.scale.set(1.2, 0.65, 1.2);
+        scene.add(fl);
+      }
+    }
+    const wallMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.85 });
+    const roofMat = new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.78 });
+    const winMat = new THREE.MeshStandardMaterial({ color: 0x3b2414, roughness: 0.5 });
+    function addKeralaHouse(x, z, side) {
+      const h = new THREE.Group();
+      const base = new THREE.Mesh(new THREE.BoxGeometry(5.6, 3.2, 4.4), wallMat);
+      base.position.y = 1.6; base.castShadow = true; base.receiveShadow = true;
+      const roof = new THREE.Mesh(new THREE.ConeGeometry(4.6, 2.3, 4), roofMat);
+      roof.position.y = 4.25; roof.rotation.y = Math.PI / 4; roof.scale.set(1.12, 1, 0.92);
+      const win = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.0, 0.2), winMat);
+      win.position.set(side * -2.82, 1.75, 0); win.rotation.y = Math.PI / 2;
+      h.add(base, roof, win);
+      h.position.set(x, 1.45, z);
+      scene.add(h);
+    }
+    for (let z = -8; z > -RACE_LEN - 10; z -= 34) {
+      addKeralaHouse(-32, z, -1);
+      addKeralaHouse(32, z - 16, 1);
     }
 
     // ---------- 3D Kerala Coconut Palms ----------
@@ -564,7 +667,12 @@
           head.position.y = 0.82;
           const band = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.045, 6, 12), whiteMat);
           band.rotation.x = Math.PI / 2; band.position.y = 0.88;
-          rGroup.add(torso, head, band);
+          // Articulated shoulders & arms gripping the wooden oar!
+          const sh = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.16, 0.24), jerseyMat);
+          sh.position.y = 0.58;
+          const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.055, 0.52, 6), skinMat);
+          arm.rotation.z = side * 0.95; arm.position.set(side * 0.34, 0.42, 0);
+          rGroup.add(torso, sh, arm, head, band);
           boat.add(rGroup);
           torsos.push({ g: rGroup, phase: i * 0.35 });
 
@@ -801,14 +909,10 @@
       const dt = Math.min(0.05, clock.getDelta());
       const t = clock.elapsedTime;
 
-      // 1. Real undulating 3D water surface with shimmering sun normals
-      const wp = waterGeo.attributes.position.array;
-      for (let i = 0; i < wp.length; i += 3) {
-        const x = waterBaseY[i], z = waterBaseY[i + 2];
-        wp[i + 1] = Math.sin(x * 0.28 + t * 2.1) * 0.14 + Math.cos(z * 0.18 + t * 2.6) * 0.16;
-      }
-      waterGeo.attributes.position.needsUpdate = true;
-      if (frameN % 3 === 0) waterGeo.computeVertexNormals();
+      // 1. Update GLSL Kerala backwater shader (waves, Fresnel, sun sparkles & live V-wakes!)
+      waterUniforms.uTime.value = t;
+      waterUniforms.uBoat1Z.value = boat1.z;
+      waterUniforms.uBoat2Z.value = boat2.z;
 
       // 2. Swaying 2,400+ individual grass blades in the wind!
       for (let i = 0; i < GRASS_COUNT; i++) {
