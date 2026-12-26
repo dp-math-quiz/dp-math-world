@@ -235,25 +235,28 @@
       stopPscTimer();
       var pNotes = (window.KERALA_NOTES && window.KERALA_NOTES.psc && window.KERALA_NOTES.psc[sub.id]) || [];
       if (typeof window.dpOpenRawGuide === 'function') {
+        var deepPscHtml = (typeof window.getPscDeepGuideHtml === 'function')
+          ? window.getPscDeepGuideHtml(sub.id, pNotes)
+          : '';
         window.dpOpenRawGuide({
           lang: 'ml',
           badge: 'കേരള പിഎസ്‌സി LDC · READ-ONLY · ' + esc(sub.marks || ''),
-          title: sub.icon + ' ' + sub.name + ' — പഠനക്കുറിപ്പ്',
-          subtitle: 'ക്വിസ് എടുക്കുന്നതിന് മുമ്പ് ഈ പ്രധാന വസ്തുതകളും പരീക്ഷാ പോയിന്റുകളും ശ്രദ്ധയോടെ പഠിക്കൂ. (Download / Copy disabled)',
-          topics: ['പ്രധാന വസ്തുതകൾ', 'PYQ പോയിന്റുകൾ', 'OMR −0.33', '45s ടൈമർ'],
-          bodyHtml:
+          title: sub.icon + ' ' + sub.name + ' — സബ്‌ടോപ്പിക്ക് പഠനക്കുറിപ്പ്',
+          subtitle: 'ക്വിസ് എടുക്കുന്നതിന് മുമ്പ് സബ്‌ടോപ്പിക്ക് തിരിച്ചുള്ള ഈ ഡീറ്റെയിൽഡ് മലയാളം പഠനക്കുറിപ്പ് വായിക്കൂ. (Download / Copy disabled)',
+          topics: ['സബ്‌ടോപ്പിക്ക് നോട്ടുകൾ', 'പട്ടിക & ടൈംലൈൻ', 'OMR −0.33', '45s ടൈമർ'],
+          bodyHtml: (deepPscHtml ||
             '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">1</span><div><h4>പ്രധാന പഠന പോയിന്റുകൾ (Key Revision Facts)</h4><p>ഓരോ പോയിന്റും പരീക്ഷയിൽ ആവർത്തിച്ച് ചോദിക്കുന്ന പ്രധാന വിവരങ്ങളാണ്:</p></div></div>' +
               '<div class="sr-explain-box"><ul class="sr-ml-list">' + pNotes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></div>' +
-            '</section>' +
-            '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">2</span><div><h4>OMR പരീക്ഷാ തന്ത്രം &amp; സമയം</h4></div></div>' +
+            '</section>') +
+            '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">★</span><div><h4>OMR പരീക്ഷാ തന്ത്രം &amp; സമയം</h4></div></div>' +
               '<div class="sr-two-col">' +
                 '<div class="sr-mini-card is-blue"><h5>✅ ശരിയായ ഉത്തരം</h5><p>ഓരോ ശരിയായ ഉത്തരത്തിനും <strong>+1 മാർക്ക്</strong> ലഭിക്കും.</p></div>' +
                 '<div class="sr-mini-card is-amber"><h5>⚠️ നെഗറ്റീവ് മാർക്കിംഗ്</h5><p>തെറ്റിയാൽ <strong>−0.33 മാർക്ക്</strong> കുറയും. ഉറപ്പില്ലാത്തവ ഒഴിവാക്കുക!</p></div>' +
               '</div>' +
               '<div class="sr-callout is-gold"><strong>⏱ 45 സെക്കൻഡ് ടൈമർ:</strong> സമയം കഴിഞ്ഞാൽ ചോദ്യം unattempted ആയി കണക്കാക്കും (നെഗറ്റീവ് മാർക്ക് കുറയില്ല).</div>' +
             '</section>',
-          ctaLabel: '✅ പഠിച്ചു കഴിഞ്ഞു — ക്വിസ് തുടങ്ങൂ →',
-          onStartQuiz: function () { window.khPscStart(sub.id); }
+          ctaLabel: '✅ പഠിച്ചു കഴിഞ്ഞു — സബ്‌ടോപ്പിക്കുകൾ കാണൂ →',
+          onStartQuiz: function () { window.khPscOpenSubject(sub.id); }
         });
         state.psc.showNotes = false;
         state.psc.subjectId = null;
