@@ -2231,6 +2231,7 @@ body.sbg-fullscreen .sbg-battle-cta{
 @media(prefers-reduced-motion:reduce){
   .bt-clouds span,.bt-kite-float,.bt-kite-string,.bt-charkhi,.bt-mover-boat.is-3d,
   .bt-tug-img,.bt-mover-rocket.is-3d,.bt-mover-gilli.is-3d,.sbg-apple-img,.sbg-hd-balloon{animation:none!important}
+  .bt-arena.bt-pull-p1 .bt-tug-img.is-left,.bt-arena.bt-pull-p2 .bt-tug-img.is-right,.bt-tug-img.is-winner{animation:none!important}
 }
 .bt-boat-img{
   position:relative;z-index:2;width:100%;height:100%;object-fit:contain;display:block;
@@ -2244,8 +2245,14 @@ body.sbg-fullscreen .sbg-battle-cta{
 }
 @keyframes btWakePulse{from{opacity:.65;transform:translateX(-50%) scaleY(.92)}to{opacity:.95;transform:translateX(-50%) scaleY(1.08)}}
 .bt-rope.is-3d{
-  width:96%;max-width:460px;padding:0;background:none;border:none;box-shadow:none;gap:0;
+  width:98%;max-width:620px;padding:0;background:none;border:none;box-shadow:none;gap:0;
   top:58%;align-items:center;justify-content:center;
+}
+.bt-rope-line{
+  position:absolute;left:1%;right:1%;top:50%;height:9px;z-index:1;border-radius:999px;
+  background:repeating-linear-gradient(125deg,#d9a05b 0 6px,#a16207 6px 12px);
+  border-top:1.5px solid #fef3c7;border-bottom:1.5px solid #713f12;
+  box-shadow:0 4px 8px rgba(0,0,0,.35);transform:translateY(-50%);
 }
 .bt-tug-img{
   width:44%;max-width:190px;height:auto;object-fit:contain;display:block;
@@ -2254,16 +2261,26 @@ body.sbg-fullscreen .sbg-battle-cta{
 .bt-tug-img.is-left{margin-right:-8px}
 .bt-tug-img.is-right{margin-left:-8px}
 .bt-rope-mid{
-  position:relative;flex:0 0 38px;height:10px;border-radius:999px;z-index:1;
-  background:repeating-linear-gradient(125deg,#d97706 0 6px,#92400e 6px 12px);
-  border:1.5px solid #fef3c7;box-shadow:0 4px 8px rgba(0,0,0,.35);
-  display:flex;align-items:center;justify-content:center;margin-top:16px;
+  position:relative;flex:1 1 auto;min-width:56px;height:10px;z-index:2;
+  display:flex;align-items:center;justify-content:center;transform:translateY(2px);
 }
-.bt-rope-mid .bt-knot{position:absolute;top:-22px;font-size:1.7rem;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+.bt-red-marker{
+  position:absolute;left:50%;top:-7px;width:15px;height:36px;transform:translateX(-50%);
+  background:linear-gradient(180deg,#ef4444,#b91c1c);border:1.5px solid #fecaca;border-radius:3px 3px 0 0;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);
+  filter:drop-shadow(0 3px 5px rgba(0,0,0,.4));
+}
+@keyframes btTugPullL{0%{transform:rotate(0) translateX(0)}35%{transform:rotate(-5deg) translateX(-7px)}100%{transform:rotate(0) translateX(0)}}
+@keyframes btTugPullR{0%{transform:rotate(0) translateX(0)}35%{transform:rotate(5deg) translateX(7px)}100%{transform:rotate(0) translateX(0)}}
+.bt-arena.bt-pull-p1 .bt-tug-img.is-left{animation:btTugPullL .5s ease-out}
+.bt-arena.bt-pull-p2 .bt-tug-img.is-right{animation:btTugPullR .5s ease-out}
+@keyframes btTugWin{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-10px) rotate(2deg)}}
+.bt-tug-img.is-winner{animation:btTugWin .45s ease-in-out infinite alternate}
 @media(max-width:759px){
   .bt-mover-boat.is-3d{width:64px;height:120px}
   .bt-tug-img{width:46%;max-width:155px}
-  .bt-rope-mid{margin-top:12px}
+  .bt-rope-mid{min-width:40px;transform:translateY(1px)}
+  .bt-red-marker{height:30px}
 }
 .bt-finish-line{
   position:absolute;top:16px;left:0;right:0;height:28px;z-index:4;
