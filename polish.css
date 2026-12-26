@@ -2331,6 +2331,260 @@ html:not([data-theme="light"]) .kh-btn-note{background:rgba(56,189,248,.16);colo
 .dp-study-body li{margin-bottom:.28rem}
 .dp-study-ex{background:#ffffff;border-left:4px solid #2563eb;padding:.52rem .75rem;border-radius:8px;color:#1e3a8a}
 .dp-study-tip{background:#fef3c7;border-left:4px solid #f59e0b;padding:.52rem .75rem;border-radius:8px;color:#78350f}
+
+/* =====================================================================
+   UNIFIED PREMIUM PORTAL, BRIEFING, QUIZ, RESULT & KERALA HUB THEME
+   Dark  = Velvet Midnight-Sapphire Glass + Warm Gold + Emerald/Sapphire
+   Light = Crisp Porcelain White + Royal Navy + Saffron Gold
+   Covers: Classes 5–10, SSC, CTET, RRB, Profile, GK, Kerala PSC & SCERT
+   ===================================================================== */
+
+/* ---- Chapter Cards Polish (subtle 3D lift + crisp bevels) ---- */
+#chaptersContainer .chapter-card{
+  transition:transform .16s cubic-bezier(.34,1.56,.64,1),box-shadow .16s ease,border-color .16s ease!important;
+}
+#chaptersContainer .chapter-card:hover{
+  transform:translateY(-4px)!important;
+}
+html:not([data-theme="light"]) #chaptersContainer .chapter-card:hover{
+  border-color:rgba(251,191,36,.55)!important;
+  box-shadow:0 14px 28px rgba(0,0,0,.42),0 0 0 1px rgba(251,191,36,.22)!important;
+}
+html[data-theme="light"] #chaptersContainer .chapter-card:hover{
+  border-color:#93c5fd!important;
+  box-shadow:0 14px 28px rgba(10,36,80,.14)!important;
+}
+html:not([data-theme="light"]) #chaptersContainer .chapter-card.active-chapter>div:last-child span{
+  box-shadow:0 4px 0 #9a3412,0 8px 18px rgba(249,115,22,.32)!important;
+}
+
+/* ---- Shared Premium Surface for Briefing, Quiz, Profile, GK & Kerala Hubs ---- */
+html:not([data-theme="light"]) #studentBriefingCard,
+html:not([data-theme="light"]) #studentQuizCard,
+html:not([data-theme="light"]) #profileCard,
+html:not([data-theme="light"]) #gkRoleView .app-card,
+html:not([data-theme="light"]) #keralaPscView .lp-card,
+html:not([data-theme="light"]) #keralaScertView .lp-card{
+  background:linear-gradient(165deg,#0d1d42 0%,#08142e 55%,#0b1a38 100%)!important;
+  border:1.5px solid rgba(251,191,36,.26)!important;
+  border-radius:24px!important;
+  color:#f1f5f9!important;
+  box-shadow:0 22px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+html[data-theme="light"] #studentBriefingCard,
+html[data-theme="light"] #studentQuizCard,
+html[data-theme="light"] #profileCard,
+html[data-theme="light"] #gkRoleView .app-card,
+html[data-theme="light"] #keralaPscView .lp-card,
+html[data-theme="light"] #keralaScertView .lp-card{
+  background:#ffffff!important;
+  border:1.5px solid #dbe4f0!important;
+  border-radius:24px!important;
+  color:#0f172a!important;
+  box-shadow:0 18px 42px rgba(10,25,78,.10)!important;
+}
+
+/* ---- Briefing Screen (#studentBriefingCard) Dark Mode Cohesion ---- */
+html:not([data-theme="light"]) #studentBriefingCard h3,
+html:not([data-theme="light"]) #studentBriefingCard #briefingChapterName,
+html:not([data-theme="light"]) #studentBriefingCard #levelSelectorBox>div:first-child,
+html:not([data-theme="light"]) #studentBriefingCard #languageSelectorBox>div:first-child{
+  color:#f8fafc!important;
+}
+html:not([data-theme="light"]) #studentBriefingCard p{color:#cbd5e1!important}
+html:not([data-theme="light"]) #studentBriefingCard #levelSelectorBox{
+  background:rgba(245,158,11,.10)!important;border:1.5px solid rgba(245,158,11,.35)!important;
+  border-radius:16px!important;
+}
+html:not([data-theme="light"]) #studentBriefingCard #levelSelectorBox label{
+  background:rgba(15,23,42,.65)!important;border-color:rgba(251,191,36,.42)!important;color:#fde68a!important;
+}
+html:not([data-theme="light"]) #studentBriefingCard #levelSelectorBox>div:last-child{color:#fcd34d!important}
+html:not([data-theme="light"]) #studentBriefingCard #languageSelectorBox{
+  background:rgba(56,189,248,.10)!important;border:1.5px solid rgba(56,189,248,.35)!important;
+  border-radius:16px!important;
+}
+html:not([data-theme="light"]) #studentBriefingCard #languageSelectorBox label{
+  background:rgba(15,23,42,.65)!important;border-color:rgba(125,211,252,.45)!important;color:#bae6fd!important;
+}
+html:not([data-theme="light"]) #studentBriefingCard #languageSelectorBox>div:last-child{color:#93c5fd!important}
+/* Clean inner info cards inside briefing */
+html:not([data-theme="light"]) #studentBriefingCard>div[style*="#f8fafc"]{
+  background:rgba(255,255,255,.06)!important;border:1.5px solid rgba(255,255,255,.14)!important;
+  border-radius:16px!important;color:#e2e8f0!important;
+}
+html:not([data-theme="light"]) #studentBriefingCard>div[style*="#f8fafc"] div,
+html:not([data-theme="light"]) #studentBriefingCard>div[style*="#f8fafc"] span{
+  color:#e2e8f0!important;
+}
+html:not([data-theme="light"]) #studentBriefingCard>div[style*="#fff7ed"]:not(#levelSelectorBox){
+  background:rgba(245,158,11,.13)!important;border:1.5px solid rgba(245,158,11,.42)!important;
+  border-radius:14px!important;color:#fde68a!important;
+}
+/* Quick Study card inside dark Briefing */
+html:not([data-theme="light"]) .dp-study-card{
+  background:rgba(15,35,76,.78)!important;border:1.5px solid rgba(96,165,250,.42)!important;color:#f1f5f9!important;
+}
+html:not([data-theme="light"]) .dp-study-card summary{
+  background:linear-gradient(135deg,rgba(37,99,235,.32),rgba(15,35,76,.85))!important;color:#bfdbfe!important;
+}
+html:not([data-theme="light"]) .dp-study-card summary span{color:#fde68a!important}
+html:not([data-theme="light"]) .dp-study-body ul{color:#e2e8f0!important}
+html:not([data-theme="light"]) .dp-study-ex{
+  background:rgba(2,6,23,.55)!important;border-left-color:#38bdf8!important;color:#bae6fd!important;
+}
+html:not([data-theme="light"]) .dp-study-tip{
+  background:rgba(245,158,11,.14)!important;border-left-color:#fbbf24!important;color:#fde68a!important;
+}
+#studentBriefingCard .btn-saffron-primary{
+  border-radius:999px!important;padding:.88rem 1.4rem!important;font-size:.98rem!important;
+  box-shadow:0 5px 0 #b45309,0 12px 24px rgba(245,158,11,.35)!important;
+}
+#studentBriefingCard .btn-secondary{
+  border-radius:999px!important;font-weight:800!important;
+}
+html:not([data-theme="light"]) #studentBriefingCard .btn-secondary{
+  background:rgba(255,255,255,.10)!important;color:#f8fafc!important;border:1.5px solid rgba(255,255,255,.28)!important;
+}
+
+/* ---- Live Quiz Screen (#studentQuizCard) Premium Arena ---- */
+#studentQuizCard{padding:1.25rem 1.35rem!important}
+#quizModeBanner{
+  border-radius:999px!important;padding:.45rem 1rem!important;letter-spacing:.03em;
+}
+html:not([data-theme="light"]) #quizModeBanner{
+  background:rgba(220,38,38,.20)!important;border-color:rgba(248,113,113,.52)!important;color:#fecaca!important;
+}
+html:not([data-theme="light"]) #studentQuizCard .student-trophy-bar{
+  background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.14)!important;
+  border-radius:14px!important;padding:.55rem .85rem!important;
+}
+html:not([data-theme="light"]) #quizActiveStudentName{color:#f8fafc!important}
+html:not([data-theme="light"]) #quizActiveStudentSec{
+  background:rgba(251,191,36,.20)!important;color:#fde68a!important;
+}
+html:not([data-theme="light"]) #studentQuizCard .quiz-statusbar{
+  background:rgba(2,6,23,.42)!important;border:1px solid rgba(255,255,255,.12)!important;
+  border-radius:14px!important;padding:.5rem .9rem!important;margin:.6rem 0!important;
+}
+html:not([data-theme="light"]) #quizCounter{
+  background:rgba(56,189,248,.18)!important;color:#bae6fd!important;border-radius:999px!important;padding:.28rem .78rem!important;
+}
+html:not([data-theme="light"]) #quizScoreTracker{color:#fbbf24!important;font-size:.98rem!important}
+html:not([data-theme="light"]) #studentQuizCard .timer-text{color:#f8fafc!important;font-weight:900!important}
+html:not([data-theme="light"]) #studentQuizCard .timer-circle-bg{stroke:rgba(255,255,255,.16)!important}
+html:not([data-theme="light"]) #qTopic{
+  background:rgba(251,191,36,.16)!important;color:#fde68a!important;border:1px solid rgba(251,191,36,.35)!important;
+  border-radius:999px!important;padding:.25rem .78rem!important;font-weight:800!important;
+}
+html:not([data-theme="light"]) #studentQuizCard .question-text{
+  background:rgba(255,255,255,.06)!important;border:1.5px solid rgba(255,255,255,.16)!important;
+  border-radius:18px!important;padding:1.15rem 1.25rem!important;color:#f8fafc!important;
+  font-size:clamp(1.06rem,2.2vw,1.26rem)!important;line-height:1.55!important;margin:.75rem 0 1rem!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10)!important;
+}
+html[data-theme="light"] #studentQuizCard .question-text{
+  background:#f8fafc!important;border:1.5px solid #cbd5e1!important;border-radius:18px!important;
+  padding:1.15rem 1.25rem!important;color:#0f172a!important;
+  font-size:clamp(1.06rem,2.2vw,1.26rem)!important;line-height:1.55!important;margin:.75rem 0 1rem!important;
+}
+/* Sculpted 3D Answer Option Cards */
+#studentQuizCard .option-btn,
+#studentQuizCard #qOptions button{
+  border-radius:14px!important;padding:.85rem 1rem!important;min-height:52px!important;
+  font-weight:700!important;text-align:left!important;
+  transition:transform .12s cubic-bezier(.34,1.56,.64,1),border-color .14s ease,box-shadow .14s ease!important;
+}
+html:not([data-theme="light"]) #studentQuizCard #qOptions button:not(.correct):not(.wrong){
+  background:linear-gradient(180deg,#1b2e59 0%,#122042 100%)!important;
+  border:1.5px solid rgba(255,255,255,.18)!important;color:#f1f5f9!important;
+  box-shadow:0 4px 0 #071024,0 8px 16px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+html:not([data-theme="light"]) #studentQuizCard #qOptions button:not(:disabled):hover{
+  transform:translateY(-2px)!important;border-color:#fbbf24!important;
+}
+html[data-theme="light"] #studentQuizCard #qOptions button:not(.correct):not(.wrong){
+  background:#ffffff!important;border:1.5px solid #cbd5e1!important;color:#0f172a!important;
+  box-shadow:0 4px 0 #e2e8f0,0 8px 14px rgba(15,23,42,.06)!important;
+}
+html[data-theme="light"] #studentQuizCard #qOptions button:not(:disabled):hover{
+  transform:translateY(-2px)!important;border-color:#2563eb!important;
+}
+#studentQuizCard #qOptions button.correct{
+  background:linear-gradient(135deg,#16a34a,#15803d)!important;border-color:#86efac!important;color:#ffffff!important;
+  box-shadow:0 0 18px rgba(34,197,94,.45)!important;
+}
+#studentQuizCard #qOptions button.wrong{
+  background:linear-gradient(135deg,#dc2626,#b91c1c)!important;border-color:#fca5a5!important;color:#ffffff!important;
+  box-shadow:0 0 18px rgba(239,68,68,.40)!important;
+}
+html:not([data-theme="light"]) #studentQuizCard #qOptions button.correct .option-letter,
+html:not([data-theme="light"]) #studentQuizCard #qOptions button.wrong .option-letter{
+  background:rgba(255,255,255,.24)!important;color:#ffffff!important;
+}
+html:not([data-theme="light"]) #studentQuizCard #qOptions button:not(.correct):not(.wrong) .option-letter{
+  background:rgba(251,191,36,.18)!important;color:#fde68a!important;
+}
+html:not([data-theme="light"]) #studentQuizCard #qOptions button:not(.correct):not(.wrong) .option-text{
+  color:#f1f5f9!important;
+}
+html:not([data-theme="light"]) #studentQuizCard .explanation-box{
+  background:rgba(15,35,76,.85)!important;border:1.5px solid rgba(96,165,250,.45)!important;
+  color:#e2e8f0!important;border-radius:14px!important;
+}
+#btnNext{
+  border-radius:999px!important;padding:.78rem 1.8rem!important;font-weight:900!important;
+  box-shadow:0 5px 0 #075985,0 12px 22px rgba(2,132,199,.35)!important;
+}
+
+/* ---- Result Screen (#quizResultArea) Glowing Golden Score Ring ---- */
+#finalScoreVal{
+  width:128px!important;height:128px!important;font-size:2.1rem!important;
+  background:linear-gradient(160deg,#fef3c7,#fde68a)!important;
+  border:5px solid #f59e0b!important;color:#78350f!important;
+  box-shadow:0 0 38px rgba(245,158,11,.42),inset 0 2px 8px rgba(255,255,255,.7)!important;
+}
+html:not([data-theme="light"]) #resultHeaderTitle{color:#fde68a!important}
+html:not([data-theme="light"]) #feedbackText{color:#cbd5e1!important}
+#btnAfterQuizAction{
+  border-radius:999px!important;box-shadow:0 5px 0 #b45309,0 12px 24px rgba(245,158,11,.35)!important;
+}
+
+/* ---- Kerala PSC & SCERT Dark Mode Text Cohesion ---- */
+html:not([data-theme="light"]) #keralaPscView .lp-h,
+html:not([data-theme="light"]) #keralaScertView .lp-h,
+html:not([data-theme="light"]) #keralaPscView .kh-notes-title,
+html:not([data-theme="light"]) #keralaScertView .kh-notes-title,
+html:not([data-theme="light"]) #keralaScertView .kh-note-sec h4,
+html:not([data-theme="light"]) #keralaPscView .kh-done h3,
+html:not([data-theme="light"]) #keralaScertView .kh-done h3{
+  color:#fde68a!important;
+}
+html:not([data-theme="light"]) #keralaPscView .lp-note,
+html:not([data-theme="light"]) #keralaScertView .lp-note,
+html:not([data-theme="light"]) #keralaPscView .kh-notes-sub,
+html:not([data-theme="light"]) #keralaScertView .kh-notes-sub,
+html:not([data-theme="light"]) #keralaPscView .kh-qtitle,
+html:not([data-theme="light"]) #keralaScertView .kh-qtitle{
+  color:#e2e8f0!important;
+}
+html:not([data-theme="light"]) #keralaPscView .kh-notes-list,
+html:not([data-theme="light"]) #keralaScertView .kh-notes-list{
+  background:rgba(15,35,76,.78)!important;border-color:rgba(96,165,250,.40)!important;color:#f1f5f9!important;
+}
+html:not([data-theme="light"]) #keralaScertView .kh-note-ex{
+  background:rgba(2,6,23,.55)!important;border-left-color:#38bdf8!important;color:#bae6fd!important;
+}
+html:not([data-theme="light"]) #keralaScertView .kh-note-tip{
+  background:rgba(245,158,11,.14)!important;border-left-color:#fbbf24!important;color:#fde68a!important;
+}
+html:not([data-theme="light"]) #keralaPscView .kh-mini-back,
+html:not([data-theme="light"]) #keralaScertView .kh-mini-back{
+  border-color:rgba(255,255,255,.32)!important;color:#e2e8f0!important;
+}
+html:not([data-theme="light"]) #keralaScertView .kh-med-inline{
+  border-color:#38bdf8!important;color:#bae6fd!important;
+}
 .kh-head{text-align:center;margin-bottom:1.15rem}
 .kh-head .lp-h{margin:.45rem 0 .35rem}
 .kh-neg-toggle{
