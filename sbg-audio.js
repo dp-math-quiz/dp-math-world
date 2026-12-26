@@ -20,6 +20,25 @@
   var ambGame = null;
   var chendaTimer = null;
 
+  /* ---- Pro Hybrid Real MP3 Audio Layer (drop-in ready!) ----
+   * Set REAL_AUDIO_ENABLED = true once you upload studio/AI .mp3 clips to audio/
+   * Zero 404 console spam while disabled; seamless fallback to Web Audio SFX! */
+  var REAL_AUDIO_ENABLED = false;
+  var mp3Cache = {};
+  function playMp3(path, vol, loop) {
+    if (!REAL_AUDIO_ENABLED || !soundOn()) return false;
+    try {
+      var a = mp3Cache[path];
+      if (!a) { a = new Audio(path); a.preload = 'auto'; mp3Cache[path] = a; }
+      a.loop = !!loop;
+      a.volume = typeof vol === 'number' ? vol : 0.9;
+      a.currentTime = 0;
+      var p = a.play();
+      if (p && p.catch) p.catch(function () {});
+      return true;
+    } catch (e) { return false; }
+  }
+
   function soundOn() {
     try { return localStorage.getItem('dpStrongBaseSound') !== 'off'; } catch (e) { return true; }
   }
@@ -206,21 +225,22 @@
         src.start(); lfo.start();
         ambNode = src; ambLfo = lfo;
       } else if (gameId === 'kite' || gameId === 'tug' || gameId === 'gilli' || gameId === 'kancha') {
-        // Breezy sunlit sky wind / open village maidan breeze
+        // Breezy sunlit sky wind with gentle paper-flutter modulation for Patangbaazi!
+        if (gameId === 'kite' && playMp3('audio/sfx/kite-wind.mp3', 0.42, true)) return;
         var wSrc = ctx.createBufferSource();
         wSrc.buffer = makeNoiseBuffer(ctx, 4.0);
         wSrc.loop = true;
         var bp = ctx.createBiquadFilter();
         bp.type = 'bandpass';
-        bp.frequency.setValueAtTime(gameId === 'kite' ? 680 : 420, ctx.currentTime);
-        bp.Q.setValueAtTime(0.9, ctx.currentTime);
+        bp.frequency.setValueAtTime(gameId === 'kite' ? 760 : 420, ctx.currentTime);
+        bp.Q.setValueAtTime(gameId === 'kite' ? 1.15 : 0.9, ctx.currentTime);
         var wlfo = ctx.createOscillator();
         var wlfoG = ctx.createGain();
-        wlfo.frequency.setValueAtTime(0.22, ctx.currentTime);
-        wlfoG.gain.setValueAtTime(gameId === 'kite' ? 280 : 120, ctx.currentTime);
+        wlfo.frequency.setValueAtTime(gameId === 'kite' ? 0.55 : 0.22, ctx.currentTime);
+        wlfoG.gain.setValueAtTime(gameId === 'kite' ? 380 : 120, ctx.currentTime);
         wlfo.connect(wlfoG); wlfoG.connect(bp.frequency);
         wSrc.connect(bp); bp.connect(g);
-        g.gain.exponentialRampToValueAtTime(gameId === 'kite' ? 0.055 : 0.04, ctx.currentTime + 0.7);
+        g.gain.exponentialRampToValueAtTime(gameId === 'kite' ? 0.085 : 0.04, ctx.currentTime + 0.7);
         wSrc.start(); wlfo.start();
         ambNode = wSrc; ambLfo = wlfo;
       } else if (gameId === 'spacerace') {
@@ -271,13 +291,18 @@
 
   function kiteWhoosh() {
     if (!soundOn()) return;
+    if (playMp3('audio/sfx/kite-zip.mp3', 0.85, false)) return;
     var ctx = ctxGet();
     if (!ctx) return;
     var t = ctx.currentTime;
-    // Crisp sky wind whoosh + manjha string zip + bright bell!
-    noiseSweep(ctx, t, 0.38, 360, 2100, 1.1, 0.20);
-    tone(ctx, 740, t + 0.04, 0.12, 'sine', 0.12, 1280);
-    tone(ctx, 1046, t + 0.12, 0.22, 'triangle', 0.13);
+    // Crisp sky wind whoosh + fluttering paper flap + wooden charkhi spool clicks!
+    noiseSweep(ctx, t, 0.42, 340, 2300, 1.05, 0.24);
+    noiseSweep(ctx, t + 0.14, 0.12, 920, 520, 2.0, 0.14);
+    [0, 0.045, 0.09].forEach(function (off) {
+      tone(ctx, 1320 + off * 2200, t + off, 0.03, 'square', 0.06, 880);
+    });
+    tone(ctx, 740, t + 0.05, 0.12, 'sine', 0.12, 1340);
+    tone(ctx, 1046, t + 0.14, 0.22, 'triangle', 0.13);
   }
 
   function rocketTurbo() {
@@ -393,6 +418,12 @@
     kidChime: kidChime,
     wrong: wrong,
     speak: speak,
+    playMp3: playMp3,
+    playVoiceClip: function (name) {
+      var lang = typeof global.sbgLang === 'function' ? global.sbgLang() : 'en';
+      return playMp3('audio/voice/' + lang + '/' + name + '.mp3', 0.95, false);
+    },
+    setRealAudioEnabled: function (on) { REAL_AUDIO_ENABLED = !!on; },
     syncMute: syncMute
   };
 })(window);
