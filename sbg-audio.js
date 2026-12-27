@@ -63,7 +63,7 @@
     ta: ALL_CLIPS,
     te: ALL_CLIPS
   };
-  var AUDIO_VER = '20261227-voice70';
+  var AUDIO_VER = '20261227-voiceclean1';
   var mp3Cache = {};
   var activeVoiceEl = null;
   var unlocked = false;

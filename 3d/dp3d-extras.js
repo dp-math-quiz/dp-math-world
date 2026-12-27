@@ -13,7 +13,7 @@
 (function (global) {
   'use strict';
 
-  var CLIP_VER = '20261227-voice70';
+  var CLIP_VER = '20261227-voiceclean1';
   var activeClip = null;
 
   function soundOn() {
