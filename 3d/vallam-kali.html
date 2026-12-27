@@ -74,6 +74,11 @@
       cursor: pointer; font-family: inherit;
     }
     .diff-btn.is-on { background: #0284c7; border-color: #7dd3fc; color: #fff; box-shadow: 0 0 14px rgba(56,189,248,0.45); }
+    .diff-btn.is-locked { opacity: 0.55; cursor: not-allowed; }
+    .gate-note { font-size: 0.84rem; color: #fde68a; font-weight: 800; margin-bottom: 12px; line-height: 1.45; }
+    .gate-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+    .gate-link { display: inline-block; border-radius: 999px; padding: 11px 22px; font-weight: 900; font-size: 0.95rem; text-decoration: none; color: #fff; background: linear-gradient(135deg,#0284c7,#1d4ed8); box-shadow: 0 5px 0 #0c2a5e; }
+    .gate-link.wa { background: linear-gradient(135deg,#22c55e,#15803d); box-shadow: 0 5px 0 #14532d; }
     .start-btn {
       border: none; border-radius: 999px; padding: 13px 34px; cursor: pointer; font-family: inherit;
       font-size: 1.08rem; font-weight: 900; color: #fff;
@@ -84,6 +89,11 @@
     .start-btn:hover { transform: translateY(-2px); }
     .start-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #9a3412; }
     .hint-keys { margin-top: 12px; font-size: 0.76rem; color: #93c5fd; font-weight: 700; }
+    .mode-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .name-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .name-in { border: 1.5px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.1); color: #fff;
+      border-radius: 999px; padding: 8px 14px; font-weight: 800; font-family: inherit; width: 150px; text-align: center; }
+    .name-in::placeholder { color: #93c5fd; }
 
     /* Bottom Floating Maths Panel */
     .quiz-dock {
@@ -138,7 +148,7 @@
   <canvas id="c3d" aria-label="3D Kerala Snake Boat Race"></canvas>
 
   <div class="hud-top">
-    <a class="pill" href="../" id="backLink">← DP MATH WORLD</a>
+    <a class="pill" href="../#foundation" id="backLink">← Strong Base</a>
     <div class="hud-right">
       <button type="button" class="pill" id="camBtn" title="Switch Camera">🎥 Chase</button>
       <button type="button" class="pill" id="langBtn">മലയാളം</button>
@@ -173,12 +183,22 @@
       <div class="badge">THREE.JS REAL-TIME 3D PROTOTYPE</div>
       <h1 id="ovTitle">🚤 3D Vallam Kali</h1>
       <p id="ovSub">Real 3D Kerala backwaters with undulating waves, swaying riverbank grass, coconut palms, articulated rowing crews &amp; splashing water droplets!</p>
+      <div class="mode-row" id="modeRow">
+        <button type="button" class="diff-btn is-on" data-mode="computer">🤖 Play with Computer</button>
+        <button type="button" class="diff-btn" data-mode="player">👥 Play with Another Player</button>
+      </div>
+      <div class="name-row" id="nameRow">
+        <input class="name-in" id="team1Name" maxlength="18" placeholder="🔵 Team 1 name" autocomplete="off" />
+        <input class="name-in" id="team2Name" maxlength="18" placeholder="🤖 Computer" autocomplete="off" disabled />
+      </div>
       <div class="diff-row" id="diffRow">
         <button type="button" class="diff-btn is-on" data-diff="1">🟢 Easy</button>
         <button type="button" class="diff-btn" data-diff="2">🟡 Moderate</button>
         <button type="button" class="diff-btn" data-diff="3">🔴 Hard</button>
       </div>
+      <p class="gate-note" id="gateNote" style="display:none"></p>
       <button type="button" class="start-btn" id="startBtn">▶ Start 3D Race</button>
+      <div class="gate-actions" id="gateActions" style="display:none"></div>
       <div class="hint-keys" id="ovHint">⌨️ Keyboard: ← → ↑ ↓ to move · Enter / Space (or 1–4) to Row!</div>
     </div>
   </div>
@@ -191,34 +211,122 @@
     let lang = 'en';
     const UI = {
       en: {
-        back: '← DP MATH WORLD', langSwitch: 'മലയാളം',
+        back: '← Strong Base', langSwitch: 'മലയാളം',
         title: '🚤 3D Vallam Kali',
         sub: 'Real GLSL Kerala backwaters with Fresnel sun reflections, V-wake foam, 3,200+ swaying grass blades, tiled-roof houses, lotus blooms & rowing crews!',
         easy: '🟢 Easy', mod: '🟡 Moderate', hard: '🔴 Hard',
         start: '▶ Start 3D Race', again: '🔄 Race Again',
         hint: '⌨️ Keyboard: ← → ↑ ↓ to pick · Enter / Space (or 1–4) to Row!',
         you: '🔵 YOU', rival: '🟠 RIVAL', row: 'Answer to row faster!',
+        vsComputer: '🤖 Play with Computer', vsPlayer: '👥 Play with Another Player',
+        team1Ph: '🔵 Team 1 name', team2Ph: '🟠 Team 2 name', computer: '🤖 Computer',
+        turn: 'turn — answer to row!',
         good: '⚡ TURBO ROWING!', miss: 'Splash! Try the next one!',
         winT: '🏆 Champion!', winS: 'Your Chundan Vallam crossed the finish first!',
         loseT: '👏 Great Race!', loseS: 'So close! Row again to beat the rival boat!',
-        go: 'GO!'
+        go: 'GO!',
+        loginT: '🔐 Login Required', loginS: '3D Vallam Kali is for registered members. Login/register free — during the trial Free Mode everything is free after login.',
+        loginBtn: '🔐 Login / Register Free', backSb: '← Strong Base',
+        teaserNote: '🆓 Free explore: Easy Vallam Kali is free for registered members. Moderate/Hard unlock free with any Premium pack (Strong Base Additional Free Pack), or the ₹299/year bundle.',
+        premiumBtn: '⭐ Go Premium — ₹299/year', lobbyBtn: '🎮 Strong Base Lobby'
       },
       ml: {
-        back: '← DP MATH WORLD', langSwitch: 'English',
+        back: '← Strong Base', langSwitch: 'English',
         title: '🚤 3D വള്ളംകളി',
         sub: 'സൂര്യപ്രകാശം തിളങ്ങുന്ന 3D പുഴ, V-wake പത, കാറ്റിലാടുന്ന 3,200+ പുൽക്കൊടികൾ, ഓടിട്ട വീടുകൾ, താമരപ്പൂക്കൾ, തുഴയുന്ന സംഘം!',
         easy: '🟢 ഈസി', mod: '🟡 മോഡറേറ്റ്', hard: '🔴 ഹാർഡ്',
         start: '▶ 3D മത്സരം തുടങ്ങൂ', again: '🔄 വീണ്ടും കളിക്കൂ',
         hint: '⌨️ കീബോർഡ്: ← → ↑ ↓ തിരഞ്ഞെടുക്കൂ · Enter / Space (അല്ലെങ്കിൽ 1–4) തുഴയൂ!',
         you: '🔵 നിങ്ങൾ', rival: '🟠 എതിരാളി', row: 'വേഗം തുഴയാൻ ഉത്തരം പറയൂ!',
+        vsComputer: '🤖 Computer-നോട് കളിക്കൂ', vsPlayer: '👥 മറ്റൊരു കളിക്കാരനോട്',
+        team1Ph: '🔵 Team 1 പേര്', team2Ph: '🟠 Team 2 പേര്', computer: '🤖 Computer',
+        turn: 'ഊഴം — ഉത്തരം പറഞ്ഞ് തുഴയൂ!',
         good: '⚡ സൂപ്പർ തുഴച്ചിൽ!', miss: 'അടുത്ത ചോദ്യത്തിൽ പിടിക്കാം!',
         winT: '🏆 വിജയി!', winS: 'നിങ്ങളുടെ ചുണ്ടൻവള്ളം ആദ്യം ഫിനിഷിലെത്തി!',
         loseT: '👏 നല്ല മത്സരം!', loseS: 'അടുത്ത തവണ തീർച്ചയായും ജയിക്കാം!',
-        go: 'പോ!'
+        go: 'പോ!',
+        loginT: '🔐 ലോഗിൻ ആവശ്യമാണ്', loginS: '3D വള്ളംകളി registered members-ന് മാത്രം. സൗജന്യമായി login/register ചെയ്യൂ — trial Free Mode-ൽ login ചെയ്താൽ എല്ലാം free ആണ്.',
+        loginBtn: '🔐 Login / Register Free', backSb: '← Strong Base',
+        teaserNote: '🆓 Free explore: Easy വള്ളംകളി registered members-ന് free ആണ്. Moderate/Hard ഏത് Premium pack എടുത്താലും free ആയി unlock ആകും (Strong Base Additional Free Pack), അല്ലെങ്കിൽ ₹299/year bundle.',
+        premiumBtn: '⭐ Go Premium — ₹299/year', lobbyBtn: '🎮 Strong Base Lobby'
       }
     };
 
     const $ = id => document.getElementById(id);
+
+    // ---------- No guest mode gate (Dibin, 2026-12-26) ----------
+    // Main site refreshes dp3dAccess_v1 (level full|teaser, 30-day
+    // expiry) on login/restore, so a returning logged-in user
+    // opening this direct link is recognised without re-login and
+    // without loading the Firebase SDK here. School PIN device
+    // session is also recognised directly. No valid flag/session
+    // = login screen, never play. Client-side access control,
+    // not DRM (same as the rest of the site's gating).
+    function istToday() {
+      try {
+        return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata',
+          year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      } catch (e) { return new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10); }
+    }
+    function readGateAccess() {
+      try {
+        var school = JSON.parse(localStorage.getItem('dpMathSchoolSession_v1') || 'null');
+        if (school && school.expiresAt && Date.now() < Number(school.expiresAt)) return 'full';
+      } catch (e) {}
+      try {
+        var rec = JSON.parse(localStorage.getItem('dp3dAccess_v1') || 'null');
+        if (rec && rec.expiresAt && Date.now() < Number(rec.expiresAt) &&
+            (rec.level === 'full' || rec.level === 'teaser')) return rec.level;
+      } catch (e) {}
+      return 'login';
+    }
+    const gateAccess = readGateAccess();
+    // Free registered member explores Easy Vallam Kali free with
+    // no daily cap (Dibin, 2026-12-26); Moderate/Hard need full
+    // access (any Premium pack / bundle / PIN / Free Mode).
+    function gateAllowsRace() {
+      if (gateAccess === 'full') return true;
+      if (gateAccess === 'teaser') return diff === 1;
+      return false;
+    }
+    function applyGateUi() {
+      const t = UI[lang];
+      const note = $('gateNote'), actions = $('gateActions');
+      const dBtns = [...$('diffRow').children];
+      if (gateAccess === 'login') {
+        $('ovTitle').textContent = t.loginT;
+        $('ovSub').textContent = t.loginS;
+        $('diffRow').style.display = 'none';
+        $('modeRow').style.display = 'none';
+        $('nameRow').style.display = 'none';
+        $('startBtn').style.display = 'none';
+        $('ovHint').style.display = 'none';
+        note.style.display = 'none';
+        actions.style.display = 'flex';
+        actions.innerHTML =
+          '<a class="gate-link" id="gateLoginBtn" href="../#member-login">' + t.loginBtn + '</a>' +
+          '<a class="gate-link" href="../#foundation">' + t.lobbyBtn + '</a>';
+        const lb = $('gateLoginBtn');
+        if (lb) lb.onclick = () => {
+          try { sessionStorage.setItem('dpPendingView_v1', '3d'); } catch (e) {}
+        };
+        return;
+      }
+      if (gateAccess === 'teaser') {
+        dBtns.forEach(b => {
+          const locked = Number(b.dataset.diff) > 1;
+          b.classList.toggle('is-locked', locked);
+          b.setAttribute('aria-disabled', String(locked));
+          if (locked && !b.textContent.includes('🔒')) b.textContent += ' 🔒';
+        });
+        diff = 1;
+        dBtns.forEach(x => x.classList.toggle('is-on', Number(x.dataset.diff) === 1));
+        note.textContent = t.teaserNote;
+        note.style.display = 'block';
+        actions.style.display = 'none';
+      }
+    }
+
     let soundOn = true, audioCtx = null, waterGain = null, chendaTimer = null;
 
     function unlockAudio() {
@@ -449,7 +557,6 @@
         let h = Math.max(-0.5, (distFromWater / 12) * 2.1 - 0.35);
         h += Math.sin(lz * 0.08 + side) * 0.32 + Math.cos(lx * 0.22 + lz * 0.12) * 0.18;
         p.setY(i, h);
-        // Subtle tint blending real grass texture down to wet shore mud
         if (distFromWater < 2.8) colors.push(0.72, 0.56, 0.42);
         else if (distFromWater < 5.5) colors.push(0.84, 0.90, 0.74);
         else colors.push(0.92, 1.0, 0.88);
@@ -461,7 +568,6 @@
       mesh.position.set(side * 33, 0, -RACE_LEN * 0.45);
       mesh.receiveShadow = true;
       scene.add(mesh);
-      // Wet shoreline mud ribbon
       const mud = new THREE.Mesh(
         new THREE.PlaneGeometry(4.2, 260, 4, 20),
         new THREE.MeshStandardMaterial({ map: mudTex, roughness: 0.78 })
@@ -554,7 +660,7 @@
       addKeralaHouse(32, z - 16, 1);
     }
 
-    // ---------- 3D Kerala Coconut Palms (Real Bark PBR Texture!) ----------
+    // ---------- 3D Kerala Coconut Palms ----------
     const palms = [];
     const trunkMat = new THREE.MeshStandardMaterial({ map: barkTex, color: 0xcca886, roughness: 0.92 });
     const frondMat = new THREE.MeshStandardMaterial({ color: 0x1e6f2d, roughness: 0.65, side: THREE.DoubleSide });
@@ -645,14 +751,12 @@
     }
 
     // ---------- Async Poly Haven CC0 Photoscanned 3D Models (Grass, Ferns, Mossy Rocks!) ----------
-    // Instant play first; upgrades riverbank foliage seamlessly with real scanned 3D assets!
     const gltfLoader = new GLTFLoader();
     gltfLoader.setCrossOrigin('anonymous');
     function scatterGltf(url, count, minD, maxD, minScale, maxScale, hideFallback) {
       gltfLoader.load(url, (gltf) => {
-        const root = gltf.scene;
         const sample = [];
-        root.traverse(obj => { if (obj.isMesh && obj.geometry) sample.push(obj); });
+        gltf.scene.traverse(obj => { if (obj.isMesh && obj.geometry) sample.push(obj); });
         if (!sample.length) return;
         const transforms = [];
         for (let i = 0; i < count; i++) {
@@ -800,6 +904,19 @@
 
     // ---------- Maths Quiz & Game Logic ----------
     let diff = 1, targetScore = 10, gameActive = false, rivalTimer = null;
+    let raceMode = 'computer', turn = 1;
+    const BOT = { 1: { ms: 4600, acc: 0.60 }, 2: { ms: 3400, acc: 0.80 }, 3: { ms: 2500, acc: 0.92 } };
+    function teamName(n) {
+      const v = ($(n === 1 ? 'team1Name' : 'team2Name').value || '').trim();
+      if (n === 2 && raceMode === 'computer') return UI[lang].computer;
+      return v || (n === 1 ? '🔵 Team 1' : '🟠 Team 2');
+    }
+    function stopAllAudio3d() {
+      stopChenda();
+      if (rivalTimer) { clearInterval(rivalTimer); rivalTimer = null; }
+      if (waterGain && audioCtx) { try { waterGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.05); } catch (e) {} }
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+    }
     let curQ = null, focusIdx = 0, locked = false, camMode = 0;
     const camNames = ['🎥 Chase', '🎥 Side', '🎥 Drone'];
 
@@ -822,7 +939,8 @@
     function renderQ() {
       curQ = genQ(); locked = false; focusIdx = 0;
       $('qText').textContent = curQ.text;
-      $('qStatus').textContent = UI[lang].row;
+      $('qStatus').textContent = raceMode === 'player'
+        ? `${teamName(turn)} ${UI[lang].turn}` : UI[lang].row;
       $('qStatus').style.color = '#86efac';
       $('optGrid').innerHTML = curQ.options.map((v, i) =>
         `<button type="button" class="opt-btn${i === focusIdx ? ' is-focus' : ''}" data-i="${i}"><small>${i + 1}</small>${v}</button>`
@@ -836,23 +954,25 @@
     }
     function updateHud() {
       const t = UI[lang];
-      $('p1Meta').textContent = `${t.you}: ${boat1.score} / ${targetScore}`;
-      $('p2Meta').textContent = `${t.rival}: ${boat2.score} / ${targetScore}`;
+      $('p1Meta').textContent = `${teamName(1)}: ${boat1.score} / ${targetScore}`;
+      $('p2Meta').textContent = `${teamName(2)}: ${boat2.score} / ${targetScore}`;
       const meters = Math.min(RACE_LEN, Math.round(Math.abs(boat1.z)));
       $('distMeta').textContent = `${meters}m / ${RACE_LEN}m`;
       $('dot1').style.left = Math.min(98, 2 + (boat1.score / targetScore) * 96) + '%';
       $('dot2').style.left = Math.min(98, 2 + (boat2.score / targetScore) * 96) + '%';
     }
 
-    function finish(win) {
+    function finish(win, winnerBoat) {
       gameActive = false; stopChenda();
       if (rivalTimer) { clearInterval(rivalTimer); rivalTimer = null; }
+      const winnerName = winnerBoat ? teamName(winnerBoat) : (win ? teamName(1) : teamName(2));
       $('quizDock').style.display = 'none';
       const t = UI[lang];
-      $('ovTitle').textContent = win ? t.winT : t.loseT;
-      $('ovSub').textContent = `${win ? t.winS : t.loseS}  (${boat1.score} – ${boat2.score})`;
+      $('ovTitle').textContent = raceMode === 'player' ? `🏆 ${winnerName}` : (win ? t.winT : t.loseT);
+      $('ovSub').textContent = `${raceMode === 'player' ? winnerName + ' 🏆' : (win ? t.winS : t.loseS)}  (${boat1.score} – ${boat2.score})`;
       $('startBtn').textContent = t.again;
       $('startOverlay').style.display = 'flex';
+      if (gateAccess === 'teaser') applyGateUi();
       playBeep(win ? 1046 : 440, 0.45);
     }
 
@@ -861,18 +981,21 @@
       locked = true;
       const btns = [...$('optGrid').children];
       const val = curQ.options[idx];
+      const activeBoat = (raceMode === 'player' && turn === 2) ? boat2 : boat1;
+      const activeNum = activeBoat === boat2 ? 2 : 1;
       if (val === curQ.answer) {
         btns[idx].classList.add('is-right');
-        boat1.score++;
-        boat1.turbo = Math.min(3.5, boat1.turbo + 2.2);
+        activeBoat.score++;
+        activeBoat.turbo = Math.min(3.5, activeBoat.turbo + 2.2);
         $('qStatus').textContent = UI[lang].good;
         $('qStatus').style.color = '#fde047';
         playSplash(true);
-        spawnSplash(boat1.laneX - 2.3, 0.1, boat1.z, 14, 1.35);
-        spawnSplash(boat1.laneX + 2.3, 0.1, boat1.z, 14, 1.35);
-        if (boat1.score >= 7) startChenda();
+        spawnSplash(activeBoat.laneX - 2.3, 0.1, activeBoat.z, 14, 1.35);
+        spawnSplash(activeBoat.laneX + 2.3, 0.1, activeBoat.z, 14, 1.35);
+        if (activeBoat.score >= 7) startChenda();
         updateHud();
-        if (boat1.score >= targetScore) { setTimeout(() => finish(true), 600); return; }
+        if (activeBoat.score >= targetScore) { setTimeout(() => finish(activeNum === 1, activeNum), 600); return; }
+        if (raceMode === 'player') turn = turn === 1 ? 2 : 1;
         setTimeout(renderQ, 420);
       } else {
         btns[idx].classList.add('is-wrong');
@@ -881,12 +1004,15 @@
         $('qStatus').textContent = UI[lang].miss;
         $('qStatus').style.color = '#fca5a5';
         playBeep(210, 0.25);
+        if (raceMode === 'player') turn = turn === 1 ? 2 : 1;
         setTimeout(renderQ, 750);
       }
     }
 
     function startRace() {
+      if (!gateAllowsRace()) { applyGateUi(); $('startOverlay').style.display = 'flex'; return; }
       unlockAudio();
+      turn = 1;
       boat1.score = 0; boat2.score = 0;
       boat1.z = 0; boat2.z = 0; boat1.turbo = 0; boat2.turbo = 0;
       boat1.group.position.z = 0; boat2.group.position.z = 0;
@@ -903,17 +1029,21 @@
         else if (n === 0) {
           cd.textContent = UI[lang].go; playBeep(1046, 0.3);
           gameActive = true;
-          const rivalMs = diff === 1 ? 4600 : diff === 2 ? 3400 : 2500;
           if (rivalTimer) clearInterval(rivalTimer);
-          rivalTimer = setInterval(() => {
-            if (!gameActive) return;
-            boat2.score++;
-            boat2.turbo = Math.min(3.0, boat2.turbo + 1.9);
-            spawnSplash(boat2.laneX - 2.2, 0.1, boat2.z, 8, 1.0);
-            spawnSplash(boat2.laneX + 2.2, 0.1, boat2.z, 8, 1.0);
-            updateHud();
-            if (boat2.score >= targetScore) finish(false);
-          }, rivalMs);
+          if (raceMode === 'computer') {
+            const bot = BOT[diff] || BOT[1];
+            rivalTimer = setInterval(() => {
+              if (!gameActive) return;
+              if (Math.random() < bot.acc) {
+                boat2.score++;
+                boat2.turbo = Math.min(3.0, boat2.turbo + 1.9);
+                spawnSplash(boat2.laneX - 2.2, 0.1, boat2.z, 8, 1.0);
+                spawnSplash(boat2.laneX + 2.2, 0.1, boat2.z, 8, 1.0);
+                updateHud();
+                if (boat2.score >= targetScore) finish(false, 2);
+              }
+            }, bot.ms);
+          }
         } else {
           clearInterval(cdt); cd.style.display = 'none';
         }
@@ -931,9 +1061,14 @@
       const dBtns = $('diffRow').children;
       dBtns[0].textContent = t.easy; dBtns[1].textContent = t.mod; dBtns[2].textContent = t.hard;
       $('startBtn').textContent = t.start;
+      const mBtns = $('modeRow').children;
+      mBtns[0].textContent = t.vsComputer; mBtns[1].textContent = t.vsPlayer;
+      $('team1Name').placeholder = t.team1Ph;
+      $('team2Name').placeholder = raceMode === 'computer' ? t.computer : t.team2Ph;
       updateHud();
     }
-    $('langBtn').onclick = () => { lang = lang === 'en' ? 'ml' : 'en'; applyLang(); };
+    $('langBtn').onclick = () => { lang = lang === 'en' ? 'ml' : 'en'; applyLang(); applyGateUi(); };
+    applyGateUi();
     $('camBtn').onclick = () => { camMode = (camMode + 1) % 3; $('camBtn').textContent = camNames[camMode]; };
     $('muteBtn').onclick = () => {
       soundOn = !soundOn;
@@ -943,11 +1078,26 @@
     };
     [...$('diffRow').children].forEach(b => {
       b.onclick = () => {
+        if (gateAccess === 'teaser' && Number(b.dataset.diff) > 1) return;
+        if (gateAccess === 'login') return;
         diff = Number(b.dataset.diff);
         [...$('diffRow').children].forEach(x => x.classList.toggle('is-on', x === b));
       };
     });
     $('startBtn').onclick = startRace;
+    [...$('modeRow').children].forEach(b => {
+      b.onclick = () => {
+        raceMode = b.dataset.mode === 'player' ? 'player' : 'computer';
+        [...$('modeRow').children].forEach(x => x.classList.toggle('is-on', x === b));
+        const t2 = $('team2Name');
+        t2.disabled = raceMode === 'computer';
+        t2.placeholder = raceMode === 'computer' ? UI[lang].computer : UI[lang].team2Ph;
+        updateHud();
+      };
+    });
+    $('backLink').addEventListener('click', stopAllAudio3d);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stopAllAudio3d(); });
+    window.addEventListener('pagehide', stopAllAudio3d);
 
     window.addEventListener('keydown', e => {
       if (!gameActive || locked) return;
