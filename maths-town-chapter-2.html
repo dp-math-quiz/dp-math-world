@@ -57,4 +57,14 @@ add('🔐 Login / Register Free','button','wide',()=>{try{sessionStorage.setItem
 add('← Back to DP MATH WORLD','button','wide',()=>{location.href='./'})}
 $('home').onclick=()=>{if(readGateAccess())town();else loginGate()};
 if(readGateAccess())town();else loginGate();
-</script></body></html>
+</script><style>.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none}@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}@media(prefers-reduced-motion:reduce){.pop{display:none}}</style>
+<script>
+const done0=done;done=t=>{done0(t);
+const cheer=['Brilliant!','You’re on a roll!','Super solving!','Your town is proud of you!'][Math.floor(Math.random()*4)];
+$('msg').insertAdjacentHTML('afterbegin','🌟 '+cheer+'<br>');
+for(let i=0;i<14;i++){const e=document.createElement('span');e.className='pop';e.textContent=['🎉','⭐','🪙'][i%3];e.style.left=Math.random()*90+'vw';e.style.animationDelay=Math.random()/2+'s';document.body.append(e);setTimeout(()=>e.remove(),2500)}
+const b=g.lastElementChild,f=b.onclick;
+if(/Finish|Close/.test(b.textContent))b.onclick=()=>{const j=(at+1)%places.length;f();const total=stars.reduce((x,y)=>x+y,0);
+const nb=add('🚀 Well done! You have '+total+' of 12 stars.<br>Play next: '+places[j][0],'button','wide',()=>{at=j;n=0;hearts=3;next()});g.prepend(nb)}};
+</script>
+</body></html>
