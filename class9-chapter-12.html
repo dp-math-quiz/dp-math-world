@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Class 9 Chapter 12: Quadrilaterals — Quadrilateral Quarter Game | DP MATH WORLD</title>
+<title>Class 9 Chapter 12: Quadrilaterals — Kite Workshop Game | DP MATH WORLD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <meta name="robots" content="noindex">
 <style>
@@ -36,48 +36,59 @@ button:disabled{opacity:.45;box-shadow:none}
 #msg{font-weight:700;min-height:2.6em;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:10px 14px;backdrop-filter:blur(10px)}
 @media(max-width:560px){#hud{padding:7px 7px}#home{padding:9px 10px}#st{padding:6px 8px;font-size:.92rem}main{padding:10px 10px 14px}.card{padding:18px 12px}button{padding:11px 14px}.back{font-size:.8rem;padding:9px 8px}}
 @media(prefers-reduced-motion:reduce){.emo{animation:none}button{transition:none}}
-.dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}</style><script>try{var t=localStorage.getItem('dp-theme')||localStorage.getItem('theme')||localStorage.getItem('dpTheme');if(t)document.documentElement.dataset.theme=t}catch(e){}/*dpTownTheme*/</script></head><body><main>
+.dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}
+.gamebox{background:linear-gradient(160deg,rgba(10,16,52,.94),rgba(24,20,72,.92));border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:16px 12px;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 16px 38px rgba(10,16,60,.28)}
+.gamebox h2{margin:.1em 0}.gamebox .intro{opacity:.88}
+#b{display:grid;gap:6px;max-width:460px;margin:12px auto;touch-action:none}
+#b>*{min-width:0;margin:0;aspect-ratio:1;border:0;border-radius:14px;font:800 20px "Plus Jakarta Sans",system-ui;background:rgba(255,255,255,.14);color:#fff;transition:.2s}
+#i{font-weight:800;min-height:3em;margin:6px 0}
+#c button{margin:4px}
+#c label{display:block;margin:8px 0;font-weight:700}
+#c input[type=range]{accent-color:#ffd43b;vertical-align:middle}
+@media(max-width:560px){.gamebox{padding:14px 8px}#b{max-width:100%}}
+</style><script>try{var t=localStorage.getItem('dpMathTheme')||localStorage.getItem('dp-theme')||localStorage.getItem('theme')||localStorage.getItem('dpTheme');document.documentElement.dataset.theme=t||'dark'}catch(e){}/*dpTownTheme*/</script><body><main>
 <div id="hud"><span><a class="back" href="./#portal">← Class 9 Chapters</a><button id="home">🏠 Town</button></span><span id="st"></span></div>
-<details class="dp-howto"><summary>▶ How to play — Quadrilateral Quarter</summary><p>Tap a place or level to start. Follow the picture and the question, then tap your answer. Correct answers earn coins and stars; wrong answers lose a heart. Finish the level to collect your stars, then try the next place!</p><p class="dp-howto-ml">കളിക്കാൻ ഒരു place/level തിരഞ്ഞെടുക്കൂ. ചോദ്യം വായിച്ച് ഉത്തരം തിരഞ്ഞെടുക്കൂ. ശരിയായാൽ coins-ഉം stars-ഉം കിട്ടും.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
+<details class="dp-howto"><summary>▶ How to play — Kite Workshop</summary><p>Adjust the two diagonal rods — their lengths, where they cross, and the angle — then fly. Build the quadrilateral asked for.</p><p class="dp-howto-ml">കളിക്കാൻ നിർദ്ദേശങ്ങൾ പിന്തുടരൂ. ശരിയായ നീക്കങ്ങൾക്ക് സൗണ്ട് കേൾക്കാം, 🔊 ബട്ടൺ കൊണ്ട് ഓഫ് ആക്കാം.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
 </main><script>
 const $=i=>document.getElementById(i),g=$('g');
-let coins=0,hearts=3,at=0,n=0,stars=[0,0];
-try{const s=JSON.parse(localStorage.getItem('dpClass9Town12_v1')||localStorage.getItem('c9ch12'));if(s){coins=s.c;stars=s.s}}catch(e){}
-const hud=()=>$('st').textContent='🪙 '+coins+'  '+'❤️'.repeat(hearts),say=t=>$('msg').innerHTML=t;
+const hud=()=>{$('st').textContent='🏘️ Kite Workshop'};
 function add(h,tag='div',cls,fn){const e=document.createElement(tag);e.innerHTML=h;if(cls)e.className=cls;if(fn)e.onclick=fn;g.append(e);return e}
-const C=[['🖼️ Level 1', 'Warm up', [['Angle sum of a quadrilateral?', '360°', '180°', '540°'], ['Diagonals of a parallelogram…', 'Bisect each other', 'Are always equal', 'Are always at 90°'], ['Opposite sides of a parallelogram are…', 'Equal', 'Perpendicular', 'Unequal'], ['One angle of a parallelogram is 65°. The opposite one?', '65°', '115°', '25°']]], ['🔥 Level 2', 'Challenge', [['The midpoint segment of two triangle sides is … the third.', 'Parallel to and half of', 'Equal to', 'Perpendicular to'], ['A parallelogram with equal diagonals is a…', 'Rectangle', 'Kite', 'Trapezium'], ['Midpoint segment when the third side is 14?', '7', '14', '28'], ['Joining midpoints of any quadrilateral gives a…', 'Parallelogram', 'Circle', 'Pentagon']]]];
-const places=C.map(c=>[c[0],c[1]]);
-function town(){hearts=3;hud();say('');g.innerHTML='<h2>🖼️ Glass Gallery</h2>Chapter 12: Quadrilaterals';C.forEach(([p,c],i)=>add(p+'<br><small>'+c+' '+'⭐'.repeat(stars[i]||0)+'</small>','button','wide',()=>{at=i;n=0;hearts=3;next()}));add('⬅️ Chapter 11: The World of Algorithms','button','wide',()=>{location.href='class9-chapter-11.html'});add('➡️ Chapter 13: Two Variables, One Line','button','wide',()=>{location.href='class9-chapter-13.html'})}
-function miss(t){hearts--;hud();say('❌ '+t);if(!hearts){g.innerHTML='💪 So close! You can do it.<br>';add('Try again','button','',()=>{n=0;hearts=3;next()})}}
-function done(t){coins+=20;hud();say('✅ '+t);g.querySelectorAll('button').forEach(b=>b.disabled=true);n++;
-add(n<C[at][2].length?'Next':'Finish','button','wide',()=>{if(n<C[at][2].length)return next();stars[at]=Math.max(stars[at]||0,hearts);try{localStorage.setItem('dpClass9Town12_v1',JSON.stringify({c:coins,s:stars}))}catch(e){}town()})}
-function next(){g.innerHTML='';say('');hud();const [q,...o]=C[at][2][n],ans=o[0];add('<h3>'+C[at][0]+'</h3><p>'+q+'</p>');[...o].sort(()=>Math.random()-.5).slice().forEach(v=>add(v,'button','wide',()=>v===ans?done('Answer: '+ans):miss('Think again.')))}
+function renderGame(){hud();g.innerHTML='<div class="gamebox"><h2>Kite Workshop</h2><div class="intro">A quadrilateral is decided by its diagonals.</div><h3 id="s"></h3><div id="i"></div><div id="b"></div><div id="c"></div></div><button class="wide" onclick=\"location.href=\'class9-chapter-11.html\'\">⬅️ Chapter 11: The World of Algorithms</button><button class="wide" onclick=\"location.href=\'class9-chapter-13.html\'\">➡️ Chapter 13: Two Variables, One Line</button>';$('msg').innerHTML='';window.__dpStarted=true;if(!window.__dpStart)window.__dpStart=initGame();window.__dpStart()}
+</script><script>
+function initGame(){
 
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));const $=i=>document.getElementById(i),B=$('b'),say=t=>$('i').innerHTML=t;
+function btn(t,f){const b=document.createElement('button');b.textContent=t;b.onclick=f;$('c').append(b)}
+const big=h=>{B.style.display='block';B.innerHTML='<div style="aspect-ratio:auto;background:none">'+h+'</div>'};const K=['rectangle','square','rhombus','kite','parallelogram'];let v,level=0,done;
+const L=[['Rod 1',2,10],['Rod 2',2,10],['Cross on rod 1 (%)',20,80],['Cross on rod 2 (%)',20,80],['Angle',30,150]];
+function kind(){const [a,b,p,q,g]=v,half=p===50&&q===50,eq=a===b,perp=g===90;if(half)return eq&&perp?'square':eq?'rectangle':perp?'rhombus':'parallelogram';if(perp&&(q===50||p===50))return 'kite';return 'other'}
+function draw(){const [a,b,p,q,g]=v,r=g*Math.PI/180,pt=(d,t)=>[150+d*14*Math.cos(t),100+d*14*Math.sin(t)],A=pt(-a*p/100,0),C=pt(a*(1-p/100),0),E=pt(-b*q/100,r),F=pt(b*(1-q/100),r);
+B.firstChild.innerHTML='';B.firstChild.innerHTML='<svg viewBox="0 0 300 200" width="100%"><polygon points="'+[A,E,C,F].join(' ')+'" fill="#ffd43b55" stroke="#ffd43b" stroke-width="3"/><path d="M'+A+'L'+C+'M'+E+'L'+F+'" stroke="#fff" stroke-width="3"/></svg>'}
+function start(){v=[8,6,30,70,60];done=false;const type=K[level%5];$('s').textContent='🪁 Level '+(level+1)+': build a '+type+' kite frame';big('');$('c').innerHTML='';say('Adjust the two diagonal rods, then fly it.');
+L.forEach(([n,lo,hi],i)=>{const d=document.createElement('label');d.style.display='block';d.textContent=n+' ';const s=document.createElement('input');s.type='range';s.min=lo;s.max=hi;s.step=i<2?1:i===4?15:10;s.value=v[i];s.oninput=()=>{v[i]=+s.value;d.lastChild.textContent=' '+v[i];draw()};d.append(s);const o=document.createElement('b');o.textContent=' '+v[i];d.append(o);$('c').append(d)});
+btn('🌬️ Fly it',()=>{if(done)return;const k=kind(),good=k===type||(type==='kite'&&(k==='rhombus'||k==='square'))||(type==='rectangle'&&k==='square')||(type==='rhombus'&&k==='square')||(type==='parallelogram'&&['square','rectangle','rhombus'].includes(k));if(good){done=true;level++;say('🏆 It flies! You built a '+k+'.');btn('Next kite',start)}else say('❌ It crashed. That is '+(k==='other'?'not the shape asked for.':'a '+k+'.'))});draw()}
+return start;
+}
+</script><script>
+const sayGate=t=>$('msg').innerHTML=t;
 // --- No guest mode (Dibin, 2026-12-27) ---
 // Class 9 Chapter 12: Premium chapter, Class 9 Pack/PIN/Admin/Free Mode after login. Guest = login screen, never play.
 function readGateAccess(){try{var school=JSON.parse(localStorage.getItem('dpMathSchoolSession_v1')||'null');if(school&&school.expiresAt&&Date.now()<Number(school.expiresAt))return 'full'}catch(e){}
 try{var rec=JSON.parse(localStorage.getItem('dp3dAccess_v1')||'null');if(rec&&rec.expiresAt&&Date.now()<Number(rec.expiresAt)){if(rec.class9===true)return 'full';return 'premium'}}catch(e){}return 'login'}
-function loginGate(){hud();g.innerHTML='';say('');
+function loginGate(){hud();g.innerHTML='';sayGate('');
 add('🔐','div','num');add('<h2>Login required</h2>🏘️ This game is for registered members. Class 9 Chapter 12 is Premium after login/register.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.');
 add('🔐 Login / Register Free','button','wide',()=>{try{sessionStorage.setItem('dpPendingView_v1','class9-town-12')}catch(e){}location.href='./#member-login'});
 add('← Back to DP MATH WORLD','button','wide',()=>{location.href='./'})}
-function premiumGate(){hud();g.innerHTML='';say('');
+function premiumGate(){hud();g.innerHTML='';sayGate('');
 add('🔒','div','num');add('<h2>Premium chapter</h2>🏘️ Class 9 Chapter 12 game is a Premium chapter, like the Chapter 12 quiz. Chapters 1–2 are free to play.');
 add('⭐ Go Premium — Class 9 Pack ₹99/month','button','wide',()=>{window.open('https://wa.me/919747955576?text='+encodeURIComponent('Namaste, I want the DP MATH WORLD Class 9 Premium Pack (₹99/month).'),'_blank')});
 add('🆓 Play Chapter 2: Linear Polynomials (Free)','button','wide',()=>{location.href='class9-chapter-2.html'});
 add('← Class 9 Chapters','button','wide',()=>{location.href='./#portal'})}
-function gateScreen(){const a=readGateAccess();if(a==='full')town();else if(a==='premium')premiumGate();else loginGate()}
+function gateScreen(){const a=readGateAccess();if(a==='full')renderGame();else if(a==='premium')premiumGate();else loginGate()}
+$('home').onclick=gateScreen;
+
 $('home').onclick=gateScreen;
 gateScreen();
-</script><style>.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none}@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}@media(prefers-reduced-motion:reduce){.pop{display:none}}</style>
-<script>
-const done0=done;done=t=>{done0(t);
-const cheer=['Brilliant!','You’re on a roll!','Super solving!','Your town is proud of you!'][Math.floor(Math.random()*4)];
-$('msg').insertAdjacentHTML('afterbegin','🌟 '+cheer+'<br>');
-for(let i=0;i<14;i++){const e=document.createElement('span');e.className='pop';e.textContent=['🎉','⭐','🪙'][i%3];e.style.left=Math.random()*90+'vw';e.style.animationDelay=Math.random()/2+'s';document.body.append(e);setTimeout(()=>e.remove(),2500)}
-const b=g.lastElementChild,f=b.onclick;
-if(/Finish|Close/.test(b.textContent))b.onclick=()=>{const j=(at+1)%places.length;f();const total=stars.reduce((x,y)=>x+y,0);
-const nb=add('🚀 Well done! You have '+total+' of 6 stars.<br>Play next: '+places[j][0],'button','wide',()=>{at=j;n=0;hearts=3;next()});g.prepend(nb)}};
 </script>
-<script src="town-audio.js?v=20261227-layouttext1" defer></script>
+<script src="town-audio.js?v=20261228-townupd1" defer></script>
 </body></html>
