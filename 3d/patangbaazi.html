@@ -69,7 +69,7 @@
     </div>
   </div>
   <div class="race-bar" id="raceBar">
-    <div class="race-meta"><span id="p1Meta">🔵 YOU: 0 / 10</span><span id="distMeta">🪁 0m</span><span id="p2Meta">🟠 RIVAL: 0 / 10</span></div>
+    <div class="race-meta"><span id="p1Meta">🔵 YOU: 0 / 10</span><span id="distMeta">🪁 24m</span><span id="p2Meta">🟠 RIVAL: 0 / 10</span></div>
     <div class="race-track"><div class="race-dot p1" id="dot1" style="left:2%">🪁</div><div class="race-dot p2" id="dot2" style="left:2%">🪁</div></div>
   </div>
   <div class="cd-pop" id="cdPop">3</div>
@@ -333,8 +333,8 @@
 
       scene = new THREE.Scene();
       scene.fog = new THREE.FogExp2(0xf6d9ae, 0.0022);
-      camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.3, 520);
-      camera.position.set(0, 5.5, 17);
+      camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.3, 520);
+      camera.position.set(0, 6.8, 27);
 
       buildSky(); buildLights(); buildField(); buildHouses(); buildTrees();
       buildBunting(); buildClouds(); buildBirds(); buildRivalKites(); buildLeaves();
@@ -875,7 +875,7 @@
       const cols = [[0xef4444, 0xfacc15], [0x22c55e, 0xffffff], [0xa855f7, 0xf472b6], [0x0ea5e9, 0xfde047], [0xf97316, 0x7c3aed]];
       cols.forEach(([a, b], i) => {
         const k = kiteMesh(a, b, 1.0 + Math.random() * 0.45);
-        k.group.position.set(-34 + i * 17, 24 + (i % 3) * 6, -62 - i * 9);
+        k.group.position.set(-38 + i * 19, 36 + (i % 3) * 9, -78 - i * 10);
         scene.add(k.group);
         rivalKites.push({ ...k, phase: Math.random() * 6.28, baseX: k.group.position.x, baseY: k.group.position.y });
       });
@@ -1119,7 +1119,7 @@
       const kite = kiteMesh(kiteA, kiteB, 1.95);
       scene.add(kite.group);
       const stringGeo = new THREE.BufferGeometry();
-      stringGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(26 * 3), 3));
+      stringGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(36 * 3), 3));
       const string = new THREE.Line(stringGeo, new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 1 }));
       scene.add(string);
       return {
@@ -1222,7 +1222,7 @@
       setBone(real, 'Bip01_Spine2', sway * 0.6, 0, -0.06 - pull * 0.12 + sad * 0.12);
       // Head + eyes track kite, sad looks down
       setBone(real, 'Bip01_Head', 0, THREE.MathUtils.clamp(kiteDir, -0.45, 0.45),
-        -0.30 - p.height * 0.14 + sad * 0.58 - joy * 0.10 + Math.sin(t * 1.6 + p.phase) * 0.03 * motion);
+        -0.36 - p.height * 0.34 + sad * 0.58 - joy * 0.10 + Math.sin(t * 1.6 + p.phase) * 0.03 * motion);
       setBone(real, 'Bip01_Neck', 0, THREE.MathUtils.clamp(kiteDir * 0.5, -0.25, 0.25), -0.14 + sad * 0.2);
       // Arms hold spool forward; celebrate throws them up
       [['L', -1], ['R', 1]].forEach(([side, sgn], ai) => {
@@ -1272,9 +1272,9 @@
       const a = spoolWorld(p);
       const b = p.kite.group.position.clone(); b.y -= 0.6;
       const pos = p.string.geometry.attributes.position;
-      const sag = 1.6 + p.dipT * 3.2 - p.pullT * 1.1;
-      for (let i = 0; i < 26; i++) {
-        const u = i / 25;
+      const sag = 2.2 + p.height * 3.2 + p.dipT * 4.2 - p.pullT * 1.4;
+      for (let i = 0; i < 36; i++) {
+        const u = i / 35;
         const x = a.x + (b.x - a.x) * u + Math.sin(u * Math.PI) * gust * 1.1;
         const y = a.y + (b.y - a.y) * u - Math.sin(u * Math.PI) * sag;
         const z = a.z + (b.z - a.z) * u;
@@ -1321,7 +1321,7 @@
     function updateHud() {
       $('p1Meta').textContent = `${teamName(1)}: ${players[0].score} / ${targetScore}`;
       $('p2Meta').textContent = `${teamName(2)}: ${players[1].score} / ${targetScore}`;
-      $('distMeta').textContent = `🪁 ${Math.round(players[0].score * 12)}m`;
+      $('distMeta').textContent = `🪁 ${Math.round(24 + players[0].score * 18)}m`;
       $('dot1').style.left = Math.min(98, 2 + (players[0].score / targetScore) * 96) + '%';
       $('dot2').style.left = Math.min(98, 2 + (players[1].score / targetScore) * 96) + '%';
     }
@@ -1563,10 +1563,10 @@
         p.fightT = Math.max(0, p.fightT - dt);
         p.celebrateT = Math.max(0, p.celebrateT - dt);
         const fightPull = p.fightT > 0 ? (idx === 0 ? 2.6 : -2.6) * Math.min(1, p.fightT) : 0;
-        const kxScale = camera.aspect < 0.85 ? 0.95 : 1.55;
+        const kxScale = camera.aspect < 0.85 ? 1.15 : 1.9;
         const kx = p.baseX * kxScale + Math.sin(t * 0.9 + p.phase) * (1.5 + gust) * motion + fightPull;
-        const ky = 8.2 + p.height * 15.5 + Math.sin(t * 1.5 + p.phase) * 0.85 * motion - p.dipT * 3.4 + p.pullT * 1.1;
-        const kz = -13.5 - p.height * 11 + Math.cos(t * 0.7 + p.phase) * 1.6;
+        const ky = 14 + p.height * 34 + Math.sin(t * 1.5 + p.phase) * 1.1 * motion - p.dipT * 5.5 + p.pullT * 1.6;
+        const kz = -19 - p.height * 25 + Math.cos(t * 0.7 + p.phase) * 2.0;
         p.kite.group.position.set(kx, ky, kz);
         p.kite.group.rotation.z = Math.sin(t * 2.1 + p.phase) * (0.3 + Math.abs(gust) * 0.16) * motion + p.dipT * 0.55;
         p.kite.group.rotation.y = Math.sin(t * 1.1 + p.phase) * 0.42;
@@ -1617,7 +1617,7 @@
         p.kid.spool.position.y = p.kid.spoolY + pull * 0.14 + Math.sin(t * 3.2 + p.phase) * 0.02 * motion - sad * 0.1;
         // Head tracks own kite; sad looks down, celebrate looks up at crowd
         const kiteDir = Math.atan2(p.kite.group.position.x - p.kid.group.position.x, 26);
-        p.kid.headG.rotation.x = -0.3 - p.height * 0.2 + Math.sin(t * 1.6 + p.phase) * 0.04 * motion + sad * 0.5 - joy * 0.12;
+        p.kid.headG.rotation.x = -0.38 - p.height * 0.38 + Math.sin(t * 1.6 + p.phase) * 0.04 * motion + sad * 0.5 - joy * 0.12;
         p.kid.headG.rotation.y = THREE.MathUtils.clamp(kiteDir, -0.4, 0.4) + Math.sin(t * 0.9 + p.phase) * 0.06 * motion;
         p.kid.headG.rotation.z = Math.sin(t * 1.3 + p.phase) * 0.035 * motion + sad * 0.09;
         // Blink cycle
@@ -1651,18 +1651,22 @@
         p.kid.group.rotation.y = (p.baseX < 0 ? 0.32 : -0.32) + (celebrate ? Math.sin(t * 4.2 + p.phase) * 0.22 * motion : 0);
       });
 
-      // Cameras: Kid / Kite / Festival wide
+      // Cameras: Kid (medium-wide default) / Kite / Festival (widest).
+      // Default frames both kids full-body with ground, trees and sky, and
+      // rises + tilts as the leading kite climbs so it stays in frame.
+      const maxH = Math.max(players[0].height, players[1].height);
+      const phoneCam = camera.aspect < 0.85;
       let desired, look;
       if (camMode === 0) {
-        desired = new THREE.Vector3(0, 3.5, camera.aspect < 0.85 ? 20 : 16);
-        look = new THREE.Vector3(0, 7.4 + players[0].height * 6.5, -16);
+        desired = new THREE.Vector3(0, 6.8 + maxH * 5, (phoneCam ? 43 : 27) + maxH * (phoneCam ? 36 : 27));
+        look = new THREE.Vector3(0, 8.5 + maxH * 7, -24);
       } else if (camMode === 1) {
         const kp = players[0].kite.group.position;
-        desired = new THREE.Vector3(kp.x + 7.5, kp.y + 2.6, kp.z + 10);
-        look = new THREE.Vector3(0, 2.5, 0);
+        desired = new THREE.Vector3(kp.x + 11, kp.y + 3.5, kp.z + 15);
+        look = new THREE.Vector3(kp.x * 0.35, kp.y * 0.5, -8);
       } else {
-        desired = new THREE.Vector3(22, 11, 24);
-        look = new THREE.Vector3(0, 8.5, -15);
+        desired = new THREE.Vector3(30, 16 + maxH * 7, phoneCam ? 42 : 35);
+        look = new THREE.Vector3(0, 13 + maxH * 15, -26);
       }
       camera.position.lerp(desired, Math.min(1, dt * (reducedMotion ? 6 : 2.6)));
       camera.lookAt(look);
