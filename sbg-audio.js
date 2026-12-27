@@ -303,20 +303,21 @@
       ambGain = g;
 
       if (gameId === 'boat') {
-        // Gentle flowing Kerala backwaters with slow lapping wave modulation
+        // Calm Kerala backwater river trickle (soft gentle flow — NO booming ocean waves!)
         var src = ctx.createBufferSource();
         src.buffer = makeNoiseBuffer(ctx, 4.0);
         src.loop = true;
         var lp = ctx.createBiquadFilter();
-        lp.type = 'lowpass';
-        lp.frequency.setValueAtTime(520, ctx.currentTime);
+        lp.type = 'bandpass';
+        lp.frequency.setValueAtTime(960, ctx.currentTime);
+        lp.Q.setValueAtTime(1.4, ctx.currentTime);
         var lfo = ctx.createOscillator();
         var lfoGain = ctx.createGain();
-        lfo.frequency.setValueAtTime(0.32, ctx.currentTime);
-        lfoGain.gain.setValueAtTime(220, ctx.currentTime);
+        lfo.frequency.setValueAtTime(0.14, ctx.currentTime);
+        lfoGain.gain.setValueAtTime(85, ctx.currentTime);
         lfo.connect(lfoGain); lfoGain.connect(lp.frequency);
         src.connect(lp); lp.connect(g);
-        g.gain.exponentialRampToValueAtTime(0.065, ctx.currentTime + 0.6);
+        g.gain.exponentialRampToValueAtTime(0.022, ctx.currentTime + 0.6);
         src.start(); lfo.start();
         ambNode = src; ambLfo = lfo;
       } else if (gameId === 'tug') {
