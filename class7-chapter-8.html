@@ -1,11 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Class 7 Chapter 8: Working with Fractions Game | DP MATH WORLD</title>
-<meta name="description" content="A two-level town game for CBSE Class 7 Working with Fractions.">
+<title>Class 7 Chapter 8: Working with Fractions — Pizza Rush Game | DP MATH WORLD</title>
 <meta name="robots" content="noindex">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#0891b2;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#ea580c;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}}
 :root[data-theme=dark]{color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}
 *{box-sizing:border-box}
@@ -36,49 +35,58 @@ button:disabled{opacity:.45;box-shadow:none}
 #msg{font-weight:700;min-height:2.6em;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:10px 14px;backdrop-filter:blur(10px)}
 @media(max-width:560px){#hud{padding:7px 7px}#home{padding:9px 10px}#st{padding:6px 8px;font-size:.92rem}main{padding:10px 10px 14px}.card{padding:18px 12px}button{padding:11px 14px}.back{font-size:.8rem;padding:9px 8px}}
 @media(prefers-reduced-motion:reduce){.emo{animation:none}button{transition:none}}
-</style><script>try{var t=localStorage.getItem('dp-theme')||localStorage.getItem('theme')||localStorage.getItem('dpTheme');if(t)document.documentElement.dataset.theme=t}catch(e){}/*dpTownTheme*/</script></head><body><main>
-<div id="hud"><span><a class="back" href="./#portal">← Class 7 Chapters</a><button id="home">🏠 Town</button></span><span id="st"></span></div>
-<div class="card" id="g"></div><div id="msg" role="status"></div>
-</main><script>
-const $=i=>document.getElementById(i),g=$('g');
-let coins=0,hearts=3,at=0,n=0,stars=[0,0];
-try{const s=JSON.parse(localStorage.getItem('dpClass7Town8_v1')||localStorage.getItem('c7ch8'));if(s){coins=s.c;stars=s.s}}catch(e){}
-const hud=()=>$('st').textContent='🪙 '+coins+'  '+'❤️'.repeat(hearts),say=t=>$('msg').innerHTML=t;
-function add(h,tag='div',cls,fn){const e=document.createElement(tag);e.innerHTML=h;if(cls)e.className=cls;if(fn)e.onclick=fn;g.append(e);return e}
-const C=[['🍕 Level 1', 'Warm up', [['3 friends each eat 1/4 of a pizza. Total eaten?', '3/4', '1/12', '3/12 of a slice'], ['What is 2/3 × 3/5?', '2/5', '5/8', '6/8'], ['How many 1/4 litre cups fill 1/2 litre?', '2', '4', '1/8'], ['Share 3/4 of a cake among 3 children. Each gets…', '1/4', '9/4', '1/3']]], ['🔥 Level 2', 'Challenge', [['5 × 2/3 = ?', '10/3', '2/15', '7/3'], ['4/5 × 5/4 = ?', '1', '9/9 of 20', '16/25'], ['How many 1/3 litre glasses fill 2 litres?', '6', '2/3', '3'], ['Half of 3/4 of a pizza is…', '3/8', '3/2', '1/4']]]];
-const places=C.map(c=>[c[0],c[1]]);
-function town(){hearts=3;hud();say('');g.innerHTML='<h2>🍕 Pizza Kitchen</h2>Chapter 8: Working with Fractions';C.forEach(([p,c],i)=>add(p+'<br><small>'+c+' '+'⭐'.repeat(stars[i]||0)+'</small>','button','wide',()=>{at=i;n=0;hearts=3;next()}));add('➡️ Part 2 Chapter 1: Geometric Twins','button','wide',()=>{location.href='class7-part2-chapter-1.html'});add('⬅️ Chapter 7: A Tale of Three Intersecting Lines','button','wide',()=>{location.href='class7-chapter-7.html'})}
-function miss(t){hearts--;hud();say('❌ '+t);if(!hearts){g.innerHTML='💪 So close! You can do it.<br>';add('Try again','button','',()=>{n=0;hearts=3;next()})}}
-function done(t){coins+=20;hud();say('✅ '+t);g.querySelectorAll('button').forEach(b=>b.disabled=true);n++;
-add(n<C[at][2].length?'Next':'Finish','button','wide',()=>{if(n<C[at][2].length)return next();stars[at]=Math.max(stars[at]||0,hearts);try{localStorage.setItem('dpClass7Town8_v1',JSON.stringify({c:coins,s:stars}))}catch(e){}town()})}
-function next(){g.innerHTML='';say('');hud();const [q,...o]=C[at][2][n],ans=o[0];add('<h3>'+C[at][0]+'</h3><p>'+q+'</p>');[...o].sort(()=>Math.random()-.5).slice().forEach(v=>add(v,'button','wide',()=>v===ans?done('Answer: '+ans):miss('Think again.')))}
 
-// --- No guest mode, free chapter (Dibin, 2026-12-27) ---
-// Class 7 Chapter 8 is a free first-2 chapter: any registered
-// member (dp3dAccess_v1 full/teaser), school PIN, Admin/Free Mode
-// may play after login. Guest = login screen, never play.
+#who{font-size:3rem;height:70px}#order{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:10px;font-weight:800;font-size:1.3rem;min-height:66px}
+#bar{height:12px;background:rgba(127,127,127,.25);border-radius:9px;margin:8px 0;overflow:hidden}#fill{height:100%;background:#2b9348;width:100%}
+#pz{width:min(82vw,300px);cursor:pointer;touch-action:manipulation}#pz path{stroke:#a85d16;stroke-width:2}
+#cuts button{width:auto;display:inline-block;padding:9px 13px}#cuts button.on{background:var(--ink);color:var(--glass)}
+.big{font-size:1.3rem;padding:12px 30px;width:auto;display:inline-block}
+#gate{display:none}.navlinks{margin-top:10px}
+</style><script>try{var t=localStorage.getItem('dp-theme')||localStorage.getItem('theme')||localStorage.getItem('dpTheme');if(t)document.documentElement.dataset.theme=t}catch(e){}/*dpTownTheme*/</script></head><body><main>
+<div id="hud"><span><a class="back" href="./#portal">← Class 7 Chapters</a></span><span id="st">🍕 Pizza Rush</span></div>
+<div class="card" id="gameCard">
+<div id="hud2" style="display:flex;justify-content:space-between;font-weight:800"><span id="coins"></span><span id="day"></span><span id="life"></span></div>
+<div id="who">🍕</div><div id="order">Cut the pizza, tap slices to add toppings, then serve before the customer leaves!</div>
+<div id="bar"><div id="fill"></div></div>
+<svg viewBox="-105 -105 210 210" id="pz" aria-label="Pizza"></svg>
+<div id="cuts"></div><button class="big" id="go">Open the shop</button><div id="msg" role="status"></div>
+<div class="navlinks"><button class="wide" onclick="location.href='class7-chapter-7.html'">⬅️ Chapter 7: A Tale of Three Intersecting Lines</button>
+<button class="wide" onclick="location.href='class7-part2-chapter-1.html'">➡️ Part 2 Chapter 1: Geometric Twins</button></div>
+</div>
+<div class="card" id="gate"></div>
+</main><script>
+const $=i=>document.getElementById(i);
+const O=[[['1/2',1,2],['1/4',1,4],['3/4',3,4],['2/3',2,3],['5/8',5,8]],
+[['1/2 + 1/4',3,4],['3/4 − 1/2',1,4],['1/3 + 1/6',1,2],['1/2 + 1/3',5,6],['1/4 + 3/8',5,8]],
+[['1/2 of 1/3',1,6],['1/2 of 3/4',3,8],['2/3 × 3/4',1,2],['3 × 1/4',3,4],['1/3 of 3/4',1,4]]];
+let coins,life,served,combo,cuts=2,on=new Set,cur,time=0,max=1,playing=false,best=0;
+try{best=+localStorage.getItem('dpClass7Town8PizzaBest_v1')||localStorage.getItem('pizzaBest')||0}catch(e){}
+const level=()=>Math.min(2,Math.floor(served/4));
+function hud(){$('coins').textContent='🪙 '+coins;$('day').textContent='Level '+(level()+1);$('life').textContent='❤️'.repeat(life)}
+function draw(){let h='<circle r="100" fill="#e9a23b"/>';for(let i=0;i<cuts;i++){const p=k=>{const a=k/cuts*2*Math.PI-Math.PI/2;return [90*Math.cos(a),90*Math.sin(a)]},[x,y]=p(i),[u,v]=p(i+1),[m,q]=p(i+.5);
+h+='<g data-i="'+i+'"><path fill="#ffd966" d="M0 0L'+x+' '+y+'A90 90 0 0 1 '+u+' '+v+'Z"/>'+(on.has(i)?'<text x="'+m*.65+'" y="'+(q*.65+8)+'" text-anchor="middle" font-size="'+(cuts>8?18:24)+'">🍅</text>':'')+'</g>'}$('pz').innerHTML=h}
+$('pz').onclick=e=>{const s=e.target.closest('g');if(!s||!playing)return;const i=+s.dataset.i;on.has(i)?on.delete(i):on.add(i);draw()};
+function setCuts(n){cuts=n;on.clear();draw();[...$('cuts').children].forEach(b=>b.className=+b.textContent===n?'on':'')}
+[2,3,4,6,8,12].forEach(n=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-label','Cut into '+n);b.onclick=()=>playing&&setCuts(n);$('cuts').append(b)});
+function customer(){const list=O[level()];let c;do c=list[Math.floor(Math.random()*list.length)];while(c===cur);cur=c;max=time=Math.max(12,28-served);$('who').textContent=['👩🏽','👨🏾','👵🏻','👦🏽','🧕🏽','👮🏾'][served%6];$('order').textContent='“Tomato on '+c[0]+' of my pizza, please!”';setCuts(2);hud()}
+function lose(t){life--;combo=0;$('msg').textContent='😠 '+t+' The answer was '+cur[1]+'/'+cur[2]+'.';hud();if(life)return customer();playing=false;best=Math.max(best,coins);try{localStorage.setItem('dpClass7Town8PizzaBest_v1',best)}catch(e){}$('who').textContent='🌙';$('order').textContent='Shop closed! You served '+served+' customers. Coins: '+coins+'. Best: '+best+'.';$('go').hidden=false;$('go').textContent='Play again'}
+$('go').onclick=()=>{if(!playing){coins=served=combo=0;life=3;cur=null;playing=true;$('go').textContent='🛎️ Serve';$('msg').textContent='Numbers = how many slices to cut.';return customer()}
+if(on.size*cur[2]!==cur[1]*cuts)return lose('Wrong share!');
+combo++;served++;const tip=10+Math.ceil(time/max*10)+(combo>2?10:0);coins+=tip;$('msg').textContent='😋 Yummy! +'+tip+' coins'+(combo>2?' 🔥 Combo '+combo:'')+(served%4===0&&served<9?' ⬆️ New level!':'');customer()};
+setInterval(()=>{if(!playing||document.hidden)return;time-=.1;$('fill').style.width=Math.max(0,time/max*100)+'%';$('fill').style.background=time/max<.3?'#d62828':'#2b9348';if(time<=0)lose('Too slow!')},100);
+// --- No guest mode (Dibin, 2026-12-27) ---
+// Class 7 Chapter 8 Pizza Rush (updated game): Premium chapter, Class 7 Pack/PIN/Admin/Free Mode after login.
 function readGateAccess(){try{var school=JSON.parse(localStorage.getItem('dpMathSchoolSession_v1')||'null');if(school&&school.expiresAt&&Date.now()<Number(school.expiresAt))return 'full'}catch(e){}
-try{var rec=JSON.parse(localStorage.getItem('dp3dAccess_v1')||'null');if(rec&&rec.expiresAt&&Date.now()<Number(rec.expiresAt)){if(rec.class7===true)return 'full';if(rec.level==='full'||rec.level==='teaser')return 'premium'}}catch(e){}return 'login'}
-function loginGate(){hud();g.innerHTML='';say('');
-add('🔐','div','num');add('<h2>Login required</h2>🏘️ This game is for registered members. Class 7 Chapter 8 is free after login/register.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.');
-add('🔐 Login / Register Free','button','wide',()=>{try{sessionStorage.setItem('dpPendingView_v1','class7-town-8')}catch(e){}location.href='./#member-login'});
-add('← Back to DP MATH WORLD','button','wide',()=>{location.href='./'})}
-function premiumGate(){hud();g.innerHTML='';say('');
-add('🔒','div','num');add('<h2>Premium chapter</h2>🏘️ Class 7 Chapter 8 game is a Premium chapter, like the Chapter 8 quiz. Chapters 1–2 are free to play.');
-add('⭐ Go Premium — Class 7 Pack ₹99/month','button','wide',()=>{window.open('https://wa.me/919747955576?text='+encodeURIComponent('Namaste, I want the DP MATH WORLD Class 7 Premium Pack (₹99/month).'),'_blank')});
-add('🆓 Play Chapter 2: Arithmetic Expressions (Free)','button','wide',()=>{location.href='class7-chapter-2.html'});
-add('← Class 7 Chapters','button','wide',()=>{location.href='./#portal'})}
-function gateScreen(){const a=readGateAccess();if(a==='full')town();else if(a==='premium')premiumGate();else loginGate()}
-$('home').onclick=gateScreen;
+try{var rec=JSON.parse(localStorage.getItem('dp3dAccess_v1')||'null');if(rec&&rec.expiresAt&&Date.now()<Number(rec.expiresAt)){if(rec.class7===true)return 'full';return 'premium'}}catch(e){}return 'login'}
+function gateShow(html){$('gameCard').style.display='none';var g=$('gate');g.style.display='block';g.innerHTML=html}
+function loginGate(){gateShow('<div class="num">🔐</div><h2>Login required</h2>🍕 Pizza Rush is for registered members. Class 7 Chapter 8 is Premium after login/register.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.'+
+'<button class="wide" id="gateLogin">🔐 Login / Register Free</button><button class="wide" onclick="location.href=\'./\'">← Back to DP MATH WORLD</button>');
+$('gateLogin').onclick=function(){try{sessionStorage.setItem('dpPendingView_v1','class7-town-8')}catch(e){}location.href='./#member-login'}}
+function premiumGate(){gateShow('<div class="num">🔒</div><h2>Premium chapter</h2>🍕 Class 7 Chapter 8 Pizza Rush is a Premium chapter, like the Chapter 8 quiz. Chapters 1–2 are free to play.'+
+'<button class="wide" id="gatePremium">⭐ Go Premium — Class 7 Pack ₹99/month</button>'+
+'<button class="wide" onclick="location.href=\'class7-chapter-2.html\'">🆓 Play Chapter 2 (Free)</button>'+
+'<button class="wide" onclick="location.href=\'./#portal\'">← Class 7 Chapters</button>');
+$('gatePremium').onclick=function(){window.open('https://wa.me/919747955576?text='+encodeURIComponent('Namaste, I want the DP MATH WORLD Class 7 Premium Pack (₹99/month).'),'_blank')}}
+function gateScreen(){const a=readGateAccess();if(a==='full'){coins=served=0;life=3;hud();draw()}else if(a==='premium')premiumGate();else loginGate()}
 gateScreen();
-</script><style>.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none}@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}@media(prefers-reduced-motion:reduce){.pop{display:none}}</style>
-<script>
-const done0=done;done=t=>{done0(t);
-const cheer=['Brilliant!','You’re on a roll!','Super solving!','Your town is proud of you!'][Math.floor(Math.random()*4)];
-$('msg').insertAdjacentHTML('afterbegin','🌟 '+cheer+'<br>');
-for(let i=0;i<14;i++){const e=document.createElement('span');e.className='pop';e.textContent=['🎉','⭐','🪙'][i%3];e.style.left=Math.random()*90+'vw';e.style.animationDelay=Math.random()/2+'s';document.body.append(e);setTimeout(()=>e.remove(),2500)}
-const b=g.lastElementChild,f=b.onclick;
-if(/Finish|Close/.test(b.textContent))b.onclick=()=>{const j=(at+1)%places.length;f();const total=stars.reduce((x,y)=>x+y,0);
-const nb=add('🚀 Well done! You have '+total+' of 6 stars.<br>Play next: '+places[j][0],'button','wide',()=>{at=j;n=0;hearts=3;next()});g.prepend(nb)}};
-</script>
-</body></html>
+</script></body></html>
