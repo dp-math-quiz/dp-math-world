@@ -74,11 +74,6 @@
       cursor: pointer; font-family: inherit;
     }
     .diff-btn.is-on { background: #0284c7; border-color: #7dd3fc; color: #fff; box-shadow: 0 0 14px rgba(56,189,248,0.45); }
-    .diff-btn.is-locked { opacity: 0.55; cursor: not-allowed; }
-    .gate-note { font-size: 0.84rem; color: #fde68a; font-weight: 800; margin-bottom: 12px; line-height: 1.45; }
-    .gate-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
-    .gate-link { display: inline-block; border-radius: 999px; padding: 11px 22px; font-weight: 900; font-size: 0.95rem; text-decoration: none; color: #fff; background: linear-gradient(135deg,#0284c7,#1d4ed8); box-shadow: 0 5px 0 #0c2a5e; }
-    .gate-link.wa { background: linear-gradient(135deg,#22c55e,#15803d); box-shadow: 0 5px 0 #14532d; }
     .start-btn {
       border: none; border-radius: 999px; padding: 13px 34px; cursor: pointer; font-family: inherit;
       font-size: 1.08rem; font-weight: 900; color: #fff;
@@ -89,11 +84,6 @@
     .start-btn:hover { transform: translateY(-2px); }
     .start-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #9a3412; }
     .hint-keys { margin-top: 12px; font-size: 0.76rem; color: #93c5fd; font-weight: 700; }
-    .mode-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-    .name-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
-    .name-in { border: 1.5px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.1); color: #fff;
-      border-radius: 999px; padding: 8px 14px; font-weight: 800; font-family: inherit; width: 150px; text-align: center; }
-    .name-in::placeholder { color: #93c5fd; }
 
     /* Bottom Floating Maths Panel */
     .quiz-dock {
@@ -136,14 +126,19 @@
     }
   </style>
   <script type="importmap">
-    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
   </script>
 </head>
 <body>
   <canvas id="c3d" aria-label="3D Kerala Snake Boat Race"></canvas>
 
   <div class="hud-top">
-    <a class="pill" href="../#foundation" id="backLink">← Strong Base</a>
+    <a class="pill" href="../" id="backLink">← DP MATH WORLD</a>
     <div class="hud-right">
       <button type="button" class="pill" id="camBtn" title="Switch Camera">🎥 Chase</button>
       <button type="button" class="pill" id="langBtn">മലയാളം</button>
@@ -178,149 +173,52 @@
       <div class="badge">THREE.JS REAL-TIME 3D PROTOTYPE</div>
       <h1 id="ovTitle">🚤 3D Vallam Kali</h1>
       <p id="ovSub">Real 3D Kerala backwaters with undulating waves, swaying riverbank grass, coconut palms, articulated rowing crews &amp; splashing water droplets!</p>
-      <div class="mode-row" id="modeRow">
-        <button type="button" class="diff-btn is-on" data-mode="computer">🤖 Play with Computer</button>
-        <button type="button" class="diff-btn" data-mode="player">👥 Play with Another Player</button>
-      </div>
-      <div class="name-row" id="nameRow">
-        <input class="name-in" id="team1Name" maxlength="18" placeholder="🔵 Team 1 name" autocomplete="off" />
-        <input class="name-in" id="team2Name" maxlength="18" placeholder="🤖 Computer" autocomplete="off" disabled />
-      </div>
       <div class="diff-row" id="diffRow">
         <button type="button" class="diff-btn is-on" data-diff="1">🟢 Easy</button>
         <button type="button" class="diff-btn" data-diff="2">🟡 Moderate</button>
         <button type="button" class="diff-btn" data-diff="3">🔴 Hard</button>
       </div>
-      <p class="gate-note" id="gateNote" style="display:none"></p>
       <button type="button" class="start-btn" id="startBtn">▶ Start 3D Race</button>
-      <div class="gate-actions" id="gateActions" style="display:none"></div>
       <div class="hint-keys" id="ovHint">⌨️ Keyboard: ← → ↑ ↓ to move · Enter / Space (or 1–4) to Row!</div>
     </div>
   </div>
 
   <script type="module">
     import * as THREE from 'three';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
     // ---------- Bilingual UI ----------
     let lang = 'en';
     const UI = {
       en: {
-        back: '← Strong Base', langSwitch: 'മലയാളം',
+        back: '← DP MATH WORLD', langSwitch: 'മലയാളം',
         title: '🚤 3D Vallam Kali',
         sub: 'Real GLSL Kerala backwaters with Fresnel sun reflections, V-wake foam, 3,200+ swaying grass blades, tiled-roof houses, lotus blooms & rowing crews!',
         easy: '🟢 Easy', mod: '🟡 Moderate', hard: '🔴 Hard',
         start: '▶ Start 3D Race', again: '🔄 Race Again',
         hint: '⌨️ Keyboard: ← → ↑ ↓ to pick · Enter / Space (or 1–4) to Row!',
         you: '🔵 YOU', rival: '🟠 RIVAL', row: 'Answer to row faster!',
-        vsComputer: '🤖 Play with Computer', vsPlayer: '👥 Play with Another Player',
-        team1Ph: '🔵 Team 1 name', team2Ph: '🟠 Team 2 name', computer: '🤖 Computer',
-        turn: 'turn — answer to row!',
         good: '⚡ TURBO ROWING!', miss: 'Splash! Try the next one!',
         winT: '🏆 Champion!', winS: 'Your Chundan Vallam crossed the finish first!',
         loseT: '👏 Great Race!', loseS: 'So close! Row again to beat the rival boat!',
-        go: 'GO!',
-        loginT: '🔐 Login Required', loginS: '3D Vallam Kali is for registered members. Login/register free — during the trial Free Mode everything is free after login.',
-        loginBtn: '🔐 Login / Register Free', backSb: '← Strong Base',
-        teaserNote: '🆓 Free explore: Easy Vallam Kali is free for registered members. Moderate/Hard unlock free with any Premium pack (Strong Base Additional Free Pack), or the ₹299/year bundle.',
-        premiumBtn: '⭐ Go Premium — ₹299/year', lobbyBtn: '🎮 Strong Base Lobby'
+        go: 'GO!'
       },
       ml: {
-        back: '← Strong Base', langSwitch: 'English',
+        back: '← DP MATH WORLD', langSwitch: 'English',
         title: '🚤 3D വള്ളംകളി',
         sub: 'സൂര്യപ്രകാശം തിളങ്ങുന്ന 3D പുഴ, V-wake പത, കാറ്റിലാടുന്ന 3,200+ പുൽക്കൊടികൾ, ഓടിട്ട വീടുകൾ, താമരപ്പൂക്കൾ, തുഴയുന്ന സംഘം!',
         easy: '🟢 ഈസി', mod: '🟡 മോഡറേറ്റ്', hard: '🔴 ഹാർഡ്',
         start: '▶ 3D മത്സരം തുടങ്ങൂ', again: '🔄 വീണ്ടും കളിക്കൂ',
         hint: '⌨️ കീബോർഡ്: ← → ↑ ↓ തിരഞ്ഞെടുക്കൂ · Enter / Space (അല്ലെങ്കിൽ 1–4) തുഴയൂ!',
         you: '🔵 നിങ്ങൾ', rival: '🟠 എതിരാളി', row: 'വേഗം തുഴയാൻ ഉത്തരം പറയൂ!',
-        vsComputer: '🤖 Computer-നോട് കളിക്കൂ', vsPlayer: '👥 മറ്റൊരു കളിക്കാരനോട്',
-        team1Ph: '🔵 Team 1 പേര്', team2Ph: '🟠 Team 2 പേര്', computer: '🤖 Computer',
-        turn: 'ഊഴം — ഉത്തരം പറഞ്ഞ് തുഴയൂ!',
         good: '⚡ സൂപ്പർ തുഴച്ചിൽ!', miss: 'അടുത്ത ചോദ്യത്തിൽ പിടിക്കാം!',
         winT: '🏆 വിജയി!', winS: 'നിങ്ങളുടെ ചുണ്ടൻവള്ളം ആദ്യം ഫിനിഷിലെത്തി!',
         loseT: '👏 നല്ല മത്സരം!', loseS: 'അടുത്ത തവണ തീർച്ചയായും ജയിക്കാം!',
-        go: 'പോ!',
-        loginT: '🔐 ലോഗിൻ ആവശ്യമാണ്', loginS: '3D വള്ളംകളി registered members-ന് മാത്രം. സൗജന്യമായി login/register ചെയ്യൂ — trial Free Mode-ൽ login ചെയ്താൽ എല്ലാം free ആണ്.',
-        loginBtn: '🔐 Login / Register Free', backSb: '← Strong Base',
-        teaserNote: '🆓 Free explore: Easy വള്ളംകളി registered members-ന് free ആണ്. Moderate/Hard ഏത് Premium pack എടുത്താലും free ആയി unlock ആകും (Strong Base Additional Free Pack), അല്ലെങ്കിൽ ₹299/year bundle.',
-        premiumBtn: '⭐ Go Premium — ₹299/year', lobbyBtn: '🎮 Strong Base Lobby'
+        go: 'പോ!'
       }
     };
 
     const $ = id => document.getElementById(id);
-
-    // ---------- No guest mode gate (Dibin, 2026-12-26) ----------
-    // Main site refreshes dp3dAccess_v1 (level full|teaser, 30-day
-    // expiry) on login/restore, so a returning logged-in user
-    // opening this direct link is recognised without re-login and
-    // without loading the Firebase SDK here. School PIN device
-    // session is also recognised directly. No valid flag/session
-    // = login screen, never play. Client-side access control,
-    // not DRM (same as the rest of the site's gating).
-    function istToday() {
-      try {
-        return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata',
-          year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-      } catch (e) { return new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10); }
-    }
-    function readGateAccess() {
-      try {
-        var school = JSON.parse(localStorage.getItem('dpMathSchoolSession_v1') || 'null');
-        if (school && school.expiresAt && Date.now() < Number(school.expiresAt)) return 'full';
-      } catch (e) {}
-      try {
-        var rec = JSON.parse(localStorage.getItem('dp3dAccess_v1') || 'null');
-        if (rec && rec.expiresAt && Date.now() < Number(rec.expiresAt) &&
-            (rec.level === 'full' || rec.level === 'teaser')) return rec.level;
-      } catch (e) {}
-      return 'login';
-    }
-    const gateAccess = readGateAccess();
-    // Free registered member explores Easy Vallam Kali free with
-    // no daily cap (Dibin, 2026-12-26); Moderate/Hard need full
-    // access (any Premium pack / bundle / PIN / Free Mode).
-    function gateAllowsRace() {
-      if (gateAccess === 'full') return true;
-      if (gateAccess === 'teaser') return diff === 1;
-      return false;
-    }
-    function applyGateUi() {
-      const t = UI[lang];
-      const note = $('gateNote'), actions = $('gateActions');
-      const dBtns = [...$('diffRow').children];
-      if (gateAccess === 'login') {
-        $('ovTitle').textContent = t.loginT;
-        $('ovSub').textContent = t.loginS;
-        $('diffRow').style.display = 'none';
-        $('modeRow').style.display = 'none';
-        $('nameRow').style.display = 'none';
-        $('startBtn').style.display = 'none';
-        $('ovHint').style.display = 'none';
-        note.style.display = 'none';
-        actions.style.display = 'flex';
-        actions.innerHTML =
-          '<a class="gate-link" id="gateLoginBtn" href="../#member-login">' + t.loginBtn + '</a>' +
-          '<a class="gate-link" href="../#foundation">' + t.lobbyBtn + '</a>';
-        const lb = $('gateLoginBtn');
-        if (lb) lb.onclick = () => {
-          try { sessionStorage.setItem('dpPendingView_v1', '3d'); } catch (e) {}
-        };
-        return;
-      }
-      if (gateAccess === 'teaser') {
-        dBtns.forEach(b => {
-          const locked = Number(b.dataset.diff) > 1;
-          b.classList.toggle('is-locked', locked);
-          b.setAttribute('aria-disabled', String(locked));
-          if (locked && !b.textContent.includes('🔒')) b.textContent += ' 🔒';
-        });
-        diff = 1;
-        dBtns.forEach(x => x.classList.toggle('is-on', Number(x.dataset.diff) === 1));
-        note.textContent = t.teaserNote;
-        note.style.display = 'block';
-        actions.style.display = 'none';
-      }
-    }
-
     let soundOn = true, audioCtx = null, waterGain = null, chendaTimer = null;
 
     function unlockAudio() {
@@ -525,7 +423,20 @@
       scene.add(b);
     }
 
-    // ---------- Sculpted Soil Riverbanks ----------
+    // ---------- Sculpted Soil Riverbanks + Real Poly Haven CC0 PBR Textures ----------
+    const texLoader = new THREE.TextureLoader();
+    texLoader.setCrossOrigin('anonymous');
+    function loadTileTex(url, rx, ry) {
+      const tx = texLoader.load(url);
+      tx.wrapS = tx.wrapT = THREE.RepeatWrapping;
+      tx.repeat.set(rx, ry);
+      tx.colorSpace = THREE.SRGBColorSpace;
+      return tx;
+    }
+    const bankTex = loadTileTex('https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_grass_rock/aerial_grass_rock_diff_1k.jpg', 4, 24);
+    const mudTex = loadTileTex('https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_mud_02/brown_mud_02_diff_1k.jpg', 2, 26);
+    const barkTex = loadTileTex('https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_brown_01/bark_brown_01_diff_1k.jpg', 2, 4);
+
     function makeBank(side) {
       const geo = new THREE.PlaneGeometry(34, 260, 20, 60);
       geo.rotateX(-Math.PI / 2);
@@ -538,18 +449,26 @@
         let h = Math.max(-0.5, (distFromWater / 12) * 2.1 - 0.35);
         h += Math.sin(lz * 0.08 + side) * 0.32 + Math.cos(lx * 0.22 + lz * 0.12) * 0.18;
         p.setY(i, h);
-        // Mud near shoreline -> lush soil/grass higher up
-        if (distFromWater < 2.8) colors.push(0.45, 0.31, 0.18);
-        else if (distFromWater < 5.5) colors.push(0.28, 0.46, 0.19);
-        else colors.push(0.18, 0.48, 0.16);
+        // Subtle tint blending real grass texture down to wet shore mud
+        if (distFromWater < 2.8) colors.push(0.72, 0.56, 0.42);
+        else if (distFromWater < 5.5) colors.push(0.84, 0.90, 0.74);
+        else colors.push(0.92, 1.0, 0.88);
       }
       geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
       geo.computeVertexNormals();
-      const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92 });
+      const mat = new THREE.MeshStandardMaterial({ map: bankTex, vertexColors: true, roughness: 0.94 });
       const mesh = new THREE.Mesh(geo, mat);
       mesh.position.set(side * 33, 0, -RACE_LEN * 0.45);
       mesh.receiveShadow = true;
       scene.add(mesh);
+      // Wet shoreline mud ribbon
+      const mud = new THREE.Mesh(
+        new THREE.PlaneGeometry(4.2, 260, 4, 20),
+        new THREE.MeshStandardMaterial({ map: mudTex, roughness: 0.78 })
+      );
+      mud.rotation.x = -Math.PI / 2;
+      mud.position.set(side * 16.5, 0.02, -RACE_LEN * 0.45);
+      scene.add(mud);
       return mesh;
     }
     makeBank(-1); makeBank(1);
@@ -635,9 +554,9 @@
       addKeralaHouse(32, z - 16, 1);
     }
 
-    // ---------- 3D Kerala Coconut Palms ----------
+    // ---------- 3D Kerala Coconut Palms (Real Bark PBR Texture!) ----------
     const palms = [];
-    const trunkMat = new THREE.MeshStandardMaterial({ color: 0x6f4e37, roughness: 0.92 });
+    const trunkMat = new THREE.MeshStandardMaterial({ map: barkTex, color: 0xcca886, roughness: 0.92 });
     const frondMat = new THREE.MeshStandardMaterial({ color: 0x1e6f2d, roughness: 0.65, side: THREE.DoubleSide });
     const cocoMat = new THREE.MeshStandardMaterial({ color: 0x7c4a19, roughness: 0.75 });
     function addPalm(x, z, side) {
@@ -725,10 +644,50 @@
       birds.push({ g: bg, lw, rw, phase: Math.random() * 6.28, baseZ: bg.position.z });
     }
 
+    // ---------- Async Poly Haven CC0 Photoscanned 3D Models (Grass, Ferns, Mossy Rocks!) ----------
+    // Instant play first; upgrades riverbank foliage seamlessly with real scanned 3D assets!
+    const gltfLoader = new GLTFLoader();
+    gltfLoader.setCrossOrigin('anonymous');
+    function scatterGltf(url, count, minD, maxD, minScale, maxScale, hideFallback) {
+      gltfLoader.load(url, (gltf) => {
+        const root = gltf.scene;
+        const sample = [];
+        root.traverse(obj => { if (obj.isMesh && obj.geometry) sample.push(obj); });
+        if (!sample.length) return;
+        const transforms = [];
+        for (let i = 0; i < count; i++) {
+          const side = i % 2 === 0 ? -1 : 1;
+          const dist = minD + Math.random() * (maxD - minD);
+          const x = side * (16.3 + dist);
+          const z = 12 - Math.random() * 175;
+          const y = Math.max(-0.08, (dist / 12) * 2.1 - 0.42) + Math.sin(z * 0.08 + side) * 0.25;
+          transforms.push({ x, y, z, yaw: Math.random() * Math.PI * 2, sc: minScale + Math.random() * (maxScale - minScale) });
+        }
+        const dm = new THREE.Object3D();
+        sample.slice(0, 6).forEach(srcMesh => {
+          const im = new THREE.InstancedMesh(srcMesh.geometry, srcMesh.material, count);
+          for (let i = 0; i < count; i++) {
+            const tr = transforms[i];
+            dm.position.set(tr.x, tr.y, tr.z);
+            dm.rotation.set(0, tr.yaw, 0);
+            dm.scale.setScalar(tr.sc);
+            dm.updateMatrix();
+            im.setMatrixAt(i, dm.matrix);
+          }
+          im.instanceMatrix.needsUpdate = true;
+          scene.add(im);
+        });
+        if (hideFallback) hideFallback();
+      }, undefined, (err) => { try { console.warn('[DP 3D] CC0 model skipped:', url, err); } catch {} });
+    }
+    scatterGltf('https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/grass_bermuda_01/grass_bermuda_01_1k.gltf', 220, 1.5, 13.5, 1.4, 2.7, () => { grass.visible = false; });
+    scatterGltf('https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/fern_02/fern_02_1k.gltf', 90, 2.0, 11.5, 1.2, 2.3, null);
+    scatterGltf('https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/rock_moss_set_01/rock_moss_set_01_1k.gltf', 46, 0.2, 4.2, 0.85, 1.8, null);
+
     // ---------- Articulated 3D Chundan Vallam (Snake Boat) Builder ----------
     function buildChundanVallam(jerseyHex, laneX) {
       const boat = new THREE.Group();
-      const hullMat = new THREE.MeshStandardMaterial({ color: 0x4b2410, roughness: 0.36, metalness: 0.12 });
+      const hullMat = new THREE.MeshStandardMaterial({ map: barkTex, color: 0x7a4220, roughness: 0.42, metalness: 0.14 });
       const goldMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.24, metalness: 0.75 });
       const jerseyMat = new THREE.MeshStandardMaterial({ color: jerseyHex, roughness: 0.6 });
       const skinMat = new THREE.MeshStandardMaterial({ color: 0xd08c60, roughness: 0.7 });
@@ -841,19 +800,6 @@
 
     // ---------- Maths Quiz & Game Logic ----------
     let diff = 1, targetScore = 10, gameActive = false, rivalTimer = null;
-    let raceMode = 'computer', turn = 1;
-    const BOT = { 1: { ms: 4600, acc: 0.60 }, 2: { ms: 3400, acc: 0.80 }, 3: { ms: 2500, acc: 0.92 } };
-    function teamName(n) {
-      const v = ($(n === 1 ? 'team1Name' : 'team2Name').value || '').trim();
-      if (n === 2 && raceMode === 'computer') return UI[lang].computer;
-      return v || (n === 1 ? '🔵 Team 1' : '🟠 Team 2');
-    }
-    function stopAllAudio3d() {
-      stopChenda();
-      if (rivalTimer) { clearInterval(rivalTimer); rivalTimer = null; }
-      if (waterGain && audioCtx) { try { waterGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.05); } catch (e) {} }
-      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
-    }
     let curQ = null, focusIdx = 0, locked = false, camMode = 0;
     const camNames = ['🎥 Chase', '🎥 Side', '🎥 Drone'];
 
@@ -876,8 +822,7 @@
     function renderQ() {
       curQ = genQ(); locked = false; focusIdx = 0;
       $('qText').textContent = curQ.text;
-      $('qStatus').textContent = raceMode === 'player'
-        ? `${teamName(turn)} ${UI[lang].turn}` : UI[lang].row;
+      $('qStatus').textContent = UI[lang].row;
       $('qStatus').style.color = '#86efac';
       $('optGrid').innerHTML = curQ.options.map((v, i) =>
         `<button type="button" class="opt-btn${i === focusIdx ? ' is-focus' : ''}" data-i="${i}"><small>${i + 1}</small>${v}</button>`
@@ -891,25 +836,23 @@
     }
     function updateHud() {
       const t = UI[lang];
-      $('p1Meta').textContent = `${teamName(1)}: ${boat1.score} / ${targetScore}`;
-      $('p2Meta').textContent = `${teamName(2)}: ${boat2.score} / ${targetScore}`;
+      $('p1Meta').textContent = `${t.you}: ${boat1.score} / ${targetScore}`;
+      $('p2Meta').textContent = `${t.rival}: ${boat2.score} / ${targetScore}`;
       const meters = Math.min(RACE_LEN, Math.round(Math.abs(boat1.z)));
       $('distMeta').textContent = `${meters}m / ${RACE_LEN}m`;
       $('dot1').style.left = Math.min(98, 2 + (boat1.score / targetScore) * 96) + '%';
       $('dot2').style.left = Math.min(98, 2 + (boat2.score / targetScore) * 96) + '%';
     }
 
-    function finish(win, winnerBoat) {
+    function finish(win) {
       gameActive = false; stopChenda();
       if (rivalTimer) { clearInterval(rivalTimer); rivalTimer = null; }
-      const winnerName = winnerBoat ? teamName(winnerBoat) : (win ? teamName(1) : teamName(2));
       $('quizDock').style.display = 'none';
       const t = UI[lang];
-      $('ovTitle').textContent = raceMode === 'player' ? `🏆 ${winnerName}` : (win ? t.winT : t.loseT);
-      $('ovSub').textContent = `${raceMode === 'player' ? winnerName + ' 🏆' : (win ? t.winS : t.loseS)}  (${boat1.score} – ${boat2.score})`;
+      $('ovTitle').textContent = win ? t.winT : t.loseT;
+      $('ovSub').textContent = `${win ? t.winS : t.loseS}  (${boat1.score} – ${boat2.score})`;
       $('startBtn').textContent = t.again;
       $('startOverlay').style.display = 'flex';
-      if (gateAccess === 'teaser') applyGateUi();
       playBeep(win ? 1046 : 440, 0.45);
     }
 
@@ -918,21 +861,18 @@
       locked = true;
       const btns = [...$('optGrid').children];
       const val = curQ.options[idx];
-      const activeBoat = (raceMode === 'player' && turn === 2) ? boat2 : boat1;
-      const activeNum = activeBoat === boat2 ? 2 : 1;
       if (val === curQ.answer) {
         btns[idx].classList.add('is-right');
-        activeBoat.score++;
-        activeBoat.turbo = Math.min(3.5, activeBoat.turbo + 2.2);
+        boat1.score++;
+        boat1.turbo = Math.min(3.5, boat1.turbo + 2.2);
         $('qStatus').textContent = UI[lang].good;
         $('qStatus').style.color = '#fde047';
         playSplash(true);
-        spawnSplash(activeBoat.laneX - 2.3, 0.1, activeBoat.z, 14, 1.35);
-        spawnSplash(activeBoat.laneX + 2.3, 0.1, activeBoat.z, 14, 1.35);
-        if (activeBoat.score >= 7) startChenda();
+        spawnSplash(boat1.laneX - 2.3, 0.1, boat1.z, 14, 1.35);
+        spawnSplash(boat1.laneX + 2.3, 0.1, boat1.z, 14, 1.35);
+        if (boat1.score >= 7) startChenda();
         updateHud();
-        if (activeBoat.score >= targetScore) { setTimeout(() => finish(activeNum === 1, activeNum), 600); return; }
-        if (raceMode === 'player') turn = turn === 1 ? 2 : 1;
+        if (boat1.score >= targetScore) { setTimeout(() => finish(true), 600); return; }
         setTimeout(renderQ, 420);
       } else {
         btns[idx].classList.add('is-wrong');
@@ -941,15 +881,12 @@
         $('qStatus').textContent = UI[lang].miss;
         $('qStatus').style.color = '#fca5a5';
         playBeep(210, 0.25);
-        if (raceMode === 'player') turn = turn === 1 ? 2 : 1;
         setTimeout(renderQ, 750);
       }
     }
 
     function startRace() {
-      if (!gateAllowsRace()) { applyGateUi(); $('startOverlay').style.display = 'flex'; return; }
       unlockAudio();
-      turn = 1;
       boat1.score = 0; boat2.score = 0;
       boat1.z = 0; boat2.z = 0; boat1.turbo = 0; boat2.turbo = 0;
       boat1.group.position.z = 0; boat2.group.position.z = 0;
@@ -966,21 +903,17 @@
         else if (n === 0) {
           cd.textContent = UI[lang].go; playBeep(1046, 0.3);
           gameActive = true;
+          const rivalMs = diff === 1 ? 4600 : diff === 2 ? 3400 : 2500;
           if (rivalTimer) clearInterval(rivalTimer);
-          if (raceMode === 'computer') {
-            const bot = BOT[diff] || BOT[1];
-            rivalTimer = setInterval(() => {
-              if (!gameActive) return;
-              if (Math.random() < bot.acc) {
-                boat2.score++;
-                boat2.turbo = Math.min(3.0, boat2.turbo + 1.9);
-                spawnSplash(boat2.laneX - 2.2, 0.1, boat2.z, 8, 1.0);
-                spawnSplash(boat2.laneX + 2.2, 0.1, boat2.z, 8, 1.0);
-                updateHud();
-                if (boat2.score >= targetScore) finish(false, 2);
-              }
-            }, bot.ms);
-          }
+          rivalTimer = setInterval(() => {
+            if (!gameActive) return;
+            boat2.score++;
+            boat2.turbo = Math.min(3.0, boat2.turbo + 1.9);
+            spawnSplash(boat2.laneX - 2.2, 0.1, boat2.z, 8, 1.0);
+            spawnSplash(boat2.laneX + 2.2, 0.1, boat2.z, 8, 1.0);
+            updateHud();
+            if (boat2.score >= targetScore) finish(false);
+          }, rivalMs);
         } else {
           clearInterval(cdt); cd.style.display = 'none';
         }
@@ -998,14 +931,9 @@
       const dBtns = $('diffRow').children;
       dBtns[0].textContent = t.easy; dBtns[1].textContent = t.mod; dBtns[2].textContent = t.hard;
       $('startBtn').textContent = t.start;
-      const mBtns = $('modeRow').children;
-      mBtns[0].textContent = t.vsComputer; mBtns[1].textContent = t.vsPlayer;
-      $('team1Name').placeholder = t.team1Ph;
-      $('team2Name').placeholder = raceMode === 'computer' ? t.computer : t.team2Ph;
       updateHud();
     }
-    $('langBtn').onclick = () => { lang = lang === 'en' ? 'ml' : 'en'; applyLang(); applyGateUi(); };
-    applyGateUi();
+    $('langBtn').onclick = () => { lang = lang === 'en' ? 'ml' : 'en'; applyLang(); };
     $('camBtn').onclick = () => { camMode = (camMode + 1) % 3; $('camBtn').textContent = camNames[camMode]; };
     $('muteBtn').onclick = () => {
       soundOn = !soundOn;
@@ -1015,26 +943,11 @@
     };
     [...$('diffRow').children].forEach(b => {
       b.onclick = () => {
-        if (gateAccess === 'teaser' && Number(b.dataset.diff) > 1) return;
-        if (gateAccess === 'login') return;
         diff = Number(b.dataset.diff);
         [...$('diffRow').children].forEach(x => x.classList.toggle('is-on', x === b));
       };
     });
     $('startBtn').onclick = startRace;
-    [...$('modeRow').children].forEach(b => {
-      b.onclick = () => {
-        raceMode = b.dataset.mode === 'player' ? 'player' : 'computer';
-        [...$('modeRow').children].forEach(x => x.classList.toggle('is-on', x === b));
-        const t2 = $('team2Name');
-        t2.disabled = raceMode === 'computer';
-        t2.placeholder = raceMode === 'computer' ? UI[lang].computer : UI[lang].team2Ph;
-        updateHud();
-      };
-    });
-    $('backLink').addEventListener('click', stopAllAudio3d);
-    document.addEventListener('visibilitychange', () => { if (document.hidden) stopAllAudio3d(); });
-    window.addEventListener('pagehide', stopAllAudio3d);
 
     window.addEventListener('keydown', e => {
       if (!gameActive || locked) return;
@@ -1068,17 +981,19 @@
       waterUniforms.uBoat1Z.value = boat1.z;
       waterUniforms.uBoat2Z.value = boat2.z;
 
-      // 2. Swaying 2,400+ individual grass blades in the wind!
-      for (let i = 0; i < GRASS_COUNT; i++) {
-        const gm = grassMeta[i];
-        dummy.position.set(gm.x, gm.y, gm.z);
-        const sway = Math.sin(t * 2.2 + gm.phase + gm.z * 0.12) * 0.22;
-        dummy.rotation.set(sway * 0.5, gm.yaw, sway);
-        dummy.scale.set(1, gm.s, 1);
-        dummy.updateMatrix();
-        grass.setMatrixAt(i, dummy.matrix);
+      // 2. Swaying grass blades (stops CPU loop once Poly Haven CC0 grass loads!)
+      if (grass.visible) {
+        for (let i = 0; i < GRASS_COUNT; i++) {
+          const gm = grassMeta[i];
+          dummy.position.set(gm.x, gm.y, gm.z);
+          const sway = Math.sin(t * 2.2 + gm.phase + gm.z * 0.12) * 0.22;
+          dummy.rotation.set(sway * 0.5, gm.yaw, sway);
+          dummy.scale.set(1, gm.s, 1);
+          dummy.updateMatrix();
+          grass.setMatrixAt(i, dummy.matrix);
+        }
+        grass.instanceMatrix.needsUpdate = true;
       }
-      grass.instanceMatrix.needsUpdate = true;
 
       // 3. Swaying coconut palm crowns, clouds & flapping birds
       for (const p of palms) { p.crown.rotation.z = Math.sin(t * 1.4 + p.phase) * 0.06; p.crown.rotation.x = Math.cos(t * 1.1 + p.phase) * 0.04; }
