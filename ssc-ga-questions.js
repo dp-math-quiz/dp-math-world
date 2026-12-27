@@ -1,23 +1,9 @@
 /* DP MATH WORLD — SSC General Awareness question banks.
- * Batch 1 (2026-12-21): Indian History, Indian Geography — 100 each.
- * Batch 2 (2026-12-21): Indian Polity & Constitution, Indian Economy — 100 each.
- * Physics Part 1 (2026-12-21): 100 questions. Physics is planned as
- * 300 questions built 100 at a time (Dibin's decision); Part 1 covers
- * units, motion, force, work/energy, gravitation, pressure, heat,
- * light and sound basics, electricity basics.
- * Physics Part 2 (2026-12-21): next 100 (Physics 200 of planned 300).
- * Part 2 covers deeper Electricity, Magnetism & electromagnetism,
- * Optics deeper, Waves & sound deeper, Thermodynamics deeper,
- * Fluids/surface tension/viscosity, elasticity, rotational motion.
- * Modern Physics mainly left for Part 3.
- * GA plan: History, Geography, Polity, Economy 100 each; Physics 300;
- * Chemistry, Biology, Environment & Science, Static GK,
- * Art/Culture & World GK to come.
- * Each 100-question set: 30 Easy + 40 Moderate + 30 Difficult.
- * Original questions with explanations; exactly one correct option each.
- * No current-affairs/dated questions.
- * Gated by SSC Premium (same pack as Quant, Reasoning and English);
- * free tier covers only the first 2 SSC Quant topics.
+ * GA complete 1,000 (2026-12-27): History, Geography, Polity, Economy,
+ * Chemistry, Biology, Environment/Static/Culture 100 each; Physics 300.
+ * Each 100: 30 Easy + 40 Moderate + 30 Difficult, balanced answers.
+ * Original questions, explanations, no current-affairs/dated questions.
+ * Gated by SSC Premium; free tier = first 2 SSC Quant topics.
  */
 const SSC_GA_TOPICS = {
  "history": [
@@ -7228,6 +7214,4812 @@ const SSC_GA_TOPICS = {
    "correct": 3,
    "difficulty": "difficult",
    "explanation": "Kinetic plus potential energy stays constant in undamped SHM."
+  },
+  {
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Magnetic flux is measured in weber, equal to tesla metre squared.",
+   "options": [
+    "Weber",
+    "Tesla",
+    "Henry",
+    "Gauss"
+   ],
+   "question": "What is the SI unit of magnetic flux?"
+  },
+  {
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Planck's constant has dimensions of energy multiplied by time, giving [ML^2T^-1].",
+   "options": [
+    "[MLT^-1]",
+    "[ML^2T^-1]",
+    "[ML^2T^-2]",
+    "[ML^-1T^-1]"
+   ],
+   "question": "What is the dimensional formula of Planck's constant?"
+  },
+  {
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Emission of electrons by photons shows light behaves as particles called photons.",
+   "options": [
+    "Refraction",
+    "Interference",
+    "Particle nature",
+    "Diffraction"
+   ],
+   "question": "The photoelectric effect primarily demonstrates which nature of light?"
+  },
+  {
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Inductance is measured in henry.",
+   "options": [
+    "Volt",
+    "Ohm",
+    "Farad",
+    "Henry"
+   ],
+   "question": "What is the SI unit of inductance?"
+  },
+  {
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "An electron gaining energy through one volt gains 1.602 x 10^-19 joule.",
+   "options": [
+    "1.602 x 10^-19 joule",
+    "1.602 x 10^-12 joule",
+    "9.1 x 10^-31 joule",
+    "1.6 x 10^19 joule"
+   ],
+   "question": "One electron volt is equal to approximately:"
+  },
+  {
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Refractive index is a ratio of two speeds, so it has no dimension.",
+   "options": [
+    "Momentum",
+    "Refractive index",
+    "Power",
+    "Torque"
+   ],
+   "question": "Which of the following is a dimensionless quantity?"
+  },
+  {
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Sound travels fastest in stiff solids such as steel and cannot travel in vacuum.",
+   "options": [
+    "Vacuum",
+    "Air",
+    "Steel",
+    "Water"
+   ],
+   "question": "In which medium is the speed of sound generally greatest?"
+  },
+  {
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "A plane mirror does not converge or diverge parallel rays, so its focal length is infinite.",
+   "options": [
+    "Zero",
+    "25 cm",
+    "-25 cm",
+    "Infinity"
+   ],
+   "question": "What is the focal length of a plane mirror?"
+  },
+  {
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Parallel paths increase total conductance, making equivalent resistance smaller than each branch.",
+   "options": [
+    "Less than the smallest resistance",
+    "Equal to the sum",
+    "Greater than the largest resistance",
+    "Always zero"
+   ],
+   "question": "When resistors are connected in parallel, the equivalent resistance is:"
+  },
+  {
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Electric field is force per unit charge, measured in newton per coulomb.",
+   "options": [
+    "Joule per coulomb",
+    "Newton per coulomb",
+    "Weber",
+    "Tesla"
+   ],
+   "question": "What is the SI unit of electric field strength?"
+  },
+  {
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "An alpha particle contains two protons and two neutrons, like a helium nucleus.",
+   "options": [
+    "An electron",
+    "A proton",
+    "A helium nucleus",
+    "A neutron"
+   ],
+   "question": "An alpha particle is identical to:"
+  },
+  {
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Gamma rays have the shortest wavelength and highest frequency in the spectrum.",
+   "options": [
+    "Infrared rays",
+    "Visible light",
+    "Ultraviolet rays",
+    "Gamma rays"
+   ],
+   "question": "Which electromagnetic radiation has the highest frequency?"
+  },
+  {
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Focal length in metres is 1 divided by power, so 1/2 metre equals 50 cm.",
+   "options": [
+    "50 cm",
+    "20 cm",
+    "200 cm",
+    "5 cm"
+   ],
+   "question": "A lens has power +2 dioptres. Its focal length is:"
+  },
+  {
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Pressure is force per area, giving [ML^-1T^-2].",
+   "options": [
+    "[MLT^-2]",
+    "[ML^-1T^-2]",
+    "[ML^2T^-2]",
+    "[ML^-1T^-1]"
+   ],
+   "question": "What is the dimensional formula of pressure?"
+  },
+  {
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Gravitational force follows an inverse-square law with separation.",
+   "options": [
+    "Directly proportional to distance",
+    "Proportional to cube of distance",
+    "Inversely proportional to square of distance",
+    "Independent of distance"
+   ],
+   "question": "According to Newton's law of gravitation, gravitational force varies with distance as:"
+  },
+  {
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Luminous intensity is measured in candela, an SI base unit.",
+   "options": [
+    "Lumen",
+    "Lux",
+    "Watt",
+    "Candela"
+   ],
+   "question": "What is the SI unit of luminous intensity?"
+  },
+  {
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Roentgen discovered X-rays while experimenting with cathode-ray tubes.",
+   "options": [
+    "Wilhelm Roentgen",
+    "Marie Curie",
+    "Niels Bohr",
+    "Ernest Rutherford"
+   ],
+   "question": "X-rays were discovered by:"
+  },
+  {
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Work has magnitude only, unlike velocity, acceleration and force.",
+   "options": [
+    "Velocity",
+    "Work",
+    "Acceleration",
+    "Force"
+   ],
+   "question": "Which of the following is a scalar quantity?"
+  },
+  {
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Time period equals 1 divided by frequency, so 1/50 equals 0.02 second.",
+   "options": [
+    "0.2 second",
+    "0.5 second",
+    "0.02 second",
+    "2 seconds"
+   ],
+   "question": "An alternating current has frequency 50 Hz. Its time period is:"
+  },
+  {
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "A convex lens converges light to correct hypermetropia or long sight.",
+   "options": [
+    "Myopia",
+    "Colour blindness",
+    "Night blindness",
+    "Hypermetropia"
+   ],
+   "question": "A convex lens is commonly used to correct:"
+  },
+  {
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "The elementary charge is about 1.6 x 10^-19 coulomb.",
+   "options": [
+    "1.6 x 10^-19 coulomb",
+    "1.6 x 10^-12 coulomb",
+    "9.1 x 10^-31 coulomb",
+    "1.6 x 10^19 coulomb"
+   ],
+   "question": "The magnitude of charge on an electron is approximately:"
+  },
+  {
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Capacitance, charge per volt, is measured in farad.",
+   "options": [
+    "Henry",
+    "Farad",
+    "Ohm",
+    "Siemens"
+   ],
+   "question": "What is the SI unit of capacitance?"
+  },
+  {
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Bismuth is weakly repelled by a magnet and is diamagnetic.",
+   "options": [
+    "Iron",
+    "Nickel",
+    "Bismuth",
+    "Cobalt"
+   ],
+   "question": "Which material is diamagnetic?"
+  },
+  {
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Escape velocity from Earth is about 11.2 kilometres per second.",
+   "options": [
+    "7.9 km/s",
+    "9.8 km/s",
+    "8.5 km/s",
+    "11.2 km/s"
+   ],
+   "question": "The escape velocity from Earth's surface is approximately:"
+  },
+  {
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Sound level on a logarithmic scale is expressed in decibels.",
+   "options": [
+    "Decibel",
+    "Hertz",
+    "Joule",
+    "Metre per second"
+   ],
+   "question": "Sound level is commonly measured in:"
+  },
+  {
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Ohm's law states voltage equals current multiplied by resistance.",
+   "options": [
+    "Kirchhoff's law",
+    "Ohm's law",
+    "Faraday's law",
+    "Coulomb's law"
+   ],
+   "question": "The relation V = IR is given by:"
+  },
+  {
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "The sample halves twice, leaving one half of one half, or one quarter.",
+   "options": [
+    "1/2",
+    "1/3",
+    "1/4",
+    "1/8"
+   ],
+   "question": "After two half-lives, the fraction of a radioactive sample remaining is:"
+  },
+  {
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Beyond the critical angle, light in a denser medium reflects completely at the boundary.",
+   "options": [
+    "From rarer to denser medium at any angle",
+    "From denser to rarer medium at a small angle",
+    "From vacuum into glass",
+    "From denser to rarer medium beyond the critical angle"
+   ],
+   "question": "Total internal reflection occurs when light travels:"
+  },
+  {
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Torque is force multiplied by perpendicular distance, measured in newton metre.",
+   "options": [
+    "Newton metre",
+    "Joule per second",
+    "Newton per metre",
+    "Kilogram metre"
+   ],
+   "question": "What is the SI unit of torque?"
+  },
+  {
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "De Broglie wavelength equals Planck's constant divided by momentum.",
+   "options": [
+    "Mass alone",
+    "Momentum",
+    "Charge",
+    "Time of travel"
+   ],
+   "question": "De Broglie wavelength is inversely proportional to a particle's:"
+  },
+  {
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Maximum kinetic energy equals photon energy minus work function, 5 minus 2 equals 3 eV.",
+   "options": [
+    "1 eV",
+    "2 eV",
+    "3 eV",
+    "7 eV"
+   ],
+   "question": "A metal has work function 2 eV. A photon of energy 5 eV ejects an electron with maximum kinetic energy:"
+  },
+  {
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Reciprocals add: 1/6 plus 1/3 equals 1/2, so equivalent resistance is 2 ohm.",
+   "options": [
+    "9 ohm",
+    "4.5 ohm",
+    "3 ohm",
+    "2 ohm"
+   ],
+   "question": "Resistors of 6 ohm and 3 ohm in parallel have equivalent resistance:"
+  },
+  {
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Surface tension is force per length, giving [MT^-2].",
+   "options": [
+    "[MT^-2]",
+    "[MLT^-2]",
+    "[MT^-1]",
+    "[ML^-1T^-2]"
+   ],
+   "question": "What is the dimensional formula of surface tension?"
+  },
+  {
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Range depends on sin 2 theta, maximum when 2 theta equals 90 degrees.",
+   "options": [
+    "30 degrees",
+    "45 degrees",
+    "60 degrees",
+    "90 degrees"
+   ],
+   "question": "For a projectile on level ground, maximum range is obtained at launch angle:"
+  },
+  {
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Capacitance is proportional to area divided by separation, so it increases by 2 divided by 1/2, or four times.",
+   "options": [
+    "Half",
+    "Double",
+    "Four times",
+    "Unchanged"
+   ],
+   "question": "If plate area of a parallel-plate capacitor is doubled and plate separation is halved, capacitance becomes:"
+  },
+  {
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Changing flux from the primary coil induces voltage in the secondary coil by mutual induction.",
+   "options": [
+    "Self-induction only",
+    "Electrostatic induction",
+    "Chemical action",
+    "Mutual induction"
+   ],
+   "question": "A transformer works on the principle of:"
+  },
+  {
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Bohr orbit radius increases as the square of principal quantum number n.",
+   "options": [
+    "n^2",
+    "n",
+    "1/n",
+    "1/n^2"
+   ],
+   "question": "In Bohr's model, the radius of an electron orbit is proportional to:"
+  },
+  {
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "The refractive-index contrast with water is smaller than with air, so the lens bends light less and focal length increases.",
+   "options": [
+    "Decreases",
+    "Increases",
+    "Remains exactly same",
+    "Becomes zero"
+   ],
+   "question": "When a convex glass lens is immersed in water, its focal length generally:"
+  },
+  {
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "1000 watts for 3600 seconds equals 3.6 million joules, or 3.6 megajoule.",
+   "options": [
+    "3.6 kilojoule",
+    "360 kilojoule",
+    "3.6 megajoule",
+    "36 megajoule"
+   ],
+   "question": "One kilowatt-hour is equal to:"
+  },
+  {
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Magnetic force varies as sin theta and is maximum at 90 degrees.",
+   "options": [
+    "Parallel to magnetic field",
+    "Antiparallel to magnetic field",
+    "At 45 degrees to magnetic field",
+    "Perpendicular to magnetic field"
+   ],
+   "question": "Magnetic force on a moving charge is maximum when its velocity is:"
+  },
+  {
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Young's modulus is stress divided by strain, so its unit is pascal like pressure.",
+   "options": [
+    "Pressure",
+    "Energy",
+    "Force",
+    "Power"
+   ],
+   "question": "Young's modulus has the same unit as:"
+  },
+  {
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Setting exponential decay to one half gives half-life equals ln 2 divided by lambda.",
+   "options": [
+    "1/lambda",
+    "ln 2 / lambda",
+    "lambda / ln 2",
+    "2 ln 2 / lambda"
+   ],
+   "question": "If decay constant is lambda, half-life of a radioactive substance is:"
+  },
+  {
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Focal length is 1 divided by -4 metre, equal to -25 cm.",
+   "options": [
+    "-4 cm",
+    "25 cm",
+    "-25 cm",
+    "40 cm"
+   ],
+   "question": "A lens of power -4 dioptres has focal length:"
+  },
+  {
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Centripetal acceleration equals velocity squared divided by radius.",
+   "options": [
+    "v r",
+    "v/r",
+    "r/v^2",
+    "v^2/r"
+   ],
+   "question": "Centripetal acceleration of a body moving in a circle is:"
+  },
+  {
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Pentavalent dopants provide extra electrons, forming n-type semiconductor.",
+   "options": [
+    "n-type",
+    "p-type",
+    "Intrinsic",
+    "An insulator"
+   ],
+   "question": "A semiconductor doped with a pentavalent impurity becomes:"
+  },
+  {
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Magnetic field strength H is measured in ampere per metre.",
+   "options": [
+    "Tesla",
+    "Ampere per metre",
+    "Weber",
+    "Henry"
+   ],
+   "question": "What is the SI unit of magnetic field strength H?"
+  },
+  {
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Critical angle is arcsin(1/1.5), approximately 42 degrees.",
+   "options": [
+    "30 degrees",
+    "35 degrees",
+    "42 degrees",
+    "60 degrees"
+   ],
+   "question": "Glass of refractive index 1.5 has critical angle approximately:"
+  },
+  {
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Threshold frequency is work function divided by Planck's constant.",
+   "options": [
+    "Intensity of light",
+    "Distance of source",
+    "Exposure time",
+    "Work function of the material"
+   ],
+   "question": "Threshold frequency in photoelectric effect depends mainly on:"
+  },
+  {
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Angular momentum is momentum multiplied by distance, giving [ML^2T^-1].",
+   "options": [
+    "[ML^2T^-1]",
+    "[MLT^-1]",
+    "[ML^2T^-2]",
+    "[ML^-1T^-1]"
+   ],
+   "question": "What is the dimensional formula of angular momentum?"
+  },
+  {
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Inductive and capacitive reactances cancel at resonance, leaving impedance equal to R.",
+   "options": [
+    "Maximum",
+    "Equal to resistance R",
+    "Zero",
+    "Infinite"
+   ],
+   "question": "At resonance in a series LCR circuit, impedance is:"
+  },
+  {
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Beats occur at a rate equal to the difference between the two frequencies.",
+   "options": [
+    "Sum of frequencies",
+    "Product of frequencies",
+    "Difference of frequencies",
+    "Average of frequencies"
+   ],
+   "question": "Beat frequency produced by two sound waves equals:"
+  },
+  {
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Neutrons released in fission trigger further fission events.",
+   "options": [
+    "Proton",
+    "Electron",
+    "Alpha particle",
+    "Neutron"
+   ],
+   "question": "In a nuclear fission chain reaction, the particle that sustains the chain is mainly:"
+  },
+  {
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Light reflects repeatedly inside the fibre core by total internal reflection.",
+   "options": [
+    "Total internal reflection",
+    "Diffraction",
+    "Polarisation",
+    "Dispersion"
+   ],
+   "question": "Optical fibres transmit light mainly by:"
+  },
+  {
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Electric field is the negative spatial gradient of electric potential.",
+   "options": [
+    "Charge",
+    "Electric field",
+    "Capacitance",
+    "Resistance"
+   ],
+   "question": "The negative gradient of electric potential gives:"
+  },
+  {
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "For a uniform solid sphere, moment of inertia about a diameter is two-fifths MR squared.",
+   "options": [
+    "(1/2)MR^2",
+    "(2/3)MR^2",
+    "(2/5)MR^2",
+    "(1/12)MR^2"
+   ],
+   "question": "Moment of inertia of a solid sphere about a diameter is:"
+  },
+  {
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Waves are compressed ahead of a source moving towards the observer, raising frequency.",
+   "options": [
+    "Away from observer",
+    "At rest",
+    "Perpendicular at closest approach only",
+    "Towards the observer"
+   ],
+   "question": "Apparent frequency in Doppler effect increases when the source moves:"
+  },
+  {
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Thermal conductivity is measured in watt per metre kelvin.",
+   "options": [
+    "Watt per metre kelvin",
+    "Joule per kilogram kelvin",
+    "Watt per square metre",
+    "Calorie per gram"
+   ],
+   "question": "What is the SI unit of thermal conductivity?"
+  },
+  {
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "An AND gate output is high only when all inputs are high.",
+   "options": [
+    "OR gate",
+    "AND gate",
+    "NOR gate",
+    "XOR gate"
+   ],
+   "question": "Which logic gate gives output 1 only when both inputs are 1?"
+  },
+  {
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Iron-56 lies near the peak of the binding-energy-per-nucleon curve.",
+   "options": [
+    "Helium-4",
+    "Uranium-235",
+    "Iron-56",
+    "Hydrogen-1"
+   ],
+   "question": "Binding energy per nucleon is maximum near:"
+  },
+  {
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Period is proportional to square root of length, so doubling period needs four times length.",
+   "options": [
+    "Double",
+    "Square root of two times",
+    "Eight times",
+    "Four times"
+   ],
+   "question": "If period of a simple pendulum is to be doubled, its length must become:"
+  },
+  {
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Total current entering a junction equals total current leaving, conserving charge.",
+   "options": [
+    "Charge",
+    "Energy",
+    "Momentum",
+    "Mass"
+   ],
+   "question": "Kirchhoff's current law is based on conservation of:"
+  },
+  {
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "At Brewster's angle the reflected and refracted rays are perpendicular.",
+   "options": [
+    "Parallel",
+    "Perpendicular",
+    "In same direction",
+    "At 45 degrees"
+   ],
+   "question": "At Brewster's angle, reflected and refracted rays are:"
+  },
+  {
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Scattering of X-rays by electrons shows photons carry momentum.",
+   "options": [
+    "Electric charge",
+    "Rest mass",
+    "Momentum",
+    "Magnetic poles"
+   ],
+   "question": "Compton effect demonstrates that photons possess:"
+  },
+  {
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Resistivity is a material property and changes with temperature, unlike resistance.",
+   "options": [
+    "Length only",
+    "Cross-sectional area only",
+    "Length and area only",
+    "Material and temperature"
+   ],
+   "question": "Electrical resistivity of a conductor depends on:"
+  },
+  {
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "A geostationary satellite orbits once in the same time Earth rotates, about 24 hours.",
+   "options": [
+    "24 hours",
+    "12 hours",
+    "6 hours",
+    "48 hours"
+   ],
+   "question": "The orbital period of a geostationary satellite is:"
+  },
+  {
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Black-body radiated power varies as the fourth power of absolute temperature.",
+   "options": [
+    "T^2",
+    "T^4",
+    "T",
+    "1/T"
+   ],
+   "question": "According to Stefan-Boltzmann law, radiated power is proportional to:"
+  },
+  {
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Cyclotron frequency depends on charge, mass and field, but not radius or speed non-relativistically.",
+   "options": [
+    "Charge",
+    "Mass",
+    "Speed, in non-relativistic motion",
+    "Magnetic field"
+   ],
+   "question": "In a cyclotron, revolution frequency of a charged particle is independent of its:"
+  },
+  {
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Reciprocals add: 1/4 plus 1/6 equals 5/12, so capacitance is 2.4 microfarad.",
+   "options": [
+    "10 microfarad",
+    "5 microfarad",
+    "4 microfarad",
+    "2.4 microfarad"
+   ],
+   "question": "Capacitors of 4 microfarad and 6 microfarad in series give equivalent capacitance:"
+  },
+  {
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Reynolds number compares inertial forces with viscous forces in fluid flow.",
+   "options": [
+    "Inertial force to viscous force",
+    "Viscous force to gravitational force",
+    "Pressure force to surface tension",
+    "Elastic force to inertial force"
+   ],
+   "question": "Reynolds number is the ratio of:"
+  },
+  {
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Higher accelerating voltage gives electrons more energy and shorter minimum X-ray wavelength.",
+   "options": [
+    "Filament current",
+    "Accelerating voltage",
+    "Target temperature",
+    "Exposure time"
+   ],
+   "question": "Minimum wavelength of X-rays from a tube depends mainly on:"
+  },
+  {
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Wavelength in nanometres is about 1.227 divided by square root of voltage, giving 0.123 nm at 100 volts.",
+   "options": [
+    "1.23 nm",
+    "0.0123 nm",
+    "0.123 nm",
+    "12.3 nm"
+   ],
+   "question": "An electron accelerated through 100 volts has de Broglie wavelength approximately:"
+  },
+  {
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "From Coulomb's law, permittivity has dimensions [M^-1L^-3T^4A^2].",
+   "options": [
+    "[ML^3T^-4A^-2]",
+    "[M^-1L^-3T^2A^2]",
+    "[ML^-3T^4A^2]",
+    "[M^-1L^-3T^4A^2]"
+   ],
+   "question": "What is the dimensional formula of permittivity of free space?"
+  },
+  {
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Photon energy in eV is about 1240 divided by wavelength in nm, so 1240/400 equals 3.1 eV.",
+   "options": [
+    "3.1 eV",
+    "1.55 eV",
+    "6.2 eV",
+    "0.31 eV"
+   ],
+   "question": "A photon of wavelength 400 nm has energy approximately:"
+  },
+  {
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Current in an RL circuit changes with time constant inductance divided by resistance.",
+   "options": [
+    "R/L",
+    "L/R",
+    "LR",
+    "Square root of LR"
+   ],
+   "question": "Time constant of an RL circuit is:"
+  },
+  {
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "A near-Earth circular orbit requires about 7.9 kilometres per second.",
+   "options": [
+    "11.2 km/s",
+    "9.8 km/s",
+    "7.9 km/s",
+    "3.0 km/s"
+   ],
+   "question": "Orbital velocity of a satellite in low Earth orbit is approximately:"
+  },
+  {
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Position and momentum cannot both be known with arbitrary precision simultaneously.",
+   "options": [
+    "Mass and charge",
+    "Speed and temperature",
+    "Length and width",
+    "Position and momentum"
+   ],
+   "question": "Heisenberg uncertainty principle places a fundamental limit on simultaneous measurement of:"
+  },
+  {
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Efficiency equals 1 minus 300/400, which is 25 percent.",
+   "options": [
+    "25 percent",
+    "75 percent",
+    "33 percent",
+    "100 percent"
+   ],
+   "question": "A Carnot engine works between 400 K and 300 K. Its efficiency is:"
+  },
+  {
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "With equal electrons and holes, the Fermi level lies near the middle of the forbidden gap.",
+   "options": [
+    "At top of valence band",
+    "Near middle of band gap",
+    "At bottom of conduction band",
+    "Outside the crystal"
+   ],
+   "question": "In an intrinsic semiconductor, the Fermi level lies:"
+  },
+  {
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Magnetic moment is current multiplied by area, measured in ampere metre squared.",
+   "options": [
+    "Ampere per metre",
+    "Tesla metre",
+    "Ampere metre squared",
+    "Weber per metre"
+   ],
+   "question": "What is the SI unit of magnetic dipole moment?"
+  },
+  {
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Stopping potential depends on maximum electron energy, set by frequency and work function, not intensity.",
+   "options": [
+    "Frequency of light",
+    "Work function",
+    "Material of cathode",
+    "Intensity of light"
+   ],
+   "question": "Stopping potential in photoelectric effect is independent of:"
+  },
+  {
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Fringe width equals wavelength times screen distance divided by slit separation.",
+   "options": [
+    "Slit separation",
+    "Wavelength",
+    "Screen distance",
+    "Refractive index of air"
+   ],
+   "question": "In Young's double-slit experiment, fringe width is inversely proportional to:"
+  },
+  {
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Nuclear volume is proportional to A, so radius varies as A to the one-third power.",
+   "options": [
+    "1",
+    "1/3",
+    "2/3",
+    "-1"
+   ],
+   "question": "Nuclear radius is proportional to mass number A raised to power:"
+  },
+  {
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Capacitive reactance equals 1 divided by 2 pi f C, so it falls as frequency rises.",
+   "options": [
+    "Increases linearly",
+    "Remains unchanged",
+    "Decreases",
+    "Becomes infinite"
+   ],
+   "question": "Capacitive reactance with increasing frequency:"
+  },
+  {
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Gravitational potential energy is defined as zero at infinite separation.",
+   "options": [
+    "Earth's surface",
+    "Centre of Earth",
+    "Highest point of motion",
+    "Infinity"
+   ],
+   "question": "Gravitational potential energy is conventionally taken as zero at:"
+  },
+  {
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "LASER uses stimulated emission to amplify light.",
+   "options": [
+    "Light Amplification by Stimulated Emission of Radiation",
+    "Light Absorption by Spontaneous Emission of Radiation",
+    "Light Amplification by Spontaneous Emission of Rays",
+    "Light And Sound Emission of Radiation"
+   ],
+   "question": "LASER stands for:"
+  },
+  {
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Diffusion leaves immobile ions and very few mobile carriers in the depletion region.",
+   "options": [
+    "Has many free electrons",
+    "Lacks mobile charge carriers",
+    "Is highly conducting metal",
+    "Contains only protons"
+   ],
+   "question": "The depletion region of a p-n junction:"
+  },
+  {
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "For SHM, angular frequency equals square root of spring constant divided by mass.",
+   "options": [
+    "Square root of m/k",
+    "k/m",
+    "Square root of k/m",
+    "m/k"
+   ],
+   "question": "Angular frequency of a mass-spring oscillator is:"
+  },
+  {
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Only transverse waves can be polarised in a plane perpendicular to propagation.",
+   "options": [
+    "Longitudinal",
+    "Particle only",
+    "Sound-like",
+    "Transverse"
+   ],
+   "question": "Polarisation of light proves that light waves are:"
+  },
+  {
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Planck's constant is energy multiplied by time, measured in joule second.",
+   "options": [
+    "Joule second",
+    "Joule per second",
+    "Kilogram metre per second",
+    "Newton metre"
+   ],
+   "question": "What is the unit of Planck's constant?"
+  },
+  {
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "An alpha particle removes four nucleons and two protons from the nucleus.",
+   "options": [
+    "2 and 4",
+    "4 and 2",
+    "1 and 1",
+    "0 and 1"
+   ],
+   "question": "In alpha decay, mass number and atomic number decrease respectively by:"
+  },
+  {
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Peak voltage equals RMS voltage multiplied by square root of two, about 311 volts.",
+   "options": [
+    "220 volt",
+    "155 volt",
+    "311 volt",
+    "440 volt"
+   ],
+   "question": "Peak voltage corresponding to 220 volt RMS AC supply is approximately:"
+  },
+  {
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Fermions have half-integer spin and obey Pauli exclusion principle.",
+   "options": [
+    "Integer",
+    "Zero only",
+    "One only",
+    "Half-integer"
+   ],
+   "question": "Particles obeying Fermi-Dirac statistics have spin:"
+  },
+  {
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Viscosity relates shear stress to velocity gradient, giving [ML^-1T^-1].",
+   "options": [
+    "[ML^-1T^-1]",
+    "[MLT^-1]",
+    "[ML^-1T^-2]",
+    "[MT^-1]"
+   ],
+   "question": "What is the dimensional formula of coefficient of viscosity?"
+  },
+  {
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "The circuit behaves as purely resistive at resonance, so voltage and current are in phase.",
+   "options": [
+    "90 degrees",
+    "0 degrees",
+    "45 degrees",
+    "180 degrees"
+   ],
+   "question": "At series LCR resonance, phase difference between voltage and current is:"
+  },
+  {
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Hydrogen ground state energy is -13.6 electron volts.",
+   "options": [
+    "-3.4 eV",
+    "-1.51 eV",
+    "-13.6 eV",
+    "-27.2 eV"
+   ],
+   "question": "Ground-state energy of hydrogen atom in Bohr model is:"
+  },
+  {
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Laminations break large conducting paths and reduce eddy-current losses.",
+   "options": [
+    "Solid iron core",
+    "Thicker core",
+    "Core of higher conductivity",
+    "Laminated core"
+   ],
+   "question": "Eddy currents in a transformer core are reduced by using:"
+  },
+  {
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "In an adiabatic change, no heat enters or leaves the system.",
+   "options": [
+    "No heat exchange with surroundings",
+    "Constant temperature",
+    "Constant pressure",
+    "Constant volume"
+   ],
+   "question": "An adiabatic process is one in which there is:"
+  },
+  {
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Hall voltage across a conductor depends on the applied magnetic field.",
+   "options": [
+    "Temperature",
+    "Magnetic field",
+    "Pressure",
+    "Humidity"
+   ],
+   "question": "Hall effect is commonly used to measure:"
+  },
+  {
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Wavelength is inversely proportional to momentum, so doubling momentum halves wavelength.",
+   "options": [
+    "Double",
+    "Four times",
+    "Half",
+    "Unchanged"
+   ],
+   "question": "If momentum of a particle is doubled, its de Broglie wavelength becomes:"
+  },
+  {
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Q equals resonant reactance divided by resistance, giving (1/R) times square root of L/C.",
+   "options": [
+    "R square root of C/L",
+    "R square root of L/C",
+    "(1/R) square root of C/L",
+    "(1/R) square root of L/C"
+   ],
+   "question": "Quality factor Q of a series LCR circuit is:"
+  }
+ ],
+ "chemistry": [
+  {
+   "question": "What is the chemical formula of water?",
+   "options": [
+    "H2O",
+    "HO2",
+    "H2O2",
+    "HO"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "A water molecule contains two hydrogen atoms and one oxygen atom."
+  },
+  {
+   "question": "What is the chemical symbol for oxygen?",
+   "options": [
+    "Ox",
+    "O",
+    "Og",
+    "Om"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "O is the one-letter symbol for oxygen."
+  },
+  {
+   "question": "What is the pH of a neutral solution at 25°C?",
+   "options": [
+    "0",
+    "1",
+    "7",
+    "14"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "At 25°C, a neutral aqueous solution has pH 7."
+  },
+  {
+   "question": "Which gas do green plants mainly absorb from air for photosynthesis?",
+   "options": [
+    "Oxygen",
+    "Nitrogen",
+    "Hydrogen",
+    "Carbon dioxide"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Plants use carbon dioxide, water and sunlight to make glucose."
+  },
+  {
+   "question": "Common salt is chemically known as:",
+   "options": [
+    "Sodium chloride",
+    "Potassium chloride",
+    "Sodium carbonate",
+    "Calcium chloride"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Common salt is sodium chloride, NaCl."
+  },
+  {
+   "question": "Which acid is present in lemon juice?",
+   "options": [
+    "Acetic acid",
+    "Citric acid",
+    "Lactic acid",
+    "Oxalic acid"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Citrus fruits contain citric acid."
+  },
+  {
+   "question": "Which metal is liquid at ordinary room temperature?",
+   "options": [
+    "Iron",
+    "Aluminium",
+    "Mercury",
+    "Copper"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Mercury is a metal that remains liquid at room temperature."
+  },
+  {
+   "question": "What is the chemical symbol for gold?",
+   "options": [
+    "Ag",
+    "Gd",
+    "Go",
+    "Au"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Au comes from aurum, the Latin name for gold."
+  },
+  {
+   "question": "What is the atomic number of hydrogen?",
+   "options": [
+    "1",
+    "2",
+    "0",
+    "4"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Hydrogen has one proton, so its atomic number is 1."
+  },
+  {
+   "question": "At sea level, pure water boils at approximately:",
+   "options": [
+    "90°C",
+    "100°C",
+    "80°C",
+    "120°C"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "At standard atmospheric pressure, water boils at 100°C."
+  },
+  {
+   "question": "Which gas is essential for ordinary combustion?",
+   "options": [
+    "Carbon dioxide",
+    "Nitrogen",
+    "Oxygen",
+    "Helium"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Burning generally requires oxygen."
+  },
+  {
+   "question": "Baking soda is:",
+   "options": [
+    "Sodium carbonate",
+    "Sodium hydroxide",
+    "Sodium chloride",
+    "Sodium bicarbonate"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Baking soda is sodium bicarbonate, NaHCO3."
+  },
+  {
+   "question": "Which is the hardest naturally occurring substance commonly known?",
+   "options": [
+    "Diamond",
+    "Quartz",
+    "Graphite",
+    "Iron"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Diamond's strong carbon network makes it exceptionally hard."
+  },
+  {
+   "question": "Rust is mainly:",
+   "options": [
+    "Iron sulfide",
+    "Hydrated iron(III) oxide",
+    "Iron carbonate",
+    "Iron chloride"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Iron rusts in moist air to form hydrated iron(III) oxide."
+  },
+  {
+   "question": "Vinegar contains mainly which acid?",
+   "options": [
+    "Citric acid",
+    "Sulfuric acid",
+    "Acetic acid",
+    "Nitric acid"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Vinegar is a dilute solution of acetic acid."
+  },
+  {
+   "question": "Dry ice is solid:",
+   "options": [
+    "Oxygen",
+    "Nitrogen",
+    "Water vapour",
+    "Carbon dioxide"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Dry ice is frozen carbon dioxide."
+  },
+  {
+   "question": "Which element is the basis of organic compounds?",
+   "options": [
+    "Carbon",
+    "Iron",
+    "Calcium",
+    "Sodium"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Organic chemistry is centred on carbon compounds."
+  },
+  {
+   "question": "Acid rain is mainly associated with oxides of:",
+   "options": [
+    "Carbon and hydrogen",
+    "Sulfur and nitrogen",
+    "Calcium and magnesium",
+    "Iron and copper"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Sulfur dioxide and nitrogen oxides form acidic pollutants."
+  },
+  {
+   "question": "Blue litmus turns which colour in an acid?",
+   "options": [
+    "Blue",
+    "Green",
+    "Red",
+    "Colourless"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Acids turn blue litmus red."
+  },
+  {
+   "question": "Which of the following is a noble gas?",
+   "options": [
+    "Oxygen",
+    "Chlorine",
+    "Hydrogen",
+    "Helium"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Helium belongs to the noble gases in Group 18."
+  },
+  {
+   "question": "What is the chemical symbol for calcium?",
+   "options": [
+    "Ca",
+    "C",
+    "Cl",
+    "Cu"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Ca is the symbol for calcium."
+  },
+  {
+   "question": "Which gas is commonly used to fill party balloons because it is light and non-flammable?",
+   "options": [
+    "Hydrogen",
+    "Helium",
+    "Oxygen",
+    "Chlorine"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Helium is light and chemically inert."
+  },
+  {
+   "question": "The sugar naturally present in milk is:",
+   "options": [
+    "Sucrose",
+    "Fructose",
+    "Lactose",
+    "Maltose"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Milk contains the disaccharide lactose."
+  },
+  {
+   "question": "Which metal is present at the centre of chlorophyll?",
+   "options": [
+    "Iron",
+    "Zinc",
+    "Copper",
+    "Magnesium"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Chlorophyll contains a central magnesium ion."
+  },
+  {
+   "question": "Which metal is present in haemoglobin?",
+   "options": [
+    "Iron",
+    "Magnesium",
+    "Calcium",
+    "Sodium"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Haemoglobin contains iron, which binds oxygen."
+  },
+  {
+   "question": "Washing soda is:",
+   "options": [
+    "Sodium bicarbonate",
+    "Sodium carbonate",
+    "Sodium sulfate",
+    "Sodium nitrate"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Washing soda is hydrated sodium carbonate."
+  },
+  {
+   "question": "Quicklime is:",
+   "options": [
+    "Calcium hydroxide",
+    "Calcium carbonate",
+    "Calcium oxide",
+    "Calcium sulfate"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Quicklime is calcium oxide, CaO."
+  },
+  {
+   "question": "Plaster of Paris is:",
+   "options": [
+    "Calcium carbonate",
+    "Calcium oxide",
+    "Calcium chloride",
+    "Calcium sulfate hemihydrate"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Plaster of Paris is CaSO4·½H2O."
+  },
+  {
+   "question": "LPG consists mainly of:",
+   "options": [
+    "Propane and butane",
+    "Methane and ethane",
+    "Hydrogen and oxygen",
+    "Carbon monoxide and nitrogen"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Liquefied petroleum gas is mainly propane and butane."
+  },
+  {
+   "question": "What is the molecular formula of ozone?",
+   "options": [
+    "O2",
+    "O3",
+    "O",
+    "O4"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "An ozone molecule has three oxygen atoms."
+  },
+  {
+   "question": "The mass number of an atom is approximately the total number of its:",
+   "options": [
+    "Protons and electrons",
+    "Neutrons and electrons",
+    "Protons and neutrons",
+    "Only electrons"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Mass number equals protons plus neutrons in the nucleus."
+  },
+  {
+   "question": "Isotopes of an element have the same number of:",
+   "options": [
+    "Neutrons but different numbers of protons",
+    "Electrons in every ion",
+    "Protons and neutrons",
+    "Protons but different numbers of neutrons"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Isotopes share atomic number but differ in neutron number."
+  },
+  {
+   "question": "Oxidation is best defined as:",
+   "options": [
+    "Loss of electrons",
+    "Gain of electrons",
+    "Gain of protons",
+    "Loss of neutrons"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Oxidation involves loss of electrons."
+  },
+  {
+   "question": "A solution with pH 3 is:",
+   "options": [
+    "Basic",
+    "Acidic",
+    "Neutral",
+    "Always a salt solution"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "pH below 7 indicates an acidic solution."
+  },
+  {
+   "question": "Which of the following is a strong acid in water?",
+   "options": [
+    "Acetic acid",
+    "Carbonic acid",
+    "Hydrochloric acid",
+    "Citric acid"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Hydrochloric acid ionises almost completely in water."
+  },
+  {
+   "question": "Which compound is a strong alkali?",
+   "options": [
+    "Ammonium hydroxide",
+    "Calcium carbonate",
+    "Sodium chloride",
+    "Sodium hydroxide"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Sodium hydroxide is a soluble strong base."
+  },
+  {
+   "question": "Neutralisation of an acid by a base generally forms:",
+   "options": [
+    "Salt and water",
+    "Only a gas",
+    "Only an oxide",
+    "Metal and hydrogen"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Acid + base → salt + water."
+  },
+  {
+   "question": "During electrolysis of water, hydrogen and oxygen are collected in volume ratio:",
+   "options": [
+    "1 : 2",
+    "2 : 1",
+    "1 : 1",
+    "3 : 1"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Water decomposes as 2H2O → 2H2 + O2."
+  },
+  {
+   "question": "A covalent bond is formed by:",
+   "options": [
+    "Transfer of protons",
+    "Sharing of neutrons",
+    "Sharing of electrons",
+    "Transfer of nuclei"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Covalent bonding involves shared electron pairs."
+  },
+  {
+   "question": "An ionic bond is formed mainly by:",
+   "options": [
+    "Sharing of protons",
+    "Sharing of neutrons",
+    "Fusion of nuclei",
+    "Transfer of electrons"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Ionic compounds form when electrons are transferred, creating ions."
+  },
+  {
+   "question": "Elements in Group 18 of the periodic table are generally:",
+   "options": [
+    "Chemically unreactive",
+    "Highly reactive metals",
+    "Strong acids",
+    "Halogens"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Group 18 contains the noble gases."
+  },
+  {
+   "question": "Alkali metals belong to which group?",
+   "options": [
+    "Group 2",
+    "Group 1",
+    "Group 17",
+    "Group 18"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Lithium, sodium, potassium and related metals are in Group 1."
+  },
+  {
+   "question": "Halogens belong to which group?",
+   "options": [
+    "Group 1",
+    "Group 2",
+    "Group 17",
+    "Group 16"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Fluorine, chlorine, bromine and iodine are Group 17 elements."
+  },
+  {
+   "question": "Which element is the most electronegative?",
+   "options": [
+    "Oxygen",
+    "Chlorine",
+    "Nitrogen",
+    "Fluorine"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Fluorine attracts bonding electrons most strongly."
+  },
+  {
+   "question": "Which metal is most abundant in Earth's crust?",
+   "options": [
+    "Aluminium",
+    "Iron",
+    "Copper",
+    "Zinc"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Aluminium is the most abundant metal in the crust."
+  },
+  {
+   "question": "Which element is most abundant in Earth's crust by mass?",
+   "options": [
+    "Silicon",
+    "Oxygen",
+    "Iron",
+    "Carbon"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Oxygen makes up the largest share of the crust by mass."
+  },
+  {
+   "question": "Bauxite is the chief ore of:",
+   "options": [
+    "Iron",
+    "Lead",
+    "Aluminium",
+    "Tin"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Bauxite is processed to obtain alumina and aluminium."
+  },
+  {
+   "question": "Haematite is an ore of:",
+   "options": [
+    "Copper",
+    "Mercury",
+    "Zinc",
+    "Iron"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Haematite is iron(III) oxide ore."
+  },
+  {
+   "question": "Galena is an ore of:",
+   "options": [
+    "Lead",
+    "Silver only",
+    "Aluminium",
+    "Chromium"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Galena is lead sulfide, PbS."
+  },
+  {
+   "question": "Cinnabar is an ore of:",
+   "options": [
+    "Tin",
+    "Mercury",
+    "Manganese",
+    "Nickel"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Cinnabar is mercury sulfide, HgS."
+  },
+  {
+   "question": "Which catalyst is used in the Haber process for ammonia?",
+   "options": [
+    "Vanadium(V) oxide",
+    "Nickel",
+    "Iron",
+    "Platinum"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Finely divided iron catalyses nitrogen and hydrogen reaction."
+  },
+  {
+   "question": "Which catalyst is used in the Contact process for sulfuric acid?",
+   "options": [
+    "Iron",
+    "Manganese dioxide",
+    "Zinc",
+    "Vanadium(V) oxide"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Vanadium(V) oxide catalyses oxidation of sulfur dioxide."
+  },
+  {
+   "question": "Brass is an alloy of:",
+   "options": [
+    "Copper and zinc",
+    "Copper and tin",
+    "Iron and carbon",
+    "Lead and tin"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Brass is mainly copper alloyed with zinc."
+  },
+  {
+   "question": "Bronze is mainly an alloy of:",
+   "options": [
+    "Copper and zinc",
+    "Copper and tin",
+    "Aluminium and magnesium",
+    "Iron and chromium"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Traditional bronze is copper and tin."
+  },
+  {
+   "question": "Stainless steel contains iron mainly alloyed with:",
+   "options": [
+    "Copper and zinc",
+    "Lead and tin",
+    "Chromium and nickel",
+    "Aluminium and silicon"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Chromium gives stainless steel corrosion resistance; nickel is also common."
+  },
+  {
+   "question": "Solder is commonly an alloy of:",
+   "options": [
+    "Iron and nickel",
+    "Copper and aluminium",
+    "Zinc and magnesium",
+    "Lead and tin"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Traditional solder contains lead and tin."
+  },
+  {
+   "question": "Duralumin is mainly based on which metal?",
+   "options": [
+    "Aluminium",
+    "Iron",
+    "Copper",
+    "Lead"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Duralumin is a light aluminium alloy containing copper and other metals."
+  },
+  {
+   "question": "PVC is made by polymerising:",
+   "options": [
+    "Ethylene",
+    "Vinyl chloride",
+    "Styrene",
+    "Propylene"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "PVC stands for polyvinyl chloride."
+  },
+  {
+   "question": "Natural rubber is a polymer of:",
+   "options": [
+    "Glucose",
+    "Vinyl chloride",
+    "Isoprene",
+    "Tetrafluoroethylene"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Natural rubber consists of polyisoprene chains."
+  },
+  {
+   "question": "Bakelite is formed from phenol and:",
+   "options": [
+    "Acetaldehyde",
+    "Acetone",
+    "Ethanol",
+    "Formaldehyde"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Bakelite is a phenol-formaldehyde resin."
+  },
+  {
+   "question": "Nylon is classified as a:",
+   "options": [
+    "Polyamide",
+    "Polyester",
+    "Polyolefin",
+    "Polysaccharide"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Nylon contains repeating amide linkages."
+  },
+  {
+   "question": "Terylene is classified as a:",
+   "options": [
+    "Polyamide",
+    "Polyester",
+    "Protein",
+    "Rubber"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Terylene contains repeating ester linkages."
+  },
+  {
+   "question": "Graphite is used as a lubricant because its layers:",
+   "options": [
+    "Are bonded by metallic bonds",
+    "Contain free protons",
+    "Slide over one another easily",
+    "Dissolve in oil"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Weak forces between graphite layers allow them to slide."
+  },
+  {
+   "question": "In diamond, each carbon atom is bonded tetrahedrally to:",
+   "options": [
+    "Two other carbon atoms",
+    "Three oxygen atoms",
+    "Six hydrogen atoms",
+    "Four other carbon atoms"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Diamond has a three-dimensional tetrahedral carbon network."
+  },
+  {
+   "question": "Buckminsterfullerene has the formula:",
+   "options": [
+    "C60",
+    "C6",
+    "C12",
+    "C100"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "C60 is a cage-like carbon allotrope."
+  },
+  {
+   "question": "Hardness of water is mainly caused by dissolved salts of:",
+   "options": [
+    "Sodium and potassium",
+    "Calcium and magnesium",
+    "Iron and copper only",
+    "Silver and gold"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Calcium and magnesium ions cause water hardness."
+  },
+  {
+   "question": "Temporary hardness of water is mainly due to:",
+   "options": [
+    "Chlorides of sodium",
+    "Sulfates of potassium",
+    "Bicarbonates of calcium and magnesium",
+    "Nitrates of silver"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Temporary hardness is removed by boiling bicarbonates."
+  },
+  {
+   "question": "Permanent hardness is mainly due to dissolved:",
+   "options": [
+    "Bicarbonates only",
+    "Carbonates of sodium",
+    "Hydroxides of potassium",
+    "Chlorides and sulfates of calcium and magnesium"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Permanent hardness is not removed by simple boiling."
+  },
+  {
+   "question": "Chlorination of drinking water is mainly done to:",
+   "options": [
+    "Kill disease-causing microbes",
+    "Remove all salts",
+    "Increase hardness",
+    "Add oxygen"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Chlorine disinfects water."
+  },
+  {
+   "question": "Bleaching powder is commonly represented as:",
+   "options": [
+    "CaCl2",
+    "CaOCl2",
+    "Ca(OH)2",
+    "CaCO3"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Bleaching powder is calcium oxychloride, CaOCl2."
+  },
+  {
+   "question": "What is the molar mass of carbon dioxide, CO2? (C=12, O=16)",
+   "options": [
+    "28 g/mol",
+    "32 g/mol",
+    "44 g/mol",
+    "56 g/mol"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "12 + 2×16 = 44 g/mol."
+  },
+  {
+   "question": "How many moles are present in 18 g of water? (Molar mass = 18 g/mol)",
+   "options": [
+    "0.5 mol",
+    "2 mol",
+    "18 mol",
+    "1 mol"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Moles = mass ÷ molar mass = 18 ÷ 18 = 1."
+  },
+  {
+   "question": "One mole of a substance contains approximately how many particles?",
+   "options": [
+    "6.022 × 10^23",
+    "3.011 × 10^23",
+    "1.602 × 10^-19",
+    "6.022 × 10^20"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Avogadro's number is about 6.022 × 10^23 per mole."
+  },
+  {
+   "question": "The oxidation state of sulfur in H2SO4 is:",
+   "options": [
+    "+4",
+    "+6",
+    "+2",
+    "-2"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "2(+1) + S + 4(-2) = 0, so S = +6."
+  },
+  {
+   "question": "The oxidation state of chromium in K2Cr2O7 is:",
+   "options": [
+    "+3",
+    "+7",
+    "+6",
+    "+2"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "2(+1) + 2Cr + 7(-2) = 0, so Cr = +6."
+  },
+  {
+   "question": "The oxidation state of manganese in KMnO4 is:",
+   "options": [
+    "+2",
+    "+4",
+    "+6",
+    "+7"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "(+1) + Mn + 4(-2) = 0, so Mn = +7."
+  },
+  {
+   "question": "What is the pH of 0.01 mol/L hydrochloric acid, assuming complete ionisation?",
+   "options": [
+    "2",
+    "1",
+    "3",
+    "12"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "pH = -log(10^-2) = 2."
+  },
+  {
+   "question": "The electronic configuration of sodium (atomic number 11) is:",
+   "options": [
+    "2, 8, 2",
+    "2, 8, 1",
+    "2, 7, 2",
+    "8, 2, 1"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Sodium has 11 electrons arranged as 2, 8, 1."
+  },
+  {
+   "question": "How many electrons are present in a Ca2+ ion? (Calcium atomic number = 20)",
+   "options": [
+    "20",
+    "22",
+    "18",
+    "16"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Ca2+ has lost two electrons, leaving 18."
+  },
+  {
+   "question": "How many neutrons are present in carbon-14? (Atomic number = 6)",
+   "options": [
+    "6",
+    "14",
+    "20",
+    "8"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Neutrons = mass number - atomic number = 14 - 6 = 8."
+  },
+  {
+   "question": "The empirical formula of glucose, C6H12O6, is:",
+   "options": [
+    "CH2O",
+    "CHO",
+    "C2H4O2",
+    "CH3O"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Dividing subscripts by 6 gives CH2O."
+  },
+  {
+   "question": "What is the percentage of carbon by mass in methane, CH4? (C=12, H=1)",
+   "options": [
+    "25%",
+    "75%",
+    "50%",
+    "80%"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Carbon mass fraction = 12/16 × 100 = 75%."
+  },
+  {
+   "question": "Boyle's law states that, at constant temperature, pressure of a fixed mass of gas is:",
+   "options": [
+    "Directly proportional to volume",
+    "Independent of volume",
+    "Inversely proportional to volume",
+    "Proportional to volume squared"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Boyle's law is PV = constant at fixed temperature."
+  },
+  {
+   "question": "Charles's law states that, at constant pressure, gas volume is proportional to:",
+   "options": [
+    "Temperature in degrees Celsius only",
+    "Pressure",
+    "Mass of gas",
+    "Absolute temperature in kelvin"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "V/T is constant when T is in kelvin."
+  },
+  {
+   "question": "Which equation is the ideal gas equation?",
+   "options": [
+    "PV = nRT",
+    "P = nRT/V2",
+    "PV = RT/n",
+    "V = nP/RT"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "The ideal gas law is PV = nRT."
+  },
+  {
+   "question": "An exothermic reaction is one that:",
+   "options": [
+    "Absorbs heat from surroundings",
+    "Releases heat to surroundings",
+    "Occurs only at low temperature",
+    "Has no energy change"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Exothermic reactions give out heat."
+  },
+  {
+   "question": "An endothermic reaction is one that:",
+   "options": [
+    "Releases heat to surroundings",
+    "Always produces a gas",
+    "Absorbs heat from surroundings",
+    "Cannot occur spontaneously in any case"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Endothermic reactions take in heat."
+  },
+  {
+   "question": "A catalyst speeds up a reaction mainly by:",
+   "options": [
+    "Increasing activation energy",
+    "Changing the products",
+    "Being consumed completely",
+    "Lowering activation energy"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Catalysts provide a lower-energy reaction pathway."
+  },
+  {
+   "question": "Increasing pressure on a reversible gas reaction shifts equilibrium towards the side with:",
+   "options": [
+    "Fewer moles of gas",
+    "More moles of gas",
+    "Higher temperature",
+    "No products"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Le Chatelier's principle predicts shift to fewer gas moles."
+  },
+  {
+   "question": "At an anode during electrolysis, the process occurring is:",
+   "options": [
+    "Reduction",
+    "Oxidation",
+    "Neutralisation",
+    "Precipitation only"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Oxidation occurs at the anode."
+  },
+  {
+   "question": "At a cathode during electrolysis, the process occurring is:",
+   "options": [
+    "Oxidation",
+    "Combustion",
+    "Reduction",
+    "Evaporation"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Reduction occurs at the cathode."
+  },
+  {
+   "question": "Galvanisation protects iron by coating it with:",
+   "options": [
+    "Tin",
+    "Copper",
+    "Lead",
+    "Zinc"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Galvanised iron is coated with zinc."
+  },
+  {
+   "question": "Sacrificial protection of iron works because the attached metal is:",
+   "options": [
+    "More reactive than iron",
+    "Less reactive than iron",
+    "An insulator",
+    "A noble gas"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "A more reactive metal corrodes preferentially, protecting iron."
+  },
+  {
+   "question": "Sulfur trioxide reacts with water to form:",
+   "options": [
+    "Sulfurous acid",
+    "Sulfuric acid",
+    "Hydrogen sulfide",
+    "Sodium sulfate"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "SO3 + H2O → H2SO4."
+  },
+  {
+   "question": "Which oxide is amphoteric?",
+   "options": [
+    "Sodium oxide",
+    "Carbon dioxide",
+    "Aluminium oxide",
+    "Calcium oxide"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Aluminium oxide reacts with both acids and bases."
+  },
+  {
+   "question": "Aqua regia is a mixture of concentrated hydrochloric acid and nitric acid in volume ratio approximately:",
+   "options": [
+    "1 : 3",
+    "1 : 1",
+    "2 : 3",
+    "3 : 1"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Aqua regia is about 3 parts HCl to 1 part HNO3."
+  },
+  {
+   "question": "In the thermite reaction, aluminium reduces:",
+   "options": [
+    "Iron(III) oxide",
+    "Copper sulfate",
+    "Sodium chloride",
+    "Calcium carbonate"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Aluminium reduces iron oxide to molten iron."
+  },
+  {
+   "question": "Which allotrope of phosphorus is generally the most reactive?",
+   "options": [
+    "Red phosphorus",
+    "White phosphorus",
+    "Black phosphorus",
+    "Violet phosphorus"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "White phosphorus is highly reactive and can ignite in air."
+  },
+  {
+   "question": "Which ion is responsible for the blue colour of copper sulfate solution?",
+   "options": [
+    "SO4^2-",
+    "H+",
+    "Cu2+",
+    "OH-"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Hydrated Cu2+ ions give the blue colour."
+  },
+  {
+   "question": "When dilute hydrochloric acid reacts with zinc, the gas evolved is:",
+   "options": [
+    "Oxygen",
+    "Chlorine",
+    "Carbon dioxide",
+    "Hydrogen"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Zinc + hydrochloric acid → zinc chloride + hydrogen."
+  }
+ ],
+ "biology": [
+  {
+   "question": "Which organelle is known as the powerhouse of the cell?",
+   "options": [
+    "Ribosome",
+    "Golgi body",
+    "Mitochondrion",
+    "Lysosome"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Mitochondria produce most of the cell's ATP through cellular respiration, so they are called the powerhouse of the cell."
+  },
+  {
+   "question": "Which pigment gives leaves their green colour and captures light for photosynthesis?",
+   "options": [
+    "Haemoglobin",
+    "Chlorophyll",
+    "Melanin",
+    "Carotene"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Chlorophyll is the green pigment in chloroplasts that absorbs sunlight for photosynthesis."
+  },
+  {
+   "question": "Which is the largest organ of the human body?",
+   "options": [
+    "Liver",
+    "Heart",
+    "Lung",
+    "Skin"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "The skin covers the whole body and is its largest organ by surface area and weight."
+  },
+  {
+   "question": "Which pigment in red blood cells carries oxygen?",
+   "options": [
+    "Chlorophyll",
+    "Haemoglobin",
+    "Melanin",
+    "Keratin"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Haemoglobin, the iron-containing pigment in red blood cells, binds and carries oxygen."
+  },
+  {
+   "question": "Deficiency of which vitamin causes scurvy?",
+   "options": [
+    "Vitamin A",
+    "Vitamin C",
+    "Vitamin D",
+    "Vitamin K"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Scurvy, marked by bleeding gums and poor wound healing, is caused by deficiency of vitamin C."
+  },
+  {
+   "question": "By which process do green plants prepare their own food using sunlight, water and carbon dioxide?",
+   "options": [
+    "Respiration",
+    "Transpiration",
+    "Photosynthesis",
+    "Fermentation"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "In photosynthesis, green plants use sunlight, water and carbon dioxide to make glucose and release oxygen."
+  },
+  {
+   "question": "How many chambers does the human heart have?",
+   "options": [
+    "Two",
+    "Four",
+    "Three",
+    "Five"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "The human heart has four chambers: two atria above and two ventricles below."
+  },
+  {
+   "question": "What is the basic structural and functional unit of life?",
+   "options": [
+    "Tissue",
+    "Organ",
+    "Cell",
+    "Atom"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "The cell is the smallest unit that can carry out the basic processes of life."
+  },
+  {
+   "question": "How many bones are there in the skeleton of a typical adult human?",
+   "options": [
+    "196",
+    "216",
+    "226",
+    "206"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "A typical adult human skeleton has 206 bones, fewer than a newborn's because some bones fuse."
+  },
+  {
+   "question": "Which pair of organs filters waste products from the blood and produces urine?",
+   "options": [
+    "Lungs",
+    "Spleen",
+    "Kidneys",
+    "Pancreas"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "The kidneys filter blood, remove urea and excess salts and water, and form urine."
+  },
+  {
+   "question": "Which gas do plants absorb from the atmosphere for photosynthesis?",
+   "options": [
+    "Oxygen",
+    "Carbon dioxide",
+    "Nitrogen",
+    "Hydrogen"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Plants take in carbon dioxide from the air and use it to build sugars during photosynthesis."
+  },
+  {
+   "question": "Malaria is caused by which type of organism?",
+   "options": [
+    "A virus",
+    "A bacterium",
+    "A protozoan parasite, Plasmodium",
+    "A fungus"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Malaria is caused by Plasmodium, a protozoan parasite transmitted by female Anopheles mosquitoes."
+  },
+  {
+   "question": "Which nutrient is mainly needed for growth and repair of body tissues?",
+   "options": [
+    "Carbohydrate",
+    "Fat",
+    "Water",
+    "Protein"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Proteins supply amino acids used to build and repair muscles, enzymes and other body tissues."
+  },
+  {
+   "question": "In a food chain, green plants are called producers because they:",
+   "options": [
+    "Make their own food by photosynthesis",
+    "Eat other organisms",
+    "Decompose dead matter",
+    "Feed on herbivores"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Green plants produce food from sunlight, so they form the producer level of food chains."
+  },
+  {
+   "question": "The loss of water vapour from the aerial parts of a plant, mainly leaves, is called:",
+   "options": [
+    "Transpiration",
+    "Photosynthesis",
+    "Respiration",
+    "Guttation"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Transpiration is evaporation of water from plant surfaces, mostly through stomata in leaves."
+  },
+  {
+   "question": "Insulin is secreted by which gland?",
+   "options": [
+    "Thyroid",
+    "Pancreas",
+    "Adrenal",
+    "Pituitary"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Insulin is secreted by beta cells in the islets of Langerhans of the pancreas."
+  },
+  {
+   "question": "Which vitamin is produced in the skin in sunlight and helps in calcium absorption?",
+   "options": [
+    "Vitamin D",
+    "Vitamin B1",
+    "Vitamin C",
+    "Vitamin E"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Sunlight enables the skin to make vitamin D, which helps the body absorb calcium for bones."
+  },
+  {
+   "question": "Which part of a plant mainly absorbs water and mineral salts from the soil?",
+   "options": [
+    "Roots",
+    "Leaves",
+    "Flowers",
+    "Stem"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Roots, especially root hairs, absorb water and dissolved mineral salts from the soil."
+  },
+  {
+   "question": "Which blood cells help the body fight infections?",
+   "options": [
+    "White blood cells",
+    "Red blood cells",
+    "Platelets",
+    "Plasma cells in blood vessels"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "White blood cells (leucocytes) defend the body against germs and other foreign material."
+  },
+  {
+   "question": "Tuberculosis primarily affects which organ in most cases?",
+   "options": [
+    "Liver",
+    "Lungs",
+    "Kidneys",
+    "Skin"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Pulmonary tuberculosis mainly affects the lungs, causing persistent cough and related symptoms."
+  },
+  {
+   "question": "Which condition is essential for most seeds to begin germination?",
+   "options": [
+    "Direct sunlight in every case",
+    "Fertiliser in every case",
+    "Availability of water",
+    "Soil in every case"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Seeds need water, oxygen and a suitable temperature to germinate; soil and sunlight are not always essential."
+  },
+  {
+   "question": "Animals that feed only on plants are called:",
+   "options": [
+    "Carnivores",
+    "Herbivores",
+    "Omnivores",
+    "Decomposers"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Herbivores such as cows and deer eat plant material only."
+  },
+  {
+   "question": "DNA stands for:",
+   "options": [
+    "Deoxyribonucleic acid",
+    "Diribonucleic acid",
+    "Deoxyribose nucleic amine",
+    "Dual nucleic acid"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "DNA is deoxyribonucleic acid, the molecule that stores hereditary information."
+  },
+  {
+   "question": "Which is the male reproductive part of a flower?",
+   "options": [
+    "Stamen",
+    "Pistil",
+    "Ovary",
+    "Stigma"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "The stamen, made of an anther and filament, is the male reproductive part of a flower."
+  },
+  {
+   "question": "Dengue fever is transmitted mainly by which mosquito?",
+   "options": [
+    "Aedes",
+    "Anopheles",
+    "Culex only at night",
+    "Housefly"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Dengue virus is transmitted mainly by Aedes mosquitoes, which typically bite during the day."
+  },
+  {
+   "question": "Which nutrient is the body's main and quickest source of energy?",
+   "options": [
+    "Protein",
+    "Carbohydrate",
+    "Vitamin",
+    "Mineral salt"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Carbohydrates such as glucose and starch are the body's primary source of energy."
+  },
+  {
+   "question": "In human lungs, exchange of oxygen and carbon dioxide takes place in the:",
+   "options": [
+    "Bronchi",
+    "Trachea",
+    "Diaphragm",
+    "Alveoli"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Alveoli are tiny air sacs with thin walls and rich blood supply where gases are exchanged."
+  },
+  {
+   "question": "Which organisms break down dead plants and animals and return nutrients to the soil?",
+   "options": [
+    "Herbivores",
+    "Carnivores",
+    "Bacteria and fungi",
+    "Producers"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Decomposer bacteria and fungi break down dead matter and recycle nutrients into the soil."
+  },
+  {
+   "question": "Water and dissolved minerals move upward in a plant mainly through the:",
+   "options": [
+    "Phloem",
+    "Cambium",
+    "Cortex",
+    "Xylem"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Xylem vessels conduct water and mineral salts from roots to leaves."
+  },
+  {
+   "question": "Which blood group is called the universal donor for red blood cells?",
+   "options": [
+    "AB positive",
+    "O negative",
+    "A positive",
+    "B negative"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "O negative red blood cells lack A, B and Rh antigens, so they can be given to patients of any group."
+  },
+  {
+   "question": "The functional unit of the kidney that filters blood and forms urine is the:",
+   "options": [
+    "Nephron",
+    "Neuron",
+    "Alveolus",
+    "Villus"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Each kidney contains about a million nephrons, which filter blood and form urine."
+  },
+  {
+   "question": "Opening and closing of stomata in leaves is regulated by:",
+   "options": [
+    "Root hairs",
+    "Xylem vessels",
+    "Mesophyll cells",
+    "Guard cells"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Guard cells swell or shrink to open or close the stomatal pore for gas exchange."
+  },
+  {
+   "question": "Bile juice is produced by which organ?",
+   "options": [
+    "Gall bladder",
+    "Pancreas",
+    "Stomach",
+    "Liver"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Bile is produced by the liver and stored and concentrated in the gall bladder."
+  },
+  {
+   "question": "Which vitamin is essential for normal blood clotting?",
+   "options": [
+    "Vitamin A",
+    "Vitamin C",
+    "Vitamin D",
+    "Vitamin K"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Vitamin K is needed to make clotting factors such as prothrombin in the liver."
+  },
+  {
+   "question": "Prepared food is transported from leaves to other parts of the plant through the:",
+   "options": [
+    "Xylem",
+    "Stomata",
+    "Phloem",
+    "Root cap"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Phloem translocates sugars made in leaves to growing and storage parts of the plant."
+  },
+  {
+   "question": "The thyroid gland needs which mineral to produce thyroxine?",
+   "options": [
+    "Iodine",
+    "Iron",
+    "Calcium",
+    "Zinc"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Iodine is an essential component of thyroxine, the hormone made by the thyroid gland."
+  },
+  {
+   "question": "Rhizobium bacteria living in root nodules of leguminous plants help by:",
+   "options": [
+    "Absorbing sunlight",
+    "Producing seeds",
+    "Fixing atmospheric nitrogen",
+    "Breaking down starch"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Rhizobium converts atmospheric nitrogen into compounds the legume plant can use."
+  },
+  {
+   "question": "Which component of blood helps in clot formation at a wound?",
+   "options": [
+    "Platelets",
+    "Red blood cells",
+    "Plasma proteins only",
+    "White blood cells"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Platelets gather at injured vessels and help form a clot that stops bleeding."
+  },
+  {
+   "question": "Nerve impulses are transmitted from one part of the body to another by:",
+   "options": [
+    "Nephrons",
+    "Neurons",
+    "Alveoli",
+    "Villi"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Neurons are specialised cells that carry electrical impulses through the nervous system."
+  },
+  {
+   "question": "Photosynthesis in plant cells takes place in the:",
+   "options": [
+    "Chloroplast",
+    "Mitochondrion",
+    "Nucleus",
+    "Vacuole"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Chloroplasts contain chlorophyll and are the site of photosynthesis in plant cells."
+  },
+  {
+   "question": "Polio is caused by a:",
+   "options": [
+    "Virus",
+    "Bacterium",
+    "Fungus",
+    "Protozoan"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Poliomyelitis is caused by the poliovirus, which can attack the nervous system."
+  },
+  {
+   "question": "Deficiency of iron in the diet most directly leads to:",
+   "options": [
+    "Scurvy",
+    "Night blindness",
+    "Goitre",
+    "Anaemia with reduced haemoglobin"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Iron is needed to make haemoglobin, so its deficiency causes iron-deficiency anaemia."
+  },
+  {
+   "question": "An ecosystem consists of:",
+   "options": [
+    "Only plants and animals",
+    "Only soil, water and air",
+    "Only producers and consumers",
+    "Living organisms interacting with their physical environment"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "An ecosystem includes biotic (living) and abiotic (non-living) components and their interactions."
+  },
+  {
+   "question": "Pollination is the transfer of pollen grains from the:",
+   "options": [
+    "Anther to the stigma",
+    "Ovary to the ovule",
+    "Stigma to the anther",
+    "Petal to the sepal"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Pollination is transfer of pollen from an anther to a stigma, enabling fertilisation."
+  },
+  {
+   "question": "Which part of the human brain is mainly concerned with reasoning, memory and voluntary actions?",
+   "options": [
+    "Cerebellum",
+    "Medulla oblongata",
+    "Cerebrum",
+    "Pons"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "The cerebrum is the largest part of the brain and handles thought, memory and voluntary movement."
+  },
+  {
+   "question": "Digestion of proteins begins in the stomach with the help of which enzyme?",
+   "options": [
+    "Amylase",
+    "Lipase",
+    "Pepsin",
+    "Trypsin"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Pepsin, active in acidic gastric juice, begins breaking proteins into smaller peptides."
+  },
+  {
+   "question": "Which plant hormone promotes cell elongation and shoot growth towards light?",
+   "options": [
+    "Abscisic acid",
+    "Auxin",
+    "Ethylene",
+    "Cytokinin only in roots"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Auxin promotes cell elongation and is involved in phototropism, growth towards light."
+  },
+  {
+   "question": "HIV causes AIDS mainly by attacking which cells of the immune system?",
+   "options": [
+    "CD4 T-helper cells",
+    "Red blood cells",
+    "Platelets",
+    "Skin cells"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "HIV infects and destroys CD4 T-helper lymphocytes, weakening the immune system."
+  },
+  {
+   "question": "Rickets in children, with soft and bent bones, is mainly due to deficiency of:",
+   "options": [
+    "Vitamin C",
+    "Vitamin B12",
+    "Vitamin K",
+    "Vitamin D"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Vitamin D deficiency impairs calcium and phosphate absorption, causing rickets in children."
+  },
+  {
+   "question": "Transpiration helps a plant mainly by:",
+   "options": [
+    "Making glucose",
+    "Absorbing nitrogen",
+    "Pulling water upward and cooling the leaves",
+    "Producing pollen"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Evaporation from leaves creates a pull that draws water up and also cools the plant."
+  },
+  {
+   "question": "Blood pressure is measured with an instrument called a:",
+   "options": [
+    "Thermometer",
+    "Stethoscope alone",
+    "Barometer",
+    "Sphygmomanometer"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "A sphygmomanometer measures arterial blood pressure, usually with a cuff on the arm."
+  },
+  {
+   "question": "Which molecule is known as the energy currency of the cell?",
+   "options": [
+    "DNA",
+    "RNA",
+    "ATP",
+    "Glucose only in blood"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "ATP stores and releases energy in small packets for cellular work."
+  },
+  {
+   "question": "The cell wall of fungi is mainly made up of:",
+   "options": [
+    "Cellulose",
+    "Peptidoglycan",
+    "Chitin",
+    "Lignin"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Fungal cell walls contain chitin, unlike plant walls made mainly of cellulose."
+  },
+  {
+   "question": "Hepatitis is an inflammation of which organ, commonly caused by viruses?",
+   "options": [
+    "Kidney",
+    "Lung",
+    "Heart",
+    "Liver"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Hepatitis is inflammation of the liver, often due to hepatitis viruses."
+  },
+  {
+   "question": "Dietary fibre in food mainly helps by:",
+   "options": [
+    "Adding bulk and aiding bowel movement",
+    "Supplying most calories",
+    "Replacing proteins",
+    "Producing hormones"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Fibre adds bulk to stool and helps prevent constipation and supports gut health."
+  },
+  {
+   "question": "Biodiversity refers to the variety of:",
+   "options": [
+    "Only large animals",
+    "Only flowering plants",
+    "Genes, species and ecosystems",
+    "Only micro-organisms"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Biodiversity covers diversity at genetic, species and ecosystem levels."
+  },
+  {
+   "question": "Potato is propagated vegetatively through its:",
+   "options": [
+    "Seeds inside the tuber",
+    "Leaves",
+    "Tuber buds (eyes)",
+    "Roots only"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "The eyes of a potato tuber are buds that sprout to form new plants."
+  },
+  {
+   "question": "Which blood group is called the universal recipient for red blood cells?",
+   "options": [
+    "AB positive",
+    "O negative",
+    "A negative",
+    "B positive"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "AB positive patients have A, B and Rh antigens, so they can receive red cells of any group."
+  },
+  {
+   "question": "Antibodies are produced by plasma cells derived from:",
+   "options": [
+    "Red blood cells",
+    "Platelets",
+    "B lymphocytes",
+    "Neurons"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Activated B lymphocytes develop into plasma cells that secrete antibodies."
+  },
+  {
+   "question": "Root hairs help absorption mainly by:",
+   "options": [
+    "Making food",
+    "Storing seeds",
+    "Increasing the surface area of roots",
+    "Opening stomata"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Numerous root hairs greatly increase surface area for absorbing water and minerals."
+  },
+  {
+   "question": "Salivary amylase begins the digestion of:",
+   "options": [
+    "Starch",
+    "Protein",
+    "Fat",
+    "Cellulose in humans"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Salivary amylase breaks starch into smaller sugars in the mouth."
+  },
+  {
+   "question": "Goitre, an enlargement of the thyroid gland, is commonly caused by deficiency of:",
+   "options": [
+    "Iron",
+    "Iodine",
+    "Calcium",
+    "Vitamin A"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Without enough iodine the thyroid enlarges while trying to make more thyroxine, causing goitre."
+  },
+  {
+   "question": "A food web is best described as:",
+   "options": [
+    "A single straight food chain",
+    "Only producers in an area",
+    "A network of interconnected food chains",
+    "A list of decomposers"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "In nature organisms eat and are eaten in many linked chains that form a food web."
+  },
+  {
+   "question": "After fertilisation in a flower, the ovary usually develops into the:",
+   "options": [
+    "Seed",
+    "Petal",
+    "Root",
+    "Fruit"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "The ovary wall becomes the fruit, while ovules inside develop into seeds."
+  },
+  {
+   "question": "During inhalation in humans, the diaphragm:",
+   "options": [
+    "Relaxes and domes upward",
+    "Stops moving",
+    "Contracts and flattens",
+    "Moves into the lungs"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "When the diaphragm contracts and flattens, chest volume increases and air rushes in."
+  },
+  {
+   "question": "Night blindness is an early symptom of deficiency of:",
+   "options": [
+    "Vitamin D",
+    "Vitamin E",
+    "Vitamin B1",
+    "Vitamin A"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Vitamin A is needed to make visual pigment in the retina; its deficiency causes night blindness."
+  },
+  {
+   "question": "Cholera is caused by which bacterium, usually spread through contaminated water?",
+   "options": [
+    "Mycobacterium tuberculosis",
+    "Salmonella typhi",
+    "Streptococcus pneumoniae",
+    "Vibrio cholerae"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Vibrio cholerae causes cholera and spreads mainly through contaminated water and food."
+  },
+  {
+   "question": "A lichen is an association between a fungus and:",
+   "options": [
+    "A bacterium that causes disease",
+    "A root of a tree",
+    "An insect",
+    "An alga or cyanobacterium"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "In a lichen, the fungus provides shelter while the alga or cyanobacterium photosynthesises."
+  },
+  {
+   "question": "Which mineral is the central atom in a chlorophyll molecule?",
+   "options": [
+    "Iron",
+    "Calcium",
+    "Magnesium",
+    "Potassium"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "A magnesium ion sits at the centre of each chlorophyll molecule."
+  },
+  {
+   "question": "Insulin lowers blood glucose mainly by:",
+   "options": [
+    "Promoting glucose uptake and storage in cells",
+    "Breaking glycogen into glucose",
+    "Stopping digestion",
+    "Increasing urine formation"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Insulin helps cells take up glucose and promotes its storage as glycogen and fat."
+  },
+  {
+   "question": "The natural pacemaker of the human heart, which initiates the heartbeat, is the:",
+   "options": [
+    "Sinoatrial (SA) node",
+    "Atrioventricular (AV) node",
+    "Bundle of His",
+    "Purkinje fibres"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "The SA node in the right atrium generates impulses that set the heart's rhythm."
+  },
+  {
+   "question": "In a nephron, which part is mainly responsible for concentrating urine by reabsorbing water and salts?",
+   "options": [
+    "Glomerulus",
+    "Bowman's capsule",
+    "Ureter",
+    "Loop of Henle"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "The loop of Henle creates a concentration gradient that allows water reabsorption and concentrated urine."
+  },
+  {
+   "question": "The Calvin cycle (light-independent reactions of photosynthesis) takes place in the:",
+   "options": [
+    "Thylakoid membrane only",
+    "Stroma of the chloroplast",
+    "Mitochondrial matrix",
+    "Cytoplasm of root cells"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Carbon fixation in the Calvin cycle occurs in the stroma surrounding the thylakoids."
+  },
+  {
+   "question": "Which hormone increases water reabsorption from the collecting duct of the kidney?",
+   "options": [
+    "Insulin",
+    "Antidiuretic hormone (ADH / vasopressin)",
+    "Thyroxine",
+    "Adrenaline"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "ADH makes collecting ducts more permeable to water, reducing urine volume when the body needs water."
+  },
+  {
+   "question": "The Krebs cycle of aerobic respiration occurs in the:",
+   "options": [
+    "Cytoplasm",
+    "Mitochondrial matrix",
+    "Chloroplast stroma",
+    "Nucleus"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Krebs cycle enzymes are located in the matrix of mitochondria."
+  },
+  {
+   "question": "The oxygen released during photosynthesis comes from the splitting of:",
+   "options": [
+    "Carbon dioxide molecules",
+    "Water molecules",
+    "Glucose molecules",
+    "Chlorophyll molecules"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Photolysis splits water, releasing oxygen, protons and electrons."
+  },
+  {
+   "question": "Insulin is secreted by which specific cells of the pancreas?",
+   "options": [
+    "Alpha cells of the islets",
+    "Beta cells of the islets of Langerhans",
+    "Acinar cells",
+    "Delta cells only"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Beta cells in the pancreatic islets of Langerhans secrete insulin."
+  },
+  {
+   "question": "People with AB blood group can receive red cells from all groups partly because their plasma lacks:",
+   "options": [
+    "Haemoglobin",
+    "Platelets",
+    "Rh antigen in every case",
+    "Anti-A and anti-B antibodies"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "AB plasma contains neither anti-A nor anti-B antibodies, so donor red cells are not attacked."
+  },
+  {
+   "question": "In Mendel's monohybrid cross, the phenotypic ratio in the F2 generation is:",
+   "options": [
+    "3 : 1",
+    "1 : 1",
+    "9 : 3 : 3 : 1",
+    "1 : 2 : 1"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "A monohybrid F2 shows about three dominant-phenotype offspring to one recessive."
+  },
+  {
+   "question": "DNA replication is called semi-conservative because each new DNA molecule:",
+   "options": [
+    "Is made entirely of new strands",
+    "Retains one old strand and one newly made strand",
+    "Retains both old strands",
+    "Loses both old strands"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Each daughter DNA molecule consists of one parental strand and one newly synthesised strand."
+  },
+  {
+   "question": "Denitrifying bacteria in soil convert nitrates back into:",
+   "options": [
+    "Atmospheric nitrogen gas",
+    "Ammonia only",
+    "Proteins",
+    "Nitrites stored in roots"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Denitrification returns nitrogen to the atmosphere as nitrogen gas, completing the nitrogen cycle."
+  },
+  {
+   "question": "The Casparian strip in plant roots is a band of suberin in the endodermis that:",
+   "options": [
+    "Produces pollen",
+    "Forces water and solutes through cell membranes for selective uptake",
+    "Stores starch",
+    "Opens stomata"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "The Casparian strip blocks the apoplast pathway, forcing selective passage through membranes."
+  },
+  {
+   "question": "Mycorrhizae, associations of fungi with plant roots, mainly help the plant absorb:",
+   "options": [
+    "Sunlight",
+    "Carbon dioxide",
+    "Oxygen for photosynthesis",
+    "Phosphorus and water"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Fungal hyphae extend the root system and improve uptake of phosphorus and water."
+  },
+  {
+   "question": "Erythropoietin, which stimulates red blood cell production in bone marrow, is produced mainly by the:",
+   "options": [
+    "Kidneys",
+    "Liver only",
+    "Spleen",
+    "Thyroid"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "The kidneys release erythropoietin when oxygen levels are low, boosting red cell production."
+  },
+  {
+   "question": "At a chemical synapse, the signal crosses the synaptic cleft in the form of:",
+   "options": [
+    "Red blood cells",
+    "Neurotransmitter molecules",
+    "Hormones in blood",
+    "DNA fragments"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Neurotransmitters released from one neuron diffuse across the cleft to the next cell."
+  },
+  {
+   "question": "Which plant hormone promotes stomatal closure during water stress?",
+   "options": [
+    "Abscisic acid",
+    "Auxin",
+    "Gibberellin",
+    "Cytokinin"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Abscisic acid signals guard cells to close stomata and conserve water during drought."
+  },
+  {
+   "question": "Pellagra, with diarrhoea, dermatitis and dementia, is caused by deficiency of:",
+   "options": [
+    "Thiamine (vitamin B1)",
+    "Riboflavin (vitamin B2)",
+    "Niacin (vitamin B3)",
+    "Vitamin B12"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Niacin deficiency causes pellagra, classically described by the three Ds."
+  },
+  {
+   "question": "Sickle cell anaemia results from a substitution in which protein chain?",
+   "options": [
+    "Alpha chain of insulin",
+    "Keratin of skin",
+    "Collagen of bone",
+    "Beta chain of haemoglobin"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "A single amino-acid change in the beta-globin chain makes haemoglobin form sickle-shaped cells."
+  },
+  {
+   "question": "The pyramid of energy in an ecosystem is always upright because:",
+   "options": [
+    "Producers are always fewer",
+    "Herbivores store all energy",
+    "Decomposers create energy",
+    "Energy is lost as heat at each trophic level"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Only a fraction of energy passes to the next trophic level; much is lost as heat."
+  },
+  {
+   "question": "In C4 plants, initial carbon fixation in mesophyll cells is carried out by the enzyme:",
+   "options": [
+    "RuBisCO alone in mesophyll",
+    "PEP carboxylase",
+    "Amylase",
+    "Pepsin"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "PEP carboxylase fixes carbon dioxide into a four-carbon compound in C4 mesophyll cells."
+  },
+  {
+   "question": "Filtration of blood in the kidney begins when blood plasma passes from the glomerulus into the:",
+   "options": [
+    "Loop of Henle",
+    "Collecting duct",
+    "Bowman's capsule",
+    "Urethra"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Pressure in the glomerulus filters plasma into Bowman's capsule, forming the filtrate."
+  },
+  {
+   "question": "Passive immunity differs from active immunity because it involves:",
+   "options": [
+    "The body making its own memory cells",
+    "Ready-made antibodies that act immediately but briefly",
+    "Vaccination in every case",
+    "Lifelong protection always"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Passive immunity supplies ready-made antibodies, giving quick but short-lived protection."
+  },
+  {
+   "question": "Bt cotton resists certain insect pests because it produces Cry proteins that:",
+   "options": [
+    "Make leaves invisible to insects",
+    "Form pores in the insect gut after activation",
+    "Stop photosynthesis in pests",
+    "Act as a herbicide"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Cry proteins from Bacillus thuringiensis are activated in the insect gut and damage its lining."
+  },
+  {
+   "question": "Parathyroid hormone mainly acts to:",
+   "options": [
+    "Raise blood calcium levels",
+    "Lower blood glucose",
+    "Increase urine sugar",
+    "Reduce heart rate"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Parathyroid hormone raises blood calcium by acting on bone, kidney and intestine."
+  },
+  {
+   "question": "In flowering plants, triple fusion produces which structure?",
+   "options": [
+    "Diploid zygote",
+    "Haploid pollen",
+    "Seed coat",
+    "Triploid endosperm"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "One male gamete fuses with two polar nuclei to form triploid endosperm that nourishes the embryo."
+  },
+  {
+   "question": "Eutrophication of a lake is mainly caused by excess:",
+   "options": [
+    "Oxygen",
+    "Sand",
+    "Sunlight alone",
+    "Nitrogen and phosphorus nutrients"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Extra nitrogen and phosphorus cause algal blooms; decomposition then depletes dissolved oxygen."
+  },
+  {
+   "question": "Prion diseases such as Creutzfeldt-Jakob disease are caused by:",
+   "options": [
+    "Viruses with RNA only",
+    "Bacteria with plasmids",
+    "Misfolded proteins without nucleic acid",
+    "Fungal spores"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Prions are infectious misfolded proteins that contain no DNA or RNA."
+  },
+  {
+   "question": "Essential amino acids are those that the human body:",
+   "options": [
+    "Makes from glucose easily",
+    "Needs only in childhood",
+    "Obtains from vitamins",
+    "Cannot synthesise in sufficient amounts and must obtain from diet"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Essential amino acids must come from food because the body cannot make enough of them."
+  },
+  {
+   "question": "During blood clotting, thrombin converts soluble fibrinogen into:",
+   "options": [
+    "Haemoglobin",
+    "Platelets",
+    "Insoluble fibrin threads",
+    "Serum albumin"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Fibrin threads form a mesh that traps cells and forms the clot."
+  },
+  {
+   "question": "In primary succession on bare rock, pioneer organisms are commonly:",
+   "options": [
+    "Large trees",
+    "Lichens",
+    "Grasses only",
+    "Herbivores"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Lichens colonise bare rock first and help form soil for later species."
+  }
+ ],
+ "envstatic": [
+  {
+   "question": "Which gas is the main contributor to the enhanced greenhouse effect from human activities?",
+   "options": [
+    "Carbon dioxide",
+    "Oxygen",
+    "Nitrogen",
+    "Argon"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Burning fossil fuels releases large amounts of carbon dioxide, a greenhouse gas."
+  },
+  {
+   "question": "In which layer of the atmosphere is most of the ozone layer found?",
+   "options": [
+    "Troposphere",
+    "Stratosphere",
+    "Mesosphere",
+    "Exosphere"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "The ozone layer lies mainly in the stratosphere and absorbs ultraviolet radiation."
+  },
+  {
+   "question": "Which gas is released by green plants during photosynthesis?",
+   "options": [
+    "Carbon dioxide",
+    "Nitrogen",
+    "Oxygen",
+    "Hydrogen"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Photosynthesis releases oxygen as a by-product."
+  },
+  {
+   "question": "In most ecosystems, which organisms are the primary producers?",
+   "options": [
+    "Herbivores",
+    "Decomposers",
+    "Carnivores",
+    "Green plants and algae"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Producers make food using sunlight, water and carbon dioxide."
+  },
+  {
+   "question": "Which of the following is recognised as a biodiversity hotspot in India?",
+   "options": [
+    "Western Ghats",
+    "Thar Desert",
+    "Indo-Gangetic Plain",
+    "Deccan Plateau"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "The Western Ghats have exceptionally high species richness and endemism."
+  },
+  {
+   "question": "The Ramsar Convention is concerned with the conservation of what?",
+   "options": [
+    "Deserts",
+    "Wetlands",
+    "Glaciers",
+    "Grasslands only"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Ramsar sites are wetlands of international importance."
+  },
+  {
+   "question": "The Sundarbans is best known for which type of forest?",
+   "options": [
+    "Coniferous forest",
+    "Thorn forest",
+    "Mangrove forest",
+    "Alpine forest"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "The Sundarbans is a large tidal mangrove forest."
+  },
+  {
+   "question": "Acid rain is mainly caused by emissions of which gases?",
+   "options": [
+    "Oxygen and nitrogen",
+    "Methane and argon",
+    "Helium and hydrogen",
+    "Sulphur dioxide and nitrogen oxides"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "These gases react in the atmosphere to form acidic compounds."
+  },
+  {
+   "question": "Eutrophication of a lake is mainly caused by excess of what?",
+   "options": [
+    "Nutrients such as nitrogen and phosphorus",
+    "Sand",
+    "Dissolved oxygen",
+    "Salt crystals"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Excess nutrients promote algal growth and deplete oxygen."
+  },
+  {
+   "question": "Which of the following is a renewable source of energy?",
+   "options": [
+    "Coal",
+    "Solar energy",
+    "Petroleum",
+    "Natural gas"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Solar energy is replenished naturally on a human timescale."
+  },
+  {
+   "question": "The Chipko movement was primarily associated with protecting what?",
+   "options": [
+    "Rivers from dams only",
+    "Wild animals in zoos",
+    "Trees and forests",
+    "Coastal fisheries"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Chipko involved people hugging trees to prevent felling."
+  },
+  {
+   "question": "Project Tiger in India aims to conserve which animal in its natural habitat?",
+   "options": [
+    "Asiatic lion",
+    "Indian rhinoceros",
+    "Snow leopard",
+    "Bengal tiger"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Project Tiger focuses on tiger reserves and habitat protection."
+  },
+  {
+   "question": "Kaziranga National Park is especially famous for which animal?",
+   "options": [
+    "Indian one-horned rhinoceros",
+    "Asiatic lion",
+    "Red panda",
+    "Indian bustard"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Kaziranga in Assam is a major stronghold of the one-horned rhinoceros."
+  },
+  {
+   "question": "Gir National Park is the principal natural home of which animal?",
+   "options": [
+    "Bengal tiger",
+    "Asiatic lion",
+    "Indian elephant",
+    "Nilgiri tahr"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Gir in Gujarat is known for Asiatic lions."
+  },
+  {
+   "question": "Silent Valley National Park is located in which state?",
+   "options": [
+    "Karnataka",
+    "Tamil Nadu",
+    "Kerala",
+    "Goa"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Silent Valley is a protected evergreen forest in Kerala."
+  },
+  {
+   "question": "The greenhouse effect refers to what process?",
+   "options": [
+    "Cooling of Earth by clouds",
+    "Formation of ozone",
+    "Reflection of all sunlight",
+    "Trapping of heat by gases in the atmosphere"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Greenhouse gases absorb outgoing infrared radiation and warm the surface."
+  },
+  {
+   "question": "A person's carbon footprint measures what?",
+   "options": [
+    "Total greenhouse gas emissions caused by their activities",
+    "Area of land they own",
+    "Amount of carbon in their body",
+    "Number of trees they plant"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "It is usually expressed as carbon dioxide equivalent."
+  },
+  {
+   "question": "Which material is biodegradable?",
+   "options": [
+    "Plastic bag",
+    "Vegetable peels",
+    "Glass bottle",
+    "Aluminium can"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Vegetable peels decompose naturally through microorganisms."
+  },
+  {
+   "question": "Which of the following is non-biodegradable?",
+   "options": [
+    "Paper",
+    "Cotton cloth",
+    "Plastic",
+    "Banana peel"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Plastic persists in the environment for a very long time."
+  },
+  {
+   "question": "In the water cycle, liquid water changing into vapour is called what?",
+   "options": [
+    "Condensation",
+    "Precipitation",
+    "Infiltration",
+    "Evaporation"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Evaporation converts surface water into water vapour."
+  },
+  {
+   "question": "Which gas makes up the largest share of Earth's atmosphere?",
+   "options": [
+    "Nitrogen",
+    "Oxygen",
+    "Carbon dioxide",
+    "Argon"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Nitrogen forms about 78 percent of dry air."
+  },
+  {
+   "question": "Which practice helps conserve soil on sloping land?",
+   "options": [
+    "Overgrazing",
+    "Terrace farming",
+    "Burning crop residue",
+    "Removing all vegetation"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Terraces slow runoff and reduce soil erosion."
+  },
+  {
+   "question": "Composting mainly converts which waste into manure?",
+   "options": [
+    "Plastic waste",
+    "Metal waste",
+    "Organic waste",
+    "Glass waste"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Microorganisms decompose organic matter during composting."
+  },
+  {
+   "question": "Planting trees on land that was not recently forested is called what?",
+   "options": [
+    "Deforestation",
+    "Desertification",
+    "Eutrophication",
+    "Afforestation"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Afforestation establishes forest cover on new land."
+  },
+  {
+   "question": "Large-scale deforestation most directly increases which problem?",
+   "options": [
+    "Soil erosion",
+    "Ozone formation",
+    "Groundwater recharge everywhere",
+    "Biodiversity"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Without tree roots and cover, soil is washed or blown away more easily."
+  },
+  {
+   "question": "Coral bleaching is most commonly triggered by what?",
+   "options": [
+    "Cold sea water",
+    "Unusually warm sea water",
+    "Low sunlight only",
+    "Excess oxygen"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Heat stress causes corals to expel their symbiotic algae."
+  },
+  {
+   "question": "An invasive alien species is best described as what?",
+   "options": [
+    "A native species that migrates seasonally",
+    "A species found only in zoos",
+    "A non-native species that spreads and harms native ecosystems",
+    "A species with no predators anywhere"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Invasive species can outcompete or prey on native species."
+  },
+  {
+   "question": "Which organisms break down dead plants and animals in an ecosystem?",
+   "options": [
+    "Producers",
+    "Herbivores",
+    "Apex predators",
+    "Decomposers"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Fungi and bacteria are important decomposers."
+  },
+  {
+   "question": "Animals that feed directly on plants are called what?",
+   "options": [
+    "Herbivores or primary consumers",
+    "Carnivores or secondary consumers",
+    "Decomposers",
+    "Producers"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Primary consumers obtain energy from producers."
+  },
+  {
+   "question": "PM2.5 refers to particulate matter with diameter up to what size?",
+   "options": [
+    "2.5 millimetres",
+    "2.5 micrometres",
+    "25 micrometres",
+    "2.5 centimetres"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Fine particles of this size can enter deep into the lungs."
+  },
+  {
+   "question": "Chlorofluorocarbons (CFCs) were restricted mainly because they do what?",
+   "options": [
+    "Cause acid rain",
+    "Increase soil fertility",
+    "Deplete the ozone layer",
+    "Absorb carbon dioxide"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "CFCs release chlorine that destroys stratospheric ozone."
+  },
+  {
+   "question": "Which practice best reduces household water wastage?",
+   "options": [
+    "Keeping taps running",
+    "Washing vehicles daily with a hose",
+    "Using drinking water for flushing always",
+    "Fixing leaking taps"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Repairing leaks prevents continuous water loss."
+  },
+  {
+   "question": "The Paris Agreement is an international agreement dealing with what?",
+   "options": [
+    "Climate change",
+    "Ocean fishing quotas",
+    "Nuclear weapons",
+    "Space exploration"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "It seeks to limit global warming and address climate impacts."
+  },
+  {
+   "question": "Wetlands help control floods mainly by doing what?",
+   "options": [
+    "Blocking all rainfall",
+    "Storing excess water and releasing it slowly",
+    "Increasing evaporation to zero",
+    "Turning water into ice"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Wetlands act as natural sponges in a landscape."
+  },
+  {
+   "question": "Soil with a pH below 7 is described as what?",
+   "options": [
+    "Alkaline",
+    "Neutral",
+    "Acidic",
+    "Saline in all cases"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "On the pH scale, values below 7 are acidic."
+  },
+  {
+   "question": "Which fuel is a fossil fuel?",
+   "options": [
+    "Biogas",
+    "Solar power",
+    "Wind power",
+    "Coal"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Coal formed from ancient plant matter over geological time."
+  },
+  {
+   "question": "A solar eclipse occurs when what happens?",
+   "options": [
+    "The Moon comes between the Sun and Earth",
+    "Earth comes between the Sun and Moon",
+    "The Moon enters Earth's shadow",
+    "The Sun comes between Earth and Moon"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "The Moon blocks sunlight reaching part of Earth."
+  },
+  {
+   "question": "What is the SI unit of force?",
+   "options": [
+    "Joule",
+    "Newton",
+    "Watt",
+    "Pascal"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Force is measured in newtons in the SI system."
+  },
+  {
+   "question": "What is the chemical symbol for gold?",
+   "options": [
+    "Ag",
+    "Gd",
+    "Au",
+    "Go"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Au comes from aurum, the Latin name for gold."
+  },
+  {
+   "question": "How many hydrogen atoms are there in one molecule of water?",
+   "options": [
+    "One",
+    "Three",
+    "Four",
+    "Two"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Water is H2O, containing two hydrogen atoms and one oxygen atom."
+  },
+  {
+   "question": "What is the capital of Australia?",
+   "options": [
+    "Canberra",
+    "Sydney",
+    "Melbourne",
+    "Perth"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Canberra is Australia's capital city."
+  },
+  {
+   "question": "Which is the largest ocean on Earth?",
+   "options": [
+    "Atlantic Ocean",
+    "Pacific Ocean",
+    "Indian Ocean",
+    "Arctic Ocean"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "The Pacific is the largest and deepest ocean."
+  },
+  {
+   "question": "Mount Everest lies in which mountain range?",
+   "options": [
+    "Andes",
+    "Alps",
+    "Himalayas",
+    "Rockies"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Everest is part of the Himalayan range."
+  },
+  {
+   "question": "Which is the largest hot desert in the world?",
+   "options": [
+    "Gobi",
+    "Kalahari",
+    "Mojave",
+    "Sahara"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "The Sahara in North Africa is the largest hot desert."
+  },
+  {
+   "question": "What is the currency of Japan?",
+   "options": [
+    "Yen",
+    "Won",
+    "Yuan",
+    "Ringgit"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Japan's currency is the yen."
+  },
+  {
+   "question": "What is the capital of Canada?",
+   "options": [
+    "Toronto",
+    "Ottawa",
+    "Vancouver",
+    "Montreal"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Ottawa is Canada's capital."
+  },
+  {
+   "question": "The Equator passes through which African country?",
+   "options": [
+    "Egypt",
+    "South Africa",
+    "Kenya",
+    "Morocco"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "The Equator crosses Kenya."
+  },
+  {
+   "question": "The Tropic of Cancer passes through which Indian state?",
+   "options": [
+    "Kerala",
+    "Punjab",
+    "Himachal Pradesh",
+    "Gujarat"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "The Tropic of Cancer passes through Gujarat and several other Indian states."
+  },
+  {
+   "question": "Which is the largest Indian state by area?",
+   "options": [
+    "Rajasthan",
+    "Madhya Pradesh",
+    "Maharashtra",
+    "Uttar Pradesh"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Rajasthan is India's largest state by area."
+  },
+  {
+   "question": "Which is the smallest Indian state by area?",
+   "options": [
+    "Sikkim",
+    "Goa",
+    "Tripura",
+    "Nagaland"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "Goa is the smallest state by area."
+  },
+  {
+   "question": "Which is the longest river in India?",
+   "options": [
+    "Yamuna",
+    "Godavari",
+    "Ganga",
+    "Brahmaputra"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "The Ganga is India's longest river."
+  },
+  {
+   "question": "What is the capital of Kerala?",
+   "options": [
+    "Kochi",
+    "Kozhikode",
+    "Thrissur",
+    "Thiruvananthapuram"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Thiruvananthapuram is Kerala's capital."
+  },
+  {
+   "question": "The Preamble to the Indian Constitution describes India as what?",
+   "options": [
+    "Sovereign Socialist Secular Democratic Republic",
+    "Federal Capitalist Religious Monarchy",
+    "Sovereign Democratic Empire",
+    "Union of City States"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "The Preamble describes India as a Sovereign Socialist Secular Democratic Republic."
+  },
+  {
+   "question": "Article 21 of the Indian Constitution protects which right?",
+   "options": [
+    "Right to property as a fundamental right",
+    "Right to life and personal liberty",
+    "Right to vote",
+    "Right to form a political party only"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Article 21 guarantees protection of life and personal liberty."
+  },
+  {
+   "question": "What is the normal term of the President of India?",
+   "options": [
+    "Four years",
+    "Six years",
+    "Five years",
+    "Seven years"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "The President holds office for a term of five years."
+  },
+  {
+   "question": "Which House of the Indian Parliament is a permanent body and is not dissolved?",
+   "options": [
+    "Lok Sabha",
+    "Both Houses",
+    "Neither House",
+    "Rajya Sabha"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Rajya Sabha members retire in rotation; the House itself is permanent."
+  },
+  {
+   "question": "The Chief Justice of India is appointed by whom?",
+   "options": [
+    "President of India",
+    "Prime Minister alone",
+    "Lok Sabha Speaker",
+    "Attorney General"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "The President appoints the Chief Justice of India."
+  },
+  {
+   "question": "Which institution is India's central bank?",
+   "options": [
+    "State Bank of India",
+    "Reserve Bank of India",
+    "NABARD",
+    "SEBI"
+   ],
+   "correct": 1,
+   "difficulty": "easy",
+   "explanation": "The RBI is India's central banking institution."
+  },
+  {
+   "question": "What is India's national animal?",
+   "options": [
+    "Asiatic lion",
+    "Indian elephant",
+    "Bengal tiger",
+    "Peacock"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "The Bengal tiger is India's national animal."
+  },
+  {
+   "question": "What is India's national bird?",
+   "options": [
+    "Sarus crane",
+    "Great Indian bustard",
+    "House sparrow",
+    "Indian peacock"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "The Indian peacock is the national bird."
+  },
+  {
+   "question": "What is India's national flower?",
+   "options": [
+    "Lotus",
+    "Rose",
+    "Marigold",
+    "Jasmine"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "The lotus is India's national flower."
+  },
+  {
+   "question": "What is India's national tree?",
+   "options": [
+    "Peepal",
+    "Banyan",
+    "Neem",
+    "Mango"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "The banyan is India's national tree."
+  },
+  {
+   "question": "What is the currency of Bangladesh?",
+   "options": [
+    "Rupee",
+    "Kyat",
+    "Taka",
+    "Riyal"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Bangladesh's currency is the taka."
+  },
+  {
+   "question": "What is the capital of Nepal?",
+   "options": [
+    "Pokhara",
+    "Biratnagar",
+    "Lalitpur",
+    "Kathmandu"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Kathmandu is Nepal's capital."
+  },
+  {
+   "question": "The Palk Strait separates India from which country?",
+   "options": [
+    "Sri Lanka",
+    "Maldives",
+    "Myanmar",
+    "Pakistan"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "The Palk Strait lies between India and Sri Lanka."
+  },
+  {
+   "question": "Lakshadweep islands are located in which sea?",
+   "options": [
+    "Bay of Bengal",
+    "Arabian Sea",
+    "Red Sea",
+    "Andaman Sea"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Lakshadweep lies in the Arabian Sea."
+  },
+  {
+   "question": "The Andaman and Nicobar Islands are located in which water body region?",
+   "options": [
+    "Arabian Sea",
+    "Persian Gulf",
+    "Bay of Bengal",
+    "South China Sea"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "The islands lie in the Bay of Bengal region."
+  },
+  {
+   "question": "Which is the highest mountain peak in India?",
+   "options": [
+    "Nanda Devi",
+    "Kamet",
+    "Saltoro Kangri",
+    "Kangchenjunga"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Kangchenjunga is the highest peak in India."
+  },
+  {
+   "question": "The Thar Desert is mainly located in which state?",
+   "options": [
+    "Rajasthan",
+    "Gujarat only",
+    "Haryana only",
+    "Madhya Pradesh"
+   ],
+   "correct": 0,
+   "difficulty": "easy",
+   "explanation": "Most of the Thar Desert in India lies in Rajasthan."
+  },
+  {
+   "question": "The Deccan Plateau is mainly bordered by which hill ranges on its western and eastern sides?",
+   "options": [
+    "Himalayas and Vindhyas",
+    "Western Ghats and Eastern Ghats",
+    "Aravallis and Satpuras",
+    "Nilgiris and Cardamom Hills only"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "The plateau lies between the Western and Eastern Ghats."
+  },
+  {
+   "question": "Kathakali is a classical dance-drama form originating in which state?",
+   "options": [
+    "Tamil Nadu",
+    "Odisha",
+    "Kerala",
+    "Manipur"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Kathakali developed in Kerala and is known for elaborate make-up and costumes."
+  },
+  {
+   "question": "Bharatanatyam is a classical dance form associated mainly with which state?",
+   "options": [
+    "Kerala",
+    "Assam",
+    "Gujarat",
+    "Tamil Nadu"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "Bharatanatyam originated in Tamil Nadu."
+  },
+  {
+   "question": "Kathak is a classical dance form associated mainly with which region?",
+   "options": [
+    "Northern India",
+    "Kerala",
+    "Odisha",
+    "Manipur"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Kathak developed in northern India."
+  },
+  {
+   "question": "Odissi is the classical dance form of which state?",
+   "options": [
+    "West Bengal",
+    "Odisha",
+    "Bihar",
+    "Andhra Pradesh"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Odissi originated in Odisha."
+  },
+  {
+   "question": "Kuchipudi is a classical dance form from which state?",
+   "options": [
+    "Karnataka",
+    "Maharashtra",
+    "Andhra Pradesh",
+    "Rajasthan"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Kuchipudi comes from Andhra Pradesh."
+  },
+  {
+   "question": "Manipuri dance is associated with which state?",
+   "options": [
+    "Mizoram",
+    "Nagaland",
+    "Tripura",
+    "Manipur"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Manipuri is the classical dance of Manipur."
+  },
+  {
+   "question": "Mohiniyattam is a classical dance form of which state?",
+   "options": [
+    "Kerala",
+    "Tamil Nadu",
+    "Karnataka",
+    "Goa"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Mohiniyattam developed in Kerala."
+  },
+  {
+   "question": "Sattriya is a classical dance form originating in which state?",
+   "options": [
+    "Arunachal Pradesh",
+    "Assam",
+    "Meghalaya",
+    "Sikkim"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Sattriya originated in Assam's monasteries."
+  },
+  {
+   "question": "In Hindustani music, a raga is best described as what?",
+   "options": [
+    "A type of drum",
+    "A fixed song text",
+    "A melodic framework for improvisation and composition",
+    "A dance costume"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "A raga provides a scale and characteristic melodic patterns."
+  },
+  {
+   "question": "Carnatic music is the classical music tradition mainly of which region?",
+   "options": [
+    "Northern India",
+    "Western India only",
+    "North-eastern India",
+    "Southern India"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Carnatic music developed in South India."
+  },
+  {
+   "question": "The tabla is which type of musical instrument?",
+   "options": [
+    "Percussion instrument",
+    "String instrument",
+    "Wind instrument",
+    "Keyboard instrument"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Tabla is a pair of hand drums."
+  },
+  {
+   "question": "The veena is which type of instrument?",
+   "options": [
+    "Percussion instrument",
+    "String instrument",
+    "Wind instrument",
+    "Electronic instrument"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "The veena is a plucked string instrument."
+  },
+  {
+   "question": "The bansuri is traditionally made from what material?",
+   "options": [
+    "Brass",
+    "Clay",
+    "Bamboo",
+    "Ivory"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "The bansuri is a bamboo transverse flute."
+  },
+  {
+   "question": "Pattachitra painting is traditionally associated with which state?",
+   "options": [
+    "Punjab",
+    "Kerala",
+    "Himachal Pradesh",
+    "Odisha"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Pattachitra is a traditional cloth-based scroll painting of Odisha."
+  },
+  {
+   "question": "Madhubani painting is associated with the Mithila region of which state?",
+   "options": [
+    "Bihar",
+    "Uttar Pradesh",
+    "Jharkhand only",
+    "West Bengal"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "Madhubani art comes from Mithila in Bihar."
+  },
+  {
+   "question": "Warli painting is a tribal art form mainly associated with which state?",
+   "options": [
+    "Rajasthan",
+    "Maharashtra",
+    "Chhattisgarh",
+    "Odisha"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Warli art is associated with tribal communities in Maharashtra."
+  },
+  {
+   "question": "Kalamkari is a traditional hand-painted or block-printed textile art of which region?",
+   "options": [
+    "Assam",
+    "Punjab",
+    "Andhra Pradesh",
+    "Kerala"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Kalamkari developed in Andhra Pradesh."
+  },
+  {
+   "question": "The Ajanta Caves are famous for what?",
+   "options": [
+    "Mughal palaces",
+    "Jain marble temples only",
+    "Stepwells",
+    "Buddhist rock-cut caves and paintings"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Ajanta in Maharashtra is renowned for Buddhist cave paintings."
+  },
+  {
+   "question": "The Kailasa Temple at Ellora is notable because it was what?",
+   "options": [
+    "Carved from a single rock",
+    "Built entirely of wood",
+    "Built on an island",
+    "Made of glass and steel"
+   ],
+   "correct": 0,
+   "difficulty": "difficult",
+   "explanation": "The Kailasa Temple was excavated from one rock mass."
+  },
+  {
+   "question": "Khajuraho temples are located in which state?",
+   "options": [
+    "Uttar Pradesh",
+    "Madhya Pradesh",
+    "Rajasthan",
+    "Gujarat"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Khajuraho is in Madhya Pradesh."
+  },
+  {
+   "question": "The Konark Sun Temple, shaped like a chariot, is in which state?",
+   "options": [
+    "Bihar",
+    "West Bengal",
+    "Odisha",
+    "Andhra Pradesh"
+   ],
+   "correct": 2,
+   "difficulty": "difficult",
+   "explanation": "Konark is on the Odisha coast."
+  },
+  {
+   "question": "The Taj Mahal stands on the bank of which river?",
+   "options": [
+    "Ganga",
+    "Godavari",
+    "Narmada",
+    "Yamuna"
+   ],
+   "correct": 3,
+   "difficulty": "easy",
+   "explanation": "The Taj Mahal is beside the Yamuna at Agra."
+  },
+  {
+   "question": "Charminar is a landmark of which city?",
+   "options": [
+    "Hyderabad",
+    "Lucknow",
+    "Jaipur",
+    "Ahmedabad"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Charminar is in Hyderabad."
+  },
+  {
+   "question": "Hampi, the former capital of the Vijayanagara Empire, is in which state?",
+   "options": [
+    "Tamil Nadu",
+    "Karnataka",
+    "Telangana",
+    "Maharashtra"
+   ],
+   "correct": 1,
+   "difficulty": "difficult",
+   "explanation": "Hampi is in Karnataka."
+  },
+  {
+   "question": "Onam is the major harvest festival of which state?",
+   "options": [
+    "Tamil Nadu",
+    "Karnataka",
+    "Kerala",
+    "Goa"
+   ],
+   "correct": 2,
+   "difficulty": "moderate",
+   "explanation": "Onam is celebrated in Kerala and associated with King Mahabali."
+  },
+  {
+   "question": "Pongal is a harvest festival celebrated mainly in which state?",
+   "options": [
+    "Kerala",
+    "Punjab",
+    "Assam",
+    "Tamil Nadu"
+   ],
+   "correct": 3,
+   "difficulty": "moderate",
+   "explanation": "Pongal is Tamil Nadu's harvest festival."
+  },
+  {
+   "question": "Bihu is the major festival of which state?",
+   "options": [
+    "Assam",
+    "Manipur",
+    "Nagaland",
+    "Mizoram"
+   ],
+   "correct": 0,
+   "difficulty": "moderate",
+   "explanation": "Bihu marks the Assamese New Year and harvest seasons."
+  },
+  {
+   "question": "Durga Puja is celebrated most prominently in which state?",
+   "options": [
+    "Odisha",
+    "West Bengal",
+    "Bihar",
+    "Jharkhand"
+   ],
+   "correct": 1,
+   "difficulty": "moderate",
+   "explanation": "Durga Puja is a major festival in West Bengal."
+  },
+  {
+   "question": "Diwali is widely known as the festival of what?",
+   "options": [
+    "Colours",
+    "Harvest only",
+    "Lights",
+    "Kites"
+   ],
+   "correct": 2,
+   "difficulty": "easy",
+   "explanation": "Diwali is celebrated with lamps and lights."
+  },
+  {
+   "question": "Theyyam is a ritual art form traditionally performed in which region?",
+   "options": [
+    "Southern Tamil Nadu",
+    "Coastal Karnataka only",
+    "Goa",
+    "Northern Kerala"
+   ],
+   "correct": 3,
+   "difficulty": "difficult",
+   "explanation": "Theyyam is performed mainly in north Kerala."
   }
  ]
 };

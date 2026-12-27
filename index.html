@@ -2114,7 +2114,7 @@
     <span>👁️ Admin Preview — scores are not saved</span>
     <button type="button" onclick="dpPreviewGoHome()">👁️ Admin Preview Home</button>
     <button type="button" onclick="dpPreviewGoStrongBase()">🌱 Strong Base</button>
-    <button type="button" onclick="dpPreviewGoGk()">🌿 Monthly GK</button>
+    <button type="button" onclick="dpPreviewGoGk()">🌿 General Knowledge</button>
     <button type="button" onclick="dpPreviewGoRamanujan()">♟️ Ramanujan Quiz</button>
     <button type="button" class="ap-exit" onclick="exitAdminPreview()">✕ Exit Preview</button>
   </div>
@@ -2193,7 +2193,7 @@
 
     <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; justify-content: center;">
       <button type="button" class="gk-header-btn" id="headerRamanujanBtn" onclick="lpGoRamanujan()">🏆 Sanjivani Ramanujan Quiz</button>
-      <button type="button" class="gk-header-btn" id="headerGkBtn" onclick="lpGoGk()">🌿 Monthly GK Quiz</button>
+      <button type="button" class="gk-header-btn" id="headerGkBtn" onclick="lpGoGk()">🌿 General Knowledge Quiz</button>
       <div id="sessionBar" style="display:none; align-items:center; gap:0.45rem; flex-wrap:wrap; justify-content:center;">
         <button type="button" class="gk-header-btn" id="continueSessionBtn" onclick="continuePersistentSession()">Continue</button>
         <button type="button" class="gk-header-btn" onclick="openProfileFromSession()">👤 My Profile</button>
@@ -2298,7 +2298,7 @@
             <li><strong>Quant</strong> <span>15 topics · 1,500 Q</span></li>
             <li><strong>Reasoning</strong> <span>10 topics · 1,000 Q</span></li>
             <li><strong>English</strong> <span>10 topics · 1,000 Q</span></li>
-            <li><strong>General Awareness</strong> <span>5 topics + Physics · 600 Q</span></li>
+            <li><strong>General Awareness</strong> <span>8 topics · 1,000 Q</span></li>
           </ul>
           <details class="lp-mini-details"><summary>View all covered topics</summary><p><strong>Quant:</strong> Number System, Percentage, Ratio &amp; Proportion, Average/Mixture, Profit-Loss &amp; Discount, SI/CI, Time &amp; Work, Time/Speed/Distance, Algebra, Geometry (Triangles &amp; Circles), Mensuration 2D/3D, Trigonometry, Data Interpretation.<br><strong>Reasoning:</strong> Analogy, Series, Coding-Decoding, Blood Relations, Direction Sense, Odd One Out, Syllogism, Ranking/Seating, Venn Diagrams, Non-Verbal.<br><strong>English:</strong> Synonyms, Antonyms, OWS, Idioms, Spelling, Error Spotting, Sentence Improvement, Fill in the Blanks, Voice/Narration, Para Jumbles &amp; Cloze.<br><strong>GA:</strong> History, Geography, Polity, Economy &amp; Physics (Chemistry, Biology &amp; Static GK coming in batches).</p></details>
           <div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpShowView('ssc')">Explore SSC Topics</button></div>
@@ -2354,7 +2354,7 @@
       <div class="lp-faq" style="margin-top:1rem;">
         <details><summary>What is free? Do I need a PIN?</summary><p>Register and login free — the first 2 chapters/topics of your class/exam are free (1 quiz of 10 questions per day), with instant scores and explanations. No PIN needed for members; the PIN is only for our school students.</p></details>
         
-        <details><summary>Which classes and exams are ready today?</summary><p>✅ Classes 5–10 (13,000 questions) · Kerala SCERT Class 9 &amp; SSLC · Kerala PSC LDC (1,000) · SSC (4,100) · RRB Maths (1,500) · CTET Paper II Maths + SST (733).<br>🎯 First 2 chapters/topics free after login.<br>🔜 Coming soon — Banking, UPSC CSAT, Class 11 &amp; 12, other CTET sections.</p></details>
+        <details><summary>Which classes and exams are ready today?</summary><p>✅ Classes 5–10 (13,000 questions) · Kerala SCERT Class 9 &amp; SSLC · Kerala PSC LDC (1,000) · SSC (4,500) · RRB Maths (1,500) · CTET Paper II Maths + SST (733).<br>🎯 First 2 chapters/topics free after login.<br>🔜 Coming soon — Banking, UPSC CSAT, Class 11 &amp; 12, other CTET sections.</p></details>
         <details><summary>I am one of your school students. Should I pay?</summary><p>No. Use “DP Students” PIN Login with your class, division, name and personal PIN, exactly as before.</p></details>
         <details><summary>What device do I need?</summary><p>Any smartphone, tablet or computer with a browser and internet. The tests work well on mobile.</p></details>
         <details><summary>Refund, renewal or support questions?</summary><p>Please ask on WhatsApp before joining, so you get the current terms clearly.</p></details>
@@ -2474,7 +2474,7 @@
       <div class="lp-back-row"><button type="button" class="lp-back-btn" onclick="lpShowView('home')">← Back to Home</button></div>
       <section class="lp-section lp-card" id="sscTopics">
         <h3 class="lp-h">🏆 SSC — Quantitative Aptitude + Reasoning + English + General Awareness</h3>
-        <p class="lp-note">Topic-wise practice for SSC exams. Live now: <strong>Number System, Fractions &amp; Decimals</strong>, <strong>Percentage</strong>, <strong>Ratio, Proportion &amp; Partnership</strong>, <strong>Average, Mixture &amp; Alligation</strong>, <strong>Profit, Loss &amp; Discount</strong>, <strong>Simple &amp; Compound Interest</strong>, <strong>Time &amp; Work</strong>, <strong>Time, Speed &amp; Distance</strong>, <strong>Algebra &amp; Surds</strong>, <strong>Geometry: Triangles</strong>, <strong>Geometry: Circles &amp; Quadrilaterals</strong>, <strong>Mensuration 2D</strong>, <strong>Mensuration 3D</strong>, <strong>Trigonometry &amp; Heights and Distances</strong> and <strong>Data Interpretation, Statistics &amp; Probability</strong> (100 each) — 1500 questions with explanations. All 15 Quant topics × 100 are complete. <strong>Reasoning</strong> is complete below (all 10 topics live, 1000 questions). <strong>English</strong> is complete below (all 10 topics live, 1000 questions). <strong>General Awareness</strong> is live below (Indian History, Indian Geography, Indian Polity &amp; Constitution, Indian Economy and Physics Parts 1–2, 600 questions). Login free to explore Quant, Reasoning, English and General Awareness.</p>
+        <p class="lp-note">Topic-wise practice for SSC exams. Live now: <strong>Number System, Fractions &amp; Decimals</strong>, <strong>Percentage</strong>, <strong>Ratio, Proportion &amp; Partnership</strong>, <strong>Average, Mixture &amp; Alligation</strong>, <strong>Profit, Loss &amp; Discount</strong>, <strong>Simple &amp; Compound Interest</strong>, <strong>Time &amp; Work</strong>, <strong>Time, Speed &amp; Distance</strong>, <strong>Algebra &amp; Surds</strong>, <strong>Geometry: Triangles</strong>, <strong>Geometry: Circles &amp; Quadrilaterals</strong>, <strong>Mensuration 2D</strong>, <strong>Mensuration 3D</strong>, <strong>Trigonometry &amp; Heights and Distances</strong> and <strong>Data Interpretation, Statistics &amp; Probability</strong> (100 each) — 1500 questions with explanations. All 15 Quant topics × 100 are complete. <strong>Reasoning</strong> is complete below (all 10 topics live, 1000 questions). <strong>English</strong> is complete below (all 10 topics live, 1000 questions). <strong>General Awareness</strong> is live below (History, Geography, Polity, Economy, Physics, Chemistry, Biology and Environment/Static/Culture, 1,000 questions). Login free to explore Quant, Reasoning, English and General Awareness.</p>
         <div class="lp-grid">
           <div class="lp-tile"><span class="lp-status lp-status-live">AVAILABLE — 100 QUESTIONS</span><h4>Number System, Fractions &amp; Decimals</h4><p>Live bank: <strong>100 questions</strong> (30 Easy + 40 Moderate + 30 Difficult) with explanations and shortcuts. First 2 topics free for registered members (1 quiz of 10 questions/day); login to explore all topics.</p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpStartSscTopic('number')">Start Topic Test</button></div></div>
           <div class="lp-tile"><span class="lp-status lp-status-live">AVAILABLE — 100 QUESTIONS</span><h4>Percentage</h4><p>Live bank: <strong>100 questions</strong> (30 Easy + 40 Moderate + 30 Difficult) with explanations and shortcuts. First 2 topics free for registered members (1 quiz of 10 questions/day); login to explore all topics.</p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpStartSscTopic('percentage')">Start Topic Test</button></div></div>
@@ -2521,18 +2521,16 @@
           <div class="lp-tile"><span class="lp-status lp-status-live">AVAILABLE — 100 QUESTIONS</span><h4>Para Jumbles and Cloze</h4><p>Live bank: <strong>100 questions</strong> (30 Easy + 40 Moderate + 30 Difficult) with explanations. Login to explore.</p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpStartSscEnglishTopic('parajumble')">Start Topic Test</button></div></div>
         </div>
         <h3 class="lp-h" style="margin-top:1.6rem;">🌏 SSC — General Awareness</h3>
-        <p class="lp-note">General Awareness: <strong>Indian History</strong>, <strong>Indian Geography</strong>, <strong>Indian Polity &amp; Constitution</strong>, <strong>Indian Economy</strong> (100 each) and <strong>Physics Parts 1–2</strong> (200) live — 600 questions. Physics is planned as 300 questions built 100 at a time; Chemistry, Biology, Environment &amp; Science, Static GK and Art, Culture &amp; World GK are coming in batches. Login free to explore.</p>
+        <p class="lp-note">General Awareness complete: <strong>Indian History, Indian Geography, Indian Polity &amp; Constitution, Indian Economy, Chemistry, Biology, Environment/Static/Culture</strong> (100 each) and <strong>Physics</strong> (300) — <strong>1,000 questions</strong>. Login free to explore.</p>
         <div class="lp-grid">
           <div class="lp-tile"><span class="lp-status lp-status-live">AVAILABLE — 100 QUESTIONS</span><h4>Indian History</h4><p>Live bank: <strong>100 questions</strong> (30 Easy + 40 Moderate + 30 Difficult) with explanations. Login to explore.</p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpStartSscGaTopic('history')">Start Topic Test</button></div></div>
           <div class="lp-tile"><span class="lp-status lp-status-live">AVAILABLE — 100 QUESTIONS</span><h4>Indian Geography</h4><p>Live bank: <strong>100 questions</strong> (30 Easy + 40 Moderate + 30 Difficult) with explanations. Login to explore.</p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpStartSscGaTopic('geography')">Start Topic Test</button></div></div>
           <div class="lp-tile"><span class="lp-status lp-status-live">AVAILABLE — 100 QUESTIONS</span><h4>Indian Polity &amp; Constitution</h4><p>Live bank: <strong>100 questions</strong> (30 Easy + 40 Moderate + 30 Difficult) with explanations. Login to explore.</p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpStartSscGaTopic('polity')">Start Topic Test</button></div></div>
           <div class="lp-tile"><span class="lp-status lp-status-live">AVAILABLE — 100 QUESTIONS</span><h4>Indian Economy</h4><p>Live bank: <strong>100 questions</strong> (30 Easy + 40 Moderate + 30 Difficult) with explanations. Login to explore.</p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpStartSscGaTopic('economy')">Start Topic Test</button></div></div>
-          <div class="lp-tile"><span class="lp-status lp-status-live">AVAILABLE — 200 QUESTIONS</span><h4>Physics</h4><p>Parts 1–2 live: <strong>200 questions</strong> (each 100: 30 Easy + 40 Moderate + 30 Difficult) with explanations. Physics planned as 300, built 100 at a time. Login to explore.</p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpStartSscGaTopic('physics')">Start Topic Test</button></div></div>
-          <div class="lp-tile"><span class="lp-status lp-status-soon">COMING SOON</span><h4>Chemistry</h4><p>Question bank being built — 100 questions planned. Included in the same SSC Premium pack at launch.</p></div>
-          <div class="lp-tile"><span class="lp-status lp-status-soon">COMING SOON</span><h4>Biology</h4><p>Question bank being built — 100 questions planned. Included in the same SSC Premium pack at launch.</p></div>
-          <div class="lp-tile"><span class="lp-status lp-status-soon">COMING SOON</span><h4>Environment &amp; Science</h4><p>Question bank being built — 100 questions planned. Included in the same SSC Premium pack at launch.</p></div>
-          <div class="lp-tile"><span class="lp-status lp-status-soon">COMING SOON</span><h4>Static GK</h4><p>Question bank being built — 100 questions planned. Included in the same SSC Premium pack at launch.</p></div>
-          <div class="lp-tile"><span class="lp-status lp-status-soon">COMING SOON</span><h4>Art, Culture &amp; World GK</h4><p>Question bank being built — 100 questions planned. Included in the same SSC Premium pack at launch.</p></div>
+          <div class="lp-tile"><span class="lp-status lp-status-live">AVAILABLE — 300 QUESTIONS</span><h4>Physics</h4><p>Complete: <strong>300 questions</strong> (30 Easy + 40 Moderate + 30 Difficult per 100) with explanations. Login to explore.</p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpStartSscGaTopic('physics')">Start Topic Test</button></div></div>
+          <div class="lp-tile"><span class="lp-status lp-status-live">AVAILABLE — 100 QUESTIONS</span><h4>Chemistry</h4><p>Live bank: <strong>100 questions</strong> (30 Easy + 40 Moderate + 30 Difficult) with explanations. Login to explore.</p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpStartSscGaTopic('chemistry')">Start Topic Test</button></div></div>
+          <div class="lp-tile"><span class="lp-status lp-status-live">AVAILABLE — 100 QUESTIONS</span><h4>Biology</h4><p>Live bank: <strong>100 questions</strong> (30 Easy + 40 Moderate + 30 Difficult) with explanations. Login to explore.</p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpStartSscGaTopic('biology')">Start Topic Test</button></div></div>
+          <div class="lp-tile"><span class="lp-status lp-status-live">AVAILABLE — 100 QUESTIONS</span><h4>Environment, Static GK &amp; Culture</h4><p>Live bank: <strong>100 questions</strong> (30 Easy + 40 Moderate + 30 Difficult) with explanations. Login to explore.</p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpStartSscGaTopic('envstatic')">Start Topic Test</button></div></div>
         </div>
         <p class="lp-note" style="margin-top:1rem;">Not a member yet? <button type="button" class="lp-btn lp-btn-ghost lp-btn-small" style="color:#0a194e;border-color:#94a3b8;" onclick="lpGoPortalLogin('external', false, 'ssc')">Member Login</button> and explore the first 2 SSC topics free after login.</p>
       </section>
@@ -2663,7 +2661,7 @@
     <div class="role-tabs-wrapper" id="mainRoleTabsWrapper" style="display: none;" aria-hidden="true">
       <div class="role-tabs">
         <button class="role-tab-btn active" id="tabBtnStudent" onclick="switchRole('student')">👨‍🎓 Math Portal</button>
-        <button class="role-tab-btn" id="tabBtnGk" style="color: #138808;" onclick="openGkPortal()">🌿 Monthly GK Quiz</button>
+        <button class="role-tab-btn" id="tabBtnGk" style="color: #138808;" onclick="openGkPortal()">🌿 General Knowledge Quiz</button>
         <button class="role-tab-btn" id="tabBtnAdmin" onclick="switchRole('admin')">🔒 Admin</button>
       </div>
     </div>
@@ -3068,7 +3066,7 @@
             20 RANDOM QUESTIONS FROM 600 BANK • PRACTICE &amp; RECORD
           </span>
           <h2 style="color: #14532d; font-size: 1.48rem; font-weight: 800; margin-top: 0.55rem;">
-            🌿 Monthly GK Quiz
+            🌿 General Knowledge Quiz
           </h2>
           <p style="color: var(--text-muted); font-size: 0.86rem; margin-top: 0.25rem;">
             Practice anytime from home! Every attempt and date is recorded in Admin.
@@ -3162,7 +3160,7 @@
               <div style="font-size:0.86rem; color:#475569; margin-top:0.25rem;">
                 Practise and check <strong>every available course</strong> — CBSE Classes 5–10 chapters,
                 Kerala SCERT Class 9 &amp; <strong>SSLC</strong>, Strong Base game,
-                Kerala PSC (LDC), SSC, RRB, CTET, Monthly GK and Ramanujan Quiz — without a student profile.
+                Kerala PSC (LDC), SSC, RRB, CTET, General Knowledge and Ramanujan Quiz — without a student profile.
                 Preview scores are <strong>not saved</strong> and free-test/daily limits are not used.
                 During a preview quiz, tap <strong>🚩 Flag</strong> on any weak question; flagged questions list below.
               </div>
@@ -3187,7 +3185,7 @@
           <button class="grade-tab-btn" onclick="setAdminActiveGrade(8)">Grade 8</button>
           <button class="grade-tab-btn" onclick="setAdminActiveGrade(9)">Grade 9</button>
           <button class="grade-tab-btn" onclick="setAdminActiveGrade(10)">Grade 10</button>
-          <button class="grade-tab-btn" style="color: #138808;" onclick="setAdminActiveGrade('GK')">🌿 Monthly GK</button>
+          <button class="grade-tab-btn" style="color: #138808;" onclick="setAdminActiveGrade('GK')">🌿 General Knowledge</button>
           <button class="grade-tab-btn" style="color: #1d4ed8;" onclick="setAdminActiveGrade('EXTERNAL')">🌐 External Users</button>
           <button class="grade-tab-btn" style="color: #c2410c;" onclick="setAdminActiveGrade('ROSTER')">🏫 School PINs</button>
           <button class="grade-tab-btn" style="color: #15803d;" onclick="setAdminActiveGrade('CHAPTERS')">🎛️ Chapter Controls</button>
@@ -5750,7 +5748,7 @@
     // External/member packs are gated behind Rs 99 admin activation
     // with 30-day expiry (Firestore entitlements/{uid}). Fail-closed
     // for members: no doc / read denied / expired = locked. School
-    // PIN concession, Monthly GK and free samples are unaffected.
+    // PIN concession, General Knowledge and free samples are unaffected.
     // NOTE: questions.js is public, so this is access gating, not
     // DRM; server-side paid questions are a later phase.
     const PACK_CATALOG = [
@@ -6429,7 +6427,7 @@
     // Admin Preview accordion (2026-12-22, Dibin's live check): regroup the
     // already-rendered portal nodes into collapsible course sections —
     // Strong Base first, then Classes 5-10, SSC (Quant/Reasoning/English/GA
-    // inside), RRB, CTET, Monthly GK, Ramanujan Quiz, Coming Soon — so
+    // inside), RRB, CTET, General Knowledge, Ramanujan Quiz, Coming Soon — so
     // checking a course is one tap instead of a long scroll. Admin Preview
     // only; member/school portal rendering is untouched.
     let dpApOpenKey = null;
@@ -6471,12 +6469,12 @@
         if (current) current.nodes.push(node);
       });
       // Standalone hubs (Kerala SCERT Class 9 & SSLC, Kerala PSC LDC fallback,
-      // Monthly GK, Ramanujan Quiz) get live cards here so every course on
+      // General Knowledge, Ramanujan Quiz) get live cards here so every course on
       // the site is reachable from Admin Preview in one tap.
       [["scert9", "🌴 Kerala SCERT — Class 9", "Kerala SCERT — Class 9 (EN & മലയാളം മീഡിയം)", "SCERT Kerala textbook-aligned Maths practice with Quick Study Notes & unlimited generator.", "dpPreviewGoScertClass9", "LIVE ➔"],
        ["sslc", "🎓 Kerala SSLC — Board Special", "Kerala SSLC — Maths (EN & മലയാളം മീഡിയം)", "Dedicated SSLC Maths practice aligned to the latest SCERT Kerala textbook with Quick Study Notes & unlimited generator.", "dpPreviewGoScertSslc", "LIVE ➔"],
        ["keralapsc", "🏛️ കേരള പിഎസ്‌സി — LD Clerk (LDC · മലയാളം മാത്രം)", "കേരള പിഎസ്‌സി — LD Clerk (LDC)", "മലയാളം മാത്രം · OMR നെഗറ്റീവ് മാർക്കിംഗ് (−0.33) · 45s ടൈമർ · പഠനക്കുറിപ്പുകൾ · അനന്തമായ ഗണിത പ്രാക്ടീസ്", "dpPreviewGoKeralaPsc", "LIVE ➔"],
-       ["gk", "🌿 Monthly GK", "Monthly GK Quiz", "Tap to practise the Monthly GK quiz.", "dpPreviewGoGk", "Available ➔"],
+       ["gk", "🌿 General Knowledge", "General Knowledge Quiz", "Tap to practise the General Knowledge quiz.", "dpPreviewGoGk", "Available ➔"],
        ["ramanujan", "♟️ Ramanujan Quiz", "Sanjivani Ramanujan Quiz", "Tap to open the house quiz.", "dpPreviewGoRamanujan", "Available ➔"]
       ].forEach(function (spec) {
         const s = ensure(spec[0], spec[1]);
@@ -6733,7 +6731,7 @@
           sscCard.innerHTML = `
           <div>
             <div style="font-weight: 700; color: #0a194e; font-size: 1rem;">${pair[1]}</div>
-            <div style="font-size: 0.8rem; color: #64748b; margin-top: 0.2rem;">${sscLocked ? (sscExpired ? 'Premium expired — renew ₹99/month to continue' : '🔒 Premium topic — Go Premium ₹99/month') : sscFreeOpen ? '🆓 Free — 10 Questions • 1 quiz per day' : '20 Randomized Questions (from 100 MCQ Bank • Easy / Moderate / Difficult)'}</div>
+            <div style="font-size: 0.8rem; color: #64748b; margin-top: 0.2rem;">${sscLocked ? (sscExpired ? 'Premium expired — renew ₹99/month to continue' : '🔒 Premium topic — Go Premium ₹99/month') : sscFreeOpen ? '🆓 Free — 10 Questions • 1 quiz per day' : '20 Randomized Questions (from ' + pair[2] + ' MCQ Bank • Easy / Moderate / Difficult)'}</div>
             ${sscLocked ? sscWa : ''}
           </div>
           <div>${sscFreeOpen ? '<span style="font-size: 0.75rem; font-weight: 700; padding: 0.35rem 0.8rem; border-radius: 999px; white-space: nowrap; background:#dcfce7; color:#138808; border:1px solid #86efac;">🆓 FREE ➔</span>' : sscBadge}</div>`;
@@ -6768,7 +6766,7 @@
           rsCard.innerHTML = `
           <div>
             <div style="font-weight: 700; color: #0a194e; font-size: 1rem;">${pair[1]}</div>
-            <div style="font-size: 0.8rem; color: #64748b; margin-top: 0.2rem;">${rsLocked ? (rsExpired ? 'Premium expired — renew ₹99/month to continue' : '🔒 Premium topic — Go Premium ₹99/month') : '20 Randomized Questions (from 100 MCQ Bank • Easy / Moderate / Difficult)'}</div>
+            <div style="font-size: 0.8rem; color: #64748b; margin-top: 0.2rem;">${rsLocked ? (rsExpired ? 'Premium expired — renew ₹99/month to continue' : '🔒 Premium topic — Go Premium ₹99/month') : '20 Randomized Questions (from ' + pair[2] + ' MCQ Bank • Easy / Moderate / Difficult)'}</div>
             ${rsWa}
           </div>
           <div>${rsBadge}</div>`;
@@ -6803,7 +6801,7 @@
           enCard.innerHTML = `
           <div>
             <div style="font-weight: 700; color: #0a194e; font-size: 1rem;">${pair[1]}</div>
-            <div style="font-size: 0.8rem; color: #64748b; margin-top: 0.2rem;">${enLocked ? (enExpired ? 'Premium expired — renew ₹99/month to continue' : '🔒 Premium topic — Go Premium ₹99/month') : '20 Randomized Questions (from 100 MCQ Bank • Easy / Moderate / Difficult)'}</div>
+            <div style="font-size: 0.8rem; color: #64748b; margin-top: 0.2rem;">${enLocked ? (enExpired ? 'Premium expired — renew ₹99/month to continue' : '🔒 Premium topic — Go Premium ₹99/month') : '20 Randomized Questions (from ' + pair[2] + ' MCQ Bank • Easy / Moderate / Difficult)'}</div>
             ${enWa}
           </div>
           <div>${enBadge}</div>`;
@@ -6820,7 +6818,7 @@
       // and English above. GA is Premium (free tier = first 2 Quant topics).
       if (isMember && visiblePacks.has("ssc")) {
         const gaHeading = document.createElement("div");
-        gaHeading.textContent = "🌏 SSC — General Awareness (5 topics live, 600 questions)";
+        gaHeading.textContent = "🌏 SSC — General Awareness (8 topics live, 1,000 questions)";
         gaHeading.style.cssText = "font-weight:800; color:#0a194e; font-size:1.05rem; margin:1.1rem 0 0.7rem;";
         container.appendChild(gaHeading);
         const gaStatus = effectivePackStatus("ssc");
@@ -6832,7 +6830,7 @@
         const gaWa = gaLocked
           ? '<a href="' + packWaLink("ssc", gaExpired) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="display:inline-block; margin-top:0.45rem; background:#16a34a; color:#fff; font-weight:700; font-size:0.8rem; padding:0.4rem 0.85rem; border-radius:999px; text-decoration:none;">' + (gaExpired ? 'Renew Premium on WhatsApp — ₹99/month' : '⭐ Go Premium on WhatsApp — ₹99/month') + '</a>'
           : '';
-        [["history", "SSC General Awareness — Indian History"], ["geography", "SSC General Awareness — Indian Geography"], ["polity", "SSC General Awareness — Indian Polity & Constitution"], ["economy", "SSC General Awareness — Indian Economy"], ["physics", "SSC General Awareness — Physics"]].forEach(function (pair) {
+        [["history", "SSC General Awareness — Indian History", 100], ["geography", "SSC General Awareness — Indian Geography", 100], ["polity", "SSC General Awareness — Indian Polity & Constitution", 100], ["economy", "SSC General Awareness — Indian Economy", 100], ["physics", "SSC General Awareness — Physics", 300], ["chemistry", "SSC General Awareness — Chemistry", 100], ["biology", "SSC General Awareness — Biology", 100], ["envstatic", "SSC General Awareness — Environment, Static GK & Culture", 100]].forEach(function (pair) {
           const gaCard = document.createElement("div");
           gaCard.className = "chapter-card " + (gaLocked ? "disabled-chapter" : "active-chapter");
           gaCard.style.cssText = "display:flex; justify-content:space-between; align-items:center; padding:1rem 1.2rem; border-radius:10px; margin-bottom:0.75rem; " +
@@ -6840,12 +6838,12 @@
           gaCard.innerHTML = `
           <div>
             <div style="font-weight: 700; color: #0a194e; font-size: 1rem;">${pair[1]}</div>
-            <div style="font-size: 0.8rem; color: #64748b; margin-top: 0.2rem;">${gaLocked ? (gaExpired ? 'Premium expired — renew ₹99/month to continue' : '🔒 Premium topic — Go Premium ₹99/month') : '20 Randomized Questions (from 100 MCQ Bank • Easy / Moderate / Difficult)'}</div>
+            <div style="font-size: 0.8rem; color: #64748b; margin-top: 0.2rem;">${gaLocked ? (gaExpired ? 'Premium expired — renew ₹99/month to continue' : '🔒 Premium topic — Go Premium ₹99/month') : '20 Randomized Questions (from ' + pair[2] + ' MCQ Bank • Easy / Moderate / Difficult)'}</div>
             ${gaWa}
           </div>
           <div>${gaBadge}</div>`;
           if (!gaLocked) gaCard.onclick = function() {
-            openBriefing({ id: "SSC_GA_" + pair[0].toUpperCase(), name: pair[1], active: true, totalInBank: 100, testCount: 20, ssc: true, sscGa: true, sscGaTopic: pair[0], packId: "ssc" });
+            openBriefing({ id: "SSC_GA_" + pair[0].toUpperCase(), name: pair[1], active: true, totalInBank: pair[2], testCount: 20, ssc: true, sscGa: true, sscGaTopic: pair[0], packId: "ssc" });
           };
           container.appendChild(gaCard);
         });
@@ -7151,11 +7149,11 @@
       if (typeof lpShowView === "function") lpShowView("home");
     }
 
-    // --- 7. Monthly GK Quiz ---
+    // --- 7. General Knowledge Quiz ---
     async function startGkQuiz(e) {
       e.preventDefault();
       if (checkNightLock()) return;
-      // No guest mode: Monthly GK needs a real login. The legacy
+      // No guest mode: General Knowledge needs a real login. The legacy
       // GK_OPEN guest identity is never created any more (it could
       // be mistaken for a logged-in member by pack checks).
       if (!dpIsLoggedIn()) { dpRequireLogin("gk"); return; }
@@ -7163,7 +7161,7 @@
       currentQuizCategory = "GK";
       // Keep the logged-in identity (member / school PIN / Admin
       // Preview) so scores and pack checks stay correct.
-      selectedChapter = { id: "GK", name: "Monthly GK Quiz (20 Qs)" };
+      selectedChapter = { id: "GK", name: "General Knowledge Quiz (20 Qs)" };
       isOfficialMode = true;
       isQuizLocked = true;
 
@@ -7635,7 +7633,7 @@
       document.getElementById("mainRoleTabsWrapper").style.display = "none"; // clean views: tabs stay hidden
 
       if (currentQuizCategory === "GK") {
-        document.getElementById("resultHeaderTitle").textContent = "🌿 Monthly GK Quiz Completed!";
+        document.getElementById("resultHeaderTitle").textContent = "🌿 General Knowledge Quiz Completed!";
         document.getElementById("feedbackText").textContent = dpAdminPreviewActive()
           ? `👁️ Admin Preview finished — score ${score}/${activeQuizQuestions.length}. Nothing was saved.`
           : `Thank you for practicing, ${activeStudent.name} (${activeStudent.grade} - ${activeStudent.section})! Your score (${score}/${activeQuizQuestions.length}) and date are recorded in Admin.`;
@@ -8383,7 +8381,7 @@
       }
 
       if (list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #94a3b8; padding: 1.5rem;">No attempts recorded yet for ${adminActiveGrade === 'GK' ? 'Monthly GK Quiz' : 'Grade ' + adminActiveGrade}.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #94a3b8; padding: 1.5rem;">No attempts recorded yet for ${adminActiveGrade === 'GK' ? 'General Knowledge Quiz' : 'Grade ' + adminActiveGrade}.</td></tr>`;
         return;
       }
 
@@ -9700,7 +9698,7 @@ if (typeof module !== "undefined" && module.exports) {
       }
     }
     function lpStartSscGaTopic(topic) {
-      var names = { history: "SSC General Awareness — Indian History", geography: "SSC General Awareness — Indian Geography", polity: "SSC General Awareness — Indian Polity & Constitution", economy: "SSC General Awareness — Indian Economy", physics: "SSC General Awareness — Physics" };
+      var names = { history: "SSC General Awareness — Indian History", geography: "SSC General Awareness — Indian Geography", polity: "SSC General Awareness — Indian Polity & Constitution", economy: "SSC General Awareness — Indian Economy", physics: "SSC General Awareness — Physics", chemistry: "SSC General Awareness — Chemistry", biology: "SSC General Awareness — Biology", envstatic: "SSC General Awareness — Environment, Static GK & Culture" }; var totals = { physics: 300 };
       if (typeof activeStudent !== "undefined" && activeStudent && activeStudent.studentType === "EXTERNAL" &&
           typeof openBriefing === "function") {
         if (typeof guardPaidPack === "function" && !guardPaidPack("ssc", { ssc: true, sscGa: true, sscGaTopic: topic, packId: "ssc" })) {
@@ -9715,7 +9713,7 @@ if (typeof module !== "undefined" && module.exports) {
         if (typeof switchRole === "function") switchRole("student");
         document.getElementById("studentLoginCard").style.display = "none";
         document.getElementById("chapterSelectionCard").style.display = "none";
-        openBriefing({ id: "SSC_GA_" + topic.toUpperCase(), name: names[topic] || "SSC General Awareness", active: true, totalInBank: 100, testCount: 20, ssc: true, sscGa: true, sscGaTopic: topic, packId: "ssc" });
+        openBriefing({ id: "SSC_GA_" + topic.toUpperCase(), name: names[topic] || "SSC General Awareness", active: true, totalInBank: totals[topic] || 100, testCount: 20, ssc: true, sscGa: true, sscGaTopic: topic, packId: "ssc" });
       } else {
         lpGoPortalLogin("external", false, "ssc");
       }
@@ -12242,7 +12240,7 @@ if (typeof module !== "undefined" && module.exports) {
 
   <script>
     /* ===== Sanjivani Ramanujan Quiz — Maths Day house competition =====
-       Temporary replacement of the Monthly GK header entry (2026-12-21).
+       Temporary replacement of the General Knowledge header entry (2026-12-21).
        GK code/data/route untouched; revert = restore header button.
        Scores are session-local only; nothing is written to Firestore. */
     /* RQ-CORE-START */
