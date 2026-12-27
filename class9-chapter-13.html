@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Class 9 Chapter 13: Two Variables, One Line Game | DP MATH WORLD</title>
+<meta name="robots" content="noindex">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#0284c7;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}}
+:root[data-theme=dark]{color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;background:radial-gradient(900px 500px at 15% -10%,rgba(124,58,237,.28),transparent 60%),radial-gradient(800px 480px at 90% 0%,rgba(37,99,235,.25),transparent 60%),radial-gradient(700px 500px at 50% 115%,rgba(22,163,74,.18),transparent 60%),linear-gradient(180deg,#eaf1ff,#f6f8ff 45%,#eef7f0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body{background:radial-gradient(900px 500px at 15% -10%,rgba(124,58,237,.4),transparent 60%),radial-gradient(800px 480px at 90% 0%,rgba(37,99,235,.35),transparent 60%),radial-gradient(700px 500px at 50% 115%,rgba(22,163,74,.22),transparent 60%),linear-gradient(180deg,#070b24,#0b1130 55%,#0a1a24)}}
+:root[data-theme=dark] body{background:radial-gradient(900px 500px at 15% -10%,rgba(124,58,237,.4),transparent 60%),radial-gradient(800px 480px at 90% 0%,rgba(37,99,235,.35),transparent 60%),radial-gradient(700px 500px at 50% 115%,rgba(22,163,74,.22),transparent 60%),linear-gradient(180deg,#070b24,#0b1130 55%,#0a1a24)}
+main{max-width:720px;margin:auto;padding:14px 14px 20px;min-height:100dvh;display:flex;flex-direction:column}
+#hud{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bar);border:1px solid var(--line);border-radius:16px;padding:8px 10px;box-shadow:0 10px 30px rgba(10,16,60,.14);position:relative;overflow:hidden}
+#hud:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--grad)}
+#hud>span{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
+#st{font-weight:800;white-space:nowrap;background:var(--glass2);border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+.card{flex:1;display:flex;flex-direction:column;justify-content:center;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:22px 18px;margin:14px 0 10px;box-shadow:0 18px 44px rgba(10,16,60,.16);position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--grad)}
+.awn{display:none}
+#g{width:100%}
+#g h1,#g h2{letter-spacing:-.02em;margin:.2em 0}
+button{font:inherit;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--acc),#2563eb);border:0;border-radius:14px;padding:11px 18px;margin:5px;cursor:pointer;box-shadow:0 8px 20px rgba(37,99,235,.28);transition:transform .15s,box-shadow .15s}
+button:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(37,99,235,.34)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.45;box-shadow:none}
+.back{display:inline-block;font-weight:700;font-size:.92rem;color:var(--ink);background:var(--glass2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0;text-decoration:none;white-space:nowrap}
+#home{white-space:nowrap;background:linear-gradient(135deg,#7c3aed,#2563eb)}
+.wide{display:block;width:calc(100% - 10px);text-align:left;color:var(--ink);background:var(--glass2);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:16px;padding:15px 18px;margin:9px 5px;font-size:1.06rem;box-shadow:0 8px 22px rgba(10,16,60,.1)}
+.wide:hover{border-color:var(--acc)}
+.wide small{color:var(--mut);font-weight:600}
+.emo{font-size:3.4rem;animation:in .5s}@keyframes in{from{transform:translateX(-120px)}}
+.num{font-size:2.2rem;font-weight:800}.row{font-size:1.5rem;min-height:2em;overflow-wrap:anywhere}
+#msg{font-weight:700;min-height:2.6em;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:10px 14px;backdrop-filter:blur(10px)}
+@media(max-width:560px){#hud{padding:7px 7px}#home{padding:9px 10px}#st{padding:6px 8px;font-size:.92rem}main{padding:10px 10px 14px}.card{padding:18px 12px}button{padding:11px 14px}.back{font-size:.8rem;padding:9px 8px}}
+@media(prefers-reduced-motion:reduce){.emo{animation:none}button{transition:none}}
+</style><script>try{var t=localStorage.getItem('dp-theme')||localStorage.getItem('theme')||localStorage.getItem('dpTheme');if(t)document.documentElement.dataset.theme=t}catch(e){}/*dpTownTheme*/</script></head><body><main>
+<div id="hud"><span><a class="back" href="./#portal">← Class 9 Chapters</a><button id="home">🏠 Town</button></span><span id="st"></span></div>
+<div class="card" id="g"></div><div id="msg" role="status"></div>
+</main><script>
+const $=i=>document.getElementById(i),g=$('g');
+let coins=0,hearts=3,at=0,n=0,stars=[0,0];
+try{const s=JSON.parse(localStorage.getItem('dpClass9Town13_v1')||localStorage.getItem('c9ch13'));if(s){coins=s.c;stars=s.s}}catch(e){}
+const hud=()=>$('st').textContent='🪙 '+coins+'  '+'❤️'.repeat(hearts),say=t=>$('msg').innerHTML=t;
+function add(h,tag='div',cls,fn){const e=document.createElement(tag);e.innerHTML=h;if(cls)e.className=cls;if(fn)e.onclick=fn;g.append(e);return e}
+const C=[['🍎 Level 1', 'Warm up', [['Which is a solution of x + y = 7?', '(3, 4)', '(3, 5)', '(7, 7)'], ['A linear equation in two variables has … solutions.', 'Infinitely many', 'One', 'Two'], ['The graph of ax + by + c = 0 is a…', 'Line', 'Circle', 'Point'], ['x = 3 is a line parallel to the…', 'y-axis', 'x-axis', 'Line y = x']]], ['🔥 Level 2', 'Challenge', [['2x + y = 10 and x = 3. y = ?', '4', '7', '16'], ['Where does x + 2y = 8 cut the y-axis?', '(0, 4)', '(0, 8)', '(4, 0)'], ['2 apples and 3 bananas cost ₹40, as an equation?', '2a + 3b = 40', '5ab = 40', '3a + 2b = 40'], ['y = 2x passes through…', '(0, 0)', '(2, 0)', '(0, 2)']]]];
+const places=C.map(c=>[c[0],c[1]]);
+function town(){hearts=3;hud();say('');g.innerHTML='<h2>🍎 Fruit Market</h2>Chapter 13: Two Variables, One Line';C.forEach(([p,c],i)=>add(p+'<br><small>'+c+' '+'⭐'.repeat(stars[i]||0)+'</small>','button','wide',()=>{at=i;n=0;hearts=3;next()}));add('⬅️ Chapter 12: Quadrilaterals','button','wide',()=>{location.href='class9-chapter-12.html'});add('➡️ Chapter 14: Surface Area and Volume','button','wide',()=>{location.href='class9-chapter-14.html'})}
+function miss(t){hearts--;hud();say('❌ '+t);if(!hearts){g.innerHTML='💪 So close! You can do it.<br>';add('Try again','button','',()=>{n=0;hearts=3;next()})}}
+function done(t){coins+=20;hud();say('✅ '+t);g.querySelectorAll('button').forEach(b=>b.disabled=true);n++;
+add(n<C[at][2].length?'Next':'Finish','button','wide',()=>{if(n<C[at][2].length)return next();stars[at]=Math.max(stars[at]||0,hearts);try{localStorage.setItem('dpClass9Town13_v1',JSON.stringify({c:coins,s:stars}))}catch(e){}town()})}
+function next(){g.innerHTML='';say('');hud();const [q,...o]=C[at][2][n],ans=o[0];add('<h3>'+C[at][0]+'</h3><p>'+q+'</p>');[...o].sort(()=>Math.random()-.5).slice().forEach(v=>add(v,'button','wide',()=>v===ans?done('Answer: '+ans):miss('Think again.')))}
+
+// --- No guest mode (Dibin, 2026-12-27) ---
+// Class 9 Chapter 13: Premium chapter, Class 9 Pack/PIN/Admin/Free Mode after login. Guest = login screen, never play.
+function readGateAccess(){try{var school=JSON.parse(localStorage.getItem('dpMathSchoolSession_v1')||'null');if(school&&school.expiresAt&&Date.now()<Number(school.expiresAt))return 'full'}catch(e){}
+try{var rec=JSON.parse(localStorage.getItem('dp3dAccess_v1')||'null');if(rec&&rec.expiresAt&&Date.now()<Number(rec.expiresAt)){if(rec.class9===true)return 'full';return 'premium'}}catch(e){}return 'login'}
+function loginGate(){hud();g.innerHTML='';say('');
+add('🔐','div','num');add('<h2>Login required</h2>🏘️ This game is for registered members. Class 9 Chapter 13 is Premium after login/register.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.');
+add('🔐 Login / Register Free','button','wide',()=>{try{sessionStorage.setItem('dpPendingView_v1','class9-town-13')}catch(e){}location.href='./#member-login'});
+add('← Back to DP MATH WORLD','button','wide',()=>{location.href='./'})}
+function premiumGate(){hud();g.innerHTML='';say('');
+add('🔒','div','num');add('<h2>Premium chapter</h2>🏘️ Class 9 Chapter 13 game is a Premium chapter, like the Chapter 13 quiz. Chapters 1–2 are free to play.');
+add('⭐ Go Premium — Class 9 Pack ₹99/month','button','wide',()=>{window.open('https://wa.me/919747955576?text='+encodeURIComponent('Namaste, I want the DP MATH WORLD Class 9 Premium Pack (₹99/month).'),'_blank')});
+add('🆓 Play Chapter 2: Linear Polynomials (Free)','button','wide',()=>{location.href='class9-chapter-2.html'});
+add('← Class 9 Chapters','button','wide',()=>{location.href='./#portal'})}
+function gateScreen(){const a=readGateAccess();if(a==='full')town();else if(a==='premium')premiumGate();else loginGate()}
+$('home').onclick=gateScreen;
+gateScreen();
+</script><style>.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none}@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}@media(prefers-reduced-motion:reduce){.pop{display:none}}</style>
+<script>
+const done0=done;done=t=>{done0(t);
+const cheer=['Brilliant!','You’re on a roll!','Super solving!','Your town is proud of you!'][Math.floor(Math.random()*4)];
+$('msg').insertAdjacentHTML('afterbegin','🌟 '+cheer+'<br>');
+for(let i=0;i<14;i++){const e=document.createElement('span');e.className='pop';e.textContent=['🎉','⭐','🪙'][i%3];e.style.left=Math.random()*90+'vw';e.style.animationDelay=Math.random()/2+'s';document.body.append(e);setTimeout(()=>e.remove(),2500)}
+const b=g.lastElementChild,f=b.onclick;
+if(/Finish|Close/.test(b.textContent))b.onclick=()=>{const j=(at+1)%places.length;f();const total=stars.reduce((x,y)=>x+y,0);
+const nb=add('🚀 Well done! You have '+total+' of 6 stars.<br>Play next: '+places[j][0],'button','wide',()=>{at=j;n=0;hearts=3;next()});g.prepend(nb)}};
+</script>
+</body></html>
