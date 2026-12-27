@@ -123,11 +123,12 @@ service cloud.firestore {
               'marketingConsent', 'consentAt', 'createdAt'])
         && request.resource.data.uid == uid
         && shortString(request.resource.data.email)
+        && request.resource.data.email == request.auth.token.get('email', '')
         && shortString(request.resource.data.name)
         && shortString(request.resource.data.school)
         && request.resource.data.grade is number
         && request.resource.data.grade >= 0
-        && request.resource.data.grade <= 10
+        && request.resource.data.grade <= 12
         && validTrack(request.resource.data.track)
         && request.resource.data.guardianConsent == true
         && request.resource.data.marketingConsent is bool
@@ -157,10 +158,11 @@ service cloud.firestore {
              ['uid', 'email', 'name', 'grade', 'track', 'createdAt'])
         && request.resource.data.uid == request.auth.uid
         && shortString(request.resource.data.email)
+        && request.resource.data.email == request.auth.token.get('email', '')
         && shortString(request.resource.data.name)
         && request.resource.data.grade is number
         && request.resource.data.grade >= 0
-        && request.resource.data.grade <= 10
+        && request.resource.data.grade <= 12
         && validTrack(request.resource.data.track)
         && request.resource.data.createdAt == request.time
         && getAfter(/databases/$(database)/documents/external_users/$(request.auth.uid)).data.mobile == mobile;
@@ -443,31 +445,82 @@ service cloud.firestore {
     // devices:{mobile|tablet|desktop:n}, updatedAt }.
     // Aggregate counters ONLY: no IP, location, name, phone,
     // cookie or user id. Anyone may add exactly +1 to today's
-    // counter (create with total 1, or update total by +1);
-    // reading the statistics is admin-only. Residual risk:
-    // a determined script could inflate counts; no personal
-    // data can be stored or read through this rule.
+    // counter (create with total 1, or update total by +1 and
+    // exactly one device key by +1); reading the statistics is
+    // admin-only.
+    // RESIDUAL RISK:
+    // - A determined script could still inflate counts (no auth /
+    //   rate limit on anonymous page views).
+    // - Firestore Rules CEL cannot iterate over dynamic `pages`
+    //   map keys or extract the single key name from a Set, so on
+    //   update we cannot validate the changed `pages` key name or
+    //   its +1 delta directly; enforcing `size() <= 25`,
+    //   `keys().hasAll(oldKeys)`, and `affectedKeys().size() == 1`
+    //   closes multi-key wiping and deletion of existing counters.
+    //   (On create, `pages.size() == 1` and `values()[0]` == 1 int
+    //   are enforced.) No personal data can be read through this rule.
     match /visitor_stats/{date} {
+      function isValidNewDeviceCounts(devices) {
+        return devices is map
+          && devices.size() == 1
+          && devices.keys().hasOnly(['mobile', 'tablet', 'desktop'])
+          && (!('mobile' in devices)
+              || (devices.mobile is int && devices.mobile == 1))
+          && (!('tablet' in devices)
+              || (devices.tablet is int && devices.tablet == 1))
+          && (!('desktop' in devices)
+              || (devices.desktop is int && devices.desktop == 1));
+      }
+
+      function isValidUpdatedDeviceCounts(newDevices, oldDevices) {
+        let affected = newDevices.diff(oldDevices).affectedKeys();
+        return newDevices.keys().hasOnly(['mobile', 'tablet', 'desktop'])
+          && newDevices.keys().hasAll(oldDevices.keys())
+          && affected.size() == 1
+          && (!('mobile' in affected)
+              || (newDevices.mobile is int
+                  && newDevices.mobile == oldDevices.get('mobile', 0) + 1))
+          && (!('tablet' in affected)
+              || (newDevices.tablet is int
+                  && newDevices.tablet == oldDevices.get('tablet', 0) + 1))
+          && (!('desktop' in affected)
+              || (newDevices.desktop is int
+                  && newDevices.desktop == oldDevices.get('desktop', 0) + 1));
+      }
+
+      function isValidUpdatedPages(newPages, oldPages) {
+        return newPages.size() <= 25
+          && newPages.keys().hasAll(oldPages.keys())
+          && newPages.diff(oldPages).affectedKeys().size() == 1;
+      }
+
       allow get, list, delete: if isAdmin();
       allow create: if date == istToday()
         && request.resource.data.keys().hasOnly(
              ['date', 'total', 'pages', 'devices', 'updatedAt'])
         && request.resource.data.date == date
+        && request.resource.data.total is int
         && request.resource.data.total == 1
         && request.resource.data.pages is map
-        && request.resource.data.pages.size() <= 25
-        && request.resource.data.devices is map
-        && request.resource.data.devices.size() <= 3
+        && request.resource.data.pages.size() == 1
+        && request.resource.data.pages.values()[0] is int
+        && request.resource.data.pages.values()[0] == 1
+        && isValidNewDeviceCounts(request.resource.data.devices)
         && request.resource.data.updatedAt == request.time;
       allow update: if date == istToday()
         && request.resource.data.keys().hasOnly(
              ['date', 'total', 'pages', 'devices', 'updatedAt'])
-        && request.resource.data.date == date
+        && request.resource.data.date == resource.data.date
+        && request.resource.data.total is int
         && request.resource.data.total == resource.data.total + 1
         && request.resource.data.pages is map
-        && request.resource.data.pages.size() <= 25
+        && isValidUpdatedPages(
+             request.resource.data.pages,
+             resource.data.get('pages', {}))
         && request.resource.data.devices is map
-        && request.resource.data.devices.size() <= 3
+        && isValidUpdatedDeviceCounts(
+             request.resource.data.devices,
+             resource.data.get('devices', {}))
         && request.resource.data.updatedAt == request.time;
     }
 
