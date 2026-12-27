@@ -6879,7 +6879,7 @@
       // the chapter itself (briefing only opens when openable).
       const townBtn = document.getElementById("mathsTownGameBtn");
       if (townBtn) {
-        const isTownChapter = Number(chapter.grade) === 10 && chapter.id >= 1 && chapter.id <= 4;
+        const isTownChapter = Number(chapter.grade) === 10 && chapter.id >= 1 && chapter.id <= 5;
         townBtn.style.display = isTownChapter ? "" : "none";
         window.dpMathsTownPage = chapter.id >= 2 ? "chapter" + chapter.id : "";
         townBtn.textContent = "🏘️ Play Maths Town" + (chapter.id > 1 ? " " + chapter.id : "") + " Game";
@@ -9216,6 +9216,7 @@ if (typeof module !== "undefined" && module.exports) {
       if (dest === "maths-town-2") { window.location.href = "maths-town-chapter-2.html"; return true; }
       if (dest === "maths-town-3") { window.location.href = "maths-town-chapter-3.html"; return true; }
       if (dest === "maths-town-4") { window.location.href = "maths-town-chapter-4.html"; return true; }
+      if (dest === "maths-town-5") { window.location.href = "maths-town-chapter-5.html"; return true; }
       if (dest === "gk") { lpGoGk(); return true; }
       if (LP_VIEWS.indexOf(dest) !== -1) { lpShowView(dest); return true; }
       return false;
