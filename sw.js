@@ -8,7 +8,7 @@
 'use strict';
 
 /* Bump this on each release: 'v2', 'v3', ... */
-const VERSION = '20261227-voice70';
+const VERSION = '20261227-sbgsfx1';
 const STATIC_CACHE = 'dp-math-world-static-' + VERSION;
 const RUNTIME_CACHE = 'dp-math-world-runtime-' + VERSION;
 const CURRENT_CACHES = [STATIC_CACHE, RUNTIME_CACHE];
@@ -78,7 +78,8 @@ const NETWORK_FIRST_PATHS = [
   /\/config\.js$/,
   /\/manifest\.webmanifest$/,
   /\/(?:kerala|sbg|study-guides|portal-notes|lang-banks)[^/]*\.js$/,
-  /\/audio\/voice\//
+  /\/audio\/voice\//,
+  /\/audio\/sfx\//
 ];
 
 /* Cache-first + stale-while-revalidate: style and images. */

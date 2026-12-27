@@ -31,10 +31,30 @@
     return id;
   }
 
-  /* ---- Pro Hybrid Real Audio Layer (46 live Gemini TTS clips — ₹0 studio quality!) ----
+  /* ---- Pro Hybrid Real Audio Layer (70 live Gemini TTS clips — ₹0 studio quality!) ----
    * VOICE_MANIFEST lists exact uploaded WAV clips so missing clips NEVER trigger 404 errors.
-   * Drop SFX .mp3 files into audio/sfx/ and set REAL_SFX_ENABLED = true anytime. */
+   * 7 real CC0 Foley SFX (.ogg) live in audio/sfx/ with automatic Web Audio fallback for iOS/Safari. */
   var REAL_SFX_ENABLED = false;
+  var SFX_VER = '20261227-sbgsfx1';
+  var activeAmbEl = null;
+  var canOgg = false;
+  try { canOgg = !!(document.createElement('audio').canPlayType('audio/ogg; codecs="vorbis"')); } catch (e) {}
+  function playSfxOgg(file, vol, loop, fallbackFn) {
+    if (!soundOn()) return false;
+    if (!canOgg) { if (fallbackFn) fallbackFn(); return false; }
+    try {
+      var path = 'audio/sfx/' + file + '?v=' + SFX_VER;
+      var a = mp3Cache[path];
+      if (!a) { a = new Audio(path); a.preload = 'auto'; mp3Cache[path] = a; }
+      a.loop = !!loop;
+      a.volume = typeof vol === 'number' ? vol : 0.85;
+      a.currentTime = 0;
+      if (loop) activeAmbEl = a;
+      var p = a.play();
+      if (p && p.catch) p.catch(function () { if (fallbackFn) fallbackFn(); });
+      return true;
+    } catch (e) { if (fallbackFn) fallbackFn(); return false; }
+  }
   var ALL_CLIPS = ['countdown-1','countdown-2','countdown-3','countdown-go','new-best','nice-catch','p1-wins','p2-wins','praise-1','praise-2','streak','hero-catcher','hero-buddy','hero-frog'];
   var VOICE_MANIFEST = {
     ml: ALL_CLIPS,
@@ -285,6 +305,8 @@
   /* ---- Looping Ambient Soundscapes ---- */
   function stopAmbient() {
     if (chendaTimer) { clearInterval(chendaTimer); chendaTimer = null; }
+    try { if (activeAmbEl && activeAmbEl.pause) { activeAmbEl.pause(); activeAmbEl.currentTime = 0; } } catch (e) {}
+    activeAmbEl = null;
     try { if (ambNode && ambNode.stop) ambNode.stop(); } catch (e) {}
     try { if (ambLfo && ambLfo.stop) ambLfo.stop(); } catch (e) {}
     try { if (ambGain) ambGain.disconnect(); } catch (e) {}
@@ -304,23 +326,30 @@
       ambGain = g;
 
       if (gameId === 'boat') {
-        // Calm Kerala backwater river trickle (soft gentle flow — NO booming ocean waves!)
-        var src = ctx.createBufferSource();
-        src.buffer = makeNoiseBuffer(ctx, 4.0);
-        src.loop = true;
-        var lp = ctx.createBiquadFilter();
-        lp.type = 'bandpass';
-        lp.frequency.setValueAtTime(960, ctx.currentTime);
-        lp.Q.setValueAtTime(1.4, ctx.currentTime);
-        var lfo = ctx.createOscillator();
-        var lfoGain = ctx.createGain();
-        lfo.frequency.setValueAtTime(0.14, ctx.currentTime);
-        lfoGain.gain.setValueAtTime(85, ctx.currentTime);
-        lfo.connect(lfoGain); lfoGain.connect(lp.frequency);
-        src.connect(lp); lp.connect(g);
-        g.gain.exponentialRampToValueAtTime(0.022, ctx.currentTime + 0.6);
-        src.start(); lfo.start();
-        ambNode = src; ambLfo = lfo;
+        ambGame = 'boat';
+        var boatSynth = function () {
+          if (ambGame !== 'boat' || !soundOn()) return;
+          try {
+            var src = ctx.createBufferSource();
+            src.buffer = makeNoiseBuffer(ctx, 4.0);
+            src.loop = true;
+            var lp = ctx.createBiquadFilter();
+            lp.type = 'bandpass';
+            lp.frequency.setValueAtTime(960, ctx.currentTime);
+            lp.Q.setValueAtTime(1.4, ctx.currentTime);
+            var lfo = ctx.createOscillator();
+            var lfoGain = ctx.createGain();
+            lfo.frequency.setValueAtTime(0.14, ctx.currentTime);
+            lfoGain.gain.setValueAtTime(85, ctx.currentTime);
+            lfo.connect(lfoGain); lfoGain.connect(lp.frequency);
+            src.connect(lp); lp.connect(g);
+            g.gain.exponentialRampToValueAtTime(0.022, ctx.currentTime + 0.6);
+            src.start(); lfo.start();
+            ambNode = src; ambLfo = lfo;
+          } catch (e) {}
+        };
+        if (playSfxOgg('river-loop.ogg', 0.22, true, boatSynth)) return;
+        boatSynth();
       } else if (gameId === 'tug') {
         // Vadamvali: no wind/air loop. Quiet ground; rope strain + cheering happen on each pull.
         ambGame = gameId;
@@ -380,14 +409,14 @@
   /* ---- Game-Specific Action SFX ---- */
   function oarSplash(isTurbo) {
     if (!soundOn()) return;
-    var ctx = ctxGet();
-    if (!ctx) return;
-    var t = ctx.currentTime;
-    // Wooden oar sweep + foamy river splash!
-    noiseSweep(ctx, t, 0.34, 1400, 380, 0.9, isTurbo ? 0.28 : 0.22);
-    noiseSweep(ctx, t + 0.07, 0.22, 850, 1900, 1.2, 0.11);
-    tone(ctx, isTurbo ? 659 : 523, t + 0.03, 0.14, 'triangle', 0.15, isTurbo ? 880 : 659);
     if (isTurbo) startChendaSprint();
+    var synth = function () {
+      var ctx = ctxGet(); if (!ctx) return; var t = ctx.currentTime;
+      noiseSweep(ctx, t, 0.34, 1400, 380, 0.9, isTurbo ? 0.28 : 0.22);
+      noiseSweep(ctx, t + 0.07, 0.22, 850, 1900, 1.2, 0.11);
+      tone(ctx, isTurbo ? 659 : 523, t + 0.03, 0.14, 'triangle', 0.15, isTurbo ? 880 : 659);
+    };
+    playSfxOgg('oar-splash.ogg', isTurbo ? 0.85 : 0.65, false, synth);
   }
 
   function kiteWhoosh() {
@@ -408,52 +437,52 @@
 
   function rocketTurbo() {
     if (!soundOn()) return;
-    var ctx = ctxGet();
-    if (!ctx) return;
-    var t = ctx.currentTime;
-    noiseSweep(ctx, t, 0.56, 260, 920, 0.65, 0.28);
-    tone(ctx, 98, t, 0.42, 'sawtooth', 0.07, 230);
-    [523, 659, 880].forEach(function (f, i) {
-      tone(ctx, f, t + 0.06 + i * 0.06, 0.22, 'triangle', 0.11);
-    });
+    var synth = function () {
+      var ctx = ctxGet(); if (!ctx) return; var t = ctx.currentTime;
+      noiseSweep(ctx, t, 0.56, 260, 920, 0.65, 0.28);
+      tone(ctx, 98, t, 0.42, 'sawtooth', 0.07, 230);
+    };
+    playSfxOgg('rocket-blast.ogg', 0.72, false, synth);
   }
 
   function ropeTug() {
     if (!soundOn()) return;
-    var ctx = ctxGet();
-    if (!ctx) return;
-    var t = ctx.currentTime;
-    // Rope creak/strain as the team heaves
-    noiseSweep(ctx, t, 0.28, 520, 240, 2.2, 0.20);
-    tone(ctx, 140, t, 0.22, 'sawtooth', 0.07, 88);
-    // Kids' effort grunt + short crowd cheer burst
-    tone(ctx, 330, t + 0.04, 0.13, 'triangle', 0.11, 262);
-    noiseSweep(ctx, t + 0.10, 0.30, 1400, 950, 0.85, 0.13);
-    tone(ctx, 659, t + 0.12, 0.16, 'triangle', 0.10, 784);
+    var synth = function () {
+      var ctx = ctxGet(); if (!ctx) return; var t = ctx.currentTime;
+      noiseSweep(ctx, t, 0.28, 520, 240, 2.2, 0.20);
+      tone(ctx, 140, t, 0.22, 'sawtooth', 0.07, 88);
+    };
+    playSfxOgg('rope-creak.ogg', 0.88, false, synth);
   }
 
   function gilliHit() {
     if (!soundOn()) return;
-    var ctx = ctxGet();
-    if (!ctx) return;
-    var t = ctx.currentTime;
-    // Crisp wooden danda-on-gilli crack + flying whistle arc!
-    noiseSweep(ctx, t, 0.06, 2200, 900, 2.4, 0.28);
-    tone(ctx, 360, t, 0.08, 'square', 0.12, 160);
-    noiseSweep(ctx, t + 0.05, 0.30, 520, 1950, 1.1, 0.14);
-    tone(ctx, 587, t + 0.06, 0.20, 'triangle', 0.15, 988);
+    var synth = function () {
+      var ctx = ctxGet(); if (!ctx) return; var t = ctx.currentTime;
+      noiseSweep(ctx, t, 0.06, 2200, 900, 2.4, 0.28);
+      tone(ctx, 360, t, 0.08, 'square', 0.12, 160);
+    };
+    playSfxOgg('gilli-wood.ogg', 0.92, false, synth);
   }
 
   function kanchaClink() {
     if (!soundOn()) return;
-    var ctx = ctxGet();
-    if (!ctx) return;
-    var t = ctx.currentTime;
-    // Bright crystalline glass marble knock + rolling shimmer!
-    tone(ctx, 2150, t, 0.09, 'sine', 0.18, 1780);
-    tone(ctx, 3340, t + 0.008, 0.07, 'sine', 0.10, 2900);
-    tone(ctx, 1890, t + 0.09, 0.11, 'sine', 0.11, 1520);
-    tone(ctx, 784, t + 0.12, 0.18, 'triangle', 0.09, 1046);
+    var synth = function () {
+      var ctx = ctxGet(); if (!ctx) return; var t = ctx.currentTime;
+      tone(ctx, 2150, t, 0.09, 'sine', 0.18, 1780);
+      tone(ctx, 3340, t + 0.008, 0.07, 'sine', 0.10, 2900);
+    };
+    playSfxOgg('kancha-hit.ogg', 0.9, false, synth);
+  }
+
+  function coinClink() {
+    if (!soundOn()) return;
+    var synth = function () {
+      var ctx = ctxGet(); if (!ctx) return; var t = ctx.currentTime;
+      tone(ctx, 1318, t, 0.08, 'sine', 0.14);
+      tone(ctx, 1760, t + 0.05, 0.14, 'sine', 0.12);
+    };
+    playSfxOgg('coin-clink.ogg', 0.8, false, synth);
   }
 
   function victoryCheer(winnerNum) {
@@ -519,6 +548,7 @@
     ropeTug: ropeTug,
     gilliHit: gilliHit,
     kanchaClink: kanchaClink,
+    coinClink: coinClink,
     victoryCheer: victoryCheer,
     frogRibbit: frogRibbit,
     kidChime: kidChime,

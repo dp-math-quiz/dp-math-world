@@ -328,38 +328,50 @@
     }
 
     let soundOn = true, audioCtx = null, waterGain = null, chendaTimer = null;
+    let riverEl = null, splashEl = null;
+    const canOgg = !!document.createElement('audio').canPlayType('audio/ogg; codecs="vorbis"');
 
     function unlockAudio() {
       try {
+        if (canOgg && !riverEl) {
+          riverEl = new Audio('../audio/sfx/river-loop.ogg?v=20261227-sbgsfx1');
+          riverEl.loop = true; riverEl.volume = soundOn ? 0.24 : 0;
+          riverEl.play().catch(() => {});
+          splashEl = new Audio('../audio/sfx/oar-splash.ogg?v=20261227-sbgsfx1');
+          splashEl.preload = 'auto';
+        } else if (canOgg && riverEl) {
+          riverEl.volume = soundOn ? 0.24 : 0;
+          if (soundOn && riverEl.paused) riverEl.play().catch(() => {});
+        }
         const AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return;
         if (!audioCtx) {
           audioCtx = new AC();
-          // Looping realistic river water bed
-          const bufLen = audioCtx.sampleRate * 3;
-          const buf = audioCtx.createBuffer(1, bufLen, audioCtx.sampleRate);
-          const d = buf.getChannelData(0);
-          let last = 0;
-          for (let i = 0; i < bufLen; i++) {
-            last = (last + 0.055 * (Math.random() * 2 - 1)) / 1.055;
-            d[i] = last * 2.8;
+          if (!canOgg) {
+            const bufLen = audioCtx.sampleRate * 3;
+            const buf = audioCtx.createBuffer(1, bufLen, audioCtx.sampleRate);
+            const d = buf.getChannelData(0);
+            let last = 0;
+            for (let i = 0; i < bufLen; i++) { last = (last + 0.055 * (Math.random() * 2 - 1)) / 1.055; d[i] = last * 2.8; }
+            const src = audioCtx.createBufferSource(); src.buffer = buf; src.loop = true;
+            const bp = audioCtx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 980; bp.Q.value = 1.4;
+            const lfo = audioCtx.createOscillator(); lfo.frequency.value = 0.14;
+            const lfoG = audioCtx.createGain(); lfoG.gain.value = 85;
+            lfo.connect(lfoG); lfoG.connect(bp.frequency);
+            waterGain = audioCtx.createGain(); waterGain.gain.value = soundOn ? 0.022 : 0;
+            src.connect(bp); bp.connect(waterGain); waterGain.connect(audioCtx.destination);
+            src.start(); lfo.start();
           }
-          const src = audioCtx.createBufferSource();
-          src.buffer = buf; src.loop = true;
-          // Calm Kerala backwater river ambiance (soft gentle trickle — NO booming ocean surf!)
-          const bp = audioCtx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 980; bp.Q.value = 1.4;
-          const lfo = audioCtx.createOscillator(); lfo.frequency.value = 0.14;
-          const lfoG = audioCtx.createGain(); lfoG.gain.value = 85;
-          lfo.connect(lfoG); lfoG.connect(bp.frequency);
-          waterGain = audioCtx.createGain(); waterGain.gain.value = soundOn ? 0.022 : 0;
-          src.connect(bp); bp.connect(waterGain); waterGain.connect(audioCtx.destination);
-          src.start(); lfo.start();
         }
         if (audioCtx.state === 'suspended') audioCtx.resume();
       } catch {}
     }
     function playSplash(turbo) {
-      if (!soundOn || !audioCtx) return;
+      if (!soundOn) return;
+      if (canOgg && splashEl) {
+        try { splashEl.volume = turbo ? 0.85 : 0.6; splashEl.currentTime = 0; splashEl.play().catch(() => {}); return; } catch {}
+      }
+      if (!audioCtx) return;
       const t = audioCtx.currentTime;
       const bufLen = Math.floor(audioCtx.sampleRate * (turbo ? 0.42 : 0.28));
       const buf = audioCtx.createBuffer(1, bufLen, audioCtx.sampleRate);
@@ -916,6 +928,7 @@
     function stopAllAudio3d() {
       stopChenda();
       if (rivalTimer) { clearInterval(rivalTimer); rivalTimer = null; }
+      if (riverEl) { try { riverEl.pause(); riverEl.currentTime = 0; } catch (e) {} }
       if (waterGain && audioCtx) { try { waterGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.05); } catch (e) {} }
       try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
     }
@@ -966,6 +979,7 @@
 
     function finish(win, winnerBoat) {
       gameActive = false; stopChenda();
+      if (riverEl) { try { riverEl.volume = soundOn ? 0.12 : 0; } catch (e) {} }
       if (rivalTimer) { clearInterval(rivalTimer); rivalTimer = null; }
       const winnerName = winnerBoat ? teamName(winnerBoat) : (win ? teamName(1) : teamName(2));
       $('quizDock').style.display = 'none';
@@ -1076,6 +1090,13 @@
       soundOn = !soundOn;
       $('muteBtn').textContent = soundOn ? '🔊' : '🔇';
       $('muteBtn').setAttribute('aria-pressed', String(soundOn));
+      if (riverEl) {
+        try {
+          riverEl.volume = soundOn ? (gameActive ? 0.24 : 0.12) : 0;
+          if (!soundOn) riverEl.pause();
+          else if (riverEl.paused) riverEl.play().catch(() => {});
+        } catch (e) {}
+      }
       if (waterGain && audioCtx) waterGain.gain.setTargetAtTime(soundOn ? 0.022 : 0, audioCtx.currentTime, 0.15);
     };
     [...$('diffRow').children].forEach(b => {
