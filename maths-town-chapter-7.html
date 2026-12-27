@@ -26,7 +26,7 @@ try{const s=JSON.parse(localStorage.getItem('dpMathsTown7_v1')||localStorage.get
 const hud=()=>$('st').textContent='🪙 '+coins+'  '+'❤️'.repeat(hearts),say=t=>$('msg').innerHTML=t;
 function add(h,tag='div',cls,fn){const e=document.createElement(tag);e.innerHTML=h;if(cls)e.className=cls;if(fn)e.onclick=fn;g.append(e);return e}
 const places=[['🗺️ Treasure Map','Reading coordinates'],['📦 Delivery Run','Distance formula'],['☕ Midway Café','Midpoint formula'],['🚰 Water Pipeline','Section formula']];
-function town(){hearts=3;hud();say('');g.innerHTML='<h2>Maths Town 7</h2>Coordinate Geometry';places.forEach(([a,c],i)=>add(a+'<br><small>'+c+' '+'⭐'.repeat(stars[i])+'</small>','button','wide',()=>{at=i;n=0;hearts=3;next()}));add('⬅️ Chapter 6: Triangles','button','wide',()=>{location.href='maths-town-chapter-6.html'})}
+function town(){hearts=3;hud();say('');g.innerHTML='<h2>Maths Town 7</h2>Coordinate Geometry';places.forEach(([a,c],i)=>add(a+'<br><small>'+c+' '+'⭐'.repeat(stars[i])+'</small>','button','wide',()=>{at=i;n=0;hearts=3;next()}));add('➡️ Chapter 8: Introduction to Trigonometry','button','wide',()=>{location.href='maths-town-chapter-8.html'});add('⬅️ Chapter 6: Triangles','button','wide',()=>{location.href='maths-town-chapter-6.html'})}
 function miss(t){hearts--;hud();say('❌ '+t);if(!hearts){g.innerHTML='💪 So close! You can do it.<br>';add('Try again','button','',()=>{n=0;hearts=3;next()})}}
 function done(t){coins+=20;hud();say('✅ '+t);g.querySelectorAll('button').forEach(b=>b.disabled=true);n++;
 add(n<3?'Next':'Finish','button','wide',()=>{if(n<3)return next();stars[at]=Math.max(stars[at],hearts);try{localStorage.setItem('dpMathsTown7_v1',JSON.stringify({c:coins,s:stars}))}catch(e){}town()})}
