@@ -26,7 +26,7 @@ try{const s=JSON.parse(localStorage.getItem('dpMathsTown11_v1')||localStorage.ge
 const hud=()=>$('st').textContent='🪙 '+coins+'  '+'❤️'.repeat(hearts),say=t=>$('msg').innerHTML=t;
 function add(h,tag='div',cls,fn){const e=document.createElement(tag);e.innerHTML=h;if(cls)e.className=cls;if(fn)e.onclick=fn;g.append(e);return e}
 const places=[['🍕 Pizza Corner','Area of a sector'],['🏃 Running Track','Length of an arc'],['🕰️ Clock Tower','Sweep of the minute hand'],['🪟 Glass Studio','Area of a segment']];
-function town(){hearts=3;hud();say('');g.innerHTML='<h2>Maths Town 11</h2>Areas Related to Circles';places.forEach(([a,c],i)=>add(a+'<br><small>'+c+' '+'⭐'.repeat(stars[i])+'</small>','button','wide',()=>{at=i;n=0;hearts=3;next()}));add('⬅️ Chapter 10: Circles','button','wide',()=>{location.href='maths-town-chapter-10.html'})}
+function town(){hearts=3;hud();say('');g.innerHTML='<h2>Maths Town 11</h2>Areas Related to Circles';places.forEach(([a,c],i)=>add(a+'<br><small>'+c+' '+'⭐'.repeat(stars[i])+'</small>','button','wide',()=>{at=i;n=0;hearts=3;next()}));add('➡️ Chapter 12: Surface Areas and Volumes','button','wide',()=>{location.href='maths-town-chapter-12.html'});add('⬅️ Chapter 10: Circles','button','wide',()=>{location.href='maths-town-chapter-10.html'})}
 function miss(t){hearts--;hud();say('❌ '+t);if(!hearts){g.innerHTML='💪 So close! You can do it.<br>';add('Try again','button','',()=>{n=0;hearts=3;next()})}}
 function done(t){coins+=20;hud();say('✅ '+t);g.querySelectorAll('button').forEach(b=>b.disabled=true);n++;
 add(n<3?'Next':'Finish','button','wide',()=>{if(n<3)return next();stars[at]=Math.max(stars[at],hearts);try{localStorage.setItem('dpMathsTown11_v1',JSON.stringify({c:coins,s:stars}))}catch(e){}town()})}
