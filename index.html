@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://dpmathworld.in/images/dp-logo.svg" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:image" content="https://dpmathworld.in/images/dp-logo.svg" />
-  <link rel="stylesheet" href="style.css?v=20261227-ten10fix1" />
+  <link rel="stylesheet" href="style.css?v=20261227-diffcards1" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@500;700;800&amp;family=Baloo+2:wght@600;800&amp;family=Cinzel:wght@600;700;800&amp;family=Manjari:wght@400;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700;800&amp;family=Noto+Sans+Malayalam:wght@400;600;700;800&amp;family=Noto+Sans+Tamil:wght@400;600;700;800&amp;family=Noto+Sans+Telugu:wght@400;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" />
@@ -1876,6 +1876,93 @@
       background:#0a2450 !important; color:#fff !important; border:none !important; }
     html[data-theme="light"] #chaptersContainer .chapter-card.exam-focus-chapter {
       background:linear-gradient(135deg,#dcfce7,#fef9c3) !important; border:2px solid #16a34a !important; }
+
+    /* Premium difficulty briefing (2026-12-27, Dibin approved):
+       dark navy glass / light clean, matching chapter portal.
+       4 difficulty cards, selected gradient border + glow. */
+    #studentBriefingCard .brief-title{font-size:1.35rem;font-weight:900;margin:0;line-height:1.25}
+    #studentBriefingCard .brief-sub{font-size:.92rem;margin:.35rem 0 0}
+    #studentBriefingCard .brief-panel{border-radius:16px;padding:1rem 1.1rem;margin:1.1rem 0}
+    #studentBriefingCard .brief-panel-title{font-weight:900;font-size:.95rem;margin-bottom:.7rem}
+    #studentBriefingCard .brief-note{font-size:.8rem;margin-top:.6rem;line-height:1.5}
+    #freeTierBriefingNote{border-radius:12px;padding:.7rem 1rem;font-size:.88rem;line-height:1.55;margin:.7rem 0}
+    .diff-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;align-items:stretch}
+    .diff-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      gap:.25rem;text-align:center;padding:1rem .6rem;border-radius:16px;cursor:pointer;height:100%;
+      border:2px solid transparent;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+    .diff-card input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+    .diff-card .diff-icon{font-size:1.55rem;line-height:1}
+    .diff-card .diff-name{font-weight:900;font-size:.98rem}
+    .diff-card .diff-desc{font-size:.76rem;line-height:1.35;opacity:.78}
+    .diff-card::after{content:"✓";position:absolute;top:.45rem;right:.55rem;width:1.25rem;height:1.25rem;
+      border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:900;
+      color:#fff;background:linear-gradient(135deg,#f97316,#ec4899);opacity:0;transform:scale(.5);
+      transition:opacity .15s ease,transform .15s ease}
+    .diff-card:has(input:checked){border-color:#f97316;
+      background:linear-gradient(160deg,rgba(249,115,22,.18),rgba(236,72,153,.14),rgba(59,130,246,.14));
+      box-shadow:0 0 0 1px rgba(249,115,22,.55),0 10px 26px rgba(249,115,22,.28);transform:translateY(-2px)}
+    .diff-card:has(input:checked)::after{opacity:1;transform:scale(1)}
+    .diff-card:has(input:focus-visible){outline:3px solid #38bdf8;outline-offset:2px}
+    .diff-card:hover{transform:translateY(-2px)}
+    .lang-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+    .lang-card{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;
+      padding:.8rem .6rem;border-radius:14px;cursor:pointer;font-weight:800;border:2px solid transparent;
+      transition:box-shadow .15s ease,border-color .15s ease}
+    .lang-card input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+    .lang-card:has(input:checked){border-color:#3b82f6;
+      background:linear-gradient(160deg,rgba(59,130,246,.18),rgba(34,197,94,.12));
+      box-shadow:0 0 0 1px rgba(59,130,246,.5),0 8px 20px rgba(59,130,246,.25)}
+    .lang-card:has(input:focus-visible){outline:3px solid #38bdf8;outline-offset:2px}
+    #studentBriefingCard .trophy-grid{display:grid;grid-template-columns:1fr 1fr;gap:.45rem .9rem;font-size:.87rem}
+    #studentBriefingCard .brief-timer{display:flex;justify-content:space-between;align-items:center;gap:1rem;
+      border-radius:14px;padding:.7rem 1rem;margin-bottom:1.2rem;font-size:.87rem;font-weight:700}
+    #studentBriefingCard .brief-timer input{width:20px;height:20px;cursor:pointer;flex:none}
+    #studentBriefingCard .brief-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+      gap:.75rem;align-items:stretch}
+    #studentBriefingCard .brief-actions button{width:100%;min-height:56px;display:flex;align-items:center;
+      justify-content:center;text-align:center;padding:.85rem 1rem;font-size:.93rem;line-height:1.3;border-radius:14px}
+    #studentBriefingCard .brief-actions .btn-saffron-primary{
+      background:linear-gradient(135deg,#ea580c,#f97316 55%,#f59e0b);color:#fff;font-weight:900;
+      box-shadow:0 12px 28px rgba(234,88,12,.38)}
+    @media (max-width:640px){
+      .diff-grid{grid-template-columns:1fr 1fr}
+      #studentBriefingCard .trophy-grid{grid-template-columns:1fr}
+      #studentBriefingCard .brief-actions{grid-template-columns:1fr}
+    }
+    /* Dark: Midnight Glass (portal style) */
+    html:not([data-theme="light"]) #studentBriefingCard{
+      background:linear-gradient(180deg,#071633,#0a2450 45%,#071633) !important;color:#fff !important;
+      border:1px solid rgba(255,255,255,.16) !important}
+    html:not([data-theme="light"]) #studentBriefingCard .brief-title{color:#fff}
+    html:not([data-theme="light"]) #studentBriefingCard .brief-sub{color:rgba(255,255,255,.8)}
+    html:not([data-theme="light"]) #briefingChapterName{color:#facc15 !important}
+    html:not([data-theme="light"]) #studentBriefingCard .brief-panel{
+      background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:#fff;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+    html:not([data-theme="light"]) #studentBriefingCard .brief-note{color:rgba(255,255,255,.72)}
+    html:not([data-theme="light"]) .diff-card,html:not([data-theme="light"]) .lang-card{
+      background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:#fff}
+    html:not([data-theme="light"]) #freeTierBriefingNote{
+      background:rgba(34,197,94,.16);border:1.5px solid rgba(74,222,128,.55);color:#bbf7d0}
+    html:not([data-theme="light"]) #studentBriefingCard .brief-timer{
+      background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:#fff}
+    html:not([data-theme="light"]) #studentBriefingCard .btn-secondary{
+      background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.3)}
+    /* Light: Clean Premium */
+    html[data-theme="light"] #studentBriefingCard{background:#f4f7fb !important;color:#0a2450 !important}
+    html[data-theme="light"] #studentBriefingCard .brief-title{color:#0a2450}
+    html[data-theme="light"] #studentBriefingCard .brief-sub{color:#64748b}
+    html[data-theme="light"] #briefingChapterName{color:#0a2450 !important}
+    html[data-theme="light"] #studentBriefingCard .brief-panel{
+      background:#fff;border:1px solid #e8eef6;box-shadow:0 8px 24px rgba(10,36,80,.08);color:#0a2450}
+    html[data-theme="light"] #studentBriefingCard .brief-note{color:#9a3412}
+    html[data-theme="light"] .diff-card,html[data-theme="light"] .lang-card{
+      background:#fff7ed;border-color:#fed7aa;color:#9a3412}
+    html[data-theme="light"] .lang-card{background:#eff6ff;border-color:#bfdbfe;color:#1e40af}
+    html[data-theme="light"] #freeTierBriefingNote{
+      background:#dcfce7;border:1.5px solid #86efac;color:#14532d}
+    html[data-theme="light"] #studentBriefingCard .brief-timer{
+      background:#fff;border:1px solid #e8eef6;color:#475569}
     /* Celebration effects (live quiz) */
     .rq-confetti-layer { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:6; }
     .rq-confetti-piece { position:absolute; top:-24px; width:11px; height:16px; opacity:0;
@@ -1920,7 +2007,7 @@
     if(b&&(b.classList.contains('focus-mode')||b.classList.contains('quiz-clean-mode')))return false;
     return true;
   };</script>
-  <link rel="stylesheet" href="polish.css?v=20261227-ten10fix1" />
+  <link rel="stylesheet" href="polish.css?v=20261227-diffcards1" />
 
   <style>
     /* Sanjivani Ramanujan Quiz — premium board stage (Maths Day house competition, temporary) */
@@ -2097,7 +2184,7 @@
   <!-- Navigation Header -->
   <header class="portal-header">
     <div class="brand-wrapper" style="cursor: pointer;" onclick="lpShowView('home')">
-      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261227-ten10fix1" alt="DP MATH WORLD logo" width="46" height="46" /></div>
+      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261227-diffcards1" alt="DP MATH WORLD logo" width="46" height="46" /></div>
       <div class="portal-brand">
         <h1 id="headerPortalName">DP MATH WORLD</h1>
         <p id="headerTagline">Maths Made Easy</p>
@@ -2169,7 +2256,7 @@
 
     <section class="lp-section lp-card sb-card" id="foundationMaths">
       <div class="sb-wrap">
-        <img class="sb-img" src="images/strong-base-maths.svg?v=20261227-ten10fix1" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
+        <img class="sb-img" src="images/strong-base-maths.svg?v=20261227-diffcards1" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
         <div class="sb-copy">
           <span class="sb-badge">LKG – CLASS 8</span>
           <h3 class="sb-title">STRONG BASE <span>MATHS</span></h3>
@@ -2533,7 +2620,7 @@
     <div id="foundationView" style="display:none;">
       <div id="sbgTopBar">
         <button type="button" id="sbgBackBtn" onclick="sbgExitBack()">← Back</button>
-        <img class="sbg-top-logo" src="images/strong-base-maths.svg?v=20261227-ten10fix1" alt="Strong Base Maths — child writing on a slate" width="76" height="76" /><span class="sbg-top-title">Strong Base Maths</span>
+        <img class="sbg-top-logo" src="images/strong-base-maths.svg?v=20261227-diffcards1" alt="Strong Base Maths — child writing on a slate" width="76" height="76" /><span class="sbg-top-title">Strong Base Maths</span>
         <span class="sbg-top-spacer"></span>
         <span class="sbg-top-lang" role="group" aria-label="Character language">
           <button type="button" lang="en" data-sbg-lang="en" onclick="sbgSetLang('en')">English</button>
@@ -2856,40 +2943,40 @@
 
       <!-- STEP 3: Student Briefing Screen -->
       <section id="studentBriefingCard" class="app-card" style="display: none;">
-        <h3 style="color: var(--india-navy); font-size: 1.35rem; font-weight: 800;">
+        <h3 class="brief-title">
           Welcome, <span id="briefingStudentName" style="color: var(--india-saffron-deep);"></span>!
         </h3>
-        <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.2rem;">
-          Assessment: <strong id="briefingChapterName" style="color: var(--india-navy);"></strong>
+        <p class="brief-sub">
+          Assessment: <strong id="briefingChapterName"></strong>
         </p>
 
-        <div id="boardRevisionBox" style="display:none;background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:12px;padding:1rem 1.25rem;margin:1.25rem 0;"></div>
-        <div id="levelSelectorBox" style="background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 1rem 1.25rem; margin: 1.25rem 0;">
-          <div style="font-weight: 800; color: var(--india-navy); font-size: 0.92rem; margin-bottom: 0.6rem;">🎚️ Choose Difficulty Level:</div>
-          <div id="freeTierBriefingNote" style="display:none; background:#dcfce7; border:1.5px solid #86efac; color:#14532d; border-radius:12px; padding:0.7rem 1rem; font-size:0.88rem; line-height:1.55; margin:0.7rem 0;"></div>
-          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-            <label style="flex:1; min-width:70px; text-align:center; padding:0.55rem 0.4rem; border:1.5px solid #fdba74; border-radius:999px; font-size:0.85rem; font-weight:700; color:#9a3412; cursor:pointer;"><input type="radio" name="quizLevel" value="easy" /> Easy</label>
-            <label style="flex:1; min-width:70px; text-align:center; padding:0.55rem 0.4rem; border:1.5px solid #fdba74; border-radius:999px; font-size:0.85rem; font-weight:700; color:#9a3412; cursor:pointer;"><input type="radio" name="quizLevel" value="moderate" /> Moderate</label>
-            <label style="flex:1; min-width:70px; text-align:center; padding:0.55rem 0.4rem; border:1.5px solid #fdba74; border-radius:999px; font-size:0.85rem; font-weight:700; color:#9a3412; cursor:pointer;"><input type="radio" name="quizLevel" value="difficult" /> Difficult</label>
-            <label style="flex:1; min-width:70px; text-align:center; padding:0.55rem 0.4rem; border:1.5px solid #fdba74; border-radius:999px; font-size:0.85rem; font-weight:700; color:#9a3412; cursor:pointer;"><input type="radio" name="quizLevel" value="mixed" checked /> Mixed</label>
+        <div id="boardRevisionBox" class="brief-panel" style="display:none;"></div>
+        <div id="levelSelectorBox" class="brief-panel">
+          <div class="brief-panel-title">🎚️ Choose Difficulty Level:</div>
+          <div id="freeTierBriefingNote" style="display:none;"></div>
+          <div class="diff-grid" role="radiogroup" aria-label="Difficulty level">
+            <label class="diff-card"><input type="radio" name="quizLevel" value="easy" /><span class="diff-icon">🌱</span><span class="diff-name">Easy</span><span class="diff-desc">Warm-up basics</span></label>
+            <label class="diff-card"><input type="radio" name="quizLevel" value="moderate" /><span class="diff-icon">⚖️</span><span class="diff-name">Moderate</span><span class="diff-desc">Balanced practice</span></label>
+            <label class="diff-card"><input type="radio" name="quizLevel" value="difficult" /><span class="diff-icon">🔥</span><span class="diff-name">Difficult</span><span class="diff-desc">Challenge level</span></label>
+            <label class="diff-card"><input type="radio" name="quizLevel" value="mixed" checked /><span class="diff-icon">🎲</span><span class="diff-name">Mixed</span><span class="diff-desc">All levels together</span></label>
           </div>
-          <div style="font-size:0.78rem; color:#9a3412; margin-top:0.5rem;">Mixed draws questions from all levels.</div>
+          <div class="brief-note">Mixed draws questions from all levels.</div>
         </div>
 
-        <div id="languageSelectorBox" style="display:none; background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 12px; padding: 1rem 1.25rem; margin: 1.25rem 0;">
-          <div style="font-weight: 800; color: var(--india-navy); font-size: 0.92rem; margin-bottom: 0.6rem;">🌐 Choose Test Language / भाषा चुनें:</div>
-          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-            <label style="flex:1; min-width:110px; text-align:center; padding:0.55rem 0.4rem; border:1.5px solid #93c5fd; border-radius:999px; font-size:0.85rem; font-weight:700; color:#1e40af; cursor:pointer;"><input type="radio" name="quizLang" value="en" checked /> English</label>
-            <label style="flex:1; min-width:110px; text-align:center; padding:0.55rem 0.4rem; border:1.5px solid #93c5fd; border-radius:999px; font-size:0.85rem; font-weight:700; color:#1e40af; cursor:pointer;"><input type="radio" name="quizLang" value="hi" /> हिन्दी (Hindi)</label>
+        <div id="languageSelectorBox" class="brief-panel" style="display:none;">
+          <div class="brief-panel-title">🌐 Choose Test Language / भाषा चुनें:</div>
+          <div class="lang-grid" role="radiogroup" aria-label="Test language">
+            <label class="lang-card"><input type="radio" name="quizLang" value="en" checked /> English</label>
+            <label class="lang-card"><input type="radio" name="quizLang" value="hi" /> हिन्दी (Hindi)</label>
           </div>
-          <div style="font-size:0.78rem; color:#1e40af; margin-top:0.5rem;">You can switch language during the test too.</div>
+          <div class="brief-note">You can switch language during the test too.</div>
         </div>
 
-        <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 1.25rem; margin: 1.25rem 0;">
-          <div style="font-weight: 800; color: var(--india-navy); font-size: 0.92rem; margin-bottom: 0.5rem;">
+        <div class="brief-panel">
+          <div class="brief-panel-title">
             🏆 Speed &amp; Accuracy Trophies:
           </div>
-          <div style="display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.86rem; color: #334155;">
+          <div class="trophy-grid">
             <div>⚡ <strong>Lightning Badge:</strong> Solve correctly under 10 seconds!</div>
             <div>🎯 <strong>Bullseye Badge:</strong> Solve correctly under 20 seconds!</div>
             <div>🧠 <strong>Scholar Brain:</strong> Solve correctly under 30 seconds!</div>
@@ -2897,23 +2984,23 @@
           </div>
         </div>
 
-        <div style="background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 10px; padding: 0.9rem 1.1rem; margin-bottom: 1.25rem; font-size: 0.84rem; color: #9a3412; line-height: 1.5;">
+        <div class="brief-panel" style="font-size: 0.86rem; line-height: 1.55;">
           🔒 <strong>Official Test Policy:</strong> Once the official test starts, <strong>you cannot pause, exit, or go back</strong>. Any page refresh or exit will automatically submit your test.
         </div>
 
-        <div style="display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 0.65rem 1rem; border-radius: 10px; border: 1px solid #e2e8f0; margin-bottom: 1.4rem;">
-          <span style="font-size: 0.85rem; font-weight: 600; color: #475569;">Timer sound (last 5 seconds)</span>
-          <input type="checkbox" id="studentAudioToggle" checked style="width: 18px; height: 18px; cursor: pointer;" />
+        <div class="brief-timer">
+          <span>Timer sound (last 5 seconds)</span>
+          <input type="checkbox" id="studentAudioToggle" checked />
         </div>
 
-        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-          <button class="btn-secondary" style="flex: 1; padding: 0.85rem; font-size: 0.92rem;" onclick="startDemoQuiz()">
+        <div class="brief-actions">
+          <button class="btn-secondary" onclick="startDemoQuiz()">
             🧪 Try Practice Demo (3 Questions)
           </button>
-          <button class="btn-saffron-primary" style="flex: 1.2; width: auto;" onclick="startOfficialQuiz()">
+          <button class="btn-saffron-primary" onclick="startOfficialQuiz()">
             🚀 Start Official Quiz (20 Questions)
           </button>
-          <button class="btn-secondary" id="mathsTownGameBtn" style="flex: 1; padding: 0.85rem; font-size: 0.92rem; display: none;" onclick="return dpOpenMathsTown(event, window.dpMathsTownPage || '')">
+          <button class="btn-secondary" id="mathsTownGameBtn" style="display: none;" onclick="return dpOpenMathsTown(event, window.dpMathsTownPage || '')">
             🏘️ Play Maths Town Game
           </button>
         </div>
@@ -3302,7 +3389,7 @@
     <div class="footer-layout">
       
       <div class="teacher-profile-dock">
-        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261227-ten10fix1" alt="DP MATH WORLD logo" width="64" height="46" /></div>
+        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261227-diffcards1" alt="DP MATH WORLD logo" width="64" height="46" /></div>
         <div class="dock-info">
           <div class="dock-name" id="dockTeacherName"></div>
           <div class="dock-subline">
@@ -3345,11 +3432,11 @@
   </footer>
 
   <!-- Existing Configuration & Question Banks -->
-  <script src="config.js?v=20261227-ten10fix1"></script>
+  <script src="config.js?v=20261227-diffcards1"></script>
   <!-- On-Demand Question Bank Lazy Loader (~7.1 MB saved on initial homepage load) -->
   <script>
     (function () {
-      var DP_BANK_VER = "20261227-ten10fix1";
+      var DP_BANK_VER = "20261227-diffcards1";
       var dpBankCache = {};
       function loadOne(file) {
         if (dpBankCache[file]) return dpBankCache[file];
@@ -10959,7 +11046,7 @@ if (typeof module !== "undefined" && module.exports) {
     }
     function sbgSpeechHtml(line, charIdx) {
       return '<div class="sbg-speech-row"><div class="sbg-mascot-3d" aria-hidden="true">' +
-        '<img src="images/sbg-buddy-3d.png?v=20261227-ten10fix1" alt="" width="340" height="340" decoding="async" />' +
+        '<img src="images/sbg-buddy-3d.png?v=20261227-diffcards1" alt="" width="340" height="340" decoding="async" />' +
         '</div><div class="sbg-speech" lang="' + sbgLang() + '" aria-live="polite">' +
         line + "</div></div>";
     }
@@ -11047,9 +11134,9 @@ if (typeof module !== "undefined" && module.exports) {
       }
     }
     function sbgGameIconHtml(g) {
-      if (g.id === "frog") return '<img class="sbg-gthumb" loading="lazy" src="images/sbg-frog-3d.png?v=20261227-ten10fix1" alt="" width="40" height="40" decoding="async"/>';
-      if (g.id === "catch") return '<img class="sbg-gthumb" loading="lazy" src="images/sbg-mango-3d.svg?v=20261227-ten10fix1" alt="" width="40" height="40" decoding="async"/>';
-      if (g.id === "shop") return '<img class="sbg-gthumb" loading="lazy" src="images/sbg-buddy-3d.png?v=20261227-ten10fix1" alt="" width="40" height="40" decoding="async"/>';
+      if (g.id === "frog") return '<img class="sbg-gthumb" loading="lazy" src="images/sbg-frog-3d.png?v=20261227-diffcards1" alt="" width="40" height="40" decoding="async"/>';
+      if (g.id === "catch") return '<img class="sbg-gthumb" loading="lazy" src="images/sbg-mango-3d.svg?v=20261227-diffcards1" alt="" width="40" height="40" decoding="async"/>';
+      if (g.id === "shop") return '<img class="sbg-gthumb" loading="lazy" src="images/sbg-buddy-3d.png?v=20261227-diffcards1" alt="" width="40" height="40" decoding="async"/>';
       return '<span class="sbg-gico" aria-hidden="true">' + g.icon + '</span>';
     }
     function sbgRender() {
@@ -11085,9 +11172,9 @@ if (typeof module !== "undefined" && module.exports) {
         '<div class="sbg-lobby-stage" lang="' + sbgLang() + '" data-sbg-lang="' + sbgLang() + '">' +
         '<div class="sbg-studio-hero">' +
         '<div class="sbg-cast-row">' +
-        '<img class="sbg-cast-img is-side is-l" loading="lazy" role="button" tabindex="0" title="Tap me!" onclick="sbgHeroTalk(\'catcher\')" src="images/sbg-catcher-3d.png?v=20261227-ten10fix1" alt="Catcher Boy" width="285" height="380" decoding="async" />' +
-        '<img class="sbg-cast-img is-main" loading="lazy" role="button" tabindex="0" title="Tap me!" onclick="sbgHeroTalk(\'buddy\')" src="images/sbg-buddy-3d.png?v=20261227-ten10fix1" alt="Maths Buddy" width="340" height="340" decoding="async" />' +
-        '<img class="sbg-cast-img is-side is-r" loading="lazy" role="button" tabindex="0" title="Tap me!" onclick="sbgHeroTalk(\'frog\')" src="images/sbg-frog-3d.png?v=20261227-ten10fix1" alt="Frog" width="300" height="300" decoding="async" />' +
+        '<img class="sbg-cast-img is-side is-l" loading="lazy" role="button" tabindex="0" title="Tap me!" onclick="sbgHeroTalk(\'catcher\')" src="images/sbg-catcher-3d.png?v=20261227-diffcards1" alt="Catcher Boy" width="285" height="380" decoding="async" />' +
+        '<img class="sbg-cast-img is-main" loading="lazy" role="button" tabindex="0" title="Tap me!" onclick="sbgHeroTalk(\'buddy\')" src="images/sbg-buddy-3d.png?v=20261227-diffcards1" alt="Maths Buddy" width="340" height="340" decoding="async" />' +
+        '<img class="sbg-cast-img is-side is-r" loading="lazy" role="button" tabindex="0" title="Tap me!" onclick="sbgHeroTalk(\'frog\')" src="images/sbg-frog-3d.png?v=20261227-diffcards1" alt="Frog" width="300" height="300" decoding="async" />' +
         '</div>' +
         '<div class="sbg-hero-copy">' +
         '<div class="sbg-speech-glass" lang="' + sbgLang() + '" aria-live="polite">' + sbgWelcomeLine + '</div>' +
@@ -11457,12 +11544,12 @@ if (typeof module !== "undefined" && module.exports) {
     }
     // Glossy 3D Alphonso Mango asset with number overlay (replaces classic apple!).
     function sbgAppleSvg() {
-      return '<img class="sbg-apple-img" src="images/sbg-mango-3d.svg?v=20261227-ten10fix1" alt="" width="160" height="160" draggable="false" decoding="async" />';
+      return '<img class="sbg-apple-img" src="images/sbg-mango-3d.svg?v=20261227-diffcards1" alt="" width="160" height="160" draggable="false" decoding="async" />';
     }
     // Realistic Pixar/Disney 3D child holding open woven basket looking up.
     function sbgCatcherHtml(x) {
       return '<div class="sbg-catcher sbg-catcher-3d" id="sbgBasket" style="left:' + x + '%" aria-hidden="true">' +
-        '<img src="images/sbg-catcher-3d.png?v=20261227-ten10fix1" alt="" width="285" height="380" draggable="false" decoding="async" />' +
+        '<img src="images/sbg-catcher-3d.png?v=20261227-diffcards1" alt="" width="285" height="380" draggable="false" decoding="async" />' +
         '</div>';
     }
     function sbgRenderCatch(feedback, celebrate) {
@@ -11740,7 +11827,7 @@ if (typeof module !== "undefined" && module.exports) {
         '<div class="sbg-pond-water">' + jumpArc +
         '<div class="sbg-frog-shadow" id="sbgFrogShadow" style="left:' + frogX + '%" aria-hidden="true"></div>' +
         '<div class="' + frogCls + '" id="sbgFrogSprite" style="left:' + frogX + '%" aria-hidden="true">' +
-        '<img src="images/sbg-frog-3d.png?v=20261227-ten10fix1" alt="" width="300" height="300" draggable="false" decoding="async" />' +
+        '<img src="images/sbg-frog-3d.png?v=20261227-diffcards1" alt="" width="300" height="300" draggable="false" decoding="async" />' +
         '</div>' +
         '<div class="sbg-lily-row">' + padsHtml + '</div>' +
         '</div></div></div></div></div>';
@@ -11910,7 +11997,7 @@ if (typeof module !== "undefined" && module.exports) {
         '<div class="sbg-shop-stage">' +
         '<div class="sbg-shop-counter">' +
         '<div class="sbg-shop-awning" aria-hidden="true">DP MINI MART • ₹</div>' +
-        '<img class="sbg-shop-buddy" src="images/sbg-buddy-3d.png?v=20261227-ten10fix1" alt="" width="340" height="340" decoding="async" />' +
+        '<img class="sbg-shop-buddy" src="images/sbg-buddy-3d.png?v=20261227-diffcards1" alt="" width="340" height="340" decoding="async" />' +
         '</div>' + actionBody +
         '</div></div></div></div></div>';
       var shopArena = document.getElementById("sbgShopArena");
@@ -12446,11 +12533,11 @@ if (typeof module !== "undefined" && module.exports) {
     }
     rqRenderStart();
   </script>
-  <script src="polish.js?v=20261227-ten10fix1" defer></script>
-  <script src="i18n.js?v=20261227-ten10fix1" defer></script>
+  <script src="polish.js?v=20261227-diffcards1" defer></script>
+  <script src="i18n.js?v=20261227-diffcards1" defer></script>
   <!-- Section scripts (Kerala PSC/SCERT, Strong Base games, study guides,
        quiz language banks) are NOT loaded here: dpLoadSection() loads each
        bundle on first entry to that section only (PR 2 lazy loading). -->
-  <script src="pwa-register.js?v=20261227-ten10fix1" defer></script>
+  <script src="pwa-register.js?v=20261227-diffcards1" defer></script>
 </body>
 </html>
