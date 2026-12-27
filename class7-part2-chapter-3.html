@@ -1,11 +1,7 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Class 7 Part 2 Chapter 3: Finding Common Ground Game | DP MATH WORLD</title>
-<meta name="description" content="A two-level town game for CBSE Class 7 Finding Common Ground.">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Class 7 Part 2 Chapter 3: Finding Common Ground — Bell Tower Game | DP MATH WORLD</title>
 <meta name="robots" content="noindex">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#9333ea;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#d97706;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}}
 :root[data-theme=dark]{color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}
 *{box-sizing:border-box}
@@ -36,48 +32,46 @@ button:disabled{opacity:.45;box-shadow:none}
 #msg{font-weight:700;min-height:2.6em;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:10px 14px;backdrop-filter:blur(10px)}
 @media(max-width:560px){#hud{padding:7px 7px}#home{padding:9px 10px}#st{padding:6px 8px;font-size:.92rem}main{padding:10px 10px 14px}.card{padding:18px 12px}button{padding:11px 14px}.back{font-size:.8rem;padding:9px 8px}}
 @media(prefers-reduced-motion:reduce){.emo{animation:none}button{transition:none}}
-</style><script>try{var t=localStorage.getItem('dp-theme')||localStorage.getItem('theme')||localStorage.getItem('dpTheme');if(t)document.documentElement.dataset.theme=t}catch(e){}/*dpTownTheme*/</script></head><body><main>
-<div id="hud"><span><a class="back" href="./#portal">← Class 7 Chapters</a><button id="home">🏠 Town</button></span><span id="st"></span></div>
-<div class="card" id="g"></div><div id="msg" role="status"></div>
-</main><script>
-const $=i=>document.getElementById(i),g=$('g');
-let coins=0,hearts=3,at=0,n=0,stars=[0,0];
-try{const s=JSON.parse(localStorage.getItem('dpClass7Part2Town3_v1')||localStorage.getItem('c7p2ch3'));if(s){coins=s.c;stars=s.s}}catch(e){}
-const hud=()=>$('st').textContent='🪙 '+coins+'  '+'❤️'.repeat(hearts),say=t=>$('msg').innerHTML=t;
-function add(h,tag='div',cls,fn){const e=document.createElement(tag);e.innerHTML=h;if(cls)e.className=cls;if(fn)e.onclick=fn;g.append(e);return e}
-const C=[['🔔 Level 1', 'Warm up', [['HCF of 12 and 18?', '6', '36', '3'], ['LCM of 4 and 6?', '12', '24', '2'], ['HCF of two different prime numbers?', '1', '0', 'Their product'], ['LCM of 5 and 7?', '35', '12', '1']]], ['🔥 Level 2', 'Challenge', [['Largest square tile for an 8 m × 12 m floor?', '4 m', '2 m', '24 m'], ['Bells ring every 10 and 15 minutes. Together again after…', '30 min', '25 min', '150 min'], ['Prime factorisation of 60?', '2² × 3 × 5', '2 × 30', '4 × 15'], ['HCF of 24 and 36?', '12', '6', '72']]]];
-const places=C.map(c=>[c[0],c[1]]);
-function town(){hearts=3;hud();say('');g.innerHTML='<h2>🔔 Bell Tower</h2>Chapter 3: Finding Common Ground';C.forEach(([p,c],i)=>add(p+'<br><small>'+c+' '+'⭐'.repeat(stars[i]||0)+'</small>','button','wide',()=>{at=i;n=0;hearts=3;next()}));add('⬅️ Part 2 Chapter 2: Operations with Integers','button','wide',()=>{location.href='class7-part2-chapter-2.html'});add('➡️ Part 2 Chapter 4: Another Peek Beyond the Point','button','wide',()=>{location.href='class7-part2-chapter-4.html'})}
-function miss(t){hearts--;hud();say('❌ '+t);if(!hearts){g.innerHTML='💪 So close! You can do it.<br>';add('Try again','button','',()=>{n=0;hearts=3;next()})}}
-function done(t){coins+=20;hud();say('✅ '+t);g.querySelectorAll('button').forEach(b=>b.disabled=true);n++;
-add(n<C[at][2].length?'Next':'Finish','button','wide',()=>{if(n<C[at][2].length)return next();stars[at]=Math.max(stars[at]||0,hearts);try{localStorage.setItem('dpClass7Part2Town3_v1',JSON.stringify({c:coins,s:stars}))}catch(e){}town()})}
-function next(){g.innerHTML='';say('');hud();const [q,...o]=C[at][2][n],ans=o[0];add('<h3>'+C[at][0]+'</h3><p>'+q+'</p>');[...o].sort(()=>Math.random()-.5).slice().forEach(v=>add(v,'button','wide',()=>v===ans?done('Answer: '+ans):miss('Think again.')))}
 
-// --- No guest mode, Premium chapter (Dibin, 2026-12-27) ---
-// Class 7 Part 2 Chapter 3 (site id 203) is beyond the free
-// first-2 chapters: Premium-locked like the chapter quiz.
+.c{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:10px;margin:8px 0}
+#ctl button{width:auto;display:inline-block}#view button{width:auto;display:inline-block}
+#gate{display:none}.navlinks{margin-top:10px}#ask{font-weight:800;font-size:1.1rem}
+button.on{background:#e8590c}
+</style><script>try{var t=localStorage.getItem('dp-theme')||localStorage.getItem('theme')||localStorage.getItem('dpTheme');if(t)document.documentElement.dataset.theme=t}catch(e){}/*dpTownTheme*/</script></head><body><main>
+<div id="hud"><span><a class="back" href="./#portal">← Class 7 Chapters</a></span><span id="st">🔔 Bell Tower</span></div>
+<div class="card" id="gameCard"><b id="hud2"></b><div class="c" id="ask"></div><div class="c" id="view"></div><div id="ctl"></div><div id="msg" role="status"></div>
+<div class="navlinks"><button class="wide" onclick="location.href='class7-part2-chapter-2.html'">⬅️ Part 2 Chapter 2: Operations with Integers</button>
+<button class="wide" onclick="location.href='class7-part2-chapter-4.html'">➡️ Part 2 Chapter 4: Another Peek Beyond the Point</button>
+</div>
+</div>
+<div class="card" id="gate"></div>
+</main><script>
+const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+let score=0,life=3,round=0,lv=0,time=0;
+const say=t=>$('msg').textContent=t,hud=()=>$('hud2').textContent='🪙 '+score+' · Level '+(lv+1)+' · '+'❤️'.repeat(life)+' · ⏱️ '+time;
+function btn(t,f){const b=document.createElement('button');b.textContent=t;b.onclick=f;$('ctl').append(b);return b}
+function next(){lv=Math.min(2,Math.floor(round/3));time=60-lv*10;$('ctl').innerHTML='';hud();setup()}
+function win(){score+=10+Math.ceil(time/5);round++;say('🎉 Well done!'+(round%3===0&&round<9?' Level up!':''));next()}
+function lose(t){life--;say('😮 '+t);if(life>0)return next();time=0;hud();$('ctl').innerHTML='';$('ask').textContent='Game over. Coins: '+score;btn('Play again',()=>{score=round=0;life=3;say('');next()})}
+setInterval(()=>{if(life>0&&time>0&&!document.hidden){time--;hud();if(!time)lose('Time up!')}},1000);
+let a,b,pick;
+function setup(){[a,b]=[[[2,3],[3,4],[2,5]],[[4,6],[6,8],[5,6]],[[6,9],[8,12],[10,15]]][lv][R(0,2)];pick=new Set;
+$('ask').textContent='🔔 Bell A rings every '+a+' minutes. 🛎️ Bell B rings every '+b+' minutes. Tap EVERY minute up to 60 when they ring together.';$('view').innerHTML='';
+for(let i=1;i<=60;i++){const t=document.createElement('button');t.textContent=i;t.style.cssText='width:13%;padding:6px 0;margin:1px';t.onclick=()=>{pick.has(i)?pick.delete(i):pick.add(i);t.className=pick.has(i)?'on':''};$('view').append(t)}
+btn('Ring the bells',()=>{let l=a;while(l%b)l+=a;const ok=pick.size===Math.floor(60/l)&&[...pick].every(i=>i%l===0);ok?win():lose('They meet every '+l+' minutes (the LCM).')})}
+// --- No guest mode (Dibin, 2026-12-27) ---
+// Class 7 Part 2 Chapter 3 Bell Tower (updated game): Premium, Class 7 Pack/PIN/Admin/Free Mode after login.
 function readGateAccess(){try{var school=JSON.parse(localStorage.getItem('dpMathSchoolSession_v1')||'null');if(school&&school.expiresAt&&Date.now()<Number(school.expiresAt))return 'full'}catch(e){}
-try{var rec=JSON.parse(localStorage.getItem('dp3dAccess_v1')||'null');if(rec&&rec.expiresAt&&Date.now()<Number(rec.expiresAt)){if(rec.class7===true)return 'full';if(rec.level==='full'||rec.level==='teaser')return 'premium'}}catch(e){}return 'login'}
-function loginGate(){hud();g.innerHTML='';say('');
-add('🔐','div','num');add('<h2>Login required</h2>🏘️ This game is for registered members. Login/register free.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.');
-add('🔐 Login / Register Free','button','wide',()=>{try{sessionStorage.setItem('dpPendingView_v1','class7-part2-town-3')}catch(e){}location.href='./#member-login'});
-add('← Back to DP MATH WORLD','button','wide',()=>{location.href='./'})}
-function premiumGate(){hud();g.innerHTML='';say('');
-add('🔒','div','num');add('<h2>Premium chapter</h2>🏘️ Class 7 Part 2 Chapter 3 game is a Premium chapter, like the chapter quiz. Part 1 Chapters 1–2 are free to play.');
-add('⭐ Go Premium — Class 7 Pack ₹99/month','button','wide',()=>{window.open('https://wa.me/919747955576?text='+encodeURIComponent('Namaste, I want the DP MATH WORLD Class 7 Premium Pack (₹99/month).'),'_blank')});
-add('🆓 Play Part 1 Chapter 2: Arithmetic Expressions (Free)','button','wide',()=>{location.href='class7-chapter-2.html'});
-add('← Class 7 Chapters','button','wide',()=>{location.href='./#portal'})}
-function gateScreen(){const a=readGateAccess();if(a==='full')town();else if(a==='premium')premiumGate();else loginGate()}
-$('home').onclick=gateScreen;
+try{var rec=JSON.parse(localStorage.getItem('dp3dAccess_v1')||'null');if(rec&&rec.expiresAt&&Date.now()<Number(rec.expiresAt)){if(rec.class7===true)return 'full';return 'premium'}}catch(e){}return 'login'}
+function gateShow(html){$('gameCard').style.display='none';var g=$('gate');g.style.display='block';g.innerHTML=html}
+function loginGate(){gateShow('<div class="num">🔐</div><h2>Login required</h2>🔔 Bell Tower is for registered members. Class 7 Part 2 Chapter 3 is Premium after login/register.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.'+
+'<button class="wide" id="gateLogin">🔐 Login / Register Free</button><button class="wide" onclick="location.href=\'./\'">← Back to DP MATH WORLD</button>');
+$('gateLogin').onclick=function(){try{sessionStorage.setItem('dpPendingView_v1','class7-part2-town-3')}catch(e){}location.href='./#member-login'}}
+function premiumGate(){gateShow('<div class="num">🔒</div><h2>Premium chapter</h2>🔔 Class 7 Part 2 Chapter 3 Bell Tower is a Premium chapter, like the chapter quiz. Chapters 1–2 are free to play.'+
+'<button class="wide" id="gatePremium">⭐ Go Premium — Class 7 Pack ₹99/month</button>'+
+'<button class="wide" onclick="location.href=\'class7-chapter-2.html\'">🆓 Play Chapter 2 (Free)</button>'+
+'<button class="wide" onclick="location.href=\'./#portal\'">← Class 7 Chapters</button>');
+$('gatePremium').onclick=function(){window.open('https://wa.me/919747955576?text='+encodeURIComponent('Namaste, I want the DP MATH WORLD Class 7 Premium Pack (₹99/month).'),'_blank')}}
+function gateScreen(){const a=readGateAccess();if(a==='full')next();else if(a==='premium')premiumGate();else loginGate()}
 gateScreen();
-</script><style>.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none}@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}@media(prefers-reduced-motion:reduce){.pop{display:none}}</style>
-<script>
-const done0=done;done=t=>{done0(t);
-const cheer=['Brilliant!','You’re on a roll!','Super solving!','Your town is proud of you!'][Math.floor(Math.random()*4)];
-$('msg').insertAdjacentHTML('afterbegin','🌟 '+cheer+'<br>');
-for(let i=0;i<14;i++){const e=document.createElement('span');e.className='pop';e.textContent=['🎉','⭐','🪙'][i%3];e.style.left=Math.random()*90+'vw';e.style.animationDelay=Math.random()/2+'s';document.body.append(e);setTimeout(()=>e.remove(),2500)}
-const b=g.lastElementChild,f=b.onclick;
-if(/Finish|Close/.test(b.textContent))b.onclick=()=>{const j=(at+1)%places.length;f();const total=stars.reduce((x,y)=>x+y,0);
-const nb=add('🚀 Well done! You have '+total+' of 6 stars.<br>Play next: '+places[j][0],'button','wide',()=>{at=j;n=0;hearts=3;next()});g.prepend(nb)}};
-</script>
-</body></html>
+</script></body></html>
