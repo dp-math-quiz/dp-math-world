@@ -438,6 +438,39 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // ---------- visitor_stats (anonymous analytics, 2026-12-27) ----------
+    // One doc per IST date: { date, total, pages:{view:n},
+    // devices:{mobile|tablet|desktop:n}, updatedAt }.
+    // Aggregate counters ONLY: no IP, location, name, phone,
+    // cookie or user id. Anyone may add exactly +1 to today's
+    // counter (create with total 1, or update total by +1);
+    // reading the statistics is admin-only. Residual risk:
+    // a determined script could inflate counts; no personal
+    // data can be stored or read through this rule.
+    match /visitor_stats/{date} {
+      allow get, list, delete: if isAdmin();
+      allow create: if date == istToday()
+        && request.resource.data.keys().hasOnly(
+             ['date', 'total', 'pages', 'devices', 'updatedAt'])
+        && request.resource.data.date == date
+        && request.resource.data.total == 1
+        && request.resource.data.pages is map
+        && request.resource.data.pages.size() <= 25
+        && request.resource.data.devices is map
+        && request.resource.data.devices.size() <= 3
+        && request.resource.data.updatedAt == request.time;
+      allow update: if date == istToday()
+        && request.resource.data.keys().hasOnly(
+             ['date', 'total', 'pages', 'devices', 'updatedAt'])
+        && request.resource.data.date == date
+        && request.resource.data.total == resource.data.total + 1
+        && request.resource.data.pages is map
+        && request.resource.data.pages.size() <= 25
+        && request.resource.data.devices is map
+        && request.resource.data.devices.size() <= 3
+        && request.resource.data.updatedAt == request.time;
+    }
+
     // ---------- everything else ----------
     match /{document=**} {
       allow read, write: if false;
