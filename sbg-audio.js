@@ -19,17 +19,6 @@
   var ambLfo = null;
   var ambGame = null;
   var chendaTimer = null;
-  var pendingTimers = [];
-  var audioGen = 0;
-  function later(fn, ms) {
-    var gen = audioGen;
-    var id = setTimeout(function () {
-      pendingTimers = pendingTimers.filter(function (x) { return x !== id; });
-      if (gen === audioGen) fn();
-    }, ms);
-    pendingTimers.push(id);
-    return id;
-  }
 
   /* ---- Pro Hybrid Real Audio Layer (46 live Gemini TTS clips — ₹0 studio quality!) ----
    * VOICE_MANIFEST lists exact uploaded WAV clips so missing clips NEVER trigger 404 errors.
@@ -37,14 +26,41 @@
   var REAL_SFX_ENABLED = false;
   var VOICE_MANIFEST = {
     ml: ['countdown-1','countdown-2','countdown-3','countdown-go','new-best','nice-catch','p1-wins','p2-wins','praise-1','praise-2','streak'],
-    en: ['countdown-1','countdown-2','countdown-3','countdown-go','new-best','nice-catch','p1-wins','p2-wins','praise-1','praise-2','streak'],
+    en: ['countdown-1','countdown-2','countdown-3','new-best','nice-catch','p1-wins','p2-wins','streak'],
     hi: ['countdown-1','countdown-2','countdown-3','countdown-go','new-best','nice-catch','p1-wins','p2-wins','praise-1','praise-2','streak'],
     ta: ['countdown-1','countdown-2','countdown-3','countdown-go','new-best','nice-catch','p1-wins','praise-1','praise-2','streak'],
     te: ['countdown-2','countdown-3','streak']
   };
-  var AUDIO_VER = '20261226-sbgvoice1';
+  var AUDIO_VER = '20261227-sbgafix1';
   var mp3Cache = {};
   var activeVoiceEl = null;
+  var unlocked = false;
+
+  // One-time silent gesture unlock so mobile/Chrome never block audio inside setTimeout!
+  function unlock() {
+    if (unlocked) return;
+    unlocked = true;
+    try { ctxGet(); } catch (e) {}
+    try {
+      var probe = new Audio('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA');
+      probe.volume = 0.01;
+      var pp = probe.play();
+      if (pp && pp.catch) pp.catch(function () {});
+    } catch (e) {}
+    // Pre-warm current language countdown-3 & praise-1 softly in cache
+    try {
+      var lang = typeof global.sbgLang === 'function' ? global.sbgLang() : 'en';
+      var list = VOICE_MANIFEST[lang] || [];
+      ['countdown-3', 'praise-1', 'new-best'].forEach(function (nm) {
+        if (list.indexOf(nm) === -1) return;
+        var path = 'audio/voice/' + lang + '/' + nm + '.wav?v=' + AUDIO_VER;
+        if (!mp3Cache[path]) { var el = new Audio(path); el.preload = 'auto'; mp3Cache[path] = el; }
+      });
+    } catch (e) {}
+  }
+  ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(function (ev) {
+    try { global.addEventListener(ev, unlock, { once: true, passive: true }); } catch (e) {}
+  });
   function playMp3(path, vol, loop) {
     if (!REAL_SFX_ENABLED || !soundOn()) return false;
     try {
@@ -58,7 +74,7 @@
       return true;
     } catch (e) { return false; }
   }
-  function playVoiceClip(name) {
+  function playVoiceClip(name, fallbackText) {
     if (!soundOn()) return false;
     var lang = typeof global.sbgLang === 'function' ? global.sbgLang() : 'en';
     var list = VOICE_MANIFEST[lang] || [];
@@ -68,22 +84,31 @@
       var path = 'audio/voice/' + lang + '/' + name + '.wav?v=' + AUDIO_VER;
       var a = mp3Cache[path];
       if (!a) { a = new Audio(path); a.preload = 'auto'; mp3Cache[path] = a; }
-      a.volume = 0.98;
+      a.volume = 1.0;
       a.currentTime = 0;
       activeVoiceEl = a;
       var p = a.play();
-      if (p && p.catch) p.catch(function () {});
+      if (p && p.catch) {
+        p.catch(function (err) {
+          if (err && err.name === 'AbortError') return;
+          try { console.warn('[DP Audio] WAV play failed:', path, err); } catch (e) {}
+          if (fallbackText) speak(fallbackText);
+        });
+      }
       return true;
-    } catch (e) { return false; }
+    } catch (e) {
+      if (fallbackText) speak(fallbackText);
+      return false;
+    }
   }
-  function playCheer(kind, streak) {
+  function playCheer(kind, streak, fallbackText) {
     if (!soundOn()) return false;
     var clip = 'praise-1';
     if (kind === 'newbest') clip = 'new-best';
     else if (kind === 'catch') clip = 'nice-catch';
     else if (streak >= 3) clip = 'streak';
     else clip = Math.random() < 0.5 ? 'praise-1' : 'praise-2';
-    return playVoiceClip(clip);
+    return playVoiceClip(clip, fallbackText);
   }
 
   function soundOn() {
@@ -225,7 +250,7 @@
         global.speechSynthesis.speak(u);
       } catch (e) {}
     };
-    if (delay > 0) later(run, delay);
+    if (delay > 0) setTimeout(run, delay);
     else run();
   }
 
@@ -233,19 +258,6 @@
     try { if (activeVoiceEl && activeVoiceEl.pause) { activeVoiceEl.pause(); activeVoiceEl.currentTime = 0; } } catch (e) {}
     activeVoiceEl = null;
     try { if ('speechSynthesis' in global) global.speechSynthesis.cancel(); } catch (e) {}
-  }
-
-  /* Central audio stop (Dibin 2026-12-26): voice/TTS, clips, ambient
-   * loops and every delayed voice timer stop immediately on exit. */
-  function stopAll() {
-    audioGen++;
-    pendingTimers.forEach(function (id) { clearTimeout(id); });
-    pendingTimers = [];
-    stopAmbient();
-    stopVoice();
-    Object.keys(mp3Cache).forEach(function (k) {
-      try { mp3Cache[k].pause(); mp3Cache[k].currentTime = 0; } catch (e) {}
-    });
   }
 
   /* ---- Looping Ambient Soundscapes ---- */
@@ -286,11 +298,7 @@
         g.gain.exponentialRampToValueAtTime(0.065, ctx.currentTime + 0.6);
         src.start(); lfo.start();
         ambNode = src; ambLfo = lfo;
-      } else if (gameId === 'tug') {
-        // Vadamvali: no wind/air loop. Quiet ground; rope strain + cheering happen on each pull.
-        ambGame = gameId;
-        return;
-      } else if (gameId === 'kite' || gameId === 'gilli' || gameId === 'kancha') {
+      } else if (gameId === 'kite' || gameId === 'tug' || gameId === 'gilli' || gameId === 'kancha') {
         // Breezy sunlit sky wind with gentle paper-flutter modulation for Patangbaazi!
         if (gameId === 'kite' && playMp3('audio/sfx/kite-wind.mp3', 0.42, true)) return;
         var wSrc = ctx.createBufferSource();
@@ -388,13 +396,9 @@
     var ctx = ctxGet();
     if (!ctx) return;
     var t = ctx.currentTime;
-    // Rope creak/strain as the team heaves
-    noiseSweep(ctx, t, 0.28, 520, 240, 2.2, 0.20);
-    tone(ctx, 140, t, 0.22, 'sawtooth', 0.07, 88);
-    // Kids' effort grunt + short crowd cheer burst
-    tone(ctx, 330, t + 0.04, 0.13, 'triangle', 0.11, 262);
-    noiseSweep(ctx, t + 0.10, 0.30, 1400, 950, 0.85, 0.13);
-    tone(ctx, 659, t + 0.12, 0.16, 'triangle', 0.10, 784);
+    tone(ctx, 160, t, 0.18, 'sawtooth', 0.09, 95);
+    noiseSweep(ctx, t, 0.14, 900, 420, 1.6, 0.16);
+    tone(ctx, 587, t + 0.06, 0.18, 'triangle', 0.14, 740);
   }
 
   function gilliHit() {
@@ -438,7 +442,7 @@
     }
     var winClip = winnerNum === 1 ? 'p1-wins' : 'p2-wins';
     var phrase = winnerNum === 1 ? 'Player 1 wins!' : 'Player 2 wins!';
-    later(function () { if (!playVoiceClip(winClip)) speak(phrase, 1.10, 1.72); }, 320);
+    setTimeout(function () { if (!playVoiceClip(winClip, phrase)) speak(phrase, 1.10, 1.72); }, 320);
   }
 
   function countdownStep(n) {
@@ -455,7 +459,7 @@
     }
     var cdClip = n === 3 ? 'countdown-3' : n === 2 ? 'countdown-2' : n === 1 ? 'countdown-1' : 'countdown-go';
     var word = n === 3 ? 'Three' : n === 2 ? 'Two' : n === 1 ? 'One' : 'Go!';
-    if (!playVoiceClip(cdClip)) speak(word, 1.12, n === 0 ? 1.82 : 1.66);
+    if (!playVoiceClip(cdClip, word)) speak(word, 1.12, n === 0 ? 1.82 : 1.66);
   }
 
   function wrong() {
@@ -468,14 +472,15 @@
   }
 
   function syncMute() {
-    if (!soundOn()) stopAll();
+    if (!soundOn()) {
+      stopAmbient();
+      stopVoice();
+    }
   }
 
   global.sbgAudio = {
     startAmbient: startAmbient,
     stopAmbient: stopAmbient,
-    stopVoice: stopVoice,
-    stopAll: stopAll,
     startChendaSprint: startChendaSprint,
     countdownStep: countdownStep,
     oarSplash: oarSplash,
@@ -492,6 +497,7 @@
     playMp3: playMp3,
     playVoiceClip: playVoiceClip,
     playCheer: playCheer,
+    unlock: unlock,
     setRealAudioEnabled: function (on) { REAL_SFX_ENABLED = !!on; },
     syncMute: syncMute
   };
