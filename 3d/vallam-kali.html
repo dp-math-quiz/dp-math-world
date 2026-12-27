@@ -687,23 +687,114 @@
       }
     }
     const wallMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.85 });
-    const roofMat = new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.78 });
-    const winMat = new THREE.MeshStandardMaterial({ color: 0x3b2414, roughness: 0.5 });
-    function addKeralaHouse(x, z, side) {
+    // ---------- Authentic Kerala Backwater Houses (Mangalore Tile Roof + Veranda + Glowing Windows) ----------
+    function makeTileRoofTex() {
+      const cv = document.createElement('canvas');
+      cv.width = 256; cv.height = 256;
+      const g = cv.getContext('2d');
+      g.fillStyle = '#9a3b14'; g.fillRect(0, 0, 256, 256);
+      for (let y = 0; y < 256; y += 22) {
+        for (let x = 0; x < 256; x += 24) {
+          const shade = ((x * 7 + y * 13) % 28) - 14;
+          g.fillStyle = `rgb(${168 + shade}, ${68 + Math.round(shade * 0.5)}, ${28 + Math.round(shade * 0.3)})`;
+          g.fillRect(x + 1, y + 1, 22, 19);
+          g.fillStyle = 'rgba(255,210,160,0.16)';
+          g.fillRect(x + 2, y + 1, 8, 18);
+          g.fillStyle = 'rgba(40,12,4,0.34)';
+          g.fillRect(x, y + 19, 24, 3);
+        }
+      }
+      const tx = new THREE.CanvasTexture(cv);
+      tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(3, 2);
+      tx.colorSpace = THREE.SRGBColorSpace;
+      return tx;
+    }
+    function makeFinishBannerTex() {
+      const cv = document.createElement('canvas');
+      cv.width = 1024; cv.height = 160;
+      const g = cv.getContext('2d');
+      const grad = g.createLinearGradient(0, 0, 0, 160);
+      grad.addColorStop(0, '#991b1b'); grad.addColorStop(0.5, '#dc2626'); grad.addColorStop(1, '#7f1d1d');
+      g.fillStyle = grad; g.fillRect(0, 0, 1024, 160);
+      // Kerala Kasavu gold double border
+      g.strokeStyle = '#fde047'; g.lineWidth = 10; g.strokeRect(10, 10, 1004, 140);
+      g.strokeStyle = '#f59e0b'; g.lineWidth = 4; g.strokeRect(24, 24, 976, 112);
+      // Checkered racing edges
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 3; c++) {
+          g.fillStyle = (r + c) % 2 === 0 ? '#ffffff' : '#111827';
+          g.fillRect(30 + c * 28, 30 + r * 25, 28, 25);
+          g.fillRect(910 + c * 28, 30 + r * 25, 28, 25);
+        }
+      }
+      g.fillStyle = '#fef08a';
+      g.font = '900 66px system-ui, -apple-system, sans-serif';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.shadowColor = 'rgba(0,0,0,0.55)'; g.shadowBlur = 10;
+      g.fillText('FINISH  •  വിജയം', 512, 82);
+      const tx = new THREE.CanvasTexture(cv);
+      tx.colorSpace = THREE.SRGBColorSpace;
+      return tx;
+    }
+    const wallShades = [0xf7ecd2, 0xf2dfc0, 0xf5d6c3, 0xe4eadc];
+    const tileTex = makeTileRoofTex();
+    const roofMat = new THREE.MeshStandardMaterial({ map: tileTex, roughness: 0.80 });
+    const plinthMat = new THREE.MeshStandardMaterial({ color: 0x5c4338, roughness: 0.94 });
+    const timberMat = new THREE.MeshStandardMaterial({ map: barkTex, color: 0x5b341c, roughness: 0.78 });
+    const winGlowMat = new THREE.MeshStandardMaterial({ color: 0xffd166, emissive: 0xff9f1c, emissiveIntensity: 0.85 });
+    const lampMat = new THREE.MeshBasicMaterial({ color: 0xffe9a3 });
+    function addKeralaHouse(x, z, side, idx) {
       const h = new THREE.Group();
-      const base = new THREE.Mesh(new THREE.BoxGeometry(5.6, 3.2, 4.4), wallMat);
-      base.position.y = 1.6; base.castShadow = true; base.receiveShadow = true;
-      const roof = new THREE.Mesh(new THREE.ConeGeometry(4.6, 2.3, 4), roofMat);
-      roof.position.y = 4.25; roof.rotation.y = Math.PI / 4; roof.scale.set(1.12, 1, 0.92);
-      const win = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.0, 0.2), winMat);
-      win.position.set(side * -2.82, 1.75, 0); win.rotation.y = Math.PI / 2;
-      h.add(base, roof, win);
-      h.position.set(x, 1.45, z);
+      const wMat = new THREE.MeshStandardMaterial({ color: wallShades[idx % wallShades.length], roughness: 0.88 });
+      const w = 5.4, ht = 3.2, dep = 6.2;
+      // Laterite stone plinth grounded into the riverbank
+      const plinth = new THREE.Mesh(new THREE.BoxGeometry(w + 0.8, 1.35, dep + 0.8), plinthMat);
+      plinth.position.y = 0.05; h.add(plinth);
+      // Main plaster house body
+      const base = new THREE.Mesh(new THREE.BoxGeometry(w, ht, dep), wMat);
+      base.position.y = 0.72 + ht / 2; base.castShadow = true; base.receiveShadow = true; h.add(base);
+      // Double-pitched Mangalore tiled hip roof + timber ridge beam + gold finials
+      const roof = new THREE.Mesh(new THREE.ConeGeometry(5.15, 2.55, 4), roofMat);
+      roof.position.y = 0.72 + ht + 1.18; roof.rotation.y = Math.PI / 4; roof.scale.set(1.06, 1, 1.16);
+      roof.castShadow = true; h.add(roof);
+      const ridge = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 2.6, 8), timberMat);
+      ridge.rotation.x = Math.PI / 2; ridge.position.y = 0.72 + ht + 2.38; h.add(ridge);
+      [-1.35, 1.35].forEach(fz => {
+        const fin = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 8), new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.75, roughness: 0.25 }));
+        fin.position.set(0, 0.72 + ht + 2.58, fz); h.add(fin);
+      });
+      // River-facing veranda / Sit-out (Thinnai) + 4 wooden pillars + sloped awning
+      const dir = -side; // points toward the river!
+      const porch = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.65, dep + 0.2), plinthMat);
+      porch.position.set(dir * (w / 2 + 0.95), 0.35, 0); h.add(porch);
+      const awning = new THREE.Mesh(new THREE.BoxGeometry(2.55, 0.16, dep + 0.55), roofMat);
+      awning.position.set(dir * (w / 2 + 1.05), 0.72 + ht * 0.72, 0); awning.rotation.z = dir * -0.26;
+      awning.castShadow = true; h.add(awning);
+      [-2.5, -0.85, 0.85, 2.5].forEach(pz => {
+        const pil = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.11, ht * 0.68, 8), timberMat);
+        pil.position.set(dir * (w / 2 + 1.72), 0.68 + ht * 0.34, pz); h.add(pil);
+      });
+      // Teak front door + warm glowing framed windows facing the river
+      const door = new THREE.Mesh(new THREE.BoxGeometry(0.14, 2.05, 1.05), timberMat);
+      door.position.set(dir * (w / 2 + 0.04), 0.72 + 1.02, 0); h.add(door);
+      [-1.85, 1.85].forEach(wz => {
+        const frame = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.18, 1.02), timberMat);
+        frame.position.set(dir * (w / 2 + 0.03), 0.72 + ht * 0.56, wz); h.add(frame);
+        const glow = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.96, 0.80), winGlowMat);
+        glow.position.set(dir * (w / 2 + 0.05), 0.72 + ht * 0.56, wz); h.add(glow);
+        const bar = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.96, 0.06), timberMat);
+        bar.position.set(dir * (w / 2 + 0.07), 0.72 + ht * 0.56, wz); h.add(bar);
+      });
+      // Warm hanging veranda lantern
+      const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.15, 8, 8), lampMat);
+      lamp.position.set(dir * (w / 2 + 1.0), 0.72 + ht * 0.56, 0); h.add(lamp);
+      h.position.set(x, 1.15, z);
       scene.add(h);
     }
+    let _hi = 0;
     for (let z = -8; z > -RACE_LEN - 10; z -= 34) {
-      addKeralaHouse(-32, z, -1);
-      addKeralaHouse(32, z - 16, 1);
+      addKeralaHouse(-32.5, z, -1, _hi++);
+      addKeralaHouse(32.5, z - 16, 1, _hi++);
     }
 
     // ---------- 3D Kerala Coconut Palms (Feathered Alpha Fronds + Arching Curves!) ----------
@@ -813,20 +904,56 @@
       addPalm(21 + Math.random() * 6, z + Math.random() * 3, 1);
     }
 
-    // ---------- Finish Arch ----------
+    // ---------- Grand Nehru Trophy Finish Pavilion Arch & Floating Finish Line ----------
     const arch = new THREE.Group();
-    const poleMat = new THREE.MeshStandardMaterial({ color: 0xfef08a, metalness: 0.5, roughness: 0.35 });
-    const lp = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.42, 11, 10), poleMat); lp.position.set(-16, 5.5, 0);
-    const rp = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.42, 11, 10), poleMat); rp.position.set(16, 5.5, 0);
-    const banner = new THREE.Mesh(
-      new THREE.BoxGeometry(32.5, 1.5, 0.45),
-      new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.5 })
-    ); banner.position.set(0, 10.2, 0);
-    const stripe = new THREE.Mesh(
-      new THREE.BoxGeometry(32.6, 0.4, 0.5),
-      new THREE.MeshStandardMaterial({ color: 0xfde047, roughness: 0.3 })
-    ); stripe.position.set(0, 10.2, 0);
-    arch.add(lp, rp, banner, stripe);
+    const goldPoleMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.72, roughness: 0.26 });
+    const pierMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.75 });
+    const trimRedMat = new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.48 });
+    [-16, 16].forEach(px => {
+      const pier = new THREE.Mesh(new THREE.BoxGeometry(2.6, 2.2, 2.6), pierMat);
+      pier.position.set(px, 0.6, 0); arch.add(pier);
+      const collar = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.35, 2.8), trimRedMat);
+      collar.position.set(px, 1.75, 0); arch.add(collar);
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.52, 11.4, 12), goldPoleMat);
+      pole.position.set(px, 7.2, 0); pole.castShadow = true; arch.add(pole);
+      const cap = new THREE.Mesh(new THREE.SphereGeometry(0.62, 12, 10), goldPoleMat);
+      cap.position.set(px, 13.1, 0); arch.add(cap);
+      const spire = new THREE.Mesh(new THREE.ConeGeometry(0.26, 1.35, 8), goldPoleMat);
+      spire.position.set(px, 14.1, 0); arch.add(spire);
+    });
+    const finishTex = makeFinishBannerTex();
+    const bannerMat = [
+      trimRedMat, trimRedMat, trimRedMat, trimRedMat,
+      new THREE.MeshStandardMaterial({ map: finishTex, roughness: 0.42 }),
+      new THREE.MeshStandardMaterial({ map: finishTex, roughness: 0.42 })
+    ];
+    const banner = new THREE.Mesh(new THREE.BoxGeometry(31.8, 4.1, 0.65), bannerMat);
+    banner.position.set(0, 10.6, 0); arch.add(banner);
+    const roofBar = new THREE.Mesh(new THREE.BoxGeometry(33.2, 0.42, 1.35), goldPoleMat);
+    roofBar.position.set(0, 12.85, 0); arch.add(roofBar);
+    // Festive bunting flags fluttering beneath the finish arch
+    const festFlags = [];
+    const fColors = [0xfacc15, 0x22c55e, 0x38bdf8, 0xf97316, 0xec4899, 0xffffff];
+    const fGeo = new THREE.BufferGeometry();
+    fGeo.setAttribute('position', new THREE.Float32BufferAttribute([-0.42, 0, 0, 0.42, 0, 0, 0, -1.05, 0], 3));
+    fGeo.computeVertexNormals();
+    for (let i = 0; i < 21; i++) {
+      const u = i / 20;
+      const fx = -14.8 + u * 29.6;
+      const fy = 8.45 - Math.sin(u * Math.PI) * 1.15;
+      const fl = new THREE.Mesh(fGeo, new THREE.MeshBasicMaterial({ color: fColors[i % fColors.length], side: THREE.DoubleSide }));
+      fl.position.set(fx, fy, 0.36); arch.add(fl);
+      festFlags.push({ mesh: fl, phase: i * 0.48 });
+    }
+    // Checkered floating finish-line buoys across the water!
+    for (let i = 0; i <= 14; i++) {
+      const bx = -14 + i * 2;
+      const fb = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.32, 0.32, 0.24, 10),
+        new THREE.MeshStandardMaterial({ color: i % 2 === 0 ? 0xffffff : 0xdc2626, roughness: 0.38 })
+      );
+      fb.position.set(bx, 0.08, 0); arch.add(fb);
+    }
     arch.position.set(0, 0, -RACE_LEN);
     scene.add(arch);
 
@@ -1438,6 +1565,7 @@
 
       // 3. Swaying coconut palm crowns, clouds & flapping birds
       for (const p of palms) { p.crown.rotation.z = Math.sin(t * 1.4 + p.phase) * 0.06; p.crown.rotation.x = Math.cos(t * 1.1 + p.phase) * 0.04; }
+      for (const ff of festFlags) { ff.mesh.rotation.y = Math.sin(t * 5.0 + ff.phase) * 0.5; ff.mesh.rotation.x = Math.cos(t * 4.2 + ff.phase) * 0.16; }
       for (const c of clouds) { c.g.position.x += c.spd * dt; if (c.g.position.x > 80) c.g.position.x = -80; }
       for (const b of birds) {
         const flap = Math.sin(t * 9 + b.phase) * 0.55;
