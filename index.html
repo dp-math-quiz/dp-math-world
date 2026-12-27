@@ -6879,9 +6879,9 @@
       // the chapter itself (briefing only opens when openable).
       const townBtn = document.getElementById("mathsTownGameBtn");
       if (townBtn) {
-        const isTownChapter = (Number(chapter.grade) === 10 && chapter.id >= 1 && chapter.id <= 14) || (Number(chapter.grade) === 7 && chapter.id >= 1 && chapter.id <= 8);
+        const isTownChapter = (Number(chapter.grade) === 10 && chapter.id >= 1 && chapter.id <= 14) || (Number(chapter.grade) === 7 && ((chapter.id >= 1 && chapter.id <= 8) || (chapter.id >= 201 && chapter.id <= 205)));
         townBtn.style.display = isTownChapter ? "" : "none";
-        window.dpMathsTownPage = Number(chapter.grade) === 7 ? "class7-" + chapter.id : (chapter.id >= 2 ? "chapter" + chapter.id : "");
+        window.dpMathsTownPage = Number(chapter.grade) === 7 ? (chapter.id >= 200 ? "class7-part2-" + (chapter.id - 200) : "class7-" + chapter.id) : (chapter.id >= 2 ? "chapter" + chapter.id : "");
         townBtn.textContent = "🏘️ Play Maths Town" + (Number(chapter.grade) === 10 && chapter.id > 1 ? " " + chapter.id : "") + " Game";
       }
       const langBox = document.getElementById("languageSelectorBox");
@@ -9216,10 +9216,11 @@ if (typeof module !== "undefined" && module.exports) {
     function dpOpenMathsTown(ev, page) {
       if (ev && ev.preventDefault) ev.preventDefault();
       var isC7 = page && page.indexOf("class7-") === 0;
-      var dest = isC7 ? "class7-town-" + page.replace("class7-", "") : (page ? "maths-town-" + page.replace("chapter", "") : "maths-town");
+      var isC7P2 = page && page.indexOf("class7-part2-") === 0;
+      var dest = isC7P2 ? "class7-part2-town-" + page.replace("class7-part2-", "") : (isC7 ? "class7-town-" + page.replace("class7-", "") : (page ? "maths-town-" + page.replace("chapter", "") : "maths-town"));
       if (!dpIsLoggedIn()) { dpRequireLogin(dest, isC7 ? "class7" : "class10"); return false; }
       dpRefresh3dAccessFlag();
-      window.location.href = isC7 ? "class7-chapter-" + page.replace("class7-", "") + ".html" : (page ? "maths-town-" + page.replace("chapter", "chapter-") + ".html" : "maths-town.html");
+      window.location.href = isC7P2 ? "class7-part2-chapter-" + page.replace("class7-part2-", "") + ".html" : (isC7 ? "class7-chapter-" + page.replace("class7-", "") + ".html" : (page ? "maths-town-" + page.replace("chapter", "chapter-") + ".html" : "maths-town.html"));
       return false;
     }
     function dpConsumePendingDestination() {
@@ -9255,6 +9256,11 @@ if (typeof module !== "undefined" && module.exports) {
       if (dest === "class7-town-6") { window.location.href = "class7-chapter-6.html"; return true; }
       if (dest === "class7-town-7") { window.location.href = "class7-chapter-7.html"; return true; }
       if (dest === "class7-town-8") { window.location.href = "class7-chapter-8.html"; return true; }
+      if (dest === "class7-part2-town-1") { window.location.href = "class7-part2-chapter-1.html"; return true; }
+      if (dest === "class7-part2-town-2") { window.location.href = "class7-part2-chapter-2.html"; return true; }
+      if (dest === "class7-part2-town-3") { window.location.href = "class7-part2-chapter-3.html"; return true; }
+      if (dest === "class7-part2-town-4") { window.location.href = "class7-part2-chapter-4.html"; return true; }
+      if (dest === "class7-part2-town-5") { window.location.href = "class7-part2-chapter-5.html"; return true; }
       if (dest === "gk") { lpGoGk(); return true; }
       if (LP_VIEWS.indexOf(dest) !== -1) { lpShowView(dest); return true; }
       return false;
