@@ -74,7 +74,7 @@ service cloud.firestore {
 
     function validTrack(value) {
       return value in ['class5', 'class6', 'class7', 'class8',
-        'class9', 'class10', 'ssc', 'ctet', 'rrb', 'banking',
+        'class9', 'class10', 'class11', 'class12', 'ssc', 'ctet', 'rrb', 'banking',
         'upsc', 'kerala-psc', 'foundation'];
     }
 

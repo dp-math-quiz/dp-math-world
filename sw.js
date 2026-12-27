@@ -8,7 +8,7 @@
 'use strict';
 
 /* Bump this on each release: 'v2', 'v3', ... */
-const VERSION = '20261227-voiceclean1';
+const VERSION = '20261227-c11c12';
 const STATIC_CACHE = 'dp-math-world-static-' + VERSION;
 const RUNTIME_CACHE = 'dp-math-world-runtime-' + VERSION;
 const CURRENT_CACHES = [STATIC_CACHE, RUNTIME_CACHE];
@@ -51,6 +51,8 @@ const NETWORK_FIRST_PATHS = [
   /\/questions\.js$/,
   /\/class5-questions\.js$/,
   /\/class6-questions\.js$/,
+  /\/class11-questions\.js$/,
+  /\/class12-questions\.js$/,
   /\/ssc-questions\.js$/,
   /\/ssc-reasoning-questions\.js$/,
   /\/ssc-english-questions\.js$/,
@@ -61,6 +63,7 @@ const NETWORK_FIRST_PATHS = [
   /\/study-guides\.js$/,
   /\/study-guides-c10-a\.js$/,
   /\/study-guides-c10-b\.js$/,
+  /\/study-guides-c11-12\.js$/,
   /\/study-guides-cbse\.js$/,
   /\/study-guides-exams\.js$/,
   /\/study-guides-sslc-a\.js$/,
