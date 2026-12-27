@@ -533,6 +533,7 @@
         (typeof global.sbgConfetti === 'function' ? global.sbgConfetti() : '') +
         '<div class="bt-win-card">' +
         '<div class="bt-win-trophy">🏆</div>' +
+        (typeof global.sbgPartyHtml === 'function' ? global.sbgPartyHtml(true) : '') +
         '<h2>' + wName + ' ' + t.wins + '</h2>' +
         '<p>' + t.p1 + ': <b>' + st.p1.score + '</b> &nbsp;•&nbsp; ' + (st.opponent === 'computer' ? (t.computer || 'Computer') : t.p2) + ': <b>' + st.p2.score + '</b></p>' +
         '<div class="bt-win-btns">' +

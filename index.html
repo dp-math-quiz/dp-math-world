@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://dpmathworld.in/images/dp-logo.svg" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:image" content="https://dpmathworld.in/images/dp-logo.svg" />
-  <link rel="stylesheet" href="style.css?v=20261227-adminpreviewback1" />
+  <link rel="stylesheet" href="style.css?v=20261227-sbgparty1" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@500;700;800&amp;family=Baloo+2:wght@600;800&amp;family=Cinzel:wght@600;700;800&amp;family=Manjari:wght@400;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700;800&amp;family=Noto+Sans+Malayalam:wght@400;600;700;800&amp;family=Noto+Sans+Tamil:wght@400;600;700;800&amp;family=Noto+Sans+Telugu:wght@400;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" />
@@ -1480,6 +1480,68 @@
     @keyframes sbg-leg-swing{from{transform:rotate(26deg)}to{transform:rotate(-26deg)}}
     @keyframes sbg-arm-swing{from{transform:rotate(30deg)}to{transform:rotate(-18deg)}}
     @keyframes sbg-wave{from{transform:rotate(-128deg)}to{transform:rotate(-88deg)}}
+
+    /* Result-screen celebration playground (Dibin 2026-12-27): number
+       characters scattered alive across the stage - jumping, running,
+       waving, dancing - never a hand-holding line, never clipped.
+       Transforms only, so phones stay fast. */
+    .sbg-party{position:relative;height:clamp(176px,27dvh,252px);margin:.15rem 0 .3rem;
+      border-radius:20px;overflow:hidden;border:3px solid rgba(255,255,255,.85);
+      background:
+        radial-gradient(ellipse 46% 34% at 12% 108%,rgba(34,197,94,.55),rgba(34,197,94,0) 70%),
+        radial-gradient(ellipse 52% 38% at 88% 110%,rgba(22,163,74,.50),rgba(22,163,74,0) 70%),
+        radial-gradient(circle at 88% 16%,rgba(253,224,71,.95) 0 26px,rgba(253,224,71,.35) 42px,rgba(253,224,71,0) 64px),
+        linear-gradient(180deg,#7dd3fc 0%,#bae6fd 52%,#dcfce7 82%,#bbf7d0 100%);
+      box-shadow:inset 0 -14px 22px rgba(22,101,52,.20),0 10px 22px rgba(10,25,78,.18)}
+    .sbg-party::before,.sbg-party::after{content:"";position:absolute;border-radius:999px;
+      background:rgba(255,255,255,.92);filter:blur(1px)}
+    .sbg-party::before{left:7%;top:13%;width:92px;height:26px;
+      box-shadow:34px -11px 0 -4px rgba(255,255,255,.92),68px 2px 0 -8px rgba(255,255,255,.85);
+      animation:sbg-cloud-drift 11s ease-in-out infinite alternate}
+    .sbg-party::after{right:16%;top:26%;width:70px;height:20px;opacity:.8;
+      box-shadow:26px -8px 0 -4px rgba(255,255,255,.85);
+      animation:sbg-cloud-drift 14s ease-in-out infinite alternate-reverse}
+    @keyframes sbg-cloud-drift{from{transform:translateX(-14px)}to{transform:translateX(20px)}}
+    .sbg-party-char{position:absolute;transform:translateX(-50%);text-align:center}
+    .sbg-party-scale{transform:scale(var(--s,1));transform-origin:50% 100%}
+    .sbg-party .sbg-figure{width:66px;height:88px;animation:none;margin:0}
+    .sbg-party-char.is-jump .sbg-figure{animation:sbg-party-jump 1.15s ease-in-out infinite}
+    .sbg-party-char.is-wave .sbg-figure{animation:sbg-party-sway 1.7s ease-in-out infinite}
+    .sbg-party-char.is-dance .sbg-figure{animation:sbg-party-dance .92s ease-in-out infinite}
+    .sbg-party-char.is-spin .sbg-figure{animation:sbg-party-spin 2.6s ease-in-out infinite}
+    .sbg-party-char.is-peek .sbg-figure{animation:sbg-party-peek 2.2s ease-in-out infinite}
+    .sbg-party-char.is-run .sbg-figure{animation:sbg-step-bob .34s ease-in-out infinite alternate}
+    .sbg-party-char.is-run .sbg-leg-l{animation:sbg-leg-swing .34s ease-in-out infinite alternate}
+    .sbg-party-char.is-run .sbg-leg-r{animation:sbg-leg-swing .34s ease-in-out infinite alternate-reverse}
+    .sbg-party-char.is-run .sbg-arm-l{animation:sbg-arm-swing .34s ease-in-out infinite alternate}
+    .sbg-party-char.is-run .sbg-arm-r{animation:sbg-arm-swing .34s ease-in-out infinite alternate-reverse}
+    .sbg-party-char.is-dance .sbg-arm-l{transform:rotate(42deg)}
+    .sbg-party-char.is-dance .sbg-arm-r{transform:rotate(-42deg)}
+    .sbg-party-char.is-roam{animation:sbg-party-roam 3.4s ease-in-out infinite alternate}
+    .sbg-party-char.is-roam-back{animation:sbg-party-roam 4.1s ease-in-out infinite alternate-reverse}
+    @keyframes sbg-party-jump{0%,100%{transform:translateY(0) scale(1.06,.92)}
+      38%{transform:translateY(-30px) scale(.96,1.05) rotate(-2deg)}
+      62%{transform:translateY(-24px) scale(1,1.02) rotate(2deg)}}
+    @keyframes sbg-party-sway{0%,100%{transform:rotate(-3.5deg)}50%{transform:rotate(3.5deg) translateY(-4px)}}
+    @keyframes sbg-party-dance{0%,100%{transform:rotate(-8deg) translateY(0)}
+      50%{transform:rotate(8deg) translateY(-11px)}}
+    @keyframes sbg-party-spin{0%,58%,100%{transform:translateY(0) rotateY(0)}
+      74%{transform:translateY(-20px) rotateY(180deg)}90%{transform:translateY(-6px) rotateY(360deg)}}
+    @keyframes sbg-party-peek{0%,100%{transform:translateY(0)}45%,62%{transform:translateY(17px) scale(1.04,.9)}}
+    @keyframes sbg-party-roam{from{margin-left:calc(-1*clamp(13px,3.6vw,36px))}
+      to{margin-left:clamp(13px,3.6vw,36px)}}
+    .sbg-party.is-compact{height:122px;margin:.35rem auto .1rem;max-width:30rem}
+    .sbg-party.is-compact .sbg-figure{width:46px;height:62px}
+    @media(max-width:640px){
+      .sbg-party{height:clamp(158px,25dvh,196px);border-radius:16px}
+      .sbg-party .sbg-figure{width:45px;height:60px}
+      .sbg-party.is-compact{height:104px}
+      .sbg-party.is-compact .sbg-figure{width:38px;height:51px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .sbg-party::before,.sbg-party::after,.sbg-party-char,
+      .sbg-party .sbg-figure,.sbg-party-char .sbg-leg-l,.sbg-party-char .sbg-leg-r,
+      .sbg-party-char .sbg-arm-l,.sbg-party-char .sbg-arm-r{animation:none!important}}
     .sbg-speech-row{display:flex;align-items:flex-end;gap:.55rem;justify-content:center;margin:.45rem auto;max-width:34rem;padding:0 .4rem}
     .sbg-mascot{flex:0 0 56px}
     .sbg-speech{position:relative;flex:1;background:#fff;color:#0a194e;border:3px solid #0a194e;border-radius:18px;
@@ -1848,7 +1910,7 @@
     if(b&&(b.classList.contains('focus-mode')||b.classList.contains('quiz-clean-mode')))return false;
     return true;
   };</script>
-  <link rel="stylesheet" href="polish.css?v=20261227-adminpreviewback1" />
+  <link rel="stylesheet" href="polish.css?v=20261227-sbgparty1" />
 
   <style>
     /* Sanjivani Ramanujan Quiz — premium board stage (Maths Day house competition, temporary) */
@@ -2025,7 +2087,7 @@
   <!-- Navigation Header -->
   <header class="portal-header">
     <div class="brand-wrapper" style="cursor: pointer;" onclick="lpShowView('home')">
-      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261227-adminpreviewback1" alt="DP MATH WORLD logo" width="46" height="46" /></div>
+      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261227-sbgparty1" alt="DP MATH WORLD logo" width="46" height="46" /></div>
       <div class="portal-brand">
         <h1 id="headerPortalName">DP MATH WORLD</h1>
         <p id="headerTagline">Maths Made Easy</p>
@@ -2097,7 +2159,7 @@
 
     <section class="lp-section lp-card sb-card" id="foundationMaths">
       <div class="sb-wrap">
-        <img class="sb-img" src="images/strong-base-maths.svg?v=20261227-adminpreviewback1" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
+        <img class="sb-img" src="images/strong-base-maths.svg?v=20261227-sbgparty1" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
         <div class="sb-copy">
           <span class="sb-badge">LKG – CLASS 8</span>
           <h3 class="sb-title">STRONG BASE <span>MATHS</span></h3>
@@ -2461,7 +2523,7 @@
     <div id="foundationView" style="display:none;">
       <div id="sbgTopBar">
         <button type="button" id="sbgBackBtn" onclick="sbgExitBack()">← Back</button>
-        <img class="sbg-top-logo" src="images/strong-base-maths.svg?v=20261227-adminpreviewback1" alt="Strong Base Maths — child writing on a slate" width="76" height="76" /><span class="sbg-top-title">Strong Base Maths</span>
+        <img class="sbg-top-logo" src="images/strong-base-maths.svg?v=20261227-sbgparty1" alt="Strong Base Maths — child writing on a slate" width="76" height="76" /><span class="sbg-top-title">Strong Base Maths</span>
         <span class="sbg-top-spacer"></span>
         <span class="sbg-top-lang" role="group" aria-label="Character language">
           <button type="button" lang="en" data-sbg-lang="en" onclick="sbgSetLang('en')">English</button>
@@ -3230,7 +3292,7 @@
     <div class="footer-layout">
       
       <div class="teacher-profile-dock">
-        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261227-adminpreviewback1" alt="DP MATH WORLD logo" width="64" height="46" /></div>
+        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261227-sbgparty1" alt="DP MATH WORLD logo" width="64" height="46" /></div>
         <div class="dock-info">
           <div class="dock-name" id="dockTeacherName"></div>
           <div class="dock-subline">
@@ -3273,11 +3335,11 @@
   </footer>
 
   <!-- Existing Configuration & Question Banks -->
-  <script src="config.js?v=20261227-adminpreviewback1"></script>
+  <script src="config.js?v=20261227-sbgparty1"></script>
   <!-- On-Demand Question Bank Lazy Loader (~7.1 MB saved on initial homepage load) -->
   <script>
     (function () {
-      var DP_BANK_VER = "20261227-adminpreviewback1";
+      var DP_BANK_VER = "20261227-sbgparty1";
       var dpBankCache = {};
       function loadOne(file) {
         if (dpBankCache[file]) return dpBankCache[file];
@@ -10329,6 +10391,7 @@ if (typeof module !== "undefined" && module.exports) {
       }
       var starHtml = "⭐".repeat(stars) + "☆".repeat(3 - stars);
       document.getElementById("fmPlayer").innerHTML =
+        (typeof sbgPartyHtml === "function" ? sbgPartyHtml(true) : "") +
         '<div class="fm-stars" aria-label="' + stars + ' of 3 stars">' + starHtml + "</div>" +
         '<div class="lp-score-big">' + st.score + (st.mode === "practice" ? " / 10" : "") + "</div>" +
         '<p class="fm-result-msg">' + msg +
@@ -10880,7 +10943,7 @@ if (typeof module !== "undefined" && module.exports) {
     }
     function sbgSpeechHtml(line, charIdx) {
       return '<div class="sbg-speech-row"><div class="sbg-mascot-3d" aria-hidden="true">' +
-        '<img src="images/sbg-buddy-3d.png?v=20261227-adminpreviewback1" alt="" width="340" height="340" decoding="async" />' +
+        '<img src="images/sbg-buddy-3d.png?v=20261227-sbgparty1" alt="" width="340" height="340" decoding="async" />' +
         '</div><div class="sbg-speech" lang="' + sbgLang() + '" aria-live="polite">' +
         line + "</div></div>";
     }
@@ -10894,21 +10957,38 @@ if (typeof module !== "undefined" && module.exports) {
       if (typeof dpAdminPreviewActive === "function" && dpAdminPreviewActive()) return; // preview: stars not saved
       try { localStorage.setItem("dpStrongBaseGameStars", String(sbgStarsTotal() + n)); } catch (e) {}
     }
-    function sbgCharsHtml() {
-      return '<div class="sbg-chars" aria-hidden="true">' + SBG_CHARS.map(function (ch, i) {
-        // Stand in a row holding hands: inner arms reach to the
-        // neighbour's hand; the two end characters keep outer arm down.
-        var hold = { l: i > 0, r: i < SBG_CHARS.length - 1,
-                     waveL: i === 0, waveR: i === SBG_CHARS.length - 1 };
-        return '<div class="sbg-char">' + sbgFigureHtml(ch, i * 0.15, hold) +
-          "<small>" + ch.name + "</small></div>";
-      }).join("") + "</div>";
+    // Result celebration (Dibin 2026-12-27): all ten number characters
+    // scattered alive across a playground stage - jumping, running,
+    // waving, dancing, spinning, peeking at different depths and sizes.
+    // No hand-holding line, no straight order, nobody clipped at an edge.
+    var SBG_PARTY = [
+      { i: 0, x: 8,  b: 26, s: 1.02, a: "is-jump" },
+      { i: 1, x: 17, b: 84, s: .8,  a: "is-wave", wave: true },
+      { i: 2, x: 27, b: 12, s: 1.1,  a: "is-run is-roam" },
+      { i: 3, x: 37, b: 88, s: .78, a: "is-spin" },
+      { i: 4, x: 47, b: 30, s: 1.14, a: "is-dance" },
+      { i: 5, x: 57, b: 82, s: .82, a: "is-jump" },
+      { i: 6, x: 66, b: 10, s: 1.06, a: "is-wave", wave: true },
+      { i: 7, x: 76, b: 86, s: .8,  a: "is-peek" },
+      { i: 8, x: 85, b: 24, s: 1.08, a: "is-run is-roam-back" },
+      { i: 9, x: 93, b: 74, s: .84,  a: "is-dance" }
+    ];
+    function sbgPartyHtml(compact) {
+      var cast = compact ? SBG_PARTY.filter(function (p, k) { return k % 2 === 0; })
+                         : SBG_PARTY;
+      return '<div class="sbg-party' + (compact ? " is-compact" : "") + '" aria-hidden="true">' +
+        cast.map(function (p, k) {
+          var ch = SBG_CHARS[p.i];
+          var bottom = compact ? Math.round(p.b * 0.5) : p.b;
+          return '<div class="sbg-party-char ' + p.a + '" style="left:' + p.x +
+            "%;bottom:" + bottom + "px;z-index:" + (20 - Math.round(p.b / 8)) +
+            ";--s:" + p.s + '">' +
+            '<div class="sbg-party-scale">' +
+            sbgFigureHtml(ch, k * 0.13, p.wave ? { waveR: true } : null) +
+            "</div></div>";
+        }).join("") + "</div>";
     }
-    function sbgWalkHtml() {
-      return '<div class="sbg-walk-track" aria-hidden="true">' +
-        '<div class="sbg-char sbg-walker sbg-wave">' + sbgFigureHtml(SBG_CHARS[0], 0) + "</div>" +
-        '<div class="sbg-char sbg-walker sbg-walk-back">' + sbgFigureHtml(SBG_CHARS[4], 0) + "</div></div>";
-    }
+    window.sbgPartyHtml = sbgPartyHtml;
     function sbgHeroTalk(who) {
       var lang = sbgLang();
       var lines = {
@@ -10951,9 +11031,9 @@ if (typeof module !== "undefined" && module.exports) {
       }
     }
     function sbgGameIconHtml(g) {
-      if (g.id === "frog") return '<img class="sbg-gthumb" loading="lazy" src="images/sbg-frog-3d.png?v=20261227-adminpreviewback1" alt="" width="40" height="40" decoding="async"/>';
-      if (g.id === "catch") return '<img class="sbg-gthumb" loading="lazy" src="images/sbg-mango-3d.svg?v=20261227-adminpreviewback1" alt="" width="40" height="40" decoding="async"/>';
-      if (g.id === "shop") return '<img class="sbg-gthumb" loading="lazy" src="images/sbg-buddy-3d.png?v=20261227-adminpreviewback1" alt="" width="40" height="40" decoding="async"/>';
+      if (g.id === "frog") return '<img class="sbg-gthumb" loading="lazy" src="images/sbg-frog-3d.png?v=20261227-sbgparty1" alt="" width="40" height="40" decoding="async"/>';
+      if (g.id === "catch") return '<img class="sbg-gthumb" loading="lazy" src="images/sbg-mango-3d.svg?v=20261227-sbgparty1" alt="" width="40" height="40" decoding="async"/>';
+      if (g.id === "shop") return '<img class="sbg-gthumb" loading="lazy" src="images/sbg-buddy-3d.png?v=20261227-sbgparty1" alt="" width="40" height="40" decoding="async"/>';
       return '<span class="sbg-gico" aria-hidden="true">' + g.icon + '</span>';
     }
     function sbgRender() {
@@ -10989,9 +11069,9 @@ if (typeof module !== "undefined" && module.exports) {
         '<div class="sbg-lobby-stage" lang="' + sbgLang() + '" data-sbg-lang="' + sbgLang() + '">' +
         '<div class="sbg-studio-hero">' +
         '<div class="sbg-cast-row">' +
-        '<img class="sbg-cast-img is-side is-l" loading="lazy" role="button" tabindex="0" title="Tap me!" onclick="sbgHeroTalk(\'catcher\')" src="images/sbg-catcher-3d.png?v=20261227-adminpreviewback1" alt="Catcher Boy" width="285" height="380" decoding="async" />' +
-        '<img class="sbg-cast-img is-main" loading="lazy" role="button" tabindex="0" title="Tap me!" onclick="sbgHeroTalk(\'buddy\')" src="images/sbg-buddy-3d.png?v=20261227-adminpreviewback1" alt="Maths Buddy" width="340" height="340" decoding="async" />' +
-        '<img class="sbg-cast-img is-side is-r" loading="lazy" role="button" tabindex="0" title="Tap me!" onclick="sbgHeroTalk(\'frog\')" src="images/sbg-frog-3d.png?v=20261227-adminpreviewback1" alt="Frog" width="300" height="300" decoding="async" />' +
+        '<img class="sbg-cast-img is-side is-l" loading="lazy" role="button" tabindex="0" title="Tap me!" onclick="sbgHeroTalk(\'catcher\')" src="images/sbg-catcher-3d.png?v=20261227-sbgparty1" alt="Catcher Boy" width="285" height="380" decoding="async" />' +
+        '<img class="sbg-cast-img is-main" loading="lazy" role="button" tabindex="0" title="Tap me!" onclick="sbgHeroTalk(\'buddy\')" src="images/sbg-buddy-3d.png?v=20261227-sbgparty1" alt="Maths Buddy" width="340" height="340" decoding="async" />' +
+        '<img class="sbg-cast-img is-side is-r" loading="lazy" role="button" tabindex="0" title="Tap me!" onclick="sbgHeroTalk(\'frog\')" src="images/sbg-frog-3d.png?v=20261227-sbgparty1" alt="Frog" width="300" height="300" decoding="async" />' +
         '</div>' +
         '<div class="sbg-hero-copy">' +
         '<div class="sbg-speech-glass" lang="' + sbgLang() + '" aria-live="polite">' + sbgWelcomeLine + '</div>' +
@@ -11361,12 +11441,12 @@ if (typeof module !== "undefined" && module.exports) {
     }
     // Glossy 3D Alphonso Mango asset with number overlay (replaces classic apple!).
     function sbgAppleSvg() {
-      return '<img class="sbg-apple-img" src="images/sbg-mango-3d.svg?v=20261227-adminpreviewback1" alt="" width="160" height="160" draggable="false" decoding="async" />';
+      return '<img class="sbg-apple-img" src="images/sbg-mango-3d.svg?v=20261227-sbgparty1" alt="" width="160" height="160" draggable="false" decoding="async" />';
     }
     // Realistic Pixar/Disney 3D child holding open woven basket looking up.
     function sbgCatcherHtml(x) {
       return '<div class="sbg-catcher sbg-catcher-3d" id="sbgBasket" style="left:' + x + '%" aria-hidden="true">' +
-        '<img src="images/sbg-catcher-3d.png?v=20261227-adminpreviewback1" alt="" width="285" height="380" draggable="false" decoding="async" />' +
+        '<img src="images/sbg-catcher-3d.png?v=20261227-sbgparty1" alt="" width="285" height="380" draggable="false" decoding="async" />' +
         '</div>';
     }
     function sbgRenderCatch(feedback, celebrate) {
@@ -11644,7 +11724,7 @@ if (typeof module !== "undefined" && module.exports) {
         '<div class="sbg-pond-water">' + jumpArc +
         '<div class="sbg-frog-shadow" id="sbgFrogShadow" style="left:' + frogX + '%" aria-hidden="true"></div>' +
         '<div class="' + frogCls + '" id="sbgFrogSprite" style="left:' + frogX + '%" aria-hidden="true">' +
-        '<img src="images/sbg-frog-3d.png?v=20261227-adminpreviewback1" alt="" width="300" height="300" draggable="false" decoding="async" />' +
+        '<img src="images/sbg-frog-3d.png?v=20261227-sbgparty1" alt="" width="300" height="300" draggable="false" decoding="async" />' +
         '</div>' +
         '<div class="sbg-lily-row">' + padsHtml + '</div>' +
         '</div></div></div></div></div>';
@@ -11814,7 +11894,7 @@ if (typeof module !== "undefined" && module.exports) {
         '<div class="sbg-shop-stage">' +
         '<div class="sbg-shop-counter">' +
         '<div class="sbg-shop-awning" aria-hidden="true">DP MINI MART • ₹</div>' +
-        '<img class="sbg-shop-buddy" src="images/sbg-buddy-3d.png?v=20261227-adminpreviewback1" alt="" width="340" height="340" decoding="async" />' +
+        '<img class="sbg-shop-buddy" src="images/sbg-buddy-3d.png?v=20261227-sbgparty1" alt="" width="340" height="340" decoding="async" />' +
         '</div>' + actionBody +
         '</div></div></div></div></div>';
       var shopArena = document.getElementById("sbgShopArena");
@@ -11898,7 +11978,7 @@ if (typeof module !== "undefined" && module.exports) {
         : "🏆 High Score: ";
       var speechLine = fin.isNewBest ? sbgCheerText("newbest", 0) : sbgSay(fin.kind);
       document.getElementById("fmPlayer").innerHTML =
-        '<div class="sbg-play">' + sbgConfetti(fin.isNewBest) + sbgLangHtml() + sbgCharsHtml() + sbgWalkHtml() +
+        '<div class="sbg-play">' + sbgConfetti(fin.isNewBest) + sbgLangHtml() + sbgPartyHtml(false) +
         sbgSpeechHtml(speechLine, 2) +
         (fin.isNewBest ? '<div class="sbg-newbest-banner">' + nbLabel + '</div>' : '') +
         '<div class="fm-stars" aria-label="' + stars + ' of 3 stars">' +
@@ -12350,11 +12430,11 @@ if (typeof module !== "undefined" && module.exports) {
     }
     rqRenderStart();
   </script>
-  <script src="polish.js?v=20261227-adminpreviewback1" defer></script>
-  <script src="i18n.js?v=20261227-adminpreviewback1" defer></script>
+  <script src="polish.js?v=20261227-sbgparty1" defer></script>
+  <script src="i18n.js?v=20261227-sbgparty1" defer></script>
   <!-- Section scripts (Kerala PSC/SCERT, Strong Base games, study guides,
        quiz language banks) are NOT loaded here: dpLoadSection() loads each
        bundle on first entry to that section only (PR 2 lazy loading). -->
-  <script src="pwa-register.js?v=20261227-adminpreviewback1" defer></script>
+  <script src="pwa-register.js?v=20261227-sbgparty1" defer></script>
 </body>
 </html>
