@@ -1695,14 +1695,21 @@
     async function loadVallamNature() {
       try {
         const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
-        const loader = new GLTFLoader();
+        const phMgr = new THREE.LoadingManager();
+        phMgr.setURLModifier(url => {
+          if (url.includes('/textures/') && url.includes('dl.polyhaven.org/file/ph-assets/Models/gltf/1k/')) {
+            return url.replace('/Models/gltf/1k/', '/Models/jpg/1k/').replace('/textures/', '/');
+          }
+          return url;
+        });
+        const loader = new GLTFLoader(phMgr);
         loader.setCrossOrigin('anonymous');
+        const aLoader = new THREE.TextureLoader();
+        aLoader.setCrossOrigin('anonymous');
         const fieldY = (x, z) => Math.max(0, (Math.hypot(x, z) - 52)) * 0.02;
-        function scatterField(url, count, minR, maxR, minClearX, minScale, maxScale, yOff, hideCb) {
-          loader.load(url, gltf => {
-            const sample = [];
-            gltf.scene.traverse(obj => { if (obj.isMesh && obj.geometry) sample.push(obj); });
-            if (!sample.length) return;
+        function scatterField(url, count, minR, maxR, minClearX, minScale, maxScale, yOff, alphaUrl, hideCb) {
+          const mount = (sample, alphaTex) => {
+            if (alphaTex) { alphaTex.flipY = false; alphaTex.needsUpdate = true; }
             const trs = [];
             let guard = 0;
             while (trs.length < count && guard < count * 8) {
@@ -1716,8 +1723,19 @@
             }
             if (!trs.length) return;
             const dm = dummy();
+            let mounted = 0;
             sample.slice(0, 6).forEach(srcMesh => {
-              const im = new THREE.InstancedMesh(srcMesh.geometry, srcMesh.material, trs.length);
+              const mat = srcMesh.material && srcMesh.material.clone ? srcMesh.material.clone() : srcMesh.material;
+              if (!mat || !mat.map) return; // Never render untextured white fallback cards!
+              if (alphaTex) {
+                mat.alphaMap = alphaTex;
+                mat.alphaTest = 0.42;
+                mat.transparent = false;
+                mat.side = THREE.DoubleSide;
+                mat.roughness = 0.85;
+                mat.needsUpdate = true;
+              }
+              const im = new THREE.InstancedMesh(srcMesh.geometry, mat, trs.length);
               for (let i = 0; i < trs.length; i++) {
                 const tr = trs[i];
                 dm.position.set(tr.x, tr.y, tr.z);
@@ -1728,20 +1746,43 @@
               }
               im.instanceMatrix.needsUpdate = true;
               scene.add(im);
+              mounted++;
             });
-            if (hideCb) hideCb();
+            if (mounted > 0 && hideCb) hideCb();
+          };
+          loader.load(url, gltf => {
+            const sample = [];
+            gltf.scene.traverse(obj => { if (obj.isMesh && obj.geometry) sample.push(obj); });
+            if (!sample.length) return;
+            if (alphaUrl) {
+              aLoader.load(alphaUrl, aTx => mount(sample, aTx), undefined, () => {});
+            } else {
+              mount(sample, null);
+            }
           }, undefined, err => { try { console.warn('[DP 3D] Patang CC0 model skipped:', url, err); } catch {} });
         }
         const nGrass = Q.tier === 'low' ? 140 : Q.tier === 'medium' ? 260 : 420;
         const nFern  = Q.tier === 'low' ? 45  : Q.tier === 'medium' ? 80  : 120;
         const nRock  = Q.tier === 'low' ? 16  : Q.tier === 'medium' ? 26  : 38;
-        // Same meter-calibrated Poly Haven CC0 models & URLs cached from Vallam Kali!
-        scatterField('https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/grass_bermuda_01/grass_bermuda_01_1k.gltf',
-          nGrass, 4.5, 48, 3.9, 18.0, 32.0, 0.04, () => { if (grassMesh) grassMesh.visible = false; });
-        scatterField('https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/fern_02/fern_02_1k.gltf',
-          nFern, 11, 54, 4.4, 2.2, 4.0, 0.06, null);
-        scatterField('https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/rock_moss_set_01/rock_moss_set_01_1k.gltf',
-          nRock, 5, 44, 3.8, 0.45, 0.90, -0.14, null);
+        // Same working Poly Haven CC0 models, JPG textures & alpha cutout masks!
+        scatterField(
+          'https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/grass_bermuda_01/grass_bermuda_01_1k.gltf',
+          nGrass, 4.5, 48, 3.9, 12.0, 22.0, 0.02,
+          'https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/grass_bermuda_01/grass_bermuda_01_alpha_1k.jpg',
+          () => { if (grassMesh) grassMesh.visible = false; }
+        );
+        scatterField(
+          'https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/fern_02/fern_02_1k.gltf',
+          nFern, 11, 54, 4.4, 1.8, 3.2, 0.04,
+          'https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/fern_02/fern_02_alpha_1k.jpg',
+          null
+        );
+        scatterField(
+          'https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/rock_moss_set_01/rock_moss_set_01_1k.gltf',
+          nRock, 5, 44, 3.8, 0.45, 0.90, -0.14,
+          null,
+          null
+        );
       } catch (e) {}
     }
 
