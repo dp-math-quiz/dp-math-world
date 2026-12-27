@@ -26,7 +26,7 @@ try{const s=JSON.parse(localStorage.getItem('dpMathsTown10_v1')||localStorage.ge
 const hud=()=>$('st').textContent='🪙 '+coins+'  '+'❤️'.repeat(hearts),say=t=>$('msg').innerHTML=t;
 function add(h,tag='div',cls,fn){const e=document.createElement(tag);e.innerHTML=h;if(cls)e.className=cls;if(fn)e.onclick=fn;g.append(e);return e}
 const places=[['🛞 Wheel Workshop','Tangents to a circle'],['🔧 Radius Garage','Tangent and radius'],['🪢 Rope Yard','Equal tangent lengths'],['🎡 Giant Wheel','Angles with tangents']];
-function town(){hearts=3;hud();say('');g.innerHTML='<h2>Maths Town 10</h2>Circles';places.forEach(([a,c],i)=>add(a+'<br><small>'+c+' '+'⭐'.repeat(stars[i])+'</small>','button','wide',()=>{at=i;n=0;hearts=3;next()}));add('⬅️ Chapter 9: Heights and Distances','button','wide',()=>{location.href='maths-town-chapter-9.html'})}
+function town(){hearts=3;hud();say('');g.innerHTML='<h2>Maths Town 10</h2>Circles';places.forEach(([a,c],i)=>add(a+'<br><small>'+c+' '+'⭐'.repeat(stars[i])+'</small>','button','wide',()=>{at=i;n=0;hearts=3;next()}));add('➡️ Chapter 11: Areas Related to Circles','button','wide',()=>{location.href='maths-town-chapter-11.html'});add('⬅️ Chapter 9: Heights and Distances','button','wide',()=>{location.href='maths-town-chapter-9.html'})}
 function miss(t){hearts--;hud();say('❌ '+t);if(!hearts){g.innerHTML='💪 So close! You can do it.<br>';add('Try again','button','',()=>{n=0;hearts=3;next()})}}
 function done(t){coins+=20;hud();say('✅ '+t);g.querySelectorAll('button').forEach(b=>b.disabled=true);n++;
 add(n<3?'Next':'Finish','button','wide',()=>{if(n<3)return next();stars[at]=Math.max(stars[at],hearts);try{localStorage.setItem('dpMathsTown10_v1',JSON.stringify({c:coins,s:stars}))}catch(e){}town()})}
