@@ -345,6 +345,7 @@
       btn.onclick = startRace;
       applyGateUi();
       animate();
+      loadVallamNature();
       if (gateAccess !== 'login') {
         // Real kid models load only here (never for guests, never precached);
         // procedural kids stay as instant fallback if anything fails.
@@ -567,6 +568,17 @@
         new THREE.MeshStandardMaterial({ map: dirtTexture(), roughness: 1, transparent: true, opacity: 0.94 }));
       path.rotation.x = -Math.PI / 2; path.position.set(0, 0.02, -30); path.receiveShadow = true;
       scene.add(path);
+      // Async real Poly Haven CC0 PBR soil/grass/mud textures (same cached assets as Vallam Kali!)
+      const pTex = new THREE.TextureLoader();
+      pTex.setCrossOrigin('anonymous');
+      pTex.load('https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_grass_rock/aerial_grass_rock_diff_1k.jpg', tx => {
+        tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(18, 18); tx.colorSpace = THREE.SRGBColorSpace;
+        field.material.map = tx; field.material.color.setHex(0xdceac6); field.material.roughness = 0.94; field.material.needsUpdate = true;
+      });
+      pTex.load('https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_mud_02/brown_mud_02_diff_1k.jpg', tx => {
+        tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(2, 22); tx.colorSpace = THREE.SRGBColorSpace;
+        path.material.map = tx; path.material.roughness = 0.88; path.material.opacity = 0.96; path.material.needsUpdate = true;
+      });
       // Grass tufts: crossed alpha blades near camera (instanced)
       const bladeTex = canvasTex(128, 128, (g, w, h) => {
         g.clearRect(0, 0, w, h);
@@ -656,6 +668,12 @@
     function buildTrees() {
       const bark = barkTexture();
       const trunkMat = new THREE.MeshStandardMaterial({ map: bark, roughness: 0.97 });
+      const bTex = new THREE.TextureLoader();
+      bTex.setCrossOrigin('anonymous');
+      bTex.load('https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_brown_01/bark_brown_01_diff_1k.jpg', tx => {
+        tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(2, 4); tx.colorSpace = THREE.SRGBColorSpace;
+        trunkMat.map = tx; trunkMat.color.setHex(0xd9c2a6); trunkMat.roughness = 0.92; trunkMat.needsUpdate = true;
+      });
       const leafTex = leafClusterTexture();
       const leafMat = new THREE.MeshStandardMaterial({
         map: leafTex, alphaTest: 0.28, side: THREE.DoubleSide, roughness: 0.92 });
@@ -1525,7 +1543,7 @@
         k.group.rotation.y = Math.sin(t * 0.8 + k.phase) * 0.4;
         bendKite(k, t, k.phase, 0.8);
       });
-      if (grassMesh) {
+      if (grassMesh && grassMesh.visible) {
         const d = dummy();
         const step = Q.tier === 'low' ? 2 : 1;
         for (let i = 0; i < grassMeta.length; i += step) {
@@ -1674,6 +1692,59 @@
     }
 
     applyGateUi();
+    async function loadVallamNature() {
+      try {
+        const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+        const loader = new GLTFLoader();
+        loader.setCrossOrigin('anonymous');
+        const fieldY = (x, z) => Math.max(0, (Math.hypot(x, z) - 52)) * 0.02;
+        function scatterField(url, count, minR, maxR, minClearX, minScale, maxScale, yOff, hideCb) {
+          loader.load(url, gltf => {
+            const sample = [];
+            gltf.scene.traverse(obj => { if (obj.isMesh && obj.geometry) sample.push(obj); });
+            if (!sample.length) return;
+            const trs = [];
+            let guard = 0;
+            while (trs.length < count && guard < count * 8) {
+              guard++;
+              const r = minR + Math.pow(Math.random(), 0.78) * (maxR - minR);
+              const th = Math.random() * Math.PI * 2;
+              const x = Math.cos(th) * r;
+              const z = Math.sin(th) * r * 0.85 - 12;
+              if (Math.abs(x) < minClearX && z > -78 && z < 18) continue;
+              trs.push({ x, y: fieldY(x, z) + yOff, z, yaw: Math.random() * Math.PI * 2, sc: minScale + Math.random() * (maxScale - minScale) });
+            }
+            if (!trs.length) return;
+            const dm = dummy();
+            sample.slice(0, 6).forEach(srcMesh => {
+              const im = new THREE.InstancedMesh(srcMesh.geometry, srcMesh.material, trs.length);
+              for (let i = 0; i < trs.length; i++) {
+                const tr = trs[i];
+                dm.position.set(tr.x, tr.y, tr.z);
+                dm.rotation.set(0, tr.yaw, 0);
+                dm.scale.setScalar(tr.sc);
+                dm.updateMatrix();
+                im.setMatrixAt(i, dm.matrix);
+              }
+              im.instanceMatrix.needsUpdate = true;
+              scene.add(im);
+            });
+            if (hideCb) hideCb();
+          }, undefined, err => { try { console.warn('[DP 3D] Patang CC0 model skipped:', url, err); } catch {} });
+        }
+        const nGrass = Q.tier === 'low' ? 140 : Q.tier === 'medium' ? 260 : 420;
+        const nFern  = Q.tier === 'low' ? 45  : Q.tier === 'medium' ? 80  : 120;
+        const nRock  = Q.tier === 'low' ? 16  : Q.tier === 'medium' ? 26  : 38;
+        // Same meter-calibrated Poly Haven CC0 models & URLs cached from Vallam Kali!
+        scatterField('https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/grass_bermuda_01/grass_bermuda_01_1k.gltf',
+          nGrass, 4.5, 48, 3.9, 18.0, 32.0, 0.04, () => { if (grassMesh) grassMesh.visible = false; });
+        scatterField('https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/fern_02/fern_02_1k.gltf',
+          nFern, 11, 54, 4.4, 2.2, 4.0, 0.06, null);
+        scatterField('https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/rock_moss_set_01/rock_moss_set_01_1k.gltf',
+          nRock, 5, 44, 3.8, 0.45, 0.90, -0.14, null);
+      } catch (e) {}
+    }
+
     initThree();
   </script>
 </body>
