@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maths Town: Class 10 Real Numbers | DP MATH WORLD</title>
+<meta name="description" content="Maths Town — a town game for CBSE Class 10 Real Numbers on DP MATH WORLD. Pack mangoes (prime factors), make gift baskets (HCF), watch a bus stop (LCM) and solve a tile puzzle (why √2 is irrational) to earn coins and stars.">
+<meta name="robots" content="noindex">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--sky:#bfe6ff;--card:#fff;--ink:#23213d;--go:#d6336c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--sky:#1b1f45;--card:#2b2f5e;--ink:#f3f2ff}}
+:root[data-theme=dark]{color-scheme:dark;--sky:#1b1f45;--card:#2b2f5e;--ink:#f3f2ff}
+*{box-sizing:border-box}body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.45 system-ui,sans-serif;text-align:center}
+main{max-width:480px;margin:auto;padding:12px}
+#hud{display:flex;justify-content:space-between;font-weight:800}
+.card{background:var(--card);border-radius:18px;padding:14px;margin:10px 0}
+.awn{height:26px;margin:-14px -14px 10px;border-radius:18px 18px 0 0;background:repeating-linear-gradient(90deg,var(--go) 0 30px,#fff 30px 60px)}
+button{font:inherit;font-weight:700;color:#fff;background:var(--go);border:0;border-bottom:5px solid #8c1c44;border-radius:14px;padding:11px 16px;margin:5px;cursor:pointer}
+button:active{transform:translateY(3px)}
+.back{display:inline-block;font-weight:700;font-size:.92rem;color:#fff;background:var(--go);border-bottom:5px solid #8c1c44;border-radius:14px;padding:11px 12px;margin:5px;text-decoration:none;white-space:nowrap}
+#hud{align-items:flex-start}#st{white-space:nowrap;padding-top:12px}button:disabled{opacity:.45}.wide{display:block;width:calc(100% - 10px)}
+.emo{font-size:3.4rem;animation:in .5s}@keyframes in{from{transform:translateX(-120px)}}
+.num{font-size:2.2rem;font-weight:800}.row{font-size:1.5rem;min-height:2em;overflow-wrap:anywhere}
+#msg{font-weight:700;min-height:3em}
+@media(prefers-reduced-motion:reduce){.emo{animation:none}}
+</style></head><body><main>
+<div id="hud"><span><a class="back" href="./#portal">← Class 10 Chapters</a><button id="home">🏠 Town</button></span><span id="st"></span></div>
+<div class="card"><div class="awn"></div><div id="g"></div></div><div id="msg" role="status"></div>
+</main><script>
+const $=i=>document.getElementById(i),g=$('g');
+let coins=0,hearts=3,stars=[0,0,0,0],timer;
+try{const s=JSON.parse(localStorage.getItem('dpMathsTown_v1')||localStorage.getItem('town'));if(s){coins=s.c;stars=s.s}}catch(e){}
+function hud(){$('st').textContent='🪙 '+coins+'  '+'❤️'.repeat(hearts)}
+function add(h,tag='div',cls,fn){const e=document.createElement(tag);e.innerHTML=h;if(cls)e.className=cls;if(fn)e.onclick=fn;g.append(e);return e}
+const say=t=>$('msg').innerHTML=t;
+const fac=n=>{const o={};for(let p=2;n>1;p++)while(n%p==0){o[p]=(o[p]||0)+1;n/=p}return Object.entries(o).map(([p,e])=>p+(e>1?'<sup>'+e+'</sup>':'')).join(' × ')};
+const places=[['🥭 Mango Packing','Prime factors'],['🎁 Gift Baskets','HCF'],['🚌 Bus Stop','LCM'],['🧱 Tile Workshop','Why √2 is irrational']];
+let at=0,n=0;
+function town(){clearInterval(timer);hearts=3;hud();g.innerHTML='';say('');add('<h2>Maths Town</h2>Serve customers, earn coins and stars.');
+places.forEach(([a,c],i)=>add(a+'<br><small>'+c+' '+'⭐'.repeat(stars[i])+'</small>','button','wide',()=>{at=i;n=0;hearts=3;next()}));add('➡️ Chapter 2: Polynomials','button','wide',()=>{location.href='maths-town-chapter-2.html'})}
+function miss(t){hearts--;hud();say('❌ '+t);if(!hearts){clearInterval(timer);g.innerHTML='';add('😢','div','emo');add('Out of hearts. The shop is closed for today.');add('Try again','button','',()=>{n=0;hearts=3;next()})}}
+function done(t){clearInterval(timer);coins+=20;hud();say('✅ '+t);g.querySelectorAll('button').forEach(b=>b.disabled=true);
+add(++n<(at==3?1:3)?'Next customer':'Close shop','button','wide',()=>{if(n<(at==3?1:3))return next();stars[at]=Math.max(stars[at],hearts);try{localStorage.setItem('dpMathsTown_v1',JSON.stringify({c:coins,s:stars}))}catch(e){}town()})}
+function next(){g.innerHTML='';say('');hud();add(['👩🏽','👴🏾','👦🏻'][n],'div','emo');[mango,gift,bus,tile][at]()}
+function mango(){const N=[84,72,180][n];let left=N,got=[];add('“Pack my '+N+' mangoes! Keep splitting them into <b>prime</b> groups.”');const v=add('🥭 × '+N,'div','num'),r=add('','div','row');
+[2,3,5,7,11].forEach(p=>add('📦 '+p,'button','',()=>{if(left%p)return miss(left+' cannot be split into '+p+' equal groups.');left/=p;got.push(p);v.innerHTML='🥭 × '+left;r.innerHTML='📦'.repeat(got.length)+'<br>'+got.join(' × ');say('');if(left==1)done(N+' = '+fac(N))}))}
+function gift(){const [a,b]=[[12,18],[24,36],[45,60]][n];let k=1;add('“I have '+a+' 🍎 and '+b+' 🍌. Make the <b>most</b> identical baskets with nothing left over.”');const v=add('','div','num'),r=add('','div','row');
+const draw=()=>{v.textContent='🧺 × '+k;r.innerHTML='Each basket: '+Math.floor(a/k)+' 🍎, '+Math.floor(b/k)+' 🍌<br><small>Left over: '+a%k+' 🍎, '+b%k+' 🍌</small>'};draw();
+add('➖','button','',()=>{k=Math.max(1,k-1);draw()});add('➕','button','',()=>{k++;draw()});
+add('Deliver baskets','button','wide',()=>{let x=a,y=b;while(y)[x,y]=[y,x%y];if(a%k||b%k)return miss('Some fruit is left over.');if(k<x)return miss('No leftovers, but you can make even more baskets.');done(a+' = '+fac(a)+'<br>'+b+' = '+fac(b)+'<br>HCF = '+fac(x)+' = '+x)})}
+function bus(){const [a,b]=[[4,6],[6,8],[9,12]][n],L=[12,24,36][n];let t=0;add('“The red bus comes every '+a+' minutes, the blue bus every '+b+' minutes. Both just left. Tap when they <b>first</b> arrive together!”');const v=add('⏱️ 0','div','num'),r=add('🛣️','div','row');
+const s=add('Start the clock','button','wide',()=>{s.disabled=true;go.disabled=false;say('');t=0;timer=setInterval(()=>{t++;v.textContent='⏱️ '+t+' min';r.textContent=(t%a?'':'🚌 Red ')+(t%b?'':'🚎 Blue')||'🛣️';if(t>L){clearInterval(timer);s.disabled=false;go.disabled=true;miss('You missed both buses.')}},900)});
+const go=add('🙋 Both are here!','button','wide',()=>{if(t==L)done(a+' = '+fac(a)+'<br>'+b+' = '+fac(b)+'<br>LCM = '+fac(L)+' = '+L+' minutes');else miss('They are not both here for the first time.')});go.disabled=true}
+function tile(){const s=['Suppose √2 = a/b, with a and b coprime.','Then 2b² = a².','So 2 divides a.','Put a = 2c. Then b² = 2c².','So 2 divides b too.','a and b cannot both be even if coprime. So √2 is irrational.'];
+add('“My square tile has 1 m sides, so its diagonal is √2 m. Can it be written as an exact fraction? Tap the proof in order.”');let k=0;const o=add('','ol');o.style.textAlign='left';
+[3,1,5,0,4,2].forEach(i=>{const b=add(s[i],'button','wide',()=>{if(i!=k)return miss('That step does not follow yet.');o.insertAdjacentHTML('beforeend','<li>'+s[i]+'</li>');b.remove();say('');if(++k==6)done('No fraction can equal √2!')})})}
+
+// --- No guest mode gate (Dibin, 2026-12-26) ---
+// Returning member/PIN sessions are recognised via the same
+// same-origin flags the 3D pages use; no valid flag = login
+// screen, never play. Client-side access control, not DRM.
+function readGateAccess(){try{var school=JSON.parse(localStorage.getItem('dpMathSchoolSession_v1')||'null');if(school&&school.expiresAt&&Date.now()<Number(school.expiresAt))return true}catch(e){}
+try{var rec=JSON.parse(localStorage.getItem('dp3dAccess_v1')||'null');if(rec&&rec.expiresAt&&Date.now()<Number(rec.expiresAt)&&(rec.level==='full'||rec.level==='teaser'))return true}catch(e){}return false}
+function loginGate(){clearInterval(timer);hud();g.innerHTML='';say('');
+add('🔐','div','emo');add('<h2>Login required</h2>🏘️ Maths Town is for registered members. Login/register free — during the trial Free Mode everything is free after login.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.');
+const a=add('🔐 Login / Register Free','button','wide',()=>{try{sessionStorage.setItem('dpPendingView_v1','maths-town')}catch(e){}location.href='./#member-login'});
+add('← Back to DP MATH WORLD','button','wide',()=>{location.href='./'})}
+$('home').onclick=()=>{if(readGateAccess())town();else loginGate()};
+if(readGateAccess())town();else loginGate();
+</script><style>.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none}@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}@media(prefers-reduced-motion:reduce){.pop{display:none}}</style>
+<script>
+const done0=done;done=t=>{done0(t);
+const cheer=['Brilliant!','You’re on a roll!','Super solving!','Your town is proud of you!'][Math.floor(Math.random()*4)];
+$('msg').insertAdjacentHTML('afterbegin','🌟 '+cheer+'<br>');
+for(let i=0;i<14;i++){const e=document.createElement('span');e.className='pop';e.textContent=['🎉','⭐','🪙'][i%3];e.style.left=Math.random()*90+'vw';e.style.animationDelay=Math.random()/2+'s';document.body.append(e);setTimeout(()=>e.remove(),2500)}
+const b=g.lastElementChild,f=b.onclick;
+if(/Finish|Close/.test(b.textContent))b.onclick=()=>{const j=(at+1)%places.length;f();const total=stars.reduce((x,y)=>x+y,0);
+const nb=add('🚀 Well done! You have '+total+' of 12 stars.<br>Play next: '+places[j][0],'button','wide',()=>{at=j;n=0;hearts=3;next()});g.prepend(nb)}};
+</script>
+</body></html>

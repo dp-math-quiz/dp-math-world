@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maths Town 2: Class 10 Polynomials | DP MATH WORLD</title>
+<meta name="description" content="Maths Town 2 — a town game for CBSE Class 10 Polynomials on DP MATH WORLD. Read a ball's path, count zeroes on park ramps, open lockers and build quadratic polynomials to earn coins.">
+<meta name="robots" content="noindex">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--sky:#d4f5dd;--card:#fff;--ink:#1d2b3a;--go:#6d3fd1}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--sky:#10261f;--card:#203a33;--ink:#effaf4}}
+:root[data-theme=dark]{color-scheme:dark;--sky:#10261f;--card:#203a33;--ink:#effaf4}
+*{box-sizing:border-box}body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.45 system-ui,sans-serif;text-align:center}
+main{max-width:480px;margin:auto;padding:12px}#hud{display:flex;justify-content:space-between;font-weight:800}
+.card{background:var(--card);border-radius:18px;padding:14px;margin:10px 0}
+button{font:inherit;font-weight:700;color:#fff;background:var(--go);border:0;border-bottom:5px solid #442685;border-radius:14px;padding:10px 15px;margin:4px;cursor:pointer}
+button:disabled{opacity:.45}
+.back{display:inline-block;font-weight:700;font-size:.92rem;color:#fff;background:var(--go);border-bottom:5px solid #442685;border-radius:14px;padding:10px 12px;margin:4px;text-decoration:none;white-space:nowrap}
+#hud{align-items:flex-start}#st{white-space:nowrap;padding-top:12px}.wide{display:block;width:calc(100% - 8px)}.num{font-size:1.7rem;font-weight:800}
+svg{width:100%;max-width:300px;color:var(--ink)}#msg{font-weight:700;min-height:3em}
+</style></head><body><main>
+<div id="hud"><span><a class="back" href="./#portal">← Class 10 Chapters</a><button id="home">🏠 Town</button></span><span id="st"></span></div>
+<div class="card" id="g"></div><div id="msg" role="status"></div>
+</main><script>
+const $=i=>document.getElementById(i),g=$('g');
+let coins=0,hearts=3,at=0,n=0,stars=[0,0,0,0];
+try{const s=JSON.parse(localStorage.getItem('dpMathsTown2_v1')||localStorage.getItem('town2'));if(s){coins=s.c;stars=s.s}}catch(e){}
+const hud=()=>$('st').textContent='🪙 '+coins+'  '+'❤️'.repeat(hearts),say=t=>$('msg').innerHTML=t;
+function add(h,tag='div',cls,fn){const e=document.createElement(tag);e.innerHTML=h;if(cls)e.className=cls;if(fn)e.onclick=fn;g.append(e);return e}
+const term=(k,v,first)=>!k?'':(k<0?' − ':first?'':' + ')+(Math.abs(k)==1&&v?'':Math.abs(k))+v;
+const poly=(a,b,c)=>term(a,'x²',1)+term(b,'x')+term(c,'');
+function graph(f){let p='';for(let x=-6;x<=6;x+=.2)p+=x*20+','+(-f(x)*20)+' ';let t='';for(let i=-5;i<=5;i++)t+='<path d="M'+i*20+' -4v8" stroke="currentColor"/><text x="'+i*20+'" y="17" font-size="10" text-anchor="middle" fill="currentColor">'+i+'</text>';
+add('<svg viewBox="-125 -125 250 250" role="img" aria-label="Graph"><path d="M-125 0H125M0 -125V125" stroke="currentColor"/>'+t+'<polyline points="'+p+'" fill="none" stroke="#f26b1d" stroke-width="4"/></svg>')}
+const places=[['🏏 Cricket Ground','Zeroes on a graph'],['🛹 Skate Park','Number of zeroes'],['🔐 Locker Room','Zeroes and coefficients'],['🏗️ Builder’s Yard','Forming a polynomial']];
+function town(){hearts=3;hud();say('');g.innerHTML='<h2>Maths Town 2</h2>Polynomials';places.forEach(([a,c],i)=>add(a+'<br><small>'+c+' '+'⭐'.repeat(stars[i])+'</small>','button','wide',()=>{at=i;n=0;hearts=3;next()}));add('⬅️ Chapter 1: Real Numbers','button','wide',()=>{location.href='maths-town.html'});add('➡️ Chapter 3: Pair of Linear Equations','button','wide',()=>{location.href='maths-town-chapter-3.html'})}
+function miss(t){hearts--;hud();say('❌ '+t);if(!hearts){g.innerHTML='😢 Out of hearts.<br>';add('Try again','button','',()=>{n=0;hearts=3;next()})}}
+function done(t){coins+=20;hud();say('✅ '+t);g.querySelectorAll('button').forEach(b=>b.disabled=true);n++;
+add(n<3?'Next':'Finish','button','wide',()=>{if(n<3)return next();stars[at]=Math.max(stars[at],hearts);try{localStorage.setItem('dpMathsTown2_v1',JSON.stringify({c:coins,s:stars}))}catch(e){}town()})}
+function next(){g.innerHTML='';say('');hud();[cricket,skate,locker,build][at]()}
+function cricket(){const [p,q]=[[-1,3],[1,5],[-4,2]][n],found=[];add('The orange line is the ball’s path, y = '+poly(-1,p+q,-p*q)+'. <b>Tap both zeroes</b>, where it meets the x-axis.');graph(x=>-(x-p)*(x-q)/2);
+for(let i=-5;i<=5;i++){const b=add(i,'button','',()=>{if(i!=p&&i!=q)return miss('The ball’s path does not cross there.');b.disabled=true;found.push(i);say('👍');if(found.length==2)done('Zeroes are '+p+' and '+q+'.')})}}
+function skate(){const [name,f,z]=[['x² − 4',x=>x*x-4,2],['x² + 2',x=>x*x/3+2,0],['x³ − 9x',x=>x*(x*x-9)/3,3]][n];add('A ramp has the shape of y = '+name+'. <b>How many zeroes</b> does it have?');graph(f);
+[0,1,2,3].forEach(k=>add(k,'button','',()=>k==z?done('It meets the x-axis '+z+' times.'):miss('Count the points on the x-axis.')))}
+function stepper(label,step){let v=0;const d=add('','div','num'),draw=()=>d.textContent=label+' = '+v;draw();add('➖','button','',()=>{v-=step;draw()});add('➕','button','',()=>{v+=step;draw()});return ()=>v}
+function locker(){const [a,b,c,x,y]=[[1,-5,6,2,3],[1,-2,-8,-2,4],[2,-7,3,.5,3]][n];add('The locker code is the two zeroes of<div class="num">'+poly(a,b,c)+'</div><small>Sum = −b/a, product = c/a</small>');const u=stepper('α',.5),w=stepper('β',.5);
+add('🔓 Open locker','button','wide',()=>{if(Math.min(u(),w())==x&&Math.max(u(),w())==y)done('α + β = '+(x+y)+', αβ = '+x*y);else miss('Check the sum and the product.')})}
+function build(){const [x,y]=[[1,4],[-3,2],[-2,-5]][n],S=x+y,P=x*y;add('Build an arch with zeroes <b>'+x+'</b> and <b>'+y+'</b>. Set b and c in x² + bx + c.');const b=stepper('b',1),c=stepper('c',1);
+add('🏗️ Build','button','wide',()=>{if(b()==-S&&c()==P)done(poly(1,-S,P)+'<br>Sum = '+S+', product = '+P);else miss('Use x² − (sum)x + product.')})}
+
+// --- No guest mode gate (Dibin, 2026-12-26) ---
+// Returning member/PIN sessions are recognised via the same
+// same-origin flags the 3D pages use; no valid flag = login
+// screen, never play. Client-side access control, not DRM.
+function readGateAccess(){try{var school=JSON.parse(localStorage.getItem('dpMathSchoolSession_v1')||'null');if(school&&school.expiresAt&&Date.now()<Number(school.expiresAt))return true}catch(e){}
+try{var rec=JSON.parse(localStorage.getItem('dp3dAccess_v1')||'null');if(rec&&rec.expiresAt&&Date.now()<Number(rec.expiresAt)&&(rec.level==='full'||rec.level==='teaser'))return true}catch(e){}return false}
+function loginGate(){hud();g.innerHTML='';say('');
+add('🔐','div','num');add('<h2>Login required</h2>🏘️ Maths Town is for registered members. Login/register free — during the trial Free Mode everything is free after login.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.');
+add('🔐 Login / Register Free','button','wide',()=>{try{sessionStorage.setItem('dpPendingView_v1','maths-town-2')}catch(e){}location.href='./#member-login'});
+add('← Back to DP MATH WORLD','button','wide',()=>{location.href='./'})}
+$('home').onclick=()=>{if(readGateAccess())town();else loginGate()};
+if(readGateAccess())town();else loginGate();
+</script><style>.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none}@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}@media(prefers-reduced-motion:reduce){.pop{display:none}}</style>
+<script>
+const done0=done;done=t=>{done0(t);
+const cheer=['Brilliant!','You’re on a roll!','Super solving!','Your town is proud of you!'][Math.floor(Math.random()*4)];
+$('msg').insertAdjacentHTML('afterbegin','🌟 '+cheer+'<br>');
+for(let i=0;i<14;i++){const e=document.createElement('span');e.className='pop';e.textContent=['🎉','⭐','🪙'][i%3];e.style.left=Math.random()*90+'vw';e.style.animationDelay=Math.random()/2+'s';document.body.append(e);setTimeout(()=>e.remove(),2500)}
+const b=g.lastElementChild,f=b.onclick;
+if(/Finish|Close/.test(b.textContent))b.onclick=()=>{const j=(at+1)%places.length;f();const total=stars.reduce((x,y)=>x+y,0);
+const nb=add('🚀 Well done! You have '+total+' of 12 stars.<br>Play next: '+places[j][0],'button','wide',()=>{at=j;n=0;hearts=3;next()});g.prepend(nb)}};
+</script>
+</body></html>

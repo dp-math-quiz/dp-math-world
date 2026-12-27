@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maths Town 9: Class 10 Heights and Distances | DP MATH WORLD</title>
+<meta name="description" content="A town game for CBSE Class 10 heights and distances. Players watch from a lighthouse, rescue with ladders, fly drones and survey towers.">
+<meta name="robots" content="noindex">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--sky:#ffe0ec;--card:#fff;--ink:#1d2b3a;--go:#6d3fd1}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--sky:#2a101d;--card:#451c31;--ink:#fff6ea}}
+:root[data-theme=dark]{color-scheme:dark;--sky:#2a101d;--card:#451c31;--ink:#fff6ea}
+*{box-sizing:border-box}body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.45 system-ui,sans-serif;text-align:center}
+main{max-width:480px;margin:auto;padding:12px}#hud{display:flex;justify-content:space-between;font-weight:800}
+.card{background:var(--card);border-radius:18px;padding:14px;margin:10px 0}
+button{font:inherit;font-weight:700;color:#fff;background:var(--go);border:0;border-bottom:5px solid #442685;border-radius:14px;padding:10px 15px;margin:4px;cursor:pointer}
+button:disabled{opacity:.45}
+.back{display:inline-block;font-weight:700;font-size:.92rem;color:#fff;background:var(--go);border-bottom:5px solid #442685;border-radius:14px;padding:10px 12px;margin:4px;text-decoration:none;white-space:nowrap}
+#hud{align-items:flex-start}#st{white-space:nowrap;padding-top:12px}.wide{display:block;width:calc(100% - 8px)}.num{font-size:1.7rem;font-weight:800}
+svg{width:100%;max-width:300px;color:var(--ink)}#msg{font-weight:700;min-height:3em}
+</style></head><body><main>
+<div id="hud"><span><a class="back" href="./#portal">← Class 10 Chapters</a><button id="home">🏠 Town</button></span><span id="st"></span></div>
+<div class="card" id="g"></div><div id="msg" role="status"></div>
+</main><script>
+const $=i=>document.getElementById(i),g=$('g');
+let coins=0,hearts=3,at=0,n=0,stars=[0,0,0,0];
+try{const s=JSON.parse(localStorage.getItem('dpMathsTown9_v1')||localStorage.getItem('town9'));if(s){coins=s.c;stars=s.s}}catch(e){}
+const hud=()=>$('st').textContent='🪙 '+coins+'  '+'❤️'.repeat(hearts),say=t=>$('msg').innerHTML=t;
+function add(h,tag='div',cls,fn){const e=document.createElement(tag);e.innerHTML=h;if(cls)e.className=cls;if(fn)e.onclick=fn;g.append(e);return e}
+const places=[['🗼 Lighthouse Watch','Angle of depression'],['🚒 Fire Rescue','Ladders and heights'],['🚁 Drone Pilot','Angle of elevation'],['📐 Surveyor’s Camp','Two angles']];
+function town(){hearts=3;hud();say('');g.innerHTML='<h2>Maths Town 9</h2>Applications of Trigonometry';places.forEach(([a,c],i)=>add(a+'<br><small>'+c+' '+'⭐'.repeat(stars[i])+'</small>','button','wide',()=>{at=i;n=0;hearts=3;next()}));add('➡️ Chapter 10: Circles','button','wide',()=>{location.href='maths-town-chapter-10.html'});add('⬅️ Chapter 8: Introduction to Trigonometry','button','wide',()=>{location.href='maths-town-chapter-8.html'})}
+function miss(t){hearts--;hud();say('❌ '+t);if(!hearts){g.innerHTML='💪 So close! You can do it.<br>';add('Try again','button','',()=>{n=0;hearts=3;next()})}}
+function done(t){coins+=20;hud();say('✅ '+t);g.querySelectorAll('button').forEach(b=>b.disabled=true);n++;
+add(n<3?'Next':'Finish','button','wide',()=>{if(n<3)return next();stars[at]=Math.max(stars[at],hearts);try{localStorage.setItem('dpMathsTown9_v1',JSON.stringify({c:coins,s:stars}))}catch(e){}town()})}
+function next(){g.innerHTML='';say('');hud();[light,rescue,drone,survey][at]()}
+function pick(q,opts,ans,ok,tip){add(q);opts.forEach(o=>add(o,'button','',()=>o===ans?done(ok):miss(tip)))}
+const ask=(Q,tip)=>{const [q,o,x,w]=Q[n];pick(q,o,x,w,tip)};
+function light(){ask([['🗼 From a 30 m lighthouse, a boat is seen at an angle of depression of 30°. How far is the boat from its base?',['30√3 m','10√3 m','60 m'],'30√3 m','d = 30 / tan 30° = 30√3 m'],['🗼 From a 50 m lighthouse, the angle of depression of a boat is 45°. How far is it?',['25 m','50 m','50√2 m'],'50 m','d = 50 / tan 45° = 50 m'],['🗼 From a 60 m lighthouse, the angle of depression of a boat is 60°. How far is it?',['60√3 m','30 m','20√3 m'],'20√3 m','d = 60 / tan 60° = 20√3 m']],'The angle of depression equals the angle of elevation from the boat.')}
+function rescue(){ask([['🚒 A window is 9√3 m high. The ladder makes 60° with the ground. How long must the ladder be?',['18 m','9 m','27 m'],'18 m','L = 9√3 / sin 60° = 18 m'],['🚒 A window is 6 m high. The ladder makes 30° with the ground. Find its length.',['6√3 m','12 m','3 m'],'12 m','L = 6 / sin 30° = 12 m'],['🚒 A window is 10 m high. The ladder makes 45° with the ground. Find its length.',['10 m','20 m','10√2 m'],'10√2 m','L = 10 / sin 45° = 10√2 m']],'The ladder is the hypotenuse, so use sine.')}
+function drone(){ask([['🚁 You are 40 m from the point below a drone. Its angle of elevation is 30°. How high is it?',['40√3 m','40/√3 m','20 m'],'40/√3 m','h = 40 × tan 30°'],['🚁 From 25 m away, the angle of elevation is 60°. How high is the drone?',['25√3 m','25/√3 m','50 m'],'25√3 m','h = 25 × tan 60°'],['🚁 From 70 m away, the angle of elevation is 45°. How high is the drone?',['35 m','70√2 m','70 m'],'70 m','h = 70 × tan 45°']],'Use tan θ = height / distance. Ignore your own height.')}
+function survey(){ask([['📐 A tower’s top is seen at 30°. You walk 20 m towards it and now see it at 60°. How tall is it?',['10√3 m','20√3 m','10 m'],'10√3 m','h√3 − h/√3 = 20, so h = 10√3 m'],['📐 A tower’s top is seen at 30°. After walking 40 m closer, it is 60°. How tall is it?',['40√3 m','20√3 m','20 m'],'20√3 m','h√3 − h/√3 = 40, so h = 20√3 m'],['📐 From 20 m away, a building’s top is at 45° and the top of a flag on it is at 60°. How long is the flagstaff?',['20√3 m','20 m','20(√3 − 1) m'],'20(√3 − 1) m','Flag = 20 tan 60° − 20 tan 45°']],'Draw both right triangles and use tan in each.')}
+
+// --- No guest mode + Premium chapter gate (Dibin, 2026-12-26/27) ---
+// Chapter 9 is beyond the free first-2 chapters: Payment Mode free
+// members are Premium-locked exactly like the chapter quiz.
+// Main site refreshes dp3dAccess_v1 with a class10 flag only when
+// the Class 10 pack is active (Premium/Free Mode/Admin); school
+// PIN session recognised directly. Guest = login screen, free
+// member = Premium screen, never play. Client-side, not DRM.
+function readGateAccess(){try{var school=JSON.parse(localStorage.getItem('dpMathSchoolSession_v1')||'null');if(school&&school.expiresAt&&Date.now()<Number(school.expiresAt))return 'full'}catch(e){}
+try{var rec=JSON.parse(localStorage.getItem('dp3dAccess_v1')||'null');if(rec&&rec.expiresAt&&Date.now()<Number(rec.expiresAt)){if(rec.class10===true)return 'full';if(rec.level==='full'||rec.level==='teaser')return 'premium'}}catch(e){}return 'login'}
+function loginGate(){hud();g.innerHTML='';say('');
+add('🔐','div','num');add('<h2>Login required</h2>🏘️ Maths Town is for registered members. Login/register free — during the trial Free Mode everything is free after login.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.');
+add('🔐 Login / Register Free','button','wide',()=>{try{sessionStorage.setItem('dpPendingView_v1','maths-town-9')}catch(e){}location.href='./#member-login'});
+add('← Back to DP MATH WORLD','button','wide',()=>{location.href='./'})}
+function premiumGate(){hud();g.innerHTML='';say('');
+add('🔒','div','num');add('<h2>Premium chapter</h2>🏘️ Maths Town 9 (Class 10 Chapter 9) is a Premium chapter, like the Chapter 3 quiz. Chapters 1–2 are free to play.');
+add('⭐ Go Premium — Class 10 Pack ₹99/month','button','wide',()=>{window.open('https://wa.me/919747955576?text='+encodeURIComponent('Namaste, I want the DP MATH WORLD Class 10 Premium Pack (₹99/month).'),'_blank')});
+add('🆓 Play Chapter 2: Polynomials (Free)','button','wide',()=>{location.href='maths-town-chapter-2.html'});
+add('← Class 10 Chapters','button','wide',()=>{location.href='./#portal'})}
+function gateScreen(){const a=readGateAccess();if(a==='full')town();else if(a==='premium')premiumGate();else loginGate()}
+$('home').onclick=gateScreen;
+gateScreen();
+</script><style>.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none}@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}@media(prefers-reduced-motion:reduce){.pop{display:none}}</style>
+<script>
+const done0=done;done=t=>{done0(t);
+const cheer=['Brilliant!','You’re on a roll!','Super solving!','Your town is proud of you!'][Math.floor(Math.random()*4)];
+$('msg').insertAdjacentHTML('afterbegin','🌟 '+cheer+'<br>');
+for(let i=0;i<14;i++){const e=document.createElement('span');e.className='pop';e.textContent=['🎉','⭐','🪙'][i%3];e.style.left=Math.random()*90+'vw';e.style.animationDelay=Math.random()/2+'s';document.body.append(e);setTimeout(()=>e.remove(),2500)}
+const b=g.lastElementChild,f=b.onclick;
+if(/Finish|Close/.test(b.textContent))b.onclick=()=>{const j=(at+1)%places.length;f();const total=stars.reduce((x,y)=>x+y,0);
+const nb=add('🚀 Well done! You have '+total+' of 12 stars.<br>Play next: '+places[j][0],'button','wide',()=>{at=j;n=0;hearts=3;next()});g.prepend(nb)}};
+</script>
+</body></html>

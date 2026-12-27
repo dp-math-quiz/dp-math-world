@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maths Town 7: Class 10 Coordinate Geometry | DP MATH WORLD</title>
+<meta name="description" content="A town game for CBSE Class 10 coordinate geometry. Players read a treasure map, plan deliveries, find a halfway café and lay a water pipe.">
+<meta name="robots" content="noindex">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--sky:#ffe0ec;--card:#fff;--ink:#1d2b3a;--go:#6d3fd1}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--sky:#2a101d;--card:#451c31;--ink:#fff6ea}}
+:root[data-theme=dark]{color-scheme:dark;--sky:#2a101d;--card:#451c31;--ink:#fff6ea}
+*{box-sizing:border-box}body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.45 system-ui,sans-serif;text-align:center}
+main{max-width:480px;margin:auto;padding:12px}#hud{display:flex;justify-content:space-between;font-weight:800}
+.card{background:var(--card);border-radius:18px;padding:14px;margin:10px 0}
+button{font:inherit;font-weight:700;color:#fff;background:var(--go);border:0;border-bottom:5px solid #442685;border-radius:14px;padding:10px 15px;margin:4px;cursor:pointer}
+button:disabled{opacity:.45}
+.back{display:inline-block;font-weight:700;font-size:.92rem;color:#fff;background:var(--go);border-bottom:5px solid #442685;border-radius:14px;padding:10px 12px;margin:4px;text-decoration:none;white-space:nowrap}
+#hud{align-items:flex-start}#st{white-space:nowrap;padding-top:12px}.wide{display:block;width:calc(100% - 8px)}.num{font-size:1.7rem;font-weight:800}
+svg{width:100%;max-width:300px;color:var(--ink)}#msg{font-weight:700;min-height:3em}
+</style></head><body><main>
+<div id="hud"><span><a class="back" href="./#portal">← Class 10 Chapters</a><button id="home">🏠 Town</button></span><span id="st"></span></div>
+<div class="card" id="g"></div><div id="msg" role="status"></div>
+</main><script>
+const $=i=>document.getElementById(i),g=$('g');
+let coins=0,hearts=3,at=0,n=0,stars=[0,0,0,0];
+try{const s=JSON.parse(localStorage.getItem('dpMathsTown7_v1')||localStorage.getItem('town7'));if(s){coins=s.c;stars=s.s}}catch(e){}
+const hud=()=>$('st').textContent='🪙 '+coins+'  '+'❤️'.repeat(hearts),say=t=>$('msg').innerHTML=t;
+function add(h,tag='div',cls,fn){const e=document.createElement(tag);e.innerHTML=h;if(cls)e.className=cls;if(fn)e.onclick=fn;g.append(e);return e}
+const places=[['🗺️ Treasure Map','Reading coordinates'],['📦 Delivery Run','Distance formula'],['☕ Midway Café','Midpoint formula'],['🚰 Water Pipeline','Section formula']];
+function town(){hearts=3;hud();say('');g.innerHTML='<h2>Maths Town 7</h2>Coordinate Geometry';places.forEach(([a,c],i)=>add(a+'<br><small>'+c+' '+'⭐'.repeat(stars[i])+'</small>','button','wide',()=>{at=i;n=0;hearts=3;next()}));add('➡️ Chapter 8: Introduction to Trigonometry','button','wide',()=>{location.href='maths-town-chapter-8.html'});add('⬅️ Chapter 6: Triangles','button','wide',()=>{location.href='maths-town-chapter-6.html'})}
+function miss(t){hearts--;hud();say('❌ '+t);if(!hearts){g.innerHTML='💪 So close! You can do it.<br>';add('Try again','button','',()=>{n=0;hearts=3;next()})}}
+function done(t){coins+=20;hud();say('✅ '+t);g.querySelectorAll('button').forEach(b=>b.disabled=true);n++;
+add(n<3?'Next':'Finish','button','wide',()=>{if(n<3)return next();stars[at]=Math.max(stars[at],hearts);try{localStorage.setItem('dpMathsTown7_v1',JSON.stringify({c:coins,s:stars}))}catch(e){}town()})}
+function next(){g.innerHTML='';say('');hud();[map,run,cafe,pipeline][at]()}
+function pick(q,opts,ans,ok,tip){add(q);opts.forEach(o=>add(o,'button','',()=>o===ans?done(ok):miss(tip)))}
+function map(){const [x,y,o]=[[3,2,['(2, 3)','(3, 2)','(3, −2)']],[-4,1,['(1, −4)','(4, 1)','(−4, 1)']],[-2,-3,['(−2, −3)','(−3, −2)','(2, −3)']]][n],f=v=>String(v).replace('-','−');let h='';for(let i=-5;i<=5;i++)h+='<path d="M'+i*20+' -100V100M-100 '+i*20+'H100" stroke="currentColor" opacity="'+(i?.2:1)+'"/>'+(i?'<text x="'+i*20+'" y="11" font-size="9">'+i+'</text><text x="-11" y="'+(3-i*20)+'" font-size="9">'+i+'</text>':'');
+pick('Where is the treasure?<br><svg viewBox="-110 -110 220 220" style="max-width:250px" fill="currentColor" text-anchor="middle">'+h+'<text x="'+x*20+'" y="'+(7-y*20)+'" font-size="20">💎</text></svg>',o,'('+f(x)+', '+f(y)+')','Found it! Go across first, then up or down.','Read x first, then y.')}
+function run(){const [p,q,o,d,w]=[['(1, 1)','(4, 5)',[5,6,7],5,'√(3² + 4²) = 5'],['(−2, −1)','(4, 7)',[8,10,14],10,'√(6² + 8²) = 10'],['(0, 0)','(5, 12)',[11,13,17],13,'√(5² + 12²) = 13']][n];pick('📦 The shop is at '+p+' and the house is at '+q+'. How many km is the straight-line distance?',o,d,w,'Use √((x₂ − x₁)² + (y₂ − y₁)²).')}
+function cafe(){const [p,q,o,m]=[['(2, 4)','(6, 8)',['(4, 6)','(8, 12)','(2, 2)'],'(4, 6)'],['(−3, 1)','(5, 3)',['(4, 1)','(1, 2)','(2, 4)'],'(1, 2)'],['(−4, −2)','(2, 6)',['(3, 4)','(−2, 4)','(−1, 2)'],'(−1, 2)']][n];pick('☕ Two friends live at '+p+' and '+q+'. Where is the café exactly halfway?',o,m,'Midpoint = '+m,'Find the average of the x values and of the y values.')}
+function pipeline(){const [p,q,r,o,x]=[['(1, 2)','(7, 8)','1 : 2',['(3, 4)','(5, 6)','(4, 5)'],'(3, 4)'],['(−2, 1)','(8, 6)','2 : 3',['(4, 4)','(2, 3)','(3, 2)'],'(2, 3)'],['(0, −3)','(8, 5)','3 : 1',['(2, −1)','(4, 1)','(6, 3)'],'(6, 3)']][n];pick('🚰 A pipe runs from A'+p+' to B'+q+'. Fix a tap dividing AB in the ratio '+r+'.',o,x,'Tap fixed at '+x,'Use ((mx₂ + nx₁)/(m + n), (my₂ + ny₁)/(m + n)).')}
+
+// --- No guest mode + Premium chapter gate (Dibin, 2026-12-26/27) ---
+// Chapter 7 is beyond the free first-2 chapters: Payment Mode free
+// members are Premium-locked exactly like the chapter quiz.
+// Main site refreshes dp3dAccess_v1 with a class10 flag only when
+// the Class 10 pack is active (Premium/Free Mode/Admin); school
+// PIN session recognised directly. Guest = login screen, free
+// member = Premium screen, never play. Client-side, not DRM.
+function readGateAccess(){try{var school=JSON.parse(localStorage.getItem('dpMathSchoolSession_v1')||'null');if(school&&school.expiresAt&&Date.now()<Number(school.expiresAt))return 'full'}catch(e){}
+try{var rec=JSON.parse(localStorage.getItem('dp3dAccess_v1')||'null');if(rec&&rec.expiresAt&&Date.now()<Number(rec.expiresAt)){if(rec.class10===true)return 'full';if(rec.level==='full'||rec.level==='teaser')return 'premium'}}catch(e){}return 'login'}
+function loginGate(){hud();g.innerHTML='';say('');
+add('🔐','div','num');add('<h2>Login required</h2>🏘️ Maths Town is for registered members. Login/register free — during the trial Free Mode everything is free after login.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.');
+add('🔐 Login / Register Free','button','wide',()=>{try{sessionStorage.setItem('dpPendingView_v1','maths-town-7')}catch(e){}location.href='./#member-login'});
+add('← Back to DP MATH WORLD','button','wide',()=>{location.href='./'})}
+function premiumGate(){hud();g.innerHTML='';say('');
+add('🔒','div','num');add('<h2>Premium chapter</h2>🏘️ Maths Town 7 (Class 10 Chapter 7) is a Premium chapter, like the Chapter 3 quiz. Chapters 1–2 are free to play.');
+add('⭐ Go Premium — Class 10 Pack ₹99/month','button','wide',()=>{window.open('https://wa.me/919747955576?text='+encodeURIComponent('Namaste, I want the DP MATH WORLD Class 10 Premium Pack (₹99/month).'),'_blank')});
+add('🆓 Play Chapter 2: Polynomials (Free)','button','wide',()=>{location.href='maths-town-chapter-2.html'});
+add('← Class 10 Chapters','button','wide',()=>{location.href='./#portal'})}
+function gateScreen(){const a=readGateAccess();if(a==='full')town();else if(a==='premium')premiumGate();else loginGate()}
+$('home').onclick=gateScreen;
+gateScreen();
+</script><style>.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none}@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}@media(prefers-reduced-motion:reduce){.pop{display:none}}</style>
+<script>
+const done0=done;done=t=>{done0(t);
+const cheer=['Brilliant!','You’re on a roll!','Super solving!','Your town is proud of you!'][Math.floor(Math.random()*4)];
+$('msg').insertAdjacentHTML('afterbegin','🌟 '+cheer+'<br>');
+for(let i=0;i<14;i++){const e=document.createElement('span');e.className='pop';e.textContent=['🎉','⭐','🪙'][i%3];e.style.left=Math.random()*90+'vw';e.style.animationDelay=Math.random()/2+'s';document.body.append(e);setTimeout(()=>e.remove(),2500)}
+const b=g.lastElementChild,f=b.onclick;
+if(/Finish|Close/.test(b.textContent))b.onclick=()=>{const j=(at+1)%places.length;f();const total=stars.reduce((x,y)=>x+y,0);
+const nb=add('🚀 Well done! You have '+total+' of 12 stars.<br>Play next: '+places[j][0],'button','wide',()=>{at=j;n=0;hearts=3;next()});g.prepend(nb)}};
+</script>
+</body></html>
