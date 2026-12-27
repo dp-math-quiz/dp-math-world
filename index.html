@@ -2007,7 +2007,7 @@
     if(b&&(b.classList.contains('focus-mode')||b.classList.contains('quiz-clean-mode')))return false;
     return true;
   };</script>
-  <link rel="stylesheet" href="polish.css?v=20261227-sbcontrast1" />
+  <link rel="stylesheet" href="polish.css?v=20261227-visitorstats1" />
 
   <style>
     /* Sanjivani Ramanujan Quiz — premium board stage (Maths Day house competition, temporary) */
@@ -2448,9 +2448,10 @@
       </section>
       <section class="lp-section lp-card" id="legalPrivacy" style="display:none;">
         <h3 class="lp-h">Privacy Policy — DP MATH WORLD</h3>
-        <p class="lp-note">Last updated: 21 December 2026.</p>
+        <p class="lp-note">Last updated: 27 December 2026.</p>
         <p class="lp-note"><strong>What we collect.</strong> Name, mobile number, class/exam, school/place, Google account email (for login), test scores and weak-topic statistics, pack activation/expiry dates, and messages you send to the admin. School PIN students: name, class and division given by the teacher.</p>
         <p class="lp-note"><strong>Why.</strong> To run your account, show your private score card and progress, activate packs you paid for, prevent duplicate accounts, and reply to your messages. We send WhatsApp pack reminders/offers only if you ticked the optional consent box at registration.</p>
+        <p class="lp-note"><strong>Anonymous visitor statistics.</strong> We count visits in aggregate only — how many visits per day, which section was opened, and the device type (mobile, tablet or desktop). We do not store your IP address, location, name or phone number for this, and we use no tracking cookies or advertising trackers.</p>
         <p class="lp-note"><strong>Children.</strong> If the student is under 18, a parent/guardian must give consent at registration. We do not show ads, do not do targeted advertising or behavioural tracking of children, and do not sell personal data to anyone.</p>
         <p class="lp-note"><strong>Who can see it.</strong> Your scores and profile are visible only to you and the admin/teacher. Data is stored with Google Firebase (Firestore/Auth). Payment is made directly by UPI; we never see or store your card, bank, or UPI PIN details.</p>
         <p class="lp-note"><strong>Your rights.</strong> You may ask us to correct your details, withdraw marketing consent, or delete your account and data. Members with an active pack (or any registered member during a free-access launch offer) can use the Message Admin facility in their profile; anyone can email dibinstars@gmail.com or message on WhatsApp. We will act on verified requests within a reasonable time, normally within one month.</p>
@@ -3138,6 +3139,14 @@
           </div>
         </div>
 
+        <div id="visitorStatsCard" style="border:1.5px solid #bfdbfe; background:#eff6ff; border-radius:12px; padding:1rem 1.1rem; margin-bottom:1rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+            <div style="font-weight:800; color:var(--india-navy); font-size:1rem;">👀 Visitor Analytics <span style="font-weight:600; color:#64748b; font-size:0.82rem;">(anonymous counts only — no IP, location or personal data)</span></div>
+            <button type="button" class="mini-action-btn" onclick="loadVisitorStats()">🔄 Refresh</button>
+          </div>
+          <div id="visitorStatsBody" style="font-size:0.88rem; color:#334155; margin-top:0.6rem;">Tap Refresh to load visitor counts. If it says permission denied, publish the updated firestore.rules once in Firebase console.</div>
+        </div>
+
         <div id="paymentModeCard" style="border:1.5px solid #fed7aa; background:#fff7ed; border-radius:12px; padding:1rem 1.1rem; margin-bottom:1rem;">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap;">
             <div>
@@ -3613,6 +3622,7 @@
       where,
       writeBatch,
       runTransaction,
+      increment,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
     import {
@@ -3948,6 +3958,27 @@
     };
     window.firebaseDeleteFlaggedQuestion = async function (id) {
       await deleteDoc(doc(db, "flagged_questions", id));
+    };
+
+    // Visitor analytics (2026-12-27): aggregate counters only.
+    // One doc per IST date: { date, total, pages:{view:n},
+    // devices:{mobile|tablet|desktop:n}, updatedAt }.
+    // NO IP, location, name, phone, cookie or user id is stored.
+    window.firebaseCountVisit = async function (page, device) {
+      var ist = new Date(Date.now() + (5.5 * 60 + new Date().getTimezoneOffset()) * 60000);
+      var date = ist.toISOString().slice(0, 10);
+      var pages = {}; pages[page] = increment(1);
+      var devices = {}; devices[device] = increment(1);
+      await setDoc(doc(db, "visitor_stats", date),
+        { date: date, total: increment(1), pages: pages,
+          devices: devices, updatedAt: serverTimestamp() },
+        { merge: true });
+    };
+    window.firebaseListVisitorStats = async function () {
+      const snap = await getDocs(collection(db, "visitor_stats"));
+      const items = [];
+      snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+      return items.sort((a, b) => String(a.date).localeCompare(String(b.date)));
     };
 
     window.firebaseSignOutUser = async function () {
@@ -9328,7 +9359,59 @@ if (typeof module !== "undefined" && module.exports) {
         }, function () { dpSectionPlaceholder("kerala-scert", true); });
       }
     }
+    /* Visitor analytics: count each section once per browser
+       session (sessionStorage only, no cookie, no personal data).
+       Fire-and-forget; failure never blocks the page. */
+    function dpCountVisit(view) {
+      try {
+        if (["admin"].indexOf(view) !== -1) return;
+        var key = "dpVisitCounted_" + view;
+        if (sessionStorage.getItem(key)) return;
+        sessionStorage.setItem(key, "1");
+        var w = window.innerWidth || 0;
+        var device = w < 768 ? "mobile" : (w < 1024 ? "tablet" : "desktop");
+        var tries = 0;
+        (function attempt() {
+          if (typeof window.firebaseCountVisit === "function") {
+            window.firebaseCountVisit(view, device).catch(function () {});
+          } else if (++tries < 20) { setTimeout(attempt, 500); }
+        })();
+      } catch (e) {}
+    }
+    function loadVisitorStats() {
+      var body = document.getElementById("visitorStatsBody");
+      if (!body) return;
+      body.textContent = "Loading…";
+      if (typeof window.firebaseListVisitorStats !== "function") {
+        body.textContent = "Firebase not ready yet — wait a moment and tap Refresh.";
+        return;
+      }
+      window.firebaseListVisitorStats().then(function (rows) {
+        if (!rows.length) { body.textContent = "No visits counted yet. Counts start after the updated firestore.rules are published."; return; }
+        var ist = new Date(Date.now() + (5.5 * 60 + new Date().getTimezoneOffset()) * 60000);
+        var today = ist.toISOString().slice(0, 10);
+        var totalAll = 0, totalToday = 0, total7 = 0, pages = {}, devices = {};
+        rows.forEach(function (r, i) {
+          var t = Number(r.total) || 0; totalAll += t;
+          if (r.date === today) totalToday = t;
+          if (i >= rows.length - 7) total7 += t;
+          Object.keys(r.pages || {}).forEach(function (k) { pages[k] = (pages[k] || 0) + (Number(r.pages[k]) || 0); });
+          Object.keys(r.devices || {}).forEach(function (k) { devices[k] = (devices[k] || 0) + (Number(r.devices[k]) || 0); });
+        });
+        function top(obj) {
+          return Object.keys(obj).sort(function (a, b) { return obj[b] - obj[a]; })
+            .map(function (k) { return k + ": " + obj[k]; }).join(" · ") || "—";
+        }
+        var last = rows.slice(-7).map(function (r) { return r.date + ": " + (Number(r.total) || 0); }).join(" · ");
+        body.innerHTML = "<strong>Today: " + totalToday + "</strong> · Last 7 days: " + total7 +
+          " · All time: " + totalAll + "<br>Sections — " + top(pages) +
+          "<br>Devices — " + top(devices) + "<br>Daily — " + last;
+      }).catch(function () {
+        body.textContent = "⚠️ Could not load (permission denied?). Publish the updated firestore.rules in Firebase console once, then tap Refresh.";
+      });
+    }
     function lpApplyView(view) {
+      dpCountVisit(view);
       if (view !== "foundation" && typeof dpStopAllAudio === "function") dpStopAllAudio();
       var landing = document.getElementById("landingView");
       var free = document.getElementById("freeTestView");
