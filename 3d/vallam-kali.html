@@ -754,7 +754,7 @@
     // ---------- Async Poly Haven CC0 Photoscanned 3D Models (Grass, Ferns, Mossy Rocks!) ----------
     const gltfLoader = new GLTFLoader();
     gltfLoader.setCrossOrigin('anonymous');
-    function scatterGltf(url, count, minD, maxD, minScale, maxScale, hideFallback) {
+    function scatterGltf(url, count, minD, maxD, minScale, maxScale, yOffset, hideFallback) {
       gltfLoader.load(url, (gltf) => {
         const sample = [];
         gltf.scene.traverse(obj => { if (obj.isMesh && obj.geometry) sample.push(obj); });
@@ -765,7 +765,7 @@
           const dist = minD + Math.random() * (maxD - minD);
           const x = side * (16.3 + dist);
           const z = 12 - Math.random() * 175;
-          const y = Math.max(-0.08, (dist / 12) * 2.1 - 0.42) + Math.sin(z * 0.08 + side) * 0.25;
+          const y = Math.max(-0.2, (dist / 12) * 2.1 - 0.35) + Math.sin(z * 0.08 + side) * 0.28 + (yOffset || 0);
           transforms.push({ x, y, z, yaw: Math.random() * Math.PI * 2, sc: minScale + Math.random() * (maxScale - minScale) });
         }
         const dm = new THREE.Object3D();
@@ -785,9 +785,10 @@
         if (hideFallback) hideFallback();
       }, undefined, (err) => { try { console.warn('[DP 3D] CC0 model skipped:', url, err); } catch {} });
     }
-    scatterGltf('https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/grass_bermuda_01/grass_bermuda_01_1k.gltf', 220, 1.5, 13.5, 1.4, 2.7, () => { grass.visible = false; });
-    scatterGltf('https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/fern_02/fern_02_1k.gltf', 90, 2.0, 11.5, 1.2, 2.3, null);
-    scatterGltf('https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/rock_moss_set_01/rock_moss_set_01_1k.gltf', 46, 0.2, 4.2, 0.85, 1.8, null);
+    // Real-world meter-calibrated scales (grass_bermuda_01 is ~4cm tall -> x18..32 = 0.7..1.3m tufts!)
+    scatterGltf('https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/grass_bermuda_01/grass_bermuda_01_1k.gltf', 450, 0.8, 14.0, 18.0, 32.0, 0.05, () => { grass.visible = false; });
+    scatterGltf('https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/fern_02/fern_02_1k.gltf', 110, 1.4, 11.5, 2.4, 4.4, 0.08, null);
+    scatterGltf('https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/rock_moss_set_01/rock_moss_set_01_1k.gltf', 42, -0.4, 3.8, 0.45, 0.95, -0.14, null);
 
     // ---------- Articulated 3D Chundan Vallam (Snake Boat) Builder ----------
     function buildChundanVallam(jerseyHex, laneX) {
