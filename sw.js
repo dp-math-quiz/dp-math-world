@@ -8,7 +8,7 @@
 'use strict';
 
 /* Bump this on each release: 'v2', 'v3', ... */
-const VERSION = '20261227-contentphase2';
+const VERSION = '20261227-ideaphase1';
 const STATIC_CACHE = 'dp-math-world-static-' + VERSION;
 const RUNTIME_CACHE = 'dp-math-world-runtime-' + VERSION;
 const CURRENT_CACHES = [STATIC_CACHE, RUNTIME_CACHE];
@@ -55,6 +55,7 @@ const NETWORK_FIRST_PATHS = [
   /\/ssc-reasoning-questions\.js$/,
   /\/ssc-english-questions\.js$/,
   /\/ssc-ga-questions\.js$/,
+  /\/exam-mock\.js$/,
   /\/polish\.css$/,
   /\/polish\.js$/,
   /\/study-guides\.js$/,

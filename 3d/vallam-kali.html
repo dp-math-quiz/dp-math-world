@@ -196,6 +196,17 @@
         <button type="button" class="diff-btn" data-diff="2">🟡 Moderate</button>
         <button type="button" class="diff-btn" data-diff="3">🔴 Hard</button>
       </div>
+      <div id="topicWrap">
+        <div id="topicLabel" style="font-weight:800; font-size:.82rem; opacity:.85; margin-bottom:6px;">🎯 Topic</div>
+        <div class="diff-row" id="topicRow">
+          <button type="button" class="diff-btn is-on" data-topic="mixed">🎲 Mixed</button>
+          <button type="button" class="diff-btn" data-topic="add">➕ Addition</button>
+          <button type="button" class="diff-btn" data-topic="sub">➖ Subtraction</button>
+          <button type="button" class="diff-btn" data-topic="mul">✖️ Multiplication</button>
+          <button type="button" class="diff-btn" data-topic="div">➗ Division</button>
+          <button type="button" class="diff-btn" data-topic="missing">❓ Missing Number</button>
+        </div>
+      </div>
       <p class="gate-note" id="gateNote" style="display:none"></p>
       <button type="button" class="start-btn" id="startBtn">▶ Start 3D Race</button>
       <div class="gate-actions" id="gateActions" style="display:none"></div>
@@ -203,6 +214,7 @@
     </div>
   </div>
 
+  <script src="dp3d-extras.js?v=20261227-ideaphase1"></script>
   <script type="module">
     import * as THREE from 'three';
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -297,6 +309,7 @@
         $('ovTitle').textContent = t.loginT;
         $('ovSub').textContent = t.loginS;
         $('diffRow').style.display = 'none';
+        $('topicWrap').style.display = 'none';
         $('modeRow').style.display = 'none';
         $('nameRow').style.display = 'none';
         $('startBtn').style.display = 'none';
@@ -1321,29 +1334,19 @@
       return v || (n === 1 ? '🔵 Team 1' : '🟠 Team 2');
     }
     function stopAllAudio3d() {
+      if (window.dp3dExtras) window.dp3dExtras.voice.stop();
       stopChenda();
       if (rivalTimer) { clearInterval(rivalTimer); rivalTimer = null; }
       if (riverEl) { try { riverEl.pause(); riverEl.currentTime = 0; } catch (e) {} }
       if (waterGain && audioCtx) { try { waterGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.05); } catch (e) {} }
       try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
     }
-    let curQ = null, focusIdx = 0, locked = false, camMode = 0;
+    let curQ = null, focusIdx = 0, locked = false, voiceStreak = [0, 0], camMode = 0;
     const camNames = ['🎥 Chase', '🎥 Side', '🎥 Drone'];
 
     function genQ() {
-      const maxA = diff === 1 ? 10 : diff === 2 ? 20 : 40;
-      const ops = diff === 1 ? ['+', '−'] : diff === 2 ? ['+', '−', '×'] : ['+', '−', '×'];
-      const op = ops[Math.floor(Math.random() * ops.length)];
-      let a, b, ans;
-      if (op === '+') { a = 2 + Math.floor(Math.random() * maxA); b = 2 + Math.floor(Math.random() * maxA); ans = a + b; }
-      else if (op === '−') { a = 5 + Math.floor(Math.random() * maxA); b = 1 + Math.floor(Math.random() * (a - 1)); ans = a - b; }
-      else { a = 2 + Math.floor(Math.random() * (diff === 2 ? 9 : 12)); b = 2 + Math.floor(Math.random() * 9); ans = a * b; }
-      const set = new Set([ans]);
-      while (set.size < 4) {
-        const delta = (Math.floor(Math.random() * 7) + 1) * (Math.random() < 0.5 ? -1 : 1);
-        if (ans + delta >= 0) set.add(ans + delta);
-      }
-      return { text: `${a} ${op} ${b} = ?`, answer: ans, options: [...set].sort(() => Math.random() - 0.5) };
+      // Topic-wise questions (Idea phase): shared generator in dp3d-extras.js
+      return window.dp3dExtras.genQ(diff);
     }
 
     function renderQ() {
@@ -1385,6 +1388,7 @@
       $('startOverlay').style.display = 'flex';
       if (gateAccess === 'teaser') applyGateUi();
       playBeep(win ? 1046 : 440, 0.45);
+      window.dp3dExtras.voice.win(winnerBoat || (win ? 1 : 2), lang);
     }
 
     function answer(idx) {
@@ -1401,6 +1405,8 @@
         $('qStatus').textContent = UI[lang].good;
         $('qStatus').style.color = '#fde047';
         playSplash(true);
+        voiceStreak[activeNum - 1]++;
+        window.dp3dExtras.voice.praise(lang, voiceStreak[activeNum - 1]);
         spawnSplash(activeBoat.laneX - 2.3, 0.1, activeBoat.z, 14, 1.35);
         spawnSplash(activeBoat.laneX + 2.3, 0.1, activeBoat.z, 14, 1.35);
         if (activeBoat.score >= 7) startChenda();
@@ -1415,6 +1421,8 @@
         $('qStatus').textContent = UI[lang].miss;
         $('qStatus').style.color = '#fca5a5';
         playBeep(210, 0.25);
+        voiceStreak[activeNum - 1] = 0;
+        window.dp3dExtras.voice.encourage(lang);
         if (raceMode === 'player') turn = turn === 1 ? 2 : 1;
         setTimeout(renderQ, 750);
       }
@@ -1433,12 +1441,12 @@
       $('quizDock').style.display = 'block';
       updateHud(); renderQ();
       const cd = $('cdPop'); cd.style.display = 'flex';
-      let n = 3; cd.textContent = '3'; playBeep(523, 0.16);
+      let n = 3; cd.textContent = '3'; window.dp3dExtras.voice.countdown(3, lang);
       const cdt = setInterval(() => {
         n--;
-        if (n > 0) { cd.textContent = String(n); playBeep(n === 2 ? 622 : 740, 0.16); }
+        if (n > 0) { cd.textContent = String(n); window.dp3dExtras.voice.countdown(n, lang); }
         else if (n === 0) {
-          cd.textContent = UI[lang].go; playBeep(1046, 0.3);
+          cd.textContent = UI[lang].go; window.dp3dExtras.voice.countdown(0, lang);
           gameActive = true;
           if (rivalTimer) clearInterval(rivalTimer);
           if (raceMode === 'computer') {
@@ -1486,6 +1494,7 @@
       soundOn = !soundOn; try{localStorage.setItem('dpStrongBaseSound', soundOn?'on':'off');}catch(e){}
       $('muteBtn').textContent = soundOn ? '🔊' : '🔇';
       $('muteBtn').setAttribute('aria-pressed', String(soundOn));
+      if (!soundOn && window.dp3dExtras) window.dp3dExtras.voice.stop();
       if (riverEl) {
         try {
           riverEl.volume = soundOn ? (gameActive ? 0.24 : 0.12) : 0;
