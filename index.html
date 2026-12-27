@@ -3547,6 +3547,45 @@
         return dpSectionCache[name];
       };
       /* Saved site language without loading lang-banks.js. */
+      /* Full exam mocks (Idea phase): engine + banks load only on
+       * mock-card click, so landing/portal pay 0 bytes. Access:
+       * Premium / Free Mode / PIN / Admin Preview — the free tier
+       * keeps its first-2-topics 10-question rule, mocks are not
+       * part of it (guardPaidPack enforces, card shows the lock). */
+      window.dpStartExamMock = function (kind) {
+        var chapter = kind === "ctet"
+          ? { ctet: true, ctetBank: "cdp", packId: "ctet" }
+          : { ssc: true, packId: "ssc" };
+        if (typeof guardPaidPack === "function" && !guardPaidPack(kind, chapter)) return;
+        var files = kind === "ctet"
+          ? ["questions.js", "content-extra.js", "exam-mock.js"]
+          : ["ssc-questions.js", "ssc-reasoning-questions.js", "ssc-english-questions.js", "ssc-ga-questions.js", "exam-mock.js"];
+        window.dpLoadBanks(files).then(function () {
+          if (window.dpExamMock) window.dpExamMock.start(kind);
+        }).catch(function () {
+          alert("Could not load the mock test. Please check your internet connection and try again.");
+        });
+      };
+      window.dpExamMockCard = function (kind, locked, expired, waHtml, badgeHtml) {
+        var card = document.createElement("div");
+        card.className = "chapter-card " + (locked ? "disabled-chapter" : "active-chapter");
+        card.style.cssText = "display:flex; justify-content:space-between; align-items:center; padding:1rem 1.2rem; border-radius:10px; margin-bottom:0.75rem; " +
+          (locked ? "border:1.5px solid #fecaca; background:#fef2f2; cursor:not-allowed;"
+                  : "border:2px solid #f59e0b; background:linear-gradient(135deg,#fff7ed,#fdf2f8); cursor:pointer;");
+        var title = kind === "ctet"
+          ? "📝 CTET Paper II — Subject Full Mock (120 Qs · 120 min)"
+          : "📝 SSC Full Mock — CGL Tier-1 Pattern (100 Qs · 60 min)";
+        var sub = locked
+          ? (expired ? "Premium expired — renew ₹99/month to continue" : "🔒 Premium full mock — Go Premium ₹99/month")
+          : (kind === "ctet"
+              ? "CDP + Maths + Science + SST × 30 · +1, no negative · palette, review & explanations"
+              : "Quant + Reasoning + English + GA × 25 · +2 / −0.5 · palette, review & explanations");
+        card.innerHTML = "<div><div style=\"font-weight: 800; color: #0a194e; font-size: 1rem;\">" + title +
+          "</div><div style=\"font-size: 0.8rem; color: #64748b; margin-top: 0.2rem;\">" + sub + "</div>" +
+          (locked ? waHtml : "") + "</div><div>" + badgeHtml + "</div>";
+        if (!locked) card.onclick = function () { window.dpStartExamMock(kind); };
+        return card;
+      };
       window.dpPreferredQuizLang = function () {
         if (window.DpQBankLang) return window.DpQBankLang.preferredLang();
         try {
@@ -6720,6 +6759,9 @@
         const sscBadge = sscPremiumLocked
           ? '<span style="font-size: 0.75rem; font-weight: 700; padding: 0.35rem 0.8rem; border-radius: 999px; white-space: nowrap; background:#fee2e2; color:#b91c1c; border:1px solid #fecaca;">' + (sscExpired ? 'Expired — Renew Premium' : '🔒 Premium') + '</span>'
           : '<span style="font-size: 0.75rem; font-weight: 700; padding: 0.35rem 0.8rem; border-radius: 999px; white-space: nowrap; background:#dcfce7; color:#138808; border:1px solid #86efac;">Available ➔</span>';
+        container.appendChild(window.dpExamMockCard("ssc", sscPremiumLocked, sscExpired,
+          sscPremiumLocked ? '<a href="' + packWaLink("ssc", sscExpired) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="display:inline-block; margin-top:0.45rem; background:#16a34a; color:#fff; font-weight:700; font-size:0.8rem; padding:0.4rem 0.85rem; border-radius:999px; text-decoration:none;">' + (sscExpired ? 'Renew Premium on WhatsApp — ₹99/month' : '⭐ Go Premium on WhatsApp — ₹99/month') + '</a>' : '',
+          sscBadge));
         const sscWa = sscPremiumLocked
           ? '<a href="' + packWaLink("ssc", sscExpired) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="display:inline-block; margin-top:0.45rem; background:#16a34a; color:#fff; font-weight:700; font-size:0.8rem; padding:0.4rem 0.85rem; border-radius:999px; text-decoration:none;">' + (sscExpired ? 'Renew Premium on WhatsApp — ₹99/month' : '⭐ Go Premium on WhatsApp — ₹99/month') + '</a>'
           : '';
@@ -6908,6 +6950,9 @@
         const ctetWa = ctetLocked
           ? '<a href="' + packWaLink("ctet", ctetExpired) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="display:inline-block; margin-top:0.45rem; background:#16a34a; color:#fff; font-weight:700; font-size:0.8rem; padding:0.4rem 0.85rem; border-radius:999px; text-decoration:none;">' + (ctetExpired ? 'Renew Premium on WhatsApp — ₹99/month' : '⭐ Go Premium on WhatsApp — ₹99/month') + '</a>'
           : '';
+        container.appendChild(window.dpExamMockCard("ctet", ctetStatus !== "active", ctetExpired,
+          ctetStatus !== "active" ? '<a href="' + packWaLink("ctet", ctetExpired) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="display:inline-block; margin-top:0.45rem; background:#16a34a; color:#fff; font-weight:700; font-size:0.8rem; padding:0.4rem 0.85rem; border-radius:999px; text-decoration:none;">' + (ctetExpired ? 'Renew Premium on WhatsApp — ₹99/month' : '⭐ Go Premium on WhatsApp — ₹99/month') + '</a>' : '',
+          ctetStatus !== "active" ? ctetBadge : '<span style="font-size: 0.75rem; font-weight: 700; padding: 0.35rem 0.8rem; border-radius: 999px; white-space: nowrap; background:#dcfce7; color:#138808; border:1px solid #86efac;">Available ➔</span>'));
         const card = document.createElement("div");
         card.className = "chapter-card " + (ctetLocked ? "disabled-chapter" : "active-chapter");
         card.style.cssText = "display:flex; justify-content:space-between; align-items:center; padding:1rem 1.2rem; border-radius:10px; margin-bottom:0.75rem; " +
