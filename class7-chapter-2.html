@@ -37,18 +37,7 @@ button:disabled{opacity:.45;box-shadow:none}
 #ctl button{width:auto;display:inline-block}#view button{width:auto;display:inline-block}
 #gate{display:none}.navlinks{margin-top:10px}#ask{font-weight:800;font-size:1.1rem}
 button.on{background:#e8590c}
-
-/*dpTownPremium: uniform website theme/layout (Dibin 2026-12-27)*/
-body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:min(880px,100%)}
-#hud{position:sticky;top:8px;z-index:5}
-button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-::selection{background:var(--acc);color:#fff}
-@media(min-width:900px){.card{padding:28px 30px}}
-#hud{flex-wrap:wrap}
-#st{max-width:100%;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:560px){#hud{justify-content:center}#st{order:3}}
-</style><script>try{var t=localStorage.getItem('dpMathTheme')||localStorage.getItem('dp-theme')||localStorage.getItem('theme')||localStorage.getItem('dpTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script></head><body><main>
+</style><script>try{var t=localStorage.getItem('dp-theme')||localStorage.getItem('theme')||localStorage.getItem('dpTheme');if(t)document.documentElement.dataset.theme=t}catch(e){}/*dpTownTheme*/</script></head><body><main>
 <div id="hud"><span><a class="back" href="./#portal">← Class 7 Chapters</a></span><span id="st">🛒 Supermarket</span></div>
 <div class="card" id="gameCard"><b id="hud2"></b><div class="c" id="ask"></div><div class="c" id="view"></div><div id="ctl"></div><div id="msg" role="status"></div>
 <div class="navlinks"><button class="wide" onclick="location.href='class7-chapter-1.html'">⬅️ Chapter 1: Large Numbers Around Us</button>
@@ -83,4 +72,5 @@ function premiumGate(){gateShow('<div class="num">🔒</div><h2>Premium chapter<
 $('gatePremium').onclick=function(){window.open('https://wa.me/919747955576?text='+encodeURIComponent('Namaste, I want the DP MATH WORLD Class 7 Premium Pack (₹99/month).'),'_blank')}}
 function gateScreen(){const a=readGateAccess();if(a==='full')next();else if(a==='premium')premiumGate();else loginGate()}
 gateScreen();
-</script></body></html>
+</script><script src="town-audio.js?v=20261227-audiophase1" defer></script>
+</body></html>
