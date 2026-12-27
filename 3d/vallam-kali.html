@@ -477,9 +477,9 @@
       uTime: { value: 0 },
       uSunDir: { value: new THREE.Vector3(36, 48, -40).normalize() },
       uBoat1Z: { value: 0 }, uBoat2Z: { value: 0 },
-      uDeep: { value: new THREE.Color(0x064e5c) },
-      uShallow: { value: new THREE.Color(0x1aa69c) },
-      uSky: { value: new THREE.Color(0xffe7b8) }
+      uDeep: { value: new THREE.Color(0x0b4a4b) },
+      uShallow: { value: new THREE.Color(0x1f7d6e) },
+      uSky: { value: new THREE.Color(0xf6dfb8) }
     };
     const waterMat = new THREE.ShaderMaterial({
       uniforms: waterUniforms, transparent: true,
@@ -490,9 +490,9 @@
         void main() {
           vUv = uv;
           vec3 p = position;
-          float w = sin(p.x * 0.36 + uTime * 2.1) * 0.13
-                  + cos(p.z * 0.24 + uTime * 2.7) * 0.15
-                  + sin((p.x + p.z) * 0.55 - uTime * 3.1) * 0.05;
+          float w = sin(p.x * 0.28 + p.z * 0.14 + uTime * 1.15) * 0.032
+                  + cos(p.z * 0.34 - p.x * 0.18 + uTime * 1.45) * 0.026
+                  + sin((p.x * 0.62 - p.z * 0.48) - uTime * 1.8) * 0.012;
           p.y += w;
           vec4 wp = modelMatrix * vec4(p, 1.0);
           vWorld = wp.xyz;
@@ -502,33 +502,66 @@
         uniform float uTime, uBoat1Z, uBoat2Z;
         uniform vec3 uSunDir, uDeep, uShallow, uSky;
         varying vec3 vWorld;
-        float ripple(vec2 p) {
-          return sin(p.x * 1.4 + uTime * 2.2) * cos(p.y * 1.1 - uTime * 1.8)
-               + 0.5 * sin(p.x * 2.8 - uTime * 3.3 + p.y * 1.9);
+        float hash21(vec2 p) {
+          p = fract(p * vec2(123.34, 456.21));
+          p += dot(p, p + 45.32);
+          return fract(p.x * p.y);
+        }
+        float vnoise(vec2 p) {
+          vec2 i = floor(p);
+          vec2 f = fract(p);
+          f = f * f * (3.0 - 2.0 * f);
+          float a = hash21(i);
+          float b = hash21(i + vec2(1.0, 0.0));
+          float c = hash21(i + vec2(0.0, 1.0));
+          float d = hash21(i + vec2(1.0, 1.0));
+          return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+        }
+        float waterH(vec2 p) {
+          float h = 0.0;
+          vec2 p1 = p * 0.36 + vec2(uTime * 0.11, uTime * 0.24);
+          h += (vnoise(p1) - 0.5) * 0.50;
+          mat2 r1 = mat2(0.80, -0.60, 0.60, 0.80);
+          vec2 p2 = (r1 * p) * 0.78 + vec2(-uTime * 0.18, uTime * 0.14);
+          h += (vnoise(p2) - 0.5) * 0.28;
+          mat2 r2 = mat2(0.55, 0.83, -0.83, 0.55);
+          vec2 p3 = (r2 * p) * 1.65 + vec2(uTime * 0.22, -uTime * 0.19);
+          h += (vnoise(p3) - 0.5) * 0.16;
+          vec2 p4 = p * 3.10 + vec2(-uTime * 0.16, -uTime * 0.28);
+          h += (vnoise(p4) - 0.5) * 0.08;
+          return h;
         }
         float wake(vec2 w, float bx, float bz) {
           float behind = w.y - bz;
-          if (behind < -3.0 || behind > 22.0) return 0.0;
-          float spread = 0.75 + max(0.0, behind) * 0.22;
+          if (behind < -3.0 || behind > 24.0) return 0.0;
+          float n = vnoise(w * 0.9 + vec2(0.0, -uTime * 0.8)) * 0.45;
+          float spread = 0.72 + max(0.0, behind) * 0.23;
           float edge = abs(abs(w.x - bx) - spread);
-          float vLine = smoothstep(0.65, 0.0, edge) * smoothstep(22.0, 0.0, behind);
-          float core = smoothstep(1.2, 0.0, abs(w.x - bx)) * smoothstep(11.0, 0.0, behind) * 0.45;
-          return clamp(vLine + core, 0.0, 1.0);
+          float vLine = smoothstep(0.58 + n * 0.4, 0.0, edge) * smoothstep(24.0, 0.0, behind);
+          float core = smoothstep(1.05, 0.0, abs(w.x - bx)) * smoothstep(12.0, 0.0, behind) * (0.28 + n * 0.3);
+          return clamp(vLine * (0.65 + n) + core, 0.0, 1.0);
         }
         void main() {
-          float shore = smoothstep(17.5, 11.5, abs(vWorld.x));
+          float shore = smoothstep(17.5, 10.5, abs(vWorld.x));
           vec3 base = mix(uShallow, uDeep, shore);
-          float r = ripple(vWorld.xz * 0.6);
-          vec3 n = normalize(vec3(r * 0.14, 1.0, r * 0.12));
+          float eps = 0.24;
+          float h0 = waterH(vWorld.xz);
+          float hx = waterH(vWorld.xz + vec2(eps, 0.0));
+          float hz = waterH(vWorld.xz + vec2(0.0, eps));
+          vec3 n = normalize(vec3((h0 - hx) * 0.55, 1.0, (h0 - hz) * 0.55));
           vec3 v = normalize(cameraPosition - vWorld);
-          float fresnel = pow(1.0 - max(dot(n, v), 0.0), 2.6);
-          vec3 h = normalize(uSunDir + v);
-          float spec = pow(max(dot(n, h), 0.0), 72.0) * 1.35;
-          float shoreFoam = smoothstep(14.8, 16.5, abs(vWorld.x)) * (0.45 + 0.3 * sin(vWorld.z * 0.9 + uTime * 2.4));
+          float fresnel = pow(1.0 - max(dot(n, v), 0.0), 3.0);
+          vec3 hVec = normalize(uSunDir + v);
+          float specBroad = pow(max(dot(n, hVec), 0.0), 28.0) * 0.16;
+          float specSharp = pow(max(dot(n, hVec), 0.0), 170.0) * 1.15;
+          float foamN = vnoise(vWorld.xz * 1.1 + vec2(uTime * 0.12, -uTime * 0.16));
+          float shoreFoam = smoothstep(14.9, 16.7, abs(vWorld.x)) * smoothstep(0.28, 0.78, foamN);
           float boatFoam = max(wake(vWorld.xz, -5.2, uBoat1Z), wake(vWorld.xz, 5.2, uBoat2Z));
-          vec3 col = mix(base, uSky, fresnel * 0.48) + vec3(1.0, 0.95, 0.78) * spec;
-          col = mix(col, vec3(0.95, 0.98, 1.0), clamp(shoreFoam * 0.5 + boatFoam * 0.72, 0.0, 0.85));
-          gl_FragColor = vec4(col, 0.95);
+          vec3 bankBounce = mix(vec3(0.08, 0.22, 0.14), uSky, shore * 0.85 + 0.15);
+          vec3 col = mix(base, bankBounce, clamp(fresnel * 0.52, 0.0, 0.55));
+          col += vec3(1.0, 0.94, 0.80) * (specBroad + specSharp);
+          col = mix(col, vec3(0.92, 0.97, 0.96), clamp(shoreFoam * 0.42 + boatFoam * 0.68, 0.0, 0.82));
+          gl_FragColor = vec4(col, 0.96);
         }`
     });
     const water = new THREE.Mesh(waterGeo, waterMat);
@@ -673,48 +706,109 @@
       addKeralaHouse(32, z - 16, 1);
     }
 
-    // ---------- 3D Kerala Coconut Palms ----------
+    // ---------- 3D Kerala Coconut Palms (Feathered Alpha Fronds + Arching Curves!) ----------
+    function makePalmFrondTex() {
+      const cv = document.createElement('canvas');
+      cv.width = 512; cv.height = 160;
+      const g = cv.getContext('2d');
+      g.clearRect(0, 0, cv.width, cv.height);
+      const midY = cv.height * 0.5;
+      // Central woody rachis (stem)
+      g.strokeStyle = '#536e2b';
+      g.lineWidth = 6.5;
+      g.lineCap = 'round';
+      g.beginPath();
+      g.moveTo(0, midY);
+      g.quadraticCurveTo(cv.width * 0.52, midY - 12, cv.width - 8, midY + 12);
+      g.stroke();
+      // Dense natural feathered leaflets on both sides
+      let seed = 4219;
+      const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+      for (let x = 14; x < cv.width - 8; x += 6.5) {
+        const t = x / cv.width;
+        const cy = midY - Math.sin(t * Math.PI * 0.92) * 10 + t * 10;
+        const env = Math.sin(Math.pow(t, 0.72) * Math.PI);
+        const len = 18 + env * 58;
+        [-1, 1].forEach(sgn => {
+          const hue = 88 + rnd() * 26;
+          const lum = 22 + rnd() * 16 + (1 - t) * 4;
+          g.strokeStyle = `hsla(${hue}, 58%, ${lum}%, 0.98)`;
+          g.lineWidth = 3.2 + env * 1.4;
+          const sweep = 18 + t * 24 + rnd() * 8;
+          g.beginPath();
+          g.moveTo(x, cy);
+          g.quadraticCurveTo(x + sweep * 0.45, cy + sgn * len * 0.52, x + sweep, cy + sgn * len);
+          g.stroke();
+        });
+      }
+      const tx = new THREE.CanvasTexture(cv);
+      tx.colorSpace = THREE.SRGBColorSpace;
+      return tx;
+    }
     const palms = [];
-    const trunkMat = new THREE.MeshStandardMaterial({ map: barkTex, color: 0xcca886, roughness: 0.92 });
-    const frondMat = new THREE.MeshStandardMaterial({ color: 0x1e6f2d, roughness: 0.65, side: THREE.DoubleSide });
-    const cocoMat = new THREE.MeshStandardMaterial({ color: 0x7c4a19, roughness: 0.75 });
+    const trunkMat = new THREE.MeshStandardMaterial({ map: barkTex, color: 0xd0b08e, roughness: 0.94 });
+    const frondMat = new THREE.MeshStandardMaterial({
+      map: makePalmFrondTex(), alphaTest: 0.25, side: THREE.DoubleSide, roughness: 0.82
+    });
+    const frondGeo = new THREE.PlaneGeometry(5.6, 1.75, 12, 1);
+    const _fp = frondGeo.attributes.position;
+    for (let v = 0; v < _fp.count; v++) {
+      const fx = _fp.getX(v);
+      const u = (fx + 2.8) / 5.6; // 0 at stem base -> 1 at tip
+      const arch = Math.sin(u * Math.PI * 0.65) * 0.55 - Math.pow(u, 2.0) * 2.05;
+      _fp.setY(v, _fp.getY(v) * 0.98);
+      _fp.setZ(v, arch);
+    }
+    frondGeo.translate(2.8, 0, 0);
+    frondGeo.rotateX(-Math.PI / 2);
+    frondGeo.computeVertexNormals();
+    const cocoMatGreen = new THREE.MeshStandardMaterial({ color: 0x6f8530, roughness: 0.68 });
+    const cocoMatBrown = new THREE.MeshStandardMaterial({ color: 0x7c4a19, roughness: 0.78 });
     function addPalm(x, z, side) {
       const g = new THREE.Group();
-      const h = 7.5 + Math.random() * 3.8;
-      const lean = -side * (0.28 + Math.random() * 0.18);
-      const segs = 7;
+      const h = 7.4 + Math.random() * 4.0;
+      const lean = -side * (0.24 + Math.random() * 0.20);
+      const segs = 9;
       let cx = 0, cy = 0;
       for (let s = 0; s < segs; s++) {
-        const seg = new THREE.Mesh(new THREE.CylinderGeometry(0.24 - s * 0.02, 0.28 - s * 0.02, h / segs + 0.15, 7), trunkMat);
+        const t = s / segs;
+        const rTop = 0.24 - t * 0.09;
+        const rBot = 0.28 - t * 0.09 + (s === 0 ? 0.09 : 0);
+        const seg = new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBot, h / segs + 0.16, 8), trunkMat);
         seg.position.set(cx, cy + h / (segs * 2), 0);
-        seg.rotation.z = lean * (s / segs);
+        seg.rotation.z = lean * Math.pow(t, 0.85);
         seg.castShadow = true;
         g.add(seg);
-        cx += Math.sin(-lean * (s / segs)) * (h / segs);
-        cy += Math.cos(lean * (s / segs)) * (h / segs);
+        cx += Math.sin(-lean * Math.pow(t, 0.85)) * (h / segs);
+        cy += Math.cos(lean * Math.pow(t, 0.85)) * (h / segs);
       }
       const crown = new THREE.Group();
-      crown.position.set(cx, cy, 0);
-      for (let f = 0; f < 9; f++) {
-        const fr = new THREE.Mesh(new THREE.ConeGeometry(0.65, 4.4, 4), frondMat);
-        fr.scale.set(1, 1, 0.18);
+      crown.position.set(cx, cy + 0.15, 0);
+      const fCount = 13;
+      for (let f = 0; f < fCount; f++) {
+        const layer = f % 3; // 0 = lower drooping, 1 = mid, 2 = upper arching
+        const fr = new THREE.Mesh(frondGeo, frondMat);
+        const ang = (f / fCount) * Math.PI * 2 + (Math.random() - 0.5) * 0.28;
         fr.rotation.order = 'YXZ';
-        fr.rotation.y = (f / 9) * Math.PI * 2;
-        fr.rotation.x = 1.18 + Math.random() * 0.25;
-        fr.position.set(Math.sin(fr.rotation.y) * 1.9, -0.3, Math.cos(fr.rotation.y) * 1.9);
+        fr.rotation.y = ang;
+        fr.rotation.z = layer === 0 ? -0.18 - Math.random() * 0.18 : layer === 1 ? 0.18 + Math.random() * 0.16 : 0.54 + Math.random() * 0.20;
+        fr.rotation.x = (Math.random() - 0.5) * 0.14;
+        const sc = 0.84 + Math.random() * 0.34;
+        fr.scale.set(sc, sc, sc);
         crown.add(fr);
       }
-      for (let c = 0; c < 3; c++) {
-        const co = new THREE.Mesh(new THREE.SphereGeometry(0.22, 8, 8), cocoMat);
-        co.position.set(Math.cos(c * 2.1) * 0.34, -0.35, Math.sin(c * 2.1) * 0.34);
+      for (let c = 0; c < 5; c++) {
+        const ca = (c / 5) * Math.PI * 2 + Math.random() * 0.4;
+        const co = new THREE.Mesh(new THREE.SphereGeometry(0.19, 8, 8), c % 2 === 0 ? cocoMatGreen : cocoMatBrown);
+        co.position.set(Math.cos(ca) * 0.32, -0.32 - (c % 2) * 0.08, Math.sin(ca) * 0.32);
         crown.add(co);
       }
       g.add(crown);
-      g.position.set(x, 0.8, z);
+      g.position.set(x, 0.65, z);
       scene.add(g);
       palms.push({ crown, phase: Math.random() * Math.PI * 2 });
     }
-    for (let z = 6; z > -RACE_LEN - 26; z -= 10) {
+    for (let z = 6; z > -RACE_LEN - 26; z -= 11) {
       addPalm(-21 - Math.random() * 6, z + Math.random() * 3, -1);
       addPalm(21 + Math.random() * 6, z + Math.random() * 3, 1);
     }
