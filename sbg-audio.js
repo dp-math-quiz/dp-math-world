@@ -35,14 +35,15 @@
    * VOICE_MANIFEST lists exact uploaded WAV clips so missing clips NEVER trigger 404 errors.
    * Drop SFX .mp3 files into audio/sfx/ and set REAL_SFX_ENABLED = true anytime. */
   var REAL_SFX_ENABLED = false;
+  var ALL_CLIPS = ['countdown-1','countdown-2','countdown-3','countdown-go','new-best','nice-catch','p1-wins','p2-wins','praise-1','praise-2','streak','hero-catcher','hero-buddy','hero-frog'];
   var VOICE_MANIFEST = {
-    ml: ['countdown-1','countdown-2','countdown-3','countdown-go','new-best','nice-catch','p1-wins','p2-wins','praise-1','praise-2','streak'],
-    en: ['countdown-1','countdown-2','countdown-3','new-best','nice-catch','p1-wins','p2-wins','streak'],
-    hi: ['countdown-1','countdown-2','countdown-3','countdown-go','new-best','nice-catch','p1-wins','p2-wins','praise-1','praise-2','streak'],
-    ta: ['countdown-1','countdown-2','countdown-3','countdown-go','new-best','nice-catch','p1-wins','praise-1','praise-2','streak'],
-    te: ['countdown-2','countdown-3','streak']
+    ml: ALL_CLIPS,
+    en: ALL_CLIPS,
+    hi: ALL_CLIPS,
+    ta: ALL_CLIPS,
+    te: ALL_CLIPS
   };
-  var AUDIO_VER = '20261227-mergefix1';
+  var AUDIO_VER = '20261227-voice70';
   var mp3Cache = {};
   var activeVoiceEl = null;
   var unlocked = false;
