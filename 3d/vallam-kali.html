@@ -184,12 +184,12 @@
       <h1 id="ovTitle">🚤 3D Vallam Kali</h1>
       <p id="ovSub">Real 3D Kerala backwaters with undulating waves, swaying riverbank grass, coconut palms, articulated rowing crews &amp; splashing water droplets!</p>
       <div class="mode-row" id="modeRow">
-        <button type="button" class="diff-btn is-on" data-mode="computer">🤖 Play with Computer</button>
-        <button type="button" class="diff-btn" data-mode="player">👥 Play with Another Player</button>
+        <button type="button" class="diff-btn" data-mode="computer">🤖 Play with Computer</button>
+        <button type="button" class="diff-btn is-on" data-mode="player">👥 Play with Another Player</button>
       </div>
       <div class="name-row" id="nameRow">
         <input class="name-in" id="team1Name" maxlength="18" placeholder="🔵 Team 1 name" autocomplete="off" />
-        <input class="name-in" id="team2Name" maxlength="18" placeholder="🤖 Computer" autocomplete="off" disabled />
+        <input class="name-in" id="team2Name" maxlength="18" placeholder="🟠 Team 2 name" autocomplete="off" />
       </div>
       <div class="diff-row" id="diffRow">
         <button type="button" class="diff-btn is-on" data-diff="1">🟢 Easy</button>
@@ -208,7 +208,7 @@
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
     // ---------- Bilingual UI ----------
-    let lang = 'en';
+    let lang = (function(){try{var l=localStorage.getItem('dpSiteLang');return (l==='ml'||l==='en')?l:'en';}catch(e){return 'en';}})();
     const UI = {
       en: {
         back: '← Strong Base', langSwitch: 'മലയാളം',
@@ -327,7 +327,7 @@
       }
     }
 
-    let soundOn = true, audioCtx = null, waterGain = null, chendaTimer = null;
+    let soundOn = (function(){try{return localStorage.getItem('dpStrongBaseSound')!=='off';}catch(e){return true;}})(), audioCtx = null, waterGain = null, chendaTimer = null;
     let riverEl = null, splashEl = null;
     const canOgg = !!document.createElement('audio').canPlayType('audio/ogg; codecs="vorbis"');
 
@@ -1313,7 +1313,7 @@
 
     // ---------- Maths Quiz & Game Logic ----------
     let diff = 1, targetScore = 10, gameActive = false, rivalTimer = null;
-    let raceMode = 'computer', turn = 1;
+    let raceMode = 'player', turn = 1; // 2 Player default (classroom); Computer is extra option
     const BOT = { 1: { ms: 4600, acc: 0.60 }, 2: { ms: 3400, acc: 0.80 }, 3: { ms: 2500, acc: 0.92 } };
     function teamName(n) {
       const v = ($(n === 1 ? 'team1Name' : 'team2Name').value || '').trim();
@@ -1478,11 +1478,12 @@
       $('team2Name').placeholder = raceMode === 'computer' ? t.computer : t.team2Ph;
       updateHud();
     }
-    $('langBtn').onclick = () => { lang = lang === 'en' ? 'ml' : 'en'; applyLang(); applyGateUi(); };
+    $('langBtn').onclick = () => { lang = lang === 'en' ? 'ml' : 'en'; try{localStorage.setItem('dpSiteLang',lang);}catch(e){} applyLang(); applyGateUi(); };
     applyGateUi();
     $('camBtn').onclick = () => { camMode = (camMode + 1) % 3; $('camBtn').textContent = camNames[camMode]; };
+    $('muteBtn').textContent = soundOn ? '🔊' : '🔇'; $('muteBtn').setAttribute('aria-pressed', String(soundOn));
     $('muteBtn').onclick = () => {
-      soundOn = !soundOn;
+      soundOn = !soundOn; try{localStorage.setItem('dpStrongBaseSound', soundOn?'on':'off');}catch(e){}
       $('muteBtn').textContent = soundOn ? '🔊' : '🔇';
       $('muteBtn').setAttribute('aria-pressed', String(soundOn));
       if (riverEl) {
