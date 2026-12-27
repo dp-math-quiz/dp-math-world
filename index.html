@@ -2119,7 +2119,7 @@
         <div class="lp-tile"><span class="lp-status lp-status-live">AVAILABLE</span><h4>Class 7</h4><p>Ganita Prakash Part 1 and Part 2 — all 15 chapters live (2,250 questions: 50 Easy + 50 Moderate + 50 Difficult per chapter), including Chapter 7: A Tale of Three Intersecting Lines.</p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpGoPortalLogin('external', false, 'class7')">Login to Practice</button></div></div>
         <div class="lp-tile"><span class="lp-status lp-status-live">AVAILABLE</span><h4>Class 8</h4><p>Ganita Prakash Part 1 and Part 2 — all 14 chapters live (2,100 questions: 50 Easy + 50 Moderate + 50 Difficult per chapter).</p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpGoPortalLogin('external', false, 'class8')">Login to Practice</button></div></div>
         <div class="lp-tile"><span class="lp-status lp-status-live">AVAILABLE</span><h4>Class 9</h4><p>Ganita Manjari Part 1 and Part 2 — all 14 chapters live (2,100 questions: 50 Easy + 50 Moderate + 50 Difficult per chapter).</p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpGoPortalLogin('external', false, 'class9')">Login to Practice</button></div></div>
-        <div class="lp-tile"><span class="lp-status lp-status-live">BOARD SPECIAL</span><h4>Class 10</h4><p>All 14 chapters live — <strong>200 questions per chapter</strong> (50 Easy + 75 Moderate + 75 Difficult = 2,800), case-based &amp; assertion-reason board pattern, Board Focus weightage, full-syllabus mock and formula revision cards.</p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpGoPortalLogin('external', false, 'class10')">Login to Practice</button><a class="lp-btn lp-btn-primary lp-btn-small" href="maths-town.html" onclick="return dpOpenMathsTown(event)">🏘️ Maths Town: Class 10 Real Numbers</a></div></div>
+        <div class="lp-tile"><span class="lp-status lp-status-live">BOARD SPECIAL</span><h4>Class 10</h4><p>All 14 chapters live — <strong>200 questions per chapter</strong> (50 Easy + 75 Moderate + 75 Difficult = 2,800), case-based &amp; assertion-reason board pattern, Board Focus weightage, full-syllabus mock and formula revision cards.</p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpGoPortalLogin('external', false, 'class10')">Login to Practice</button><a class="lp-btn lp-btn-primary lp-btn-small" href="maths-town.html" onclick="return dpOpenMathsTown(event)">🏘️ Maths Town: Class 10 Real Numbers</a><a class="lp-btn lp-btn-primary lp-btn-small" href="maths-town-chapter-2.html" onclick="return dpOpenMathsTown(event, 'chapter2')">🏘️ Maths Town 2: Class 10 Polynomials</a></div></div>
         <div class="lp-tile" id="class-11"><span class="lp-status lp-status-soon">COMING SOON · EN · മലയാളം</span><h4>Class 11</h4><p>Senior Secondary Maths (English &amp; Malayalam) — Sets, Relations &amp; Functions, Trigonometry, Calculus, Vectors &amp; more. Coming soon.</p><div class="lp-tile-actions"><a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20want%20to%20join%20the%20DP%20MATH%20WORLD%20Class%2011%20Maths%20waitlist.">Join Waitlist</a></div></div>
         <div class="lp-tile" id="class-12"><span class="lp-status lp-status-soon">COMING SOON · EN · മലയാളം</span><h4>Class 12</h4><p>Board Special Senior Secondary Maths (English &amp; Malayalam) — Matrices, Calculus, Differential Equations, Probability &amp; 3D Geometry. Coming soon.</p><div class="lp-tile-actions"><a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20want%20to%20join%20the%20DP%20MATH%20WORLD%20Class%2012%20Maths%20waitlist.">Join Waitlist</a></div></div>
         <div class="lp-tile" id="kerala-scert-9-card"><span class="lp-status lp-status-live">LIVE · EN &amp; മലയാളം മീഡിയം</span><h4>Kerala SCERT — Class 9</h4><p>Latest SCERT Kerala textbook-aligned Maths practice in <strong>English Medium &amp; മലയാളം മീഡിയം</strong> with step-by-step explanations.</p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="dpOpenScert('class9')">▶ Open Class 9</button></div></div>
@@ -9176,11 +9176,12 @@ if (typeof module !== "undefined" && module.exports) {
       if (waits.length) Promise.all(waits).then(go); else go();
       return false;
     }
-    function dpOpenMathsTown(ev) {
+    function dpOpenMathsTown(ev, page) {
       if (ev && ev.preventDefault) ev.preventDefault();
-      if (!dpIsLoggedIn()) { dpRequireLogin("maths-town", "class10"); return false; }
+      var dest = page === "chapter2" ? "maths-town-2" : "maths-town";
+      if (!dpIsLoggedIn()) { dpRequireLogin(dest, "class10"); return false; }
       dpRefresh3dAccessFlag();
-      window.location.href = "maths-town.html";
+      window.location.href = page === "chapter2" ? "maths-town-chapter-2.html" : "maths-town.html";
       return false;
     }
     function dpConsumePendingDestination() {
@@ -9195,6 +9196,7 @@ if (typeof module !== "undefined" && module.exports) {
       if (dest === "3d") { window.location.href = "3d/vallam-kali.html"; return true; }
       if (dest === "3d-patang") { window.location.href = "3d/patangbaazi.html"; return true; }
       if (dest === "maths-town") { window.location.href = "maths-town.html"; return true; }
+      if (dest === "maths-town-2") { window.location.href = "maths-town-chapter-2.html"; return true; }
       if (dest === "gk") { lpGoGk(); return true; }
       if (LP_VIEWS.indexOf(dest) !== -1) { lpShowView(dest); return true; }
       return false;

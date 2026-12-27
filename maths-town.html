@@ -35,7 +35,7 @@ const fac=n=>{const o={};for(let p=2;n>1;p++)while(n%p==0){o[p]=(o[p]||0)+1;n/=p
 const places=[['🥭 Mango Packing','Prime factors'],['🎁 Gift Baskets','HCF'],['🚌 Bus Stop','LCM'],['🧱 Tile Workshop','Why √2 is irrational']];
 let at=0,n=0;
 function town(){clearInterval(timer);hearts=3;hud();g.innerHTML='';say('');add('<h2>Maths Town</h2>Serve customers, earn coins and stars.');
-places.forEach(([a,c],i)=>add(a+'<br><small>'+c+' '+'⭐'.repeat(stars[i])+'</small>','button','wide',()=>{at=i;n=0;hearts=3;next()}))}
+places.forEach(([a,c],i)=>add(a+'<br><small>'+c+' '+'⭐'.repeat(stars[i])+'</small>','button','wide',()=>{at=i;n=0;hearts=3;next()}));add('➡️ Chapter 2: Polynomials','button','wide',()=>{location.href='maths-town-chapter-2.html'})}
 function miss(t){hearts--;hud();say('❌ '+t);if(!hearts){clearInterval(timer);g.innerHTML='';add('😢','div','emo');add('Out of hearts. The shop is closed for today.');add('Try again','button','',()=>{n=0;hearts=3;next()})}}
 function done(t){clearInterval(timer);coins+=20;hud();say('✅ '+t);g.querySelectorAll('button').forEach(b=>b.disabled=true);
 add(++n<(at==3?1:3)?'Next customer':'Close shop','button','wide',()=>{if(n<(at==3?1:3))return next();stars[at]=Math.max(stars[at],hearts);try{localStorage.setItem('dpMathsTown_v1',JSON.stringify({c:coins,s:stars}))}catch(e){}town()})}
