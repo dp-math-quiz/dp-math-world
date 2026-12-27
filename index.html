@@ -2119,7 +2119,7 @@
         <div class="lp-tile"><span class="lp-status lp-status-live">AVAILABLE</span><h4>Class 7</h4><p>Ganita Prakash Part 1 and Part 2 — all 15 chapters live (2,250 questions: 50 Easy + 50 Moderate + 50 Difficult per chapter), including Chapter 7: A Tale of Three Intersecting Lines.</p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpGoPortalLogin('external', false, 'class7')">Login to Practice</button></div></div>
         <div class="lp-tile"><span class="lp-status lp-status-live">AVAILABLE</span><h4>Class 8</h4><p>Ganita Prakash Part 1 and Part 2 — all 14 chapters live (2,100 questions: 50 Easy + 50 Moderate + 50 Difficult per chapter).</p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpGoPortalLogin('external', false, 'class8')">Login to Practice</button></div></div>
         <div class="lp-tile"><span class="lp-status lp-status-live">AVAILABLE</span><h4>Class 9</h4><p>Ganita Manjari Part 1 and Part 2 — all 14 chapters live (2,100 questions: 50 Easy + 50 Moderate + 50 Difficult per chapter).</p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpGoPortalLogin('external', false, 'class9')">Login to Practice</button></div></div>
-        <div class="lp-tile"><span class="lp-status lp-status-live">BOARD SPECIAL</span><h4>Class 10</h4><p>All 14 chapters live — <strong>200 questions per chapter</strong> (50 Easy + 75 Moderate + 75 Difficult = 2,800), case-based &amp; assertion-reason board pattern, Board Focus weightage, full-syllabus mock and formula revision cards.</p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpGoPortalLogin('external', false, 'class10')">Login to Practice</button><a class="lp-btn lp-btn-primary lp-btn-small" href="maths-town.html" onclick="return dpOpenMathsTown(event)">🏘️ Maths Town: Class 10 Real Numbers</a><a class="lp-btn lp-btn-primary lp-btn-small" href="maths-town-chapter-2.html" onclick="return dpOpenMathsTown(event, 'chapter2')">🏘️ Maths Town 2: Class 10 Polynomials</a></div></div>
+        <div class="lp-tile"><span class="lp-status lp-status-live">BOARD SPECIAL</span><h4>Class 10</h4><p>All 14 chapters live — <strong>200 questions per chapter</strong> (50 Easy + 75 Moderate + 75 Difficult = 2,800), case-based &amp; assertion-reason board pattern, Board Focus weightage, full-syllabus mock and formula revision cards.</p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpGoPortalLogin('external', false, 'class10')">Login to Practice</button></div></div>
         <div class="lp-tile" id="class-11"><span class="lp-status lp-status-soon">COMING SOON · EN · മലയാളം</span><h4>Class 11</h4><p>Senior Secondary Maths (English &amp; Malayalam) — Sets, Relations &amp; Functions, Trigonometry, Calculus, Vectors &amp; more. Coming soon.</p><div class="lp-tile-actions"><a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20want%20to%20join%20the%20DP%20MATH%20WORLD%20Class%2011%20Maths%20waitlist.">Join Waitlist</a></div></div>
         <div class="lp-tile" id="class-12"><span class="lp-status lp-status-soon">COMING SOON · EN · മലയാളം</span><h4>Class 12</h4><p>Board Special Senior Secondary Maths (English &amp; Malayalam) — Matrices, Calculus, Differential Equations, Probability &amp; 3D Geometry. Coming soon.</p><div class="lp-tile-actions"><a class="lp-btn lp-btn-wa lp-btn-small" target="_blank" rel="noopener" href="https://wa.me/919747955576?text=Namaste%2C%20I%20want%20to%20join%20the%20DP%20MATH%20WORLD%20Class%2012%20Maths%20waitlist.">Join Waitlist</a></div></div>
         <div class="lp-tile" id="kerala-scert-9-card"><span class="lp-status lp-status-live">LIVE · EN &amp; മലയാളം മീഡിയം</span><h4>Kerala SCERT — Class 9</h4><p>Latest SCERT Kerala textbook-aligned Maths practice in <strong>English Medium &amp; മലയാളം മീഡിയം</strong> with step-by-step explanations.</p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="dpOpenScert('class9')">▶ Open Class 9</button></div></div>
@@ -2840,6 +2840,9 @@
           </button>
           <button class="btn-saffron-primary" style="flex: 1.2; width: auto;" onclick="startOfficialQuiz()">
             🚀 Start Official Quiz (20 Questions)
+          </button>
+          <button class="btn-secondary" id="mathsTownGameBtn" style="flex: 1; padding: 0.85rem; font-size: 0.92rem; display: none;" onclick="return dpOpenMathsTown(event, window.dpMathsTownPage || '')">
+            🏘️ Play Maths Town Game
           </button>
         </div>
       </section>
@@ -6868,6 +6871,20 @@
           revBox.innerHTML = "<strong>📌 Formula / Key-Points Revision</strong><br>" + chapter.revision +
             (chapter.unit ? "<br><small>CBSE unit: " + chapter.unit + " (" + chapter.unitMarks + " marks of 80)" + (chapter.boardFocus ? " • ⭐ Board Focus — high weightage" : "") + "</small>" : "");
         } else { revBox.style.display = "none"; revBox.innerHTML = ""; }
+      }
+      // Maths Town game lives inside the chapter area (Dibin,
+      // 2026-12-27): Class 10 Ch.1 Real Numbers / Ch.2 Polynomials
+      // briefing, alongside Revision Note + Quiz. Ch.1-2 are the
+      // free-tier chapters, so free/Premium/PIN access matches
+      // the chapter itself (briefing only opens when openable).
+      const townBtn = document.getElementById("mathsTownGameBtn");
+      if (townBtn) {
+        const isTownChapter = Number(chapter.grade) === 10 && (chapter.id === 1 || chapter.id === 2);
+        townBtn.style.display = isTownChapter ? "" : "none";
+        window.dpMathsTownPage = chapter.id === 2 ? "chapter2" : "";
+        townBtn.textContent = chapter.id === 2
+          ? "🏘️ Play Maths Town 2 Game"
+          : "🏘️ Play Maths Town Game";
       }
       const langBox = document.getElementById("languageSelectorBox");
       if (langBox) langBox.style.display = chapter.bilingual ? "block" : "none";
