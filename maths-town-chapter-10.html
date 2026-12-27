@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Maths Town 10: Class 10 Circles | DP MATH WORLD</title>
+<title>Maths Town 10: Class 10 Circles — Circle Town Game | DP MATH WORLD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <meta name="description" content="A town game for CBSE Class 10 circles. Players solve tangent puzzles with wheels, ropes and a giant wheel.">
 <meta name="robots" content="noindex">
 <style>
@@ -9,7 +10,7 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}}
 :root[data-theme=dark]{color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}
 *{box-sizing:border-box}
-body{margin:0;min-height:100dvh;color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;background:radial-gradient(900px 500px at 15% -10%,rgba(124,58,237,.28),transparent 60%),radial-gradient(800px 480px at 90% 0%,rgba(37,99,235,.25),transparent 60%),radial-gradient(700px 500px at 50% 115%,rgba(22,163,74,.18),transparent 60%),linear-gradient(180deg,#eaf1ff,#f6f8ff 45%,#eef7f0)}
+body{margin:0;min-height:100dvh;color:var(--ink);font:17px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;background:radial-gradient(900px 500px at 15% -10%,rgba(124,58,237,.28),transparent 60%),radial-gradient(800px 480px at 90% 0%,rgba(37,99,235,.25),transparent 60%),radial-gradient(700px 500px at 50% 115%,rgba(22,163,74,.18),transparent 60%),linear-gradient(180deg,#eaf1ff,#f6f8ff 45%,#eef7f0)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) body{background:radial-gradient(900px 500px at 15% -10%,rgba(124,58,237,.4),transparent 60%),radial-gradient(800px 480px at 90% 0%,rgba(37,99,235,.35),transparent 60%),radial-gradient(700px 500px at 50% 115%,rgba(22,163,74,.22),transparent 60%),linear-gradient(180deg,#070b24,#0b1130 55%,#0a1a24)}}
 :root[data-theme=dark] body{background:radial-gradient(900px 500px at 15% -10%,rgba(124,58,237,.4),transparent 60%),radial-gradient(800px 480px at 90% 0%,rgba(37,99,235,.35),transparent 60%),radial-gradient(700px 500px at 50% 115%,rgba(22,163,74,.22),transparent 60%),linear-gradient(180deg,#070b24,#0b1130 55%,#0a1a24)}
 main{max-width:720px;margin:auto;padding:14px 14px 20px;min-height:100dvh;display:flex;flex-direction:column}
@@ -36,9 +37,9 @@ button:disabled{opacity:.45;box-shadow:none}
 #msg{font-weight:700;min-height:2.6em;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:10px 14px;backdrop-filter:blur(10px)}
 @media(max-width:560px){#hud{padding:7px 7px}#home{padding:9px 10px}#st{padding:6px 8px;font-size:.92rem}main{padding:10px 10px 14px}.card{padding:18px 12px}button{padding:11px 14px}.back{font-size:.8rem;padding:9px 8px}}
 @media(prefers-reduced-motion:reduce){.emo{animation:none}button{transition:none}}
-</style><script>try{var t=localStorage.getItem('dp-theme')||localStorage.getItem('theme')||localStorage.getItem('dpTheme');if(t)document.documentElement.dataset.theme=t}catch(e){}/*dpTownTheme*/</script></head><body><main>
+.dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}</style><script>try{var t=localStorage.getItem('dp-theme')||localStorage.getItem('theme')||localStorage.getItem('dpTheme');if(t)document.documentElement.dataset.theme=t}catch(e){}/*dpTownTheme*/</script></head><body><main>
 <div id="hud"><span><a class="back" href="./#portal">← Class 10 Chapters</a><button id="home">🏠 Town</button></span><span id="st"></span></div>
-<div class="card" id="g"></div><div id="msg" role="status"></div>
+<details class="dp-howto"><summary>▶ How to play — Circle Town</summary><p>Tap a place or level to start. Follow the picture and the question, then tap your answer. Correct answers earn coins and stars; wrong answers lose a heart. Finish the level to collect your stars, then try the next place!</p><p class="dp-howto-ml">കളിക്കാൻ ഒരു place/level തിരഞ്ഞെടുക്കൂ. ചോദ്യം വായിച്ച് ഉത്തരം തിരഞ്ഞെടുക്കൂ. ശരിയായാൽ coins-ഉം stars-ഉം കിട്ടും.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
 </main><script>
 const $=i=>document.getElementById(i),g=$('g');
 let coins=0,hearts=3,at=0,n=0,stars=[0,0,0,0];
@@ -90,5 +91,5 @@ const b=g.lastElementChild,f=b.onclick;
 if(/Finish|Close/.test(b.textContent))b.onclick=()=>{const j=(at+1)%places.length;f();const total=stars.reduce((x,y)=>x+y,0);
 const nb=add('🚀 Well done! You have '+total+' of 12 stars.<br>Play next: '+places[j][0],'button','wide',()=>{at=j;n=0;hearts=3;next()});g.prepend(nb)}};
 </script>
-<script src="town-audio.js?v=20261227-audiophase1" defer></script>
+<script src="town-audio.js?v=20261227-layouttext1" defer></script>
 </body></html>

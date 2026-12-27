@@ -1,11 +1,12 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Class 7 Part 2 Chapter 7: Finding the Unknown — Balance Shop Game | DP MATH WORLD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <meta name="robots" content="noindex">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#059669;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}}
 :root[data-theme=dark]{color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}
 *{box-sizing:border-box}
-body{margin:0;min-height:100dvh;color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;background:radial-gradient(900px 500px at 15% -10%,rgba(124,58,237,.28),transparent 60%),radial-gradient(800px 480px at 90% 0%,rgba(37,99,235,.25),transparent 60%),radial-gradient(700px 500px at 50% 115%,rgba(22,163,74,.18),transparent 60%),linear-gradient(180deg,#eaf1ff,#f6f8ff 45%,#eef7f0)}
+body{margin:0;min-height:100dvh;color:var(--ink);font:17px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;background:radial-gradient(900px 500px at 15% -10%,rgba(124,58,237,.28),transparent 60%),radial-gradient(800px 480px at 90% 0%,rgba(37,99,235,.25),transparent 60%),radial-gradient(700px 500px at 50% 115%,rgba(22,163,74,.18),transparent 60%),linear-gradient(180deg,#eaf1ff,#f6f8ff 45%,#eef7f0)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) body{background:radial-gradient(900px 500px at 15% -10%,rgba(124,58,237,.4),transparent 60%),radial-gradient(800px 480px at 90% 0%,rgba(37,99,235,.35),transparent 60%),radial-gradient(700px 500px at 50% 115%,rgba(22,163,74,.22),transparent 60%),linear-gradient(180deg,#070b24,#0b1130 55%,#0a1a24)}}
 :root[data-theme=dark] body{background:radial-gradient(900px 500px at 15% -10%,rgba(124,58,237,.4),transparent 60%),radial-gradient(800px 480px at 90% 0%,rgba(37,99,235,.35),transparent 60%),radial-gradient(700px 500px at 50% 115%,rgba(22,163,74,.22),transparent 60%),linear-gradient(180deg,#070b24,#0b1130 55%,#0a1a24)}
 main{max-width:720px;margin:auto;padding:14px 14px 20px;min-height:100dvh;display:flex;flex-direction:column}
@@ -37,14 +38,14 @@ button:disabled{opacity:.45;box-shadow:none}
 #ctl button{width:auto;display:inline-block}#view button{width:auto;display:inline-block}
 #gate{display:none}.navlinks{margin-top:10px}#ask{font-weight:800;font-size:1.1rem}
 button.on{background:#e8590c}
-</style><script>try{var t=localStorage.getItem('dp-theme')||localStorage.getItem('theme')||localStorage.getItem('dpTheme');if(t)document.documentElement.dataset.theme=t}catch(e){}/*dpTownTheme*/</script></head><body><main>
+.dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}</style><script>try{var t=localStorage.getItem('dp-theme')||localStorage.getItem('theme')||localStorage.getItem('dpTheme');if(t)document.documentElement.dataset.theme=t}catch(e){}/*dpTownTheme*/</script></head><body><main>
 <div id="hud"><span><a class="back" href="./#portal">← Class 7 Chapters</a></span><span id="st">⚖️ Balance Shop</span></div>
 <div class="card" id="gameCard"><b id="hud2"></b><div class="c" id="ask"></div><div class="c" id="view"></div><div id="ctl"></div><div id="msg" role="status"></div>
 <div class="navlinks"><button class="wide" onclick="location.href='class7-part2-chapter-6.html'">⬅️ Part 2 Chapter 6: Constructions and Tilings</button>
 </div>
 </div>
 <div class="card" id="gate"></div>
-</main><script>
+<details class="dp-howto"><summary>▶ How to play — Balance Shop</summary><p>Tap a place or level to start. Read the short instruction on screen and play with the objects — tap, choose or build as the game asks. Correct moves earn coins and stars; wrong moves lose a heart. Finish to collect your stars!</p><p class="dp-howto-ml">കളിക്കാൻ ഒരു place/level തിരഞ്ഞെടുക്കൂ. ചോദ്യം വായിച്ച് ഉത്തരം തിരഞ്ഞെടുക്കൂ. ശരിയായാൽ coins-ഉം stars-ഉം കിട്ടും.</p></details></main><script>
 const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 let score=0,life=3,round=0,lv=0,time=0;
 const say=t=>$('msg').textContent=t,hud=()=>$('hud2').textContent='🪙 '+score+' · Level '+(lv+1)+' · '+'❤️'.repeat(life)+' · ⏱️ '+time;
@@ -76,5 +77,5 @@ function premiumGate(){gateShow('<div class="num">🔒</div><h2>Premium chapter<
 $('gatePremium').onclick=function(){window.open('https://wa.me/919747955576?text='+encodeURIComponent('Namaste, I want the DP MATH WORLD Class 7 Premium Pack (₹99/month).'),'_blank')}}
 function gateScreen(){const a=readGateAccess();if(a==='full')next();else if(a==='premium')premiumGate();else loginGate()}
 gateScreen();
-</script><script src="town-audio.js?v=20261227-audiophase1" defer></script>
+</script><script src="town-audio.js?v=20261227-layouttext1" defer></script>
 </body></html>
