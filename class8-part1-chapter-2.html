@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Class 8 Part 1 Chapter 2: Power Play Game | DP MATH WORLD</title>
+<title>Class 8 Part 1 Chapter 2: Power Play — Power Catcher Game | DP MATH WORLD</title>
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="A two-level town game for CBSE Class 8 Power Play.">
 <style>
@@ -36,42 +36,54 @@ button:disabled{opacity:.45;box-shadow:none}
 #msg{font-weight:700;min-height:2.6em;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:10px 14px;backdrop-filter:blur(10px)}
 @media(max-width:560px){#hud{padding:7px 7px}#home{padding:9px 10px}#st{padding:6px 8px;font-size:.92rem}main{padding:10px 10px 14px}.card{padding:18px 12px}button{padding:11px 14px}.back{font-size:.8rem;padding:9px 8px}}
 @media(prefers-reduced-motion:reduce){.emo{animation:none}button{transition:none}}
-</style><script>try{var t=localStorage.getItem('dp-theme')||localStorage.getItem('theme')||localStorage.getItem('dpTheme');if(t)document.documentElement.dataset.theme=t}catch(e){}/*dpTownTheme*/</script></head><body><main>
-<div id="hud"><span><a class="back" href="./#portal">← Class 8 Chapters</a><button id="home">🏠 Town</button></span><span id="st"></span></div>
-<div class="card" id="g"></div><div id="msg" role="status"></div>
-</main><script>
-const $=i=>document.getElementById(i),g=$('g');
-let coins=0,hearts=3,at=0,n=0,stars=[0,0];
-try{const s=JSON.parse(localStorage.getItem('dpClass8Part1Town2_v1')||localStorage.getItem('c8p1ch2'));if(s){coins=s.c;stars=s.s}}catch(e){}
-const hud=()=>$('st').textContent='🪙 '+coins+'  '+'❤️'.repeat(hearts),say=t=>$('msg').innerHTML=t;
-function add(h,tag='div',cls,fn){const e=document.createElement(tag);e.innerHTML=h;if(cls)e.className=cls;if(fn)e.onclick=fn;g.append(e);return e}
-const C=[['🦠 Level 1', 'Warm up', [['2⁵ = ?', '32', '10', '25'], ['3² × 3³ = ?', '3⁵', '3⁶', '9⁵'], ['10⁰ = ?', '1', '0', '10'], ['5⁶ ÷ 5² = ?', '5⁴', '5³', '5⁸']]], ['🔥 Level 2', 'Challenge', [['(2³)² = ?', '2⁶', '2⁵', '4⁵'], ['2⁻³ = ?', '1/8', '−8', '−6'], ['4500 in scientific notation?', '4.5 × 10³', '45 × 10³', '4.5 × 10⁴'], ['A germ doubles hourly. 1 germ after 4 hours?', '16', '8', '4']]]];
-const places=C.map(c=>[c[0],c[1]]);
-function town(){hearts=3;hud();say('');g.innerHTML='<h2>🦠 Science Lab</h2>Chapter 2: Power Play';C.forEach(([p,c],i)=>add(p+'<br><small>'+c+' '+'⭐'.repeat(stars[i]||0)+'</small>','button','wide',()=>{at=i;n=0;hearts=3;next()}));add('⬅️ Part 1 Chapter 1: A Square and A Cube','button','wide',()=>{location.href='class8-part1-chapter-1.html'});add('➡️ Part 1 Chapter 3: A Story of Numbers','button','wide',()=>{location.href='class8-part1-chapter-3.html'})}
-function miss(t){hearts--;hud();say('❌ '+t);if(!hearts){g.innerHTML='💪 So close! You can do it.<br>';add('Try again','button','',()=>{n=0;hearts=3;next()})}}
-function done(t){coins+=20;hud();say('✅ '+t);g.querySelectorAll('button').forEach(b=>b.disabled=true);n++;
-add(n<C[at][2].length?'Next':'Finish','button','wide',()=>{if(n<C[at][2].length)return next();stars[at]=Math.max(stars[at]||0,hearts);try{localStorage.setItem('dpClass8Part1Town2_v1',JSON.stringify({c:coins,s:stars}))}catch(e){}town()})}
-function next(){g.innerHTML='';say('');hud();const [q,...o]=C[at][2][n],ans=o[0];add('<h3>'+C[at][0]+'</h3><p>'+q+'</p>');[...o].sort(()=>Math.random()-.5).slice().forEach(v=>add(v,'button','wide',()=>v===ans?done('Answer: '+ans):miss('Think again.')))}
 
+#sky{position:relative;width:100%;height:min(58dvh,520px);min-height:340px;margin:10px auto 4px;overflow:hidden;border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(37,99,235,.35),rgba(124,58,237,.22) 55%,rgba(22,163,74,.25));touch-action:none;user-select:none}
+.it{position:absolute;transform:translateX(-50%);padding:10px 12px;border-radius:12px;background:var(--bar);color:var(--ink);border:1px solid var(--line);font-weight:800;font-size:1.05rem;white-space:nowrap;box-shadow:0 8px 20px rgba(10,16,60,.18)}
+#me{position:absolute;bottom:4px;font-size:52px;transform:translateX(-50%);pointer-events:none}
+#start{position:absolute;inset:32% 8% auto;font-size:1.3rem;padding:18px}
+#gate{display:none}.navlinks{margin-top:10px}
+
+/*dpTownPremium: uniform website theme/layout (Dibin 2026-12-27)*/
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:min(880px,100%)}
+#hud{position:sticky;top:8px;z-index:5}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+::selection{background:var(--acc);color:#fff}
+@media(min-width:900px){.card{padding:28px 30px}}
+#hud{flex-wrap:wrap}
+#st{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:560px){#hud{justify-content:center}#st{order:3}}
+</style><script>try{var t=localStorage.getItem('dpMathTheme')||localStorage.getItem('dp-theme')||localStorage.getItem('theme')||localStorage.getItem('dpTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script></head><body><main>
+<div id="hud"><span><a class="back" href="./#portal">← Class 8 Chapters</a><button id="home">🏠 Town</button></span><span id="st">⚡ Power Catcher</span></div>
+<div class="card" id="gameCard"><h2>⚡ Power Catcher</h2><div>Class 8 Part 1 Chapter 2: Power Play<br><b>Catch only values equal to 64</b> 🧺 Move the basket!</div>
+<div id="sky"><div id="me">🧺</div><button id="start">▶ Play</button></div>
+<div id="hud2" role="status"></div>
+<div class="navlinks"><button class="wide" onclick="location.href='class8-part1-chapter-1.html'">⬅️ Part 1 Chapter 1: A Square and A Cube</button>
+<button class="wide" onclick="location.href='class8-part1-chapter-3.html'">➡️ Part 1 Chapter 3: A Story of Numbers</button>
+</div></div>
+<div class="card" id="gate"></div><div id="msg" role="status"></div>
+</main><script>
+const $=i=>document.getElementById(i),good=["2⁶", "4³", "8²", "2³×2³", "2⁸÷2²"],bad=["2⁵", "3⁴", "6²", "8³", "4⁴"],sky=$('sky');let items=[],score=0,life=3,combo=0,x=50,on=false,wait=0,last=0,best=0;
+try{best=+localStorage.getItem('class8-part1-chapter-2.html')||0}catch(e){}
+const level=()=>1+Math.floor(score/100),hud=t=>$('hud2').textContent=on?'🪙 '+score+' · Level '+level()+' · '+'❤️'.repeat(life)+(t||''):'Best: '+best;
+$('me').style.left='50%';
+sky.onpointermove=sky.onpointerdown=e=>{const r=sky.getBoundingClientRect();x=Math.max(8,Math.min(92,(e.clientX-r.left)/r.width*100));$('me').style.left=x+'%'};
+function hit(it,ok){it.el.remove();items=items.filter(i=>i!==it);if(ok){combo++;score+=10+(combo>2?5:0);hud(combo>2?' 🔥'+combo:' ✅')}else{life--;combo=0;hud(' ❌ '+it.el.textContent)}if(!life){on=false;best=Math.max(best,score);try{localStorage.setItem('class8-part1-chapter-2.html',best)}catch(e){}items.forEach(i=>i.el.remove());items=[];$('start').hidden=false;$('start').textContent='Score '+score+' · Play again';hud()}}
+function spawn(){const g=Math.random()<.55,L=g?good:bad,el=document.createElement('button');el.className='it';el.textContent=L[Math.floor(Math.random()*L.length)];el.style.left=18+Math.random()*64+'%';const it={el,g,y:0};items.push(it);sky.append(el)}
+function loop(t){const d=Math.min(.05,(t-last)/1000);last=t;if(on){wait-=d;if(wait<=0){spawn();wait=Math.max(.8,1.8-level()*.15)}
+for(const it of [...items]){if(!on)break;it.y+=d*(13+level()*3);it.el.style.top=it.y+'%';
+if(it.y>83&&it.y<92&&Math.abs(parseFloat(it.el.style.left)-x)<15)hit(it,it.g);else if(it.y>105){it.el.remove();items=items.filter(i=>i!==it);if(it.g)combo=0}}}requestAnimationFrame(loop)}
+$('start').onclick=()=>{score=combo=wait=0;life=3;on=true;$('start').hidden=true;hud()};hud();requestAnimationFrame(loop);
 // --- No guest mode (Dibin, 2026-12-27) ---
-// Class 8 Part 1 Chapter 2: free first-2 chapter, any registered member after login. Guest = login screen, never play.
+// Class 8 Part 1 Chapter 2 Power Catcher (updated game): free first-2 chapter after login.
 function readGateAccess(){try{var school=JSON.parse(localStorage.getItem('dpMathSchoolSession_v1')||'null');if(school&&school.expiresAt&&Date.now()<Number(school.expiresAt))return 'full'}catch(e){}
-try{var rec=JSON.parse(localStorage.getItem('dp3dAccess_v1')||'null');if(rec&&rec.expiresAt&&Date.now()<Number(rec.expiresAt)){return 'full'}}catch(e){}return 'login'}
-function loginGate(){hud();g.innerHTML='';say('');
-add('🔐','div','num');add('<h2>Login required</h2>🏘️ This game is for registered members. Class 8 Part 1 Chapter 2 is free after login/register.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.');
-add('🔐 Login / Register Free','button','wide',()=>{try{sessionStorage.setItem('dpPendingView_v1','class8-part1-town-2')}catch(e){}location.href='./#member-login'});
-add('← Back to DP MATH WORLD','button','wide',()=>{location.href='./'})}
-function gateScreen(){if(readGateAccess()==='full')town();else loginGate()}
+try{var rec=JSON.parse(localStorage.getItem('dp3dAccess_v1')||'null');if(rec&&rec.expiresAt&&Date.now()<Number(rec.expiresAt))return 'full'}catch(e){}return 'login'}
+function loginGate(){on=false;$('gameCard').style.display='none';var g=$('gate');g.style.display='block';
+g.innerHTML='<div class="num">🔐</div><h2>Login required</h2>⚡ Power Catcher is for registered members. Class 8 Part 1 Chapter 2 is free after login/register.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.'+
+'<button class="wide" id="gateLogin">🔐 Login / Register Free</button><button class="wide" onclick="location.href=\'./\'">← Back to DP MATH WORLD</button>';
+$('gateLogin').onclick=function(){try{sessionStorage.setItem('dpPendingView_v1','class8-part1-town-2')}catch(e){}location.href='./#member-login'}}
+function gateScreen(){if(readGateAccess()==='full'){$('gate').style.display='none';$('gameCard').style.display=''}else loginGate()}
 $('home').onclick=gateScreen;
 gateScreen();
-</script><style>.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none}@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}@media(prefers-reduced-motion:reduce){.pop{display:none}}</style>
-<script>
-const done0=done;done=t=>{done0(t);
-const cheer=['Brilliant!','You’re on a roll!','Super solving!','Your town is proud of you!'][Math.floor(Math.random()*4)];
-$('msg').insertAdjacentHTML('afterbegin','🌟 '+cheer+'<br>');
-for(let i=0;i<14;i++){const e=document.createElement('span');e.className='pop';e.textContent=['🎉','⭐','🪙'][i%3];e.style.left=Math.random()*90+'vw';e.style.animationDelay=Math.random()/2+'s';document.body.append(e);setTimeout(()=>e.remove(),2500)}
-const b=g.lastElementChild,f=b.onclick;
-if(/Finish|Close/.test(b.textContent))b.onclick=()=>{const j=(at+1)%places.length;f();const total=stars.reduce((x,y)=>x+y,0);
-const nb=add('🚀 Well done! You have '+total+' of 6 stars.<br>Play next: '+places[j][0],'button','wide',()=>{at=j;n=0;hearts=3;next()});g.prepend(nb)}};
 </script>
 </body></html>
