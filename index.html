@@ -6879,14 +6879,10 @@
       // the chapter itself (briefing only opens when openable).
       const townBtn = document.getElementById("mathsTownGameBtn");
       if (townBtn) {
-        const isTownChapter = Number(chapter.grade) === 10 && chapter.id >= 1 && chapter.id <= 3;
+        const isTownChapter = Number(chapter.grade) === 10 && chapter.id >= 1 && chapter.id <= 4;
         townBtn.style.display = isTownChapter ? "" : "none";
-        window.dpMathsTownPage = chapter.id === 3 ? "chapter3" : chapter.id === 2 ? "chapter2" : "";
-        townBtn.textContent = chapter.id === 3
-          ? "🏘️ Play Maths Town 3 Game"
-          : chapter.id === 2
-          ? "🏘️ Play Maths Town 2 Game"
-          : "🏘️ Play Maths Town Game";
+        window.dpMathsTownPage = chapter.id >= 2 ? "chapter" + chapter.id : "";
+        townBtn.textContent = "🏘️ Play Maths Town" + (chapter.id > 1 ? " " + chapter.id : "") + " Game";
       }
       const langBox = document.getElementById("languageSelectorBox");
       if (langBox) langBox.style.display = chapter.bilingual ? "block" : "none";
@@ -9199,10 +9195,10 @@ if (typeof module !== "undefined" && module.exports) {
     }
     function dpOpenMathsTown(ev, page) {
       if (ev && ev.preventDefault) ev.preventDefault();
-      var dest = page === "chapter3" ? "maths-town-3" : page === "chapter2" ? "maths-town-2" : "maths-town";
+      var dest = page ? "maths-town-" + page.replace("chapter", "") : "maths-town";
       if (!dpIsLoggedIn()) { dpRequireLogin(dest, "class10"); return false; }
       dpRefresh3dAccessFlag();
-      window.location.href = page === "chapter3" ? "maths-town-chapter-3.html" : page === "chapter2" ? "maths-town-chapter-2.html" : "maths-town.html";
+      window.location.href = page ? "maths-town-" + page.replace("chapter", "chapter-") + ".html" : "maths-town.html";
       return false;
     }
     function dpConsumePendingDestination() {
@@ -9219,6 +9215,7 @@ if (typeof module !== "undefined" && module.exports) {
       if (dest === "maths-town") { window.location.href = "maths-town.html"; return true; }
       if (dest === "maths-town-2") { window.location.href = "maths-town-chapter-2.html"; return true; }
       if (dest === "maths-town-3") { window.location.href = "maths-town-chapter-3.html"; return true; }
+      if (dest === "maths-town-4") { window.location.href = "maths-town-chapter-4.html"; return true; }
       if (dest === "gk") { lpGoGk(); return true; }
       if (LP_VIEWS.indexOf(dest) !== -1) { lpShowView(dest); return true; }
       return false;
