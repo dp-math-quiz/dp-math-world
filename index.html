@@ -6879,10 +6879,12 @@
       // the chapter itself (briefing only opens when openable).
       const townBtn = document.getElementById("mathsTownGameBtn");
       if (townBtn) {
-        const isTownChapter = Number(chapter.grade) === 10 && (chapter.id === 1 || chapter.id === 2);
+        const isTownChapter = Number(chapter.grade) === 10 && chapter.id >= 1 && chapter.id <= 3;
         townBtn.style.display = isTownChapter ? "" : "none";
-        window.dpMathsTownPage = chapter.id === 2 ? "chapter2" : "";
-        townBtn.textContent = chapter.id === 2
+        window.dpMathsTownPage = chapter.id === 3 ? "chapter3" : chapter.id === 2 ? "chapter2" : "";
+        townBtn.textContent = chapter.id === 3
+          ? "🏘️ Play Maths Town 3 Game"
+          : chapter.id === 2
           ? "🏘️ Play Maths Town 2 Game"
           : "🏘️ Play Maths Town Game";
       }
@@ -9163,7 +9165,9 @@ if (typeof module !== "undefined" && module.exports) {
       try {
         if (!dpIsLoggedIn()) { localStorage.removeItem(DP_3D_ACCESS_KEY); return null; }
         var level = (typeof fmHasFullAccess === "function" && fmHasFullAccess()) ? "full" : "teaser";
-        var rec = { level: level, expiresAt: Date.now() + DP_3D_ACCESS_MS };
+        var rec = { level: level, expiresAt: Date.now() + DP_3D_ACCESS_MS,
+          class10: (typeof effectivePackStatus === "function" && effectivePackStatus("class10") === "active") ||
+            !!(activeStudent && activeStudent.studentType !== "EXTERNAL") };
         localStorage.setItem(DP_3D_ACCESS_KEY, JSON.stringify(rec));
         return rec;
       } catch (e) { return null; }
@@ -9195,10 +9199,10 @@ if (typeof module !== "undefined" && module.exports) {
     }
     function dpOpenMathsTown(ev, page) {
       if (ev && ev.preventDefault) ev.preventDefault();
-      var dest = page === "chapter2" ? "maths-town-2" : "maths-town";
+      var dest = page === "chapter3" ? "maths-town-3" : page === "chapter2" ? "maths-town-2" : "maths-town";
       if (!dpIsLoggedIn()) { dpRequireLogin(dest, "class10"); return false; }
       dpRefresh3dAccessFlag();
-      window.location.href = page === "chapter2" ? "maths-town-chapter-2.html" : "maths-town.html";
+      window.location.href = page === "chapter3" ? "maths-town-chapter-3.html" : page === "chapter2" ? "maths-town-chapter-2.html" : "maths-town.html";
       return false;
     }
     function dpConsumePendingDestination() {
@@ -9214,6 +9218,7 @@ if (typeof module !== "undefined" && module.exports) {
       if (dest === "3d-patang") { window.location.href = "3d/patangbaazi.html"; return true; }
       if (dest === "maths-town") { window.location.href = "maths-town.html"; return true; }
       if (dest === "maths-town-2") { window.location.href = "maths-town-chapter-2.html"; return true; }
+      if (dest === "maths-town-3") { window.location.href = "maths-town-chapter-3.html"; return true; }
       if (dest === "gk") { lpGoGk(); return true; }
       if (LP_VIEWS.indexOf(dest) !== -1) { lpShowView(dest); return true; }
       return false;
