@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Class 8 Part 1 Chapter 2: Power Play — Power Catcher Game | DP MATH WORLD</title>
+<title>Class 8 Part 1 Chapter 2: Power Play — Power Merge Game | DP MATH WORLD</title>
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="A two-level town game for CBSE Class 8 Power Play.">
 <style>
@@ -55,33 +55,43 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
 @media(max-width:560px){#hud{justify-content:center}#st{order:3}}
 
 .howto{background:var(--glass2);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:14px;padding:10px 14px;margin:10px auto;max-width:560px;text-align:left;font-size:.98rem}
+
+#b{display:grid;gap:6px;width:100%;max-width:440px;margin:12px auto;touch-action:none}
+#b>*{aspect-ratio:1;border:1px solid var(--line);border-radius:14px;font-weight:800;font-size:1.25rem;color:#fff;transition:.2s}
+#b small{font-size:.75rem;opacity:.85}
+#i{font-weight:800;min-height:2em}
+.howto{background:var(--glass2);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:14px;padding:10px 14px;margin:10px auto;max-width:560px;text-align:left;font-size:.98rem}
+#gate{display:none}.navlinks{margin-top:10px}
 </style><script>try{var t=localStorage.getItem('dpMathTheme')||localStorage.getItem('dp-theme')||localStorage.getItem('theme')||localStorage.getItem('dpTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script></head><body><main>
-<div id="hud"><span><a class="back" href="./#portal">← Class 8 Chapters</a><button id="home">🏠 Town</button></span><span id="st">⚡ Power Catcher</span></div>
-<div class="card" id="gameCard"><h2>⚡ Power Catcher</h2><div>Class 8 Part 1 Chapter 2: Power Play<br><b>Catch only values equal to 64</b> 🧺 Move the basket!</div><div class="howto"><b>▶ How to play:</b> 1️⃣ Press Play. 2️⃣ Move the 🧺 basket with your finger/mouse. 3️⃣ Catch only values equal to 64 (like 2⁶, 8²). Wrong catch = lose a ❤️!</div>
-<div id="sky"><div id="me">🧺</div><button id="start">▶ Play</button></div>
-<div id="hud2" role="status"></div>
+<div id="hud"><span><a class="back" href="./#portal">← Class 8 Chapters</a><button id="home">🏠 Town</button></span><span id="st">⚡ Power Merge</span></div>
+<div class="card" id="gameCard"><h2>⚡ Power Merge</h2><div>Class 8 Part 1 Chapter 2: Power Play<br>Swipe to join equal powers: 2³ + 2³ = 2⁴.</div>
+<div class="howto"><b>▶ How to play:</b> 1️⃣ Swipe (or tap ◀ ▶ ▲ ▼ / arrow keys) to slide all tiles. 2️⃣ Two equal powers join into the next power: 2³ + 2³ = 2⁴. 3️⃣ Goal: make <b>2⁸ = 256</b>!</div>
+<h3 id="s"></h3><div id="i" role="status"></div><div id="b"></div><div id="c"></div>
 <div class="navlinks"><button class="wide" onclick="location.href='class8-part1-chapter-1.html'">⬅️ Part 1 Chapter 1: A Square and A Cube</button>
-<button class="wide" onclick="location.href='class8-part1-chapter-3.html'">➡️ Part 1 Chapter 3: A Story of Numbers</button>
-</div></div>
+<button class="wide" onclick="location.href='class8-part1-chapter-3.html'">➡️ Part 1 Chapter 3: A Story of Numbers</button></div></div>
 <div class="card" id="gate"></div><div id="msg" role="status"></div>
 </main><script>
-const $=i=>document.getElementById(i),good=["2⁶", "4³", "8²", "2³×2³", "2⁸÷2²"],bad=["2⁵", "3⁴", "6²", "8³", "4⁴"],sky=$('sky');let items=[],score=0,life=3,combo=0,x=50,on=false,wait=0,last=0,best=0;
-try{best=+localStorage.getItem('class8-part1-chapter-2.html')||0}catch(e){}
-const level=()=>1+Math.floor(score/100),hud=t=>$('hud2').textContent=on?'🪙 '+score+' · Level '+level()+' · '+'❤️'.repeat(life)+(t||''):'Best: '+best;
-$('me').style.left='50%';
-sky.onpointermove=sky.onpointerdown=e=>{const r=sky.getBoundingClientRect();x=Math.max(8,Math.min(92,(e.clientX-r.left)/r.width*100));$('me').style.left=x+'%'};
-function hit(it,ok){it.el.remove();items=items.filter(i=>i!==it);if(ok){combo++;score+=10+(combo>2?5:0);hud(combo>2?' 🔥'+combo:' ✅')}else{life--;combo=0;hud(' ❌ '+it.el.textContent)}if(!life){on=false;best=Math.max(best,score);try{localStorage.setItem('class8-part1-chapter-2.html',best)}catch(e){}items.forEach(i=>i.el.remove());items=[];$('start').hidden=false;$('start').textContent='Score '+score+' · Play again';hud()}}
-function spawn(){const g=Math.random()<.55,L=g?good:bad,el=document.createElement('button');el.className='it';el.textContent=L[Math.floor(Math.random()*L.length)];el.style.left=18+Math.random()*64+'%';const it={el,g,y:0};items.push(it);sky.append(el)}
-function loop(t){const d=Math.min(.05,(t-last)/1000);last=t;if(on){wait-=d;if(wait<=0){spawn();wait=Math.max(.8,1.8-level()*.15)}
-for(const it of [...items]){if(!on)break;it.y+=d*(13+level()*3);it.el.style.top=it.y+'%';
-if(it.y>83&&it.y<92&&Math.abs(parseFloat(it.el.style.left)-x)<15)hit(it,it.g);else if(it.y>105){it.el.remove();items=items.filter(i=>i!==it);if(it.g)combo=0}}}requestAnimationFrame(loop)}
-$('start').onclick=()=>{score=combo=wait=0;life=3;on=true;$('start').hidden=true;hud()};hud();requestAnimationFrame(loop);
+const $=i=>document.getElementById(i),B=$('b'),say=t=>$('i').innerHTML=t;
+function btn(t,f){const b=document.createElement('button');b.textContent=t;b.onclick=f;$('c').append(b)}
+let g,score,won,best=0;try{best=+localStorage.getItem('pow2048')||0}catch(e){}
+B.style.gridTemplateColumns='repeat(4,1fr)';const sup=n=>[...String(n)].map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('');
+const lines=d=>[0,1,2,3].map(r=>[0,1,2,3].map(c=>d===0?r*4+c:d===1?r*4+3-c:d===2?c*4+r:(3-c)*4+r));
+function add(){const e=g.map((v,i)=>v?-1:i).filter(i=>i>=0);if(e.length)g[e[Math.random()*e.length|0]]=Math.random()<.85?1:2}
+function slide(a){const v=a.filter(x=>x),o=[];for(let i=0;i<v.length;i++){if(v[i]===v[i+1]){o.push(v[i]+1);score+=2**(v[i]+1);say('2'+sup(v[i])+' + 2'+sup(v[i])+' = 2'+sup(v[i]+1));i++}else o.push(v[i])}while(o.length<4)o.push(0);return o}
+function draw(){B.innerHTML='';g.forEach(n=>{const d=document.createElement('div');d.style.cssText='display:flex;flex-direction:column;justify-content:center;background:'+(n?'hsl('+(50-n*28)+',80%,45%)':'var(--glass2)');d.innerHTML=n?'2'+sup(n)+'<small>'+2**n+'</small>':'';B.append(d)});$('s').textContent='Score '+score+' · Best '+best}
+const stuck=()=>!g.includes(0)&&[0,2].every(d=>lines(d).every(l=>l.every((k,i)=>!i||g[k]!==g[l[i-1]])));
+function move(d){if(stuck())return;const old=g.join();lines(d).forEach(l=>slide(l.map(i=>g[i])).forEach((v,i)=>g[l[i]]=v));if(g.join()===old)return;add();
+if(score>best){best=score;try{localStorage.setItem('pow2048',best)}catch(e){}}draw();if(!won&&g.some(n=>n>=8)){won=true;say('🏆 You made 2⁸ = 256! Keep going.')}if(stuck())say('Board full. Game over!')}
+function start(){g=Array(16).fill(0);score=0;won=false;add();add();say('Goal: make 2⁸');draw()}
+btn('New game',start);['◀','▶','▲','▼'].forEach((t,d)=>btn(t,()=>move(d)));
+let p;B.onpointerdown=e=>p=[e.clientX,e.clientY];B.onpointerup=e=>{if(!p)return;const x=e.clientX-p[0],y=e.clientY-p[1];if(Math.max(Math.abs(x),Math.abs(y))>25)move(Math.abs(x)>Math.abs(y)?(x<0?0:1):(y<0?2:3))};
+onkeydown=e=>{const d=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].indexOf(e.key);if(d>=0)move(d)};start();
 // --- No guest mode (Dibin, 2026-12-27) ---
-// Class 8 Part 1 Chapter 2 Power Catcher (updated game): free first-2 chapter after login.
+// Class 8 Part 1 Chapter 2 Power Merge (updated game): free first-2 chapter after login.
 function readGateAccess(){try{var school=JSON.parse(localStorage.getItem('dpMathSchoolSession_v1')||'null');if(school&&school.expiresAt&&Date.now()<Number(school.expiresAt))return 'full'}catch(e){}
 try{var rec=JSON.parse(localStorage.getItem('dp3dAccess_v1')||'null');if(rec&&rec.expiresAt&&Date.now()<Number(rec.expiresAt))return 'full'}catch(e){}return 'login'}
-function loginGate(){on=false;$('gameCard').style.display='none';var g=$('gate');g.style.display='block';
-g.innerHTML='<div class="num">🔐</div><h2>Login required</h2>⚡ Power Catcher is for registered members. Class 8 Part 1 Chapter 2 is free after login/register.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.'+
+function loginGate(){$('gameCard').style.display='none';var g2=$('gate');g2.style.display='block';
+g2.innerHTML='<div class="num">🔐</div><h2>Login required</h2>⚡ Power Merge is for registered members. Class 8 Part 1 Chapter 2 is free after login/register.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.'+
 '<button class="wide" id="gateLogin">🔐 Login / Register Free</button><button class="wide" onclick="location.href=\'./\'">← Back to DP MATH WORLD</button>';
 $('gateLogin').onclick=function(){try{sessionStorage.setItem('dpPendingView_v1','class8-part1-town-2')}catch(e){}location.href='./#member-login'}}
 function gateScreen(){if(readGateAccess()==='full'){$('gate').style.display='none';$('gameCard').style.display=''}else loginGate()}
