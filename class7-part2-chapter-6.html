@@ -1,11 +1,7 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Class 7 Part 2 Chapter 6: Constructions and Tilings Game | DP MATH WORLD</title>
-<meta name="description" content="A two-level town game for CBSE Class 7 Constructions and Tilings.">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Class 7 Part 2 Chapter 6: Constructions and Tilings — Treasure Construction Game | DP MATH WORLD</title>
 <meta name="robots" content="noindex">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#dc2626;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#059669;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}}
 :root[data-theme=dark]{color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}
 *{box-sizing:border-box}
@@ -36,48 +32,47 @@ button:disabled{opacity:.45;box-shadow:none}
 #msg{font-weight:700;min-height:2.6em;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:10px 14px;backdrop-filter:blur(10px)}
 @media(max-width:560px){#hud{padding:7px 7px}#home{padding:9px 10px}#st{padding:6px 8px;font-size:.92rem}main{padding:10px 10px 14px}.card{padding:18px 12px}button{padding:11px 14px}.back{font-size:.8rem;padding:9px 8px}}
 @media(prefers-reduced-motion:reduce){.emo{animation:none}button{transition:none}}
-</style><script>try{var t=localStorage.getItem('dp-theme')||localStorage.getItem('theme')||localStorage.getItem('dpTheme');if(t)document.documentElement.dataset.theme=t}catch(e){}/*dpTownTheme*/</script></head><body><main>
-<div id="hud"><span><a class="back" href="./#portal">← Class 7 Chapters</a><button id="home">🏠 Town</button></span><span id="st"></span></div>
-<div class="card" id="g"></div><div id="msg" role="status"></div>
-</main><script>
-const $=i=>document.getElementById(i),g=$('g');
-let coins=0,hearts=3,at=0,n=0,stars=[0,0];
-try{const s=JSON.parse(localStorage.getItem('dpClass7Part2Town6_v1')||localStorage.getItem('c7p2ch6'));if(s){coins=s.c;stars=s.s}}catch(e){}
-const hud=()=>$('st').textContent='🪙 '+coins+'  '+'❤️'.repeat(hearts),say=t=>$('msg').innerHTML=t;
-function add(h,tag='div',cls,fn){const e=document.createElement(tag);e.innerHTML=h;if(cls)e.className=cls;if(fn)e.onclick=fn;g.append(e);return e}
-const C=[['🎨 Level 1', 'Warm up', [['A perpendicular bisector cuts a segment into…', 'Two equal parts at 90°', 'Three parts', 'Unequal parts'], ['Bisecting a 60° angle gives…', '30°', '120°', '45°'], ['Classic constructions use a compass and…', 'Unmarked ruler', 'Protractor', 'Calculator'], ['Points on the perpendicular bisector of AB are…', 'Equally far from A and B', 'Closer to A', 'Closer to B']]], ['🔥 Level 2', 'Challenge', [['Which regular shape cannot tile a floor by itself?', 'Pentagon', 'Square', 'Hexagon'], ['Angles around one point add up to…', '360°', '180°', '90°'], ['How many squares meet at a corner in a square tiling?', '4', '3', '6'], ['How many regular hexagons meet at a corner?', '3', '4', '6']]]];
-const places=C.map(c=>[c[0],c[1]]);
-function town(){hearts=3;hud();say('');g.innerHTML='<h2>🎨 Tile Studio</h2>Chapter 6: Constructions and Tilings';C.forEach(([p,c],i)=>add(p+'<br><small>'+c+' '+'⭐'.repeat(stars[i]||0)+'</small>','button','wide',()=>{at=i;n=0;hearts=3;next()}));add('⬅️ Part 2 Chapter 5: Connecting the Dots','button','wide',()=>{location.href='class7-part2-chapter-5.html'});add('➡️ Part 2 Chapter 7: Finding the Unknown','button','wide',()=>{location.href='class7-part2-chapter-7.html'})}
-function miss(t){hearts--;hud();say('❌ '+t);if(!hearts){g.innerHTML='💪 So close! You can do it.<br>';add('Try again','button','',()=>{n=0;hearts=3;next()})}}
-function done(t){coins+=20;hud();say('✅ '+t);g.querySelectorAll('button').forEach(b=>b.disabled=true);n++;
-add(n<C[at][2].length?'Next':'Finish','button','wide',()=>{if(n<C[at][2].length)return next();stars[at]=Math.max(stars[at]||0,hearts);try{localStorage.setItem('dpClass7Part2Town6_v1',JSON.stringify({c:coins,s:stars}))}catch(e){}town()})}
-function next(){g.innerHTML='';say('');hud();const [q,...o]=C[at][2][n],ans=o[0];add('<h3>'+C[at][0]+'</h3><p>'+q+'</p>');[...o].sort(()=>Math.random()-.5).slice().forEach(v=>add(v,'button','wide',()=>v===ans?done('Answer: '+ans):miss('Think again.')))}
 
-// --- No guest mode, Premium chapter (Dibin, 2026-12-27) ---
-// Class 7 Part 2 Chapter 6 (site id 206) is beyond the free
-// first-2 chapters: Premium-locked like the chapter quiz.
+.c{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:10px;margin:8px 0}
+#ctl button{width:auto;display:inline-block}#view button{width:auto;display:inline-block}
+#gate{display:none}.navlinks{margin-top:10px}#ask{font-weight:800;font-size:1.1rem}
+button.on{background:#e8590c}
+</style><script>try{var t=localStorage.getItem('dp-theme')||localStorage.getItem('theme')||localStorage.getItem('dpTheme');if(t)document.documentElement.dataset.theme=t}catch(e){}/*dpTownTheme*/</script></head><body><main>
+<div id="hud"><span><a class="back" href="./#portal">← Class 7 Chapters</a></span><span id="st">🗝️ Treasure Construction</span></div>
+<div class="card" id="gameCard"><b id="hud2"></b><div class="c" id="ask"></div><div class="c" id="view"></div><div id="ctl"></div><div id="msg" role="status"></div>
+<div class="navlinks"><button class="wide" onclick="location.href='class7-part2-chapter-5.html'">⬅️ Part 2 Chapter 5: Connecting the Dots</button>
+<button class="wide" onclick="location.href='class7-part2-chapter-7.html'">➡️ Part 2 Chapter 7: Finding the Unknown</button>
+</div>
+</div>
+<div class="card" id="gate"></div>
+</main><script>
+const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+let score=0,life=3,round=0,lv=0,time=0;
+const say=t=>$('msg').textContent=t,hud=()=>$('hud2').textContent='🪙 '+score+' · Level '+(lv+1)+' · '+'❤️'.repeat(life)+' · ⏱️ '+time;
+function btn(t,f){const b=document.createElement('button');b.textContent=t;b.onclick=f;$('ctl').append(b);return b}
+function next(){lv=Math.min(2,Math.floor(round/3));time=60-lv*10;$('ctl').innerHTML='';hud();setup()}
+function win(){score+=10+Math.ceil(time/5);round++;say('🎉 Well done!'+(round%3===0&&round<9?' Level up!':''));next()}
+function lose(t){life--;say('😮 '+t);if(life>0)return next();time=0;hud();$('ctl').innerHTML='';$('ask').textContent='Game over. Coins: '+score;btn('Play again',()=>{score=round=0;life=3;say('');next()})}
+setInterval(()=>{if(life>0&&time>0&&!document.hidden){time--;hud();if(!time)lose('Time up!')}},1000);
+function grid(label,tap){$('view').innerHTML='';for(let y=0;y<7;y++)for(let x=0;x<7;x++){const b=document.createElement('button');b.textContent=label(x,y)||'·';b.style.cssText='width:13%;padding:6px 0;margin:1px';b.onclick=()=>tap(x,y,b);$('view').append(b)}}
+const d2=(p,q)=>(p[0]-q[0])**2+(p[1]-q[1])**2;
+function setup(){const d=R(1,3),k=R(0,6);let A=[3-d,k],B=[3+d,k];if(lv===1){A=[k,3-d];B=[k,3+d]}if(lv===2){A=[1,4];B=[4,1]}const pick=new Set,is=(p,x,y)=>p[0]===x&&p[1]===y;
+$('ask').textContent='🗝️ Treasure is buried on every dot that is equally far from A and B. Tap them all to draw the perpendicular bisector.';
+grid((x,y)=>is(A,x,y)?'A':is(B,x,y)?'B':'',(x,y,b)=>{const n=y*7+x;pick.has(n)?pick.delete(n):pick.add(n);b.className=pick.has(n)?'on':''});
+btn('⛏️ Dig',()=>{let ok=true;for(let n=0;n<49;n++){const p=[n%7,n/7|0];if((d2(p,A)===d2(p,B))!==pick.has(n))ok=false}ok?win():lose('Each point must be the same distance from A and B.')})}
+// --- No guest mode (Dibin, 2026-12-27) ---
+// Class 7 Part 2 Chapter 6 Treasure Construction (updated game): Premium, Class 7 Pack/PIN/Admin/Free Mode after login.
 function readGateAccess(){try{var school=JSON.parse(localStorage.getItem('dpMathSchoolSession_v1')||'null');if(school&&school.expiresAt&&Date.now()<Number(school.expiresAt))return 'full'}catch(e){}
-try{var rec=JSON.parse(localStorage.getItem('dp3dAccess_v1')||'null');if(rec&&rec.expiresAt&&Date.now()<Number(rec.expiresAt)){if(rec.class7===true)return 'full';if(rec.level==='full'||rec.level==='teaser')return 'premium'}}catch(e){}return 'login'}
-function loginGate(){hud();g.innerHTML='';say('');
-add('🔐','div','num');add('<h2>Login required</h2>🏘️ This game is for registered members. Login/register free.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.');
-add('🔐 Login / Register Free','button','wide',()=>{try{sessionStorage.setItem('dpPendingView_v1','class7-part2-town-6')}catch(e){}location.href='./#member-login'});
-add('← Back to DP MATH WORLD','button','wide',()=>{location.href='./'})}
-function premiumGate(){hud();g.innerHTML='';say('');
-add('🔒','div','num');add('<h2>Premium chapter</h2>🏘️ Class 7 Part 2 Chapter 6 game is a Premium chapter, like the chapter quiz. Part 1 Chapters 1–2 are free to play.');
-add('⭐ Go Premium — Class 7 Pack ₹99/month','button','wide',()=>{window.open('https://wa.me/919747955576?text='+encodeURIComponent('Namaste, I want the DP MATH WORLD Class 7 Premium Pack (₹99/month).'),'_blank')});
-add('🆓 Play Part 1 Chapter 2: Arithmetic Expressions (Free)','button','wide',()=>{location.href='class7-chapter-2.html'});
-add('← Class 7 Chapters','button','wide',()=>{location.href='./#portal'})}
-function gateScreen(){const a=readGateAccess();if(a==='full')town();else if(a==='premium')premiumGate();else loginGate()}
-$('home').onclick=gateScreen;
+try{var rec=JSON.parse(localStorage.getItem('dp3dAccess_v1')||'null');if(rec&&rec.expiresAt&&Date.now()<Number(rec.expiresAt)){if(rec.class7===true)return 'full';return 'premium'}}catch(e){}return 'login'}
+function gateShow(html){$('gameCard').style.display='none';var g=$('gate');g.style.display='block';g.innerHTML=html}
+function loginGate(){gateShow('<div class="num">🔐</div><h2>Login required</h2>🗝️ Treasure Construction is for registered members. Class 7 Part 2 Chapter 6 is Premium after login/register.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.'+
+'<button class="wide" id="gateLogin">🔐 Login / Register Free</button><button class="wide" onclick="location.href=\'./\'">← Back to DP MATH WORLD</button>');
+$('gateLogin').onclick=function(){try{sessionStorage.setItem('dpPendingView_v1','class7-part2-town-6')}catch(e){}location.href='./#member-login'}}
+function premiumGate(){gateShow('<div class="num">🔒</div><h2>Premium chapter</h2>🗝️ Class 7 Part 2 Chapter 6 Treasure Construction is a Premium chapter, like the chapter quiz. Chapters 1–2 are free to play.'+
+'<button class="wide" id="gatePremium">⭐ Go Premium — Class 7 Pack ₹99/month</button>'+
+'<button class="wide" onclick="location.href=\'class7-chapter-2.html\'">🆓 Play Chapter 2 (Free)</button>'+
+'<button class="wide" onclick="location.href=\'./#portal\'">← Class 7 Chapters</button>');
+$('gatePremium').onclick=function(){window.open('https://wa.me/919747955576?text='+encodeURIComponent('Namaste, I want the DP MATH WORLD Class 7 Premium Pack (₹99/month).'),'_blank')}}
+function gateScreen(){const a=readGateAccess();if(a==='full')next();else if(a==='premium')premiumGate();else loginGate()}
 gateScreen();
-</script><style>.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none}@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}@media(prefers-reduced-motion:reduce){.pop{display:none}}</style>
-<script>
-const done0=done;done=t=>{done0(t);
-const cheer=['Brilliant!','You’re on a roll!','Super solving!','Your town is proud of you!'][Math.floor(Math.random()*4)];
-$('msg').insertAdjacentHTML('afterbegin','🌟 '+cheer+'<br>');
-for(let i=0;i<14;i++){const e=document.createElement('span');e.className='pop';e.textContent=['🎉','⭐','🪙'][i%3];e.style.left=Math.random()*90+'vw';e.style.animationDelay=Math.random()/2+'s';document.body.append(e);setTimeout(()=>e.remove(),2500)}
-const b=g.lastElementChild,f=b.onclick;
-if(/Finish|Close/.test(b.textContent))b.onclick=()=>{const j=(at+1)%places.length;f();const total=stars.reduce((x,y)=>x+y,0);
-const nb=add('🚀 Well done! You have '+total+' of 6 stars.<br>Play next: '+places[j][0],'button','wide',()=>{at=j;n=0;hearts=3;next()});g.prepend(nb)}};
-</script>
-</body></html>
+</script></body></html>
