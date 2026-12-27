@@ -35,18 +35,7 @@ button:disabled{opacity:.45;box-shadow:none}
 #msg{font-weight:700;min-height:2.6em;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:10px 14px;backdrop-filter:blur(10px)}
 @media(max-width:560px){#hud{padding:7px 7px}#home{padding:9px 10px}#st{padding:6px 8px;font-size:.92rem}main{padding:10px 10px 14px}.card{padding:18px 12px}button{padding:11px 14px}.back{font-size:.8rem;padding:9px 8px}}
 @media(prefers-reduced-motion:reduce){.emo{animation:none}button{transition:none}}
-
-/*dpTownPremium: uniform website theme/layout (Dibin 2026-12-27)*/
-body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:min(880px,100%)}
-#hud{position:sticky;top:8px;z-index:5}
-button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-::selection{background:var(--acc);color:#fff}
-@media(min-width:900px){.card{padding:28px 30px}}
-#hud{flex-wrap:wrap}
-#st{max-width:100%;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:560px){#hud{justify-content:center}#st{order:3}}
-</style><script>try{var t=localStorage.getItem('dpMathTheme')||localStorage.getItem('dp-theme')||localStorage.getItem('theme')||localStorage.getItem('dpTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script></head><body><main>
+</style><script>try{var t=localStorage.getItem('dp-theme')||localStorage.getItem('theme')||localStorage.getItem('dpTheme');if(t)document.documentElement.dataset.theme=t}catch(e){}/*dpTownTheme*/</script></head><body><main>
 <div id="hud"><span><a class="back" href="./#portal">← Class 9 Chapters</a><button id="home">🏠 Town</button></span><span id="st"></span></div>
 <div class="card" id="g"></div><div id="msg" role="status"></div>
 </main><script>
@@ -89,4 +78,5 @@ const b=g.lastElementChild,f=b.onclick;
 if(/Finish|Close/.test(b.textContent))b.onclick=()=>{const j=(at+1)%places.length;f();const total=stars.reduce((x,y)=>x+y,0);
 const nb=add('🚀 Well done! You have '+total+' of 6 stars.<br>Play next: '+places[j][0],'button','wide',()=>{at=j;n=0;hearts=3;next()});g.prepend(nb)}};
 </script>
+<script src="town-audio.js?v=20261227-audiophase1" defer></script>
 </body></html>

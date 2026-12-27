@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://dpmathworld.in/images/dp-logo.svg" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:image" content="https://dpmathworld.in/images/dp-logo.svg" />
-  <link rel="stylesheet" href="style.css?v=20261227-diffcards1" />
+  <link rel="stylesheet" href="style.css?v=20261227-audiophase1" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@500;700;800&amp;family=Baloo+2:wght@600;800&amp;family=Cinzel:wght@600;700;800&amp;family=Manjari:wght@400;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700;800&amp;family=Noto+Sans+Malayalam:wght@400;600;700;800&amp;family=Noto+Sans+Tamil:wght@400;600;700;800&amp;family=Noto+Sans+Telugu:wght@400;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" />
@@ -2007,7 +2007,7 @@
     if(b&&(b.classList.contains('focus-mode')||b.classList.contains('quiz-clean-mode')))return false;
     return true;
   };</script>
-  <link rel="stylesheet" href="polish.css?v=20261227-diffcards1" />
+  <link rel="stylesheet" href="polish.css?v=20261227-audiophase1" />
 
   <style>
     /* Sanjivani Ramanujan Quiz — premium board stage (Maths Day house competition, temporary) */
@@ -2184,7 +2184,7 @@
   <!-- Navigation Header -->
   <header class="portal-header">
     <div class="brand-wrapper" style="cursor: pointer;" onclick="lpShowView('home')">
-      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261227-diffcards1" alt="DP MATH WORLD logo" width="46" height="46" /></div>
+      <div class="brand-icon"><img src="images/dp-logo.svg?v=20261227-audiophase1" alt="DP MATH WORLD logo" width="46" height="46" /></div>
       <div class="portal-brand">
         <h1 id="headerPortalName">DP MATH WORLD</h1>
         <p id="headerTagline">Maths Made Easy</p>
@@ -2256,7 +2256,7 @@
 
     <section class="lp-section lp-card sb-card" id="foundationMaths">
       <div class="sb-wrap">
-        <img class="sb-img" src="images/strong-base-maths.svg?v=20261227-diffcards1" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
+        <img class="sb-img" src="images/strong-base-maths.svg?v=20261227-audiophase1" alt="Cartoon child adding 2 + 3 = 5 on a slate" width="800" height="800" loading="lazy" />
         <div class="sb-copy">
           <span class="sb-badge">LKG – CLASS 8</span>
           <h3 class="sb-title">STRONG BASE <span>MATHS</span></h3>
@@ -2620,7 +2620,7 @@
     <div id="foundationView" style="display:none;">
       <div id="sbgTopBar">
         <button type="button" id="sbgBackBtn" onclick="sbgExitBack()">← Back</button>
-        <img class="sbg-top-logo" src="images/strong-base-maths.svg?v=20261227-diffcards1" alt="Strong Base Maths — child writing on a slate" width="76" height="76" /><span class="sbg-top-title">Strong Base Maths</span>
+        <img class="sbg-top-logo" src="images/strong-base-maths.svg?v=20261227-audiophase1" alt="Strong Base Maths — child writing on a slate" width="76" height="76" /><span class="sbg-top-title">Strong Base Maths</span>
         <span class="sbg-top-spacer"></span>
         <span class="sbg-top-lang" role="group" aria-label="Character language">
           <button type="button" lang="en" data-sbg-lang="en" onclick="sbgSetLang('en')">English</button>
@@ -2989,8 +2989,8 @@
         </div>
 
         <div class="brief-timer">
-          <span>Timer sound (last 5 seconds)</span>
-          <input type="checkbox" id="studentAudioToggle" checked />
+          <span>Sound (default ON — untick to mute everywhere)</span>
+          <input type="checkbox" id="studentAudioToggle" checked onchange="dpQuizToggleSound(this.checked)" />
         </div>
 
         <div class="brief-actions">
@@ -3049,6 +3049,7 @@
           <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
             <span class="question-topic" id="qTopic"></span>
             <button type="button" id="quizFlagBtn" onclick="dpFlagCurrentQuestion()" style="display:none; padding:0.35rem 0.9rem; border-radius:999px; border:1.5px solid #fca5a5; background:#fef2f2; color:#b91c1c; font-size:0.8rem; font-weight:800; cursor:pointer;">🚩 Flag Question</button>
+            <button type="button" id="quizReadAloudBtn" onclick="dpReadQuestionAloud()" aria-label="Read question aloud" style="padding:0.35rem 0.9rem; border-radius:999px; border:1.5px solid #86efac; background:#f0fdf4; color:#166534; font-size:0.8rem; font-weight:800; cursor:pointer;">🔊 Read aloud</button>
             <button type="button" id="quizLangToggle" onclick="toggleQuizLanguage()" style="display:none; padding:0.35rem 0.9rem; border-radius:999px; border:1.5px solid #93c5fd; background:#eff6ff; color:#1e40af; font-size:0.8rem; font-weight:800; cursor:pointer;">हिन्दी में देखें</button>
           </div>
           <div class="lp-lang-notice" id="qLangNotice" style="display:none;"></div>
@@ -3389,7 +3390,7 @@
     <div class="footer-layout">
       
       <div class="teacher-profile-dock">
-        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261227-diffcards1" alt="DP MATH WORLD logo" width="64" height="46" /></div>
+        <div id="dockAvatar" class="dock-avatar"><img src="images/dp-logo.svg?v=20261227-audiophase1" alt="DP MATH WORLD logo" width="64" height="46" /></div>
         <div class="dock-info">
           <div class="dock-name" id="dockTeacherName"></div>
           <div class="dock-subline">
@@ -3432,11 +3433,11 @@
   </footer>
 
   <!-- Existing Configuration & Question Banks -->
-  <script src="config.js?v=20261227-diffcards1"></script>
+  <script src="config.js?v=20261227-audiophase1"></script>
   <!-- On-Demand Question Bank Lazy Loader (~7.1 MB saved on initial homepage load) -->
   <script>
     (function () {
-      var DP_BANK_VER = "20261227-diffcards1";
+      var DP_BANK_VER = "20261227-audiophase1";
       var dpBankCache = {};
       function loadOne(file) {
         if (dpBankCache[file]) return dpBankCache[file];
@@ -5337,8 +5338,7 @@
     // --- 4. Web Audio Engine ---
     let audioCtx = null;
     function playTikSound(isUrgent = false) {
-      const toggle = document.getElementById("studentAudioToggle");
-      if (toggle && !toggle.checked) return;
+      try { if (localStorage.getItem("dpStrongBaseSound") === "off") return; } catch (e) {}
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -5362,8 +5362,7 @@
     }
 
     function playTimeUpTone() {
-      const toggle = document.getElementById("studentAudioToggle");
-      if (toggle && !toggle.checked) return;
+      try { if (localStorage.getItem("dpStrongBaseSound") === "off") return; } catch (e) {}
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -5377,6 +5376,61 @@
         osc.start(); osc.stop(audioCtx.currentTime + 0.3);
       } catch (e) {}
     }
+
+    // --- Audio phase (2026-12-27): gentle quiz sounds + read-aloud.
+    // Default ON (Dibin decision); one unified mute dpStrongBaseSound
+    // shared with Strong Base / Maths Town / 3D. Focus Mode: sounds
+    // are short and quiet, no loops, nothing during reading.
+    function dpQuizSoundOn() {
+      try { return localStorage.getItem("dpStrongBaseSound") !== "off"; } catch (e) { return true; }
+    }
+    function dpQuizToggleSound(on) {
+      try { localStorage.setItem("dpStrongBaseSound", on ? "on" : "off"); } catch (e) {}
+      if (!on && window.speechSynthesis) { try { speechSynthesis.cancel(); } catch (e) {} }
+      if (on) dpQuizSound("click");
+    }
+    function dpSyncQuizSoundToggle() {
+      var t = document.getElementById("studentAudioToggle");
+      if (t) t.checked = dpQuizSoundOn();
+    }
+    function dpQuizTone(freq, at, dur, vol) {
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(freq, at);
+      g.gain.setValueAtTime(0.0001, at);
+      g.gain.exponentialRampToValueAtTime(vol || 0.06, at + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(at); o.stop(at + dur + 0.05);
+    }
+    function dpQuizSound(kind) {
+      if (!dpQuizSoundOn()) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        var t = audioCtx.currentTime + 0.01;
+        if (kind === "correct") { dpQuizTone(660, t, 0.16, 0.055); dpQuizTone(880, t + 0.1, 0.2, 0.055); }
+        else if (kind === "wrong") { dpQuizTone(262, t, 0.18, 0.045); dpQuizTone(220, t + 0.14, 0.24, 0.045); }
+        else if (kind === "finish") { [523, 659, 784].forEach(function (f, i) { dpQuizTone(f, t + i * 0.13, 0.28, 0.06); }); }
+        else { dpQuizTone(700, t, 0.08, 0.04); }
+      } catch (e) {}
+    }
+    function dpReadQuestionAloud() {
+      if (!("speechSynthesis" in window)) return;
+      try {
+        speechSynthesis.cancel();
+        var q = document.getElementById("qText");
+        var opts = Array.prototype.map.call(
+          document.querySelectorAll("#qOptions .option-text"),
+          function (el, i) { return "Option " + String.fromCharCode(65 + i) + ": " + el.textContent; });
+        var text = (q ? q.textContent : "") + ". " + opts.join(". ");
+        var u = new SpeechSynthesisUtterance(text);
+        u.rate = 0.92;
+        u.lang = (typeof currentQuizLang !== "undefined" && currentQuizLang === "hi") ? "hi-IN"
+          : (typeof currentQuizLang !== "undefined" && currentQuizLang === "ml") ? "ml-IN" : "en-IN";
+        speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+    document.addEventListener("DOMContentLoaded", dpSyncQuizSoundToggle);
 
     // --- 5. Celebration Effects ---
     let trophies = { lightning: 0, bullseye: 0, brain: 0, star: 0 };
@@ -7543,12 +7597,14 @@
         lastAnswerState = { selectedIndex: selectedIndex, timedOut: false };
         explBox.innerHTML = `<strong>✓ Correct:</strong> ${quizLangText(q, "explanation")}`;
 
+        dpQuizSound("correct");
         triggerAppreciation(elapsedSeconds);
       } else {
         selectedBtn.classList.add("wrong");
         allButtons[q.correct].classList.add("correct");
         explBox.className = "explanation-box wrong";
         lastAnswerState = { selectedIndex: selectedIndex, timedOut: false };
+        dpQuizSound("wrong");
         explBox.innerHTML = `<strong>✕ Answer:</strong> ${quizLangText(q, "explanation")}`;
       }
 
@@ -7566,6 +7622,7 @@
       const explBox = document.getElementById("qExplanation");
       explBox.className = "explanation-box wrong";
       lastAnswerState = { selectedIndex: -1, timedOut: true };
+      dpQuizSound("wrong");
       explBox.innerHTML = `<strong>⏰ Time is up!</strong> ${quizLangText(q, "explanation")}`;
       explBox.style.display = "block";
 
@@ -7620,6 +7677,8 @@
         document.getElementById("btnAfterQuizAction").textContent = "Ready for Official Quiz →";
       }
       syncPortalVisualState(); // question area hidden -> Focus Mode off
+      if (window.speechSynthesis) { try { speechSynthesis.cancel(); } catch (e) {} }
+      dpQuizSound("finish");
       if (typeof shootConfetti === "function") shootConfetti();
     }
 
@@ -11046,7 +11105,7 @@ if (typeof module !== "undefined" && module.exports) {
     }
     function sbgSpeechHtml(line, charIdx) {
       return '<div class="sbg-speech-row"><div class="sbg-mascot-3d" aria-hidden="true">' +
-        '<img src="images/sbg-buddy-3d.png?v=20261227-diffcards1" alt="" width="340" height="340" decoding="async" />' +
+        '<img src="images/sbg-buddy-3d.png?v=20261227-audiophase1" alt="" width="340" height="340" decoding="async" />' +
         '</div><div class="sbg-speech" lang="' + sbgLang() + '" aria-live="polite">' +
         line + "</div></div>";
     }
@@ -11134,9 +11193,9 @@ if (typeof module !== "undefined" && module.exports) {
       }
     }
     function sbgGameIconHtml(g) {
-      if (g.id === "frog") return '<img class="sbg-gthumb" loading="lazy" src="images/sbg-frog-3d.png?v=20261227-diffcards1" alt="" width="40" height="40" decoding="async"/>';
-      if (g.id === "catch") return '<img class="sbg-gthumb" loading="lazy" src="images/sbg-mango-3d.svg?v=20261227-diffcards1" alt="" width="40" height="40" decoding="async"/>';
-      if (g.id === "shop") return '<img class="sbg-gthumb" loading="lazy" src="images/sbg-buddy-3d.png?v=20261227-diffcards1" alt="" width="40" height="40" decoding="async"/>';
+      if (g.id === "frog") return '<img class="sbg-gthumb" loading="lazy" src="images/sbg-frog-3d.png?v=20261227-audiophase1" alt="" width="40" height="40" decoding="async"/>';
+      if (g.id === "catch") return '<img class="sbg-gthumb" loading="lazy" src="images/sbg-mango-3d.svg?v=20261227-audiophase1" alt="" width="40" height="40" decoding="async"/>';
+      if (g.id === "shop") return '<img class="sbg-gthumb" loading="lazy" src="images/sbg-buddy-3d.png?v=20261227-audiophase1" alt="" width="40" height="40" decoding="async"/>';
       return '<span class="sbg-gico" aria-hidden="true">' + g.icon + '</span>';
     }
     function sbgRender() {
@@ -11172,9 +11231,9 @@ if (typeof module !== "undefined" && module.exports) {
         '<div class="sbg-lobby-stage" lang="' + sbgLang() + '" data-sbg-lang="' + sbgLang() + '">' +
         '<div class="sbg-studio-hero">' +
         '<div class="sbg-cast-row">' +
-        '<img class="sbg-cast-img is-side is-l" loading="lazy" role="button" tabindex="0" title="Tap me!" onclick="sbgHeroTalk(\'catcher\')" src="images/sbg-catcher-3d.png?v=20261227-diffcards1" alt="Catcher Boy" width="285" height="380" decoding="async" />' +
-        '<img class="sbg-cast-img is-main" loading="lazy" role="button" tabindex="0" title="Tap me!" onclick="sbgHeroTalk(\'buddy\')" src="images/sbg-buddy-3d.png?v=20261227-diffcards1" alt="Maths Buddy" width="340" height="340" decoding="async" />' +
-        '<img class="sbg-cast-img is-side is-r" loading="lazy" role="button" tabindex="0" title="Tap me!" onclick="sbgHeroTalk(\'frog\')" src="images/sbg-frog-3d.png?v=20261227-diffcards1" alt="Frog" width="300" height="300" decoding="async" />' +
+        '<img class="sbg-cast-img is-side is-l" loading="lazy" role="button" tabindex="0" title="Tap me!" onclick="sbgHeroTalk(\'catcher\')" src="images/sbg-catcher-3d.png?v=20261227-audiophase1" alt="Catcher Boy" width="285" height="380" decoding="async" />' +
+        '<img class="sbg-cast-img is-main" loading="lazy" role="button" tabindex="0" title="Tap me!" onclick="sbgHeroTalk(\'buddy\')" src="images/sbg-buddy-3d.png?v=20261227-audiophase1" alt="Maths Buddy" width="340" height="340" decoding="async" />' +
+        '<img class="sbg-cast-img is-side is-r" loading="lazy" role="button" tabindex="0" title="Tap me!" onclick="sbgHeroTalk(\'frog\')" src="images/sbg-frog-3d.png?v=20261227-audiophase1" alt="Frog" width="300" height="300" decoding="async" />' +
         '</div>' +
         '<div class="sbg-hero-copy">' +
         '<div class="sbg-speech-glass" lang="' + sbgLang() + '" aria-live="polite">' + sbgWelcomeLine + '</div>' +
@@ -11544,12 +11603,12 @@ if (typeof module !== "undefined" && module.exports) {
     }
     // Glossy 3D Alphonso Mango asset with number overlay (replaces classic apple!).
     function sbgAppleSvg() {
-      return '<img class="sbg-apple-img" src="images/sbg-mango-3d.svg?v=20261227-diffcards1" alt="" width="160" height="160" draggable="false" decoding="async" />';
+      return '<img class="sbg-apple-img" src="images/sbg-mango-3d.svg?v=20261227-audiophase1" alt="" width="160" height="160" draggable="false" decoding="async" />';
     }
     // Realistic Pixar/Disney 3D child holding open woven basket looking up.
     function sbgCatcherHtml(x) {
       return '<div class="sbg-catcher sbg-catcher-3d" id="sbgBasket" style="left:' + x + '%" aria-hidden="true">' +
-        '<img src="images/sbg-catcher-3d.png?v=20261227-diffcards1" alt="" width="285" height="380" draggable="false" decoding="async" />' +
+        '<img src="images/sbg-catcher-3d.png?v=20261227-audiophase1" alt="" width="285" height="380" draggable="false" decoding="async" />' +
         '</div>';
     }
     function sbgRenderCatch(feedback, celebrate) {
@@ -11827,7 +11886,7 @@ if (typeof module !== "undefined" && module.exports) {
         '<div class="sbg-pond-water">' + jumpArc +
         '<div class="sbg-frog-shadow" id="sbgFrogShadow" style="left:' + frogX + '%" aria-hidden="true"></div>' +
         '<div class="' + frogCls + '" id="sbgFrogSprite" style="left:' + frogX + '%" aria-hidden="true">' +
-        '<img src="images/sbg-frog-3d.png?v=20261227-diffcards1" alt="" width="300" height="300" draggable="false" decoding="async" />' +
+        '<img src="images/sbg-frog-3d.png?v=20261227-audiophase1" alt="" width="300" height="300" draggable="false" decoding="async" />' +
         '</div>' +
         '<div class="sbg-lily-row">' + padsHtml + '</div>' +
         '</div></div></div></div></div>';
@@ -11997,7 +12056,7 @@ if (typeof module !== "undefined" && module.exports) {
         '<div class="sbg-shop-stage">' +
         '<div class="sbg-shop-counter">' +
         '<div class="sbg-shop-awning" aria-hidden="true">DP MINI MART • ₹</div>' +
-        '<img class="sbg-shop-buddy" src="images/sbg-buddy-3d.png?v=20261227-diffcards1" alt="" width="340" height="340" decoding="async" />' +
+        '<img class="sbg-shop-buddy" src="images/sbg-buddy-3d.png?v=20261227-audiophase1" alt="" width="340" height="340" decoding="async" />' +
         '</div>' + actionBody +
         '</div></div></div></div></div>';
       var shopArena = document.getElementById("sbgShopArena");
@@ -12533,11 +12592,11 @@ if (typeof module !== "undefined" && module.exports) {
     }
     rqRenderStart();
   </script>
-  <script src="polish.js?v=20261227-diffcards1" defer></script>
-  <script src="i18n.js?v=20261227-diffcards1" defer></script>
+  <script src="polish.js?v=20261227-audiophase1" defer></script>
+  <script src="i18n.js?v=20261227-audiophase1" defer></script>
   <!-- Section scripts (Kerala PSC/SCERT, Strong Base games, study guides,
        quiz language banks) are NOT loaded here: dpLoadSection() loads each
        bundle on first entry to that section only (PR 2 lazy loading). -->
-  <script src="pwa-register.js?v=20261227-diffcards1" defer></script>
+  <script src="pwa-register.js?v=20261227-audiophase1" defer></script>
 </body>
 </html>
