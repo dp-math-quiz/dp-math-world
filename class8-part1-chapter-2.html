@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Class 8 Part 1 Chapter 2: Power Play Game | DP MATH WORLD</title>
+<title>Class 8 Part 1 Chapter 2: Power Play — Power Town Game | DP MATH WORLD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <meta name="robots" content="noindex">
-<meta name="claude:search" content="A four-level town game (32 questions) for CBSE Class 8 Power Play.">
+<meta name="claude:search" content="A game journey through 8 places for CBSE Class 8 Power Play: exponents, laws of powers, negative powers and standard form.">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#7c3aed;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#e91e63;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}}
 :root[data-theme=dark]{color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}
 *{box-sizing:border-box}
@@ -37,23 +37,626 @@ button:disabled{opacity:.45;box-shadow:none}
 #msg{font-weight:700;min-height:2.6em;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:10px 14px;backdrop-filter:blur(10px)}
 @media(max-width:560px){#hud{padding:7px 7px}#home{padding:9px 10px}#st{padding:6px 8px;font-size:.92rem}main{padding:10px 10px 14px}.card{padding:18px 12px}button{padding:11px 14px}.back{font-size:.8rem;padding:9px 8px}}
 @media(prefers-reduced-motion:reduce){.emo{animation:none}button{transition:none}}
-.dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}</style><link rel="stylesheet" href="town-shell.css?v=20261228-townbatch2"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script></head><body><main>
+.dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}
+.bars{text-align:left;margin:8px auto;max-width:520px}.bar-row{display:flex;align-items:center;gap:8px;margin:6px 0}.bar-lab{width:110px;text-align:right;font-weight:700;font-size:.9em}.bar-track{flex:1;background:var(--glass2);border:1px solid var(--line);border-radius:999px;height:22px;overflow:hidden}.bar-fill{height:100%;background:var(--grad);border-radius:999px;min-width:8px}.bar-val{width:64px;font-weight:800}
+.rgrid{display:grid;gap:3px;justify-content:center;margin:8px auto}.rcell{width:26px;height:26px;border-radius:6px;background:linear-gradient(135deg,rgba(233,30,99,.55),rgba(37,99,235,.55));border:1px solid var(--line)}
+.shapebox{margin:8px auto;max-width:420px}.shapebox svg{width:100%;height:auto;max-height:150px}.shape-lab{font-weight:700;margin-top:4px}
+.seqrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.seqchip{background:var(--glass2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800}.seqchip.hl{background:var(--grad);color:#fff}
+table.dp-tab{margin:8px auto;border-collapse:collapse;background:var(--glass2);border-radius:12px;overflow:hidden}table.dp-tab th,table.dp-tab td{padding:8px 14px;border:1px solid var(--line);font-weight:700}
+</style><link rel="stylesheet" href="town-shell.css?v=20261228-townc8games"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script><style>
+/* Pilot game journey styles (Class 8 Ch.1) — theme-aware, phone-first */
+.card{justify-content:flex-start;padding:16px 16px 14px}
+.sub{color:var(--mut);font-weight:600;margin:.2em 0 .6em}
+.map{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:6px 0 4px}
+@media(min-width:640px){.map{grid-template-columns:repeat(4,1fr)}}
+.place{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;color:var(--ink);
+  background:var(--glass2);border:1px solid var(--line);border-radius:16px;padding:12px 8px;margin:0;
+  box-shadow:0 8px 22px rgba(10,16,60,.10)}
+.place:hover{border-color:var(--acc)}
+.place-icon{font-size:1.7rem;line-height:1.1}
+.place-name{font-weight:800;font-size:.95rem;line-height:1.2}
+.place small{color:var(--mut);font-weight:600;font-size:.76rem;line-height:1.25}
+.place-stars{font-size:.85rem;letter-spacing:2px}
+.stage-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800}
+.stage-count{color:var(--mut);font-size:.85rem;white-space:nowrap}
+.pbar{height:9px;border-radius:99px;background:var(--glass2);border:1px solid var(--line);overflow:hidden;margin:8px 0 4px}
+.pfill{height:100%;background:var(--grad);border-radius:99px;transition:width .4s}
+.step-title{margin:.35em 0 .1em;font-size:1.18rem}
+.prompt{margin:.2em 0 .4em;font-size:1.02rem}
+.arena{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0 2px}
+.arena-view{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.eq{font-weight:700;font-size:1rem;line-height:1.45}
+.eq small{color:var(--mut);font-weight:600}
+.tgrid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;width:min(228px,68vw);aspect-ratio:1}
+.tgrid-rect{width:min(300px,80vw);aspect-ratio:8/6}
+.tile{border-radius:22%;background:linear-gradient(145deg,#22c55e,#15803d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);animation:tilepop .35s both}
+.tile-new{background:linear-gradient(145deg,#fb923c,#ea580c)}
+@keyframes tilepop{from{transform:scale(.4);opacity:0}}
+.cube{position:relative;width:190px;height:168px;margin:26px 0 0 -30px}
+.clayer{position:absolute;left:34px;bottom:6px;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;width:118px;aspect-ratio:1}
+.ctile{border-radius:18%;background:linear-gradient(145deg,#38bdf8,#2563eb);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.chips{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 10px;
+  border-radius:13px;font-weight:800;font-size:1.15rem;color:var(--ink);background:var(--glass2);
+  border:2px solid var(--line)}
+.chip-btn{margin:0;box-shadow:none}
+.chip-paired{background:linear-gradient(145deg,#22c55e,#15803d);color:#fff;border-color:transparent}
+.chip-lonely{background:linear-gradient(145deg,#fb923c,#ea580c);color:#fff;border-color:transparent;animation:pulse 1.1s infinite}
+.chip-sel{border-color:var(--acc);transform:scale(1.12)}
+.chip-x{color:var(--mut);font-weight:800}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.nline{position:relative;width:min(420px,88vw);height:74px;margin-top:6px}
+.nline-bar{position:absolute;left:4%;right:4%;top:34px;height:6px;border-radius:99px;background:var(--grad)}
+.nline-end{position:absolute;top:44px;font-weight:800;line-height:1.15}
+.nline-end small{color:var(--mut);font-weight:700}
+.nline-mark{position:absolute;top:0;transform:translateX(-50%);font-weight:800;color:var(--acc);line-height:1.15}
+.opts{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;width:100%}
+.opt{min-width:104px;padding:13px 16px;margin:0;font-size:1.05rem;color:var(--ink);
+  background:var(--glass2);border:2px solid var(--line);border-radius:15px;box-shadow:0 6px 16px rgba(10,16,60,.10)}
+.opt:hover{border-color:var(--acc)}
+.opt-ok{background:linear-gradient(145deg,#22c55e,#15803d)!important;color:#fff!important;border-color:transparent!important;opacity:1!important}
+.opt-bad{opacity:.4}
+.stone{min-width:58px;border-radius:46% 54% 52% 48%/54% 46% 54% 46%}
+.stone-on{background:linear-gradient(145deg,#f59e0b,#d97706)!important;color:#fff!important;border-color:transparent!important}
+.stepper{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.step-btn{width:52px;height:52px;margin:0;padding:0;font-size:1.6rem;border-radius:50%}
+.step-val{font-weight:800;font-size:1.15rem;min-width:92px}
+.check-btn{margin:0;padding:13px 20px;font-size:1.02rem}
+.controls{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;min-height:50px}
+.next-btn{margin:0;padding:13px 26px;font-size:1.05rem;background:linear-gradient(135deg,#16a34a,#2563eb)}
+.hint-btn{margin:0;color:var(--ink);background:var(--glass2);border:1px solid var(--line);box-shadow:none}
+.recap{background:var(--glass2);border:1px solid var(--line);border-left:6px solid #16a34a;border-radius:14px;padding:12px 14px;text-align:left}
+.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none;z-index:9998}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+#msg{min-height:2.4em}
+@media(max-width:560px){
+  .card{padding:13px 11px 11px}
+  .place{padding:9px 6px}.place-icon{font-size:1.45rem}.place-name{font-size:.88rem}
+  .opt{min-width:92px;padding:12px 12px}
+  .cube{width:170px;height:150px}
+  .prompt{font-size:.98rem}
+}
+@media(prefers-reduced-motion:reduce){.tile,.chip-lonely,.pop{animation:none}.pfill{transition:none}}
+/* compact phone fit: play screen without scrolling */
+.card{flex:1;justify-content:center}
+@media(max-width:560px){
+  main{padding:8px 9px 10px}
+  .dp-brand{padding:6px 9px;margin-bottom:7px}
+  #hud{flex-wrap:nowrap;padding:6px 7px}
+  #hud>span{flex-wrap:nowrap;gap:5px}
+  .back{font-size:.78rem;padding:8px 7px}
+  #home{padding:8px 9px;font-size:.9rem}
+  #st{font-size:.85rem;padding:6px 8px;white-space:nowrap}
+  .dp-howto{padding:8px 12px;margin:7px 0}
+  .dp-howto summary{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card{margin:8px 0 8px;padding:12px 11px 10px}
+  #g h2{font-size:1.32rem;line-height:1.25}
+  .sub{font-size:.9rem}
+  .map{gap:7px}
+  .place{padding:7px 5px;gap:0}
+  .place-icon{font-size:1.25rem}
+  .place-name{font-size:.85rem}
+  .place small{font-size:.7rem}
+  .place-stars{font-size:.75rem}
+  .wide{padding:11px 14px;margin:7px 5px}
+  .tgrid{width:min(196px,56vw)}
+  .tgrid-rect{width:min(280px,78vw)}
+  .step-btn{width:46px;height:46px}
+  .check-btn{padding:11px 16px}
+  .controls{min-height:44px;margin-top:7px}
+  .chip{min-width:48px;height:48px}
+  .cube{height:140px;margin-top:20px}
+  #msg{min-height:2.2em;padding:8px 12px}
+}
+@media(max-width:560px){.dp-brand{margin-bottom:6px}.card{margin:6px 0 7px}#msg{min-height:2em}}
+@media(min-width:561px){.cube{height:150px;margin-top:20px}.card{padding:14px 16px 12px}}
+@media(max-width:560px){main{padding-bottom:6px}.dp-howto{margin:6px 0}}
+.finish-emo{font-size:2.5rem;line-height:1.15}
+.nline-end{text-align:left}.nline-end:last-child{text-align:right}
+@media(max-width:560px){.finish-emo{font-size:2.1rem}.recap{padding:10px 12px;font-size:.95rem}}
+</style></head><body><main>
 <div class="dp-brand"><img src="images/dp-logo.svg" alt="DP MATH WORLD logo"><span><span class="dp-brand-name">DP MATH WORLD</span><br><span class="dp-brand-sub">🏘️ Maths Town · Maths Made Easy</span></span><button type="button" class="dp-theme-btn" aria-label="Switch theme">☀️</button></div>
 <div id="hud"><span><a class="back" href="./#portal">← Class 8 Chapters</a><button id="home">🏠 Town</button></span><span id="st"></span></div>
-<details class="dp-howto"><summary>▶ How to play — Power Play</summary><p>4 levels, 8 questions each — 32 questions in all. Tap a level to start. Follow the picture and the question, then tap your answer. Correct answers earn coins and stars; wrong answers lose a heart. Finish the level to collect your stars, then try the next place!</p><p class="dp-howto-ml">സ്ക്രീനിലെ നിർദ്ദേശം വായിച്ച്, game ചോദിക്കുന്നതുപോലെ ഉത്തരം തിരഞ്ഞെടുക്കുകയോ ഉണ്ടാക്കുകയോ ചെയ്യൂ. ഓരോ നീക്കത്തിനും ശേഷം വരുന്ന message ശ്രദ്ധിക്കൂ. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
+<details class="dp-howto"><summary>▶ How to play — Power Town</summary><p>Travel through 8 places in Power Town. First watch or build the picture, then play the guided move, then solve on your own. Correct moves earn coins; wrong moves lose a heart (💡 Hint is always free). Finish a place to collect up to ⭐⭐⭐, then try the next place. Replay any place for new numbers!</p><p class="dp-howto-ml">8 സ്ഥലങ്ങളിലൂടെ സഞ്ചരിക്കൂ. ആദ്യം ചിത്രം കണ്ടു/ഉണ്ടാക്കി പഠിക്കൂ, പിന്നെ guided ആയി കളിക്കൂ, പിന്നെ സ്വന്തമായി ചെയ്യൂ. ശരിയായാൽ coins, തെറ്റിയാൽ ഒരു heart പോകും (💡 Hint സൗജന്യമാണ്). ഓരോ സ്ഥലവും തീർത്താൽ ⭐⭐⭐ വരെ കിട്ടും. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
 </main><script>
-const $=i=>document.getElementById(i),g=$('g');
-let coins=0,hearts=3,at=0,n=0,stars=[0,0,0,0],ord=[],tried=false,replay=false;
-try{const s=JSON.parse(localStorage.getItem('dpClass8Part1Town2_v1')||localStorage.getItem('c8p1ch2'));if(s){coins=s.c;stars=s.s}}catch(e){}
-const hud=()=>$('st').textContent='🪙 '+coins+'  '+'❤️'.repeat(hearts),say=t=>$('msg').innerHTML=t;
-function add(h,tag='div',cls,fn){const e=document.createElement(tag);e.innerHTML=h;if(cls)e.className=cls;if(fn)e.onclick=fn;g.append(e);return e}
-const C=[["🦠 Level 1", "Warm up", [["2⁵ = ?", "32", "10", "25", "2⁵ = 2 × 2 × 2 × 2 × 2 = 32."], ["3² × 3³ = ?", "3⁵", "3⁶", "9⁵", "Add exponents for the same base: 3²⁺³ = 3⁵."], ["10⁰ = ?", "1", "0", "10", "Any non-zero number to the power 0 is 1."], ["5⁶ ÷ 5² = ?", "5⁴", "5³", "5⁸", "Subtract exponents for the same base: 5⁶⁻² = 5⁴."], ["In 7⁴, the exponent is:", "4", "7", "28", "The small raised number, 4, is the exponent; 7 is the base."], ["10⁴ = ?", "10,000", "1,000", "100,000", "10⁴ = 10 × 10 × 10 × 10 = 10,000."], ["4² = ?", "16", "8", "24", "4² = 4 × 4 = 16."], ["6¹ = ?", "6", "1", "0", "Any number to the power 1 is itself."]]], ["🔥 Level 2", "Challenge", [["(2³)² = ?", "2⁶", "2⁵", "4⁵", "Multiply exponents: (2³)² = 2³ˣ² = 2⁶."], ["2⁻³ = ?", "1/8", "−8", "−6", "2⁻³ = 1/2³ = 1/8."], ["4500 in scientific notation?", "4.5 × 10³", "45 × 10³", "4.5 × 10⁴", "4500 = 4.5 × 1000 = 4.5 × 10³."], ["A germ doubles hourly. 1 germ after 4 hours?", "16", "8", "4", "After 4 hours there are 2⁴ = 16 germs."], ["(2 × 3)³ = ?", "2³ × 3³", "2³ × 3", "2 × 3³", "A power of a product applies to each factor: (2 × 3)³ = 2³ × 3³."], ["5⁻² = ?", "1/25", "−25", "1/10", "5⁻² = 1/5² = 1/25."], ["0.007 in standard form is:", "7 × 10⁻³", "7 × 10³", "7 × 10⁻²", "0.007 = 7 × 0.001 = 7 × 10⁻³."], ["Which is larger, 2⁶ or 3⁴?", "3⁴", "2⁶", "They are equal", "2⁶ = 64 and 3⁴ = 81, so 3⁴ is larger."]]], ["⭐ Level 3", "Concept Master", [["(2³ × 2⁴) ÷ 2⁵ = ?", "4", "8", "2", "Exponents: 3 + 4 − 5 = 2, so the value is 2² = 4."], ["(−3)⁴ = ?", "81", "−81", "12", "An even power of a negative number is positive: (−3)⁴ = 81."], ["(5²)³ ÷ 5⁴ = ?", "25", "5", "125", "(5²)³ = 5⁶, and 5⁶ ÷ 5⁴ = 5² = 25."], ["0.00056 in standard form is:", "5.6 × 10⁻⁴", "5.6 × 10⁻³", "5.6 × 10⁴", "Move the decimal point 4 places right: 0.00056 = 5.6 × 10⁻⁴."], ["A sample of 640 units halves every hour. How much is left after 3 hours?", "80 units", "320 units", "160 units", "Halving 3 times divides by 2³ = 8: 640 ÷ 8 = 80."], ["10⁶ ÷ 10⁻² = ?", "10⁸", "10⁴", "10⁻⁸", "Subtract exponents: 6 − (−2) = 8, so the result is 10⁸."], ["If 3ˣ = 81, then x = ?", "4", "3", "27", "3⁴ = 81, so x = 4."], ["a⁵ × a⁻² = ?", "a³", "a⁷", "a⁻¹⁰", "Add exponents: 5 + (−2) = 3, so the result is a³."]]], ["🏆 Level 4", "Boss Level", [["5 bacteria double every hour. How many are there after 6 hours?", "320", "160", "30", "5 × 2⁶ = 5 × 64 = 320."], ["A 240 mg dose halves in the body every 2 hours. How much remains after 8 hours?", "15 mg", "30 mg", "60 mg", "8 hours is 4 halvings: 240 ÷ 2⁴ = 240 ÷ 16 = 15 mg."], ["Which is larger, 2¹⁰ or 10³?", "2¹⁰", "10³", "They are equal", "2¹⁰ = 1024 and 10³ = 1000, so 2¹⁰ is larger."], ["149,600,000 km in standard form is:", "1.496 × 10⁸ km", "1.496 × 10⁷ km", "1.496 × 10⁹ km", "149,600,000 = 1.496 × 100,000,000 = 1.496 × 10⁸."], ["(3⁻² × 3⁵) ÷ 3² = ?", "3", "9", "1/3", "Exponents: −2 + 5 − 2 = 1, so the value is 3¹ = 3."], ["If 2ˣ × 2³ = 2¹⁰, then x = ?", "7", "10", "3", "x + 3 = 10, so x = 7."], ["7.03 × 10⁵ = ?", "703,000", "70,300", "7,030,000", "Multiplying by 10⁵ moves the decimal point 5 places right: 703,000."], ["6⁴ ÷ 2⁴ = ?", "81", "3", "16", "6⁴ ÷ 2⁴ = (6 ÷ 2)⁴ = 3⁴ = 81."]]]];
-const places=C.map(c=>[c[0],c[1]]);
-function town(){hearts=3;hud();say('');g.innerHTML='<h2>🦠 Science Lab</h2>Chapter 2: Power Play';C.forEach(([p,c],i)=>add(p+'<br><small>'+c+' · 8 questions '+'⭐'.repeat(stars[i]||0)+'</small>','button','wide',()=>{at=i;n=0;hearts=3;replay=(stars[i]||0)>0;ord=C[i][2].map((_,k)=>k);for(let k=ord.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[ord[k],ord[j]]=[ord[j],ord[k]]}next()}));add('⬅️ Part 1 Chapter 1: A Square and A Cube','button','wide',()=>{location.href='class8-part1-chapter-1.html'});add('➡️ Part 1 Chapter 3: A Story of Numbers','button','wide',()=>{location.href='class8-part1-chapter-3.html'})}
-function miss(t,btn){if(btn)btn.disabled=true;tried=true;hearts--;hud();say('❌ '+t);if(!hearts){g.innerHTML='💪 So close! You can do it.<br>';add('Try again','button','',()=>{n=0;hearts=3;next()})}}
-function done(t){coins+=(replay||tried)?5:20;hud();say('✅ '+t);g.querySelectorAll('button').forEach(b=>b.disabled=true);n++;
-add(n<C[at][2].length?'Next':'Finish','button','wide',()=>{if(n<C[at][2].length)return next();stars[at]=Math.max(stars[at]||0,hearts);try{localStorage.setItem('dpClass8Part1Town2_v1',JSON.stringify({c:coins,s:stars}))}catch(e){}town()})}
-function next(){g.innerHTML='';say('');hud();tried=false;const [q,ans,w1,w2,why]=C[at][2][ord[n]??n];add('<h3>'+C[at][0]+'</h3><p><small>Question '+(n+1)+' of '+C[at][2].length+'</small></p><p>'+q+'</p>');const o=[ans,w1,w2];for(let k=o.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[o[k],o[j]]=[o[j],o[k]]}o.forEach(v=>{const b=add(v,'button','wide',()=>v===ans?done('Answer: '+ans+(why?' — '+why:'')):miss('Think again.',b))})}
+/* DP MATH WORLD Maths Town game journey Chapter 2: Power Play (2026-12-28) pilot pattern */
+const $ = i => document.getElementById(i), g = $('g');
+let coins = 0, hearts = 3, stars = [0,0,0,0,0,0,0,0];
+let stageIdx = 0, stepIdx = 0, steps = [], tried = false, solved = false, replayStage = false;
+try {
+  const s = JSON.parse(localStorage.getItem('dpClass8Part1Town2_v1') || localStorage.getItem('c8p1ch2'));
+  if (s) { coins = s.c || 0; if (s.v === 2 && Array.isArray(s.s)) stars = stars.map((_, i) => s.s[i] || 0); }
+} catch (e) {}
+const hud = () => $('st').textContent = '🪙 ' + coins + '  ' + '❤️'.repeat(Math.max(hearts, 0));
+const say = t => $('msg').innerHTML = t;
+function add(h, tag = 'div', cls, fn, parent) {
+  const e = document.createElement(tag); e.innerHTML = h;
+  if (cls) e.className = cls; if (fn) e.onclick = fn;
+  (parent || g).append(e); return e;
+}
+function save() { try { localStorage.setItem('dpClass8Part1Town2_v1', JSON.stringify({ c: coins, s: stars, v: 2 })); } catch (e) {} }
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function shuffle(a) { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
+function confetti(n) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i = 0; i < (n || 14); i++) {
+    const e = document.createElement('span'); e.className = 'pop';
+    e.textContent = ['🎉', '⭐', '🪙', '🌱'][i % 4];
+    e.style.left = Math.random() * 92 + 'vw'; e.style.animationDelay = Math.random() / 2 + 's';
+    document.body.append(e); setTimeout(() => e.remove(), 2600);
+  }
+}
+
+/* ---------- visual builders (the teaching pictures) ---------- */
+function tileGrid(n, mode) {
+  // mode: 'border' highlights the newest L-shaped border; 'plain' all tiles
+  let cells = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    const border = mode === 'border' && (r === n - 1 || c === n - 1);
+    cells += '<span class="tile' + (border ? ' tile-new' : '') + '"></span>';
+  }
+  return '<div class="tgrid" style="--n:' + n + '" aria-hidden="true">' + cells + '</div>';
+}
+function cubeView(edge, layers) {
+  layers = layers == null ? edge : layers;
+  let out = '<div class="cube" aria-hidden="true">';
+  for (let l = 0; l < layers; l++) {
+    let cells = '';
+    for (let i = 0; i < edge * edge; i++) cells += '<span class="ctile"></span>';
+    out += '<div class="clayer" style="--n:' + edge + ';transform:translate(' + (l * 13) + 'px,' + (-l * 13) + 'px);opacity:' + (0.45 + 0.55 * (l + 1) / Math.max(layers, 1)) + '">' + cells + '</div>';
+  }
+  return out + '</div>';
+}
+function chips(factors, paired, selected) {
+  return '<div class="chips">' + factors.map((f, i) =>
+    '<span class="chip' + (paired && paired[i] ? ' chip-paired' : '') + (selected === i ? ' chip-sel' : '') + '">' + f + '</span>').join('<span class="chip-x">×</span>') + '</div>';
+}
+function numberLine(loSq, hiSq, mark, lo, hi) {
+  const pos = Math.round((mark - loSq) / (hiSq - loSq) * 100);
+  return '<div class="nline" aria-hidden="true"><div class="nline-bar"></div>' +
+    '<span class="nline-end" style="left:0">' + lo + '<br><small>' + lo + '²=' + loSq + '</small></span>' +
+    '<span class="nline-mark" style="left:max(28px,min(calc(100% - 28px),' + pos + '%))">▼<br>√' + mark + '</span>' +
+    '<span class="nline-end" style="right:0">' + hi + '<br><small>' + hi + '²=' + hiSq + '</small></span></div>';
+}
+const eq = t => '<div class="eq">' + t + '</div>';
+
+/* ---------- step interaction helpers ---------- */
+function choiceStep(arena, api, options) {
+  const box = add('', 'div', 'opts', null, arena);
+  shuffle(options).forEach(o => {
+    const b = add(o.t, 'button', 'opt', () => {
+      if (solved) return;
+      if (o.ok) { b.classList.add('opt-ok'); box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(o.why); }
+      else { b.disabled = true; b.classList.add('opt-bad'); api.bad(o.why || 'Look at the picture again and try another one.'); }
+    }, box);
+  });
+}
+function stepperStep(arena, api, cfg) {
+  // cfg: start, min, max, target, render(v)->html, checkWhy(v)->msg, tooLow, tooHigh
+  let v = cfg.start;
+  const view = add('', 'div', 'arena-view', null, arena);
+  const row = add('', 'div', 'stepper', null, arena);
+  const minus = add('−', 'button', 'step-btn', () => { if (!solved && v > cfg.min) { v--; paint(); } }, row);
+  minus.setAttribute('aria-label', 'Decrease');
+  const val = add('', 'span', 'step-val', null, row);
+  const plus = add('+', 'button', 'step-btn', () => { if (!solved && v < cfg.max) { v++; paint(); } }, row);
+  plus.setAttribute('aria-label', 'Increase');
+  add(cfg.checkLabel || '✔ Check my build', 'button', 'check-btn', () => {
+    if (solved) return;
+    if (v === cfg.target) api.ok(cfg.checkWhy(v));
+    else api.bad(v < cfg.target ? cfg.tooLow(v) : cfg.tooHigh(v));
+  }, row);
+  function paint() { val.textContent = cfg.valLabel ? cfg.valLabel(v) : v; view.innerHTML = cfg.render(v); }
+  paint();
+}
+function multiStep(arena, api, items, correct, whyOk, whyBad) {
+  const chosen = new Set();
+  const box = add('', 'div', 'opts opts-stones', null, arena);
+  shuffle(items).forEach(v => {
+    const b = add(String(v), 'button', 'opt stone', () => {
+      if (solved) return;
+      if (chosen.has(v)) { chosen.delete(v); b.classList.remove('stone-on'); }
+      else { chosen.add(v); b.classList.add('stone-on'); }
+    }, box);
+  });
+  add('✔ Check my stones', 'button', 'check-btn', () => {
+    if (solved) return;
+    const ok = chosen.size === correct.length && correct.every(v => chosen.has(v));
+    if (ok) { box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(whyOk); }
+    else api.bad(whyBad);
+  }, arena);
+}
+function demoStep(arena, api, html, btnLabel) {
+  add(html, 'div', 'arena-view', null, arena);
+  add(btnLabel || 'I see it — my turn ▶', 'button', 'check-btn', () => { if (!solved) api.ok(''); }, arena);
+}
+
+/* ---------- the 8 places ---------- */
+
+function bars(pairs){const mx=Math.max(...pairs.map(p=>p[1]),1);return '<div class="bars">'+pairs.map(p=>'<div class="bar-row"><span class="bar-lab">'+p[0]+'</span><span class="bar-track"><span class="bar-fill" style="display:block;width:'+Math.max(4,Math.round(p[1]/mx*100))+'%"></span></span><span class="bar-val">'+p[1]+'</span></div>').join('')+'</div>'}
+function rectView(w,h,lw,lh){const dw=Math.min(w,12),dh=Math.min(h,10);let c='';for(let i=0;i<dw*dh;i++)c+='<span class="rcell"></span>';return '<div class="rgrid" style="grid-template-columns:repeat('+dw+',26px)">'+c+'</div>'+eq((lw||w)+' × '+(lh||h))}
+function shapeView(kind,labels){const P={parallelogram:'70,30 270,30 310,150 110,150',rhombus:'190,15 320,90 190,165 60,90',kite:'190,10 290,80 190,175 90,80',trapezium:'110,35 270,35 320,150 60,150',triangle:'190,20 320,160 60,160',rectangle:'70,35 310,35 310,150 70,150',square:'110,20 270,20 270,165 110,165'};const pts=P[kind]||P.rectangle;return '<div class="shapebox"><svg viewBox="0 0 380 190" role="img" aria-label="'+kind+'"><polygon points="'+pts+'" fill="rgba(124,58,237,.28)" stroke="#e91e63" stroke-width="4" stroke-linejoin="round"/></svg><div class="shape-lab">'+(labels||kind)+'</div></div>'}
+function seqView(items,hl){return '<div class="seqrow">'+items.map((x,i)=>'<span class="seqchip'+(i===hl?' hl':'')+'">'+x+'</span>').join('')+'</div>'}
+function tableView(rows){return '<table class="dp-tab">'+rows.map((r,i)=>'<tr>'+r.map(c=>i?'<td>'+c+'</td>':'<th>'+c+'</th>').join('')+'</tr>').join('')+'</table>'}
+
+/* DP MATH WORLD — Maths Town, Class 8 Part 1 Chapter 2 "Power Play"
+   Exponents and powers as an 8-place journey: germs doubling, powers
+   of ten, the exponent laws on bridges, power-of-a-power, negative
+   exponents flipping into fractions, standard form at the observatory,
+   halving medicine, and a mixed Boss. Teach-visual first in every
+   place, then guided building, then independent gates. */
+const STAGES = [
+{ icon: '🦠', name: 'Germ Lab', concept: 'Exponent meaning: repeated multiplication', recap: 'In 2⁵, 2 is the base and 5 is the exponent: 2 × 2 × 2 × 2 × 2 = 32. Doubling germs grow as powers of 2.',
+  steps: () => {
+    const sups = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];
+    const [base, exp] = pick([[5, 4], [3, 4], [7, 3]]);
+    const startGerms = pick([3, 6, 7]);
+    return [
+    { title: 'Watch the germs double', hint: 'Each hour the number of germs is multiplied by 2 — count how many 2s are multiplied.',
+      prompt: 'One germ <b>doubles every hour</b>. Watch the colony grow!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Hour', 'Germs', 'As a power'], ['0', '1', '2⁰'], ['1', '2', '2¹'], ['2', '4', '2²'], ['3', '8', '2³'], ['4', '16', '2⁴'], ['5', '32', '2⁵']]) +
+        eq('2⁵ = 2 × 2 × 2 × 2 × 2 = <b>32</b><br><small><b>2 is the base</b> (the number being multiplied) and <b>5 is the exponent</b> (how many times it is multiplied). It is NOT 2 × 5!</small>')) },
+    { title: 'Grow the colony yourself', hint: 'Set the exponent to 5 — five doublings from a single germ.',
+      prompt: 'Set the exponent so the colony reaches <b>32 germs</b>: build <b>2⁵</b>!',
+      render: (a, api) => stepperStep(a, api, { start: pick([1, 2, 3]), min: 0, max: 7, target: 5,
+        valLabel: v => 'exponent ' + v,
+        render: v => seqView(Array.from({ length: v + 1 }, (_, i) => Math.pow(2, i)), v) +
+          eq('2' + sups[v] + ' = <b>' + Math.pow(2, v) + ' germs</b> &nbsp;(goal: 32 germs)'),
+        checkWhy: () => 'Five doublings: 1 → 2 → 4 → 8 → 16 → 32, so <b>2⁵ = 32</b>. The exponent counts the multiplications by 2!',
+        tooLow: v => '2' + sups[v] + ' is only ' + Math.pow(2, v) + ' germs — the colony has not doubled enough times yet.',
+        tooHigh: v => '2' + sups[v] + ' is ' + Math.pow(2, v) + ' germs — that is past 32. One doubling too many!' }) },
+    { title: 'What does the exponent say?', hint: 'The small raised number counts how many times the base is multiplied by itself.',
+      prompt: 'Read the power <b>' + base + sups[exp] + '</b> correctly. What does it mean?' + chips(Array(exp).fill(base)),
+      render: (a, api) => choiceStep(a, api, [
+        { t: Array(exp).fill(base).join(' × ') + ' = ' + Math.pow(base, exp), ok: true, why: 'Exactly — ' + base + sups[exp] + ' means ' + base + ' multiplied by itself ' + exp + ' times: ' + Array(exp).fill(base).join(' × ') + ' = ' + Math.pow(base, exp) + '.' },
+        { t: base + ' × ' + exp + ' = ' + (base * exp), why: 'That is the classic trap! The exponent is not a multiplier — it counts how many ' + base + 's are multiplied together.' },
+        { t: Array(base).fill(exp).join(' × ') + ' = ' + Math.pow(exp, base), why: 'Base and exponent have swapped jobs. In ' + base + sups[exp] + ', the base ' + base + ' is the number repeated, and ' + exp + ' says how many times.' } ]) },
+    { title: 'A bigger starting colony', hint: 'Four hours of doubling means multiplying by 2⁴ = 16, whatever you start with.',
+      prompt: 'A colony starts with <b>' + startGerms + ' germs</b> and doubles every hour.' +
+        tableView([['Hour', 'Germs'], ['0', String(startGerms)], ['1', String(startGerms * 2)], ['2', String(startGerms * 4)], ['4', '?']]) +
+        'How many germs after <b>4 hours</b>?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: String(startGerms * 16) + ' germs', ok: true, why: 'Four doublings multiply by 2⁴ = 16, so ' + startGerms + ' × 16 = ' + (startGerms * 16) + ' germs. The starting number just rides along!' },
+        { t: String(startGerms * 8) + ' germs', why: 'That is only three doublings (× 2³ = × 8). Four hours means four doublings: × 2⁴.' },
+        { t: String(startGerms + 16) + ' germs', why: 'Doubling multiplies, it does not add. Each hour multiplies by 2, so 4 hours multiply by 2 × 2 × 2 × 2 = 16.' } ]) }
+    ];
+  } },
+{ icon: '🗼', name: 'Power Tower', concept: 'Powers of 10, exponent 1 and 0', recap: '10⁴ = 10,000 — the exponent counts the zeros. Anything to the power 1 is itself (6¹ = 6) and to the power 0 is 1 (10⁰ = 1).',
+  steps: () => {
+    const sups = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];
+    return [
+    { title: 'Climb down the tower', hint: 'Each floor down divides by 10. What is below 10¹?',
+      prompt: 'The tower is built from <b>powers of 10</b>. Climb down and watch the pattern!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Power', 'Value', 'Zeros'], ['10⁴', '10,000', '4'], ['10³', '1,000', '3'], ['10²', '100', '2'], ['10¹', '10', '1'], ['10⁰', '1', '0']]) +
+        eq('Each step down ÷ 10: 10,000 → 1,000 → 100 → 10 → <b>1</b><br><small>So <b>10⁰ = 1</b>, not 0! The exponent counts the zeros after the 1.</small>')) },
+    { title: 'Build the top floor', hint: '10⁴ is 1 followed by four zeros.',
+      prompt: 'Set the exponent to build <b>10⁴</b> — ten thousand!',
+      render: (a, api) => stepperStep(a, api, { start: pick([1, 2, 6]), min: 0, max: 7, target: 4,
+        valLabel: v => 'exponent ' + v,
+        render: v => eq('10' + sups[v] + ' = 1 followed by ' + v + ' zero' + (v === 1 ? '' : 's') + ' = <b>' + Math.pow(10, v).toLocaleString('en-US') + '</b> &nbsp;(goal: 10,000)'),
+        checkWhy: () => '<b>10⁴ = 10,000</b> — four zeros, because 10 × 10 × 10 × 10 multiplies in four 10s.',
+        tooLow: v => '10' + sups[v] + ' = ' + Math.pow(10, v).toLocaleString('en-US') + ' — not enough zeros yet. The exponent must count four of them.',
+        tooHigh: v => '10' + sups[v] + ' = ' + Math.pow(10, v).toLocaleString('en-US') + ' — too many zeros. Come down to four.' }) },
+    { title: 'Pick the true power cards', hint: 'A square multiplies the number by itself; power 1 leaves it alone; power 0 gives 1.',
+      prompt: 'Tap <b>every card that is true</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['4² = 16', '6¹ = 6', '10⁰ = 1', '4² = 8', '6¹ = 1', '10⁰ = 0'],
+        ['4² = 16', '6¹ = 6', '10⁰ = 1'],
+        '4² = 4 × 4 = 16, 6¹ = 6 (one single 6), and 10⁰ = 1. Power 1 keeps the number, power 0 always gives 1!',
+        'One card is wrong. Remember: 4² means 4 × 4, 6¹ is just one 6, and a power of 0 gives 1, never 0.') },
+    { title: 'Tower against tower', hint: 'Work out both: 2¹⁰ doubles ten times, 10³ is 1 with three zeros.',
+      prompt: 'Which tower is taller: <b>2¹⁰</b> or <b>10³</b>?' + bars([['2¹⁰', 1024], ['10³', 1000]]),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '2¹⁰ is bigger: 1,024 > 1,000', ok: true, why: '2¹⁰ = 1,024 (doubling ten times: 2, 4, 8 … 512, 1,024) and 10³ = 1,000. The doubling tower wins by a whisker!' },
+        { t: '10³ is bigger: 1,000 > 1,024', why: 'Check the values: 2¹⁰ = 1,024, which is already more than 1,000. Ten doublings grow very fast!' },
+        { t: 'They are equal', why: 'Close, but not equal: 2¹⁰ = 1,024 while 10³ = 1,000. Always work out both powers before comparing.' } ]) }
+    ];
+  } },
+{ icon: '🌉', name: 'Law Bridges', concept: 'Multiply & divide powers of the same base', recap: 'Same base: multiplying adds exponents (3² × 3³ = 3⁵), dividing subtracts them (5⁶ ÷ 5² = 5⁴). Same exponent: divide the bases (6⁴ ÷ 2⁴ = 3⁴).',
+  steps: () => {
+    const sups = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];
+    return [
+    { title: 'Crossing the multiply bridge', hint: 'Write both powers out in full and count all the 3s together.',
+      prompt: 'Two bridges join: <b>3² × 3³</b>. What happens to the exponents?',
+      render: (a, api) => demoStep(a, api,
+        eq('3² × 3³ = (3 × 3) × (3 × 3 × 3)') + chips([3, 3, 3, 3, 3]) +
+        eq('Count the 3s: 2 + 3 = 5 &nbsp;→&nbsp; <b>3² × 3³ = 3⁵ = 243</b><br><small>Multiplying powers of the <b>same base</b>: <b>add the exponents</b>.</small>')) },
+    { title: 'Crossing the divide bridge', hint: 'Six 5s divided by two 5s — two pairs cancel, leaving four 5s.',
+      prompt: 'Now divide: <b>5⁶ ÷ 5²</b>. Set the exponent that is left after cancelling!' + chips([5, 5, 5, 5, 5, 5]),
+      render: (a, api) => stepperStep(a, api, { start: pick([2, 3, 6]), min: 1, max: 7, target: 4,
+        valLabel: v => 'exponent ' + v,
+        render: v => chips(Array(v).fill(5)) +
+          eq('5⁶ ÷ 5² leaves ' + v + ' five' + (v === 1 ? '' : 's') + ' &nbsp;→&nbsp; 5' + sups[v] + ' = <b>' + Math.pow(5, v) + '</b>'),
+        checkWhy: () => 'Two 5s cancel, four remain: <b>5⁶ ÷ 5² = 5⁶⁻² = 5⁴ = 625</b>. Dividing same-base powers subtracts the exponents.',
+        tooLow: v => 'Exponent ' + v + ' is too small — only two of the six 5s cancel. Subtract: 6 − 2.',
+        tooHigh: v => 'Exponent ' + v + ' is too big — dividing must remove 5s, not add them. Subtract: 6 − 2.' }) },
+    { title: 'A bridge with a negative step', hint: 'The law still works: add the exponents, keeping the sign: 5 + (−2).',
+      prompt: 'Simplify <b>a⁵ × a⁻²</b> using the multiply bridge.' + eq('a⁵ × a⁻² = a<sup>5 + (−2)</sup> = ?'),
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'a³', ok: true, why: 'Add the exponents with their signs: 5 + (−2) = 3, so a⁵ × a⁻² = a³. The law works for negative exponents too!' },
+        { t: 'a⁷', why: 'That adds 5 + 2 and ignores the minus sign. The second exponent is −2, so it is 5 + (−2) = 3.' },
+        { t: 'a⁻¹⁰', why: 'Multiplying powers adds exponents, it does not multiply them. 5 + (−2) = 3.' } ]) },
+    { title: 'Two bridges in one journey', hint: 'First add across the multiply bridge (3 + 4), then subtract across the divide bridge (− 5).',
+      prompt: 'Simplify <b>(2³ × 2⁴) ÷ 2⁵</b>. Set the final exponent!',
+      render: (a, api) => stepperStep(a, api, { start: pick([4, 5, 7]), min: 0, max: 9, target: 2,
+        valLabel: v => 'final exponent ' + v,
+        render: v => eq('(2³ × 2⁴) ÷ 2⁵ = 2' + sups[v] + ' = <b>' + Math.pow(2, v) + '</b>'),
+        checkWhy: () => 'Add then subtract: 3 + 4 − 5 = 2, so (2³ × 2⁴) ÷ 2⁵ = <b>2² = 4</b>. One journey, both bridges!',
+        tooLow: v => 'Exponent ' + v + ' is too small. Walk it step by step: 3 + 4 = 7 across the multiply bridge, then 7 − 5 across the divide bridge.',
+        tooHigh: v => 'Exponent ' + v + ' is too big — did you forget to subtract the ÷ 2⁵? It is 3 + 4 − 5.' }) },
+    { title: 'Same height, different bases', hint: 'Pair each 6 with a 2: every pair makes 6 ÷ 2 = 3, and there are four pairs.',
+      prompt: 'Simplify <b>6⁴ ÷ 2⁴</b>. The exponents match this time!' +
+        eq('(6 × 6 × 6 × 6) ÷ (2 × 2 × 2 × 2) &nbsp;→&nbsp; pair them up: (6÷2) × (6÷2) × (6÷2) × (6÷2)'),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '3⁴ = 81', ok: true, why: 'Same exponent: divide the bases and keep the exponent. 6⁴ ÷ 2⁴ = (6 ÷ 2)⁴ = 3⁴ = 81.' },
+        { t: '4⁴ = 256', why: 'Bases are divided, not subtracted: 6 ÷ 2 = 3, so it is 3⁴. Subtracting bases is not a law!' },
+        { t: '3⁰ = 1', why: 'Subtracting exponents is for the same base. Here the exponents are already equal — divide the bases and keep the 4.' } ]) }
+    ];
+  } },
+{ icon: '🏗️', name: 'Power-of-Power', concept: '(aᵐ)ⁿ multiplies exponents; (ab)ⁿ shares the power', recap: '(2³)² = 2³ˣ² = 2⁶ = 64. A power of a product cubes every factor: (2 × 3)³ = 2³ × 3³ = 216. An even power of a negative is positive: (−3)⁴ = 81.',
+  steps: () => {
+    const sups = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];
+    return [
+    { title: 'A power inside a power', hint: '(2³)² means 2³ multiplied by itself — count all the 2s.',
+      prompt: 'What is <b>(2³)²</b>? The outer power wraps the inner one!',
+      render: (a, api) => demoStep(a, api,
+        eq('(2³)² = 2³ × 2³ = (2 × 2 × 2) × (2 × 2 × 2)') + chips([2, 2, 2, 2, 2, 2]) +
+        eq('Six 2s in all: 3 × 2 = 6 &nbsp;→&nbsp; <b>(2³)² = 2⁶ = 64</b><br><small>Power of a power: <b>multiply the exponents</b> — do not add them!</small>')) },
+    { title: 'Power, then divide', hint: 'First (5²)³ multiplies exponents: 2 × 3. Then dividing by 5⁴ subtracts 4.',
+      prompt: 'Simplify <b>(5²)³ ÷ 5⁴</b>. Set the final exponent!',
+      render: (a, api) => stepperStep(a, api, { start: pick([4, 5, 6]), min: 0, max: 9, target: 2,
+        valLabel: v => 'final exponent ' + v,
+        render: v => eq('(5²)³ ÷ 5⁴ = 5' + sups[v] + ' = <b>' + Math.pow(5, v) + '</b>'),
+        checkWhy: () => '(5²)³ = 5²ˣ³ = 5⁶, then 5⁶ ÷ 5⁴ = 5⁶⁻⁴ = <b>5² = 25</b>. Multiply inside, subtract on the bridge!',
+        tooLow: v => 'Exponent ' + v + ' is too small. First multiply: (5²)³ = 5⁶. Only then subtract the 4.',
+        tooHigh: v => 'Exponent ' + v + ' is too big — that looks like 5⁶ before dividing. Do not forget the ÷ 5⁴.' }) },
+    { title: 'Share the power fairly', hint: '(2 × 3)³ is (2 × 3) multiplied by itself three times — regroup the 2s and the 3s.',
+      prompt: 'Simplify <b>(2 × 3)³</b>. Every factor inside gets the power!' + chips([2, 3, 2, 3, 2, 3]),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '2³ × 3³ = 216', ok: true, why: 'Regroup: (2 × 2 × 2) × (3 × 3 × 3) = 8 × 27 = 216. A power of a product gives the power to every factor: (ab)³ = a³b³.' },
+        { t: '2 × 3³ = 54', why: 'Only the 3 got cubed. The 2 is inside the bracket too, so it must be cubed as well: 2³ × 3³.' },
+        { t: '(2 + 3)³ = 125', why: 'Inside the bracket is a multiplication, not an addition. (2 × 3)³ = 6³ = 216.' } ]) },
+    { title: 'The negative base trap', hint: 'Pair the negatives: (−3) × (−3) is positive, and there are two such pairs.',
+      prompt: 'What is <b>(−3)⁴</b>? Mind the sign!' + chips(['(−3)', '(−3)', '(−3)', '(−3)']),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '81', ok: true, why: '(−3)⁴ = (−3) × (−3) × (−3) × (−3) = 9 × 9 = 81. An even number of negative factors gives a positive answer.' },
+        { t: '−81', why: 'The sign flips with every pair: (−3) × (−3) = +9. Four negatives make two positive pairs, so the answer is +81.' },
+        { t: '12', why: 'That is −3 × −4 style thinking. The exponent 4 means −3 multiplied by itself four times, not multiplied by 4.' } ]) }
+    ];
+  } },
+{ icon: '🔄', name: 'Negative Flip', concept: 'Negative exponents flip into fractions', recap: 'A negative exponent flips the power into a fraction: 2⁻³ = 1/2³ = 1/8 and 5⁻² = 1/25. The answer is small and positive, never negative.',
+  steps: () => [
+    { title: 'Keep dividing past zero', hint: 'Each step down halves the value — even below 2⁰.',
+      prompt: 'The powers of 2 keep <b>halving</b> as the exponent drops. Where do they go below zero?',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Power', 'Value'], ['2³', '8'], ['2²', '4'], ['2¹', '2'], ['2⁰', '1'], ['2⁻¹', '1/2'], ['2⁻²', '1/4'], ['2⁻³', '1/8']]) +
+        eq('Each step down ÷ 2, so <b>2⁻³ = 1/2³ = 1/8</b><br><small>A negative exponent <b>flips</b> the power into a fraction — it never makes the answer negative!</small>')) },
+    { title: 'Flip it yourself', hint: '2⁻³ flips to 1 over 2³, and 2³ = 8.',
+      prompt: 'Build the flip: <b>2⁻³ = 1/2³</b>. Set the denominator!',
+      render: (a, api) => stepperStep(a, api, { start: pick([2, 4, 12]), min: 1, max: 16, target: 8,
+        valLabel: v => 'denominator ' + v,
+        render: v => bars([['Your fraction 1/' + v, Math.round(100 / v)], ['Whole 1', 100]]) +
+          eq('Your flip: <b>1/' + v + '</b> &nbsp;(goal: 2⁻³ = 1/2³)'),
+        checkWhy: () => '2³ = 8, so the flip is <b>2⁻³ = 1/8</b> — a small positive fraction.',
+        tooLow: v => 'Denominator ' + v + ' makes 1/' + v + ' too big. The denominator must be 2³ — work out 2 × 2 × 2.',
+        tooHigh: v => 'Denominator ' + v + ' makes 1/' + v + ' too small. The denominator is exactly 2³.' }) },
+    { title: 'Pick the true flips', hint: 'Flip first, then work out the power underneath: 5⁻² = 1/5².',
+      prompt: 'Tap <b>every card that is true</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['5⁻² = 1/25', '10⁻² = 1/100', '3⁻¹ = 1/3', '5⁻² = −25', '5⁻² = 1/10', '3⁻¹ = −3'],
+        ['5⁻² = 1/25', '10⁻² = 1/100', '3⁻¹ = 1/3'],
+        '5⁻² = 1/5² = 1/25, 10⁻² = 1/100 and 3⁻¹ = 1/3. Flip, then power — and the result stays positive!',
+        'One card is wrong. A negative exponent flips into a fraction: 5⁻² = 1/5². It never puts a minus sign on the answer.') },
+    { title: 'Negatives on the bridges', hint: 'Follow the exponent journey: start at −2, add 5, then subtract 2.',
+      prompt: 'Simplify <b>(3⁻² × 3⁵) ÷ 3²</b>.' + eq('Exponent journey: −2 &nbsp;+5→&nbsp; 3 &nbsp;−2→&nbsp; ?'),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '3¹ = 3', ok: true, why: 'Add and subtract with signs: −2 + 5 − 2 = 1, so (3⁻² × 3⁵) ÷ 3² = 3¹ = 3. The bridges work with negatives too!' },
+        { t: '3⁵ = 243', why: 'That adds the divisor instead of subtracting it: −2 + 5 + 2. Dividing subtracts the exponent: −2 + 5 − 2 = 1.' },
+        { t: '3⁻⁹', why: 'Exponents are added and subtracted on the bridges, never multiplied. Follow the journey: −2 + 5 − 2.' } ]) },
+    { title: 'Dividing by a flip', hint: 'Subtract the exponent with its sign: 6 − (−2). Subtracting a negative adds!',
+      prompt: 'Simplify <b>10⁶ ÷ 10⁻²</b>. Set the final exponent!',
+      render: (a, api) => stepperStep(a, api, { start: pick([4, 5, 6]), min: 0, max: 10, target: 8,
+        valLabel: v => 'final exponent ' + v,
+        render: v => eq('10⁶ ÷ 10⁻² = 10' + ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹', '¹⁰'][v] + ' = 1 followed by ' + v + ' zeros = <b>' + Math.pow(10, v).toLocaleString('en-US') + '</b>'),
+        checkWhy: () => '6 − (−2) = 6 + 2 = 8, so <b>10⁶ ÷ 10⁻² = 10⁸</b>. Dividing by a tiny flip makes the number bigger!',
+        tooLow: v => 'Exponent ' + v + ' is too small. It is 6 − (−2), and subtracting a negative adds: 6 + 2.',
+        tooHigh: v => 'Exponent ' + v + ' is too big. The journey is exactly 6 − (−2) = 8.' }) }
+  ] },
+{ icon: '🔭', name: 'Standard Form Observatory', concept: 'Scientific notation for huge and tiny numbers', recap: 'Standard form is a number from 1 to under 10 times a power of 10: 4,500 = 4.5 × 10³, 0.007 = 7 × 10⁻³, and Earth to Sun ≈ 1.496 × 10⁸ km.',
+  steps: () => {
+    const sups = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹', '¹⁰'];
+    return [
+    { title: 'Shrink the giant, grow the tiny', hint: 'Move the decimal point until one non-zero digit sits before it, and count the moves.',
+      prompt: 'Astronomers write huge and tiny numbers in <b>standard form</b>. Watch the decimal point move!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Number', 'Decimal moves', 'Standard form'], ['4,500', '3 places left', '4.5 × 10³'], ['0.007', '3 places right', '7 × 10⁻³']]) +
+        eq('Standard form = <b>a number from 1 to under 10</b> × a power of 10<br><small>Moves left → positive exponent. Moves right (tiny number) → negative exponent.</small>')) },
+    { title: 'Measure to the Sun', hint: '1.496 × 10⁸ means 1.496 with the decimal point moved 8 places right.',
+      prompt: 'The Earth is about <b>149,600,000 km</b> from the Sun. Set the exponent in <b>1.496 × 10<sup>?</sup> km</b>!',
+      render: (a, api) => stepperStep(a, api, { start: pick([5, 6, 10]), min: 4, max: 10, target: 8,
+        valLabel: v => 'exponent ' + v,
+        render: v => eq('1.496 × 10' + sups[v] + ' km = <b>' + Math.round(1.496 * Math.pow(10, v)).toLocaleString('en-US') + ' km</b> &nbsp;(goal: 149,600,000 km)'),
+        checkWhy: () => 'Moving the point 8 places right gives 149,600,000, so the distance is <b>1.496 × 10⁸ km</b>. Standard form tames the zeros!',
+        tooLow: v => 'Exponent ' + v + ' gives only ' + Math.round(1.496 * Math.pow(10, v)).toLocaleString('en-US') + ' km — not far enough. Count the digits after the 1.',
+        tooHigh: v => 'Exponent ' + v + ' overshoots the Sun at ' + Math.round(1.496 * Math.pow(10, v)).toLocaleString('en-US') + ' km. Fewer moves!' }) },
+    { title: 'Pick the true standard forms', hint: 'The first number must be from 1 to under 10, and tiny numbers need negative exponents.',
+      prompt: 'Tap <b>every card in correct standard form</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['0.007 = 7 × 10⁻³', '0.00056 = 5.6 × 10⁻⁴', '4,500 = 4.5 × 10³', '0.007 = 7 × 10³', '0.00056 = 5.6 × 10⁴', '4,500 = 45 × 10²'],
+        ['0.007 = 7 × 10⁻³', '0.00056 = 5.6 × 10⁻⁴', '4,500 = 4.5 × 10³'],
+        '0.007 = 7 × 10⁻³ (3 moves right), 0.00056 = 5.6 × 10⁻⁴ (4 moves right) and 4,500 = 4.5 × 10³. Tiny numbers always carry a negative exponent!',
+        'One card is wrong. Check two things: the first number must be under 10 (45 is too big), and tiny numbers need negative exponents.') },
+    { title: 'Unpack the telescope reading', hint: '× 10⁵ moves the decimal point 5 places to the right.',
+      prompt: 'A telescope reports <b>7.03 × 10⁵</b>. Write it as an ordinary number.' +
+        eq('7.03 → 70.3 → 703 → 7,030 → … &nbsp;(5 moves in all)'),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '703,000', ok: true, why: 'Five moves right: 7.03 → 70.3 → 703 → 7,030 → 70,300 → 703,000. So 7.03 × 10⁵ = 703,000.' },
+        { t: '70,300', why: 'That is only four moves (× 10⁴). The exponent 5 demands five moves of the decimal point.' },
+        { t: '7,030,000', why: 'That is six moves — one too many. Count them: 70.3, 703, 7,030, 70,300, 703,000.' } ]) }
+    ];
+  } },
+{ icon: '🏥', name: 'Halving Hospital', concept: 'Halving and doubling in real life', recap: 'Halving is multiplying by 1/2 each time: 640 → 320 → 160 → 80. Doubling is multiplying by 2: 5 bacteria become 5 × 2⁶ = 320 in 6 hours.',
+  steps: () => [
+    { title: 'The fading medicine', hint: 'Every hour, half of what is left disappears — divide by 2 each time.',
+      prompt: 'A <b>640 mg</b> dose of medicine <b>halves every hour</b> in the body. Watch it fade!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Hour', 'Medicine left'], ['0', '640 mg'], ['1', '320 mg'], ['2', '160 mg'], ['3', '80 mg'], ['4', '40 mg']]) +
+        eq('Each hour × 1/2: after 3 hours, 640 × (1/2)³ = 640 ÷ 8 = <b>80 mg</b><br><small>Halving again and again is a power of 1/2 — the mirror image of doubling!</small>')) },
+    { title: 'Dose the patient', hint: 'Halve step by step: 240 → 120 → 60 → … until you reach 30.',
+      prompt: 'Another dose of <b>240 mg</b> halves every hour. Set the number of halvings to reach <b>30 mg</b>!',
+      render: (a, api) => stepperStep(a, api, { start: pick([0, 1, 5]), min: 0, max: 6, target: 3,
+        valLabel: v => v + ' halving' + (v === 1 ? '' : 's'),
+        render: v => bars([['Medicine left', Math.round(240 / Math.pow(2, v))], ['Starting dose', 240]]) +
+          eq('240 mg after ' + v + ' halving' + (v === 1 ? '' : 's') + ' = 240 ÷ 2' + ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶'][v] + ' = <b>' + (240 / Math.pow(2, v)) + ' mg</b> &nbsp;(goal: 30 mg)'),
+        checkWhy: () => '240 → 120 → 60 → 30: three halvings, so 240 ÷ 2³ = 240 ÷ 8 = <b>30 mg</b> after 3 hours.',
+        tooLow: v => 'After ' + v + ' halving' + (v === 1 ? '' : 's') + ' there is still ' + (240 / Math.pow(2, v)) + ' mg left — more than 30 mg. Keep halving!',
+        tooHigh: v => 'After ' + v + ' halvings only ' + (240 / Math.pow(2, v)) + ' mg is left — below 30 mg. One halving too many.' }) },
+    { title: 'Bacteria on the ward', hint: 'Six hours of doubling multiplies by 2⁶ = 64. The 5 starters all multiply too.',
+      prompt: '<b>5 bacteria</b> double every hour.' +
+        tableView([['Hour', 'Bacteria'], ['0', '5'], ['1', '10'], ['2', '20'], ['6', '?']]) +
+        'How many after <b>6 hours</b>?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: '320 bacteria', ok: true, why: 'Six doublings multiply by 2⁶ = 64, so 5 × 64 = 320 bacteria. Start × 2 raised to the hours!' },
+        { t: '160 bacteria', why: 'That is five doublings (5 × 2⁵ = 160). Six hours means six doublings: 5 × 2⁶.' },
+        { t: '30 bacteria', why: 'That multiplies 5 × 6, but doubling is not adding 5 each hour — the whole colony doubles: 5, 10, 20, 40 …' } ]) },
+    { title: 'Which power wins?', hint: 'Work out both fully before judging: 2⁶ and 3⁴.',
+      prompt: 'Compare <b>2⁶</b> and <b>3⁴</b>. Which is bigger?' + bars([['2⁶', 64], ['3⁴', 81]]),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '3⁴ is bigger: 81 > 64', ok: true, why: '2⁶ = 64 and 3⁴ = 3 × 3 × 3 × 3 = 81. A bigger base can beat a bigger exponent — always calculate both!' },
+        { t: '2⁶ is bigger because 6 > 4', why: 'The exponent alone does not decide. 2⁶ = 64, but 3⁴ = 81 — the base 3 grows faster each step.' },
+        { t: 'They are equal', why: 'Not equal: 2⁶ = 64 while 3⁴ = 81. Powers must be worked out before they are compared.' } ]) }
+    ] },
+{ icon: '👑', name: 'Power Play Boss', concept: 'Mixed boss gates: every law together', recap: 'You used every power law together — adding, subtracting and multiplying exponents, flipping negatives, standard form, doubling and halving. Power Play complete!',
+  steps: () => {
+    const sups = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];
+    const sup = n => String(n).split('').map(d => sups[Number(d)]).join('');
+    const bossSet = pick([
+      { items: ['2³ × 2² = 2⁵', '(3²)³ = 3⁶', '5⁻¹ = 1/5', '10³ = 1,000', '2³ × 2² = 2⁶', '(3²)³ = 3⁵', '5⁻¹ = −5'],
+        correct: ['2³ × 2² = 2⁵', '(3²)³ = 3⁶', '5⁻¹ = 1/5', '10³ = 1,000'],
+        why: 'Add on the multiply bridge (3 + 2 = 5), multiply for power-of-power (2 × 3 = 6), flip the negative (5⁻¹ = 1/5), and 10³ = 1,000. Every law, correctly used!' },
+      { items: ['4⁵ ÷ 4² = 4³', '(2 × 5)² = 2² × 5²', '7⁰ = 1', '6⁻² = 1/36', '4⁵ ÷ 4² = 4⁷', '(2 × 5)² = 2 × 5²', '7⁰ = 0'],
+        correct: ['4⁵ ÷ 4² = 4³', '(2 × 5)² = 2² × 5²', '7⁰ = 1', '6⁻² = 1/36'],
+        why: 'Subtract on the divide bridge (5 − 2 = 3), share the power over the product, 7⁰ = 1, and flip 6⁻² = 1/36. Every law, correctly used!' }
+    ]);
+    const halvings = pick([3, 4]);
+    const left = 640 / Math.pow(2, halvings);
+    const fadeSeq = Array.from({ length: halvings + 1 }, (_, i) => 640 / Math.pow(2, i)).join(' → ');
+    return [
+    { title: 'The Boss law map', hint: 'Read the map once — every gate ahead uses one of these laws.',
+      prompt: 'The Boss guards the town gate. Study the <b>law map</b>, then face the gates!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Situation', 'Law', 'Example'],
+          ['Multiply, same base', 'Add exponents', '3² × 3³ = 3⁵'],
+          ['Divide, same base', 'Subtract exponents', '5⁶ ÷ 5² = 5⁴'],
+          ['Power of a power', 'Multiply exponents', '(2³)² = 2⁶'],
+          ['Negative exponent', 'Flip to a fraction', '2⁻³ = 1/8'],
+          ['Huge or tiny number', 'Standard form', '4,500 = 4.5 × 10³']]) +
+        eq('Five laws, one Boss. You have used them all — now prove it! 👑')) },
+    { title: 'Gate 1: find the missing exponent', hint: 'Climb the powers of 3: 3, 9, 27, … until you reach 81.',
+      prompt: 'The gate code is <b>3ˣ = 81</b>. Set x to open it!',
+      render: (a, api) => stepperStep(a, api, { start: pick([1, 2, 6]), min: 0, max: 7, target: 4,
+        valLabel: v => 'x = ' + v,
+        render: v => seqView(Array.from({ length: v + 1 }, (_, i) => Math.pow(3, i)), v) +
+          eq('3' + sup(v) + ' = <b>' + Math.pow(3, v) + '</b> &nbsp;(goal: 81)'),
+        checkWhy: () => '3⁴ = 3 × 3 × 3 × 3 = 81, so <b>x = 4</b>. Gate 1 open!',
+        tooLow: v => '3' + sup(v) + ' = ' + Math.pow(3, v) + ' — short of 81. Multiply by 3 once more.',
+        tooHigh: v => '3' + sup(v) + ' = ' + Math.pow(3, v) + ' — past 81. One factor of 3 too many.' }) },
+    { title: 'Gate 2: balance the bridge', hint: 'Across the multiply bridge exponents add: x + 3 must make 10.',
+      prompt: 'The second code is <b>2ˣ × 2³ = 2¹⁰</b>. Set x!',
+      render: (a, api) => stepperStep(a, api, { start: pick([3, 4, 9]), min: 0, max: 10, target: 7,
+        valLabel: v => 'x = ' + v,
+        render: v => eq('2' + sup(v) + ' × 2³ = 2' + sup(v + 3) + ' &nbsp;(goal: 2¹⁰)'),
+        checkWhy: () => 'Exponents add on the bridge: x + 3 = 10, so <b>x = 7</b>. Check: 2⁷ × 2³ = 2¹⁰ ✓. Gate 2 open!',
+        tooLow: v => 'x = ' + v + ' gives 2' + sup(v + 3) + ' — the exponents must add to 10, so x must be bigger.',
+        tooHigh: v => 'x = ' + v + ' gives 2' + sup(v + 3) + ' — past 2¹⁰. The exponents must add to exactly 10.' }) },
+    { title: 'Gate 3: tap the true law stones', hint: 'Test each stone against the law map: add, subtract, multiply, flip.',
+      prompt: 'Tap <b>every stone that states a true law</b>, then check.',
+      render: (a, api) => multiStep(a, api, bossSet.items, bossSet.correct, bossSet.why,
+        'One stone breaks a law. Check each: multiply adds, divide subtracts, power-of-power multiplies, and a negative exponent flips — never negates.') },
+    { title: 'Final gate: the fading dose', hint: 'Halve 640 step by step, once for every hour.',
+      prompt: 'Last gate! A <b>640 mg</b> dose halves every hour. How much is left after <b>' + halvings + ' hours</b>?' +
+        eq('640 → 320 → … &nbsp;(' + halvings + ' halvings in all)'),
+      render: (a, api) => choiceStep(a, api, [
+        { t: left + ' mg', ok: true, why: 'Halving ' + halvings + ' times: ' + fadeSeq + ' mg. That is 640 ÷ 2' + sup(halvings) + ' = ' + left + ' mg. The Boss is beaten — Power Play complete! 👑' },
+        { t: (left * 2) + ' mg', why: 'That stops one halving early. Count the hours: ' + halvings + ' halvings from 640 gives ' + fadeSeq + '.' },
+        { t: (640 - halvings * 80) + ' mg', why: 'Halving divides by 2 each hour, it does not subtract a fixed amount: ' + fadeSeq + ' mg.' } ]) }
+    ];
+  } }
+];
+
+function totalStars() { return stars.reduce((x, y) => x + y, 0); }
+function town() {
+  hearts = 3; hud(); say('');
+  g.innerHTML = '<h2>⚡ Power Town</h2>' +
+    '<p class="sub">Chapter 2: Power Play · Grow, shrink and flip powers through 8 places. ⭐ ' + totalStars() + ' of 24</p>';
+  const map = add('', 'div', 'map');
+  STAGES.forEach((s, i) => {
+    add('<span class="place-icon">' + s.icon + '</span><span class="place-name">' + (i + 1) + '. ' + s.name + '</span>' +
+        '<small>' + s.concept + '</small><span class="place-stars">' + ('⭐'.repeat(stars[i] || 0) || '☆☆☆') + '</span>',
+      'button', 'place', () => startStage(i), map);
+  });
+  add('➡️ Part 1 Chapter 3: A Story of Numbers', 'button', 'wide', () => { location.href = 'class8-part1-chapter-3.html'; });
+}
+function startStage(i) {
+  stageIdx = i; stepIdx = 0; hearts = 3; replayStage = (stars[i] || 0) > 0;
+  steps = STAGES[i].steps();
+  renderStep();
+}
+function renderStep() {
+  tried = false; solved = false; hud(); say('');
+  const s = STAGES[stageIdx], step = steps[stepIdx];
+  g.innerHTML = '';
+  add('<div class="stage-head"><span>' + s.icon + ' ' + s.name + '</span><span class="stage-count">Step ' + (stepIdx + 1) + ' of ' + steps.length + '</span></div>' +
+      '<div class="pbar"><div class="pfill" style="width:' + Math.round(stepIdx / steps.length * 100) + '%"></div></div>' +
+      '<h3 class="step-title">' + step.title + '</h3><p class="prompt">' + step.prompt + '</p>');
+  const arena = add('', 'div', 'arena');
+  const controls = add('', 'div', 'controls');
+  const api = {
+    nudge: t => { if (!solved) say('💡 ' + t); },
+    bad: t => {
+      if (solved) return;
+      tried = true; hearts--; hud(); say('❌ ' + t);
+      if (hearts <= 0) stageFail();
+    },
+    ok: t => {
+      if (solved) return;
+      solved = true;
+      if (t) { coins += (replayStage || tried) ? 5 : 10; hud(); say('✅ ' + t); confetti(12); }
+      const last = stepIdx === steps.length - 1;
+      const b = add(last ? '🏁 Finish ' + s.name : 'Next ▶', 'button', 'next-btn', () => {
+        if (!last) { stepIdx++; renderStep(); } else finishStage();
+      }, controls);
+      b.focus({ preventScroll: true });
+    }
+  };
+  step.render(arena, api);
+  add('💡 Hint', 'button', 'hint-btn', () => { if (!solved) say('💡 ' + step.hint); }, controls);
+}
+function stageFail() {
+  g.innerHTML = '<div class="emo">💪</div><h3>So close!</h3><p>The gate closed, but every builder tries again. Revisit the pictures — they hold the trick.</p>';
+  say('');
+  add('↻ Try ' + STAGES[stageIdx].name + ' again', 'button', 'wide', () => startStage(stageIdx));
+  add('🏠 Back to the town map', 'button', 'wide', town);
+}
+function finishStage() {
+  const s = STAGES[stageIdx];
+  stars[stageIdx] = Math.max(stars[stageIdx] || 0, hearts);
+  save(); hud(); confetti(26);
+  const allDone = stars.every(v => v > 0);
+  g.innerHTML = '<div class="emo finish-emo">' + s.icon + '</div><h3>' + s.name + ' complete! ' + '⭐'.repeat(hearts) + '</h3>' +
+    '<p class="recap">🧠 <b>Remember:</b> ' + s.recap + '</p>' +
+    '<p class="sub">Town stars: ⭐ ' + totalStars() + ' of 24 · 🪙 ' + coins + '</p>';
+  say(allDone ? '🏆 Congratulations! Town complete — you have ' + totalStars() + ' of 24 stars!' :
+                '✅ ' + s.name + ' complete! You have ' + totalStars() + ' of 24 stars.');
+  const next = (stageIdx + 1) % STAGES.length;
+  add('🚀 Next place: ' + STAGES[next].icon + ' ' + STAGES[next].name, 'button', 'wide', () => startStage(next));
+  add('🏠 Town map', 'button', 'wide', town);
+  add('↻ Replay ' + s.name + ' (new numbers!)', 'button', 'wide', () => startStage(stageIdx));
+  if (allDone) add('➡️ Part 1 Chapter 3: A Story of Numbers', 'button', 'wide', () => { location.href = 'class8-part1-chapter-3.html'; });
+}
+
 
 // --- No guest mode (Dibin, 2026-12-27) ---
 // Class 8 Part 1 Chapter 2: free first-2 chapter, any registered member after login. Guest = login screen, never play.
@@ -66,15 +669,6 @@ add('← Back to DP MATH WORLD','button','wide',()=>{location.href='./'})}
 function gateScreen(){if(readGateAccess()==='full')town();else loginGate()}
 $('home').onclick=gateScreen;
 gateScreen();
-</script><style>.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none}@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}@media(prefers-reduced-motion:reduce){.pop{display:none}}</style>
-<script>
-const done0=done;done=t=>{done0(t);
-const cheer=['Brilliant!','You’re on a roll!','Super solving!','Your town is proud of you!'][Math.floor(Math.random()*4)];
-$('msg').insertAdjacentHTML('afterbegin','🌟 '+cheer+'<br>');
-for(let i=0;i<14;i++){const e=document.createElement('span');e.className='pop';e.textContent=['🎉','⭐','🪙'][i%3];e.style.left=Math.random()*90+'vw';e.style.animationDelay=Math.random()/2+'s';document.body.append(e);setTimeout(()=>e.remove(),2500)}
-const b=g.lastElementChild,f=b.onclick;
-if(/Finish|Close/.test(b.textContent))b.onclick=()=>{const j=(at+1)%places.length;f();const total=stars.reduce((x,y)=>x+y,0);
-const nb=add('🚀 Well done! You have '+total+' of 12 stars.<br>Play next: '+places[j][0],'button','wide',()=>{at=j;n=0;hearts=3;replay=(stars[j]||0)>0;ord=C[j][2].map((_,k)=>k);for(let k=ord.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[ord[k],ord[r]]=[ord[r],ord[k]]}next()});g.prepend(nb)}};
 </script>
-<script src="town-shell.js?v=20261228-townbatch2" defer></script><script src="town-audio.js?v=20261228-townbatch2" defer></script>
+<script src="town-shell.js?v=20261228-townc8games" defer></script><script src="town-audio.js?v=20261228-townc8games" defer></script>
 </body></html>
