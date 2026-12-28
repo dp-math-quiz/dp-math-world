@@ -84,6 +84,44 @@
         return '' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">1</span><div><h4>Cartesian Product &amp; Relations</h4><p>Ordered pairs <code>(a, b) = (c, d)</code> iff <code>a = c</code> AND <code>b = d</code>.</p></div></div>' +
           '<div class="sr-formula-banner">n(A × B) = n(A) × n(B) &nbsp;&nbsp;|&nbsp;&nbsp; Total relations A → B = 2^(n(A)·n(B))</div>' +
+          '<div class="sr-svg-box"><svg viewBox="0 0 640 198" style="width:100%;max-width:640px;height:auto;display:block;margin:.6rem auto;border-radius:14px;" font-family="system-ui,-apple-system,sans-serif" role="img" aria-label="Arrow mapping diagram comparing a valid function and a non-function">' +
+            '<rect x="0" y="0" width="640" height="198" rx="14" fill="#ffffff" stroke="#dbe4f0" stroke-width="1.5"/>' +
+            '<rect x="14" y="12" width="298" height="152" rx="12" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>' +
+            '<text x="163" y="31" text-anchor="middle" fill="#065f46" font-size="12" font-weight="800">✓ VALID FUNCTION f : A → B</text>' +
+            '<ellipse cx="86" cy="96" rx="34" ry="50" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>' +
+            '<text x="86" y="42" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="800">Domain A</text>' +
+            '<ellipse cx="232" cy="96" rx="40" ry="54" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>' +
+            '<text x="232" y="38" text-anchor="middle" fill="#92400e" font-size="10.5" font-weight="800">Co-domain B</text>' +
+            '<ellipse cx="232" cy="83" rx="26" ry="26" fill="#ffffff" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="3,2"/>' +
+            '<text x="232" y="142" text-anchor="middle" fill="#065f46" font-size="9.2" font-weight="700">Range = {a, b}</text>' +
+            '<text x="82" y="72" text-anchor="end" fill="#0f172a" font-size="11.5" font-weight="800">1</text><circle cx="92" cy="68" r="4" fill="#2563eb"/>' +
+            '<text x="82" y="100" text-anchor="end" fill="#0f172a" font-size="11.5" font-weight="800">2</text><circle cx="92" cy="96" r="4" fill="#2563eb"/>' +
+            '<text x="82" y="128" text-anchor="end" fill="#0f172a" font-size="11.5" font-weight="800">3</text><circle cx="92" cy="124" r="4" fill="#2563eb"/>' +
+            '<circle cx="220" cy="68" r="4" fill="#16a34a"/><text x="230" y="72" fill="#0f172a" font-size="11.5" font-weight="800">a</text>' +
+            '<circle cx="220" cy="94" r="4" fill="#16a34a"/><text x="230" y="98" fill="#0f172a" font-size="11.5" font-weight="800">b</text>' +
+            '<circle cx="220" cy="122" r="4" fill="#64748b"/><text x="230" y="126" fill="#475569" font-size="11.5" font-weight="700">c</text>' +
+            '<line x1="96" y1="68" x2="212" y2="68" stroke="#16a34a" stroke-width="2.2"/><polygon points="216,68 208,63 208,73" fill="#16a34a"/>' +
+            '<line x1="96" y1="96" x2="212" y2="94" stroke="#16a34a" stroke-width="2.2"/><polygon points="216,94 208,89 208,99" fill="#16a34a"/>' +
+            '<line x1="96" y1="124" x2="212" y2="97" stroke="#16a34a" stroke-width="2.2"/><polygon points="216,96 207,93 210,102" fill="#16a34a"/>' +
+            '<rect x="328" y="12" width="298" height="152" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>' +
+            '<text x="477" y="31" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="800">✗ NOT A FUNCTION</text>' +
+            '<ellipse cx="400" cy="96" rx="34" ry="50" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>' +
+            '<text x="400" y="42" text-anchor="middle" fill="#991b1b" font-size="10.5" font-weight="800">Set A</text>' +
+            '<ellipse cx="546" cy="96" rx="36" ry="50" fill="#ffffff" stroke="#64748b" stroke-width="2"/>' +
+            '<text x="546" y="42" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="800">Set B</text>' +
+            '<text x="396" y="72" text-anchor="end" fill="#991b1b" font-size="11.5" font-weight="800">1</text><circle cx="406" cy="68" r="4.5" fill="#dc2626"/>' +
+            '<text x="396" y="100" text-anchor="end" fill="#0f172a" font-size="11.5" font-weight="800">2</text><circle cx="406" cy="96" r="4" fill="#2563eb"/>' +
+            '<text x="396" y="128" text-anchor="end" fill="#991b1b" font-size="11.5" font-weight="800">3</text><circle cx="406" cy="124" r="4.5" fill="#f59e0b" stroke="#991b1b" stroke-width="1.4"/>' +
+            '<circle cx="536" cy="68" r="4" fill="#0f172a"/><text x="546" y="72" fill="#0f172a" font-size="11.5" font-weight="800">a</text>' +
+            '<circle cx="536" cy="94" r="4" fill="#0f172a"/><text x="546" y="98" fill="#0f172a" font-size="11.5" font-weight="800">b</text>' +
+            '<circle cx="536" cy="122" r="4" fill="#0f172a"/><text x="546" y="126" fill="#0f172a" font-size="11.5" font-weight="800">c</text>' +
+            '<line x1="410" y1="68" x2="528" y2="68" stroke="#dc2626" stroke-width="2.2"/><polygon points="532,68 524,63 524,73" fill="#dc2626"/>' +
+            '<line x1="410" y1="70" x2="528" y2="93" stroke="#dc2626" stroke-width="2.2"/><polygon points="532,94 525,88 523,97" fill="#dc2626"/>' +
+            '<line x1="410" y1="96" x2="528" y2="121" stroke="#2563eb" stroke-width="2"/><polygon points="532,122 525,116 523,125" fill="#2563eb"/>' +
+            '<text x="476" y="142" text-anchor="middle" fill="#991b1b" font-size="9.2" font-weight="700">1 has 2 images &amp; 3 has none!</text>' +
+            '<rect x="14" y="170" width="612" height="20" rx="6" fill="#eff6ff"/>' +
+            '<text x="320" y="184" text-anchor="middle" fill="#0f172a" font-size="10.2" font-weight="700">Rule: Every x ∈ A has EXACTLY ONE image in B  ·  Range ⊆ Co-domain  ·  Vertical line test: ≤ 1 hit</text>' +
+          '</svg></div>' +
           '<div class="sr-two-col">' +
             '<div class="sr-mini-card is-blue"><h5>Relation R from A to B</h5><p>Any subset <code>R ⊆ A × B</code>.<br><strong>Domain:</strong> set of all first elements.<br><strong>Range:</strong> set of all second elements.<br><strong>Co-domain:</strong> entire set B (<code>Range ⊆ Co-domain</code>).</p></div>' +
             '<div class="sr-mini-card is-amber"><h5>When is R a Function?</h5><p>Every element of A has <strong>EXACTLY ONE</strong> image in B.<br>No repeated first coordinate with different outputs!<br><strong>Vertical line test:</strong> hits graph at most once.</p></div>' +
@@ -267,6 +305,31 @@
         return '' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">1</span><div><h4>Fundamental Principle of Counting &amp; Factorial</h4><p><strong>AND → Multiply</strong> (sequential choices) &nbsp;|&nbsp; <strong>OR → Add</strong> (mutually exclusive choices).</p></div></div>' +
           '<div class="sr-formula-banner">n! = n(n−1)(n−2)···3·2·1 &nbsp;&nbsp;|&nbsp;&nbsp; 0! = 1 &nbsp;&nbsp;|&nbsp;&nbsp; 1! = 1</div>' +
+          '<div class="sr-svg-box"><svg viewBox="0 0 640 205" style="width:100%;max-width:640px;height:auto;display:block;margin:.6rem auto;border-radius:14px;" font-family="system-ui,-apple-system,sans-serif" role="img" aria-label="Permutations and Combinations decision tree: Does order matter?">' +
+            '<rect x="0" y="0" width="640" height="205" rx="14" fill="#ffffff" stroke="#dbe4f0" stroke-width="1.5"/>' +
+            '<rect x="205" y="12" width="230" height="32" rx="16" fill="#0f172a"/>' +
+            '<text x="320" y="32" text-anchor="middle" fill="#fef3c7" font-size="12" font-weight="800">Choose r from n distinct items</text>' +
+            '<line x1="320" y1="44" x2="320" y2="56" stroke="#475569" stroke-width="2"/><polygon points="320,60 315,52 325,52" fill="#475569"/>' +
+            '<rect x="220" y="60" width="200" height="30" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>' +
+            '<text x="320" y="79" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="800">Does ORDER matter?</text>' +
+            '<line x1="220" y1="75" x2="155" y2="75" stroke="#2563eb" stroke-width="2.2"/><line x1="155" y1="75" x2="155" y2="96" stroke="#2563eb" stroke-width="2.2"/><polygon points="155,101 150,93 160,93" fill="#2563eb"/>' +
+            '<rect x="164" y="61" width="46" height="17" rx="5" fill="#2563eb"/><text x="187" y="73" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800">YES</text>' +
+            '<line x1="420" y1="75" x2="485" y2="75" stroke="#d97706" stroke-width="2.2"/><line x1="485" y1="75" x2="485" y2="96" stroke="#d97706" stroke-width="2.2"/><polygon points="485,101 480,93 490,93" fill="#d97706"/>' +
+            '<rect x="430" y="61" width="46" height="17" rx="5" fill="#d97706"/><text x="453" y="73" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800">NO</text>' +
+            '<rect x="24" y="102" width="262" height="66" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>' +
+            '<text x="155" y="121" text-anchor="middle" fill="#1e3a8a" font-size="12.5" font-weight="800">PERMUTATION  ⁿPᵣ = n! / (n − r)!</text>' +
+            '<text x="155" y="139" text-anchor="middle" fill="#0f172a" font-size="10.6" font-weight="700">Keywords: PIN · rank · word · seating</text>' +
+            '<text x="155" y="156" text-anchor="middle" fill="#1e3a8a" font-size="10.4" font-weight="700">AB ≠ BA  →  ⁵P₂ = 5 × 4 = 20</text>' +
+            '<rect x="354" y="102" width="262" height="66" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>' +
+            '<text x="485" y="121" text-anchor="middle" fill="#92400e" font-size="12.5" font-weight="800">COMBINATION  ⁿCᵣ = n! / [r!(n−r)!]</text>' +
+            '<text x="485" y="139" text-anchor="middle" fill="#0f172a" font-size="10.6" font-weight="700">Keywords: team · committee · cards</text>' +
+            '<text x="485" y="156" text-anchor="middle" fill="#92400e" font-size="10.4" font-weight="700">AB = BA  →  ⁵C₂ = (5 × 4) / 2 = 10</text>' +
+            '<line x1="286" y1="135" x2="354" y2="135" stroke="#16a34a" stroke-width="2" stroke-dasharray="4,3"/>' +
+            '<rect x="292" y="124" width="56" height="20" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.4"/>' +
+            '<text x="320" y="138" text-anchor="middle" fill="#065f46" font-size="9.2" font-weight="800">÷ r! →</text>' +
+            '<rect x="24" y="176" width="592" height="21" rx="7" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.2"/>' +
+            '<text x="320" y="190" text-anchor="middle" fill="#0f172a" font-size="10.3" font-weight="700">Bridge: ⁿPᵣ = ⁿCᵣ × r!  (Select first, then arrange)   ·   AND ⇒ Multiply (×)   ·   OR ⇒ Add (+)</text>' +
+          '</svg></div>' +
           '<div class="sr-two-col">' +
             '<div class="sr-mini-card is-blue"><h5>Permutation (Arrangement)</h5><p><strong>Order MATTERS!</strong> (PINs, ranks, words)<br><code>ⁿPᵣ = n! / (n − r)!</code><br><code>ⁿPₙ = n!</code>, &nbsp;<code>ⁿP₀ = 1</code></p></div>' +
             '<div class="sr-mini-card is-amber"><h5>Combination (Selection)</h5><p><strong>Order does NOT matter!</strong> (Teams, committees)<br><code>ⁿCᵣ = n! / [r!(n − r)!] = ⁿPᵣ / r!</code><br><code>ⁿC₀ = ⁿCₙ = 1</code></p></div>' +
@@ -303,6 +366,50 @@
         return '' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">1</span><div><h4>The Binomial Expansion Formula</h4><p>For any positive integer <em>n</em> and any real/complex numbers <em>a, b</em>:</p></div></div>' +
           '<div class="sr-formula-banner">(a + b)ⁿ = Σᵣ₌₀ⁿ ⁿCᵣ · aⁿ⁻ʳ · bʳ</div>' +
+          '<div class="sr-svg-box"><svg viewBox="0 0 640 212" style="width:100%;max-width:640px;height:auto;display:block;margin:.6rem auto;border-radius:14px;" font-family="system-ui,-apple-system,sans-serif" role="img" aria-label="Pascals triangle from row n=0 to n=5 with row sums 2 to the n">' +
+            '<rect x="0" y="0" width="640" height="212" rx="14" fill="#ffffff" stroke="#dbe4f0" stroke-width="1.5"/>' +
+            '<text x="320" y="21" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="800">Pascal’s Triangle — Binomial Coefficients ⁿCᵣ (each inner number = sum of 2 above)</text>' +
+            '<text x="72" y="42" fill="#475569" font-size="10" font-weight="800">Row n</text>' +
+            '<text x="556" y="42" text-anchor="middle" fill="#065f46" font-size="10" font-weight="800">Row Sum = 2ⁿ</text>' +
+            '<text x="72" y="59" fill="#1e3a8a" font-size="10.2" font-weight="800">n = 0</text>' +
+            '<rect x="302" y="43" width="36" height="20" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/><text x="320" y="57" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">1</text>' +
+            '<text x="556" y="57" text-anchor="middle" fill="#065f46" font-size="10.2" font-weight="800">2⁰ = 1</text>' +
+            '<text x="72" y="84" fill="#1e3a8a" font-size="10.2" font-weight="800">n = 1</text>' +
+            '<rect x="278" y="68" width="36" height="20" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/><text x="296" y="82" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">1</text>' +
+            '<rect x="326" y="68" width="36" height="20" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/><text x="344" y="82" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">1</text>' +
+            '<text x="556" y="82" text-anchor="middle" fill="#065f46" font-size="10.2" font-weight="800">2¹ = 2</text>' +
+            '<text x="72" y="109" fill="#1e3a8a" font-size="10.2" font-weight="800">n = 2</text>' +
+            '<rect x="254" y="93" width="36" height="20" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/><text x="272" y="107" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">1</text>' +
+            '<rect x="302" y="93" width="36" height="20" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/><text x="320" y="107" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">2</text>' +
+            '<rect x="350" y="93" width="36" height="20" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/><text x="368" y="107" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">1</text>' +
+            '<text x="556" y="107" text-anchor="middle" fill="#065f46" font-size="10.2" font-weight="800">2² = 4</text>' +
+            '<text x="72" y="134" fill="#1e3a8a" font-size="10.2" font-weight="800">n = 3</text>' +
+            '<rect x="230" y="118" width="36" height="20" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/><text x="248" y="132" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">1</text>' +
+            '<rect x="278" y="118" width="36" height="20" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/><text x="296" y="132" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">3</text>' +
+            '<rect x="326" y="118" width="36" height="20" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/><text x="344" y="132" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">3</text>' +
+            '<rect x="374" y="118" width="36" height="20" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/><text x="392" y="132" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">1</text>' +
+            '<text x="556" y="132" text-anchor="middle" fill="#065f46" font-size="10.2" font-weight="800">2³ = 8</text>' +
+            '<line x1="278" y1="113" x2="291" y2="118" stroke="#d97706" stroke-width="1.6"/>' +
+            '<line x1="314" y1="113" x2="301" y2="118" stroke="#d97706" stroke-width="1.6"/>' +
+            '<text x="72" y="159" fill="#1e3a8a" font-size="10.2" font-weight="800">n = 4</text>' +
+            '<rect x="206" y="143" width="36" height="20" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/><text x="224" y="157" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">1</text>' +
+            '<rect x="254" y="143" width="36" height="20" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/><text x="272" y="157" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">4</text>' +
+            '<rect x="302" y="143" width="36" height="20" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/><text x="320" y="157" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">6</text>' +
+            '<rect x="350" y="143" width="36" height="20" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/><text x="368" y="157" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">4</text>' +
+            '<rect x="398" y="143" width="36" height="20" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/><text x="416" y="157" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">1</text>' +
+            '<text x="556" y="157" text-anchor="middle" fill="#065f46" font-size="10.2" font-weight="800">2⁴ = 16</text>' +
+            '<line x1="278" y1="163" x2="291" y2="168" stroke="#16a34a" stroke-width="1.6"/>' +
+            '<line x1="314" y1="163" x2="301" y2="168" stroke="#16a34a" stroke-width="1.6"/>' +
+            '<text x="72" y="184" fill="#1e3a8a" font-size="10.2" font-weight="800">n = 5</text>' +
+            '<rect x="182" y="168" width="36" height="20" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/><text x="200" y="182" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">1</text>' +
+            '<rect x="230" y="168" width="36" height="20" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text x="248" y="182" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">5</text>' +
+            '<rect x="278" y="168" width="36" height="20" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.8"/><text x="296" y="182" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">10</text>' +
+            '<rect x="326" y="168" width="36" height="20" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.8"/><text x="344" y="182" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">10</text>' +
+            '<rect x="374" y="168" width="36" height="20" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text x="392" y="182" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">5</text>' +
+            '<rect x="422" y="168" width="36" height="20" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/><text x="440" y="182" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">1</text>' +
+            '<text x="556" y="182" text-anchor="middle" fill="#065f46" font-size="10.2" font-weight="800">2⁵ = 32</text>' +
+            '<text x="320" y="203" text-anchor="middle" fill="#334155" font-size="10" font-weight="700">Example: 4 + 6 = 10 (Pascal’s Identity: ⁿCᵣ + ⁿCᵣ₋₁ = ⁿ⁺¹Cᵣ)  ·  (a+b)³ = 1a³ + 3a²b + 3ab² + 1b³</text>' +
+          '</svg></div>' +
           '<div class="sr-explain-box"><ul>' +
             '<li><strong>Total terms:</strong> Exactly <strong>n + 1</strong> terms.</li>' +
             '<li><strong>Sum of powers:</strong> In every term, power of <em>a</em> + power of <em>b</em> = <strong>n</strong> (power of <em>a</em> decreases, <em>b</em> increases).</li>' +
@@ -357,6 +464,31 @@
             '<tr><td><strong>3-term choice</strong></td><td><code>a−d, a, a+d</code></td><td><code>a/r, a, ar</code></td></tr>' +
           '</tbody></table>' +
           '<div class="sr-formula-banner">S∞ = a / (1 − r) &nbsp;(for |r| &lt; 1) &nbsp;&nbsp;|&nbsp;&nbsp; AM ≥ GM (a, b &gt; 0)</div>' +
+          '<div class="sr-svg-box"><svg viewBox="0 0 640 198" style="width:100%;max-width:640px;height:auto;display:block;margin:.6rem auto;border-radius:14px;" font-family="system-ui,-apple-system,sans-serif" role="img" aria-label="AP linear growth vs GP exponential growth comparison bar chart">' +
+            '<rect x="0" y="0" width="640" height="198" rx="14" fill="#ffffff" stroke="#dbe4f0" stroke-width="1.5"/>' +
+            '<rect x="16" y="12" width="296" height="148" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>' +
+            '<text x="164" y="31" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="800">AP: Add constant d (+3) — Linear</text>' +
+            '<line x1="36" y1="138" x2="294" y2="138" stroke="#475569" stroke-width="1.6"/>' +
+            '<rect x="52" y="128" width="28" height="10" rx="3" fill="#2563eb"/><text x="66" y="124" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">2</text><text x="66" y="151" text-anchor="middle" fill="#475569" font-size="9" font-weight="700">n=1</text>' +
+            '<rect x="102" y="113" width="28" height="25" rx="3" fill="#2563eb"/><text x="116" y="109" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">5</text><text x="116" y="151" text-anchor="middle" fill="#475569" font-size="9" font-weight="700">n=2</text>' +
+            '<rect x="152" y="98" width="28" height="40" rx="3" fill="#2563eb"/><text x="166" y="94" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">8</text><text x="166" y="151" text-anchor="middle" fill="#475569" font-size="9" font-weight="700">n=3</text>' +
+            '<rect x="202" y="83" width="28" height="55" rx="3" fill="#2563eb"/><text x="216" y="79" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">11</text><text x="216" y="151" text-anchor="middle" fill="#475569" font-size="9" font-weight="700">n=4</text>' +
+            '<rect x="252" y="68" width="28" height="70" rx="3" fill="#2563eb"/><text x="266" y="64" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">14</text><text x="266" y="151" text-anchor="middle" fill="#475569" font-size="9" font-weight="700">n=5</text>' +
+            '<line x1="66" y1="128" x2="266" y2="68" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3"/>' +
+            '<text x="42" y="53" fill="#1e3a8a" font-size="10" font-weight="800">Straight line (aₙ = 2 + 3(n−1))</text>' +
+            '<rect x="328" y="12" width="296" height="148" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>' +
+            '<text x="476" y="31" text-anchor="middle" fill="#92400e" font-size="12" font-weight="800">GP: Multiply ratio r (×2) — Exponential</text>' +
+            '<line x1="348" y1="138" x2="606" y2="138" stroke="#475569" stroke-width="1.6"/>' +
+            '<rect x="364" y="133" width="28" height="5" rx="2" fill="#d97706"/><text x="378" y="129" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">2</text><text x="378" y="151" text-anchor="middle" fill="#475569" font-size="9" font-weight="700">n=1</text>' +
+            '<rect x="414" y="128" width="28" height="10" rx="2" fill="#d97706"/><text x="428" y="124" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">4</text><text x="428" y="151" text-anchor="middle" fill="#475569" font-size="9" font-weight="700">n=2</text>' +
+            '<rect x="464" y="118" width="28" height="20" rx="3" fill="#d97706"/><text x="478" y="114" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">8</text><text x="478" y="151" text-anchor="middle" fill="#475569" font-size="9" font-weight="700">n=3</text>' +
+            '<rect x="514" y="98" width="28" height="40" rx="3" fill="#d97706"/><text x="528" y="94" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">16</text><text x="528" y="151" text-anchor="middle" fill="#475569" font-size="9" font-weight="700">n=4</text>' +
+            '<rect x="564" y="58" width="28" height="80" rx="3" fill="#d97706"/><text x="578" y="54" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">32</text><text x="578" y="151" text-anchor="middle" fill="#475569" font-size="9" font-weight="700">n=5</text>' +
+            '<path d="M 378 133 Q 515 128 578 58" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3"/>' +
+            '<text x="364" y="64" fill="#92400e" font-size="10" font-weight="800">Explosive curve (aₙ = 2 · 2ⁿ⁻¹)</text>' +
+            '<rect x="16" y="168" width="608" height="22" rx="7" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.2"/>' +
+            '<text x="320" y="183" text-anchor="middle" fill="#0f172a" font-size="10.2" font-weight="700">Convergent GP (|r| &lt; 1): 1 + ½ + ¼ + ⅛ + … → S∞ = 1/(1−½) = 2   ·   Always: (a + b)/2 ≥ √(ab)</text>' +
+          '</svg></div>' +
         '</section>' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">2</span><div><h4>AM–GM Relationship &amp; Bonus Summation Formulas</h4></div></div>' +
           '<div class="sr-two-col">' +
@@ -387,6 +519,38 @@
         return '' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">1</span><div><h4>Slope &amp; Angle Between Two Lines</h4><p>Slope <code>m = tan θ = (y₂ − y₁)/(x₂ − x₁)</code> (θ = inclination from +x axis, 0° ≤ θ &lt; 180°).</p></div></div>' +
           '<div class="sr-formula-banner">tan φ = |(m₂ − m₁) / (1 + m₁m₂)| &nbsp;&nbsp;|&nbsp;&nbsp; ∥ : m₁ = m₂ &nbsp;&nbsp;|&nbsp;&nbsp; ⊥ : m₁·m₂ = −1</div>' +
+          '<div class="sr-svg-box"><svg viewBox="0 0 640 198" style="width:100%;max-width:640px;height:auto;display:block;margin:.6rem auto;border-radius:14px;" font-family="system-ui,-apple-system,sans-serif" role="img" aria-label="Straight line slope-intercept rise over run and intercept form with perpendicular distance">' +
+            '<rect x="0" y="0" width="640" height="198" rx="14" fill="#ffffff" stroke="#dbe4f0" stroke-width="1.5"/>' +
+            '<rect x="16" y="12" width="296" height="150" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>' +
+            '<text x="164" y="30" text-anchor="middle" fill="#1e3a8a" font-size="11.5" font-weight="800">Slope–Intercept Form: y = mx + c</text>' +
+            '<line x1="34" y1="126" x2="294" y2="126" stroke="#475569" stroke-width="1.6"/><text x="299" y="130" fill="#0f172a" font-size="10" font-weight="800">x</text>' +
+            '<line x1="112" y1="38" x2="112" y2="152" stroke="#475569" stroke-width="1.6"/><text x="117" y="44" fill="#0f172a" font-size="10" font-weight="800">y</text>' +
+            '<line x1="42" y1="138" x2="274" y2="22" stroke="#2563eb" stroke-width="2.8"/>' +
+            '<path d="M 88 126 A 22 22 0 0 0 85 116" fill="none" stroke="#dc2626" stroke-width="2"/>' +
+            '<text x="92" y="121" fill="#dc2626" font-size="10" font-weight="800">θ</text>' +
+            '<circle cx="112" cy="103" r="4.5" fill="#d97706"/><text x="99" y="96" text-anchor="end" fill="#92400e" font-size="10" font-weight="800">(0, c)</text>' +
+            '<line x1="164" y1="77" x2="224" y2="77" stroke="#16a34a" stroke-width="2" stroke-dasharray="4,2"/>' +
+            '<line x1="224" y1="77" x2="224" y2="47" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,2"/>' +
+            '<rect x="217" y="70" width="7" height="7" fill="none" stroke="#475569" stroke-width="1.2"/>' +
+            '<text x="194" y="91" text-anchor="middle" fill="#065f46" font-size="9.5" font-weight="800">run (Δx)</text>' +
+            '<text x="230" y="65" fill="#991b1b" font-size="9.5" font-weight="800">rise (Δy)</text>' +
+            '<text x="164" y="150" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="800">m = Δy/Δx = tan θ   ·   c = y-intercept</text>' +
+            '<rect x="328" y="12" width="296" height="150" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>' +
+            '<text x="476" y="30" text-anchor="middle" fill="#92400e" font-size="11.5" font-weight="800">Intercept (x/a + y/b = 1) &amp; Distance p</text>' +
+            '<line x1="358" y1="132" x2="594" y2="132" stroke="#475569" stroke-width="1.6"/><text x="600" y="136" fill="#0f172a" font-size="10" font-weight="800">x</text>' +
+            '<line x1="382" y1="38" x2="382" y2="148" stroke="#475569" stroke-width="1.6"/><text x="387" y="45" fill="#0f172a" font-size="10" font-weight="800">y</text>' +
+            '<line x1="364" y1="40" x2="550" y2="146" stroke="#d97706" stroke-width="2.8"/>' +
+            '<circle cx="382" cy="50" r="4.5" fill="#2563eb"/><text x="392" y="50" fill="#1e3a8a" font-size="10" font-weight="800">(0, b)</text>' +
+            '<circle cx="525" cy="132" r="4.5" fill="#2563eb"/><text x="525" y="147" text-anchor="middle" fill="#1e3a8a" font-size="10" font-weight="800">(a, 0)</text>' +
+            '<line x1="382" y1="132" x2="417" y2="70" stroke="#dc2626" stroke-width="2.2"/>' +
+            '<path d="M 412 79 L 421 84 L 426 75" fill="none" stroke="#dc2626" stroke-width="1.4"/>' +
+            '<text x="408" y="110" fill="#991b1b" font-size="10.2" font-weight="800">p</text>' +
+            '<text x="502" y="84" fill="#92400e" font-size="9.8" font-weight="800">Ax + By + C = 0</text>' +
+            '<text x="502" y="98" fill="#0f172a" font-size="9.2" font-weight="700">slope = −A/B</text>' +
+            '<text x="476" y="154" text-anchor="middle" fill="#0f172a" font-size="9.8" font-weight="800">p = |C| / √(A² + B²)   (from origin)</text>' +
+            '<rect x="16" y="170" width="608" height="20" rx="6" fill="#ecfdf5"/>' +
+            '<text x="320" y="184" text-anchor="middle" fill="#0f172a" font-size="10.2" font-weight="700">Point (x₁,y₁) to line: d = |Ax₁+By₁+C|/√(A²+B²)   ·   Parallel: m₁ = m₂   ·   Perpendicular: m₁·m₂ = −1</text>' +
+          '</svg></div>' +
         '</section>' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">2</span><div><h4>All Equations of a Straight Line</h4></div></div>' +
           '<table class="sr-table"><thead><tr><th>Form</th><th>Equation</th><th>When to Use</th></tr></thead><tbody>' +
@@ -482,6 +646,51 @@
             '<tr><td><strong>y</strong></td><td>+</td><td>+</td><td>−</td><td>−</td><td>+</td><td>+</td><td>−</td><td>−</td></tr>' +
             '<tr><td><strong>z</strong></td><td>+</td><td>+</td><td>+</td><td>+</td><td>−</td><td>−</td><td>−</td><td>−</td></tr>' +
           '</tbody></table>' +
+          '<div class="sr-svg-box"><svg viewBox="0 0 640 202" style="width:100%;max-width:640px;height:auto;display:block;margin:.6rem auto;border-radius:14px;" font-family="system-ui,-apple-system,sans-serif" role="img" aria-label="3D coordinate axes showing point P(x,y,z) in Octant I and octant sign guide">' +
+            '<rect x="0" y="0" width="640" height="202" rx="14" fill="#ffffff" stroke="#dbe4f0" stroke-width="1.5"/>' +
+            '<rect x="16" y="12" width="322" height="178" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>' +
+            '<text x="177" y="30" text-anchor="middle" fill="#1e3a8a" font-size="11.5" font-weight="800">3D Axes &amp; Point P(x, y, z) in Octant I (+, +, +)</text>' +
+            '<line x1="160" y1="112" x2="160" y2="178" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3"/>' +
+            '<line x1="160" y1="112" x2="56" y2="112" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3"/>' +
+            '<line x1="160" y1="112" x2="232" y2="73" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3"/>' +
+            '<polygon points="160,112 114,137 192,137 238,112" fill="#fef3c7" fill-opacity="0.7" stroke="none"/>' +
+            '<line x1="160" y1="112" x2="160" y2="38" stroke="#dc2626" stroke-width="2.2"/><polygon points="160,34 155,42 165,42" fill="#dc2626"/><text x="168" y="45" fill="#991b1b" font-size="10.5" font-weight="800">+z</text>' +
+            '<line x1="160" y1="112" x2="306" y2="112" stroke="#16a34a" stroke-width="2.2"/><polygon points="310,112 302,107 302,117" fill="#16a34a"/><text x="308" y="127" text-anchor="middle" fill="#065f46" font-size="10.5" font-weight="800">+y</text>' +
+            '<line x1="160" y1="112" x2="72" y2="160" stroke="#2563eb" stroke-width="2.2"/><polygon points="68,162 77,163 72,154" fill="#2563eb"/><text x="58" y="172" fill="#1e3a8a" font-size="10.5" font-weight="800">+x</text>' +
+            '<line x1="114" y1="137" x2="192" y2="137" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3,2"/>' +
+            '<line x1="238" y1="112" x2="192" y2="137" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3,2"/>' +
+            '<line x1="192" y1="137" x2="192" y2="73" stroke="#d97706" stroke-width="1.6" stroke-dasharray="3,2"/>' +
+            '<line x1="160" y1="48" x2="114" y2="73" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,2"/>' +
+            '<line x1="160" y1="48" x2="238" y2="48" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,2"/>' +
+            '<line x1="114" y1="73" x2="192" y2="73" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,2"/>' +
+            '<line x1="238" y1="48" x2="192" y2="73" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,2"/>' +
+            '<line x1="114" y1="137" x2="114" y2="73" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,2"/>' +
+            '<line x1="238" y1="112" x2="238" y2="48" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,2"/>' +
+            '<line x1="160" y1="112" x2="192" y2="73" stroke="#0f172a" stroke-width="2.2"/>' +
+            '<circle cx="160" cy="112" r="3.5" fill="#0f172a"/><text x="148" y="106" text-anchor="end" fill="#0f172a" font-size="9.5" font-weight="800">O</text>' +
+            '<circle cx="192" cy="73" r="5" fill="#dc2626"/><text x="200" y="70" fill="#991b1b" font-size="10.5" font-weight="800">P(x, y, z)</text>' +
+            '<text x="198" y="149" fill="#92400e" font-size="9" font-weight="800">XY-plane (z=0)</text>' +
+            '<text x="114" y="150" text-anchor="middle" fill="#1e3a8a" font-size="9" font-weight="700">x</text>' +
+            '<text x="242" y="124" fill="#065f46" font-size="9" font-weight="700">y</text>' +
+            '<text x="199" y="106" fill="#991b1b" font-size="9" font-weight="700">z</text>' +
+            '<rect x="352" y="12" width="272" height="178" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>' +
+            '<text x="488" y="30" text-anchor="middle" fill="#92400e" font-size="11.5" font-weight="800">Octant Sign Compass (Top View)</text>' +
+            '<rect x="372" y="42" width="110" height="44" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>' +
+            '<text x="427" y="60" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="800">II: (−, +, +)</text>' +
+            '<text x="427" y="76" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="700">VI: (−, +, −)</text>' +
+            '<rect x="494" y="42" width="110" height="44" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>' +
+            '<text x="549" y="60" text-anchor="middle" fill="#065f46" font-size="10.5" font-weight="800">I: (+, +, +)</text>' +
+            '<text x="549" y="76" text-anchor="middle" fill="#065f46" font-size="9.5" font-weight="700">V: (+, +, −)</text>' +
+            '<rect x="372" y="94" width="110" height="44" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>' +
+            '<text x="427" y="112" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="800">III: (−, −, +)</text>' +
+            '<text x="427" y="128" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="700">VII: (−, −, −)</text>' +
+            '<rect x="494" y="94" width="110" height="44" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>' +
+            '<text x="549" y="112" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="800">IV: (+, −, +)</text>' +
+            '<text x="549" y="128" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="700">VIII: (+, −, −)</text>' +
+            '<rect x="372" y="148" width="232" height="32" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>' +
+            '<text x="488" y="162" text-anchor="middle" fill="#1e3a8a" font-size="10" font-weight="800">Flip z (+ → −): add 4 to octant number!</text>' +
+            '<text x="488" y="175" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="700">OP = √(x² + y² + z²)  ·  XY-plane: z = 0</text>' +
+          '</svg></div>' +
         '</section>' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">2</span><div><h4>Distance &amp; Section Formulas in 3D</h4></div></div>' +
           '<div class="sr-formula-banner">PQ = √[(x₂−x₁)² + (y₂−y₁)² + (z₂−z₁)²]</div>' +
@@ -515,6 +724,40 @@
         return '' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">1</span><div><h4>Limits &amp; Indeterminate Forms</h4><p><code>limₓ→ₐ f(x)</code> exists iff <strong>LHL = RHL</strong> (finite). Never stop at <code>0/0</code> — factor, rationalise, or use a standard limit!</p></div></div>' +
           '<div class="sr-formula-banner">limₓ→ₐ (xⁿ−aⁿ)/(x−a) = n·aⁿ⁻¹ &nbsp;|&nbsp; limₓ→₀ (sin x)/x = 1 &nbsp;|&nbsp; limₓ→₀ (1−cos x)/x = 0</div>' +
+          '<div class="sr-svg-box"><svg viewBox="0 0 640 198" style="width:100%;max-width:640px;height:auto;display:block;margin:.6rem auto;border-radius:14px;" font-family="system-ui,-apple-system,sans-serif" role="img" aria-label="Limit convergence LHL equals RHL and Derivative tangent slope from secant line">' +
+            '<rect x="0" y="0" width="640" height="198" rx="14" fill="#ffffff" stroke="#dbe4f0" stroke-width="1.5"/>' +
+            '<rect x="16" y="12" width="296" height="174" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>' +
+            '<text x="164" y="30" text-anchor="middle" fill="#1e3a8a" font-size="11.5" font-weight="800">Limit Exists iff LHL = RHL = L</text>' +
+            '<line x1="40" y1="142" x2="290" y2="142" stroke="#475569" stroke-width="1.5"/><text x="295" y="146" fill="#0f172a" font-size="9.5" font-weight="800">x</text>' +
+            '<line x1="56" y1="42" x2="56" y2="154" stroke="#475569" stroke-width="1.5"/><text x="61" y="48" fill="#0f172a" font-size="9.5" font-weight="800">y</text>' +
+            '<path d="M 68 122 Q 112 72 162 72 Q 214 72 272 48" fill="none" stroke="#2563eb" stroke-width="2.6"/>' +
+            '<line x1="164" y1="78" x2="164" y2="142" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,3"/>' +
+            '<line x1="56" y1="72" x2="158" y2="72" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,3"/>' +
+            '<circle cx="164" cy="72" r="5.5" fill="#ffffff" stroke="#dc2626" stroke-width="2.4"/>' +
+            '<text x="164" y="156" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="800">a</text>' +
+            '<text x="48" y="76" text-anchor="end" fill="#0f172a" font-size="10" font-weight="800">L</text>' +
+            '<line x1="94" y1="132" x2="150" y2="132" stroke="#16a34a" stroke-width="2.4"/><polygon points="154,132 146,127 146,137" fill="#16a34a"/>' +
+            '<text x="122" y="125" text-anchor="middle" fill="#065f46" font-size="9.2" font-weight="800">LHL (a⁻)</text>' +
+            '<line x1="234" y1="132" x2="178" y2="132" stroke="#d97706" stroke-width="2.4"/><polygon points="174,132 182,127 182,137" fill="#d97706"/>' +
+            '<text x="206" y="125" text-anchor="middle" fill="#92400e" font-size="9.2" font-weight="800">RHL (a⁺)</text>' +
+            '<text x="164" y="176" text-anchor="middle" fill="#0f172a" font-size="9.8" font-weight="700">Approach value L matters, NOT f(a)!</text>' +
+            '<rect x="328" y="12" width="296" height="174" rx="12" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>' +
+            '<text x="476" y="30" text-anchor="middle" fill="#065f46" font-size="11.5" font-weight="800">Derivative = Tangent Slope (h → 0)</text>' +
+            '<line x1="350" y1="152" x2="606" y2="152" stroke="#475569" stroke-width="1.5"/><text x="611" y="156" fill="#0f172a" font-size="9.5" font-weight="800">x</text>' +
+            '<line x1="364" y1="40" x2="364" y2="160" stroke="#475569" stroke-width="1.5"/>' +
+            '<path d="M 365 138 Q 455 145 590 32" fill="none" stroke="#0f172a" stroke-width="2.4"/>' +
+            '<line x1="378" y1="146" x2="528" y2="97" stroke="#dc2626" stroke-width="2.3"/>' +
+            '<line x1="434" y1="128" x2="538" y2="72" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5,3"/>' +
+            '<line x1="434" y1="128" x2="538" y2="128" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3,2"/>' +
+            '<line x1="538" y1="128" x2="538" y2="72" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3,2"/>' +
+            '<circle cx="434" cy="128" r="4.5" fill="#dc2626"/><text x="424" y="121" text-anchor="end" fill="#991b1b" font-size="9.5" font-weight="800">P(x, f(x))</text>' +
+            '<circle cx="538" cy="72" r="4.5" fill="#2563eb"/><text x="545" y="69" fill="#1e3a8a" font-size="9.2" font-weight="800">Q(x+h)</text>' +
+            '<text x="486" y="140" text-anchor="middle" fill="#475569" font-size="9" font-weight="800">h → 0</text>' +
+            '<text x="544" y="104" fill="#475569" font-size="8.6" font-weight="800">Δf</text>' +
+            '<text x="415" y="96" fill="#dc2626" font-size="9" font-weight="800">Tangent</text>' +
+            '<text x="466" y="76" fill="#1e3a8a" font-size="9" font-weight="800">Secant</text>' +
+            '<text x="476" y="176" text-anchor="middle" fill="#0f172a" font-size="9.6" font-weight="800">f′(x) = limₕ→₀ [f(x+h) − f(x)] / h</text>' +
+          '</svg></div>' +
           '<div class="sr-explain-box"><ul>' +
             '<li><strong>Useful trig limit:</strong> <code>limₓ→₀ (tan x)/x = 1</code> and <code>limₓ→₀ (1 − cos x)/x² = 1/2</code>.</li>' +
             '<li><strong>Exponential limit:</strong> <code>limₓ→₀ (eˣ − 1)/x = 1</code> and <code>limₓ→₀ log(1+x)/x = 1</code>.</li>' +
@@ -560,6 +803,36 @@
             '<tr><td><strong>Std. Deviation (σ)</strong></td><td><code>√[(1/n) Σ(xᵢ − x̄)²]</code></td><td><code>√[(1/N) Σfᵢ(xᵢ − x̄)²]</code></td></tr>' +
           '</tbody></table>' +
           '<div class="sr-formula-banner">Shortcut: σ² = (1/N) Σfᵢxᵢ² − (x̄)² &nbsp;&nbsp;|&nbsp;&nbsp; σ = √Variance</div>' +
+          '<div class="sr-svg-box"><svg viewBox="0 0 640 192" style="width:100%;max-width:640px;height:auto;display:block;margin:.6rem auto;border-radius:14px;" font-family="system-ui,-apple-system,sans-serif" role="img" aria-label="Statistics spread and standard deviation visual for dataset 6, 8, 10, 12, 14 with mean 10 and SD 2.83">' +
+            '<rect x="0" y="0" width="640" height="192" rx="14" fill="#ffffff" stroke="#dbe4f0" stroke-width="1.5"/>' +
+            '<rect x="16" y="12" width="420" height="168" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>' +
+            '<text x="226" y="31" text-anchor="middle" fill="#1e3a8a" font-size="11.5" font-weight="800">Spread About the Mean: {6, 8, 10, 12, 14}</text>' +
+            '<rect x="139" y="54" width="174" height="90" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="4,2"/>' +
+            '<text x="226" y="68" text-anchor="middle" fill="#065f46" font-size="9.5" font-weight="800">x̄ ± 1σ  [7.17 to 12.83]</text>' +
+            '<line x1="226" y1="40" x2="226" y2="148" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>' +
+            '<text x="226" y="166" text-anchor="middle" fill="#991b1b" font-size="9.8" font-weight="800">Mean x̄ = 10</text>' +
+            '<line x1="48" y1="126" x2="404" y2="126" stroke="#475569" stroke-width="2"/>' +
+            '<circle cx="102" cy="126" r="6" fill="#2563eb"/><text x="102" y="146" text-anchor="middle" fill="#0f172a" font-size="10.2" font-weight="800">6</text>' +
+            '<circle cx="164" cy="126" r="6" fill="#2563eb"/><text x="164" y="146" text-anchor="middle" fill="#0f172a" font-size="10.2" font-weight="800">8</text>' +
+            '<circle cx="226" cy="126" r="6.5" fill="#dc2626"/><text x="226" y="146" text-anchor="middle" fill="#0f172a" font-size="10.2" font-weight="800">10</text>' +
+            '<circle cx="288" cy="126" r="6" fill="#2563eb"/><text x="288" y="146" text-anchor="middle" fill="#0f172a" font-size="10.2" font-weight="800">12</text>' +
+            '<circle cx="350" cy="126" r="6" fill="#2563eb"/><text x="350" y="146" text-anchor="middle" fill="#0f172a" font-size="10.2" font-weight="800">14</text>' +
+            '<line x1="226" y1="90" x2="106" y2="90" stroke="#991b1b" stroke-width="1.6"/><polygon points="102,90 109,86 109,94" fill="#991b1b"/><text x="164" y="85" text-anchor="middle" fill="#991b1b" font-size="9" font-weight="800">d = −4</text>' +
+            '<line x1="226" y1="108" x2="168" y2="108" stroke="#d97706" stroke-width="1.6"/><polygon points="164,108 171,104 171,112" fill="#d97706"/><text x="195" y="104" text-anchor="middle" fill="#92400e" font-size="8.8" font-weight="800">−2</text>' +
+            '<line x1="226" y1="108" x2="284" y2="108" stroke="#d97706" stroke-width="1.6"/><polygon points="288,108 281,104 281,112" fill="#d97706"/><text x="257" y="104" text-anchor="middle" fill="#92400e" font-size="8.8" font-weight="800">+2</text>' +
+            '<line x1="226" y1="90" x2="346" y2="90" stroke="#16a34a" stroke-width="1.6"/><polygon points="350,90 343,86 343,94" fill="#16a34a"/><text x="288" y="85" text-anchor="middle" fill="#065f46" font-size="9" font-weight="800">d = +4</text>' +
+            '<rect x="448" y="12" width="176" height="168" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>' +
+            '<text x="536" y="31" text-anchor="middle" fill="#92400e" font-size="11.5" font-weight="800">Variance &amp; SD</text>' +
+            '<rect x="462" y="42" width="148" height="40" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.3"/>' +
+            '<text x="536" y="59" text-anchor="middle" fill="#0f172a" font-size="10.2" font-weight="800">σ² = 40 / 5 = 8</text>' +
+            '<text x="536" y="75" text-anchor="middle" fill="#065f46" font-size="10.5" font-weight="800">σ = √8 = 2√2 ≈ 2.83</text>' +
+            '<rect x="462" y="92" width="148" height="36" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>' +
+            '<text x="536" y="107" text-anchor="middle" fill="#1e3a8a" font-size="9.5" font-weight="800">Add / Subtract k:</text>' +
+            '<text x="536" y="121" text-anchor="middle" fill="#0f172a" font-size="9.4" font-weight="700">σ² &amp; σ DO NOT change!</text>' +
+            '<rect x="462" y="136" width="148" height="36" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>' +
+            '<text x="536" y="151" text-anchor="middle" fill="#991b1b" font-size="9.5" font-weight="800">Multiply by k:</text>' +
+            '<text x="536" y="165" text-anchor="middle" fill="#0f172a" font-size="9.4" font-weight="700">σ → |k|σ   ·   σ² → k²σ²</text>' +
+          '</svg></div>' +
         '</section>' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">2</span><div><h4>Step-Deviation &amp; Shifting/Scaling Effects</h4></div></div>' +
           '<div class="sr-two-col">' +
@@ -594,6 +867,31 @@
             '<div class="sr-mini-card is-amber"><h5>Exhaustive Events</h5><p>Together cover sample space:<br><code>A ∪ B ∪ ··· = S</code><br>If also mutually exclusive: <code>ΣP(Eᵢ) = 1</code>.</p></div>' +
           '</div>' +
           '<div class="sr-formula-banner">P(A ∪ B) = P(A) + P(B) − P(A ∩ B) &nbsp;&nbsp;|&nbsp;&nbsp; P(not A) = 1 − P(A)</div>' +
+          '<div class="sr-svg-box"><svg viewBox="0 0 640 198" style="width:100%;max-width:640px;height:auto;display:block;margin:.6rem auto;border-radius:14px;" font-family="system-ui,-apple-system,sans-serif" role="img" aria-label="Sample space S with mutually exclusive vs overlapping events and probability scale 0 to 1">' +
+            '<rect x="0" y="0" width="640" height="198" rx="14" fill="#ffffff" stroke="#dbe4f0" stroke-width="1.5"/>' +
+            '<rect x="16" y="12" width="296" height="132" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>' +
+            '<text x="32" y="29" fill="#1e3a8a" font-size="11" font-weight="800">Sample Space S — Mutually Exclusive</text>' +
+            '<circle cx="108" cy="80" r="36" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="108" y="84" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="800">A</text>' +
+            '<circle cx="218" cy="80" r="36" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="218" y="84" text-anchor="middle" fill="#92400e" font-size="13" font-weight="800">B</text>' +
+            '<text x="163" y="84" text-anchor="middle" fill="#991b1b" font-size="10.5" font-weight="800">∅</text>' +
+            '<text x="164" y="133" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="800">P(A ∩ B) = 0  ⇒  P(A ∪ B) = P(A) + P(B)</text>' +
+            '<rect x="328" y="12" width="296" height="132" rx="12" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>' +
+            '<text x="344" y="29" fill="#065f46" font-size="11" font-weight="800">Sample Space S — Overlapping Events</text>' +
+            '<circle cx="448" cy="79" r="36" fill="#dbeafe" fill-opacity="0.72" stroke="#2563eb" stroke-width="2"/>' +
+            '<circle cx="496" cy="79" r="36" fill="#fef3c7" fill-opacity="0.72" stroke="#d97706" stroke-width="2"/>' +
+            '<path d="M 472 52 A 36 36 0 0 1 472 106 A 36 36 0 0 1 472 52 Z" fill="#f59e0b" fill-opacity="0.55"/>' +
+            '<text x="431" y="83" text-anchor="middle" fill="#1e3a8a" font-size="10" font-weight="800">A−B</text>' +
+            '<text x="472" y="83" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">A∩B</text>' +
+            '<text x="513" y="83" text-anchor="middle" fill="#92400e" font-size="10" font-weight="800">B−A</text>' +
+            '<text x="576" y="64" text-anchor="middle" fill="#475569" font-size="9.2" font-weight="800">A′∩B′</text>' +
+            '<text x="576" y="76" text-anchor="middle" fill="#475569" font-size="8.6" font-weight="700">(neither)</text>' +
+            '<text x="476" y="133" text-anchor="middle" fill="#0f172a" font-size="9.8" font-weight="800">P(neither) = 1 − P(A ∪ B)   ·   P(A) + P(A′) = 1</text>' +
+            '<rect x="16" y="152" width="608" height="36" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>' +
+            '<line x1="88" y1="168" x2="552" y2="168" stroke="#475569" stroke-width="2.5"/>' +
+            '<circle cx="88" cy="168" r="5" fill="#dc2626"/><text x="88" y="183" text-anchor="middle" fill="#991b1b" font-size="9.3" font-weight="800">0 (Impossible)</text>' +
+            '<circle cx="320" cy="168" r="5" fill="#d97706"/><text x="320" y="183" text-anchor="middle" fill="#92400e" font-size="9.3" font-weight="800">0.5 (Equally likely)</text>' +
+            '<circle cx="552" cy="168" r="5" fill="#16a34a"/><text x="552" y="183" text-anchor="middle" fill="#065f46" font-size="9.3" font-weight="800">1 (Certain: P(S))</text>' +
+          '</svg></div>' +
         '</section>' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">2</span><div><h4>Word → Probability Translation Table</h4></div></div>' +
           '<table class="sr-table"><thead><tr><th>English Phrase</th><th>Formula</th></tr></thead><tbody>' +
@@ -636,6 +934,53 @@
             '<tr><td><strong>Transitive</strong></td><td>If <code>(a, b) ∈ R</code> and <code>(b, c) ∈ R</code>, then <code>(a, c) ∈ R</code></td><td>If no chain exists, it’s vacuously true!</td></tr>' +
           '</tbody></table>' +
           '<div class="sr-callout is-blue"><strong>Class 11 Foundation:</strong> Domain, Co-domain, Range &amp; <code>n(A×B) = n(A)n(B)</code> from Class 11 Ch 2 underlie all proofs here. Equivalence classes partition set A into disjoint subsets.</div>' +
+          '<div class="sr-svg-box"><svg viewBox="0 0 640 198" style="width:100%;max-width:640px;height:auto;display:block;margin:.6rem auto;border-radius:14px;" font-family="system-ui,-apple-system,sans-serif" role="img" aria-label="Visual comparison of Injective, Surjective, and Bijective function mappings plus Equivalence relation triad">' +
+            '<rect x="0" y="0" width="640" height="198" rx="14" fill="#ffffff" stroke="#dbe4f0" stroke-width="1.5"/>' +
+            '<rect x="14" y="12" width="194" height="146" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>' +
+            '<text x="111" y="30" text-anchor="middle" fill="#1e3a8a" font-size="11.2" font-weight="800">One-One (Injective)</text>' +
+            '<ellipse cx="64" cy="86" rx="22" ry="42" fill="#ffffff" stroke="#2563eb" stroke-width="1.7"/>' +
+            '<ellipse cx="158" cy="86" rx="22" ry="44" fill="#ffffff" stroke="#2563eb" stroke-width="1.7"/>' +
+            '<circle cx="64" cy="64" r="3.5" fill="#2563eb"/><text x="56" y="68" text-anchor="end" fill="#0f172a" font-size="9.5" font-weight="800">1</text>' +
+            '<circle cx="64" cy="86" r="3.5" fill="#2563eb"/><text x="56" y="90" text-anchor="end" fill="#0f172a" font-size="9.5" font-weight="800">2</text>' +
+            '<circle cx="64" cy="108" r="3.5" fill="#2563eb"/><text x="56" y="112" text-anchor="end" fill="#0f172a" font-size="9.5" font-weight="800">3</text>' +
+            '<circle cx="158" cy="58" r="3.5" fill="#16a34a"/><text x="166" y="62" fill="#0f172a" font-size="9.5" font-weight="800">a</text>' +
+            '<circle cx="158" cy="77" r="3.5" fill="#16a34a"/><text x="166" y="81" fill="#0f172a" font-size="9.5" font-weight="800">b</text>' +
+            '<circle cx="158" cy="96" r="3.5" fill="#16a34a"/><text x="166" y="100" fill="#0f172a" font-size="9.5" font-weight="800">c</text>' +
+            '<circle cx="158" cy="115" r="3.5" fill="#94a3b8"/><text x="166" y="119" fill="#64748b" font-size="9.5" font-weight="700">d</text>' +
+            '<line x1="68" y1="64" x2="150" y2="58" stroke="#2563eb" stroke-width="1.8"/><polygon points="154,58 147,54 147,62" fill="#2563eb"/>' +
+            '<line x1="68" y1="86" x2="150" y2="77" stroke="#2563eb" stroke-width="1.8"/><polygon points="154,77 147,73 148,81" fill="#2563eb"/>' +
+            '<line x1="68" y1="108" x2="150" y2="96" stroke="#2563eb" stroke-width="1.8"/><polygon points="154,96 146,93 148,101" fill="#2563eb"/>' +
+            '<text x="111" y="148" text-anchor="middle" fill="#0f172a" font-size="9.2" font-weight="700">Distinct inputs → distinct outputs</text>' +
+            '<rect x="223" y="12" width="194" height="146" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>' +
+            '<text x="320" y="30" text-anchor="middle" fill="#92400e" font-size="11.2" font-weight="800">Onto (Surjective)</text>' +
+            '<ellipse cx="273" cy="86" rx="22" ry="42" fill="#ffffff" stroke="#d97706" stroke-width="1.7"/>' +
+            '<ellipse cx="367" cy="86" rx="22" ry="34" fill="#ffffff" stroke="#d97706" stroke-width="1.7"/>' +
+            '<circle cx="273" cy="64" r="3.5" fill="#d97706"/><text x="265" y="68" text-anchor="end" fill="#0f172a" font-size="9.5" font-weight="800">1</text>' +
+            '<circle cx="273" cy="86" r="3.5" fill="#d97706"/><text x="265" y="90" text-anchor="end" fill="#0f172a" font-size="9.5" font-weight="800">2</text>' +
+            '<circle cx="273" cy="108" r="3.5" fill="#d97706"/><text x="265" y="112" text-anchor="end" fill="#0f172a" font-size="9.5" font-weight="800">3</text>' +
+            '<circle cx="367" cy="72" r="3.5" fill="#16a34a"/><text x="375" y="76" fill="#0f172a" font-size="9.5" font-weight="800">a</text>' +
+            '<circle cx="367" cy="100" r="3.5" fill="#16a34a"/><text x="375" y="104" fill="#0f172a" font-size="9.5" font-weight="800">b</text>' +
+            '<line x1="277" y1="64" x2="359" y2="72" stroke="#d97706" stroke-width="1.8"/><polygon points="363,72 356,67 355,75" fill="#d97706"/>' +
+            '<line x1="277" y1="86" x2="359" y2="99" stroke="#d97706" stroke-width="1.8"/><polygon points="363,100 356,95 355,103" fill="#d97706"/>' +
+            '<line x1="277" y1="108" x2="359" y2="101" stroke="#d97706" stroke-width="1.8"/><polygon points="363,100 355,97 356,105" fill="#d97706"/>' +
+            '<text x="320" y="148" text-anchor="middle" fill="#0f172a" font-size="9.2" font-weight="700">Every B hit (Range = Co-domain)</text>' +
+            '<rect x="432" y="12" width="194" height="146" rx="12" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>' +
+            '<text x="529" y="30" text-anchor="middle" fill="#065f46" font-size="11.2" font-weight="800">Bijective (1–1 &amp; Onto)</text>' +
+            '<ellipse cx="482" cy="86" rx="22" ry="42" fill="#ffffff" stroke="#16a34a" stroke-width="1.7"/>' +
+            '<ellipse cx="576" cy="86" rx="22" ry="42" fill="#ffffff" stroke="#16a34a" stroke-width="1.7"/>' +
+            '<circle cx="482" cy="64" r="3.5" fill="#16a34a"/><text x="474" y="68" text-anchor="end" fill="#0f172a" font-size="9.5" font-weight="800">1</text>' +
+            '<circle cx="482" cy="86" r="3.5" fill="#16a34a"/><text x="474" y="90" text-anchor="end" fill="#0f172a" font-size="9.5" font-weight="800">2</text>' +
+            '<circle cx="482" cy="108" r="3.5" fill="#16a34a"/><text x="474" y="112" text-anchor="end" fill="#0f172a" font-size="9.5" font-weight="800">3</text>' +
+            '<circle cx="576" cy="64" r="3.5" fill="#16a34a"/><text x="584" y="68" fill="#0f172a" font-size="9.5" font-weight="800">a</text>' +
+            '<circle cx="576" cy="86" r="3.5" fill="#16a34a"/><text x="584" y="90" fill="#0f172a" font-size="9.5" font-weight="800">b</text>' +
+            '<circle cx="576" cy="108" r="3.5" fill="#16a34a"/><text x="584" y="112" fill="#0f172a" font-size="9.5" font-weight="800">c</text>' +
+            '<line x1="486" y1="64" x2="568" y2="64" stroke="#16a34a" stroke-width="1.9"/><polygon points="572,64 565,60 565,68" fill="#16a34a"/>' +
+            '<line x1="486" y1="86" x2="568" y2="86" stroke="#16a34a" stroke-width="1.9"/><polygon points="572,86 565,82 565,90" fill="#16a34a"/>' +
+            '<line x1="486" y1="108" x2="568" y2="108" stroke="#16a34a" stroke-width="1.9"/><polygon points="572,108 565,104 565,112" fill="#16a34a"/>' +
+            '<text x="529" y="148" text-anchor="middle" fill="#065f46" font-size="9.2" font-weight="800">Perfect pair: n(A)=n(B) ⇒ n! maps</text>' +
+            '<rect x="14" y="166" width="612" height="22" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.1"/>' +
+            '<text x="320" y="181" text-anchor="middle" fill="#0f172a" font-size="10.1" font-weight="700">Equivalence Relation = Reflexive (a,a)  +  Symmetric (a,b)⇒(b,a)  +  Transitive (a,b),(b,c)⇒(a,c)</text>' +
+          '</svg></div>' +
         '</section>' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">2</span><div><h4>Types of Functions: f : A → B</h4></div></div>' +
           '<div class="sr-two-col">' +
@@ -675,6 +1020,39 @@
             '<tr><td><code>cosec⁻¹x</code></td><td><code>ℝ − (−1, 1)</code></td><td><code>[−π/2, π/2] − {0}</code></td><td><code>−cosec⁻¹x</code></td></tr>' +
           '</tbody></table>' +
           '<div class="sr-callout is-red"><strong>⚠️ Biggest Board Trap:</strong> <code>sin⁻¹(sin x) = x</code> ONLY when <code>x ∈ [−π/2, π/2]</code>! Example: <code>sin⁻¹(sin 2π/3) = sin⁻¹(sin(π−π/3)) = π/3</code> (NOT 2π/3!).</div>' +
+          '<div class="sr-svg-box"><svg viewBox="0 0 640 198" style="width:100%;max-width:640px;height:auto;display:block;margin:.6rem auto;border-radius:14px;" font-family="system-ui,-apple-system,sans-serif" role="img" aria-label="Inverse trigonometric principal value branch unit circle arcs for right half minus pi/2 to pi/2 and top half 0 to pi">' +
+            '<rect x="0" y="0" width="640" height="198" rx="14" fill="#ffffff" stroke="#dbe4f0" stroke-width="1.5"/>' +
+            '<rect x="16" y="12" width="296" height="150" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>' +
+            '<text x="164" y="30" text-anchor="middle" fill="#1e3a8a" font-size="11.5" font-weight="800">Odd Branch: Right Half [−π/2, π/2]</text>' +
+            '<circle cx="96" cy="96" r="46" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>' +
+            '<line x1="42" y1="96" x2="152" y2="96" stroke="#94a3b8" stroke-width="1.2"/>' +
+            '<line x1="96" y1="42" x2="96" y2="150" stroke="#94a3b8" stroke-width="1.2"/>' +
+            '<path d="M 96 50 A 46 46 0 0 1 96 142" fill="none" stroke="#2563eb" stroke-width="5.5" stroke-linecap="round"/>' +
+            '<circle cx="96" cy="50" r="4.5" fill="#2563eb"/><text x="108" y="51" fill="#1e3a8a" font-size="9.5" font-weight="800">+π/2</text>' +
+            '<circle cx="96" cy="142" r="4.5" fill="#2563eb"/><text x="108" y="147" fill="#1e3a8a" font-size="9.5" font-weight="800">−π/2</text>' +
+            '<text x="148" y="92" fill="#0f172a" font-size="9.2" font-weight="800">0</text>' +
+            '<text x="166" y="64" fill="#0f172a" font-size="10.2" font-weight="800">sin⁻¹x : [−π/2, π/2]</text>' +
+            '<text x="166" y="84" fill="#0f172a" font-size="10.2" font-weight="800">tan⁻¹x : (−π/2, π/2)</text>' +
+            '<text x="166" y="104" fill="#0f172a" font-size="10" font-weight="800">cosec⁻¹x : [−π/2, π/2]−{0}</text>' +
+            '<rect x="164" y="118" width="136" height="24" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>' +
+            '<text x="232" y="134" text-anchor="middle" fill="#1e3a8a" font-size="10" font-weight="800">f(−x) = −f(x)</text>' +
+            '<rect x="328" y="12" width="296" height="150" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>' +
+            '<text x="476" y="30" text-anchor="middle" fill="#92400e" font-size="11.5" font-weight="800">π-Shift Branch: Top Half [0, π]</text>' +
+            '<circle cx="408" cy="96" r="46" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>' +
+            '<line x1="354" y1="96" x2="464" y2="96" stroke="#94a3b8" stroke-width="1.2"/>' +
+            '<line x1="408" y1="42" x2="408" y2="150" stroke="#94a3b8" stroke-width="1.2"/>' +
+            '<path d="M 362 96 A 46 46 0 0 1 454 96" fill="none" stroke="#d97706" stroke-width="5.5" stroke-linecap="round"/>' +
+            '<circle cx="454" cy="96" r="4.5" fill="#d97706"/><text x="454" y="112" text-anchor="middle" fill="#92400e" font-size="9.5" font-weight="800">0</text>' +
+            '<circle cx="362" cy="96" r="4.5" fill="#d97706"/><text x="362" y="112" text-anchor="middle" fill="#92400e" font-size="9.5" font-weight="800">π</text>' +
+            '<text x="408" y="45" text-anchor="middle" fill="#0f172a" font-size="9.2" font-weight="800">π/2</text>' +
+            '<text x="474" y="64" fill="#0f172a" font-size="10.2" font-weight="800">cos⁻¹x : [0, π]</text>' +
+            '<text x="474" y="84" fill="#0f172a" font-size="10.2" font-weight="800">cot⁻¹x : (0, π)</text>' +
+            '<text x="474" y="104" fill="#0f172a" font-size="10" font-weight="800">sec⁻¹x : [0, π]−{π/2}</text>' +
+            '<rect x="474" y="118" width="136" height="24" rx="6" fill="#fde68a" stroke="#d97706" stroke-width="1"/>' +
+            '<text x="542" y="134" text-anchor="middle" fill="#92400e" font-size="10" font-weight="800">f(−x) = π − f(x)</text>' +
+            '<rect x="16" y="170" width="608" height="20" rx="6" fill="#ecfdf5"/>' +
+            '<text x="320" y="184" text-anchor="middle" fill="#0f172a" font-size="10.1" font-weight="700">Complementary Pairs: sin⁻¹x + cos⁻¹x = π/2   ·   tan⁻¹x + cot⁻¹x = π/2   ·   sec⁻¹x + cosec⁻¹x = π/2</text>' +
+          '</svg></div>' +
         '</section>' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">2</span><div><h4>Substitution Cheatsheet &amp; Solved Example</h4></div></div>' +
           '<div class="sr-two-col">' +
@@ -704,6 +1082,46 @@
         return '' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">1</span><div><h4>Matrix Operations &amp; Multiplication Rule</h4><p>Two matrices <code>A</code> and <code>B</code> can be multiplied as <code>AB</code> ONLY when <strong>columns of A = rows of B</strong>.</p></div></div>' +
           '<div class="sr-formula-banner">A_(m×n) × B_(n×p) = (AB)_(m×p) &nbsp;&nbsp;|&nbsp;&nbsp; Generally AB ≠ BA!</div>' +
+          '<div class="sr-svg-box"><svg viewBox="0 0 640 198" style="width:100%;max-width:640px;height:auto;display:block;margin:.6rem auto;border-radius:14px;" font-family="system-ui,-apple-system,sans-serif" role="img" aria-label="Matrix multiplication row by column arrow visual computing 2x3 times 3x2 equals 2x2">' +
+            '<rect x="0" y="0" width="640" height="198" rx="14" fill="#ffffff" stroke="#dbe4f0" stroke-width="1.5"/>' +
+            '<text x="320" y="21" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="800">Matrix Multiplication: Row of A × Column of B (Inner Dimensions MUST Match!)</text>' +
+            '<rect x="44" y="42" width="136" height="68" rx="8" fill="#f8fafc" stroke="#2563eb" stroke-width="2"/>' +
+            '<rect x="50" y="48" width="124" height="28" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>' +
+            '<text x="72" y="67" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="800">1</text>' +
+            '<text x="112" y="67" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="800">2</text>' +
+            '<text x="152" y="67" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="800">3</text>' +
+            '<text x="72" y="99" text-anchor="middle" fill="#475569" font-size="13" font-weight="700">4</text>' +
+            '<text x="112" y="99" text-anchor="middle" fill="#475569" font-size="13" font-weight="700">0</text>' +
+            '<text x="152" y="99" text-anchor="middle" fill="#475569" font-size="13" font-weight="700">5</text>' +
+            '<text x="112" y="128" text-anchor="middle" fill="#1e3a8a" font-size="11" font-weight="800">A  (2 × 3)</text>' +
+            '<text x="206" y="82" text-anchor="middle" fill="#0f172a" font-size="19" font-weight="800">×</text>' +
+            '<rect x="232" y="34" width="94" height="90" rx="8" fill="#f8fafc" stroke="#d97706" stroke-width="2"/>' +
+            '<rect x="238" y="40" width="40" height="78" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>' +
+            '<text x="258" y="59" text-anchor="middle" fill="#92400e" font-size="13" font-weight="800">2</text>' +
+            '<text x="258" y="84" text-anchor="middle" fill="#92400e" font-size="13" font-weight="800">0</text>' +
+            '<text x="258" y="109" text-anchor="middle" fill="#92400e" font-size="13" font-weight="800">4</text>' +
+            '<text x="302" y="59" text-anchor="middle" fill="#475569" font-size="13" font-weight="700">1</text>' +
+            '<text x="302" y="84" text-anchor="middle" fill="#475569" font-size="13" font-weight="700">3</text>' +
+            '<text x="302" y="109" text-anchor="middle" fill="#475569" font-size="13" font-weight="700">2</text>' +
+            '<text x="279" y="140" text-anchor="middle" fill="#92400e" font-size="11" font-weight="800">B  (3 × 2)</text>' +
+            '<line x1="176" y1="62" x2="232" y2="62" stroke="#2563eb" stroke-width="2"/><polygon points="236,62 228,57 228,67" fill="#2563eb"/>' +
+            '<text x="366" y="82" text-anchor="middle" fill="#0f172a" font-size="20" font-weight="800">=</text>' +
+            '<rect x="404" y="42" width="112" height="68" rx="8" fill="#f8fafc" stroke="#16a34a" stroke-width="2"/>' +
+            '<rect x="410" y="48" width="48" height="28" rx="5" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.8"/>' +
+            '<text x="434" y="67" text-anchor="middle" fill="#065f46" font-size="13.5" font-weight="800">14</text>' +
+            '<text x="486" y="67" text-anchor="middle" fill="#475569" font-size="13" font-weight="700">13</text>' +
+            '<text x="434" y="99" text-anchor="middle" fill="#475569" font-size="13" font-weight="700">28</text>' +
+            '<text x="486" y="99" text-anchor="middle" fill="#475569" font-size="13" font-weight="700">14</text>' +
+            '<text x="460" y="128" text-anchor="middle" fill="#065f46" font-size="11" font-weight="800">AB  (2 × 2)</text>' +
+            '<line x1="328" y1="62" x2="398" y2="62" stroke="#16a34a" stroke-width="2"/><polygon points="402,62 394,57 394,67" fill="#16a34a"/>' +
+            '<rect x="530" y="44" width="94" height="64" rx="10" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>' +
+            '<text x="577" y="63" text-anchor="middle" fill="#065f46" font-size="9.5" font-weight="800">Order Rule</text>' +
+            '<text x="577" y="80" text-anchor="middle" fill="#0f172a" font-size="10.2" font-weight="800">(2×3)(3×2)</text>' +
+            '<text x="577" y="97" text-anchor="middle" fill="#065f46" font-size="10.5" font-weight="800">→ 2 × 2 ✓</text>' +
+            '<rect x="26" y="152" width="588" height="34" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>' +
+            '<text x="320" y="166" text-anchor="middle" fill="#1e3a8a" font-size="10.2" font-weight="800">Entry c₁₁ = (Row 1 of A) · (Col 1 of B) = (1)(2) + (2)(0) + (3)(4) = 2 + 0 + 12 = 14 ✓</text>' +
+            '<text x="320" y="180" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="700">Check rest: c₁₂ = 1+6+6 = 13  ·  c₂₁ = 8+0+20 = 28  ·  c₂₂ = 4+0+10 = 14</text>' +
+          '</svg></div>' +
           '<div class="sr-two-col">' +
             '<div class="sr-mini-card is-blue"><h5>Transpose Rules</h5><p><code>(A′)′ = A</code><br><code>(kA)′ = kA′</code><br><code>(A ± B)′ = A′ ± B′</code><br><code>(AB)′ = B′A′</code> <em>(reversal!)</em></p></div>' +
             '<div class="sr-mini-card is-amber"><h5>Special Square Matrices</h5><p><strong>Diagonal:</strong> non-diagonal = 0<br><strong>Scalar:</strong> diagonal entries equal<br><strong>Identity (I):</strong> diagonal = 1, else 0<br><code>AI = IA = A</code></p></div>' +
@@ -738,6 +1156,43 @@
         return '' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">1</span><div><h4>Evaluation, Minors, Cofactors &amp; Adjoint</h4><p>For <code>2×2</code>: <code>|a b; c d| = ad − bc</code>. For <code>3×3</code>, expand along any row/column using cofactor signs <code>+ − + / − + − / + − +</code>.</p></div></div>' +
           '<div class="sr-formula-banner">Cᵢⱼ = (−1)ⁱ⁺ʲ Mᵢⱼ &nbsp;&nbsp;|&nbsp;&nbsp; adj(A) = [Cᵢⱼ]′ &nbsp;&nbsp;|&nbsp;&nbsp; A⁻¹ = (1 / |A|) · adj(A)</div>' +
+          '<div class="sr-svg-box"><svg viewBox="0 0 640 192" style="width:100%;max-width:640px;height:auto;display:block;margin:.6rem auto;border-radius:14px;" font-family="system-ui,-apple-system,sans-serif" role="img" aria-label="2x2 determinant cross rule, 3x3 cofactor sign grid, and adjoint inverse pipeline">' +
+            '<rect x="0" y="0" width="640" height="192" rx="14" fill="#ffffff" stroke="#dbe4f0" stroke-width="1.5"/>' +
+            '<rect x="14" y="12" width="186" height="168" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>' +
+            '<text x="107" y="31" text-anchor="middle" fill="#1e3a8a" font-size="11.5" font-weight="800">2×2 Determinant</text>' +
+            '<line x1="60" y1="48" x2="60" y2="112" stroke="#0f172a" stroke-width="2.2"/>' +
+            '<line x1="154" y1="48" x2="154" y2="112" stroke="#0f172a" stroke-width="2.2"/>' +
+            '<line x1="78" y1="62" x2="136" y2="98" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/>' +
+            '<line x1="136" y1="62" x2="78" y2="98" stroke="#dc2626" stroke-width="3" stroke-dasharray="5,3" stroke-linecap="round"/>' +
+            '<circle cx="80" cy="64" r="12" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.4"/><text x="80" y="69" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="800">a</text>' +
+            '<circle cx="134" cy="64" r="12" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/><text x="134" y="69" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="800">b</text>' +
+            '<circle cx="80" cy="98" r="12" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/><text x="80" y="103" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="800">c</text>' +
+            '<circle cx="134" cy="98" r="12" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.4"/><text x="134" y="103" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="800">d</text>' +
+            '<text x="107" y="135" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="800">|A| = ad − bc</text>' +
+            '<text x="107" y="154" text-anchor="middle" fill="#1e3a8a" font-size="9.5" font-weight="700">Example: |3 2; 5 4|</text>' +
+            '<text x="107" y="168" text-anchor="middle" fill="#065f46" font-size="9.8" font-weight="800">= 12 − 10 = 2</text>' +
+            '<rect x="214" y="12" width="212" height="168" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>' +
+            '<text x="320" y="31" text-anchor="middle" fill="#92400e" font-size="11.5" font-weight="800">3×3 Cofactor Sign Grid (−1)ⁱ⁺ʲ</text>' +
+            '<rect x="262" y="42" width="36" height="32" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/><text x="280" y="64" text-anchor="middle" fill="#065f46" font-size="18" font-weight="800">+</text>' +
+            '<rect x="302" y="42" width="36" height="32" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/><text x="320" y="64" text-anchor="middle" fill="#991b1b" font-size="18" font-weight="800">−</text>' +
+            '<rect x="342" y="42" width="36" height="32" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/><text x="360" y="64" text-anchor="middle" fill="#065f46" font-size="18" font-weight="800">+</text>' +
+            '<rect x="262" y="78" width="36" height="32" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/><text x="280" y="100" text-anchor="middle" fill="#991b1b" font-size="18" font-weight="800">−</text>' +
+            '<rect x="302" y="78" width="36" height="32" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/><text x="320" y="100" text-anchor="middle" fill="#065f46" font-size="18" font-weight="800">+</text>' +
+            '<rect x="342" y="78" width="36" height="32" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/><text x="360" y="100" text-anchor="middle" fill="#991b1b" font-size="18" font-weight="800">−</text>' +
+            '<rect x="262" y="114" width="36" height="32" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/><text x="280" y="136" text-anchor="middle" fill="#065f46" font-size="18" font-weight="800">+</text>' +
+            '<rect x="302" y="114" width="36" height="32" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/><text x="320" y="136" text-anchor="middle" fill="#991b1b" font-size="18" font-weight="800">−</text>' +
+            '<rect x="342" y="114" width="36" height="32" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/><text x="360" y="136" text-anchor="middle" fill="#065f46" font-size="18" font-weight="800">+</text>' +
+            '<text x="320" y="166" text-anchor="middle" fill="#0f172a" font-size="9.6" font-weight="800">R₁: +a₁₁M₁₁ − a₁₂M₁₂ + a₁₃M₁₃</text>' +
+            '<rect x="440" y="12" width="186" height="168" rx="12" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>' +
+            '<text x="533" y="31" text-anchor="middle" fill="#065f46" font-size="11.5" font-weight="800">Inverse A⁻¹ Pipeline</text>' +
+            '<rect x="462" y="42" width="142" height="24" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.3"/><text x="533" y="58" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="800">1. Find Minors Mᵢⱼ</text>' +
+            '<line x1="533" y1="66" x2="533" y2="75" stroke="#16a34a" stroke-width="1.8"/><polygon points="533,78 529,72 537,72" fill="#16a34a"/>' +
+            '<rect x="462" y="78" width="142" height="24" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="1.3"/><text x="533" y="94" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="800">2. Apply Sign Grid → Cᵢⱼ</text>' +
+            '<line x1="533" y1="102" x2="533" y2="111" stroke="#16a34a" stroke-width="1.8"/><polygon points="533,114 529,108 537,108" fill="#16a34a"/>' +
+            '<rect x="462" y="114" width="142" height="24" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.3"/><text x="533" y="130" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="800">3. Transpose → adj(A)</text>' +
+            '<line x1="533" y1="138" x2="533" y2="147" stroke="#16a34a" stroke-width="1.8"/><polygon points="533,150 529,144 537,144" fill="#16a34a"/>' +
+            '<rect x="462" y="150" width="142" height="24" rx="6" fill="#0f172a"/><text x="533" y="166" text-anchor="middle" fill="#fef3c7" font-size="10" font-weight="800">4. A⁻¹ = adj(A) / |A|</text>' +
+          '</svg></div>' +
           '<table class="sr-table"><thead><tr><th>Property (n × n square matrix A)</th><th>Formula</th></tr></thead><tbody>' +
             '<tr><td><strong>Scalar multiple</strong></td><td><code>|kA| = kⁿ |A|</code> &nbsp;(e.g. 3×3: <code>|2A| = 8|A|</code>!)</td></tr>' +
             '<tr><td><strong>Adjoint product</strong></td><td><code>A(adj A) = (adj A)A = |A|·I</code></td></tr>' +
@@ -781,6 +1236,39 @@
             '<tr><td><code>tan⁻¹x</code></td><td><code>1 / (1 + x²)</code></td><td><code>cot⁻¹x</code></td><td><code>−1 / (1 + x²)</code></td></tr>' +
             '<tr><td><code>sec⁻¹x</code></td><td><code>1 / (|x|√(x² − 1))</code></td><td><code>cosec⁻¹x</code></td><td><code>−1 / (|x|√(x² − 1))</code></td></tr>' +
           '</tbody></table>' +
+          '<div class="sr-svg-box"><svg viewBox="0 0 640 192" style="width:100%;max-width:640px;height:auto;display:block;margin:.6rem auto;border-radius:14px;" font-family="system-ui,-apple-system,sans-serif" role="img" aria-label="Three graphs illustrating Continuous function, Jump Discontinuity, and sharp corner continuous but not differentiable absolute value x">' +
+            '<rect x="0" y="0" width="640" height="192" rx="14" fill="#ffffff" stroke="#dbe4f0" stroke-width="1.5"/>' +
+            '<rect x="14" y="12" width="194" height="146" rx="12" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>' +
+            '<text x="111" y="30" text-anchor="middle" fill="#065f46" font-size="11" font-weight="800">✓ Continuous at x = c</text>' +
+            '<line x1="30" y1="118" x2="192" y2="118" stroke="#475569" stroke-width="1.4"/>' +
+            '<line x1="111" y1="42" x2="111" y2="122" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>' +
+            '<path d="M 34 102 Q 82 54 111 76 Q 140 98 186 52" fill="none" stroke="#16a34a" stroke-width="2.6"/>' +
+            '<circle cx="111" cy="76" r="5" fill="#16a34a"/>' +
+            '<text x="111" y="131" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">c</text>' +
+            '<text x="111" y="148" text-anchor="middle" fill="#065f46" font-size="9.5" font-weight="800">LHL = RHL = f(c)</text>' +
+            '<rect x="223" y="12" width="194" height="146" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>' +
+            '<text x="320" y="30" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="800">✗ Jump Discontinuity</text>' +
+            '<line x1="239" y1="118" x2="401" y2="118" stroke="#475569" stroke-width="1.4"/>' +
+            '<line x1="320" y1="42" x2="320" y2="122" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>' +
+            '<path d="M 244 104 Q 282 96 315 92" fill="none" stroke="#dc2626" stroke-width="2.6"/>' +
+            '<circle cx="320" cy="92" r="4.8" fill="#ffffff" stroke="#dc2626" stroke-width="2.2"/>' +
+            '<path d="M 325 60 Q 362 56 394 46" fill="none" stroke="#dc2626" stroke-width="2.6"/>' +
+            '<circle cx="320" cy="60" r="4.8" fill="#dc2626"/>' +
+            '<text x="320" y="131" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">c</text>' +
+            '<text x="320" y="148" text-anchor="middle" fill="#991b1b" font-size="9.5" font-weight="800">LHL ≠ RHL (Break!)</text>' +
+            '<rect x="432" y="12" width="194" height="146" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>' +
+            '<text x="529" y="30" text-anchor="middle" fill="#92400e" font-size="10.6" font-weight="800">⚠ Continuous, NOT Diff.</text>' +
+            '<line x1="448" y1="114" x2="610" y2="114" stroke="#475569" stroke-width="1.4"/>' +
+            '<line x1="529" y1="42" x2="529" y2="120" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>' +
+            '<polyline points="468,54 529,114 590,54" fill="none" stroke="#d97706" stroke-width="2.8" stroke-linejoin="miter"/>' +
+            '<circle cx="529" cy="114" r="4.5" fill="#dc2626"/>' +
+            '<text x="484" y="92" fill="#92400e" font-size="9" font-weight="800">LHD=−1</text>' +
+            '<text x="546" y="92" fill="#92400e" font-size="9" font-weight="800">RHD=+1</text>' +
+            '<text x="529" y="131" text-anchor="middle" fill="#0f172a" font-size="9.3" font-weight="800">y = |x| at x = 0</text>' +
+            '<text x="529" y="148" text-anchor="middle" fill="#92400e" font-size="9.4" font-weight="800">LHD ≠ RHD (Corner!)</text>' +
+            '<rect x="14" y="165" width="612" height="20" rx="6" fill="#eff6ff"/>' +
+            '<text x="320" y="179" text-anchor="middle" fill="#0f172a" font-size="10.2" font-weight="700">Golden Rule: Differentiable ⇒ Continuous (ALWAYS)   ·   Converse is FALSE (e.g. |x| at x = 0)</text>' +
+          '</svg></div>' +
         '</section>' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">2</span><div><h4>5 Core Differentiation Techniques</h4></div></div>' +
           '<div class="sr-explain-box"><ul>' +
@@ -817,6 +1305,34 @@
             '<div class="sr-mini-card is-blue"><h5>Rate of Change</h5><p><code>dy/dt = (dy/dx)·(dx/dt)</code><br>Marginal cost = <code>dC/dx</code><br>Marginal revenue = <code>dR/dx</code></p></div>' +
             '<div class="sr-mini-card is-amber"><h5>Increasing / Decreasing</h5><p><strong>Strictly ↑:</strong> <code>f′(x) &gt; 0</code><br><strong>Strictly ↓:</strong> <code>f′(x) &lt; 0</code><br>Find critical points via <code>f′(x) = 0</code> &amp; test sign on number line!</p></div>' +
           '</div>' +
+          '<div class="sr-svg-box"><svg viewBox="0 0 640 202" style="width:100%;max-width:640px;height:auto;display:block;margin:.6rem auto;border-radius:14px;" font-family="system-ui,-apple-system,sans-serif" role="img" aria-label="Curve of f(x) = x cubed minus 3x showing increasing interval, local maximum at x=-1, decreasing interval, inflection at x=0, local minimum at x=1, and increasing again">' +
+            '<rect x="0" y="0" width="640" height="202" rx="14" fill="#ffffff" stroke="#dbe4f0" stroke-width="1.5"/>' +
+            '<text x="320" y="20" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="800">First &amp; Second Derivative Visual: f(x) = x³ − 3x  ⇒  f′(x) = 3(x − 1)(x + 1)</text>' +
+            '<line x1="76" y1="86" x2="564" y2="86" stroke="#64748b" stroke-width="1.3"/><text x="570" y="90" fill="#475569" font-size="9.5" font-weight="800">x</text>' +
+            '<line x1="320" y1="28" x2="320" y2="144" stroke="#64748b" stroke-width="1.3"/>' +
+            '<line x1="225" y1="42" x2="225" y2="152" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>' +
+            '<line x1="415" y1="130" x2="415" y2="152" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>' +
+            '<polyline points="135,120 152,92 168,70 184,54 197,49 211,43 225,42 244,44 273,56 296,70 320,86 344,102 368,116 396,128 415,130 429,129 444,124 458,118 472,102 488,80 505,52" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '<line x1="186" y1="42" x2="264" y2="42" stroke="#16a34a" stroke-width="2.2"/>' +
+            '<circle cx="225" cy="42" r="5.5" fill="#16a34a"/>' +
+            '<text x="225" y="34" text-anchor="middle" fill="#065f46" font-size="9.6" font-weight="800">Local MAX (−1, 2) · f″&lt;0</text>' +
+            '<circle cx="320" cy="86" r="4.5" fill="#d97706"/>' +
+            '<text x="330" y="81" fill="#92400e" font-size="9" font-weight="800">Inflection (0, 0)</text>' +
+            '<line x1="376" y1="130" x2="454" y2="130" stroke="#dc2626" stroke-width="2.2"/>' +
+            '<circle cx="415" cy="130" r="5.5" fill="#dc2626"/>' +
+            '<text x="415" y="145" text-anchor="middle" fill="#991b1b" font-size="9.6" font-weight="800">Local MIN (1, −2) · f″&gt;0</text>' +
+            '<text x="130" y="72" text-anchor="middle" fill="#065f46" font-size="9.6" font-weight="800">↗ Increasing</text>' +
+            '<text x="284" y="106" text-anchor="middle" fill="#991b1b" font-size="9.4" font-weight="800">↘ Decr.</text>' +
+            '<text x="515" y="72" text-anchor="middle" fill="#065f46" font-size="9.6" font-weight="800">↗ Increasing</text>' +
+            '<rect x="76" y="156" width="149" height="26" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.3"/>' +
+            '<text x="150" y="173" text-anchor="middle" fill="#065f46" font-size="10.2" font-weight="800">f′(x) &gt; 0   (+)</text>' +
+            '<rect x="225" y="156" width="190" height="26" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3"/>' +
+            '<text x="320" y="173" text-anchor="middle" fill="#991b1b" font-size="10.2" font-weight="800">f′(x) &lt; 0   (−)</text>' +
+            '<rect x="415" y="156" width="149" height="26" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.3"/>' +
+            '<text x="489" y="173" text-anchor="middle" fill="#065f46" font-size="10.2" font-weight="800">f′(x) &gt; 0   (+)</text>' +
+            '<text x="225" y="195" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">x = −1 (+ → −)</text>' +
+            '<text x="415" y="195" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">x = +1 (− → +)</text>' +
+          '</svg></div>' +
         '</section>' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">2</span><div><h4>Local Maxima / Minima — Second Derivative Test</h4></div></div>' +
           '<table class="sr-table"><thead><tr><th>At Critical Point c (f′(c) = 0)</th><th>Conclusion</th><th>1st Derivative Sign Check</th></tr></thead><tbody>' +
@@ -857,6 +1373,54 @@
             '<tr><td><code>∫ dx/(x² − a²)</code></td><td><code>(1/2a) log|(x−a)/(x+a)|</code></td><td><code>∫ dx/(a² − x²)</code></td><td><code>(1/2a) log|(a+x)/(a−x)|</code></td></tr>' +
             '<tr><td><code>∫ dx/√(x² ± a²)</code></td><td><code>log|x + √(x² ± a²)|</code></td><td><code>∫ √(a²−x²) dx</code></td><td><code>(x/2)√(a²−x²)+(a²/2)sin⁻¹(x/a)</code></td></tr>' +
           '</tbody></table>' +
+          '<div class="sr-svg-box"><svg viewBox="0 0 640 198" style="width:100%;max-width:640px;height:auto;display:block;margin:.6rem auto;border-radius:14px;" font-family="system-ui,-apple-system,sans-serif" role="img" aria-label="Kings rule reflection symmetry, even vs odd definite integrals, and ILATE priority bar">' +
+            '<rect x="0" y="0" width="640" height="198" rx="14" fill="#ffffff" stroke="#dbe4f0" stroke-width="1.5"/>' +
+            '<rect x="14" y="12" width="296" height="134" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>' +
+            '<text x="162" y="30" text-anchor="middle" fill="#1e3a8a" font-size="11.2" font-weight="800">King’s Rule: ∫₀ᵃ f(x) dx = ∫₀ᵃ f(a − x) dx</text>' +
+            '<line x1="42" y1="118" x2="282" y2="118" stroke="#475569" stroke-width="1.5"/>' +
+            '<line x1="162" y1="40" x2="162" y2="122" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4,3"/>' +
+            '<path d="M 62 118 L 62 96 Q 108 38 162 66 Q 214 92 262 74 L 262 118 Z" fill="#2563eb" fill-opacity="0.18"/>' +
+            '<path d="M 62 96 Q 108 38 162 66 Q 214 92 262 74" fill="none" stroke="#2563eb" stroke-width="2.5"/>' +
+            '<path d="M 62 74 Q 110 92 162 66 Q 216 38 262 96" fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="5,3"/>' +
+            '<text x="62" y="131" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">0</text>' +
+            '<text x="162" y="131" text-anchor="middle" fill="#92400e" font-size="9.5" font-weight="800">a/2</text>' +
+            '<text x="262" y="131" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">a</text>' +
+            '<text x="108" y="47" text-anchor="middle" fill="#1e3a8a" font-size="9" font-weight="800">f(x)</text>' +
+            '<text x="216" y="47" text-anchor="middle" fill="#92400e" font-size="9" font-weight="800">f(a−x)</text>' +
+            '<text x="162" y="141" text-anchor="middle" fill="#0f172a" font-size="8.9" font-weight="700">Mirror across x = a/2 → identical area!</text>' +
+            '<rect x="326" y="12" width="144" height="134" rx="12" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>' +
+            '<text x="398" y="30" text-anchor="middle" fill="#065f46" font-size="11" font-weight="800">EVEN: f(−x)=f(x)</text>' +
+            '<line x1="342" y1="108" x2="454" y2="108" stroke="#475569" stroke-width="1.3"/>' +
+            '<line x1="398" y1="42" x2="398" y2="112" stroke="#475569" stroke-width="1.2"/>' +
+            '<path d="M 358 108 L 358 56 Q 398 108 438 56 L 438 108 Z" fill="#16a34a" fill-opacity="0.22"/>' +
+            '<path d="M 358 56 Q 398 108 438 56" fill="none" stroke="#16a34a" stroke-width="2.4"/>' +
+            '<text x="378" y="97" text-anchor="middle" fill="#065f46" font-size="9.5" font-weight="800">+A</text>' +
+            '<text x="418" y="97" text-anchor="middle" fill="#065f46" font-size="9.5" font-weight="800">+A</text>' +
+            '<text x="398" y="126" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">∫₋ₐᵃ = 2∫₀ᵃ f(x)dx</text>' +
+            '<text x="398" y="139" text-anchor="middle" fill="#065f46" font-size="8.8" font-weight="700">(e.g. x², cos x)</text>' +
+            '<rect x="482" y="12" width="144" height="134" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>' +
+            '<text x="554" y="30" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="800">ODD: f(−x)=−f(x)</text>' +
+            '<line x1="498" y1="78" x2="610" y2="78" stroke="#475569" stroke-width="1.3"/>' +
+            '<line x1="554" y1="40" x2="554" y2="114" stroke="#475569" stroke-width="1.2"/>' +
+            '<path d="M 516 78 L 516 106 Q 536 104 554 78 Z" fill="#dc2626" fill-opacity="0.22"/>' +
+            '<path d="M 554 78 Q 572 52 592 50 L 592 78 Z" fill="#16a34a" fill-opacity="0.22"/>' +
+            '<path d="M 516 106 Q 536 104 554 78 Q 572 52 592 50" fill="none" stroke="#dc2626" stroke-width="2.4"/>' +
+            '<text x="534" y="96" text-anchor="middle" fill="#991b1b" font-size="9.5" font-weight="800">−A</text>' +
+            '<text x="574" y="68" text-anchor="middle" fill="#065f46" font-size="9.5" font-weight="800">+A</text>' +
+            '<text x="554" y="126" text-anchor="middle" fill="#991b1b" font-size="10.2" font-weight="800">∫₋ₐᵃ f(x)dx = 0!</text>' +
+            '<text x="554" y="139" text-anchor="middle" fill="#991b1b" font-size="8.8" font-weight="700">(e.g. x³, sin x)</text>' +
+            '<rect x="14" y="155" width="612" height="32" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>' +
+            '<text x="88" y="175" text-anchor="middle" fill="#92400e" font-size="10" font-weight="800">ILATE (pick u):</text>' +
+            '<rect x="148" y="160" width="84" height="22" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/><text x="190" y="175" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">I · Inverse</text>' +
+            '<text x="239" y="175" text-anchor="middle" fill="#d97706" font-size="11" font-weight="800">→</text>' +
+            '<rect x="246" y="160" width="76" height="22" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/><text x="284" y="175" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">L · Log</text>' +
+            '<text x="329" y="175" text-anchor="middle" fill="#d97706" font-size="11" font-weight="800">→</text>' +
+            '<rect x="336" y="160" width="84" height="22" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/><text x="378" y="175" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">A · Algebra</text>' +
+            '<text x="427" y="175" text-anchor="middle" fill="#d97706" font-size="11" font-weight="800">→</text>' +
+            '<rect x="434" y="160" width="78" height="22" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/><text x="473" y="175" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">T · Trig</text>' +
+            '<text x="519" y="175" text-anchor="middle" fill="#d97706" font-size="11" font-weight="800">→</text>' +
+            '<rect x="526" y="160" width="88" height="22" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/><text x="570" y="175" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">E · Exp (eˣ)</text>' +
+          '</svg></div>' +
         '</section>' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">2</span><div><h4>By Parts (ILATE), Special eˣ &amp; Definite Integral Properties</h4></div></div>' +
           '<div class="sr-formula-banner">∫ u·v dx = u∫v dx − ∫[u′·∫v dx] dx &nbsp;|&nbsp; ∫ eˣ[f(x) + f′(x)] dx = eˣ·f(x) + C</div>' +
@@ -928,6 +1492,39 @@
         return '' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">1</span><div><h4>Order vs Degree</h4><p><strong>Order:</strong> highest-order derivative present. <strong>Degree:</strong> highest power of that highest-order derivative (<em>ONLY defined when the DE is polynomial in derivatives!</em>).</p></div></div>' +
           '<div class="sr-callout is-red"><strong>⚠️ Degree Not Defined Example:</strong> <code>y″ + sin(y′) = 0</code> → Order = <strong>2</strong>, Degree = <strong>Not defined</strong> (because of <code>sin(y′)</code>).</div>' +
+          '<div class="sr-svg-box"><svg viewBox="0 0 640 198" style="width:100%;max-width:640px;height:auto;display:block;margin:.6rem auto;border-radius:14px;" font-family="system-ui,-apple-system,sans-serif" role="img" aria-label="First-order differential equation classification flowchart: Variable Separable, Homogeneous, and Linear DE">' +
+            '<rect x="0" y="0" width="640" height="198" rx="14" fill="#ffffff" stroke="#dbe4f0" stroke-width="1.5"/>' +
+            '<rect x="195" y="12" width="250" height="30" rx="15" fill="#0f172a"/>' +
+            '<text x="320" y="31" text-anchor="middle" fill="#fef3c7" font-size="11.5" font-weight="800">1st-Order Differential Equation Classifier</text>' +
+            '<line x1="320" y1="42" x2="112" y2="59" stroke="#2563eb" stroke-width="1.8"/><polygon points="108,60 116,55 117,63" fill="#2563eb"/>' +
+            '<line x1="320" y1="42" x2="320" y2="57" stroke="#d97706" stroke-width="1.8"/><polygon points="320,61 315,53 325,53" fill="#d97706"/>' +
+            '<line x1="320" y1="42" x2="528" y2="59" stroke="#16a34a" stroke-width="1.8"/><polygon points="532,60 523,63 524,55" fill="#16a34a"/>' +
+            '<rect x="16" y="61" width="188" height="44" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>' +
+            '<text x="110" y="79" text-anchor="middle" fill="#1e3a8a" font-size="10.8" font-weight="800">1. Variable Separable?</text>' +
+            '<text x="110" y="96" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">dy/dx = f(x) · g(y)</text>' +
+            '<line x1="110" y1="105" x2="110" y2="118" stroke="#2563eb" stroke-width="2"/><polygon points="110,122 105,114 115,114" fill="#2563eb"/>' +
+            '<rect x="16" y="122" width="188" height="40" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>' +
+            '<text x="110" y="139" text-anchor="middle" fill="#0f172a" font-size="9.8" font-weight="800">Separate &amp; Integrate:</text>' +
+            '<text x="110" y="154" text-anchor="middle" fill="#1e3a8a" font-size="9.8" font-weight="800">∫ dy/g(y) = ∫ f(x) dx + C</text>' +
+            '<line x1="204" y1="83" x2="222" y2="83" stroke="#64748b" stroke-width="1.8"/><polygon points="226,83 219,79 219,87" fill="#64748b"/>' +
+            '<rect x="226" y="61" width="188" height="44" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>' +
+            '<text x="320" y="79" text-anchor="middle" fill="#92400e" font-size="10.8" font-weight="800">2. Homogeneous DE?</text>' +
+            '<text x="320" y="96" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">dy/dx = F(y / x)</text>' +
+            '<line x1="320" y1="105" x2="320" y2="118" stroke="#d97706" stroke-width="2"/><polygon points="320,122 315,114 325,114" fill="#d97706"/>' +
+            '<rect x="226" y="122" width="188" height="40" rx="9" fill="#ffffff" stroke="#d97706" stroke-width="1.4"/>' +
+            '<text x="320" y="139" text-anchor="middle" fill="#0f172a" font-size="9.8" font-weight="800">Put y = vx  (then separate)</text>' +
+            '<text x="320" y="154" text-anchor="middle" fill="#92400e" font-size="9.8" font-weight="800">dy/dx = v + x(dv/dx)</text>' +
+            '<line x1="414" y1="83" x2="432" y2="83" stroke="#64748b" stroke-width="1.8"/><polygon points="436,83 429,79 429,87" fill="#64748b"/>' +
+            '<rect x="436" y="61" width="188" height="44" rx="10" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.8"/>' +
+            '<text x="530" y="79" text-anchor="middle" fill="#065f46" font-size="10.8" font-weight="800">3. Linear DE?</text>' +
+            '<text x="530" y="96" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">dy/dx + P(x)y = Q(x)</text>' +
+            '<line x1="530" y1="105" x2="530" y2="118" stroke="#16a34a" stroke-width="2"/><polygon points="530,122 525,114 535,114" fill="#16a34a"/>' +
+            '<rect x="436" y="122" width="188" height="40" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.4"/>' +
+            '<text x="530" y="139" text-anchor="middle" fill="#065f46" font-size="9.8" font-weight="800">IF = e^(∫P dx)</text>' +
+            '<text x="530" y="154" text-anchor="middle" fill="#0f172a" font-size="9.6" font-weight="800">y·IF = ∫(Q·IF)dx + C</text>' +
+            '<rect x="16" y="170" width="608" height="20" rx="6" fill="#eff6ff"/>' +
+            '<text x="320" y="184" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">Order = highest derivative  ·  Degree = its power (only if polynomial in derivatives!)  ·  nᵗʰ order ⇒ n constants</text>' +
+          '</svg></div>' +
         '</section>' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">2</span><div><h4>All 3 Solving Methods</h4></div></div>' +
           '<table class="sr-table"><thead><tr><th>Type</th><th>Recognition Form</th><th>Method / Formula</th></tr></thead><tbody>' +
@@ -960,6 +1557,38 @@
         return '' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">1</span><div><h4>Basics, Unit Vector &amp; Direction Cosines</h4><p>For <code>a⃗ = xî + yĵ + zk̂</code>: magnitude <code>|a⃗| = √(x² + y² + z²)</code> and unit vector <code>â = a⃗ / |a⃗|</code>.</p></div></div>' +
           '<div class="sr-formula-banner">l = x/|a⃗|, m = y/|a⃗|, n = z/|a⃗| &nbsp;&nbsp;|&nbsp;&nbsp; l² + m² + n² = 1</div>' +
+          '<div class="sr-svg-box"><svg viewBox="0 0 640 198" style="width:100%;max-width:640px;height:auto;display:block;margin:.6rem auto;border-radius:14px;" font-family="system-ui,-apple-system,sans-serif" role="img" aria-label="Vector dot product projection diagram vs cross product right-hand normal rule">' +
+            '<rect x="0" y="0" width="640" height="198" rx="14" fill="#ffffff" stroke="#dbe4f0" stroke-width="1.5"/>' +
+            '<rect x="16" y="12" width="296" height="150" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>' +
+            '<text x="164" y="30" text-anchor="middle" fill="#1e3a8a" font-size="11.5" font-weight="800">Dot Product: Scalar Projection</text>' +
+            '<line x1="56" y1="118" x2="270" y2="118" stroke="#0f172a" stroke-width="2.6"/><polygon points="276,118 267,113 267,123" fill="#0f172a"/>' +
+            '<text x="278" y="114" fill="#0f172a" font-size="11" font-weight="800">b⃗</text>' +
+            '<line x1="56" y1="118" x2="188" y2="118" stroke="#16a34a" stroke-width="5.5" stroke-linecap="round"/>' +
+            '<line x1="56" y1="118" x2="184" y2="52" stroke="#2563eb" stroke-width="2.8"/><polygon points="190,49 180,49 185,57" fill="#2563eb"/>' +
+            '<text x="112" y="75" fill="#1e3a8a" font-size="11.5" font-weight="800">a⃗</text>' +
+            '<line x1="190" y1="49" x2="190" y2="118" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/>' +
+            '<rect x="182" y="110" width="8" height="8" fill="none" stroke="#475569" stroke-width="1.3"/>' +
+            '<path d="M 96 118 A 40 40 0 0 0 91 100" fill="none" stroke="#d97706" stroke-width="2"/>' +
+            '<text x="103" y="109" fill="#92400e" font-size="10.2" font-weight="800">θ</text>' +
+            '<text x="123" y="135" text-anchor="middle" fill="#065f46" font-size="9.5" font-weight="800">Proj of a⃗ on b⃗ = (a⃗·b⃗)/|b⃗|</text>' +
+            '<text x="164" y="152" text-anchor="middle" fill="#0f172a" font-size="9.8" font-weight="800">a⃗ · b⃗ = |a⃗||b⃗| cos θ   ·   ⊥ ⇔ a⃗ · b⃗ = 0</text>' +
+            '<rect x="328" y="12" width="296" height="150" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>' +
+            '<text x="476" y="30" text-anchor="middle" fill="#92400e" font-size="11.5" font-weight="800">Cross Product: Right-Hand Normal</text>' +
+            '<polygon points="414,122 544,122 586,92 456,92" fill="#fde68a" fill-opacity="0.7" stroke="#d97706" stroke-width="1.5"/>' +
+            '<line x1="414" y1="122" x2="538" y2="122" stroke="#2563eb" stroke-width="2.6"/><polygon points="544,122 535,117 535,127" fill="#2563eb"/>' +
+            '<text x="480" y="136" text-anchor="middle" fill="#1e3a8a" font-size="11" font-weight="800">a⃗</text>' +
+            '<line x1="414" y1="122" x2="451" y2="95" stroke="#16a34a" stroke-width="2.6"/><polygon points="456,92 446,93 452,100" fill="#16a34a"/>' +
+            '<text x="424" y="102" fill="#065f46" font-size="11" font-weight="800">b⃗</text>' +
+            '<line x1="414" y1="122" x2="414" y2="48" stroke="#dc2626" stroke-width="3"/><polygon points="414,42 409,51 419,51" fill="#dc2626"/>' +
+            '<text x="424" y="54" fill="#991b1b" font-size="10.8" font-weight="800">a⃗ × b⃗ (n̂)</text>' +
+            '<rect x="414" y="114" width="8" height="8" fill="none" stroke="#dc2626" stroke-width="1.3"/>' +
+            '<path d="M 456 122 A 42 42 0 0 0 444 102" fill="none" stroke="#0f172a" stroke-width="1.5"/>' +
+            '<text x="459" y="112" fill="#0f172a" font-size="9.5" font-weight="800">θ</text>' +
+            '<text x="512" y="110" text-anchor="middle" fill="#92400e" font-size="9.2" font-weight="800">Area = |a⃗×b⃗|</text>' +
+            '<text x="476" y="152" text-anchor="middle" fill="#0f172a" font-size="9.8" font-weight="800">a⃗ × b⃗ = |a⃗||b⃗| sin θ n̂   ·   ∥ ⇔ a⃗ × b⃗ = 0⃗</text>' +
+            '<rect x="16" y="170" width="608" height="20" rx="6" fill="#ecfdf5"/>' +
+            '<text x="320" y="184" text-anchor="middle" fill="#0f172a" font-size="10.2" font-weight="700">Cyclic Cross: î×ĵ = k̂  ·  ĵ×k̂ = î  ·  k̂×î = ĵ  (reverse gives −)   |   Dot: î·î = ĵ·ĵ = k̂·k̂ = 1, mixed = 0</text>' +
+          '</svg></div>' +
         '</section>' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">2</span><div><h4>Dot (Scalar) vs Cross (Vector) Product</h4></div></div>' +
           '<table class="sr-table"><thead><tr><th>Property</th><th>Dot Product (a⃗ · b⃗)</th><th>Cross Product (a⃗ × b⃗)</th></tr></thead><tbody>' +
@@ -996,6 +1625,37 @@
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">1</span><div><h4>Direction Cosines (DCs) &amp; Ratios (DRs)</h4><p>If a line makes angles α, β, γ with +x, +y, +z axes: <code>l = cos α, m = cos β, n = cos γ</code>.</p></div></div>' +
           '<div class="sr-formula-banner">l² + m² + n² = 1 &nbsp;&nbsp;|&nbsp;&nbsp; l = ±a / √(a²+b²+c²) &nbsp;&nbsp;(DRs: a, b, c)</div>' +
           '<div class="sr-callout is-blue"><strong>Class 11 Foundation:</strong> Octants, 3D distance <code>√(Δx²+Δy²+Δz²)</code> &amp; section formula from Class 11 Ch 11 connect directly here. DRs of line through <code>(x₁,y₁,z₁)</code> and <code>(x₂,y₂,z₂)</code> are <code>(x₂−x₁, y₂−y₁, z₂−z₁)</code>.</div>' +
+          '<div class="sr-svg-box"><svg viewBox="0 0 640 192" style="width:100%;max-width:640px;height:auto;display:block;margin:.6rem auto;border-radius:14px;" font-family="system-ui,-apple-system,sans-serif" role="img" aria-label="3D skew lines shortest distance diagram with unique common perpendicular segment PQ">' +
+            '<rect x="0" y="0" width="640" height="192" rx="14" fill="#ffffff" stroke="#dbe4f0" stroke-width="1.5"/>' +
+            '<rect x="16" y="12" width="356" height="168" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>' +
+            '<text x="194" y="30" text-anchor="middle" fill="#1e3a8a" font-size="11.5" font-weight="800">Skew Lines in 3D (Non-Parallel, Non-Intersecting)</text>' +
+            '<line x1="68" y1="142" x2="342" y2="92" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/><polygon points="348,91 339,88 340,97" fill="#16a34a"/>' +
+            '<text x="308" y="84" fill="#065f46" font-size="9.8" font-weight="800">L₂: r⃗ = a⃗₂ + μb⃗₂</text>' +
+            '<line x1="56" y1="74" x2="314" y2="56" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/><polygon points="320,56 311,51 312,61" fill="#2563eb"/>' +
+            '<text x="278" y="47" fill="#1e3a8a" font-size="9.8" font-weight="800">L₁: r⃗ = a⃗₁ + λb⃗₁</text>' +
+            '<circle cx="96" cy="71" r="4.5" fill="#2563eb"/><text x="90" y="61" text-anchor="middle" fill="#1e3a8a" font-size="9.4" font-weight="800">A₁(a⃗₁)</text>' +
+            '<circle cx="288" cy="102" r="4.5" fill="#16a34a"/><text x="306" y="116" text-anchor="middle" fill="#065f46" font-size="9.4" font-weight="800">A₂(a⃗₂)</text>' +
+            '<line x1="96" y1="71" x2="288" y2="102" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,3"/>' +
+            '<text x="242" y="84" fill="#475569" font-size="9.2" font-weight="800">a⃗₂ − a⃗₁</text>' +
+            '<line x1="168" y1="66" x2="168" y2="124" stroke="#dc2626" stroke-width="3.2"/>' +
+            '<rect x="168" y="66" width="8" height="8" fill="none" stroke="#dc2626" stroke-width="1.3"/>' +
+            '<rect x="168" y="116" width="8" height="8" fill="none" stroke="#dc2626" stroke-width="1.3"/>' +
+            '<circle cx="168" cy="66" r="4.5" fill="#dc2626"/><text x="168" y="55" text-anchor="middle" fill="#991b1b" font-size="9.4" font-weight="800">P</text>' +
+            '<circle cx="168" cy="124" r="4.5" fill="#dc2626"/><text x="168" y="140" text-anchor="middle" fill="#991b1b" font-size="9.4" font-weight="800">Q</text>' +
+            '<rect x="86" y="90" width="76" height="19" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>' +
+            '<text x="124" y="103" text-anchor="middle" fill="#991b1b" font-size="9.2" font-weight="800">SD (⊥ both)</text>' +
+            '<text x="194" y="168" text-anchor="middle" fill="#0f172a" font-size="9.4" font-weight="700">Normal direction to both lines = b⃗₁ × b⃗₂</text>' +
+            '<rect x="388" y="12" width="236" height="168" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>' +
+            '<text x="506" y="31" text-anchor="middle" fill="#92400e" font-size="11.5" font-weight="800">Shortest Distance Formulas</text>' +
+            '<rect x="402" y="44" width="208" height="44" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.4"/>' +
+            '<text x="506" y="61" text-anchor="middle" fill="#991b1b" font-size="9.8" font-weight="800">Skew Lines (b⃗₁ ∦ b⃗₂)</text>' +
+            '<text x="506" y="79" text-anchor="middle" fill="#0f172a" font-size="9.6" font-weight="800">|(a⃗₂ − a⃗₁) · (b⃗₁ × b⃗₂)| / |b⃗₁ × b⃗₂|</text>' +
+            '<rect x="402" y="96" width="208" height="40" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.4"/>' +
+            '<text x="506" y="112" text-anchor="middle" fill="#065f46" font-size="9.8" font-weight="800">Parallel Lines (same b⃗)</text>' +
+            '<text x="506" y="128" text-anchor="middle" fill="#0f172a" font-size="9.8" font-weight="800">|b⃗ × (a⃗₂ − a⃗₁)| / |b⃗|</text>' +
+            '<rect x="402" y="144" width="208" height="24" rx="7" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.2"/>' +
+            '<text x="506" y="160" text-anchor="middle" fill="#065f46" font-size="9.5" font-weight="800">Coplanar / Intersect ⇔ SD = 0</text>' +
+          '</svg></div>' +
         '</section>' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">2</span><div><h4>Equations of a Line &amp; Shortest Distance</h4></div></div>' +
           '<table class="sr-table"><thead><tr><th>Concept</th><th>Vector Form</th><th>Cartesian Form</th></tr></thead><tbody>' +
