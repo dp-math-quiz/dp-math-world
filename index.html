@@ -9603,7 +9603,7 @@ if (typeof module !== "undefined" && module.exports) {
         }
       } catch (e) {}
       dpRefresh3dAccessFlag();
-      window.location.href = isC9 ? page.replace("class9-", "class9-chapter-") + ".html" : (isC8 ? page + ".html" : (isC7P2 ? "class7-part2-chapter-" + page.replace("class7-part2-", "") + ".html" : (isC7 ? "class7-chapter-" + page.replace("class7-", "") + ".html" : (page ? "maths-town-" + page.replace("chapter", "chapter-") + ".html" : "maths-town.html"))));
+      window.location.href = isC9 ? page.replace("class9-", "class9-chapter-") + ".html" : (isC8 ? page.replace("-part1-", "-part1-chapter-").replace("-part2-", "-part2-chapter-") + ".html" : (isC7P2 ? "class7-part2-chapter-" + page.replace("class7-part2-", "") + ".html" : (isC7 ? "class7-chapter-" + page.replace("class7-", "") + ".html" : (page ? "maths-town-" + page.replace("chapter", "chapter-") + ".html" : "maths-town.html"))));
       return false;
     }
     function dpConsumePendingDestination() {
