@@ -12,7 +12,7 @@
 
     /* Top Minimal HUD */
     .hud-top {
-      position: fixed; top: 10px; left: 10px; right: 10px; z-index: 20;
+      position: fixed; top: 10px; left: 10px; right: 10px; z-index: 40;
       display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
       pointer-events: none;
     }
@@ -50,16 +50,28 @@
     /* Start / Victory Overlay */
     .overlay {
       position: fixed; inset: 0; z-index: 30;
-      display: flex; align-items: center; justify-content: center; padding: 16px;
+      display: flex; align-items: center; justify-content: center; padding: 62px 16px 16px;
       background: radial-gradient(circle at 50% 45%, rgba(6, 20, 44, 0.32), rgba(3, 12, 28, 0.78));
+      overflow-y: auto;
     }
     .card {
       width: min(460px, 100%);
+      max-height: calc(100% - 8px); overflow-y: auto;
       background: linear-gradient(160deg, rgba(11, 29, 64, 0.92), rgba(6, 18, 40, 0.95));
       border: 2px solid rgba(251, 191, 36, 0.65); border-radius: 26px;
       padding: 22px 24px; text-align: center;
       box-shadow: 0 24px 64px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.2);
     }
+    .ov-actions { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .exit-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: 1.5px solid rgba(254, 240, 138, 0.55); border-radius: 999px;
+      padding: 12px 22px; text-decoration: none; font-family: inherit;
+      font-size: 0.95rem; font-weight: 800; color: #fef08a;
+      background: rgba(15, 23, 42, 0.72);
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .exit-btn:hover { background: rgba(30, 41, 59, 0.95); transform: translateY(-2px); }
     .badge {
       display: inline-block; font-size: 0.68rem; font-weight: 900; letter-spacing: 0.08em;
       padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
@@ -208,13 +220,16 @@
         </div>
       </div>
       <p class="gate-note" id="gateNote" style="display:none"></p>
-      <button type="button" class="start-btn" id="startBtn">▶ Start 3D Race</button>
+      <div class="ov-actions">
+        <button type="button" class="start-btn" id="startBtn">▶ Start 3D Race</button>
+        <a class="exit-btn" id="ovBackBtn" href="../#foundation">← Strong Base</a>
+      </div>
       <div class="gate-actions" id="gateActions" style="display:none"></div>
       <div class="hint-keys" id="ovHint">⌨️ Keyboard: ← → ↑ ↓ to move · Enter / Space (or 1–4) to Row!</div>
     </div>
   </div>
 
-  <script src="dp3d-extras.js?v=20261227-ideaphase1"></script>
+  <script src="dp3d-extras.js?v=20261228-voiceclean1"></script>
   <script type="module">
     import * as THREE from 'three';
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -313,6 +328,7 @@
         $('modeRow').style.display = 'none';
         $('nameRow').style.display = 'none';
         $('startBtn').style.display = 'none';
+        if ($('ovBackBtn')) $('ovBackBtn').style.display = 'none';
         $('ovHint').style.display = 'none';
         note.style.display = 'none';
         actions.style.display = 'flex';
@@ -1473,6 +1489,7 @@
     function applyLang() {
       const t = UI[lang];
       $('backLink').textContent = t.back;
+      if ($('ovBackBtn')) $('ovBackBtn').textContent = t.back;
       $('langBtn').textContent = t.langSwitch;
       $('ovTitle').textContent = t.title;
       $('ovSub').textContent = t.sub;
@@ -1524,6 +1541,7 @@
       };
     });
     $('backLink').addEventListener('click', stopAllAudio3d);
+    if ($('ovBackBtn')) $('ovBackBtn').addEventListener('click', stopAllAudio3d);
     document.addEventListener('visibilitychange', () => { if (document.hidden) stopAllAudio3d(); });
     window.addEventListener('pagehide', stopAllAudio3d);
 

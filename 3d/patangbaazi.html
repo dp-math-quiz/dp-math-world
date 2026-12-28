@@ -9,7 +9,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { width: 100%; height: 100%; overflow: hidden; background: #2b1055; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: #fff; touch-action: manipulation; }
     #c3d { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
-    .hud-top { position: fixed; top: 10px; left: 10px; right: 10px; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; pointer-events: none; }
+    .hud-top { position: fixed; top: 10px; left: 10px; right: 10px; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; pointer-events: none; }
     .hud-top > * { pointer-events: auto; }
     .pill { display: inline-flex; align-items: center; gap: 6px; background: rgba(43,16,85,.72); backdrop-filter: blur(8px); border: 1.5px solid rgba(254,240,138,.45); border-radius: 999px; padding: 6px 13px; color: #fff; font-weight: 800; font-size: .84rem; text-decoration: none; cursor: pointer; font-family: inherit; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
     .pill:hover { background: rgba(76,29,149,.9); border-color: #fde047; }
@@ -19,7 +19,10 @@
     .race-dot { position: absolute; top: 50%; transform: translate(-50%,-50%); width: 18px; height: 18px; border-radius: 50%; border: 2px solid #fff; font-size: 10px; display: flex; align-items: center; justify-content: center; transition: left .35s cubic-bezier(.22,1,.36,1); box-shadow: 0 2px 6px rgba(0,0,0,.45); }
     .race-dot.p1 { background: #0284c7; z-index: 2; } .race-dot.p2 { background: #ea580c; z-index: 1; }
     .race-meta { display: flex; justify-content: space-between; font-size: .72rem; font-weight: 800; color: #fde68a; }
-    .overlay { position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; padding: 16px; background: radial-gradient(circle at 50% 45%, rgba(124,45,18,.28), rgba(24,8,48,.78)); }
+    .overlay { position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; padding: 62px 16px 16px; background: radial-gradient(circle at 50% 45%, rgba(124,45,18,.28), rgba(24,8,48,.78)); overflow-y: auto; }
+    .ov-actions { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .exit-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1.5px solid rgba(254,240,138,.55); border-radius: 999px; padding: 12px 22px; text-decoration: none; font-family: inherit; font-size: .95rem; font-weight: 800; color: #fef08a; background: rgba(30,10,64,.75); transition: transform .12s ease, background .12s ease; }
+    .exit-btn:hover { background: rgba(59,20,110,.95); transform: translateY(-2px); }
     .card { width: min(470px,100%); background: linear-gradient(160deg, rgba(59,20,110,.92), rgba(30,10,64,.95)); border: 2px solid rgba(251,191,36,.65); border-radius: 26px; padding: 22px 24px; text-align: center; box-shadow: 0 24px 64px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.2); max-height: calc(100% - 8px); overflow-y: auto; }
     .badge { display: inline-block; font-size: .68rem; font-weight: 900; letter-spacing: .08em; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; background: linear-gradient(135deg,#fde047,#f59e0b); color: #451a03; }
     .card h1 { font-size: 1.75rem; color: #fef08a; margin-bottom: 6px; text-shadow: 0 2px 10px rgba(0,0,0,.4); }
@@ -107,14 +110,17 @@
         </div>
       </div>
       <p class="gate-note" id="gateNote" style="display:none"></p>
-      <button type="button" class="start-btn" id="startBtn" disabled>⏳ Loading 3D…</button>
+      <div class="ov-actions">
+        <button type="button" class="start-btn" id="startBtn" disabled>⏳ Loading 3D…</button>
+        <a class="exit-btn" id="ovBackBtn" href="../#foundation">← Strong Base</a>
+      </div>
       <div class="gate-actions" id="gateActions" style="display:none"></div>
       <div class="hint-keys">Real kid models: Microsoft Rocketbox (MIT) · <a href="CREDITS.md" style="color:#c4b5fd">credits</a></div>
       <div class="hint-keys" id="ovHint">⌨️ Keyboard: ← → ↑ ↓ to pick · Enter / Space (or 1–4) to Pull!</div>
     </div>
   </div>
 
-  <script src="dp3d-extras.js?v=20261227-ideaphase1"></script>
+  <script src="dp3d-extras.js?v=20261228-voiceclean1"></script>
   <script type="module">
     const $ = id => document.getElementById(id);
     let lang = (function(){try{var l=localStorage.getItem('dpSiteLang');return (l==='ml'||l==='en')?l:'en';}catch(e){return 'en';}})();
@@ -192,6 +198,7 @@
         $('modeRow').style.display = 'none';
         $('nameRow').style.display = 'none';
         $('startBtn').style.display = 'none';
+        if ($('ovBackBtn')) $('ovBackBtn').style.display = 'none';
         $('ovHint').style.display = 'none';
         note.style.display = 'none';
         actions.style.display = 'flex';
@@ -323,6 +330,7 @@
       } catch (e) {
         $('ovSub').textContent = 'WebGL 3D is not supported on this device/browser.';
         $('startBtn').style.display = 'none';
+        if ($('ovBackBtn')) $('ovBackBtn').style.display = 'none';
         return false;
       }
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, Q.dpr));
@@ -1444,6 +1452,7 @@
     function applyLang() {
       const t = UI[lang];
       $('backLink').textContent = t.back;
+      if ($('ovBackBtn')) $('ovBackBtn').textContent = t.back;
       $('langBtn').textContent = t.langSwitch;
       $('windPill').textContent = t.wind;
       if (gateAccess !== 'login') { $('ovTitle').textContent = t.title; $('ovSub').textContent = t.sub; }
@@ -1488,6 +1497,7 @@
       };
     });
     $('backLink').addEventListener('click', stopAllAudio3d);
+    if ($('ovBackBtn')) $('ovBackBtn').addEventListener('click', stopAllAudio3d);
     document.addEventListener('visibilitychange', () => { if (document.hidden) stopAllAudio3d(); });
     window.addEventListener('pagehide', stopAllAudio3d);
     window.addEventListener('keydown', e => {
