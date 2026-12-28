@@ -1,8 +1,12 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Class 7 Part 2 Chapter 5: Connecting the Dots — Score Bars Game | DP MATH WORLD</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Class 7 Part 2 Part 2 Chapter 5: Connecting the Dots — Score Town Game | DP MATH WORLD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <meta name="robots" content="noindex">
+<meta name="claude:search" content="A game journey through 8 places for CBSE Class 7 Connecting the Dots: learn the chapter concepts by playing, guided then independent, with a boss level.">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#2563eb;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#e91e63;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}}
 :root[data-theme=dark]{color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}
 *{box-sizing:border-box}
@@ -33,47 +37,633 @@ button:disabled{opacity:.45;box-shadow:none}
 #msg{font-weight:700;min-height:2.6em;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:10px 14px;backdrop-filter:blur(10px)}
 @media(max-width:560px){#hud{padding:7px 7px}#home{padding:9px 10px}#st{padding:6px 8px;font-size:.92rem}main{padding:10px 10px 14px}.card{padding:18px 12px}button{padding:11px 14px}.back{font-size:.8rem;padding:9px 8px}}
 @media(prefers-reduced-motion:reduce){.emo{animation:none}button{transition:none}}
-
-.c{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:10px;margin:8px 0}
-#ctl button{width:auto;display:inline-block}#view button{width:auto;display:inline-block}
-#gate{display:none}.navlinks{margin-top:10px}#ask{font-weight:800;font-size:1.1rem}
-button.on{background:#e8590c}
-.dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}</style><link rel="stylesheet" href="town-shell.css?v=20261228-townshell1"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script></head><body><main>
+.dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}
+.bars{text-align:left;margin:8px auto;max-width:520px}.bar-row{display:flex;align-items:center;gap:8px;margin:6px 0}.bar-lab{width:110px;text-align:right;font-weight:700;font-size:.9em}.bar-track{flex:1;background:var(--glass2);border:1px solid var(--line);border-radius:999px;height:22px;overflow:hidden}.bar-fill{height:100%;background:var(--grad);border-radius:999px;min-width:8px}.bar-val{width:64px;font-weight:800}
+.rgrid{display:grid;gap:3px;justify-content:center;margin:8px auto}.rcell{width:26px;height:26px;border-radius:6px;background:linear-gradient(135deg,rgba(233,30,99,.55),rgba(37,99,235,.55));border:1px solid var(--line)}
+.shapebox{margin:8px auto;max-width:420px}.shapebox svg{width:100%;height:auto;max-height:150px}.shape-lab{font-weight:700;margin-top:4px}
+.seqrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.seqchip{background:var(--glass2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800}.seqchip.hl{background:var(--grad);color:#fff}
+table.dp-tab{margin:8px auto;border-collapse:collapse;background:var(--glass2);border-radius:12px;overflow:hidden}table.dp-tab th,table.dp-tab td{padding:8px 14px;border:1px solid var(--line);font-weight:700}
+</style><link rel="stylesheet" href="town-shell.css?v=20261228-townc7games"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script><style>
+/* Pilot game journey styles (Class 8 Ch.1) — theme-aware, phone-first */
+.card{justify-content:flex-start;padding:16px 16px 14px}
+.sub{color:var(--mut);font-weight:600;margin:.2em 0 .6em}
+.map{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:6px 0 4px}
+@media(min-width:640px){.map{grid-template-columns:repeat(4,1fr)}}
+.place{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;color:var(--ink);
+  background:var(--glass2);border:1px solid var(--line);border-radius:16px;padding:12px 8px;margin:0;
+  box-shadow:0 8px 22px rgba(10,16,60,.10)}
+.place:hover{border-color:var(--acc)}
+.place-icon{font-size:1.7rem;line-height:1.1}
+.place-name{font-weight:800;font-size:.95rem;line-height:1.2}
+.place small{color:var(--mut);font-weight:600;font-size:.76rem;line-height:1.25}
+.place-stars{font-size:.85rem;letter-spacing:2px}
+.stage-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800}
+.stage-count{color:var(--mut);font-size:.85rem;white-space:nowrap}
+.pbar{height:9px;border-radius:99px;background:var(--glass2);border:1px solid var(--line);overflow:hidden;margin:8px 0 4px}
+.pfill{height:100%;background:var(--grad);border-radius:99px;transition:width .4s}
+.step-title{margin:.35em 0 .1em;font-size:1.18rem}
+.prompt{margin:.2em 0 .4em;font-size:1.02rem}
+.arena{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0 2px}
+.arena-view{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.eq{font-weight:700;font-size:1rem;line-height:1.45}
+.eq small{color:var(--mut);font-weight:600}
+.tgrid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;width:min(228px,68vw);aspect-ratio:1}
+.tgrid-rect{width:min(300px,80vw);aspect-ratio:8/6}
+.tile{border-radius:22%;background:linear-gradient(145deg,#22c55e,#15803d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);animation:tilepop .35s both}
+.tile-new{background:linear-gradient(145deg,#fb923c,#ea580c)}
+@keyframes tilepop{from{transform:scale(.4);opacity:0}}
+.cube{position:relative;width:190px;height:168px;margin:26px 0 0 -30px}
+.clayer{position:absolute;left:34px;bottom:6px;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;width:118px;aspect-ratio:1}
+.ctile{border-radius:18%;background:linear-gradient(145deg,#38bdf8,#2563eb);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.chips{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 10px;
+  border-radius:13px;font-weight:800;font-size:1.15rem;color:var(--ink);background:var(--glass2);
+  border:2px solid var(--line)}
+.chip-btn{margin:0;box-shadow:none}
+.chip-paired{background:linear-gradient(145deg,#22c55e,#15803d);color:#fff;border-color:transparent}
+.chip-lonely{background:linear-gradient(145deg,#fb923c,#ea580c);color:#fff;border-color:transparent;animation:pulse 1.1s infinite}
+.chip-sel{border-color:var(--acc);transform:scale(1.12)}
+.chip-x{color:var(--mut);font-weight:800}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.nline{position:relative;width:min(420px,88vw);height:74px;margin-top:6px}
+.nline-bar{position:absolute;left:4%;right:4%;top:34px;height:6px;border-radius:99px;background:var(--grad)}
+.nline-end{position:absolute;top:44px;font-weight:800;line-height:1.15}
+.nline-end small{color:var(--mut);font-weight:700}
+.nline-mark{position:absolute;top:0;transform:translateX(-50%);font-weight:800;color:var(--acc);line-height:1.15}
+.opts{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;width:100%}
+.opt{min-width:104px;padding:13px 16px;margin:0;font-size:1.05rem;color:var(--ink);
+  background:var(--glass2);border:2px solid var(--line);border-radius:15px;box-shadow:0 6px 16px rgba(10,16,60,.10)}
+.opt:hover{border-color:var(--acc)}
+.opt-ok{background:linear-gradient(145deg,#22c55e,#15803d)!important;color:#fff!important;border-color:transparent!important;opacity:1!important}
+.opt-bad{opacity:.4}
+.stone{min-width:58px;border-radius:46% 54% 52% 48%/54% 46% 54% 46%}
+.stone-on{background:linear-gradient(145deg,#f59e0b,#d97706)!important;color:#fff!important;border-color:transparent!important}
+.stepper{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.step-btn{width:52px;height:52px;margin:0;padding:0;font-size:1.6rem;border-radius:50%}
+.step-val{font-weight:800;font-size:1.15rem;min-width:92px}
+.check-btn{margin:0;padding:13px 20px;font-size:1.02rem}
+.controls{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;min-height:50px}
+.next-btn{margin:0;padding:13px 26px;font-size:1.05rem;background:linear-gradient(135deg,#16a34a,#2563eb)}
+.hint-btn{margin:0;color:var(--ink);background:var(--glass2);border:1px solid var(--line);box-shadow:none}
+.recap{background:var(--glass2);border:1px solid var(--line);border-left:6px solid #16a34a;border-radius:14px;padding:12px 14px;text-align:left}
+.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none;z-index:9998}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+#msg{min-height:2.4em}
+@media(max-width:560px){
+  .card{padding:13px 11px 11px}
+  .place{padding:9px 6px}.place-icon{font-size:1.45rem}.place-name{font-size:.88rem}
+  .opt{min-width:92px;padding:12px 12px}
+  .cube{width:170px;height:150px}
+  .prompt{font-size:.98rem}
+}
+@media(prefers-reduced-motion:reduce){.tile,.chip-lonely,.pop{animation:none}.pfill{transition:none}}
+/* compact phone fit: play screen without scrolling */
+.card{flex:1;justify-content:center}
+@media(max-width:560px){
+  main{padding:8px 9px 10px}
+  .dp-brand{padding:6px 9px;margin-bottom:7px}
+  #hud{flex-wrap:nowrap;padding:6px 7px}
+  #hud>span{flex-wrap:nowrap;gap:5px}
+  .back{font-size:.78rem;padding:8px 7px}
+  #home{padding:8px 9px;font-size:.9rem}
+  #st{font-size:.85rem;padding:6px 8px;white-space:nowrap}
+  .dp-howto{padding:8px 12px;margin:7px 0}
+  .dp-howto summary{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card{margin:8px 0 8px;padding:12px 11px 10px}
+  #g h2{font-size:1.32rem;line-height:1.25}
+  .sub{font-size:.9rem}
+  .map{gap:7px}
+  .place{padding:7px 5px;gap:0}
+  .place-icon{font-size:1.25rem}
+  .place-name{font-size:.85rem}
+  .place small{font-size:.7rem}
+  .place-stars{font-size:.75rem}
+  .wide{padding:11px 14px;margin:7px 5px}
+  .tgrid{width:min(196px,56vw)}
+  .tgrid-rect{width:min(280px,78vw)}
+  .step-btn{width:46px;height:46px}
+  .check-btn{padding:11px 16px}
+  .controls{min-height:44px;margin-top:7px}
+  .chip{min-width:48px;height:48px}
+  .cube{height:140px;margin-top:20px}
+  #msg{min-height:2.2em;padding:8px 12px}
+}
+@media(max-width:560px){.dp-brand{margin-bottom:6px}.card{margin:6px 0 7px}#msg{min-height:2em}}
+@media(min-width:561px){.cube{height:150px;margin-top:20px}.card{padding:14px 16px 12px}}
+@media(max-width:560px){main{padding-bottom:6px}.dp-howto{margin:6px 0}}
+.finish-emo{font-size:2.5rem;line-height:1.15}
+.nline-end{text-align:left}.nline-end:last-child{text-align:right}
+@media(max-width:560px){.finish-emo{font-size:2.1rem}.recap{padding:10px 12px;font-size:.95rem}}
+</style></head><body><main>
 <div class="dp-brand"><img src="images/dp-logo.svg" alt="DP MATH WORLD logo"><span><span class="dp-brand-name">DP MATH WORLD</span><br><span class="dp-brand-sub">🏘️ Maths Town · Maths Made Easy</span></span><button type="button" class="dp-theme-btn" aria-label="Switch theme">☀️</button></div>
-<div id="hud"><span><a class="back" href="./#portal">← Class 7 Chapters</a></span><span id="st">📊 Score Bars</span></div>
-<div class="card" id="gameCard"><b id="hud2"></b><div class="c" id="ask"></div><div class="c" id="view"></div><div id="ctl"></div><div id="msg" role="status"></div>
-<div class="navlinks"><button class="wide" onclick="location.href='class7-part2-chapter-4.html'">⬅️ Part 2 Chapter 4: Another Peek Beyond the Point</button>
-<button class="wide" onclick="location.href='class7-part2-chapter-6.html'">➡️ Part 2 Chapter 6: Constructions and Tilings</button>
-</div>
-</div>
-<div class="card" id="gate"></div>
-<details class="dp-howto"><summary>▶ How to play — Score Bars</summary><p>Read the instruction on screen, then tap, choose or build your answer as the game asks. Watch the message after each move — it tells you if you are right. Sound is ON; tap 🔊 to turn it off.</p><p class="dp-howto-ml">സ്ക്രീനിലെ നിർദ്ദേശം വായിച്ച്, game ചോദിക്കുന്നതുപോലെ ഉത്തരം തിരഞ്ഞെടുക്കുകയോ ഉണ്ടാക്കുകയോ ചെയ്യൂ. ഓരോ നീക്കത്തിനും ശേഷം വരുന്ന message ശ്രദ്ധിക്കൂ. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details></main><script>
-const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-let score=0,life=3,round=0,lv=0,time=0;
-const say=t=>$('msg').textContent=t,hud=()=>$('hud2').textContent='🪙 '+score+' · Level '+(lv+1)+' · '+'❤️'.repeat(life)+' · ⏱️ '+time;
-function btn(t,f){const b=document.createElement('button');b.textContent=t;b.onclick=f;$('ctl').append(b);return b}
-function next(){lv=Math.min(2,Math.floor(round/3));time=60-lv*10;$('ctl').innerHTML='';hud();setup()}
-function win(){score+=10+Math.ceil(time/5);round++;say('🎉 Well done!'+(round%3===0&&round<9?' Level up!':''));next()}
-function lose(t){life--;say('😮 '+t);if(life>0)return next();time=0;hud();$('ctl').innerHTML='';$('ask').textContent='Game over. Coins: '+score;btn('Play again',()=>{score=round=0;life=3;say('');next()})}
-setInterval(()=>{if(life>0&&time>0&&!document.hidden){time--;hud();if(!time)lose('Time up!')}},1000);
-function setup(){const M=R(3,7),Md=lv===1?M+R(-1,1):M,r=R(2,3)*2,h=[0,0,0,0,0];
-$('ask').textContent='📊 Set the 5 players’ scores (0 to 10) so that the mean is '+M+(lv?', median '+Md:'')+(lv>1?', range '+r:'')+'.';
-const draw=()=>{$('view').innerHTML='';h.forEach((v,i)=>{const d=document.createElement('div');d.style.cssText='display:inline-block;width:19%;vertical-align:bottom';d.innerHTML='<div style="height:'+(v*12+2)+'px;background:#1c7ed6;margin:2px"></div><b>'+v+'</b><br>';[1,-1].forEach(s=>{const b=document.createElement('button');b.textContent=s>0?'▲':'▼';b.style.padding='6px 12px';b.onclick=()=>{h[i]=Math.max(0,Math.min(10,v+s));draw()};d.append(b)});$('view').append(d)})};draw();
-btn('📣 Announce',()=>{const s=[...h].sort((a,b)=>a-b);s.reduce((a,b)=>a+b)===M*5&&(!lv||s[2]===Md)&&(lv<2||s[4]-s[0]===r)?win():lose('The scores do not match the clues.')})}
+<div id="hud"><span><a class="back" href="./#portal">← Class 7 Chapters</a><button id="home">🏠 Town</button></span><span id="st"></span></div>
+<details class="dp-howto"><summary>▶ How to play — Score Town</summary><p>Travel through 8 places in Score Town. First watch or build the picture, then play the guided move, then solve on your own. Correct moves earn coins; wrong moves lose a heart (💡 Hint is always free). Finish a place to collect up to ⭐⭐⭐, then try the next place. Replay any place for new numbers!</p><p class="dp-howto-ml">8 സ്ഥലങ്ങളിലൂടെ സഞ്ചരിക്കൂ. ആദ്യം ചിത്രം കണ്ടു/ഉണ്ടാക്കി പഠിക്കൂ, പിന്നെ guided ആയി കളിക്കൂ, പിന്നെ സ്വന്തമായി ചെയ്യൂ. ശരിയായാൽ coins, തെറ്റിയാൽ ഒരു heart പോകും (💡 Hint സൗജന്യമാണ്). ഓരോ സ്ഥലവും തീർത്താൽ ⭐⭐⭐ വരെ കിട്ടും. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
+</main><script>
+/* DP MATH WORLD Maths Town game journey Class 7 Part 2 Chapter 5: Connecting the Dots (2026-12-28) pilot pattern */
+const $ = i => document.getElementById(i), g = $('g');
+let coins = 0, hearts = 3, stars = [0,0,0,0,0,0,0,0];
+let stageIdx = 0, stepIdx = 0, steps = [], tried = false, solved = false, replayStage = false;
+try {
+  const s = JSON.parse(localStorage.getItem('dpClass7Part2Town5_v1') || localStorage.getItem('c7p2ch5'));
+  if (s) { coins = s.c || 0; if (s.v === 2 && Array.isArray(s.s)) stars = stars.map((_, i) => s.s[i] || 0); }
+} catch (e) {}
+const hud = () => $('st').textContent = '🪙 ' + coins + '  ' + '❤️'.repeat(Math.max(hearts, 0));
+const say = t => $('msg').innerHTML = t;
+function add(h, tag = 'div', cls, fn, parent) {
+  const e = document.createElement(tag); e.innerHTML = h;
+  if (cls) e.className = cls; if (fn) e.onclick = fn;
+  (parent || g).append(e); return e;
+}
+function save() { try { localStorage.setItem('dpClass7Part2Town5_v1', JSON.stringify({ c: coins, s: stars, v: 2 })); } catch (e) {} }
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function shuffle(a) { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
+function confetti(n) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i = 0; i < (n || 14); i++) {
+    const e = document.createElement('span'); e.className = 'pop';
+    e.textContent = ['🎉', '⭐', '🪙', '🌱'][i % 4];
+    e.style.left = Math.random() * 92 + 'vw'; e.style.animationDelay = Math.random() / 2 + 's';
+    document.body.append(e); setTimeout(() => e.remove(), 2600);
+  }
+}
+
+/* ---------- visual builders (the teaching pictures) ---------- */
+function tileGrid(n, mode) {
+  // mode: 'border' highlights the newest L-shaped border; 'plain' all tiles
+  let cells = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    const border = mode === 'border' && (r === n - 1 || c === n - 1);
+    cells += '<span class="tile' + (border ? ' tile-new' : '') + '"></span>';
+  }
+  return '<div class="tgrid" style="--n:' + n + '" aria-hidden="true">' + cells + '</div>';
+}
+function cubeView(edge, layers) {
+  layers = layers == null ? edge : layers;
+  let out = '<div class="cube" aria-hidden="true">';
+  for (let l = 0; l < layers; l++) {
+    let cells = '';
+    for (let i = 0; i < edge * edge; i++) cells += '<span class="ctile"></span>';
+    out += '<div class="clayer" style="--n:' + edge + ';transform:translate(' + (l * 13) + 'px,' + (-l * 13) + 'px);opacity:' + (0.45 + 0.55 * (l + 1) / Math.max(layers, 1)) + '">' + cells + '</div>';
+  }
+  return out + '</div>';
+}
+function chips(factors, paired, selected) {
+  return '<div class="chips">' + factors.map((f, i) =>
+    '<span class="chip' + (paired && paired[i] ? ' chip-paired' : '') + (selected === i ? ' chip-sel' : '') + '">' + f + '</span>').join('<span class="chip-x">×</span>') + '</div>';
+}
+function numberLine(loSq, hiSq, mark, lo, hi) {
+  const pos = Math.round((mark - loSq) / (hiSq - loSq) * 100);
+  return '<div class="nline" aria-hidden="true"><div class="nline-bar"></div>' +
+    '<span class="nline-end" style="left:0">' + lo + '<br><small>' + lo + '²=' + loSq + '</small></span>' +
+    '<span class="nline-mark" style="left:max(28px,min(calc(100% - 28px),' + pos + '%))">▼<br>√' + mark + '</span>' +
+    '<span class="nline-end" style="right:0">' + hi + '<br><small>' + hi + '²=' + hiSq + '</small></span></div>';
+}
+const eq = t => '<div class="eq">' + t + '</div>';
+
+/* ---------- step interaction helpers ---------- */
+function choiceStep(arena, api, options) {
+  const box = add('', 'div', 'opts', null, arena);
+  shuffle(options).forEach(o => {
+    const b = add(o.t, 'button', 'opt', () => {
+      if (solved) return;
+      if (o.ok) { b.classList.add('opt-ok'); box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(o.why); }
+      else { b.disabled = true; b.classList.add('opt-bad'); api.bad(o.why || 'Look at the picture again and try another one.'); }
+    }, box);
+  });
+}
+function stepperStep(arena, api, cfg) {
+  // cfg: start, min, max, target, render(v)->html, checkWhy(v)->msg, tooLow, tooHigh
+  let v = cfg.start;
+  const view = add('', 'div', 'arena-view', null, arena);
+  const row = add('', 'div', 'stepper', null, arena);
+  const minus = add('−', 'button', 'step-btn', () => { if (!solved && v > cfg.min) { v--; paint(); } }, row);
+  minus.setAttribute('aria-label', 'Decrease');
+  const val = add('', 'span', 'step-val', null, row);
+  const plus = add('+', 'button', 'step-btn', () => { if (!solved && v < cfg.max) { v++; paint(); } }, row);
+  plus.setAttribute('aria-label', 'Increase');
+  add(cfg.checkLabel || '✔ Check my build', 'button', 'check-btn', () => {
+    if (solved) return;
+    if (v === cfg.target) api.ok(cfg.checkWhy(v));
+    else api.bad(v < cfg.target ? cfg.tooLow(v) : cfg.tooHigh(v));
+  }, row);
+  function paint() { val.textContent = cfg.valLabel ? cfg.valLabel(v) : v; view.innerHTML = cfg.render(v); }
+  paint();
+}
+function multiStep(arena, api, items, correct, whyOk, whyBad) {
+  const chosen = new Set();
+  const box = add('', 'div', 'opts opts-stones', null, arena);
+  shuffle(items).forEach(v => {
+    const b = add(String(v), 'button', 'opt stone', () => {
+      if (solved) return;
+      if (chosen.has(v)) { chosen.delete(v); b.classList.remove('stone-on'); }
+      else { chosen.add(v); b.classList.add('stone-on'); }
+    }, box);
+  });
+  add('✔ Check my stones', 'button', 'check-btn', () => {
+    if (solved) return;
+    const ok = chosen.size === correct.length && correct.every(v => chosen.has(v));
+    if (ok) { box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(whyOk); }
+    else api.bad(whyBad);
+  }, arena);
+}
+function demoStep(arena, api, html, btnLabel) {
+  add(html, 'div', 'arena-view', null, arena);
+  add(btnLabel || 'I see it — my turn ▶', 'button', 'check-btn', () => { if (!solved) api.ok(''); }, arena);
+}
+
+/* ---------- the 8 places ---------- */
+
+function bars(pairs){const mx=Math.max(...pairs.map(p=>p[1]),1);return '<div class="bars">'+pairs.map(p=>'<div class="bar-row"><span class="bar-lab">'+p[0]+'</span><span class="bar-track"><span class="bar-fill" style="display:block;width:'+Math.max(4,Math.round(p[1]/mx*100))+'%"></span></span><span class="bar-val">'+p[1]+'</span></div>').join('')+'</div>'}
+function rectView(w,h,lw,lh){const dw=Math.min(w,12),dh=Math.min(h,10);let c='';for(let i=0;i<dw*dh;i++)c+='<span class="rcell"></span>';return '<div class="rgrid" style="grid-template-columns:repeat('+dw+',26px)">'+c+'</div>'+eq((lw||w)+' × '+(lh||h))}
+function shapeView(kind,labels){const P={parallelogram:'70,30 270,30 310,150 110,150',rhombus:'190,15 320,90 190,165 60,90',kite:'190,10 290,80 190,175 90,80',trapezium:'110,35 270,35 320,150 60,150',triangle:'190,20 320,160 60,160',rectangle:'70,35 310,35 310,150 70,150',square:'110,20 270,20 270,165 110,165'};const pts=P[kind]||P.rectangle;return '<div class="shapebox"><svg viewBox="0 0 380 190" role="img" aria-label="'+kind+'"><polygon points="'+pts+'" fill="rgba(124,58,237,.28)" stroke="#e91e63" stroke-width="4" stroke-linejoin="round"/></svg><div class="shape-lab">'+(labels||kind)+'</div></div>'}
+function seqView(items,hl){return '<div class="seqrow">'+items.map((x,i)=>'<span class="seqchip'+(i===hl?' hl':'')+'">'+x+'</span>').join('')+'</div>'}
+function tableView(rows){return '<table class="dp-tab">'+rows.map((r,i)=>'<tr>'+r.map(c=>i?'<td>'+c+'</td>':'<th>'+c+'</th>').join('')+'</tr>').join('')+'</table>'}
+
+const STAGES = [
+{ icon: '🗂️', name: 'Data Gate', concept: 'Collecting and organising data',
+  recap: 'Data is collected information. Raw data is unorganised; sorting it into groups makes patterns visible.',
+  steps: () => {
+    const survey = pick([['favourite fruit', 'Mango, Banana, Mango, Apple, Mango, Banana'],
+      ['favourite game', 'Cricket, Football, Cricket, Cricket, Football, Chess'],
+      ['way to school', 'Bus, Walk, Bus, Cycle, Bus, Walk']]);
+    return [
+    { title: 'From answers to data', hint: 'Each answer is one piece of data. Grouping equal answers shows which is most common.',
+      prompt: 'Score Town first <b>collects</b> answers, then <b>organises</b> them. Watch raw answers become groups.',
+      render: (a, api) => demoStep(a, api,
+        seqView(['Mango', 'Banana', 'Mango', 'Apple', 'Mango', 'Banana']) +
+        eq('Raw data: answers in the order collected — hard to read.<br>Organised: Mango × 3, Banana × 2, Apple × 1 — now the favourite is clear!') +
+        tableView([['Fruit', 'Count'], ['Mango', '3'], ['Banana', '2'], ['Apple', '1']])) },
+    { title: 'Spot the raw data', hint: 'Raw data has not been sorted, counted or grouped yet.',
+      prompt: seqView(survey[1].split(', ')) +
+        'These are answers about <b>' + survey[0] + '</b>, just as they were collected. This list is called…',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'Raw data', ok: true, why: 'The answers are still in collection order, ungrouped — that is raw data. Organising comes next.' },
+        { t: 'A bar graph', why: 'A bar graph shows counts as bars. This is only the list of answers before any counting.' },
+        { t: 'The mean', why: 'Mean is an average of numbers. These are category answers, not yet even counted.' } ]) },
+    { title: 'How many were asked?', hint: 'Count every answer in the list — each one came from one person.',
+      prompt: seqView(['Red', 'Blue', 'Red', 'Green', 'Blue', 'Red', 'Green', 'Blue', 'Red']) +
+        'Set how many people answered this colour survey.',
+      render: (a, api) => stepperStep(a, api, { start: 5, min: 1, max: 15, target: 9,
+        valLabel: v => v + ' people',
+        render: v => bars([['Your count', v], ['Red', 4], ['Blue', 3], ['Green', 2]]) +
+          eq('Red 4 + Blue 3 + Green 2 = ? &nbsp;·&nbsp; you set <b>' + v + ' people</b>'),
+        checkWhy: () => '4 + 3 + 2 = <b>9 people</b>. Every answer belongs to somebody, so group counts must add to the total asked.',
+        tooLow: v => v + ' people is too few — the three groups alone already hold more answers than that.',
+        tooHigh: v => v + ' people is too many — there are only 9 answers in the list to count.' }) },
+    { title: 'Good data habits', hint: 'Good data is collected fairly, recorded carefully, and then organised before conclusions.',
+      prompt: eq('Tap <b>every</b> good habit when collecting and organising data, then check your stones.') + 'Which habits give trustworthy data?',
+      render: (a, api) => multiStep(a, api,
+        ['Ask everyone the same question', 'Write each answer down as it comes', 'Guess the missing answers',
+         'Group equal answers together', 'Only ask your best friends'],
+        ['Ask everyone the same question', 'Write each answer down as it comes', 'Group equal answers together'],
+        'Same question, honest recording, then grouping — that is how raw answers become useful data.',
+        'Guessing answers or asking only friends bends the data. Collect fairly, record truly, then organise.') }
+    ];
+  } },
+{ icon: '🧮', name: 'Tally Tower', concept: 'Tally marks and frequency tables',
+  recap: 'Tally marks count in bundles of five: four straight lines crossed by a fifth. Frequency = how often a value occurs.',
+  steps: () => [
+    { title: 'Bundles of five', hint: 'The fifth tally mark slashes across four uprights, making a bundle of 5 that is quick to count.',
+      prompt: 'Tally marks turn long counting into quick bundles of <b>five</b>.',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Category', 'Tally marks', 'Frequency'], ['Cricket', '𝍸 𝍸 ||', '12'], ['Football', '𝍸 |||', '8'], ['Chess', '||||', '4']]) +
+        eq('𝍸 = 5 tally marks. So 𝍸 𝍸 || = 5 + 5 + 2 = <b>12</b>.<br><small>Frequency simply means: how many times this value occurs.</small>')) },
+    { title: 'Read the tally', hint: 'Two full bundles make 10, then add the loose marks.',
+      prompt: tableView([['Book type', 'Tally marks'], ['Story', '𝍸 𝍸 |||'], ['Poem', '𝍸 |'], ['Comic', '||||']]) +
+        'Set the frequency of <b>Story</b> books.',
+      render: (a, api) => stepperStep(a, api, { start: 8, min: 1, max: 20, target: 13,
+        valLabel: v => 'frequency ' + v,
+        render: v => bars([['Your frequency', v], ['Two bundles', 10], ['Loose marks', 3]]) +
+          eq('𝍸 𝍸 ||| = 5 + 5 + 3 &nbsp;·&nbsp; you set <b>' + v + '</b>'),
+        checkWhy: () => '5 + 5 + 3 = <b>13</b>. Count bundles of five first, then the loose marks.',
+        tooLow: v => v + ' is too small — two bundles alone already make 10, and there are loose marks too.',
+        tooHigh: v => v + ' is too big. Two bundles and three loose marks: 5 + 5 + 3.' }) },
+    { title: 'Check the table total', hint: 'Add all the frequencies — they must equal the number of students surveyed.',
+      prompt: tableView([['Marks', 'Frequency'], ['10', '3'], ['20', '5'], ['30', '7'], ['40', '5']]) +
+        'How many students took this test?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: '20 students', ok: true, why: '3 + 5 + 7 + 5 = 20. Frequencies always add up to the total number of observations.' },
+        { t: '100 students', why: '10 + 20 + 30 + 40 adds the marks, not the students. Add the frequency column instead.' },
+        { t: '7 students', why: '7 is only the largest frequency (students scoring 30). Every row counts students.' } ]) },
+    { title: 'Build the frequency', hint: 'Count how many times 6 appears in the list — that count is its frequency.',
+      prompt: seqView([4, 6, 5, 6, 7, 6, 5, 6, 8, 6]) +
+        'These are dice throws. What is the frequency of <b>6</b>?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: '5', ok: true, why: '6 appears five times in the ten throws, so its frequency is 5 — half of all throws!' },
+        { t: '6', why: '6 is the value itself, not how often it occurs. Count the 6s in the list: there are five.' },
+        { t: '10', why: '10 is the total number of throws. Frequency counts only the throws showing 6.' } ]) }
+  ] },
+{ icon: '📊', name: 'Bar Graph Gallery', concept: 'Reading and drawing bar graphs',
+  recap: 'In a bar graph, bar height (or length) shows the value. Always read the scale before comparing bars.',
+  steps: () => {
+    const game = pick([['Cricket', 18], ['Football', 12], ['Chess', 6]]);
+    return [
+    { title: 'Bars speak in heights', hint: 'Taller bar, bigger value. The scale on the side tells you exactly how big.',
+      prompt: 'A bar graph turns a frequency table into a picture your eye reads instantly.',
+      render: (a, api) => demoStep(a, api,
+        bars([['Cricket', 18], ['Football', 12], ['Chess', 6], ['Carrom', 9]]) +
+        eq('Cricket bar reaches <b>18</b>, Chess only <b>6</b> — Cricket is 3 times as popular.<br><small>All bars have equal width and equal gaps; only the height carries the value.</small>')) },
+    { title: 'Read the gallery bars', hint: 'Compare the Cricket and Chess bar values directly.',
+      prompt: bars([['Cricket', game[1]], ['Football', 12], ['Chess', 6], ['Carrom', 9]]) +
+        'How many more students chose <b>Cricket</b> than <b>Chess</b>?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: '12 more', ok: true, why: 'Cricket 18 − Chess 6 = 12 more students. Subtract bar values to compare them.' },
+        { t: '24 more', why: '18 + 6 = 24 adds the bars. "How many more" asks for the difference: 18 − 6.' },
+        { t: '3 more', why: '18 is 3 times 6, but the question asks how many more students: 18 − 6 = 12.' } ]) },
+    { title: 'Draw the missing bar', hint: 'The bar must reach exactly the frequency from the table — no taller, no shorter.',
+      prompt: tableView([['Subject', 'Students'], ['Maths', '14'], ['Science', '10'], ['English', '?']]) +
+        'English was chosen by <b>7 students</b>. Set the English bar to its correct value.',
+      render: (a, api) => stepperStep(a, api, { start: 11, min: 1, max: 18, target: 7,
+        valLabel: v => 'English bar ' + v,
+        render: v => bars([['Maths', 14], ['Science', 10], ['English (yours)', v]]) +
+          eq('English frequency = 7 &nbsp;·&nbsp; your bar reaches <b>' + v + '</b>'),
+        checkWhy: () => 'The English bar stops at <b>7</b>, matching its frequency exactly. Drawing a bar graph is just giving each value its true height.',
+        tooLow: v => 'Your bar reaches only ' + v + ' — shorter than the 7 students it must show.',
+        tooHigh: v => 'Your bar reaches ' + v + ' — taller than the 7 students it must show. Bars must not exaggerate.' }) },
+    { title: 'Mind the scale', hint: 'If each grid line stands for 5 students, count lines and multiply by 5.',
+      prompt: bars([['Class A', 20], ['Class B', 35], ['Class C', 25]]) +
+        'On the printed graph, each big grid line stands for <b>5 students</b>. The Class B bar reaches <b>7 grid lines</b>. Class B has…',
+      render: (a, api) => choiceStep(a, api, [
+        { t: '35 students', ok: true, why: '7 grid lines × 5 students per line = 35 students. Always multiply by the scale.' },
+        { t: '7 students', why: '7 is the number of grid lines, not students. Each line stands for 5 students.' },
+        { t: '12 students', why: '7 + 5 adds the scale once. The scale applies to every line: 7 × 5.' } ]) }
+    ];
+  } },
+{ icon: '⚖️', name: 'Mean Machine', concept: 'Mean: total shared equally',
+  recap: 'Mean = sum of all values ÷ number of values. It is the fair-share value if everything were shared equally.',
+  steps: () => {
+    const scores = pick([[12, 18, 15], [10, 20, 15], [14, 16, 15]]);
+    const total = scores[0] + scores[1] + scores[2];
+    return [
+    { title: 'Fair sharing', hint: 'Add everything, then divide by how many values there are.',
+      prompt: 'The <b>mean</b> shares the total equally, like levelling piles of counters.',
+      render: (a, api) => demoStep(a, api,
+        bars([['Match 1', 12], ['Match 2', 18], ['Match 3', 15], ['Mean level', 15]]) +
+        eq('Mean = (12 + 18 + 15) ÷ 3 = 45 ÷ 3 = <b>15</b><br><small>Extra from the 18 fills the gap in the 12 — every match becomes 15.</small>')) },
+    { title: 'Level the scores', hint: 'Total first: ' + scores.join(' + ') + ' = ' + total + '. Then share between 3 matches.',
+      prompt: bars([['Match 1', scores[0]], ['Match 2', scores[1]], ['Match 3', scores[2]]]) +
+        'Set the mean score of these three matches.',
+      render: (a, api) => stepperStep(a, api, { start: 10, min: 5, max: 25, target: total / 3,
+        valLabel: v => 'mean ' + v,
+        render: v => bars([['Match 1', scores[0]], ['Match 2', scores[1]], ['Match 3', scores[2]], ['Your mean', v]]) +
+          eq('(' + scores.join(' + ') + ') ÷ 3 = ' + total + ' ÷ 3 &nbsp;·&nbsp; you set <b>' + v + '</b>'),
+        checkWhy: () => total + ' ÷ 3 = <b>' + (total / 3) + '</b>. The mean is the level every score would reach if shared fairly.',
+        tooLow: v => 'Mean ' + v + ' is too low — 3 × ' + v + ' = ' + (3 * v) + ', less than the total ' + total + '.',
+        tooHigh: v => 'Mean ' + v + ' is too high — 3 × ' + v + ' = ' + (3 * v) + ', more than the total ' + total + '.' }) },
+    { title: 'Mean of five tests', hint: 'Add all five marks, then divide by 5 — not by the biggest mark!',
+      prompt: seqView([20, 25, 15, 30, 10]) + 'A student scored these marks in 5 tests. The mean mark is…',
+      render: (a, api) => choiceStep(a, api, [
+        { t: '20', ok: true, why: 'Total = 20 + 25 + 15 + 30 + 10 = 100, and 100 ÷ 5 = 20 marks on average.' },
+        { t: '25', why: '25 is the middle-ish score, but mean uses every value: total 100 shared among 5 tests.' },
+        { t: '100', why: '100 is the total, not the mean. Sharing 100 among 5 tests gives 20 each.' } ]) },
+    { title: 'Find the missing score', hint: 'Mean 16 over 4 matches means the total must be 16 × 4 = 64.',
+      prompt: bars([['Match 1', 14], ['Match 2', 18], ['Match 3', 12], ['Match 4', 20]]) +
+        'Four matches have mean <b>16</b>. The first three scores are 14, 18 and 12. Set the fourth score.',
+      render: (a, api) => stepperStep(a, api, { start: 12, min: 1, max: 30, target: 20,
+        valLabel: v => 'fourth score ' + v,
+        render: v => bars([['Match 1', 14], ['Match 2', 18], ['Match 3', 12], ['Your Match 4', v]]) +
+          eq('Total needed = 16 × 4 = 64 &nbsp;·&nbsp; your total = <b>' + (44 + v) + '</b>'),
+        checkWhy: () => 'Total must be 64, and 14 + 18 + 12 = 44, so the fourth score is 64 − 44 = <b>20</b>. Mean questions often run backwards like this.',
+        tooLow: v => 'Total ' + (44 + v) + ' is below 64, so the mean would fall under 16. Score more.',
+        tooHigh: v => 'Total ' + (44 + v) + ' passes 64, pushing the mean above 16. Score less.' }) }
+    ];
+  } },
+{ icon: '🌉', name: 'Median Bridge', concept: 'Median: the middle value',
+  recap: 'Arrange values in order, then take the middle one. With an even count, average the two middle values.',
+  steps: () => [
+    { title: 'Stand in order first', hint: 'The median is found only after arranging in ascending (or descending) order.',
+      prompt: 'The <b>median</b> is the middle value — but only once the data stands in order.',
+      render: (a, api) => demoStep(a, api,
+        seqView([9, 3, 7, 5, 11]) +
+        eq('In order: 3, 5, <b>7</b>, 9, 11 → median = <b>7</b><br><small>Two values sit below it and two above — that balance is the median.</small>')) },
+    { title: 'Middle of the bridge', hint: 'Order them first: 4, 6, 8, 10, 12, 14, 16. Count to the centre.',
+      prompt: seqView([12, 4, 16, 8, 6, 14, 10]) + 'Find the median of these seven values.',
+      render: (a, api) => choiceStep(a, api, [
+        { t: '10', ok: true, why: 'Ordered: 4, 6, 8, 10, 12, 14, 16. The 4th of 7 values, 10, is the median.' },
+        { t: '8', why: '8 is the middle of the list as written, but median needs the values in order first.' },
+        { t: '12', why: '12 sits above the centre. With 7 values the median is the 4th in order: 10.' } ]) },
+    { title: 'Two in the middle', hint: 'Eight values have no single middle — average the 4th and 5th values, 14 and 18.',
+      prompt: seqView([6, 10, 14, 18, 22, 26, 30, 34]) +
+        'These heights (in cm above 100) are already in order. Set the median.',
+      render: (a, api) => stepperStep(a, api, { start: 12, min: 6, max: 34, target: 16,
+        valLabel: v => 'median ' + v,
+        render: v => bars([['4th value', 14], ['5th value', 18], ['Your median', v]]) +
+          eq('Median = (14 + 18) ÷ 2 &nbsp;·&nbsp; you set <b>' + v + '</b>'),
+        checkWhy: () => '(14 + 18) ÷ 2 = <b>16</b>. With an even count, the median is the average of the two middle values — it need not be in the list.',
+        tooLow: v => v + ' is below both middle values 14 and 18. Their average must lie between them.',
+        tooHigh: v => v + ' is above both middle values 14 and 18. Their average must lie between them.' }) },
+    { title: 'The unsorted trap', hint: 'Never pick the middle of the raw list. Sort first: 2, 5, 8, 13, 21.',
+      prompt: seqView([8, 2, 21, 5, 13]) + 'A student says the median is 21 because it is in the middle. The true median is…',
+      render: (a, api) => choiceStep(a, api, [
+        { t: '8', ok: true, why: 'Sorted: 2, 5, 8, 13, 21 — the middle value is 8. Position in the raw list means nothing.' },
+        { t: '21', why: '21 is only the middle of the unsorted list, and it is actually the largest value. Sort first!' },
+        { t: '5', why: '5 is second in sorted order. The median of five values is the third: 8.' } ]) }
+  ] },
+{ icon: '🏪', name: 'Mode Market', concept: 'Mode: the most frequent value',
+  recap: 'Mode = the value that occurs most often. Data can have one mode, two modes, or no mode at all.',
+  steps: () => {
+    const shoes = pick([[5, 6, 6, 7, 6, 8, 6], [4, 5, 5, 6, 5, 7, 5], [6, 7, 7, 8, 7, 9, 7]]);
+    const modeVal = shoes[1];
+    return [
+    { title: 'The crowd favourite', hint: 'Count how often each value appears. The mode is the one with the highest frequency.',
+      prompt: 'The <b>mode</b> is the most frequent value — the one that keeps showing up.',
+      render: (a, api) => demoStep(a, api,
+        seqView([6, 7, 6, 8, 6, 7, 9]) +
+        tableView([['Shoe size', 'Frequency'], ['6', '3'], ['7', '2'], ['8', '1'], ['9', '1']]) +
+        eq('Size 6 occurs most often, so mode = <b>6</b>.<br><small>A shop stocks most of the modal size — mode is perfect for such choices.</small>')) },
+    { title: 'Modal shoe size', hint: 'Build a quick frequency count in your head. Which size repeats most?',
+      prompt: seqView(shoes) + 'These are shoe sizes sold today. Set the mode.',
+      render: (a, api) => stepperStep(a, api, { start: modeVal - 2, min: 1, max: 12, target: modeVal,
+        valLabel: v => 'mode ' + v,
+        render: v => bars([['Size ' + (modeVal - 1), 1], ['Size ' + modeVal, 4], ['Size ' + (modeVal + 1), 1], ['Size ' + (modeVal + 2), 1]]) +
+          eq('The tallest frequency bar wins &nbsp;·&nbsp; you set mode <b>' + v + '</b>'),
+        checkWhy: () => 'Size ' + modeVal + ' appears 4 times, more than any other, so the mode is <b>' + modeVal + '</b>. Mode is about frequency, not size.',
+        tooLow: v => 'Size ' + v + ' appears only once. Look for the size that repeats most often.',
+        tooHigh: v => 'Size ' + v + ' appears only once. The mode is the most frequent, not the largest.' }) },
+    { title: 'Mode from a table', hint: 'Find the highest frequency in the table, then read its value — not the frequency itself.',
+      prompt: tableView([['Wickets', 'Matches'], ['0', '2'], ['1', '5'], ['2', '8'], ['3', '4'], ['4', '1']]) +
+        'A bowler’s wickets per match are tabulated. The mode is…',
+      render: (a, api) => choiceStep(a, api, [
+        { t: '2 wickets', ok: true, why: '2 wickets occurred in 8 matches, the highest frequency, so the mode is 2 wickets.' },
+        { t: '8 wickets', why: '8 is the frequency (number of matches), not the value. The value beside it is 2 wickets.' },
+        { t: '4 wickets', why: '4 is the largest wicket count, but it happened in only 1 match. Mode follows frequency.' } ]) },
+    { title: 'Two modes, or none', hint: 'If two values tie for highest frequency, both are modes. If all occur equally, there is no mode.',
+      prompt: seqView([3, 5, 3, 7, 5, 9]) + eq('Tap <b>every</b> true statement about mode, then check.') + 'Which statements are true?',
+      render: (a, api) => multiStep(a, api,
+        ['3 and 5 are both modes of 3, 5, 3, 7, 5, 9', 'Data always has exactly one mode',
+         '2, 4, 6, 8 has no mode', 'The mode is always the largest value', 'Mode can be a colour or a name'],
+        ['3 and 5 are both modes of 3, 5, 3, 7, 5, 9', '2, 4, 6, 8 has no mode', 'Mode can be a colour or a name'],
+        'Tied frequencies give two modes, equal frequencies give none, and mode works even for categories like colours — mean and median cannot.',
+        'Mode is not always single and never simply the largest. Count frequencies: ties mean two modes, all-equal means no mode.') }
+    ];
+  } },
+{ icon: '🎯', name: 'Range & Representative Range', concept: 'Range and choosing mean, median or mode',
+  recap: 'Range = highest − lowest. Choose mode for categories, median when extreme values distort, mean when every value counts.',
+  steps: () => [
+    { title: 'How spread out?', hint: 'Range measures spread: subtract the lowest value from the highest.',
+      prompt: 'Averages give the centre; <b>range</b> tells how widely the data is spread.',
+      render: (a, api) => demoStep(a, api,
+        seqView([12, 18, 15, 25, 10]) +
+        eq('Range = highest − lowest = 25 − 10 = <b>15</b><br><small>Small range: values huddle together. Large range: they are spread far apart.</small>')) },
+    { title: 'Range of the week', hint: 'Highest temperature minus lowest temperature.',
+      prompt: bars([['Mon', 30], ['Tue', 32], ['Wed', 28], ['Thu', 35], ['Fri', 31]]) +
+        'These are daily temperatures in °C. The range is…',
+      render: (a, api) => choiceStep(a, api, [
+        { t: '7°C', ok: true, why: 'Range = 35 − 28 = 7°C, from the hottest day to the coolest.' },
+        { t: '35°C', why: '35°C is just the highest temperature. Range is highest minus lowest.' },
+        { t: '63°C', why: '35 + 28 adds the extremes. Range subtracts them: 35 − 28 = 7°C.' } ]) },
+    { title: 'When one score spoils the mean', hint: 'One huge value drags the mean up, but the median stays with the typical values.',
+      prompt: seqView([10, 12, 11, 13, 12, 100]) +
+        'Five friends score about 12, but one scores 100. Which best represents a typical score?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'Median (12)', ok: true, why: 'Median 12 matches the typical scores. The mean, about 26, is dragged up by the single 100.' },
+        { t: 'Mean (about 26)', why: 'Nobody scored near 26! One extreme value has pulled the mean away from the group.' },
+        { t: 'Range (90)', why: 'Range 100 − 10 = 90 measures spread, not a typical value.' } ]) },
+    { title: 'Pick the right representative', hint: 'Categories need mode; fair sharing needs mean; extremes present need median.',
+      prompt: eq('Tap <b>every</b> sensible choice of representative, then check your stones.') + 'Which choices make sense?',
+      render: (a, api) => multiStep(a, api,
+        ['Mode for the most popular ice-cream flavour', 'Mean for sharing total marks equally per test',
+         'Median of house prices when one palace is included', 'Mean of favourite colours',
+         'Mode for the shoe size to stock most'],
+        ['Mode for the most popular ice-cream flavour', 'Mean for sharing total marks equally per test',
+         'Median of house prices when one palace is included', 'Mode for the shoe size to stock most'],
+        'Mode handles categories and stocking, mean handles fair shares, median resists extremes. Colours cannot be averaged.',
+        'Ask what the data is: categories → mode, fair share → mean, extreme values → median.') }
+  ] },
+{ icon: '👑', name: 'Boss: Score Stadium Final', concept: 'Mixed gates: graph, mean, median, mode, range',
+  recap: 'Read the graph, count frequencies, order for median, share for mean — each gate uses a different tool.',
+  steps: () => [
+    { title: 'The Boss data map', hint: 'Mean shares, median centres, mode repeats, range spreads. Keep all four ready.',
+      prompt: 'Final stadium. One dataset, every tool:',
+      render: (a, api) => demoStep(a, api,
+        seqView([8, 12, 10, 12, 18]) +
+        tableView([['Measure', 'Value'], ['Mean', '(8+12+10+12+18) ÷ 5 = 12'], ['Median', 'middle of ordered data → 12'],
+          ['Mode', '12 (appears twice)'], ['Range', '18 − 8 = 10']]) +
+        eq('Ordered data: 8, 10, <b>12</b>, 12, 18 — the middle value is the median.')) },
+    { title: 'Gate 1: Graph to mode', hint: 'The tallest bar shows the most frequent value.',
+      prompt: bars([['Score 10', 3], ['Score 20', 6], ['Score 30', 4], ['Score 40', 2]]) +
+        'This bar graph shows how many students got each score. The modal score is…',
+      render: (a, api) => choiceStep(a, api, [
+        { t: '20', ok: true, why: 'Score 20 has the tallest bar (6 students), so 20 is the mode.' },
+        { t: '6', why: '6 is the frequency — the number of students. The modal score itself is 20.' },
+        { t: '40', why: '40 is the highest score but has the shortest bar. Mode follows frequency, not size.' } ]) },
+    { title: 'Gate 2: Mean under pressure', hint: 'Total = 15 + 20 + 25 + 20 = 80. Share it among 4 innings.',
+      prompt: bars([['Innings 1', 15], ['Innings 2', 20], ['Innings 3', 25], ['Innings 4', 20]]) +
+        'Set the mean of these four innings.',
+      render: (a, api) => stepperStep(a, api, { start: 15, min: 5, max: 35, target: 20,
+        valLabel: v => 'mean ' + v,
+        render: v => bars([['Total runs', 80], ['Your mean × 4', v * 4]]) +
+          eq('(15 + 20 + 25 + 20) ÷ 4 = 80 ÷ 4 &nbsp;·&nbsp; you set <b>' + v + '</b>'),
+        checkWhy: () => '80 ÷ 4 = <b>20</b> runs per innings on average. Notice the mode is also 20 here — different tools can agree.',
+        tooLow: v => 'Mean ' + v + ' gives total ' + (v * 4) + ', below the real 80 runs.',
+        tooHigh: v => 'Mean ' + v + ' gives total ' + (v * 4) + ', above the real 80 runs.' }) },
+    { title: 'Gate 3: Median and range together', hint: 'Order first: 5, 9, 13, 17, 21, 25, 29. Middle is 4th; range is ends subtracted.',
+      prompt: seqView([21, 5, 29, 13, 9, 25, 17]) + 'For this data, median and range are…',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'Median 17, range 24', ok: true, why: 'Ordered: 5, 9, 13, 17, 21, 25, 29. Middle is 17; range = 29 − 5 = 24.' },
+        { t: 'Median 13, range 24', why: '13 is the middle of the raw list. Sort first — the true middle is 17.' },
+        { t: 'Median 17, range 34', why: 'Range subtracts: 29 − 5 = 24, not 29 + 5.' } ]) },
+    { title: 'Final gate: True stones only', hint: 'Watch the traps: frequency versus value, and sorting before median.',
+      prompt: eq('Tap <b>every true statement</b>, then check — the Boss is watching!') + 'Which statements are true?',
+      render: (a, api) => multiStep(a, api,
+        ['Mean = total ÷ number of values', 'Median is the middle of the unsorted list',
+         'Mode is the most frequent value', 'Range = highest + lowest',
+         'Tally bundle 𝍸 stands for 5', 'Bar height shows the value'],
+        ['Mean = total ÷ number of values', 'Mode is the most frequent value',
+         'Tally bundle 𝍸 stands for 5', 'Bar height shows the value'],
+        'Mean shares, mode repeats, tally bundles are five, bars show value by height. Median needs sorting and range subtracts.',
+        'Two traps hide here: median needs ordered data, and range is highest minus lowest.') }
+  ] }
+];
+
+function totalStars() { return stars.reduce((x, y) => x + y, 0); }
+function town() {
+  hearts = 3; hud(); say('');
+  g.innerHTML = '<h2>📊 Score Town</h2>' +
+    '<p class="sub">Part 2 Chapter 5: Connecting the Dots · Read data and find its centre through 8 places. ⭐ ' + totalStars() + ' of 24</p>';
+  const map = add('', 'div', 'map');
+  STAGES.forEach((s, i) => {
+    add('<span class="place-icon">' + s.icon + '</span><span class="place-name">' + (i + 1) + '. ' + s.name + '</span>' +
+        '<small>' + s.concept + '</small><span class="place-stars">' + ('⭐'.repeat(stars[i] || 0) || '☆☆☆') + '</span>',
+      'button', 'place', () => startStage(i), map);
+  });
+  add('➡️ Part 2 Chapter 6: Constructions and Tilings', 'button', 'wide', () => { location.href = 'class7-part2-chapter-6.html'; });
+}
+function startStage(i) {
+  stageIdx = i; stepIdx = 0; hearts = 3; replayStage = (stars[i] || 0) > 0;
+  steps = STAGES[i].steps();
+  renderStep();
+}
+function renderStep() {
+  tried = false; solved = false; hud(); say('');
+  const s = STAGES[stageIdx], step = steps[stepIdx];
+  g.innerHTML = '';
+  add('<div class="stage-head"><span>' + s.icon + ' ' + s.name + '</span><span class="stage-count">Step ' + (stepIdx + 1) + ' of ' + steps.length + '</span></div>' +
+      '<div class="pbar"><div class="pfill" style="width:' + Math.round(stepIdx / steps.length * 100) + '%"></div></div>' +
+      '<h3 class="step-title">' + step.title + '</h3><p class="prompt">' + step.prompt + '</p>');
+  const arena = add('', 'div', 'arena');
+  const controls = add('', 'div', 'controls');
+  const api = {
+    nudge: t => { if (!solved) say('💡 ' + t); },
+    bad: t => {
+      if (solved) return;
+      tried = true; hearts--; hud(); say('❌ ' + t);
+      if (hearts <= 0) stageFail();
+    },
+    ok: t => {
+      if (solved) return;
+      solved = true;
+      if (t) { coins += (replayStage || tried) ? 5 : 10; hud(); say('✅ ' + t); confetti(12); }
+      const last = stepIdx === steps.length - 1;
+      const b = add(last ? '🏁 Finish ' + s.name : 'Next ▶', 'button', 'next-btn', () => {
+        if (!last) { stepIdx++; renderStep(); } else finishStage();
+      }, controls);
+      b.focus({ preventScroll: true });
+    }
+  };
+  step.render(arena, api);
+  add('💡 Hint', 'button', 'hint-btn', () => { if (!solved) say('💡 ' + step.hint); }, controls);
+}
+function stageFail() {
+  g.innerHTML = '<div class="emo">💪</div><h3>So close!</h3><p>The gate closed, but every builder tries again. Revisit the pictures — they hold the trick.</p>';
+  say('');
+  add('↻ Try ' + STAGES[stageIdx].name + ' again', 'button', 'wide', () => startStage(stageIdx));
+  add('🏠 Back to the town map', 'button', 'wide', town);
+}
+function finishStage() {
+  const s = STAGES[stageIdx];
+  stars[stageIdx] = Math.max(stars[stageIdx] || 0, hearts);
+  save(); hud(); confetti(26);
+  const allDone = stars.every(v => v > 0);
+  g.innerHTML = '<div class="emo finish-emo">' + s.icon + '</div><h3>' + s.name + ' complete! ' + '⭐'.repeat(hearts) + '</h3>' +
+    '<p class="recap">🧠 <b>Remember:</b> ' + s.recap + '</p>' +
+    '<p class="sub">Town stars: ⭐ ' + totalStars() + ' of 24 · 🪙 ' + coins + '</p>';
+  say(allDone ? '🏆 Congratulations! Town complete — you have ' + totalStars() + ' of 24 stars!' :
+                '✅ ' + s.name + ' complete! You have ' + totalStars() + ' of 24 stars.');
+  const next = (stageIdx + 1) % STAGES.length;
+  add('🚀 Next place: ' + STAGES[next].icon + ' ' + STAGES[next].name, 'button', 'wide', () => startStage(next));
+  add('🏠 Town map', 'button', 'wide', town);
+  add('↻ Replay ' + s.name + ' (new numbers!)', 'button', 'wide', () => startStage(stageIdx));
+  if (allDone) add('➡️ Part 2 Chapter 6: Constructions and Tilings', 'button', 'wide', () => { location.href = 'class7-part2-chapter-6.html'; });
+}
+
+
 // --- No guest mode (Dibin, 2026-12-27) ---
-// Class 7 Part 2 Chapter 5 Score Bars (updated game): Premium, Class 7 Pack/PIN/Admin/Free Mode after login.
+// Class 7 Part 2 Chapter 5: Connecting the Dots: Premium, Class 7 Pack/PIN/Admin/Free Mode after login. Guest = login screen, never play.
 function readGateAccess(){try{var school=JSON.parse(localStorage.getItem('dpMathSchoolSession_v1')||'null');if(school&&school.expiresAt&&Date.now()<Number(school.expiresAt))return 'full'}catch(e){}
 try{var rec=JSON.parse(localStorage.getItem('dp3dAccess_v1')||'null');if(rec&&rec.expiresAt&&Date.now()<Number(rec.expiresAt)){if(rec.class7===true)return 'full';return 'premium'}}catch(e){}return 'login'}
-function gateShow(html){$('gameCard').style.display='none';var g=$('gate');g.style.display='block';g.innerHTML=html}
-function loginGate(){gateShow('<div class="num">🔐</div><h2>Login required</h2>📊 Score Bars is for registered members. Class 7 Part 2 Chapter 5 is Premium after login/register.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.'+
-'<button class="wide" id="gateLogin">🔐 Login / Register Free</button><button class="wide" onclick="location.href=\'./\'">← Back to DP MATH WORLD</button>');
-$('gateLogin').onclick=function(){try{sessionStorage.setItem('dpPendingView_v1','class7-part2-town-5')}catch(e){}location.href='./#member-login'}}
-function premiumGate(){gateShow('<div class="num">🔒</div><h2>Premium chapter</h2>📊 Class 7 Part 2 Chapter 5 Score Bars is a Premium chapter, like the chapter quiz. Chapters 1–2 are free to play.'+
-'<button class="wide" id="gatePremium">⭐ Go Premium — Class 7 Pack ₹99/month</button>'+
-'<button class="wide" onclick="location.href=\'class7-chapter-2.html\'">🆓 Play Chapter 2 (Free)</button>'+
-'<button class="wide" onclick="location.href=\'./#portal\'">← Class 7 Chapters</button>');
-$('gatePremium').onclick=function(){window.open('https://wa.me/919747955576?text='+encodeURIComponent('Namaste, I want the DP MATH WORLD Class 7 Premium Pack (₹99/month).'),'_blank')}}
-function gateScreen(){const a=readGateAccess();if(a==='full')next();else if(a==='premium')premiumGate();else loginGate()}
+function loginGate(){hud();g.innerHTML='';say('');
+add('🔐','div','num');add('<h2>Login required</h2>🏘️ Score Town is for registered members. Class 7 Part 2 Chapter 5: Connecting the Dots is a Premium chapter, like the chapter quiz.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.');
+add('🔐 Login / Register Free','button','wide',()=>{try{sessionStorage.setItem('dpPendingView_v1','class7-part2-town-5')}catch(e){}location.href='./#member-login'});
+add('← Back to DP MATH WORLD','button','wide',()=>{location.href='./'})}
+function premiumGate(){hud();g.innerHTML='';say('');
+add('🔒','div','num');add('<h2>Premium chapter</h2>🏘️ Class 7 Part 2 Chapter 5: Connecting the Dots Score Town is a Premium chapter, like the chapter quiz. Chapters 1–2 are free to play.');
+add('⭐ Go Premium — Class 7 Pack ₹99/month','button','wide',()=>{window.open('https://wa.me/919747955576?text='+encodeURIComponent('Namaste, I want the DP MATH WORLD Class 7 Premium Pack (₹99/month).'),'_blank')});
+add('🆓 Play Chapter 1 (Free)','button','wide',()=>{location.href='class7-chapter-1.html'});
+add('← Class 7 Chapters','button','wide',()=>{location.href='./#portal'})}
+function gateScreen(){const a=readGateAccess();if(a==='full')town();else if(a==='premium')premiumGate();else loginGate()}
+$('home').onclick=gateScreen;
 gateScreen();
-</script><script src="town-shell.js?v=20261228-townshell1" defer></script><script src="town-audio.js?v=20261228-townshell1" defer></script>
+</script>
+<script src="town-shell.js?v=20261228-townc7games" defer></script><script src="town-audio.js?v=20261228-townc7games" defer></script>
 </body></html>

@@ -1,8 +1,12 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Class 7 Chapter 5: Parallel and Intersecting Lines — Road Builder Game | DP MATH WORLD</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Class 7 Chapter 5: Parallel and Intersecting Lines — Road Builder Town Game | DP MATH WORLD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <meta name="robots" content="noindex">
+<meta name="claude:search" content="A game journey through 8 places for CBSE Class 7 Parallel and Intersecting Lines: learn the chapter concepts by playing, guided then independent, with a boss level.">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#059669;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#e91e63;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}}
 :root[data-theme=dark]{color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}
 *{box-sizing:border-box}
@@ -33,47 +37,678 @@ button:disabled{opacity:.45;box-shadow:none}
 #msg{font-weight:700;min-height:2.6em;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:10px 14px;backdrop-filter:blur(10px)}
 @media(max-width:560px){#hud{padding:7px 7px}#home{padding:9px 10px}#st{padding:6px 8px;font-size:.92rem}main{padding:10px 10px 14px}.card{padding:18px 12px}button{padding:11px 14px}.back{font-size:.8rem;padding:9px 8px}}
 @media(prefers-reduced-motion:reduce){.emo{animation:none}button{transition:none}}
-
-.c{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:10px;margin:8px 0}
-#ctl button{width:auto;display:inline-block}#view button{width:auto;display:inline-block}
-#gate{display:none}.navlinks{margin-top:10px}#ask{font-weight:800;font-size:1.1rem}
-button.on{background:#e8590c}
-.dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}</style><link rel="stylesheet" href="town-shell.css?v=20261228-townshell1"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script></head><body><main>
+.dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}
+.bars{text-align:left;margin:8px auto;max-width:520px}.bar-row{display:flex;align-items:center;gap:8px;margin:6px 0}.bar-lab{width:110px;text-align:right;font-weight:700;font-size:.9em}.bar-track{flex:1;background:var(--glass2);border:1px solid var(--line);border-radius:999px;height:22px;overflow:hidden}.bar-fill{height:100%;background:var(--grad);border-radius:999px;min-width:8px}.bar-val{width:64px;font-weight:800}
+.rgrid{display:grid;gap:3px;justify-content:center;margin:8px auto}.rcell{width:26px;height:26px;border-radius:6px;background:linear-gradient(135deg,rgba(233,30,99,.55),rgba(37,99,235,.55));border:1px solid var(--line)}
+.shapebox{margin:8px auto;max-width:420px}.shapebox svg{width:100%;height:auto;max-height:150px}.shape-lab{font-weight:700;margin-top:4px}
+.seqrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.seqchip{background:var(--glass2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800}.seqchip.hl{background:var(--grad);color:#fff}
+table.dp-tab{margin:8px auto;border-collapse:collapse;background:var(--glass2);border-radius:12px;overflow:hidden}table.dp-tab th,table.dp-tab td{padding:8px 14px;border:1px solid var(--line);font-weight:700}
+</style><link rel="stylesheet" href="town-shell.css?v=20261228-townc7games"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script><style>
+/* Pilot game journey styles (Class 8 Ch.1) — theme-aware, phone-first */
+.card{justify-content:flex-start;padding:16px 16px 14px}
+.sub{color:var(--mut);font-weight:600;margin:.2em 0 .6em}
+.map{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:6px 0 4px}
+@media(min-width:640px){.map{grid-template-columns:repeat(4,1fr)}}
+.place{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;color:var(--ink);
+  background:var(--glass2);border:1px solid var(--line);border-radius:16px;padding:12px 8px;margin:0;
+  box-shadow:0 8px 22px rgba(10,16,60,.10)}
+.place:hover{border-color:var(--acc)}
+.place-icon{font-size:1.7rem;line-height:1.1}
+.place-name{font-weight:800;font-size:.95rem;line-height:1.2}
+.place small{color:var(--mut);font-weight:600;font-size:.76rem;line-height:1.25}
+.place-stars{font-size:.85rem;letter-spacing:2px}
+.stage-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800}
+.stage-count{color:var(--mut);font-size:.85rem;white-space:nowrap}
+.pbar{height:9px;border-radius:99px;background:var(--glass2);border:1px solid var(--line);overflow:hidden;margin:8px 0 4px}
+.pfill{height:100%;background:var(--grad);border-radius:99px;transition:width .4s}
+.step-title{margin:.35em 0 .1em;font-size:1.18rem}
+.prompt{margin:.2em 0 .4em;font-size:1.02rem}
+.arena{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0 2px}
+.arena-view{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.eq{font-weight:700;font-size:1rem;line-height:1.45}
+.eq small{color:var(--mut);font-weight:600}
+.tgrid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;width:min(228px,68vw);aspect-ratio:1}
+.tgrid-rect{width:min(300px,80vw);aspect-ratio:8/6}
+.tile{border-radius:22%;background:linear-gradient(145deg,#22c55e,#15803d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);animation:tilepop .35s both}
+.tile-new{background:linear-gradient(145deg,#fb923c,#ea580c)}
+@keyframes tilepop{from{transform:scale(.4);opacity:0}}
+.cube{position:relative;width:190px;height:168px;margin:26px 0 0 -30px}
+.clayer{position:absolute;left:34px;bottom:6px;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;width:118px;aspect-ratio:1}
+.ctile{border-radius:18%;background:linear-gradient(145deg,#38bdf8,#2563eb);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.chips{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 10px;
+  border-radius:13px;font-weight:800;font-size:1.15rem;color:var(--ink);background:var(--glass2);
+  border:2px solid var(--line)}
+.chip-btn{margin:0;box-shadow:none}
+.chip-paired{background:linear-gradient(145deg,#22c55e,#15803d);color:#fff;border-color:transparent}
+.chip-lonely{background:linear-gradient(145deg,#fb923c,#ea580c);color:#fff;border-color:transparent;animation:pulse 1.1s infinite}
+.chip-sel{border-color:var(--acc);transform:scale(1.12)}
+.chip-x{color:var(--mut);font-weight:800}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.nline{position:relative;width:min(420px,88vw);height:74px;margin-top:6px}
+.nline-bar{position:absolute;left:4%;right:4%;top:34px;height:6px;border-radius:99px;background:var(--grad)}
+.nline-end{position:absolute;top:44px;font-weight:800;line-height:1.15}
+.nline-end small{color:var(--mut);font-weight:700}
+.nline-mark{position:absolute;top:0;transform:translateX(-50%);font-weight:800;color:var(--acc);line-height:1.15}
+.opts{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;width:100%}
+.opt{min-width:104px;padding:13px 16px;margin:0;font-size:1.05rem;color:var(--ink);
+  background:var(--glass2);border:2px solid var(--line);border-radius:15px;box-shadow:0 6px 16px rgba(10,16,60,.10)}
+.opt:hover{border-color:var(--acc)}
+.opt-ok{background:linear-gradient(145deg,#22c55e,#15803d)!important;color:#fff!important;border-color:transparent!important;opacity:1!important}
+.opt-bad{opacity:.4}
+.stone{min-width:58px;border-radius:46% 54% 52% 48%/54% 46% 54% 46%}
+.stone-on{background:linear-gradient(145deg,#f59e0b,#d97706)!important;color:#fff!important;border-color:transparent!important}
+.stepper{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.step-btn{width:52px;height:52px;margin:0;padding:0;font-size:1.6rem;border-radius:50%}
+.step-val{font-weight:800;font-size:1.15rem;min-width:92px}
+.check-btn{margin:0;padding:13px 20px;font-size:1.02rem}
+.controls{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;min-height:50px}
+.next-btn{margin:0;padding:13px 26px;font-size:1.05rem;background:linear-gradient(135deg,#16a34a,#2563eb)}
+.hint-btn{margin:0;color:var(--ink);background:var(--glass2);border:1px solid var(--line);box-shadow:none}
+.recap{background:var(--glass2);border:1px solid var(--line);border-left:6px solid #16a34a;border-radius:14px;padding:12px 14px;text-align:left}
+.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none;z-index:9998}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+#msg{min-height:2.4em}
+@media(max-width:560px){
+  .card{padding:13px 11px 11px}
+  .place{padding:9px 6px}.place-icon{font-size:1.45rem}.place-name{font-size:.88rem}
+  .opt{min-width:92px;padding:12px 12px}
+  .cube{width:170px;height:150px}
+  .prompt{font-size:.98rem}
+}
+@media(prefers-reduced-motion:reduce){.tile,.chip-lonely,.pop{animation:none}.pfill{transition:none}}
+/* compact phone fit: play screen without scrolling */
+.card{flex:1;justify-content:center}
+@media(max-width:560px){
+  main{padding:8px 9px 10px}
+  .dp-brand{padding:6px 9px;margin-bottom:7px}
+  #hud{flex-wrap:nowrap;padding:6px 7px}
+  #hud>span{flex-wrap:nowrap;gap:5px}
+  .back{font-size:.78rem;padding:8px 7px}
+  #home{padding:8px 9px;font-size:.9rem}
+  #st{font-size:.85rem;padding:6px 8px;white-space:nowrap}
+  .dp-howto{padding:8px 12px;margin:7px 0}
+  .dp-howto summary{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card{margin:8px 0 8px;padding:12px 11px 10px}
+  #g h2{font-size:1.32rem;line-height:1.25}
+  .sub{font-size:.9rem}
+  .map{gap:7px}
+  .place{padding:7px 5px;gap:0}
+  .place-icon{font-size:1.25rem}
+  .place-name{font-size:.85rem}
+  .place small{font-size:.7rem}
+  .place-stars{font-size:.75rem}
+  .wide{padding:11px 14px;margin:7px 5px}
+  .tgrid{width:min(196px,56vw)}
+  .tgrid-rect{width:min(280px,78vw)}
+  .step-btn{width:46px;height:46px}
+  .check-btn{padding:11px 16px}
+  .controls{min-height:44px;margin-top:7px}
+  .chip{min-width:48px;height:48px}
+  .cube{height:140px;margin-top:20px}
+  #msg{min-height:2.2em;padding:8px 12px}
+}
+@media(max-width:560px){.dp-brand{margin-bottom:6px}.card{margin:6px 0 7px}#msg{min-height:2em}}
+@media(min-width:561px){.cube{height:150px;margin-top:20px}.card{padding:14px 16px 12px}}
+@media(max-width:560px){main{padding-bottom:6px}.dp-howto{margin:6px 0}}
+.finish-emo{font-size:2.5rem;line-height:1.15}
+.nline-end{text-align:left}.nline-end:last-child{text-align:right}
+@media(max-width:560px){.finish-emo{font-size:2.1rem}.recap{padding:10px 12px;font-size:.95rem}}
+</style></head><body><main>
 <div class="dp-brand"><img src="images/dp-logo.svg" alt="DP MATH WORLD logo"><span><span class="dp-brand-name">DP MATH WORLD</span><br><span class="dp-brand-sub">🏘️ Maths Town · Maths Made Easy</span></span><button type="button" class="dp-theme-btn" aria-label="Switch theme">☀️</button></div>
-<div id="hud"><span><a class="back" href="./#portal">← Class 7 Chapters</a></span><span id="st">🛣️ Road Builder</span></div>
-<div class="card" id="gameCard"><b id="hud2"></b><div class="c" id="ask"></div><div class="c" id="view"></div><div id="ctl"></div><div id="msg" role="status"></div>
-<div class="navlinks"><button class="wide" onclick="location.href='class7-chapter-4.html'">⬅️ Chapter 4: Expressions using Letter-Numbers</button>
-<button class="wide" onclick="location.href='class7-chapter-6.html'">➡️ Chapter 6: Number Play</button>
-</div>
-</div>
-<div class="card" id="gate"></div>
-<details class="dp-howto"><summary>▶ How to play — Road Builder</summary><p>Read the instruction on screen, then tap, choose or build your answer as the game asks. Watch the message after each move — it tells you if you are right. Sound is ON; tap 🔊 to turn it off.</p><p class="dp-howto-ml">സ്ക്രീനിലെ നിർദ്ദേശം വായിച്ച്, game ചോദിക്കുന്നതുപോലെ ഉത്തരം തിരഞ്ഞെടുക്കുകയോ ഉണ്ടാക്കുകയോ ചെയ്യൂ. ഓരോ നീക്കത്തിനും ശേഷം വരുന്ന message ശ്രദ്ധിക്കൂ. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details></main><script>
-const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-let score=0,life=3,round=0,lv=0,time=0;
-const say=t=>$('msg').textContent=t,hud=()=>$('hud2').textContent='🪙 '+score+' · Level '+(lv+1)+' · '+'❤️'.repeat(life)+' · ⏱️ '+time;
-function btn(t,f){const b=document.createElement('button');b.textContent=t;b.onclick=f;$('ctl').append(b);return b}
-function next(){lv=Math.min(2,Math.floor(round/3));time=60-lv*10;$('ctl').innerHTML='';hud();setup()}
-function win(){score+=10+Math.ceil(time/5);round++;say('🎉 Well done!'+(round%3===0&&round<9?' Level up!':''));next()}
-function lose(t){life--;say('😮 '+t);if(life>0)return next();time=0;hud();$('ctl').innerHTML='';$('ask').textContent='Game over. Coins: '+score;btn('Play again',()=>{score=round=0;life=3;say('');next()})}
-setInterval(()=>{if(life>0&&time>0&&!document.hidden){time--;hud();if(!time)lose('Time up!')}},1000);
-function setup(){const a=R(7,29)*5,goal=lv===1?a:180-a;let t=90;
-$('ask').textContent=['🛣️ A new road meets a straight road. One side is '+a+'°. Turn the road so the angle on the right is its linear pair.','🛣️ Two roads cross. One angle is '+a+'°. Build the vertically opposite angle.','🛣️ Parallel roads are cut by a third. One interior angle is '+a+'°. Build the other interior angle on the same side.'][lv];
-const draw=()=>{const r=t*Math.PI/180;$('view').innerHTML='<svg viewBox="-110 -110 220 125" width="100%"><path d="M-100 0H100M0 0L'+90*Math.cos(r)+' '+-90*Math.sin(r)+'" stroke="#333" stroke-width="10" fill="none"/></svg><div class="big">'+t+'°</div>'};draw();
-[15,5,-5,-15].forEach(s=>btn((s>0?'↺ +':'↻ ')+s+'°',()=>{t=Math.min(180,Math.max(0,t+s));draw()}));btn('🚧 Build',()=>t===goal?win():lose('The angle was '+goal+'°.'))}
+<div id="hud"><span><a class="back" href="./#portal">← Class 7 Chapters</a><button id="home">🏠 Town</button></span><span id="st"></span></div>
+<details class="dp-howto"><summary>▶ How to play — Road Builder Town</summary><p>Travel through 8 places in Road Builder Town. First watch or build the picture, then play the guided move, then solve on your own. Correct moves earn coins; wrong moves lose a heart (💡 Hint is always free). Finish a place to collect up to ⭐⭐⭐, then try the next place. Replay any place for new numbers!</p><p class="dp-howto-ml">8 സ്ഥലങ്ങളിലൂടെ സഞ്ചരിക്കൂ. ആദ്യം ചിത്രം കണ്ടു/ഉണ്ടാക്കി പഠിക്കൂ, പിന്നെ guided ആയി കളിക്കൂ, പിന്നെ സ്വന്തമായി ചെയ്യൂ. ശരിയായാൽ coins, തെറ്റിയാൽ ഒരു heart പോകും (💡 Hint സൗജന്യമാണ്). ഓരോ സ്ഥലവും തീർത്താൽ ⭐⭐⭐ വരെ കിട്ടും. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
+</main><script>
+/* DP MATH WORLD Maths Town game journey Class 7 Chapter 5: Parallel and Intersecting Lines (2026-12-28) pilot pattern */
+const $ = i => document.getElementById(i), g = $('g');
+let coins = 0, hearts = 3, stars = [0,0,0,0,0,0,0,0];
+let stageIdx = 0, stepIdx = 0, steps = [], tried = false, solved = false, replayStage = false;
+try {
+  const s = JSON.parse(localStorage.getItem('dpClass7Town5_v1') || localStorage.getItem('c7ch5'));
+  if (s) { coins = s.c || 0; if (s.v === 2 && Array.isArray(s.s)) stars = stars.map((_, i) => s.s[i] || 0); }
+} catch (e) {}
+const hud = () => $('st').textContent = '🪙 ' + coins + '  ' + '❤️'.repeat(Math.max(hearts, 0));
+const say = t => $('msg').innerHTML = t;
+function add(h, tag = 'div', cls, fn, parent) {
+  const e = document.createElement(tag); e.innerHTML = h;
+  if (cls) e.className = cls; if (fn) e.onclick = fn;
+  (parent || g).append(e); return e;
+}
+function save() { try { localStorage.setItem('dpClass7Town5_v1', JSON.stringify({ c: coins, s: stars, v: 2 })); } catch (e) {} }
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function shuffle(a) { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
+function confetti(n) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i = 0; i < (n || 14); i++) {
+    const e = document.createElement('span'); e.className = 'pop';
+    e.textContent = ['🎉', '⭐', '🪙', '🌱'][i % 4];
+    e.style.left = Math.random() * 92 + 'vw'; e.style.animationDelay = Math.random() / 2 + 's';
+    document.body.append(e); setTimeout(() => e.remove(), 2600);
+  }
+}
+
+/* ---------- visual builders (the teaching pictures) ---------- */
+function tileGrid(n, mode) {
+  // mode: 'border' highlights the newest L-shaped border; 'plain' all tiles
+  let cells = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    const border = mode === 'border' && (r === n - 1 || c === n - 1);
+    cells += '<span class="tile' + (border ? ' tile-new' : '') + '"></span>';
+  }
+  return '<div class="tgrid" style="--n:' + n + '" aria-hidden="true">' + cells + '</div>';
+}
+function cubeView(edge, layers) {
+  layers = layers == null ? edge : layers;
+  let out = '<div class="cube" aria-hidden="true">';
+  for (let l = 0; l < layers; l++) {
+    let cells = '';
+    for (let i = 0; i < edge * edge; i++) cells += '<span class="ctile"></span>';
+    out += '<div class="clayer" style="--n:' + edge + ';transform:translate(' + (l * 13) + 'px,' + (-l * 13) + 'px);opacity:' + (0.45 + 0.55 * (l + 1) / Math.max(layers, 1)) + '">' + cells + '</div>';
+  }
+  return out + '</div>';
+}
+function chips(factors, paired, selected) {
+  return '<div class="chips">' + factors.map((f, i) =>
+    '<span class="chip' + (paired && paired[i] ? ' chip-paired' : '') + (selected === i ? ' chip-sel' : '') + '">' + f + '</span>').join('<span class="chip-x">×</span>') + '</div>';
+}
+function numberLine(loSq, hiSq, mark, lo, hi) {
+  const pos = Math.round((mark - loSq) / (hiSq - loSq) * 100);
+  return '<div class="nline" aria-hidden="true"><div class="nline-bar"></div>' +
+    '<span class="nline-end" style="left:0">' + lo + '<br><small>' + lo + '²=' + loSq + '</small></span>' +
+    '<span class="nline-mark" style="left:max(28px,min(calc(100% - 28px),' + pos + '%))">▼<br>√' + mark + '</span>' +
+    '<span class="nline-end" style="right:0">' + hi + '<br><small>' + hi + '²=' + hiSq + '</small></span></div>';
+}
+const eq = t => '<div class="eq">' + t + '</div>';
+
+/* ---------- step interaction helpers ---------- */
+function choiceStep(arena, api, options) {
+  const box = add('', 'div', 'opts', null, arena);
+  shuffle(options).forEach(o => {
+    const b = add(o.t, 'button', 'opt', () => {
+      if (solved) return;
+      if (o.ok) { b.classList.add('opt-ok'); box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(o.why); }
+      else { b.disabled = true; b.classList.add('opt-bad'); api.bad(o.why || 'Look at the picture again and try another one.'); }
+    }, box);
+  });
+}
+function stepperStep(arena, api, cfg) {
+  // cfg: start, min, max, target, render(v)->html, checkWhy(v)->msg, tooLow, tooHigh
+  let v = cfg.start;
+  const view = add('', 'div', 'arena-view', null, arena);
+  const row = add('', 'div', 'stepper', null, arena);
+  const minus = add('−', 'button', 'step-btn', () => { if (!solved && v > cfg.min) { v--; paint(); } }, row);
+  minus.setAttribute('aria-label', 'Decrease');
+  const val = add('', 'span', 'step-val', null, row);
+  const plus = add('+', 'button', 'step-btn', () => { if (!solved && v < cfg.max) { v++; paint(); } }, row);
+  plus.setAttribute('aria-label', 'Increase');
+  add(cfg.checkLabel || '✔ Check my build', 'button', 'check-btn', () => {
+    if (solved) return;
+    if (v === cfg.target) api.ok(cfg.checkWhy(v));
+    else api.bad(v < cfg.target ? cfg.tooLow(v) : cfg.tooHigh(v));
+  }, row);
+  function paint() { val.textContent = cfg.valLabel ? cfg.valLabel(v) : v; view.innerHTML = cfg.render(v); }
+  paint();
+}
+function multiStep(arena, api, items, correct, whyOk, whyBad) {
+  const chosen = new Set();
+  const box = add('', 'div', 'opts opts-stones', null, arena);
+  shuffle(items).forEach(v => {
+    const b = add(String(v), 'button', 'opt stone', () => {
+      if (solved) return;
+      if (chosen.has(v)) { chosen.delete(v); b.classList.remove('stone-on'); }
+      else { chosen.add(v); b.classList.add('stone-on'); }
+    }, box);
+  });
+  add('✔ Check my stones', 'button', 'check-btn', () => {
+    if (solved) return;
+    const ok = chosen.size === correct.length && correct.every(v => chosen.has(v));
+    if (ok) { box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(whyOk); }
+    else api.bad(whyBad);
+  }, arena);
+}
+function demoStep(arena, api, html, btnLabel) {
+  add(html, 'div', 'arena-view', null, arena);
+  add(btnLabel || 'I see it — my turn ▶', 'button', 'check-btn', () => { if (!solved) api.ok(''); }, arena);
+}
+
+/* ---------- the 8 places ---------- */
+
+function bars(pairs){const mx=Math.max(...pairs.map(p=>p[1]),1);return '<div class="bars">'+pairs.map(p=>'<div class="bar-row"><span class="bar-lab">'+p[0]+'</span><span class="bar-track"><span class="bar-fill" style="display:block;width:'+Math.max(4,Math.round(p[1]/mx*100))+'%"></span></span><span class="bar-val">'+p[1]+'</span></div>').join('')+'</div>'}
+function rectView(w,h,lw,lh){const dw=Math.min(w,12),dh=Math.min(h,10);let c='';for(let i=0;i<dw*dh;i++)c+='<span class="rcell"></span>';return '<div class="rgrid" style="grid-template-columns:repeat('+dw+',26px)">'+c+'</div>'+eq((lw||w)+' × '+(lh||h))}
+function shapeView(kind,labels){const P={parallelogram:'70,30 270,30 310,150 110,150',rhombus:'190,15 320,90 190,165 60,90',kite:'190,10 290,80 190,175 90,80',trapezium:'110,35 270,35 320,150 60,150',triangle:'190,20 320,160 60,160',rectangle:'70,35 310,35 310,150 70,150',square:'110,20 270,20 270,165 110,165'};const pts=P[kind]||P.rectangle;return '<div class="shapebox"><svg viewBox="0 0 380 190" role="img" aria-label="'+kind+'"><polygon points="'+pts+'" fill="rgba(124,58,237,.28)" stroke="#e91e63" stroke-width="4" stroke-linejoin="round"/></svg><div class="shape-lab">'+(labels||kind)+'</div></div>'}
+function seqView(items,hl){return '<div class="seqrow">'+items.map((x,i)=>'<span class="seqchip'+(i===hl?' hl':'')+'">'+x+'</span>').join('')+'</div>'}
+function tableView(rows){return '<table class="dp-tab">'+rows.map((r,i)=>'<tr>'+r.map(c=>i?'<td>'+c+'</td>':'<th>'+c+'</th>').join('')+'</tr>').join('')+'</table>'}
+
+/* DP MATH WORLD — Maths Town, Class 7 Part 1 Chapter 5 Parallel and Intersecting Lines.
+   Road Builder Town. 8 places, 32 steps: teach with diagrams first, guided, independent.
+   Coverage: angle types; intersecting lines; vertically opposite angles;
+   linear pair / supplementary; complementary; transversal; corresponding,
+   alternate interior and co-interior angles; testing whether lines are parallel. */
+const STAGES = [
+{ icon: '🧭', name: 'Angle Types Junction', concept: 'Acute, right, obtuse, straight, reflex',
+  recap: 'Acute: less than 90°. Right: exactly 90°. Obtuse: between 90° and 180°. Straight: 180°. Reflex: between 180° and 360°.',
+  steps: () => {
+    const show = (a, html) => { if (typeof add === 'function') add(html, 'div', 'arena-view', null, a); };
+    const acute = pick([35, 55, 70]), obtuse = pick([115, 140, 160]), reflex = pick([210, 250, 300]);
+    return [
+    { title: 'Roads meet at angles', hint: 'Compare every angle with the square corner: 90°.',
+      prompt: 'Where two roads meet, an <b>angle</b> opens. Its size gives it a name!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Angle type', 'Size', 'Picture in words'],
+          ['Acute', 'less than 90°', 'narrow opening, like a slice of cake'],
+          ['Right', 'exactly 90°', 'square corner ┐'],
+          ['Obtuse', 'more than 90°, less than 180°', 'wide opening'],
+          ['Straight', 'exactly 180°', 'a straight road ─────'],
+          ['Reflex', 'more than 180°, less than 360°', 'the big way round']]) +
+        eq('Full turn = <b>360°</b>. Half turn (straight line) = <b>180°</b>. Quarter turn (right angle) = <b>90°</b>.')) },
+    { title: 'Name that opening', hint: acute + '° is smaller than a square corner of 90°.',
+      prompt: 'A road junction opens by <b>' + acute + '°</b>. What type of angle is it?',
+      render: (a, api) => { show(a, bars([['this angle', acute], ['right angle', 90], ['straight angle', 180]]));
+        choiceStep(a, api, [
+          { t: 'Acute angle', ok: true, why: acute + '° is less than 90°, so it is an <b>acute angle</b> — a narrow opening.' },
+          { t: 'Obtuse angle', why: 'Obtuse angles are wider than 90°. ' + acute + '° is narrower than a square corner.' },
+          { t: 'Right angle', why: 'A right angle is exactly 90°. This one is ' + acute + '°.' },
+          { t: 'Reflex angle', why: 'Reflex angles exceed 180° — the big way round. ' + acute + '° is small.' } ]); } },
+    { title: 'Sort the junction stones', hint: 'Obtuse means between 90° and 180° — check each size.',
+      prompt: 'Tap <b>every obtuse angle</b>, then check.',
+      render: (a, api) => { show(a, seqView(['90° square corner', 'obtuse: 90°–180°', '180° straight'], 1));
+        multiStep(a, api,
+          [obtuse + '°', '95°', '179°', '90°', '45°', '180°'],
+          [obtuse + '°', '95°', '179°'],
+          'Obtuse angles sit strictly between 90° and 180°: ' + obtuse + '°, 95° and 179° all qualify.',
+          'One stone is wrong. 90° is right, 45° is acute and 180° is straight — obtuse is between 90° and 180°.'); } },
+    { title: 'The big way round', hint: 'Reflex is more than a straight angle but less than a full turn.',
+      prompt: 'A roundabout sign turns through <b>' + reflex + '°</b>. This angle is…?',
+      render: (a, api) => { show(a, bars([['straight angle', 180], ['this angle', reflex], ['full turn', 360]]));
+        choiceStep(a, api, [
+          { t: 'Reflex angle', ok: true, why: reflex + '° is between 180° and 360°, so it is a <b>reflex angle</b> — measured the big way round.' },
+          { t: 'Obtuse angle', why: 'Obtuse stops at 180°. ' + reflex + '° goes beyond a straight line.' },
+          { t: 'Straight angle', why: 'A straight angle is exactly 180°, a straight road. This turn is bigger.' },
+          { t: 'Acute angle', why: 'Acute is under 90°. ' + reflex + '° is more than half a full turn.' } ]); } }
+    ];
+  } },
+{ icon: '✖️', name: 'Intersecting Crossroads', concept: 'Vertically opposite angles are equal',
+  recap: 'When two lines intersect, opposite (vertically opposite) angles are equal. Adjacent angles on a straight line add to 180°.',
+  steps: () => {
+    const show = (a, html) => { if (typeof add === 'function') add(html, 'div', 'arena-view', null, a); };
+    const ang = pick([50, 65, 115, 130]);
+    return [
+    { title: 'Two roads cross', hint: 'Look at angles facing each other across the crossing point.',
+      prompt: 'Two straight roads <b>intersect</b> (cross) at one point, making 4 angles. Opposite ones are twins!',
+      render: (a, api) => demoStep(a, api,
+        eq('Diagram — lines AB and CD cross at O:<br><pre style="font-size:20px;line-height:1.2">C \\       / B<br>   \\  ∠2 /<br> A ─── O ─── D<br>   /  ∠4 \\<br>  /       \\</pre>∠1 (top, between A-side and C) faces ∠4 (bottom) — <b>vertically opposite</b>.<br>∠2 faces its opposite too. <b>Vertically opposite angles are always equal.</b>') +
+        seqView(['∠1', '∠2', 'opposite ∠1', 'opposite ∠2'], 0)) },
+    { title: 'Opposite twin', hint: 'The angle directly across the crossing copies the first one.',
+      prompt: 'Two lines intersect. One angle is <b>' + ang + '°</b>. What is the <b>vertically opposite angle</b>?',
+      render: (a, api) => { show(a, eq('Crossing point O: top angle = ' + ang + '° &nbsp;•&nbsp; bottom angle (opposite) = ?'));
+        choiceStep(a, api, [
+          { t: ang + '°', ok: true, why: '<b>Vertically opposite angles are equal</b>, so the angle across the crossing is also ' + ang + '°.' },
+          { t: (180 - ang) + '°', why: 'That is the <i>adjacent</i> angle beside it (they form a linear pair summing to 180°). Opposite angles are equal.' },
+          { t: '90°', why: 'Only perpendicular lines make 90° at a crossing. Here the opposite angle copies ' + ang + '°.' },
+          { t: (ang + 20) + '°', why: 'No growing across the crossing — opposite angles match exactly.' } ]); } },
+    { title: 'All four angles', hint: 'Opposite pairs equal; neighbours add to 180°. One angle tells all four.',
+      prompt: 'At a crossing, one angle is <b>' + ang + '°</b>. Set the <b>adjacent angle</b> next to it.',
+      render: (a, api) => stepperStep(a, api, { start: 180 - ang - 15, min: 10, max: 170, target: 180 - ang,
+        valLabel: v => 'adjacent angle ' + v + '°',
+        render: v => eq('Around point O: ' + ang + '°, ' + v + '°, ' + ang + '° (opposite), ' + (180 - ang) + '° (opposite)') +
+          seqView([ang + '°', v + '°', ang + '°', (180 - ang) + '°'], 1) +
+          eq('Neighbours on a straight line: ' + ang + '° + ' + v + '° = <b>' + (ang + v) + '°</b> &nbsp;(goal: 180°)'),
+        checkWhy: () => 'Adjacent angles form a linear pair: ' + ang + '° + ' + (180 - ang) + '° = 180°. So the four angles are ' + ang + '°, ' + (180 - ang) + '°, ' + ang + '°, ' + (180 - ang) + '°.',
+        tooLow: v => ang + '° + ' + v + '° = ' + (ang + v) + '° — short of a straight line (180°). Open it wider.',
+        tooHigh: v => ang + '° + ' + v + '° = ' + (ang + v) + '° — past a straight line. Close it a little.' }) },
+    { title: 'Crossing stones', hint: 'Opposite equal, neighbours supplementary, full turn around a point.',
+      prompt: 'Tap <b>every true statement</b> about two intersecting lines, then check.',
+      render: (a, api) => { show(a, eq('Two lines cross at O, making 4 angles.'));
+        multiStep(a, api,
+          ['Vertically opposite angles are equal', 'Adjacent angles add to 180°', 'All 4 angles add to 360°', 'All 4 angles are always 90°', 'Opposite angles add to 90°'],
+          ['Vertically opposite angles are equal', 'Adjacent angles add to 180°', 'All 4 angles add to 360°'],
+          'Opposite angles equal, neighbours form a linear pair (180°), and around a point the total is 360°.',
+          'One stone is wrong. All 90° happens only for perpendicular lines, and opposite angles are equal — not summing to 90°.'); } }
+    ];
+  } },
+{ icon: '➖', name: 'Linear Pair Lane', concept: 'Angles on a straight line sum to 180°',
+  recap: 'A linear pair sits on a straight line and adds to 180°. Two angles adding to 180° are supplementary.',
+  steps: () => {
+    const show = (a, html) => { if (typeof add === 'function') add(html, 'div', 'arena-view', null, a); };
+    const ang = pick([55, 70, 105, 125]);
+    const x = pick([20, 25, 30]);
+    return [
+    { title: 'Sharing a straight road', hint: 'A ray standing on a straight line splits 180° into two parts.',
+      prompt: 'A signpost ray stands on a straight road, making two angles side by side — a <b>linear pair</b>.',
+      render: (a, api) => demoStep(a, api,
+        eq('Diagram — ray OC stands on straight line AB:<br><pre style="font-size:20px;line-height:1.2">        C<br>       /<br>  ∠1  /  ∠2<br>A ───O──── B</pre>∠1 + ∠2 = <b>180°</b> (angles on a straight line).<br>Any two angles adding to 180° are called <b>supplementary</b> angles.') +
+        seqView(['∠1', '+ ∠2', '= 180°'], 2)) },
+    { title: 'Complete the straight line', hint: 'The pair must total 180°.',
+      prompt: 'One angle of a linear pair is <b>' + ang + '°</b>. Set its <b>partner angle</b>.',
+      render: (a, api) => stepperStep(a, api, { start: 180 - ang - 20, min: 10, max: 170, target: 180 - ang,
+        valLabel: v => 'partner ' + v + '°',
+        render: v => eq('Straight line: ' + ang + '° + ' + v + '° = <b>' + (ang + v) + '°</b> &nbsp;(goal: 180°)') +
+          bars([['known angle', ang], ['your partner', v], ['straight line', 180]]),
+        checkWhy: () => 'Linear pair: partner = 180° − ' + ang + '° = <b>' + (180 - ang) + '°</b>. The two are supplementary.',
+        tooLow: v => ang + '° + ' + v + '° = ' + (ang + v) + '° — not yet a straight line. Open wider.',
+        tooHigh: v => ang + '° + ' + v + '° = ' + (ang + v) + '° — bent past straight. Close a little.' }) },
+    { title: 'Supplementary partners', hint: 'Supplementary means the pair adds to 180°, wherever they are.',
+      prompt: 'Which angle is <b>supplementary</b> to <b>' + ang + '°</b>?',
+      render: (a, api) => { show(a, tableView([['Angle', 'Partner needed', 'Total'], [ang + '°', '?', '180°']]));
+        choiceStep(a, api, [
+          { t: (180 - ang) + '°', ok: true, why: ang + '° + ' + (180 - ang) + '° = 180°, so they are <b>supplementary</b>.' },
+          { t: Math.abs(90 - ang) + '°', why: 'That is linked to 90° (complementary thinking). Supplementary pairs reach 180°, so the partner is 180° − ' + ang + '°.' },
+          { t: ang + '°', why: 'Equal angles are vertically opposite partners. Supplementary needs a total of 180°: ' + ang + '° + ' + ang + '° is not 180° here.' },
+          { t: (ang + 30) + '°', why: ang + '° + ' + (ang + 30) + '° overshoots 180°. The partner is 180° − ' + ang + '°.' } ]); } },
+    { title: 'Algebra on the straight line', hint: 'The two expressions together make 180°. Solve for x first.',
+      prompt: 'A linear pair has angles <b>(3x)°</b> and <b>(2x + ' + (180 - 5 * x) + ')°</b>. What is <b>x</b>?',
+      render: (a, api) => { show(a, eq('Straight line: 3x + (2x + ' + (180 - 5 * x) + ') = 180 &nbsp;→&nbsp; 5x + ' + (180 - 5 * x) + ' = 180'));
+        choiceStep(a, api, [
+          { t: 'x = ' + x, ok: true, why: '5x + ' + (180 - 5 * x) + ' = 180 → 5x = ' + (5 * x) + ' → x = <b>' + x + '</b>. Angles: ' + (3 * x) + '° and ' + (180 - 3 * x) + '°, summing to 180° ✓.' },
+          { t: 'x = ' + (x + 10), why: 'Test it: 5 × ' + (x + 10) + ' + ' + (180 - 5 * x) + ' is more than 180. Solve 5x = ' + (5 * x) + '.' },
+          { t: 'x = 36', why: '36 comes from 180 ÷ 5, forgetting the +' + (180 - 5 * x) + '. Subtract it first: 5x = ' + (5 * x) + '.' },
+          { t: 'x = ' + (3 * x), why: 'That is the size of the 3x angle, not x itself. x = ' + x + '.' } ]); } }
+    ];
+  } },
+{ icon: '📐', name: 'Complementary Corner', concept: 'Angles summing to 90°',
+  recap: 'Two angles adding to 90° are complementary. Supplementary pairs add to 180° — do not mix them up!',
+  steps: () => {
+    const show = (a, html) => { if (typeof add === 'function') add(html, 'div', 'arena-view', null, a); };
+    const ang = pick([25, 35, 55, 65]);
+    return [
+    { title: 'Sharing a square corner', hint: 'A ray inside a right angle splits 90° into two parts.',
+      prompt: 'A diagonal path splits a square corner (90°) into two angles. Partners like these are <b>complementary</b>.',
+      render: (a, api) => demoStep(a, api,
+        eq('Diagram — ray inside a right angle:<br><pre style="font-size:20px;line-height:1.2">|\\<br>| \\  ∠2<br>|∠1\\<br>└──────</pre>∠1 + ∠2 = <b>90°</b> → complementary angles.<br>Compare: <b>supplementary</b> = 180° (straight line). <b>C</b>omplementary → <b>C</b>orner (90°).') +
+        tableView([['Pair name', 'Total', 'Picture'], ['Complementary', '90°', 'square corner'], ['Supplementary', '180°', 'straight line']])) },
+    { title: 'Complete the corner', hint: 'The pair must total exactly 90°.',
+      prompt: 'One complementary angle is <b>' + ang + '°</b>. Set its <b>partner</b>.',
+      render: (a, api) => stepperStep(a, api, { start: Math.max(5, 90 - ang - 15), min: 5, max: 85, target: 90 - ang,
+        valLabel: v => 'partner ' + v + '°',
+        render: v => bars([['known angle', ang], ['your partner', v], ['right angle', 90]]) +
+          eq(ang + '° + ' + v + '° = <b>' + (ang + v) + '°</b> &nbsp;(goal: 90°)'),
+        checkWhy: () => 'Complementary partner = 90° − ' + ang + '° = <b>' + (90 - ang) + '°</b>. Together they fill the square corner.',
+        tooLow: v => ang + '° + ' + v + '° = ' + (ang + v) + '° — corner not filled yet. Open wider.',
+        tooHigh: v => ang + '° + ' + v + '° = ' + (ang + v) + '° — past the square corner. Close a little.' }) },
+    { title: 'Which pair is complementary?', hint: 'Add each pair: complementary totals exactly 90°.',
+      prompt: 'Tap <b>every complementary pair</b>, then check.',
+      render: (a, api) => { show(a, tableView([['Pair', 'Total'], ['40° and 50°', '90°'], ['60° and 120°', '180°'], ['25° and 65°', '?']]));
+        multiStep(a, api,
+          ['40° and 50°', '25° and 65°', '60° and 120°', '30° and 70°', '90° and 90°'],
+          ['40° and 50°', '25° and 65°'],
+          '40° + 50° = 90° and 25° + 65° = 90° — both complementary. 60° + 120° = 180° is supplementary.',
+          'One stone is wrong. Complementary must total exactly 90°; 180° pairs are supplementary.'); } },
+    { title: 'Corner or straight line?', hint: 'First decide the total: 90° for complementary, 180° for supplementary.',
+      prompt: 'An angle is <b>' + ang + '°</b>. Its <b>supplement</b> minus its <b>complement</b> equals…?',
+      render: (a, api) => { show(a, tableView([['Partner', 'Working', 'Size'], ['Complement', '90° − ' + ang + '°', (90 - ang) + '°'], ['Supplement', '180° − ' + ang + '°', (180 - ang) + '°']]));
+        choiceStep(a, api, [
+          { t: '90°', ok: true, why: 'Supplement = ' + (180 - ang) + '°, complement = ' + (90 - ang) + '°. Difference = ' + (180 - ang) + '° − ' + (90 - ang) + '° = <b>90°</b> — always, for any acute angle!' },
+          { t: '180°', why: 'That is the supplementary total itself. Subtract: ' + (180 - ang) + '° − ' + (90 - ang) + '°.' },
+          { t: (2 * ang) + '°', why: 'The angle cancels out in the subtraction: (180 − ' + ang + ') − (90 − ' + ang + ') = 90.' },
+          { t: '0°', why: 'Supplement and complement are different sizes — they differ by exactly 90°.' } ]); } }
+    ];
+  } },
+{ icon: '🛣️', name: 'Transversal Toll Gate', concept: 'A transversal cuts two lines',
+  recap: 'A transversal crosses two lines, making 8 angles: 4 at each crossing. Interior angles lie between the two lines; exterior angles lie outside.',
+  steps: () => {
+    const show = (a, html) => { if (typeof add === 'function') add(html, 'div', 'arena-view', null, a); };
+    return [
+    { title: 'One road cuts two roads', hint: 'Count the angles at each crossing: 4 + 4 = 8.',
+      prompt: 'A <b>transversal</b> is a line that crosses two other lines. It creates <b>8 angles</b> to name!',
+      render: (a, api) => demoStep(a, api,
+        eq('Diagram — transversal t cuts lines l and m:<br><pre style="font-size:18px;line-height:1.25">      t<br>  ∠1 / ∠2<br>l ──/──────<br>  ∠3 / ∠4     ← between l and m: INTERIOR<br>    /<br>  ∠5 / ∠6     ← between l and m: INTERIOR<br>m ─/───────<br>  ∠7 / ∠8</pre>Interior angles (between l and m): ∠3, ∠4, ∠5, ∠6.<br>Exterior angles (outside): ∠1, ∠2, ∠7, ∠8.') +
+        seqView(['line l', 'transversal t', 'line m', '8 angles'], 3)) },
+    { title: 'Inside or outside?', hint: 'Interior means trapped between the two lines l and m.',
+      prompt: 'In the diagram, which angles are <b>interior angles</b>?',
+      render: (a, api) => { show(a, eq('l ──────<br>∠3 ∠4 &nbsp;(just below l)<br>∠5 ∠6 &nbsp;(just above m)<br>m ──────'));
+        choiceStep(a, api, [
+          { t: '∠3, ∠4, ∠5, ∠6', ok: true, why: 'Interior angles lie <b>between</b> lines l and m: ∠3, ∠4 below l and ∠5, ∠6 above m.' },
+          { t: '∠1, ∠2, ∠7, ∠8', why: 'Those are the exterior angles, outside the strip between l and m.' },
+          { t: '∠1, ∠2, ∠3, ∠4', why: 'That is all four angles at the top crossing — two interior, two exterior.' },
+          { t: '∠3 and ∠6 only', why: '∠4 and ∠5 are also between the lines. There are 4 interior angles.' } ]); } },
+    { title: 'Same corner, two crossings', hint: 'Corresponding angles sit in the same relative position at each crossing.',
+      prompt: '∠2 (top right at line l) and ∠6 (top right at line m) are in the <b>same relative corner</b>. They are called…?',
+      render: (a, api) => { show(a, tableView([['Crossing', 'Top-left', 'Top-right', 'Bottom-left', 'Bottom-right'],
+          ['at l', '∠1', '∠2', '∠3', '∠4'], ['at m', '∠5', '∠6', '∠7', '∠8']]));
+        choiceStep(a, api, [
+          { t: 'Corresponding angles', ok: true, why: '<b>Corresponding angles</b> occupy the same relative position at each crossing — like ∠2 and ∠6, both top-right. Pairs: ∠1-∠5, ∠2-∠6, ∠3-∠7, ∠4-∠8.' },
+          { t: 'Vertically opposite angles', why: 'Vertically opposite angles share one crossing point. ∠2 and ∠6 are at different crossings.' },
+          { t: 'Linear pair', why: 'A linear pair shares a straight line at one crossing. These are at two crossings.' },
+          { t: 'Complementary angles', why: 'Complementary means summing to 90°. Position names come first: same corner = corresponding.' } ]); } },
+    { title: 'Name the pairs', hint: 'Alternate = opposite sides of transversal; co-interior = same side, both interior.',
+      prompt: 'Tap <b>every true naming</b> from the diagram, then check.',
+      render: (a, api) => { show(a, eq('Interior: ∠3 ∠4 (at l) and ∠5 ∠6 (at m). Transversal t runs between them.'));
+        multiStep(a, api,
+          ['∠4 and ∠5 are alternate interior angles', '∠3 and ∠6 are alternate interior angles', '∠4 and ∠6 are co-interior angles', '∠1 and ∠5 are corresponding angles', '∠1 and ∠8 are alternate interior angles'],
+          ['∠4 and ∠5 are alternate interior angles', '∠3 and ∠6 are alternate interior angles', '∠4 and ∠6 are co-interior angles', '∠1 and ∠5 are corresponding angles'],
+          'Alternate interior pairs (opposite sides of t, between lines): ∠4-∠5 and ∠3-∠6. Co-interior (same side): ∠4-∠6. Corresponding: ∠1-∠5.',
+          'One stone is wrong. ∠1 and ∠8 are exterior, so they cannot be alternate <i>interior</i> angles.'); } }
+    ];
+  } },
+{ icon: '🚦', name: 'Corresponding & Alternate Avenue', concept: 'Equal angles between parallels',
+  recap: 'When a transversal cuts parallel lines, corresponding angles are equal and alternate interior angles are equal.',
+  steps: () => {
+    const show = (a, html) => { if (typeof add === 'function') add(html, 'div', 'arena-view', null, a); };
+    const ang = pick([65, 75, 110, 125]);
+    const alt = pick([55, 70, 115]);
+    return [
+    { title: 'Parallel roads, equal corners', hint: 'Parallel lines never meet and keep the same direction — so corners copy.',
+      prompt: 'Now the two roads are <b>parallel</b> (l ∥ m). The transversal finds equal angles everywhere!',
+      render: (a, api) => demoStep(a, api,
+        eq('Diagram — l ∥ m, transversal t:<br><pre style="font-size:18px;line-height:1.25">      t<br>l ──/──────   ∠2 (top-right)<br>    /<br>m ─/───────   ∠6 (top-right) = ∠2 ✓ corresponding<br>Interior alternate pair: ∠4 (at l) = ∠5 (at m) ✓</pre>') +
+        tableView([['Angle pair', 'When l ∥ m', 'Example'],
+          ['Corresponding', 'equal', '∠2 = ∠6'],
+          ['Alternate interior', 'equal', '∠4 = ∠5'],
+          ['Co-interior', 'add to 180°', '∠4 + ∠6 = 180°']])) },
+    { title: 'Corresponding copy', hint: 'Same relative corner at each parallel line — the angle copies exactly.',
+      prompt: 'Lines l and m are <b>parallel</b>. A corresponding angle at l is <b>' + ang + '°</b>. The matching angle at m is…?',
+      render: (a, api) => { show(a, eq('l ∥ m &nbsp;•&nbsp; top-right at l = ' + ang + '° &nbsp;•&nbsp; top-right at m = ?'));
+        choiceStep(a, api, [
+          { t: ang + '°', ok: true, why: '<b>Corresponding angles between parallel lines are equal</b>: both measure ' + ang + '°.' },
+          { t: (180 - ang) + '°', why: 'That is the supplementary neighbour. Corresponding angles copy, not supplement.' },
+          { t: '90°', why: 'Only if the transversal is perpendicular. Here it copies ' + ang + '°.' },
+          { t: 'Cannot tell', why: 'Parallel lines guarantee it: corresponding angles are equal.' } ]); } },
+    { title: 'Alternate interior twins', hint: 'Alternate interior angles zigzag across the transversal — and match.',
+      prompt: 'Between parallel lines, one alternate interior angle is <b>' + alt + '°</b>. Set the <b>alternate interior angle</b> on the other side.',
+      render: (a, api) => stepperStep(a, api, { start: Math.max(10, alt - 20), min: 10, max: 170, target: alt,
+        valLabel: v => 'alternate angle ' + v + '°',
+        render: v => eq('l ∥ m &nbsp;•&nbsp; interior angle at l = ' + alt + '° &nbsp;•&nbsp; alternate interior at m = ' + v + '°') +
+          seqView(['∠ at l: ' + alt + '°', 'zigzag across t', '∠ at m: ' + v + '°'], 1),
+        checkWhy: () => '<b>Alternate interior angles between parallel lines are equal</b>: both are ' + alt + '°. The Z-shape hides equal angles!',
+        tooLow: v => v + '° is smaller than ' + alt + '°. Alternate interior angles match exactly.',
+        tooHigh: v => v + '° is bigger than ' + alt + '°. Alternate interior angles match exactly.' }) },
+    { title: 'Two hops to the answer', hint: 'Corresponding angle copies; its neighbour on a straight line supplements.',
+      prompt: 'Parallel lines: an angle at l is <b>' + ang + '°</b>. At m, the angle <b>adjacent to its corresponding angle</b> measures…?',
+      render: (a, api) => { show(a, seqView(['at l: ' + ang + '°', 'corresponding at m: ' + ang + '°', 'adjacent to it: ?'], 2));
+        choiceStep(a, api, [
+          { t: (180 - ang) + '°', ok: true, why: 'Corresponding angle at m = ' + ang + '°. Its neighbour forms a linear pair: 180° − ' + ang + '° = <b>' + (180 - ang) + '°</b>.' },
+          { t: ang + '°', why: 'That is the corresponding angle itself. We need the angle <i>next to</i> it, its supplement.' },
+          { t: '90°', why: 'Nothing forces a right angle here. Use corresponding-equal, then linear pair.' },
+          { t: (ang + 10) + '°', why: 'Angles here are either ' + ang + '° or ' + (180 - ang) + '° — parallel lines allow only these two sizes.' } ]); } }
+    ];
+  } },
+{ icon: '🛤️', name: 'Co-interior & Parallel Test Track', concept: 'Co-interior sum 180°; testing parallels',
+  recap: 'Co-interior angles between parallels add to 180°. Reverse test: equal corresponding/alternate angles, or co-interior summing to 180°, prove lines are parallel.',
+  steps: () => {
+    const show = (a, html) => { if (typeof add === 'function') add(html, 'div', 'arena-view', null, a); };
+    const ang = pick([60, 75, 105, 120]);
+    const bad = pick([160, 170, 150]);
+    return [
+    { title: 'Same-side interior partners', hint: 'Co-interior angles huddle on the same side of the transversal, between the lines.',
+      prompt: 'The last pair type: <b>co-interior angles</b> (same side, both interior). Between parallels they are supplementary!',
+      render: (a, api) => demoStep(a, api,
+        eq('Diagram — l ∥ m, transversal t:<br><pre style="font-size:18px;line-height:1.25">l ──/──────   ∠4 (interior, right side)<br>    /<br>m ─/───────   ∠6 (interior, right side)</pre>∠4 and ∠6 are <b>co-interior</b>: ∠4 + ∠6 = <b>180°</b> when l ∥ m.') +
+        tableView([['Test result', 'Conclusion'],
+          ['Corresponding angles equal', 'lines are parallel'],
+          ['Alternate interior angles equal', 'lines are parallel'],
+          ['Co-interior angles add to 180°', 'lines are parallel'],
+          ['None of these', 'lines are NOT parallel']])) },
+    { title: 'Complete the co-interior pair', hint: 'Same-side interior angles between parallels add to 180°.',
+      prompt: 'Between <b>parallel lines</b>, one co-interior angle is <b>' + ang + '°</b>. Set its <b>co-interior partner</b>.',
+      render: (a, api) => stepperStep(a, api, { start: 180 - ang - 20, min: 10, max: 170, target: 180 - ang,
+        valLabel: v => 'partner ' + v + '°',
+        render: v => bars([['co-interior angle', ang], ['your partner', v], ['supplementary total', 180]]) +
+          eq(ang + '° + ' + v + '° = <b>' + (ang + v) + '°</b> &nbsp;(goal: 180°)'),
+        checkWhy: () => 'Co-interior angles between parallels are <b>supplementary</b>: partner = 180° − ' + ang + '° = <b>' + (180 - ang) + '°</b>.',
+        tooLow: v => ang + '° + ' + v + '° = ' + (ang + v) + '° — short of 180°. Open wider.',
+        tooHigh: v => ang + '° + ' + v + '° = ' + (ang + v) + '° — past 180°. Close a little.' }) },
+    { title: 'Prove the roads parallel', hint: 'Check which test the measurements pass.',
+      prompt: 'A transversal cuts two lines. <b>Alternate interior angles are both 70°</b>. What can we conclude?',
+      render: (a, api) => { show(a, tableView([['Measurement', 'Value'], ['Alternate interior angle 1', '70°'], ['Alternate interior angle 2', '70°']]));
+        choiceStep(a, api, [
+          { t: 'The lines are parallel', ok: true, why: '<b>Equal alternate interior angles prove lines are parallel</b> — this is the reverse of the parallel-lines property.' },
+          { t: 'The lines are perpendicular', why: 'Perpendicular means crossing at 90°. Equal alternate angles of 70° prove parallel, not perpendicular.' },
+          { t: 'The lines intersect', why: 'If they intersected, alternate interior angles would differ. Equality proves they never meet: parallel.' },
+          { t: 'Nothing can be concluded', why: 'The alternate-angle test is decisive: equal alternate interior angles ⇒ parallel lines.' } ]); } },
+    { title: 'The failed test', hint: 'Co-interior angles must add to exactly 180° for parallel lines.',
+      prompt: 'Co-interior angles measure <b>' + (bad - 80) + '° and 80°</b> (total ' + bad + '°). Are the lines parallel?',
+      render: (a, api) => { show(a, eq('Co-interior total: ' + (bad - 80) + '° + 80° = ' + bad + '° &nbsp;•&nbsp; needed for parallel: 180°'));
+        choiceStep(a, api, [
+          { t: 'No — total is ' + bad + '°, not 180°', ok: true, why: 'Co-interior angles between parallel lines must add to <b>180°</b>. Here they add to ' + bad + '°, so the lines are <b>not parallel</b> — they will meet if extended.' },
+          { t: 'Yes — co-interior angles exist', why: 'Existing is not enough: their total must be exactly 180°. ' + bad + '° fails the test.' },
+          { t: 'Yes — both angles are acute-ish', why: 'Angle size type does not decide parallelism. The co-interior total ' + bad + '° ≠ 180° decides: not parallel.' },
+          { t: 'Cannot tell from co-interior angles', why: 'We can: co-interior sum 180° is one of the three parallel tests, and it fails here.' } ]); } }
+    ];
+  } },
+{ icon: '👑', name: 'Road Builder Boss', concept: 'Mixed gates — angles mastered',
+  recap: 'Boss cleared: angle types, vertically opposite, linear pairs, complementary pairs, transversal pairs and parallel tests all mastered.',
+  steps: () => {
+    const show = (a, html) => { if (typeof add === 'function') add(html, 'div', 'arena-view', null, a); };
+    const ang = pick([55, 65, 115]);
+    return [
+    { title: 'The Boss road map', hint: 'Every junction type you built is on this map.',
+      prompt: 'Final gates! Your map: <b>opposite equal, linear pair 180°, complementary 90°, corresponding/alternate equal, co-interior 180°</b>.',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Situation', 'Rule'],
+          ['Vertically opposite angles', 'equal'],
+          ['Linear pair / supplementary', 'add to 180°'],
+          ['Complementary pair', 'add to 90°'],
+          ['Corresponding (parallels)', 'equal'],
+          ['Alternate interior (parallels)', 'equal'],
+          ['Co-interior (parallels)', 'add to 180°'],
+          ['Parallel test', 'any of the three above, reversed']]) +
+        eq('Read each gate carefully: which pair is it, and are the lines parallel?')) },
+    { title: 'Gate 1 — crossing plus straight line', hint: 'Opposite copies; neighbour supplements. Find both.',
+      prompt: 'Two lines intersect; one angle is <b>' + ang + '°</b>. The other three angles are…?',
+      render: (a, api) => { show(a, seqView([ang + '°', 'neighbour ?', 'opposite ?', 'neighbour ?'], 0));
+        choiceStep(a, api, [
+          { t: (180 - ang) + '°, ' + ang + '°, ' + (180 - ang) + '°', ok: true, why: 'Opposite angle = ' + ang + '° (vertically opposite). Each neighbour = 180° − ' + ang + '° = ' + (180 - ang) + '° (linear pair). Total: 360° ✓.' },
+          { t: ang + '°, ' + ang + '°, ' + ang + '°', why: 'All equal happens only when lines are perpendicular (90° each). Neighbours here are supplementary.' },
+          { t: Math.abs(90 - ang) + '°, ' + ang + '°, ' + Math.abs(90 - ang) + '°', why: 'That uses complementary 90° thinking. Neighbours on a straight line sum to 180°, not 90°.' },
+          { t: (180 - ang) + '°, ' + (180 - ang) + '°, ' + (180 - ang) + '°', why: 'The opposite angle must copy ' + ang + '°, not its supplement.' } ]); } },
+    { title: 'Gate 2 — parallel lines, find x', hint: 'Co-interior angles add to 180°: set up the equation.',
+      prompt: 'Between <b>parallel lines</b>, co-interior angles are <b>(2x)° and (x + 60)°</b>. Set <b>x</b>.',
+      render: (a, api) => stepperStep(a, api, { start: 20, min: 5, max: 80, target: 40,
+        valLabel: v => 'x = ' + v,
+        render: v => eq('Co-interior: 2x + (x + 60) = 180 &nbsp;→&nbsp; 3x + 60 = 180') +
+          bars([['2x', 2 * v], ['x + 60', v + 60], ['total needed', 180]]) +
+          eq('Your x = ' + v + ' gives total <b>' + (3 * v + 60) + '°</b> &nbsp;(goal: 180°)'),
+        checkWhy: () => '3x + 60 = 180 → 3x = 120 → x = <b>40</b>. Angles: 80° and 100°, co-interior sum 180° ✓.',
+        tooLow: v => 'Total ' + (3 * v + 60) + '° is below 180°. Increase x.',
+        tooHigh: v => 'Total ' + (3 * v + 60) + '° is above 180°. Decrease x.' }) },
+    { title: 'Gate 3 — parallel or not?', hint: 'Apply the three tests to each measurement set.',
+      prompt: 'Tap <b>every measurement that proves lines are parallel</b>, then check.',
+      render: (a, api) => { show(a, tableView([['Test', 'Pass mark'], ['Corresponding', 'equal'], ['Alternate interior', 'equal'], ['Co-interior', 'sum 180°']]));
+        multiStep(a, api,
+          ['Corresponding angles 80° and 80°', 'Alternate interior angles 65° and 65°', 'Co-interior angles 110° and 70°', 'Co-interior angles 110° and 60°', 'Corresponding angles 80° and 100°'],
+          ['Corresponding angles 80° and 80°', 'Alternate interior angles 65° and 65°', 'Co-interior angles 110° and 70°'],
+          'Equal corresponding, equal alternate, and co-interior summing to 180° (110° + 70°) each prove parallelism.',
+          'One stone is wrong. Co-interior 110° + 60° = 170° ≠ 180°, and corresponding 80° ≠ 100° — those lines are not parallel.'); } },
+    { title: 'Final gate — the whole junction', hint: 'Corresponding copies, then vertically opposite copies again.',
+      prompt: 'Parallel lines l ∥ m are cut by a transversal. An angle at l is <b>' + ang + '°</b>. At m, the angle <b>vertically opposite its corresponding angle</b> is…?',
+      render: (a, api) => { show(a, seqView(['at l: ' + ang + '°', 'corresponding at m: ?', 'vertically opposite that: ?'], 2));
+        choiceStep(a, api, [
+          { t: ang + '°', ok: true, why: 'Corresponding angle at m = ' + ang + '° (parallels). Its vertically opposite angle also = <b>' + ang + '°</b>. Two copies in a row! 👑 Road Builder Town is yours!' },
+          { t: (180 - ang) + '°', why: 'That is the adjacent supplement. Both corresponding and vertically opposite angles copy exactly.' },
+          { t: '90°', why: 'No right angle is forced. Copy, then copy again: ' + ang + '°.' },
+          { t: (2 * ang) + '°', why: 'Angles copy here, they do not double. The answer stays ' + ang + '°.' } ]); } }
+    ];
+  } }
+];
+
+function totalStars() { return stars.reduce((x, y) => x + y, 0); }
+function town() {
+  hearts = 3; hud(); say('');
+  g.innerHTML = '<h2>🛣️ Road Builder Town</h2>' +
+    '<p class="sub">Chapter 5: Parallel and Intersecting Lines · Build roads and read their angles through 8 places. ⭐ ' + totalStars() + ' of 24</p>';
+  const map = add('', 'div', 'map');
+  STAGES.forEach((s, i) => {
+    add('<span class="place-icon">' + s.icon + '</span><span class="place-name">' + (i + 1) + '. ' + s.name + '</span>' +
+        '<small>' + s.concept + '</small><span class="place-stars">' + ('⭐'.repeat(stars[i] || 0) || '☆☆☆') + '</span>',
+      'button', 'place', () => startStage(i), map);
+  });
+  add('➡️ Chapter 6: Number Play', 'button', 'wide', () => { location.href = 'class7-chapter-6.html'; });
+}
+function startStage(i) {
+  stageIdx = i; stepIdx = 0; hearts = 3; replayStage = (stars[i] || 0) > 0;
+  steps = STAGES[i].steps();
+  renderStep();
+}
+function renderStep() {
+  tried = false; solved = false; hud(); say('');
+  const s = STAGES[stageIdx], step = steps[stepIdx];
+  g.innerHTML = '';
+  add('<div class="stage-head"><span>' + s.icon + ' ' + s.name + '</span><span class="stage-count">Step ' + (stepIdx + 1) + ' of ' + steps.length + '</span></div>' +
+      '<div class="pbar"><div class="pfill" style="width:' + Math.round(stepIdx / steps.length * 100) + '%"></div></div>' +
+      '<h3 class="step-title">' + step.title + '</h3><p class="prompt">' + step.prompt + '</p>');
+  const arena = add('', 'div', 'arena');
+  const controls = add('', 'div', 'controls');
+  const api = {
+    nudge: t => { if (!solved) say('💡 ' + t); },
+    bad: t => {
+      if (solved) return;
+      tried = true; hearts--; hud(); say('❌ ' + t);
+      if (hearts <= 0) stageFail();
+    },
+    ok: t => {
+      if (solved) return;
+      solved = true;
+      if (t) { coins += (replayStage || tried) ? 5 : 10; hud(); say('✅ ' + t); confetti(12); }
+      const last = stepIdx === steps.length - 1;
+      const b = add(last ? '🏁 Finish ' + s.name : 'Next ▶', 'button', 'next-btn', () => {
+        if (!last) { stepIdx++; renderStep(); } else finishStage();
+      }, controls);
+      b.focus({ preventScroll: true });
+    }
+  };
+  step.render(arena, api);
+  add('💡 Hint', 'button', 'hint-btn', () => { if (!solved) say('💡 ' + step.hint); }, controls);
+}
+function stageFail() {
+  g.innerHTML = '<div class="emo">💪</div><h3>So close!</h3><p>The gate closed, but every builder tries again. Revisit the pictures — they hold the trick.</p>';
+  say('');
+  add('↻ Try ' + STAGES[stageIdx].name + ' again', 'button', 'wide', () => startStage(stageIdx));
+  add('🏠 Back to the town map', 'button', 'wide', town);
+}
+function finishStage() {
+  const s = STAGES[stageIdx];
+  stars[stageIdx] = Math.max(stars[stageIdx] || 0, hearts);
+  save(); hud(); confetti(26);
+  const allDone = stars.every(v => v > 0);
+  g.innerHTML = '<div class="emo finish-emo">' + s.icon + '</div><h3>' + s.name + ' complete! ' + '⭐'.repeat(hearts) + '</h3>' +
+    '<p class="recap">🧠 <b>Remember:</b> ' + s.recap + '</p>' +
+    '<p class="sub">Town stars: ⭐ ' + totalStars() + ' of 24 · 🪙 ' + coins + '</p>';
+  say(allDone ? '🏆 Congratulations! Town complete — you have ' + totalStars() + ' of 24 stars!' :
+                '✅ ' + s.name + ' complete! You have ' + totalStars() + ' of 24 stars.');
+  const next = (stageIdx + 1) % STAGES.length;
+  add('🚀 Next place: ' + STAGES[next].icon + ' ' + STAGES[next].name, 'button', 'wide', () => startStage(next));
+  add('🏠 Town map', 'button', 'wide', town);
+  add('↻ Replay ' + s.name + ' (new numbers!)', 'button', 'wide', () => startStage(stageIdx));
+  if (allDone) add('➡️ Chapter 6: Number Play', 'button', 'wide', () => { location.href = 'class7-chapter-6.html'; });
+}
+
+
 // --- No guest mode (Dibin, 2026-12-27) ---
-// Class 7 Chapter 5 Road Builder (updated game): Premium, Class 7 Pack/PIN/Admin/Free Mode after login.
+// Class 7 Chapter 5: Parallel and Intersecting Lines: Premium, Class 7 Pack/PIN/Admin/Free Mode after login. Guest = login screen, never play.
 function readGateAccess(){try{var school=JSON.parse(localStorage.getItem('dpMathSchoolSession_v1')||'null');if(school&&school.expiresAt&&Date.now()<Number(school.expiresAt))return 'full'}catch(e){}
 try{var rec=JSON.parse(localStorage.getItem('dp3dAccess_v1')||'null');if(rec&&rec.expiresAt&&Date.now()<Number(rec.expiresAt)){if(rec.class7===true)return 'full';return 'premium'}}catch(e){}return 'login'}
-function gateShow(html){$('gameCard').style.display='none';var g=$('gate');g.style.display='block';g.innerHTML=html}
-function loginGate(){gateShow('<div class="num">🔐</div><h2>Login required</h2>🛣️ Road Builder is for registered members. Class 7 Chapter 5 is Premium after login/register.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.'+
-'<button class="wide" id="gateLogin">🔐 Login / Register Free</button><button class="wide" onclick="location.href=\'./\'">← Back to DP MATH WORLD</button>');
-$('gateLogin').onclick=function(){try{sessionStorage.setItem('dpPendingView_v1','class7-town-5')}catch(e){}location.href='./#member-login'}}
-function premiumGate(){gateShow('<div class="num">🔒</div><h2>Premium chapter</h2>🛣️ Class 7 Chapter 5 Road Builder is a Premium chapter, like the chapter quiz. Chapters 1–2 are free to play.'+
-'<button class="wide" id="gatePremium">⭐ Go Premium — Class 7 Pack ₹99/month</button>'+
-'<button class="wide" onclick="location.href=\'class7-chapter-2.html\'">🆓 Play Chapter 2 (Free)</button>'+
-'<button class="wide" onclick="location.href=\'./#portal\'">← Class 7 Chapters</button>');
-$('gatePremium').onclick=function(){window.open('https://wa.me/919747955576?text='+encodeURIComponent('Namaste, I want the DP MATH WORLD Class 7 Premium Pack (₹99/month).'),'_blank')}}
-function gateScreen(){const a=readGateAccess();if(a==='full')next();else if(a==='premium')premiumGate();else loginGate()}
+function loginGate(){hud();g.innerHTML='';say('');
+add('🔐','div','num');add('<h2>Login required</h2>🏘️ Road Builder Town is for registered members. Class 7 Chapter 5: Parallel and Intersecting Lines is a Premium chapter, like the chapter quiz.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.');
+add('🔐 Login / Register Free','button','wide',()=>{try{sessionStorage.setItem('dpPendingView_v1','class7-town-5')}catch(e){}location.href='./#member-login'});
+add('← Back to DP MATH WORLD','button','wide',()=>{location.href='./'})}
+function premiumGate(){hud();g.innerHTML='';say('');
+add('🔒','div','num');add('<h2>Premium chapter</h2>🏘️ Class 7 Chapter 5: Parallel and Intersecting Lines Road Builder Town is a Premium chapter, like the chapter quiz. Chapters 1–2 are free to play.');
+add('⭐ Go Premium — Class 7 Pack ₹99/month','button','wide',()=>{window.open('https://wa.me/919747955576?text='+encodeURIComponent('Namaste, I want the DP MATH WORLD Class 7 Premium Pack (₹99/month).'),'_blank')});
+add('🆓 Play Chapter 1 (Free)','button','wide',()=>{location.href='class7-chapter-1.html'});
+add('← Class 7 Chapters','button','wide',()=>{location.href='./#portal'})}
+function gateScreen(){const a=readGateAccess();if(a==='full')town();else if(a==='premium')premiumGate();else loginGate()}
+$('home').onclick=gateScreen;
 gateScreen();
-</script><script src="town-shell.js?v=20261228-townshell1" defer></script><script src="town-audio.js?v=20261228-townshell1" defer></script>
+</script>
+<script src="town-shell.js?v=20261228-townc7games" defer></script><script src="town-audio.js?v=20261228-townc7games" defer></script>
 </body></html>
