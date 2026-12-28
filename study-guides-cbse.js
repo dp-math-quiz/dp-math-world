@@ -47,6 +47,7 @@
             '<li>Check: <code>2+3 = 5 = −(−5)/1</code> ✓ and <code>2×3 = 6 = 6/1</code> ✓.</li>' +
           '</ol></div>' +
           '<div class="sr-callout is-blue"><strong>Forming a Quadratic from Zeroes:</strong> <code>k[x² − (Sum)x + Product]</code>.</div>' +
+          '<div class="sr-callout is-red"><strong>⚠️ Common Mistake / Memory Trick:</strong> Never include negative or fractional powers (like <code>1/x</code> or <code>√x</code>). <strong>Sign Trap:</strong> In <code>α + β = −b/a</code>, don’t drop the leading minus when <em>b</em> is negative (e.g. if <code>b = −5</code>, then <code>−b = +5</code>)!</div>' +
           '<details class="sr-check"><summary>Q1. How many zeroes can a polynomial of degree 4 have at most?</summary><p><strong>Answer: 4!</strong> A polynomial of degree <em>n</em> can have at most <em>n</em> zeroes.</p></details>' +
           '<details class="sr-check"><summary>Q2. Find sum &amp; product of zeroes of 2x² − 8x + 6.</summary><p><strong>Answer:</strong> a=2, b=−8, c=6 ⇒ Sum = −(−8)/2 = <strong>4</strong>; Product = 6/2 = <strong>3</strong>.</p></details>' +
         '</section>';
@@ -67,6 +68,35 @@
           '<div class="sr-explain-box"><p>General form of a pair in 2 variables:</p><strong>a₁x + b₁y + c₁ = 0 &nbsp;&nbsp;and&nbsp;&nbsp; a₂x + b₂y + c₂ = 0</strong></div>' +
         '</section>' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">2</span><div><h4>Master Ratio Table (Board Exam Favourite!)</h4></div></div>' +
+          '<div class="sr-svg-box"><svg viewBox="0 0 640 205" style="width:100%;max-width:640px;height:auto;display:block;margin:.6rem auto;border-radius:14px;" role="img" aria-label="Three cases of linear equation graphs: intersecting, coincident, and parallel">' +
+            '<rect x="2" y="2" width="636" height="201" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>' +
+            '<text x="320" y="26" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="800">Pair of Linear Equations — 3 Graph Cases</text>' +
+            '<rect x="18" y="38" width="192" height="142" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>' +
+            '<text x="114" y="56" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="800">Intersecting Lines</text>' +
+            '<line x1="48" y1="95" x2="180" y2="95" stroke="#94a3b8" stroke-width="1.4"/><line x1="114" y1="64" x2="114" y2="128" stroke="#94a3b8" stroke-width="1.4"/>' +
+            '<line x1="62" y1="125" x2="166" y2="65" stroke="#2563eb" stroke-width="2.6"/><line x1="66" y1="65" x2="162" y2="125" stroke="#dc2626" stroke-width="2.6"/>' +
+            '<circle cx="114" cy="95" r="5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>' +
+            '<text x="114" y="144" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">a₁/a₂ ≠ b₁/b₂</text>' +
+            '<text x="114" y="159" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="700">Unique (1 Solution)</text>' +
+            '<text x="114" y="173" text-anchor="middle" fill="#475569" font-size="10" font-weight="700">Consistent</text>' +
+            '<rect x="224" y="38" width="192" height="142" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>' +
+            '<text x="320" y="56" text-anchor="middle" fill="#166534" font-size="12" font-weight="800">Coincident Lines</text>' +
+            '<line x1="254" y1="95" x2="386" y2="95" stroke="#94a3b8" stroke-width="1.4"/><line x1="320" y1="64" x2="320" y2="128" stroke="#94a3b8" stroke-width="1.4"/>' +
+            '<line x1="268" y1="123" x2="372" y2="67" stroke="#16a34a" stroke-width="5"/>' +
+            '<line x1="268" y1="123" x2="372" y2="67" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="6,5"/>' +
+            '<text x="320" y="144" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="800">a₁/a₂ = b₁/b₂ = c₁/c₂</text>' +
+            '<text x="320" y="159" text-anchor="middle" fill="#166534" font-size="10.5" font-weight="700">Infinite Solutions</text>' +
+            '<text x="320" y="173" text-anchor="middle" fill="#475569" font-size="10" font-weight="700">Dependent Consistent</text>' +
+            '<rect x="430" y="38" width="192" height="142" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>' +
+            '<text x="526" y="56" text-anchor="middle" fill="#92400e" font-size="12" font-weight="800">Parallel Lines</text>' +
+            '<line x1="460" y1="95" x2="592" y2="95" stroke="#94a3b8" stroke-width="1.4"/><line x1="526" y1="64" x2="526" y2="128" stroke="#94a3b8" stroke-width="1.4"/>' +
+            '<line x1="472" y1="112" x2="566" y2="66" stroke="#2563eb" stroke-width="2.6"/>' +
+            '<line x1="486" y1="128" x2="580" y2="82" stroke="#dc2626" stroke-width="2.6"/>' +
+            '<text x="526" y="144" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="800">a₁/a₂ = b₁/b₂ ≠ c₁/c₂</text>' +
+            '<text x="526" y="159" text-anchor="middle" fill="#991b1b" font-size="10.5" font-weight="700">No Solution (0)</text>' +
+            '<text x="526" y="173" text-anchor="middle" fill="#475569" font-size="10" font-weight="700">Inconsistent</text>' +
+            '<text x="320" y="196" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">Balance Rule: LHS = RHS — apply the exact same operation to both sides!</text>' +
+          '</svg></div>' +
           '<table class="sr-table"><thead><tr><th>Ratio Test</th><th>Graph Lines</th><th>Solutions</th><th>Type</th></tr></thead><tbody>' +
             '<tr><td><strong>a₁/a₂ ≠ b₁/b₂</strong></td><td>Intersecting (1 point)</td><td><strong>Exactly 1 (Unique)</strong></td><td>Consistent</td></tr>' +
             '<tr><td><strong>a₁/a₂ = b₁/b₂ = c₁/c₂</strong></td><td>Coincident (overlap)</td><td><strong>Infinitely many</strong></td><td>Dependent Consistent</td></tr>' +
@@ -98,6 +128,34 @@
           '<div class="sr-callout is-gold"><strong>🇮🇳 Indian Heritage:</strong> Mathematician <strong>Sridharacharya</strong> (c. 870 CE) and <strong>Brahmagupta</strong> solved quadratic equations centuries before Europe!</div>' +
         '</section>' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">2</span><div><h4>Discriminant (D = b² − 4ac) — Predict Roots Without Solving!</h4></div></div>' +
+          '<div class="sr-svg-box"><svg viewBox="0 0 640 212" style="width:100%;max-width:640px;height:auto;display:block;margin:.6rem auto;border-radius:14px;" role="img" aria-label="Discriminant D greater than 0, equal to 0, and less than 0 parabola cases">' +
+            '<rect x="2" y="2" width="636" height="208" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>' +
+            '<text x="320" y="26" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="800">Discriminant D = b² − 4ac — Visual Root Predictor (a &gt; 0)</text>' +
+            '<rect x="18" y="38" width="192" height="144" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>' +
+            '<text x="114" y="56" text-anchor="middle" fill="#1e3a8a" font-size="12.5" font-weight="800">D &gt; 0</text>' +
+            '<line x1="46" y1="100" x2="182" y2="100" stroke="#64748b" stroke-width="1.6"/><line x1="114" y1="62" x2="114" y2="130" stroke="#94a3b8" stroke-width="1.2"/>' +
+            '<path d="M 64 64 Q 114 176 164 64" fill="none" stroke="#2563eb" stroke-width="2.8"/>' +
+            '<circle cx="84.1" cy="100" r="4.5" fill="#dc2626"/><circle cx="143.9" cy="100" r="4.5" fill="#dc2626"/>' +
+            '<text x="114" y="144" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">2 Distinct Real Roots</text>' +
+            '<text x="114" y="159" text-anchor="middle" fill="#1e3a8a" font-size="10.2" font-weight="700">Crosses x-axis twice</text>' +
+            '<text x="114" y="173" text-anchor="middle" fill="#475569" font-size="10" font-weight="700">x² − 5x + 6 = 0 (D = 1)</text>' +
+            '<rect x="224" y="38" width="192" height="144" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>' +
+            '<text x="320" y="56" text-anchor="middle" fill="#166534" font-size="12.5" font-weight="800">D = 0</text>' +
+            '<line x1="252" y1="112" x2="388" y2="112" stroke="#64748b" stroke-width="1.6"/><line x1="320" y1="62" x2="320" y2="130" stroke="#94a3b8" stroke-width="1.2"/>' +
+            '<path d="M 270 64 Q 320 160 370 64" fill="none" stroke="#16a34a" stroke-width="2.8"/>' +
+            '<circle cx="320" cy="112" r="5" fill="#dc2626"/>' +
+            '<text x="320" y="144" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">2 Equal Real Roots</text>' +
+            '<text x="320" y="159" text-anchor="middle" fill="#166534" font-size="10.2" font-weight="700">Touches at x = −b / 2a</text>' +
+            '<text x="320" y="173" text-anchor="middle" fill="#475569" font-size="10" font-weight="700">x² − 4x + 4 = 0 (D = 0)</text>' +
+            '<rect x="430" y="38" width="192" height="144" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>' +
+            '<text x="526" y="56" text-anchor="middle" fill="#92400e" font-size="12.5" font-weight="800">D &lt; 0</text>' +
+            '<line x1="458" y1="116" x2="594" y2="116" stroke="#64748b" stroke-width="1.6"/><line x1="526" y1="62" x2="526" y2="130" stroke="#94a3b8" stroke-width="1.2"/>' +
+            '<path d="M 476 64 Q 526 142 576 64" fill="none" stroke="#d97706" stroke-width="2.8"/>' +
+            '<text x="526" y="144" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">No Real Roots</text>' +
+            '<text x="526" y="159" text-anchor="middle" fill="#92400e" font-size="10.2" font-weight="700">Never touches x-axis</text>' +
+            '<text x="526" y="173" text-anchor="middle" fill="#475569" font-size="10" font-weight="700">x² + 4x + 5 = 0 (D = −4)</text>' +
+            '<text x="320" y="201" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">x = (−b ± √D) / 2a  ·  Sum of roots = −b/a  ·  Product = c/a</text>' +
+          '</svg></div>' +
           '<table class="sr-table"><thead><tr><th>Value of D</th><th>Nature of Roots</th><th>Visual Meaning</th></tr></thead><tbody>' +
             '<tr><td><strong>D &gt; 0</strong></td><td>2 distinct real roots</td><td>Crosses x-axis twice</td></tr>' +
             '<tr><td><strong>D = 0</strong></td><td>2 equal real roots (−b/2a)</td><td>Just touches x-axis once</td></tr>' +
@@ -108,6 +166,7 @@
             '<li>Here a=2, b=k, c=3: <code>k² − 4(2)(3) = 0 ⇒ k² = 24</code>.</li>' +
             '<li>Take square root: <strong>k = ±√24 = ±2√6</strong> ✓.</li>' +
           '</ol></div>' +
+          '<div class="sr-callout is-red"><strong>⚠️ Common Mistake / Memory Trick:</strong> Divide the <u>entire</u> numerator <code>(−b ± √D)</code> by <code>2a</code> — not just <code>√D</code>! Always include <code>±</code> and keep the signs of <em>a, b, c</em> intact.</div>' +
           '<details class="sr-check"><summary>Q1. For x² + 4x + 5 = 0, how many real roots exist?</summary><p><strong>Answer: Zero!</strong> D = 4² − 4(1)(5) = 16 − 20 = −4 (&lt; 0) ⇒ No real roots.</p></details>' +
         '</section>';
       }
@@ -142,6 +201,7 @@
             '<li><code>S₁₅ = (15/2)(3 + 59) = (15/2)×62 = 15×31 = 465</code> ✓.</li>' +
           '</ol></div>' +
           '<div class="sr-callout is-gold"><strong>Quick Sums:</strong> 1+2+…+n = <strong>n(n+1)/2</strong> &nbsp;|&nbsp; First n odd numbers = <strong>n²</strong> &nbsp;|&nbsp; Common difference d can be <strong>positive, negative, or zero</strong>!</div>' +
+          '<div class="sr-callout is-red"><strong>⚠️ Common Mistake / Memory Trick:</strong> Common difference is <strong>d = a₂ − a₁</strong> (NOT <code>a₁ − a₂</code>)! <strong>Memory Trick:</strong> Term 1 already has 0 jumps of <em>d</em>, so the <em>n</em>th term has <strong>(n − 1)</strong> jumps, never <em>n</em>!</div>' +
         '</section>';
       }
     },
@@ -189,6 +249,35 @@
       html: function () {
         return '' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">1</span><div><h4>Right Triangle Ratios (SOH-CAH-TOA)</h4><p>For acute angle <strong>θ</strong> inside a right-angled triangle:</p></div></div>' +
+          '<div class="sr-svg-box"><svg viewBox="0 0 640 210" style="width:100%;max-width:640px;height:auto;display:block;margin:.6rem auto;border-radius:14px;" role="img" aria-label="Right triangle SOH-CAH-TOA labels and angle of elevation equals angle of depression">' +
+            '<rect x="2" y="2" width="636" height="206" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>' +
+            '<rect x="18" y="16" width="295" height="178" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>' +
+            '<text x="165" y="38" text-anchor="middle" fill="#1e3a8a" font-size="12.5" font-weight="800">Right Triangle &amp; SOH-CAH-TOA</text>' +
+            '<polygon points="55,142 232,142 232,60" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.4"/>' +
+            '<rect x="218" y="128" width="14" height="14" fill="none" stroke="#334155" stroke-width="1.6"/>' +
+            '<path d="M 87 142 A 32 32 0 0 0 83.8 128" fill="none" stroke="#dc2626" stroke-width="2.2"/>' +
+            '<text x="97" y="137" fill="#dc2626" font-size="12.5" font-weight="900">θ</text>' +
+            '<text x="128" y="90" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="800">Hypotenuse (h)</text>' +
+            '<text x="143" y="158" text-anchor="middle" fill="#1e3a8a" font-size="11" font-weight="800">Adjacent (b)</text>' +
+            '<text x="239" y="100" fill="#166534" font-size="11" font-weight="800">Opposite</text>' +
+            '<text x="255" y="114" fill="#166534" font-size="10.5" font-weight="800">(p)</text>' +
+            '<rect x="30" y="166" width="271" height="20" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>' +
+            '<text x="165" y="180" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="800">sin = O/H  ·  cos = A/H  ·  tan = O/A</text>' +
+            '<rect x="327" y="16" width="295" height="178" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>' +
+            '<text x="474" y="38" text-anchor="middle" fill="#92400e" font-size="12.5" font-weight="800">Angle of Elevation = Depression</text>' +
+            '<line x1="352" y1="74" x2="594" y2="74" stroke="#b45309" stroke-width="1.8" stroke-dasharray="5,4"/>' +
+            '<line x1="352" y1="148" x2="594" y2="148" stroke="#475569" stroke-width="2"/>' +
+            '<rect x="538" y="74" width="20" height="74" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>' +
+            '<text x="578" y="115" text-anchor="middle" fill="#166534" font-size="10" font-weight="800">Tower</text>' +
+            '<line x1="388" y1="148" x2="538" y2="74" stroke="#dc2626" stroke-width="2.4"/>' +
+            '<circle cx="388" cy="148" r="4" fill="#0f172a"/><circle cx="538" cy="74" r="4" fill="#0f172a"/>' +
+            '<path d="M 418 148 A 30 30 0 0 0 414.9 134.7" fill="none" stroke="#2563eb" stroke-width="2"/>' +
+            '<text x="424" y="142" fill="#1e3a8a" font-size="10.2" font-weight="800">θ (elev.)</text>' +
+            '<path d="M 508 74 A 30 30 0 0 0 511.1 87.3" fill="none" stroke="#2563eb" stroke-width="2"/>' +
+            '<text x="476" y="90" text-anchor="middle" fill="#1e3a8a" font-size="10.2" font-weight="800">θ (depr.)</text>' +
+            '<text x="474" y="169" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="800">Horizontal lines are ∥ ⇒ ∠elev = ∠depr</text>' +
+            '<text x="474" y="183" text-anchor="middle" fill="#78350f" font-size="10" font-weight="700">Always measure θ from the horizontal line!</text>' +
+          '</svg></div>' +
           '<div class="sr-formula-banner">sin θ = Opp/Hyp &nbsp;|&nbsp; cos θ = Adj/Hyp &nbsp;|&nbsp; tan θ = Opp/Adj</div>' +
           '<table class="sr-table"><thead><tr><th>Ratio</th><th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th></tr></thead><tbody>' +
             '<tr><td><strong>sin θ</strong></td><td>0</td><td>½</td><td>1/√2</td><td>√3/2</td><td>1</td></tr>' +
@@ -198,6 +287,7 @@
           '<div class="sr-callout is-gold"><strong>Finger / √ Trick for sin θ:</strong> Write <code>√0/2, √1/2, √2/2, √3/2, √4/2</code> → gives <strong>0, ½, 1/√2, √3/2, 1</strong>! Reverse the row to get cos θ!</div>' +
           '<div class="sr-explain-box"><strong>3 Golden Identities:</strong><br>① <code>sin²θ + cos²θ = 1</code> &nbsp;|&nbsp; ② <code>1 + tan²θ = sec²θ</code> &nbsp;|&nbsp; ③ <code>1 + cot²θ = cosec²θ</code></div>' +
           '<div class="sr-solved"><h5>✅ Heights &amp; Distances Example</h5><p>Shadow of a tower = 10 m when Sun elevation = 45°. Height = ?<br><code>tan 45° = Height / 10 ⇒ 1 = Height / 10 ⇒ Height = 10 m</code> ✓</p></div>' +
+          '<div class="sr-callout is-red"><strong>⚠️ Common Mistake / Memory Trick:</strong> <em>Opposite</em> and <em>Adjacent</em> <strong>swap</strong> when you switch acute angles — always label sides relative to <em>θ</em>! Also <code>sin²θ = (sin θ)²</code>, NOT <code>sin(θ²)</code>.</div>' +
         '</section>';
       }
     },
@@ -213,6 +303,42 @@
       html: function () {
         return '' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">1</span><div><h4>Quadrants &amp; Essential Formulas</h4><p>Every point is written <strong>(x, y)</strong>: <em>x</em> = horizontal distance (abscissa), <em>y</em> = vertical distance (ordinate).</p></div></div>' +
+          '<div class="sr-svg-box"><svg viewBox="0 0 640 215" style="width:100%;max-width:640px;height:auto;display:block;margin:.6rem auto;border-radius:14px;" role="img" aria-label="Cartesian quadrants and distance formula right triangle from (1,1) to (4,5)">' +
+            '<rect x="2" y="2" width="636" height="211" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>' +
+            '<rect x="165" y="26" width="128" height="110" fill="#dcfce7" opacity="0.65"/>' +
+            '<rect x="45" y="26" width="120" height="110" fill="#eff6ff" opacity="0.75"/>' +
+            '<rect x="45" y="136" width="120" height="58" fill="#fef3c7" opacity="0.7"/>' +
+            '<rect x="165" y="136" width="128" height="58" fill="#fee2e2" opacity="0.65"/>' +
+            '<line x1="38" y1="136" x2="300" y2="136" stroke="#334155" stroke-width="2"/><polygon points="300,136 292,131 292,141" fill="#334155"/><text x="305" y="140" fill="#0f172a" font-size="11.5" font-weight="800">x</text>' +
+            '<line x1="165" y1="198" x2="165" y2="20" stroke="#334155" stroke-width="2"/><polygon points="165,20 160,28 170,28" fill="#334155"/><text x="171" y="24" fill="#0f172a" font-size="11.5" font-weight="800">y</text>' +
+            '<text x="287" y="40" text-anchor="end" fill="#166534" font-size="10.5" font-weight="800">Q I (+,+)</text>' +
+            '<text x="51" y="40" fill="#1e3a8a" font-size="10.5" font-weight="800">Q II (−,+)</text>' +
+            '<text x="51" y="185" fill="#92400e" font-size="10.5" font-weight="800">Q III (−,−)</text>' +
+            '<text x="287" y="185" text-anchor="end" fill="#991b1b" font-size="10.5" font-weight="800">Q IV (+,−)</text>' +
+            '<line x1="181" y1="120" x2="229" y2="120" stroke="#2563eb" stroke-width="2" stroke-dasharray="4,3"/>' +
+            '<line x1="229" y1="120" x2="229" y2="56" stroke="#16a34a" stroke-width="2" stroke-dasharray="4,3"/>' +
+            '<rect x="220" y="111" width="9" height="9" fill="none" stroke="#334155" stroke-width="1.3"/>' +
+            '<line x1="181" y1="120" x2="229" y2="56" stroke="#dc2626" stroke-width="2.6"/>' +
+            '<circle cx="181" cy="120" r="4" fill="#1e3a8a"/><text x="174" y="132" text-anchor="end" fill="#0f172a" font-size="9.5" font-weight="800">A(1,1)</text>' +
+            '<circle cx="229" cy="56" r="4" fill="#1e3a8a"/><text x="234" y="59" fill="#0f172a" font-size="9.5" font-weight="800">B(4,5)</text>' +
+            '<circle cx="205" cy="88" r="4" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/><text x="198" y="84" text-anchor="end" fill="#92400e" font-size="9.5" font-weight="800">M(2.5,3)</text>' +
+            '<text x="205" y="132" text-anchor="middle" fill="#1e3a8a" font-size="10" font-weight="800">3</text>' +
+            '<text x="235" y="92" fill="#166534" font-size="10" font-weight="800">4</text>' +
+            '<text x="190" y="101" fill="#dc2626" font-size="9.5" font-weight="800">d=5</text>' +
+            '<text x="159" y="150" text-anchor="end" fill="#334155" font-size="9.5" font-weight="700">(0,0)</text>' +
+            '<rect x="324" y="20" width="298" height="54" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>' +
+            '<text x="473" y="38" text-anchor="middle" fill="#1e3a8a" font-size="11.5" font-weight="800">Distance Formula</text>' +
+            '<text x="473" y="55" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">d = √((x₂ − x₁)² + (y₂ − y₁)²)</text>' +
+            '<text x="473" y="69" text-anchor="middle" fill="#475569" font-size="9.8" font-weight="700">A(1,1) → B(4,5): √(3² + 4²) = √25 = 5</text>' +
+            '<rect x="324" y="82" width="298" height="54" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>' +
+            '<text x="473" y="100" text-anchor="middle" fill="#166534" font-size="11.5" font-weight="800">Midpoint Formula</text>' +
+            '<text x="473" y="117" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">M = ((x₁ + x₂)/2 , (y₁ + y₂)/2)</text>' +
+            '<text x="473" y="131" text-anchor="middle" fill="#475569" font-size="9.8" font-weight="700">Midpoint of A(1,1) &amp; B(4,5) = (2.5 , 3)</text>' +
+            '<rect x="324" y="144" width="298" height="54" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>' +
+            '<text x="473" y="162" text-anchor="middle" fill="#92400e" font-size="11.5" font-weight="800">Section Formula (ratio m₁ : m₂)</text>' +
+            '<text x="473" y="179" text-anchor="middle" fill="#0f172a" font-size="10.6" font-weight="800">x = (m₁x₂ + m₂x₁) / (m₁ + m₂)</text>' +
+            '<text x="473" y="192" text-anchor="middle" fill="#0f172a" font-size="10.6" font-weight="800">y = (m₁y₂ + m₂y₁) / (m₁ + m₂)</text>' +
+          '</svg></div>' +
           '<div class="sr-two-col">' +
             '<div class="sr-mini-card is-blue"><h5>Quadrant Signs</h5><p>I: <strong>(+, +)</strong> &nbsp;|&nbsp; II: <strong>(−, +)</strong><br>III: <strong>(−, −)</strong> &nbsp;|&nbsp; IV: <strong>(+, −)</strong></p></div>' +
             '<div class="sr-mini-card is-amber"><h5>On the Axes</h5><p>Point on <strong>x-axis</strong>: <strong>(x, 0)</strong><br>Point on <strong>y-axis</strong>: <strong>(0, y)</strong></p></div>' +
@@ -220,6 +346,7 @@
           '<div class="sr-formula-banner">Distance = √((x₂−x₁)² + (y₂−y₁)²) &nbsp;|&nbsp; Midpoint = ((x₁+x₂)/2, (y₁+y₂)/2)</div>' +
           '<div class="sr-explain-box"><strong>Section Formula (ratio m₁ : m₂):</strong> <code>x = (m₁x₂ + m₂x₁)/(m₁+m₂)</code>, &nbsp; <code>y = (m₁y₂ + m₂y₁)/(m₁+m₂)</code></div>' +
           '<div class="sr-solved"><h5>✅ Example: Distance from (0, 0) to (6, 8)</h5><p><code>d = √(6² + 8²) = √(36 + 64) = √100 = 10 units</code> ✓</p></div>' +
+          '<div class="sr-callout is-red"><strong>⚠️ Common Mistake / Memory Trick:</strong> Always write <strong>(x, y)</strong> — <em>“walk along the corridor (x), then climb the stairs (y)”</em>! In Section Formula, <strong>cross-multiply</strong>: pair <code>m₁</code> with <code>x₂</code> and <code>m₂</code> with <code>x₁</code>.</div>' +
         '</section>';
       }
     },
@@ -256,6 +383,7 @@
           '</div>' +
           '<div class="sr-formula-banner">Arc = (θ/360°) × 2πr &nbsp;|&nbsp; Sector Area = (θ/360°) × πr²</div>' +
           '<div class="sr-solved"><h5>✅ Tangent Length Example</h5><p>Distance from centre = 13 cm, radius = 5 cm. By Pythagoras: <code>t = √(13² − 5²) = √144 = 12 cm</code> ✓</p></div>' +
+          '<div class="sr-callout is-red"><strong>⚠️ Common Mistake / Memory Trick:</strong> In <code>Arc = (θ/360°)×2πr</code> and <code>Sector = (θ/360°)×πr²</code>, <em>θ</em> must be the <strong>central angle at O</strong> — not an angle on the circumference! Use <code>πr²</code> for area and <code>2πr</code> for length.</div>' +
         '</section>';
       }
     },
@@ -301,6 +429,43 @@
       html: function () {
         return '' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">1</span><div><h4>Mean, Median &amp; Mode Made Effortless</h4></div></div>' +
+          '<div class="sr-svg-box"><svg viewBox="0 0 640 210" style="width:100%;max-width:640px;height:auto;display:block;margin:.6rem auto;border-radius:14px;" role="img" aria-label="Mean, Median, Mode dot plot and Probability scale from 0 to 1">' +
+            '<rect x="2" y="2" width="636" height="206" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>' +
+            '<rect x="18" y="16" width="296" height="178" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>' +
+            '<text x="166" y="37" text-anchor="middle" fill="#1e3a8a" font-size="12.5" font-weight="800">Mean, Median &amp; Mode — Visualised</text>' +
+            '<text x="166" y="53" text-anchor="middle" fill="#475569" font-size="10.2" font-weight="700">Sorted data:  1,  2,  2,  4,  5,  10</text>' +
+            '<line x1="34" y1="144" x2="298" y2="144" stroke="#334155" stroke-width="2"/>' +
+            '<line x1="42" y1="141" x2="42" y2="147" stroke="#334155" stroke-width="1.5"/><text x="42" y="159" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="700">0</text>' +
+            '<line x1="90" y1="141" x2="90" y2="147" stroke="#334155" stroke-width="1.5"/><text x="90" y="159" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="700">2</text>' +
+            '<line x1="138" y1="141" x2="138" y2="147" stroke="#334155" stroke-width="1.5"/><text x="138" y="159" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="700">4</text>' +
+            '<line x1="186" y1="141" x2="186" y2="147" stroke="#334155" stroke-width="1.5"/><text x="186" y="159" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="700">6</text>' +
+            '<line x1="234" y1="141" x2="234" y2="147" stroke="#334155" stroke-width="1.5"/><text x="234" y="159" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="700">8</text>' +
+            '<line x1="282" y1="141" x2="282" y2="147" stroke="#334155" stroke-width="1.5"/><text x="282" y="159" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="700">10</text>' +
+            '<circle cx="66" cy="134" r="6.5" fill="#2563eb"/><circle cx="90" cy="134" r="6.5" fill="#16a34a"/><circle cx="90" cy="118" r="6.5" fill="#16a34a"/>' +
+            '<circle cx="138" cy="134" r="6.5" fill="#2563eb"/><circle cx="162" cy="134" r="6.5" fill="#2563eb"/><circle cx="282" cy="134" r="6.5" fill="#2563eb"/>' +
+            '<text x="72" y="96" text-anchor="middle" fill="#166534" font-size="9.8" font-weight="800">Mode = 2</text>' +
+            '<line x1="78" y1="100" x2="87" y2="111" stroke="#16a34a" stroke-width="1.6"/>' +
+            '<line x1="114" y1="78" x2="114" y2="142" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4,3"/>' +
+            '<text x="114" y="73" text-anchor="middle" fill="#92400e" font-size="9.8" font-weight="800">Median = 3</text>' +
+            '<polygon points="138,144 132,152 144,152" fill="#dc2626"/>' +
+            '<text x="172" y="96" text-anchor="middle" fill="#991b1b" font-size="9.8" font-weight="800">Mean = 4</text>' +
+            '<line x1="164" y1="100" x2="142" y2="126" stroke="#dc2626" stroke-width="1.6"/>' +
+            '<rect x="28" y="167" width="276" height="20" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>' +
+            '<text x="166" y="181" text-anchor="middle" fill="#0f172a" font-size="9.6" font-weight="800">Mode = 2 (most) · Med = 3 (mid) · Mean = 24÷6 = 4</text>' +
+            '<rect x="326" y="16" width="296" height="178" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>' +
+            '<text x="474" y="37" text-anchor="middle" fill="#166534" font-size="12.5" font-weight="800">Probability Scale: 0 ≤ P(E) ≤ 1</text>' +
+            '<rect x="364" y="88" width="110" height="18" rx="4" fill="#fecaca" stroke="#dc2626" stroke-width="1.5"/>' +
+            '<rect x="474" y="88" width="110" height="18" rx="4" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.5"/>' +
+            '<circle cx="364" cy="97" r="6" fill="#dc2626"/><text x="364" y="79" text-anchor="middle" fill="#991b1b" font-size="11.5" font-weight="900">0</text>' +
+            '<circle cx="474" cy="97" r="6" fill="#d97706"/><text x="474" y="79" text-anchor="middle" fill="#92400e" font-size="11.5" font-weight="900">½ (0.5)</text>' +
+            '<circle cx="584" cy="97" r="6" fill="#16a34a"/><text x="584" y="79" text-anchor="middle" fill="#166534" font-size="11.5" font-weight="900">1</text>' +
+            '<text x="364" y="124" text-anchor="middle" fill="#991b1b" font-size="10" font-weight="800">Impossible</text><text x="364" y="137" text-anchor="middle" fill="#475569" font-size="9.2" font-weight="700">e.g. 7 on die</text>' +
+            '<text x="474" y="124" text-anchor="middle" fill="#92400e" font-size="10" font-weight="800">Equally Likely</text><text x="474" y="137" text-anchor="middle" fill="#475569" font-size="9.2" font-weight="700">e.g. Coin Head</text>' +
+            '<text x="584" y="124" text-anchor="middle" fill="#166534" font-size="10" font-weight="800">Sure / Certain</text><text x="584" y="137" text-anchor="middle" fill="#475569" font-size="9.2" font-weight="700">e.g. Sun rises</text>' +
+            '<rect x="342" y="149" width="264" height="36" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>' +
+            '<text x="474" y="165" text-anchor="middle" fill="#0f172a" font-size="10.8" font-weight="800">P(E) + P(not E) = 1</text>' +
+            '<text x="474" y="179" text-anchor="middle" fill="#78350f" font-size="9.8" font-weight="700">P(E) = Favourable Outcomes ÷ Total</text>' +
+          '</svg></div>' +
           '<div class="sr-explain-box"><ul>' +
             '<li><strong>Mean (Average):</strong> Sum of all values ÷ total count.</li>' +
             '<li><strong>Median:</strong> Exact <u>middle value</u> AFTER sorting smallest → largest!</li>' +
@@ -311,6 +476,7 @@
             '<div class="sr-mini-card is-blue"><h5>Probability Limits</h5><p><strong>0 ≤ P(E) ≤ 1</strong> always!<br>Impossible = 0 · Sure = 1<br><code>P(E) + P(not E) = 1</code></p></div>' +
             '<div class="sr-mini-card is-amber"><h5>Quick Sample Spaces</h5><p>1 coin = 2 · 2 coins = 4<br>1 die = 6 · 2 dice = 36<br>Cards = 52 (4 suits × 13)</p></div>' +
           '</div>' +
+          '<div class="sr-callout is-red"><strong>⚠️ Common Mistake / Memory Trick:</strong> <strong>ALWAYS sort data</strong> smallest → largest before finding the Median! Probability can <strong>never</strong> be negative or greater than 1 (e.g. <code>1.2</code> or <code>120%</code> is impossible!).</div>' +
         '</section>';
       }
     },
@@ -341,6 +507,7 @@
             '<div><b>Decimals</b> Line up the decimal dots for +/−. When multiplying, count total digits after the dots!</div>' +
           '</div>' +
           '<div class="sr-callout is-gold"><strong>Must-Know Conversions:</strong> ½ = 0.5 · ¼ = 0.25 · ¾ = 0.75 · ⅕ = 0.2 · ⅛ = 0.125 · ⅓ = 0.333…</div>' +
+          '<div class="sr-callout is-red"><strong>⚠️ Common Mistake / Memory Trick:</strong> <strong>NEVER</strong> add denominators directly (<code>1/2 + 1/3 ≠ 2/5</code>; correct is <code>3/6 + 2/6 = 5/6</code>)! <strong>Division Trick:</strong> <strong>KCF</strong> — Keep, Change (÷→×), Flip!</div>' +
         '</section>';
       }
     },
@@ -379,6 +546,7 @@
             '<div class="sr-mini-card is-blue"><h5>Addition / Subtraction</h5><p>Same signs: <strong>ADD</strong> &amp; keep sign.<br>Different signs: <strong>SUBTRACT</strong> &amp; keep larger number’s sign!<br><em>e.g.</em> −8 + 5 = −3</p></div>' +
             '<div class="sr-mini-card is-amber"><h5>Double Minus Magic</h5><p><code>a − (−b) = a + b</code><br><em>e.g.</em> 4 − (−3) = 4 + 3 = <strong>7</strong><br>Zero is neither + nor −!</p></div>' +
           '</div>' +
+          '<div class="sr-callout is-red"><strong>⚠️ Common Mistake / Memory Trick:</strong> <code>−5</code> is <strong>smaller</strong> than <code>−2</code> (more debt = less money!). Don’t confuse <code>−3 − 4 = −7</code> (adding same signs) with <code>(−3) × (−4) = +12</code> (multiplying signs)!</div>' +
         '</section>';
       }
     },
@@ -412,6 +580,7 @@
             '<tr><td><strong>Compound Interest</strong></td><td>A = P(1 + R/100)ᵀ</td><td>CI = A − P (2 yr diff = P(R/100)²)</td></tr>' +
           '</tbody></table>' +
           '<div class="sr-callout is-gold"><strong>Speed Fraction Table:</strong> 50%=½ · 25%=¼ · 20%=⅕ · 10%=⅒ · 12.5%=⅛ · 33⅓%=⅓ · 16⅔%=⅙ · 66⅔%=⅔.</div>' +
+          '<div class="sr-callout is-red"><strong>⚠️ Common Mistake / Memory Trick:</strong> A 20% increase followed by a 20% decrease does <strong>NOT</strong> return to original — it gives a <strong>4% loss</strong> (<code>100 → 120 → 96</code>)! Profit/Loss % is ALWAYS on <strong>CP</strong>; Discount % is ALWAYS on <strong>MP</strong>.</div>' +
         '</section>';
       }
     },
@@ -449,6 +618,7 @@
             '<div><b>Parallel + Transversal</b> Corresponding &amp; Alternate interior angles are <strong>equal</strong>; Co-interior angles sum to <strong>180°</strong>!</div>' +
             '<div><b>Special Areas</b> Trapezium = ½(a+b)h · Rhombus = ½ × d₁ × d₂ · Parallelogram = b × h.</div>' +
           '</div>' +
+          '<div class="sr-callout is-red"><strong>⚠️ Common Mistake / Memory Trick:</strong> <strong>C–S Alphabet Trick:</strong> <strong>C</strong>omplementary = <strong>90°</strong> (C comes first), <strong>S</strong>upplementary = <strong>180°</strong> (S comes after)! For regular polygons, <code>Exterior Angle = 360° ÷ n</code> is the fastest shortcut.</div>' +
         '</section>';
       }
     },
@@ -481,6 +651,7 @@
             '<div class="sr-mini-card is-amber"><h5>Laws of Exponents</h5><p>aᵐ · aⁿ = aᵐ⁺ⁿ<br>aᵐ ÷ aⁿ = aᵐ⁻ⁿ<br>(aᵐ)ⁿ = aᵐⁿ<br>a⁰ = 1 &nbsp;|&nbsp; a⁻ⁿ = 1/aⁿ</p></div>' +
           '</div>' +
           '<div class="sr-solved"><h5>✅ Shortcut Example: 98 × 102</h5><p><code>(100 − 2)(100 + 2) = 100² − 2² = 10,000 − 4 = 9,996</code> ✓</p></div>' +
+          '<div class="sr-callout is-red"><strong>⚠️ Common Mistake / Memory Trick:</strong> <code>(a + b)² ≠ a² + b²</code> — <strong>never</strong> drop the middle <code>2ab</code>! Also <code>a⁰ = 1</code> (for <em>a ≠ 0</em>, NOT <code>0</code>), and <code>aᵐ · aⁿ = aᵐ⁺ⁿ</code> (<strong>add</strong> powers, don’t multiply!).</div>' +
         '</section>';
       }
     }
