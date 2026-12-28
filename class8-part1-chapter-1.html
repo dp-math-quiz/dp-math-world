@@ -4,7 +4,7 @@
 <title>Class 8 Part 1 Chapter 1: A Square and A Cube — Garden Plot Game | DP MATH WORLD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <meta name="robots" content="noindex">
-<meta name="claude:search" content="A four-level town game (32 questions) for CBSE Class 8 A Square and A Cube.">
+<meta name="claude:search" content="A game journey through 8 places for CBSE Class 8 A Square and A Cube: build squares and cubes, pair prime factors, estimate roots and beat the Boss Castle.">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#e91e63;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}}
@@ -37,23 +37,629 @@ button:disabled{opacity:.45;box-shadow:none}
 #msg{font-weight:700;min-height:2.6em;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:10px 14px;backdrop-filter:blur(10px)}
 @media(max-width:560px){#hud{padding:7px 7px}#home{padding:9px 10px}#st{padding:6px 8px;font-size:.92rem}main{padding:10px 10px 14px}.card{padding:18px 12px}button{padding:11px 14px}.back{font-size:.8rem;padding:9px 8px}}
 @media(prefers-reduced-motion:reduce){.emo{animation:none}button{transition:none}}
-.dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}</style><link rel="stylesheet" href="town-shell.css?v=20261228-townbatch2"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script></head><body><main>
+.dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}</style><link rel="stylesheet" href="town-shell.css?v=20261228-townpilot-c8ch1"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script><style>
+/* Pilot game journey styles (Class 8 Ch.1) — theme-aware, phone-first */
+.card{justify-content:flex-start;padding:16px 16px 14px}
+.sub{color:var(--mut);font-weight:600;margin:.2em 0 .6em}
+.map{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:6px 0 4px}
+@media(min-width:640px){.map{grid-template-columns:repeat(4,1fr)}}
+.place{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;color:var(--ink);
+  background:var(--glass2);border:1px solid var(--line);border-radius:16px;padding:12px 8px;margin:0;
+  box-shadow:0 8px 22px rgba(10,16,60,.10)}
+.place:hover{border-color:var(--acc)}
+.place-icon{font-size:1.7rem;line-height:1.1}
+.place-name{font-weight:800;font-size:.95rem;line-height:1.2}
+.place small{color:var(--mut);font-weight:600;font-size:.76rem;line-height:1.25}
+.place-stars{font-size:.85rem;letter-spacing:2px}
+.stage-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800}
+.stage-count{color:var(--mut);font-size:.85rem;white-space:nowrap}
+.pbar{height:9px;border-radius:99px;background:var(--glass2);border:1px solid var(--line);overflow:hidden;margin:8px 0 4px}
+.pfill{height:100%;background:var(--grad);border-radius:99px;transition:width .4s}
+.step-title{margin:.35em 0 .1em;font-size:1.18rem}
+.prompt{margin:.2em 0 .4em;font-size:1.02rem}
+.arena{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0 2px}
+.arena-view{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.eq{font-weight:700;font-size:1rem;line-height:1.45}
+.eq small{color:var(--mut);font-weight:600}
+.tgrid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;width:min(228px,68vw);aspect-ratio:1}
+.tgrid-rect{width:min(300px,80vw);aspect-ratio:8/6}
+.tile{border-radius:22%;background:linear-gradient(145deg,#22c55e,#15803d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);animation:tilepop .35s both}
+.tile-new{background:linear-gradient(145deg,#fb923c,#ea580c)}
+@keyframes tilepop{from{transform:scale(.4);opacity:0}}
+.cube{position:relative;width:190px;height:168px;margin:26px 0 0 -30px}
+.clayer{position:absolute;left:34px;bottom:6px;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;width:118px;aspect-ratio:1}
+.ctile{border-radius:18%;background:linear-gradient(145deg,#38bdf8,#2563eb);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.chips{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 10px;
+  border-radius:13px;font-weight:800;font-size:1.15rem;color:var(--ink);background:var(--glass2);
+  border:2px solid var(--line)}
+.chip-btn{margin:0;box-shadow:none}
+.chip-paired{background:linear-gradient(145deg,#22c55e,#15803d);color:#fff;border-color:transparent}
+.chip-lonely{background:linear-gradient(145deg,#fb923c,#ea580c);color:#fff;border-color:transparent;animation:pulse 1.1s infinite}
+.chip-sel{border-color:var(--acc);transform:scale(1.12)}
+.chip-x{color:var(--mut);font-weight:800}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.nline{position:relative;width:min(420px,88vw);height:74px;margin-top:6px}
+.nline-bar{position:absolute;left:4%;right:4%;top:34px;height:6px;border-radius:99px;background:var(--grad)}
+.nline-end{position:absolute;top:44px;font-weight:800;line-height:1.15}
+.nline-end small{color:var(--mut);font-weight:700}
+.nline-mark{position:absolute;top:0;transform:translateX(-50%);font-weight:800;color:var(--acc);line-height:1.15}
+.opts{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;width:100%}
+.opt{min-width:104px;padding:13px 16px;margin:0;font-size:1.05rem;color:var(--ink);
+  background:var(--glass2);border:2px solid var(--line);border-radius:15px;box-shadow:0 6px 16px rgba(10,16,60,.10)}
+.opt:hover{border-color:var(--acc)}
+.opt-ok{background:linear-gradient(145deg,#22c55e,#15803d)!important;color:#fff!important;border-color:transparent!important;opacity:1!important}
+.opt-bad{opacity:.4}
+.stone{min-width:58px;border-radius:46% 54% 52% 48%/54% 46% 54% 46%}
+.stone-on{background:linear-gradient(145deg,#f59e0b,#d97706)!important;color:#fff!important;border-color:transparent!important}
+.stepper{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.step-btn{width:52px;height:52px;margin:0;padding:0;font-size:1.6rem;border-radius:50%}
+.step-val{font-weight:800;font-size:1.15rem;min-width:92px}
+.check-btn{margin:0;padding:13px 20px;font-size:1.02rem}
+.controls{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;min-height:50px}
+.next-btn{margin:0;padding:13px 26px;font-size:1.05rem;background:linear-gradient(135deg,#16a34a,#2563eb)}
+.hint-btn{margin:0;color:var(--ink);background:var(--glass2);border:1px solid var(--line);box-shadow:none}
+.recap{background:var(--glass2);border:1px solid var(--line);border-left:6px solid #16a34a;border-radius:14px;padding:12px 14px;text-align:left}
+.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none;z-index:9998}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+#msg{min-height:2.4em}
+@media(max-width:560px){
+  .card{padding:13px 11px 11px}
+  .place{padding:9px 6px}.place-icon{font-size:1.45rem}.place-name{font-size:.88rem}
+  .opt{min-width:92px;padding:12px 12px}
+  .cube{width:170px;height:150px}
+  .prompt{font-size:.98rem}
+}
+@media(prefers-reduced-motion:reduce){.tile,.chip-lonely,.pop{animation:none}.pfill{transition:none}}
+/* compact phone fit: play screen without scrolling */
+.card{flex:1;justify-content:center}
+@media(max-width:560px){
+  main{padding:8px 9px 10px}
+  .dp-brand{padding:6px 9px;margin-bottom:7px}
+  #hud{flex-wrap:nowrap;padding:6px 7px}
+  #hud>span{flex-wrap:nowrap;gap:5px}
+  .back{font-size:.78rem;padding:8px 7px}
+  #home{padding:8px 9px;font-size:.9rem}
+  #st{font-size:.85rem;padding:6px 8px;white-space:nowrap}
+  .dp-howto{padding:8px 12px;margin:7px 0}
+  .dp-howto summary{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card{margin:8px 0 8px;padding:12px 11px 10px}
+  #g h2{font-size:1.32rem;line-height:1.25}
+  .sub{font-size:.9rem}
+  .map{gap:7px}
+  .place{padding:7px 5px;gap:0}
+  .place-icon{font-size:1.25rem}
+  .place-name{font-size:.85rem}
+  .place small{font-size:.7rem}
+  .place-stars{font-size:.75rem}
+  .wide{padding:11px 14px;margin:7px 5px}
+  .tgrid{width:min(196px,56vw)}
+  .tgrid-rect{width:min(280px,78vw)}
+  .step-btn{width:46px;height:46px}
+  .check-btn{padding:11px 16px}
+  .controls{min-height:44px;margin-top:7px}
+  .chip{min-width:48px;height:48px}
+  .cube{height:140px;margin-top:20px}
+  #msg{min-height:2.2em;padding:8px 12px}
+}
+@media(max-width:560px){.dp-brand{margin-bottom:6px}.card{margin:6px 0 7px}#msg{min-height:2em}}
+@media(min-width:561px){.cube{height:150px;margin-top:20px}.card{padding:14px 16px 12px}}
+@media(max-width:560px){main{padding-bottom:6px}.dp-howto{margin:6px 0}}
+.finish-emo{font-size:2.5rem;line-height:1.15}
+.nline-end{text-align:left}.nline-end:last-child{text-align:right}
+@media(max-width:560px){.finish-emo{font-size:2.1rem}.recap{padding:10px 12px;font-size:.95rem}}
+</style></head><body><main>
 <div class="dp-brand"><img src="images/dp-logo.svg" alt="DP MATH WORLD logo"><span><span class="dp-brand-name">DP MATH WORLD</span><br><span class="dp-brand-sub">🏘️ Maths Town · Maths Made Easy</span></span><button type="button" class="dp-theme-btn" aria-label="Switch theme">☀️</button></div>
 <div id="hud"><span><a class="back" href="./#portal">← Class 8 Chapters</a><button id="home">🏠 Town</button></span><span id="st"></span></div>
-<details class="dp-howto"><summary>▶ How to play — Garden Plot</summary><p>4 levels, 8 questions each — 32 questions in all. Tap a level to start. Follow the picture and the question, then tap your answer. Correct answers earn coins and stars; wrong answers lose a heart. Finish the level to collect your stars, then try the next place!</p><p class="dp-howto-ml">സ്ക്രീനിലെ നിർദ്ദേശം വായിച്ച്, game ചോദിക്കുന്നതുപോലെ ഉത്തരം തിരഞ്ഞെടുക്കുകയോ ഉണ്ടാക്കുകയോ ചെയ്യൂ. ഓരോ നീക്കത്തിനും ശേഷം വരുന്ന message ശ്രദ്ധിക്കൂ. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
+<details class="dp-howto"><summary>▶ How to play — Square &amp; Cube Town</summary><p>Travel through 8 places — Tile Garden, Odd-Stone Path, Factor Gate, Estimation Bridge, Cube Tower, Cube Root Cave, Builder’s Yard and Boss Castle. First watch or build the picture, then play: tap stones, pair factor chips, set the side/edge with + and −, and check your build. Correct moves earn coins; wrong moves lose a heart (💡 Hint is always free). Finish a place to collect up to ⭐⭐⭐, then try the next place. Replay any place for new numbers!</p><p class="dp-howto-ml">8 സ്ഥലങ്ങളിലൂടെ സഞ്ചരിക്കൂ. ആദ്യം ചിത്രം കണ്ടു/ഉണ്ടാക്കി പഠിക്കൂ, പിന്നെ കളിക്കൂ: കല്ലുകൾ തൊടൂ, factor chips ജോഡിയാക്കൂ, + / − ഉപയോഗിച്ച് വശം/അരിക് set ചെയ്ത് check ചെയ്യൂ. ശരിയായാൽ coins, തെറ്റിയാൽ ഒരു heart പോകും (💡 Hint സൗജന്യമാണ്). ഓരോ സ്ഥലവും തീർത്താൽ ⭐⭐⭐ വരെ കിട്ടും. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
 </main><script>
-const $=i=>document.getElementById(i),g=$('g');
-let coins=0,hearts=3,at=0,n=0,stars=[0,0,0,0],ord=[],tried=false,replay=false;
-try{const s=JSON.parse(localStorage.getItem('dpClass8Part1Town1_v1')||localStorage.getItem('c8p1ch1'));if(s){coins=s.c;stars=s.s}}catch(e){}
-const hud=()=>$('st').textContent='🪙 '+coins+'  '+'❤️'.repeat(hearts),say=t=>$('msg').innerHTML=t;
-function add(h,tag='div',cls,fn){const e=document.createElement(tag);e.innerHTML=h;if(cls)e.className=cls;if(fn)e.onclick=fn;g.append(e);return e}
-const C=[["🟩 Level 1", "Warm up", [["Side of a square plot of area 144 m²?", "12 m", "14 m", "72 m", "12 × 12 = 144, so the side is 12 m."], ["5³ = ?", "125", "15", "25", "5³ = 5 × 5 × 5 = 125."], ["√81 = ?", "9", "8", "40", "9 × 9 = 81, so √81 = 9."], ["Which is a perfect square?", "49", "50", "48", "49 = 7 × 7 = 7²."], ["13² = ?", "169", "26", "196", "13² = 13 × 13 = 169."], ["The cube of 3 is:", "27", "9", "12", "3³ = 3 × 3 × 3 = 27."], ["√100 = ?", "10", "20", "50", "10 × 10 = 100, so √100 = 10."], ["Which is a perfect cube?", "8", "18", "28", "8 = 2 × 2 × 2 = 2³."]]], ["🔥 Level 2", "Challenge", [["Cube root of 64?", "4", "8", "16", "4³ = 64, so the cube root of 64 is 4."], ["A square number cannot end in…", "7", "6", "9", "Squares end in 0, 1, 4, 5, 6 or 9, never 7."], ["1 + 3 + 5 + 7 = ?", "16", "15", "17", "The sum of the first 4 odd numbers is 4² = 16."], ["Smallest number to multiply 12 by to get a square?", "3", "2", "6", "12 × 3 = 36 = 6²."], ["√(2² × 3²) = ?", "6", "12", "36", "Pairing prime factors gives 2 × 3 = 6."], ["Smallest number to divide 72 by to get a perfect square?", "2", "3", "6", "72 ÷ 2 = 36 = 6²."], ["Cube root of 216?", "6", "5", "7", "6³ = 216, so the cube root of 216 is 6."], ["√50 lies between which two whole numbers?", "7 and 8", "6 and 7", "8 and 9", "7² = 49 and 8² = 64, so √50 is between 7 and 8."]]], ["⭐ Level 3", "Concept Master", [["21² − 20² = ?", "41", "40", "1", "(n + 1)² − n² = 2n + 1, so 21² − 20² = 41."], ["The units digit of 37² is:", "9", "7", "4", "7 × 7 = 49, so 37² ends in 9."], ["Smallest number to multiply 18 by to get a perfect cube?", "12", "6", "4", "18 = 2 × 3² needs 2² × 3 = 12 more; 18 × 12 = 216 = 6³."], ["√0.64 = ?", "0.8", "0.08", "8", "0.8 × 0.8 = 0.64, so √0.64 = 0.8."], ["1 + 3 + 5 + … + 19 (first 10 odd numbers) = ?", "100", "90", "110", "The sum of the first 10 odd numbers is 10² = 100."], ["Triangular numbers: 1, 3, 6, 10, 15, 21, … The next one is:", "28", "27", "36", "Add 7 to 21: 21 + 7 = 28."], ["√90 is closest to which whole number?", "9", "10", "8", "9² = 81 and 10² = 100; 90 is closer to 81, so √90 ≈ 9."], ["A cube has edge 7 cm. Its volume is:", "343 cm³", "49 cm³", "21 cm³", "Volume = 7³ = 343 cm³."]]], ["🏆 Level 4", "Boss Level", [["A square garden has perimeter 60 m. Its area is:", "225 m²", "900 m²", "150 m²", "Side = 60 ÷ 4 = 15 m, so area = 15² = 225 m²."], ["A cubical box has volume 1000 cm³. Its edge is:", "10 cm", "100 cm", "30 cm", "10³ = 1000, so the edge is 10 cm."], ["Smallest number to divide 108 by to get a perfect cube?", "4", "3", "6", "108 ÷ 4 = 27 = 3³."], ["100² − 99² = ?", "199", "1", "100", "(n + 1)² − n² = 2n + 1 = 2 × 99 + 1 = 199."], ["√(144 + 25) = ?", "13", "17", "12", "144 + 25 = 169 = 13², so the square root is 13."], ["How many square tiles of side 0.5 m cover a 4 m × 3 m floor?", "48", "24", "12", "Floor area 12 m² ÷ tile area 0.25 m² = 48 tiles."], ["If a cube's edge is doubled, its volume becomes:", "8 times", "2 times", "4 times", "Volume scales by 2³ = 8."], ["Using prime factorisation, √1764 = ?", "42", "44", "36", "1764 = 2² × 3² × 7², so √1764 = 2 × 3 × 7 = 42."]]]];
-const places=C.map(c=>[c[0],c[1]]);
-function town(){hearts=3;hud();say('');g.innerHTML='<h2>🟩 Garden Plot</h2>Chapter 1: A Square and A Cube';C.forEach(([p,c],i)=>add(p+'<br><small>'+c+' · 8 questions '+'⭐'.repeat(stars[i]||0)+'</small>','button','wide',()=>{at=i;n=0;hearts=3;replay=(stars[i]||0)>0;ord=C[i][2].map((_,k)=>k);for(let k=ord.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[ord[k],ord[j]]=[ord[j],ord[k]]}next()}));add('➡️ Part 1 Chapter 2: Power Play','button','wide',()=>{location.href='class8-part1-chapter-2.html'})}
-function miss(t,btn){if(btn)btn.disabled=true;tried=true;hearts--;hud();say('❌ '+t);if(!hearts){g.innerHTML='💪 So close! You can do it.<br>';add('Try again','button','',()=>{n=0;hearts=3;next()})}}
-function done(t){coins+=(replay||tried)?5:20;hud();say('✅ '+t);g.querySelectorAll('button').forEach(b=>b.disabled=true);n++;
-add(n<C[at][2].length?'Next':'Finish','button','wide',()=>{if(n<C[at][2].length)return next();stars[at]=Math.max(stars[at]||0,hearts);try{localStorage.setItem('dpClass8Part1Town1_v1',JSON.stringify({c:coins,s:stars}))}catch(e){}town()})}
-function next(){g.innerHTML='';say('');hud();tried=false;const [q,ans,w1,w2,why]=C[at][2][ord[n]??n];add('<h3>'+C[at][0]+'</h3><p><small>Question '+(n+1)+' of '+C[at][2].length+'</small></p><p>'+q+'</p>');const o=[ans,w1,w2];for(let k=o.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[o[k],o[j]]=[o[j],o[k]]}o.forEach(v=>{const b=add(v,'button','wide',()=>v===ans?done('Answer: '+ans+(why?' — '+why:'')):miss('Think again.',b))})}
+/* DP MATH WORLD — Maths Town pilot (2026-12-28)
+   Class 8 Part 1 Chapter 1 "A Square and A Cube" redeveloped as a
+   game journey: 8 places, teach-by-building first, then guided and
+   independent play. Replaces the 32-MCQ version; coverage kept and
+   widened (squares, cubes, square/cube roots, prime factorisation
+   pairing, odd-number sums, estimation, units digits, volume,
+   perimeter/area, tiling, triangular numbers).
+   Gating / shell / audio / storage key preserved from the live page. */
+const $ = i => document.getElementById(i), g = $('g');
+let coins = 0, hearts = 3, stars = [0,0,0,0,0,0,0,0];
+let stageIdx = 0, stepIdx = 0, steps = [], tried = false, solved = false, replayStage = false;
+try {
+  const s = JSON.parse(localStorage.getItem('dpClass8Part1Town1_v1') || localStorage.getItem('c8p1ch1'));
+  if (s) { coins = s.c || 0; if (s.v === 2 && Array.isArray(s.s)) stars = stars.map((_, i) => s.s[i] || 0); }
+} catch (e) {}
+const hud = () => $('st').textContent = '🪙 ' + coins + '  ' + '❤️'.repeat(Math.max(hearts, 0));
+const say = t => $('msg').innerHTML = t;
+function add(h, tag = 'div', cls, fn, parent) {
+  const e = document.createElement(tag); e.innerHTML = h;
+  if (cls) e.className = cls; if (fn) e.onclick = fn;
+  (parent || g).append(e); return e;
+}
+function save() { try { localStorage.setItem('dpClass8Part1Town1_v1', JSON.stringify({ c: coins, s: stars, v: 2 })); } catch (e) {} }
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function shuffle(a) { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
+function confetti(n) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i = 0; i < (n || 14); i++) {
+    const e = document.createElement('span'); e.className = 'pop';
+    e.textContent = ['🎉', '⭐', '🪙', '🌱'][i % 4];
+    e.style.left = Math.random() * 92 + 'vw'; e.style.animationDelay = Math.random() / 2 + 's';
+    document.body.append(e); setTimeout(() => e.remove(), 2600);
+  }
+}
+
+/* ---------- visual builders (the teaching pictures) ---------- */
+function tileGrid(n, mode) {
+  // mode: 'border' highlights the newest L-shaped border; 'plain' all tiles
+  let cells = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    const border = mode === 'border' && (r === n - 1 || c === n - 1);
+    cells += '<span class="tile' + (border ? ' tile-new' : '') + '"></span>';
+  }
+  return '<div class="tgrid" style="--n:' + n + '" aria-hidden="true">' + cells + '</div>';
+}
+function cubeView(edge, layers) {
+  layers = layers == null ? edge : layers;
+  let out = '<div class="cube" aria-hidden="true">';
+  for (let l = 0; l < layers; l++) {
+    let cells = '';
+    for (let i = 0; i < edge * edge; i++) cells += '<span class="ctile"></span>';
+    out += '<div class="clayer" style="--n:' + edge + ';transform:translate(' + (l * 13) + 'px,' + (-l * 13) + 'px);opacity:' + (0.45 + 0.55 * (l + 1) / Math.max(layers, 1)) + '">' + cells + '</div>';
+  }
+  return out + '</div>';
+}
+function chips(factors, paired, selected) {
+  return '<div class="chips">' + factors.map((f, i) =>
+    '<span class="chip' + (paired && paired[i] ? ' chip-paired' : '') + (selected === i ? ' chip-sel' : '') + '">' + f + '</span>').join('<span class="chip-x">×</span>') + '</div>';
+}
+function numberLine(loSq, hiSq, mark, lo, hi) {
+  const pos = Math.round((mark - loSq) / (hiSq - loSq) * 100);
+  return '<div class="nline" aria-hidden="true"><div class="nline-bar"></div>' +
+    '<span class="nline-end" style="left:0">' + lo + '<br><small>' + lo + '²=' + loSq + '</small></span>' +
+    '<span class="nline-mark" style="left:max(28px,min(calc(100% - 28px),' + pos + '%))">▼<br>√' + mark + '</span>' +
+    '<span class="nline-end" style="right:0">' + hi + '<br><small>' + hi + '²=' + hiSq + '</small></span></div>';
+}
+const eq = t => '<div class="eq">' + t + '</div>';
+
+/* ---------- step interaction helpers ---------- */
+function choiceStep(arena, api, options) {
+  const box = add('', 'div', 'opts', null, arena);
+  shuffle(options).forEach(o => {
+    const b = add(o.t, 'button', 'opt', () => {
+      if (solved) return;
+      if (o.ok) { b.classList.add('opt-ok'); box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(o.why); }
+      else { b.disabled = true; b.classList.add('opt-bad'); api.bad(o.why || 'Look at the picture again and try another one.'); }
+    }, box);
+  });
+}
+function stepperStep(arena, api, cfg) {
+  // cfg: start, min, max, target, render(v)->html, checkWhy(v)->msg, tooLow, tooHigh
+  let v = cfg.start;
+  const view = add('', 'div', 'arena-view', null, arena);
+  const row = add('', 'div', 'stepper', null, arena);
+  const minus = add('−', 'button', 'step-btn', () => { if (!solved && v > cfg.min) { v--; paint(); } }, row);
+  minus.setAttribute('aria-label', 'Decrease');
+  const val = add('', 'span', 'step-val', null, row);
+  const plus = add('+', 'button', 'step-btn', () => { if (!solved && v < cfg.max) { v++; paint(); } }, row);
+  plus.setAttribute('aria-label', 'Increase');
+  add(cfg.checkLabel || '✔ Check my build', 'button', 'check-btn', () => {
+    if (solved) return;
+    if (v === cfg.target) api.ok(cfg.checkWhy(v));
+    else api.bad(v < cfg.target ? cfg.tooLow(v) : cfg.tooHigh(v));
+  }, row);
+  function paint() { val.textContent = cfg.valLabel ? cfg.valLabel(v) : v; view.innerHTML = cfg.render(v); }
+  paint();
+}
+function multiStep(arena, api, items, correct, whyOk, whyBad) {
+  const chosen = new Set();
+  const box = add('', 'div', 'opts opts-stones', null, arena);
+  shuffle(items).forEach(v => {
+    const b = add(String(v), 'button', 'opt stone', () => {
+      if (solved) return;
+      if (chosen.has(v)) { chosen.delete(v); b.classList.remove('stone-on'); }
+      else { chosen.add(v); b.classList.add('stone-on'); }
+    }, box);
+  });
+  add('✔ Check my stones', 'button', 'check-btn', () => {
+    if (solved) return;
+    const ok = chosen.size === correct.length && correct.every(v => chosen.has(v));
+    if (ok) { box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(whyOk); }
+    else api.bad(whyBad);
+  }, arena);
+}
+function demoStep(arena, api, html, btnLabel) {
+  add(html, 'div', 'arena-view', null, arena);
+  add(btnLabel || 'I see it — my turn ▶', 'button', 'check-btn', () => { if (!solved) api.ok(''); }, arena);
+}
+
+/* ---------- the 8 places ---------- */
+const STAGES = [
+{ icon: '🌱', name: 'Tile Garden', concept: 'Squares: side × side', recap: 'A square number is side × side. Area 144 → side 12, because 12 × 12 = 144.',
+  steps: () => {
+    const side = pick([5, 6, 7]), area = pick([121, 144, 169]), root = Math.sqrt(area);
+    return [
+    { title: 'Watch the garden grow', hint: 'Count the rows, then count the tiles in one row.',
+      prompt: 'Mia tiles a square garden bed. <b>4 rows, 4 tiles in each row.</b>',
+      render: (a, api) => demoStep(a, api, tileGrid(4) + eq('4 × 4 = 16 tiles &nbsp;→&nbsp; we write <b>4² = 16</b><br><small>“4 squared” means 4 multiplied by itself. A square always has equal rows and columns.</small>')) },
+    { title: 'Build your own plot', hint: 'Use + and − until each side has ' + side + ' tiles, then count: ' + side + ' × ' + side + '.',
+      prompt: 'Build a square plot with <b>side ' + side + ' tiles</b>. Tap + / − and watch it grow!',
+      render: (a, api) => stepperStep(a, api, { start: 3, min: 1, max: 9, target: side,
+        render: v => tileGrid(v) + eq(v + ' rows × ' + v + ' tiles = <b>' + (v * v) + ' tiles</b> &nbsp;(' + v + '² = ' + (v * v) + ')'),
+        checkWhy: () => 'You built ' + side + ' × ' + side + ' = ' + (side * side) + '. That is why ' + (side * side) + ' is called a <b>square number</b>!',
+        tooLow: v => 'Your plot is ' + v + ' × ' + v + ' — still too small. Add more tiles to each side.',
+        tooHigh: v => 'Your plot is ' + v + ' × ' + v + ' — too big now. Take one off each side.' }) },
+    { title: 'The mystery plot', hint: 'Try a side, look at its area, and adjust. Which number times itself makes ' + area + '?',
+      prompt: 'A square plot has area <b>' + area + ' m²</b>. Set the side so the area matches — you are finding <b>√' + area + '</b>!',
+      render: (a, api) => stepperStep(a, api, { start: 8, min: 5, max: 15, target: root,
+        valLabel: v => 'side ' + v + ' m',
+        render: v => tileGrid(Math.min(v, 13)) + eq('side ' + v + ' m → area ' + v + ' × ' + v + ' = <b>' + (v * v) + ' m²</b> &nbsp;(goal: ' + area + ' m²)'),
+        checkWhy: () => root + ' × ' + root + ' = ' + area + ', so <b>√' + area + ' = ' + root + '</b>. Square root undoes squaring!',
+        tooLow: v => v + ' × ' + v + ' = ' + (v * v) + ' — less than ' + area + '. The side must be longer.',
+        tooHigh: v => v + ' × ' + v + ' = ' + (v * v) + ' — more than ' + area + '. Shorten the side.' }) },
+    { title: 'Pick the square stones', hint: '49 = 7×7, 64 = 8×8, 100 = 10×10. Can 50, 90 or 48 be made as side × side?',
+      prompt: 'Tap <b>every perfect square</b> stone, then check.',
+      render: (a, api) => multiStep(a, api, [49, 50, 64, 90, 100, 48], [49, 64, 100],
+        '49 = 7², 64 = 8² and 100 = 10². The others cannot form a complete square tile bed.',
+        'One stone is wrong. Test each: is it some whole number multiplied by itself?') }
+    ];
+  } },
+{ icon: '🪨', name: 'Odd-Stone Path', concept: 'Odd numbers build squares', recap: '1 + 3 + 5 + 7 + 9 = 25 = 5². The first n odd numbers always sum to n².',
+  steps: () => [
+    { title: 'Grow a square with odd stones', hint: 'Tap the stones in order: 1, then 3, then 5… Each one wraps an L-shaped border.',
+      prompt: 'Tap the odd stones <b>in order</b>. Watch what each one does to the square!',
+      render: (a, api) => {
+        let n = 0; const odds = [1, 3, 5, 7, 9];
+        const view = add('', 'div', 'arena-view', null, a);
+        const box = add('', 'div', 'opts opts-stones', null, a);
+        function paint() {
+          view.innerHTML = (n ? tileGrid(n, 'border') : '<div class="eq">Empty plot… tap stone 1 🌱</div>') +
+            (n ? eq(odds.slice(0, n).join(' + ') + ' = <b>' + (n * n) + '</b> = ' + n + '²') : '');
+        }
+        odds.forEach((o, i) => {
+          const b = add(String(o), 'button', 'opt stone', () => {
+            if (solved || b.disabled) return;
+            if (i !== n) { api.nudge('Stones go in order — the next border needs ' + odds[n] + ' tiles.'); return; }
+            n++; b.disabled = true; b.classList.add('stone-on'); paint();
+            if (n === odds.length) api.ok('1 + 3 + 5 + 7 + 9 = 25 = 5². Each odd number is exactly the L-border that grows the square by one!');
+          }, box);
+        });
+        paint();
+      } },
+    { title: 'Predict the path', hint: 'First 5 odds gave 5². So first 10 odds give…?',
+      prompt: 'The path continues: <b>1 + 3 + 5 + … + 19</b> (the first 10 odd numbers). Where does it land?',
+      render: (a, api) => { add(tileGrid(10) + eq('10 borders → a 10 × 10 square'), 'div', 'arena-view', null, a);
+        choiceStep(a, api, [
+          { t: '100', ok: true, why: 'First 10 odd numbers sum to 10² = 100. No adding needed — just square the count!' },
+          { t: '90', why: 'Count the borders: there are 10 of them, so the square is 10 × 10.' },
+          { t: '110', why: 'Too far. The square side equals how many odd numbers you added: 10.' } ]); } },
+    { title: 'One border bigger', hint: 'The border between 20² and 21² has 20 + 21 tiles.',
+      prompt: 'A 20 × 20 garden grows one border to 21 × 21. How many <b>extra tiles</b> is that? (21² − 20²)',
+      render: (a, api) => { add(tileGrid(6, 'border') + eq('The orange L-border = old side + new side'), 'div', 'arena-view', null, a);
+        choiceStep(a, api, [
+          { t: '41 tiles', ok: true, why: '21² − 20² = 20 + 21 = 41 — the L-border, just like the odd stones. (100² − 99² = 199 the same way!)' },
+          { t: '40 tiles', why: 'Almost — the corner tile belongs to the border too: 20 + 21, not 20 + 20.' },
+          { t: '1 tile', why: 'The side grew by 1, but a whole border of tiles was added around two sides.' } ]); } }
+  ] },
+{ icon: '🔑', name: 'Factor Gate', concept: 'Prime factorisation & √', recap: 'Pair up prime factors; one from each pair multiplies to the square root. √1764 = 2 × 3 × 7 = 42.',
+  steps: () => [
+    { title: 'The pairing trick', hint: 'Every prime appears twice. One from each pair comes out of the root.',
+      prompt: 'To find √36, break 36 into primes: <b>36 = 2 × 2 × 3 × 3</b>. The primes come in <b>pairs</b>!',
+      render: (a, api) => demoStep(a, api,
+        '<div class="chips"><span class="chip chip-paired">2</span><span class="chip chip-paired">2</span><span class="chip-x">×</span><span class="chip chip-paired">3</span><span class="chip chip-paired">3</span></div>' +
+        eq('Take <b>one from each pair</b>: 2 × 3 = 6 &nbsp;→&nbsp; <b>√36 = 6</b> ✓ (6 × 6 = 36)')) },
+    { title: 'Unlock the big gate', hint: 'Pair 2 with 2, 3 with 3, 7 with 7. Then multiply one from each pair.',
+      prompt: '1764 = 2 × 2 × 3 × 3 × 7 × 7. <b>Tap two equal chips</b> to pair them!',
+      render: (a, api) => {
+        const factors = [2, 3, 7, 2, 7, 3], paired = [false, false, false, false, false, false];
+        let sel = -1, pairs = 0;
+        const view = add('', 'div', 'arena-view', null, a);
+        const box = add('', 'div', 'chips', null, a);
+        const tail = add('', 'div', '', null, a);
+        function paint() {
+          view.innerHTML = eq(pairs < 3 ? 'Pairs made: <b>' + pairs + ' of 3</b>' : 'All paired! One from each pair: <b>2 × 3 × 7</b>');
+          box.innerHTML = '';
+          factors.forEach((f, i) => {
+            const b = add(String(f), 'button', 'chip chip-btn' + (paired[i] ? ' chip-paired' : '') + (sel === i ? ' chip-sel' : ''), () => {
+              if (solved || paired[i]) return;
+              if (sel === -1) { sel = i; paint(); return; }
+              if (sel === i) { sel = -1; paint(); return; }
+              if (factors[sel] === f) { paired[sel] = paired[i] = true; sel = -1; pairs++; paint(); if (pairs === 3) finish(); }
+              else { api.nudge(factors[sel] + ' and ' + f + ' are not a pair — pairs must be equal primes.'); sel = -1; paint(); }
+            }, box);
+          });
+        }
+        function finish() {
+          add(eq('So √1764 = 2 × 3 × 7 = ?'), 'div', '', null, tail);
+          choiceStep(tail, api, [
+            { t: '42', ok: true, why: '√1764 = 2 × 3 × 7 = 42, and 42 × 42 = 1764 ✓. Pairing works for any perfect square!' },
+            { t: '36', why: 'Multiply all three pair-winners: 2 × 3 × 7.' },
+            { t: '49', why: 'That is only 7 × 7. Do not forget the 2-pair and 3-pair.' } ]);
+        }
+        paint();
+      } },
+    { title: 'The lonely prime', hint: '12 = 2 × 2 × 3. The 2s are paired; the 3 is lonely. What partner does it need?',
+      prompt: '12 = 2 × 2 × <b>3</b>. Multiply 12 by what smallest number to make a <b>perfect square</b>?',
+      render: (a, api) => { add('<div class="chips"><span class="chip chip-paired">2</span><span class="chip chip-paired">2</span><span class="chip-x">×</span><span class="chip chip-lonely">3</span></div>' + eq('One prime has no pair…'), 'div', 'arena-view', null, a);
+        choiceStep(a, api, [
+          { t: '× 3', ok: true, why: '12 × 3 = 36 = 6². The extra 3 pairs up the lonely 3. Every prime needs a partner!' },
+          { t: '× 2', why: 'Then 3 is still lonely (24 = 2×2×2×3). Pair up the lonely one.' },
+          { t: '× 6', why: '72 is not a square either. Only the lonely prime needs a partner.' } ]); } },
+    { title: 'Remove the odd one out', hint: '72 = 2 × 2 × 2 × 3 × 3. Which prime is left without a pair?',
+      prompt: '72 = 2 × 2 × 2 × 3 × 3. Divide 72 by what smallest number to get a <b>perfect square</b>?',
+      render: (a, api) => { add(chips([2, 2, 2, 3, 3], [true, true, false, true, true]) + eq('One 2 has no pair…'), 'div', 'arena-view', null, a);
+        choiceStep(a, api, [
+          { t: '÷ 2', ok: true, why: '72 ÷ 2 = 36 = 6². Removing the unpaired 2 leaves perfect pairs.' },
+          { t: '÷ 3', why: 'Then a 3 becomes lonely instead. Remove the one without a pair.' },
+          { t: '÷ 6', why: '72 ÷ 6 = 12, not a square. Remove only the unpaired prime.' } ]); } },
+    { title: 'Decimal garden', hint: '0.8 × 0.8 = 0.64. Count the decimal places!',
+      prompt: 'A tiny square plot has area <b>0.64 m²</b>. Its side is √0.64 = ?',
+      render: (a, api) => { add(eq('0.8 × 0.8 = 0.64 &nbsp;·&nbsp; 0.08 × 0.08 = 0.0064'), 'div', 'arena-view', null, a);
+        choiceStep(a, api, [
+          { t: '0.8 m', ok: true, why: '√0.64 = 0.8 because 0.8 × 0.8 = 0.64. Two decimal places in the area, one in the side.' },
+          { t: '0.08 m', why: '0.08 × 0.08 = 0.0064 — too small. One decimal place in the side.' },
+          { t: '8 m', why: '8 × 8 = 64, not 0.64. Watch the decimal point!' } ]); } }
+  ] },
+{ icon: '🌉', name: 'Estimation Bridge', concept: '√ between squares, units digits', recap: '√50 sits between 7 and 8 because 49 < 50 < 64. Squares never end in 2, 3, 7 or 8.',
+  steps: () => {
+    const est = pick([[50, 7, 8], [70, 8, 9], [90, 9, 10], [120, 10, 11]]);
+    const close = pick([[50, 7], [90, 9], [150, 12]]);
+    return [
+    { title: 'Crossing between squares', hint: '49 is 7² and 64 is 8². 50 is just past 49.',
+      prompt: '√50 is not whole. But 50 sits <b>between 49 and 64</b> — so √50 sits between their roots!',
+      render: (a, api) => demoStep(a, api, numberLine(49, 64, 50, 7, 8) + eq('49 &lt; 50 &lt; 64 &nbsp;→&nbsp; <b>7 &lt; √50 &lt; 8</b>, very close to 7')) },
+    { title: 'Your bridge', hint: 'Find the perfect squares just below and just above ' + est[0] + '.',
+      prompt: 'Between which two whole numbers does <b>√' + est[0] + '</b> lie?',
+      render: (a, api) => { add(numberLine(est[1] * est[1], est[2] * est[2], est[0], est[1], est[2]), 'div', 'arena-view', null, a);
+        choiceStep(a, api, [
+          { t: est[1] + ' and ' + est[2], ok: true, why: est[1] + '² = ' + (est[1] * est[1]) + ' and ' + est[2] + '² = ' + (est[2] * est[2]) + ', and ' + est[0] + ' is between them, so √' + est[0] + ' is between ' + est[1] + ' and ' + est[2] + '.' },
+          { t: (est[1] - 1) + ' and ' + est[1], why: est[1] + '² = ' + (est[1] * est[1]) + ' is already less than ' + est[0] + ', so √' + est[0] + ' is past ' + est[1] + '.' },
+          { t: est[2] + ' and ' + (est[2] + 1), why: est[2] + '² = ' + (est[2] * est[2]) + ' is more than ' + est[0] + ', so √' + est[0] + ' has not reached ' + est[2] + '.' } ]); } },
+    { title: 'Closest landing', hint: 'Compare ' + close[0] + ' with the squares on both sides — which is it nearer?',
+      prompt: '<b>√' + close[0] + '</b> is closest to which whole number?',
+      render: (a, api) => { const lo = Math.floor(Math.sqrt(close[0])), hi = lo + 1;
+        add(numberLine(lo * lo, hi * hi, close[0], lo, hi), 'div', 'arena-view', null, a);
+        choiceStep(a, api, [
+          { t: String(close[1]), ok: true, why: lo + '² = ' + (lo * lo) + ' and ' + hi + '² = ' + (hi * hi) + '; ' + close[0] + ' is closer to ' + (close[1] * close[1]) + ', so √' + close[0] + ' ≈ ' + close[1] + '.' },
+          { t: String(close[1] === lo ? hi : lo), why: 'Look at the number line — ' + close[0] + ' is nearer to ' + (close[1] * close[1]) + ' than to the other square.' },
+          { t: String(close[1] + 2), why: 'Too far — √' + close[0] + ' must lie between ' + lo + ' and ' + hi + '.' } ]); } },
+    { title: 'The units-digit detective', hint: 'Only the last digit of 37 matters: 7 × 7 = 49.',
+      prompt: 'Without calculating fully: the <b>units digit of 37²</b> is…?',
+      render: (a, api) => { add(eq('37 × 37 → last digit comes from <b>7 × 7 = 49</b><br><small>Squares can end only in 0, 1, 4, 5, 6, 9 — never 2, 3, 7 or 8!</small>'), 'div', 'arena-view', null, a);
+        choiceStep(a, api, [
+          { t: '9', ok: true, why: '7 × 7 = 49, so 37² ends in 9 (37² = 1369). And remember: no square ever ends in 2, 3, 7 or 8.' },
+          { t: '7', why: 'A square can never end in 7! Multiply the units digits: 7 × 7.' },
+          { t: '4', why: '7 × 7 = 49 — the units digit is the last digit of 49.' } ]); } }
+    ];
+  } },
+{ icon: '🧊', name: 'Cube Tower', concept: 'Cubes & volume: edge³', recap: 'A cube of edge n has n layers of n × n: volume = n³. Edge 7 → 343 cm³.',
+  steps: () => {
+    const edge = pick([4, 5]);
+    return [
+    { title: 'Stack the tower', hint: 'Each layer is 3 × 3 = 9 cubes. A cube needs 3 layers.',
+      prompt: 'Build a <b>3 × 3 × 3 cube</b>. Tap “Add a layer” and count the small cubes!',
+      render: (a, api) => {
+        let layers = 0;
+        const view = add('', 'div', 'arena-view', null, a);
+        const btn = add('🧱 Add a layer', 'button', 'check-btn', () => {
+          if (solved || layers >= 3) return;
+          layers++; paint();
+          if (layers === 3) { btn.disabled = true; api.ok('3 layers × 9 cubes = 27. We write <b>3³ = 27</b> — “3 cubed” is 3 × 3 × 3.'); }
+        }, a);
+        function paint() {
+          view.innerHTML = cubeView(3, Math.max(layers, 0)) + eq(layers === 0 ? 'Empty base — add the first layer!' :
+            layers + ' layer' + (layers > 1 ? 's' : '') + ' × 9 cubes = <b>' + (layers * 9) + ' cubes</b>' + (layers < 3 ? ' … a cube needs 3 layers' : ''));
+        }
+        paint();
+      } },
+    { title: 'Build a bigger cube', hint: 'Set the edge to ' + edge + '. Volume = edge × edge × edge.',
+      prompt: 'Build a cube with <b>edge ' + edge + '</b>. Watch the layers and volume grow!',
+      render: (a, api) => stepperStep(a, api, { start: 2, min: 1, max: 7, target: edge,
+        valLabel: v => 'edge ' + v,
+        render: v => cubeView(v) + eq(v + ' layers × ' + (v * v) + ' per layer = <b>' + (v * v * v) + '</b> &nbsp;(' + v + '³ = ' + (v * v * v) + ')'),
+        checkWhy: () => edge + '³ = ' + edge + ' × ' + edge + ' × ' + edge + ' = ' + (edge * edge * edge) + '. Length, width and height — three times!',
+        tooLow: v => 'Edge ' + v + ' gives volume ' + (v * v * v) + ' — your cube is still too small.',
+        tooHigh: v => 'Edge ' + v + ' gives volume ' + (v * v * v) + ' — too big. Shrink the edge.' }) },
+    { title: 'Pick the cube stones', hint: '8 = 2³, 27 = 3³, 64 = 4³. Check the others the same way.',
+      prompt: 'Tap <b>every perfect cube</b> stone, then check.',
+      render: (a, api) => multiStep(a, api, [8, 18, 27, 36, 64, 100], [8, 27, 64],
+        '8 = 2³, 27 = 3³, 64 = 4³. 18, 36 and 100 are not any whole number cubed.',
+        'One stone is wrong. Test each: is it n × n × n for some whole n?') },
+    { title: 'The ice block', hint: 'Volume of a cube = edge³ = 7 × 7 × 7.',
+      prompt: 'A cubical ice block has edge <b>7 cm</b>. Its volume is…?',
+      render: (a, api) => { add(cubeView(5) + eq('volume = edge × edge × edge'), 'div', 'arena-view', null, a);
+        choiceStep(a, api, [
+          { t: '343 cm³', ok: true, why: 'Volume = 7³ = 7 × 7 × 7 = 343 cm³. (49 cm² would be just one face!)' },
+          { t: '49 cm³', why: '49 = 7 × 7 is one face. A cube has 7 such layers: 49 × 7.' },
+          { t: '21 cm³', why: 'That is 7 + 7 + 7. Volume multiplies: 7 × 7 × 7.' } ]); } }
+    ];
+  } },
+{ icon: '🔓', name: 'Cube Root Cave', concept: 'Cube roots, triples of primes', recap: 'Cube root undoes cubing: ∛216 = 6. For cubes, primes must come in triples.',
+  steps: () => {
+    const vol = pick([125, 216, 343]), root = Math.round(Math.cbrt(vol));
+    return [
+    { title: 'Unbuild the cube', hint: '64 = 4 × 4 × 4, so the edge that built it is 4.',
+      prompt: 'A cube was built from <b>64 small cubes</b>. What was its edge? That is the <b>cube root of 64</b>.',
+      render: (a, api) => demoStep(a, api, cubeView(4) + eq('4 layers × 16 = 64 &nbsp;→&nbsp; <b>∛64 = 4</b> because 4³ = 64')) },
+    { title: 'Find the hidden edge', hint: 'Try an edge, cube it, and compare with ' + vol + '.',
+      prompt: 'A cube has volume <b>' + vol + '</b>. Set the edge so edge³ matches — find <b>∛' + vol + '</b>!',
+      render: (a, api) => stepperStep(a, api, { start: 3, min: 2, max: 9, target: root,
+        valLabel: v => 'edge ' + v,
+        render: v => cubeView(v) + eq('edge ' + v + ' → volume ' + v + '³ = <b>' + (v * v * v) + '</b> &nbsp;(goal: ' + vol + ')'),
+        checkWhy: () => root + '³ = ' + vol + ', so <b>∛' + vol + ' = ' + root + '</b>. Cube root undoes cubing!',
+        tooLow: v => v + '³ = ' + (v * v * v) + ' — less than ' + vol + '. The edge must be longer.',
+        tooHigh: v => v + '³ = ' + (v * v * v) + ' — more than ' + vol + '. Shorten the edge.' }) },
+    { title: 'The treasure box', hint: '10 × 10 × 10 = 1000.',
+      prompt: 'A cubical treasure box has volume <b>1000 cm³</b>. Its edge is…?',
+      render: (a, api) => { add(cubeView(4) + eq('edge × edge × edge = 1000'), 'div', 'arena-view', null, a);
+        choiceStep(a, api, [
+          { t: '10 cm', ok: true, why: '10³ = 1000, so the edge is 10 cm. ∛1000 = 10.' },
+          { t: '100 cm', why: '100³ is a million! Think smaller: which number cubed makes 1000?' },
+          { t: '30 cm', why: '30³ = 27000 — far too big. Try 10 × 10 × 10.' } ]); } },
+    { title: 'Triples, not pairs', hint: '108 = 2 × 2 × 3 × 3 × 3. The 3s form a triple; the 2s are short of one.',
+      prompt: '108 = 2 × 2 × 3 × 3 × 3. Divide by what smallest number to get a <b>perfect cube</b>?',
+      render: (a, api) => { add(chips([2, 2, 3, 3, 3], [false, false, true, true, true]) + eq('For cubes, primes must come in <b>triples</b>'), 'div', 'arena-view', null, a);
+        choiceStep(a, api, [
+          { t: '÷ 4', ok: true, why: '108 ÷ 4 = 27 = 3³. Removing 2 × 2 leaves a perfect triple of 3s.' },
+          { t: '÷ 3', why: 'That breaks the triple of 3s. Remove the primes that cannot form a triple.' },
+          { t: '÷ 6', why: '108 ÷ 6 = 18, not a cube. Remove exactly the incomplete group: 2 × 2.' } ]); } },
+    { title: 'Complete the triples', hint: '18 = 2 × 3 × 3. The 2 needs two more 2s, the 3 needs one more 3.',
+      prompt: '18 = 2 × 3 × 3. Multiply by what smallest number to make a <b>perfect cube</b>?',
+      render: (a, api) => { add(chips([2, 3, 3]) + eq('2 is missing two partners · 3 is missing one'), 'div', 'arena-view', null, a);
+        choiceStep(a, api, [
+          { t: '× 12', ok: true, why: '18 × 12 = 216 = 6³. The 12 = 2 × 2 × 3 completes both triples.' },
+          { t: '× 6', why: '18 × 6 = 108 — still not a cube. Count what each prime is missing.' },
+          { t: '× 4', why: 'Then the 3s are still only two. Both primes must reach triples.' } ]); } }
+    ];
+  } },
+{ icon: '🏡', name: 'Builder’s Yard', concept: 'Real-life squares & cubes', recap: 'Perimeter → side → area. Tiling divides areas. Doubling a cube’s edge makes volume 8 times.',
+  steps: () => [
+    { title: 'Fence the garden', hint: 'Perimeter 60 m ÷ 4 sides = 15 m each. Area = 15 × 15.',
+      prompt: 'A square garden has <b>perimeter 60 m</b>. Its area is…?',
+      render: (a, api) => { add(tileGrid(6) + eq('4 equal sides share the 60 m fence'), 'div', 'arena-view', null, a);
+        choiceStep(a, api, [
+          { t: '225 m²', ok: true, why: 'Side = 60 ÷ 4 = 15 m, area = 15² = 225 m². Perimeter first, then square the side!' },
+          { t: '900 m²', why: 'That squares the whole perimeter. First share 60 m among 4 sides.' },
+          { t: '150 m²', why: 'Side is 15 m; area is 15 × 15, not 15 × 10.' } ]); } },
+    { title: 'Tile the floor', hint: 'Along 4 m fit 8 tiles of 0.5 m; along 3 m fit 6. Count the grid!',
+      prompt: 'Square tiles of side <b>0.5 m</b> cover a <b>4 m × 3 m</b> floor. How many tiles?',
+      render: (a, api) => { let cells = ''; for (let i = 0; i < 48; i++) cells += '<span class="tile"></span>';
+        add('<div class="tgrid tgrid-rect" style="--n:8" aria-hidden="true">' + cells + '</div>' + eq('8 tiles along × 6 tiles down'), 'div', 'arena-view', null, a);
+        choiceStep(a, api, [
+          { t: '48 tiles', ok: true, why: '8 × 6 = 48 tiles. (Floor 12 m² ÷ tile 0.25 m² = 48, same answer!)' },
+          { t: '24 tiles', why: 'Count again: 4 ÷ 0.5 = 8 along, 3 ÷ 0.5 = 6 down.' },
+          { t: '12 tiles', why: '12 is the floor area in m² — but each tile is only 0.25 m².' } ]); } },
+    { title: 'The growing cube', hint: 'Count the small cubes that fit in the doubled cube: 2 along each direction.',
+      prompt: 'A cube’s edge is <b>doubled</b>. Its volume becomes…?',
+      render: (a, api) => { add(cubeView(2) + eq('2 along × 2 deep × 2 high'), 'div', 'arena-view', null, a);
+        choiceStep(a, api, [
+          { t: '8 times', ok: true, why: '2 × 2 × 2 = 8 small cubes fit inside. Volume scales by 2³ = 8!' },
+          { t: '2 times', why: 'That would be true for a line. A cube grows in 3 directions.' },
+          { t: '4 times', why: '4 = 2² is for area. Volume uses 2³.' } ]); } },
+    { title: 'Two plots, one root', hint: 'Add inside the root first: 144 + 25 = 169. Then √169 = ?',
+      prompt: '<b>√(144 + 25)</b> = ? Careful — add first!',
+      render: (a, api) => { add(eq('144 + 25 = 169 &nbsp;·&nbsp; is 169 a square number?'), 'div', 'arena-view', null, a);
+        choiceStep(a, api, [
+          { t: '13', ok: true, why: '144 + 25 = 169 = 13², so √(144 + 25) = 13. Roots do not split over addition!' },
+          { t: '17', why: '12 + 5 = 17 is the trap! Add inside first, then take the root.' },
+          { t: '12', why: '√144 = 12, but the +25 inside changes it: 144 + 25 = 169.' } ]); } },
+    { title: 'Stepping-stone pattern', hint: 'The jumps grow: +2, +3, +4, +5, +6, so next jump is +7.',
+      prompt: 'Triangular stepping stones: <b>1, 3, 6, 10, 15, 21, …</b> The next stone is…?',
+      render: (a, api) => { add(eq('1 <b>+2</b> 3 <b>+3</b> 6 <b>+4</b> 10 <b>+5</b> 15 <b>+6</b> 21 <b>+?</b>'), 'div', 'arena-view', null, a);
+        choiceStep(a, api, [
+          { t: '28', ok: true, why: 'Each jump grows by 1: 21 + 7 = 28. Patterns like this hide inside squares and cubes too!' },
+          { t: '27', why: 'The jump grows each time — after +6 comes +7, not +6 again.' },
+          { t: '36', why: '36 is a square, but follow the jumps: +2, +3, +4, +5, +6, …' } ]); } }
+  ] },
+{ icon: '👑', name: 'Boss Castle', concept: 'Mixed boss challenge', recap: 'You used squares, cubes, roots, pairing and estimation together — that is the whole chapter!',
+  steps: () => {
+    const n = pick([14, 15, 16, 17, 18, 19]);
+    const c = pick([5, 6, 7, 8]);
+    const f = pick([[15, '3 × 5'], [18, '2 × 3²'], [24, '2³ × 3'], [35, '5 × 7']]);
+    const k = pick([8, 9, 11, 12]);
+    return [
+    { title: 'Boss gate 1 — the big square', hint: n + '² = ' + n + ' × ' + n + '. Try ' + n + ' × 10 plus ' + n + ' × ' + (n - 10) + '.',
+      prompt: 'The castle gate opens for <b>' + n + '²</b>. What is it?',
+      render: (a, api) => { add(tileGrid(Math.min(n, 13)) + eq(n + ' rows × ' + n + ' tiles'), 'div', 'arena-view', null, a);
+        choiceStep(a, api, [
+          { t: String(n * n), ok: true, why: n + '² = ' + n + ' × ' + n + ' = ' + (n * n) + '. Gate open!' },
+          { t: String(n * n - 2 * n + 1), why: 'That is ' + (n - 1) + '². One more border: add ' + (2 * n - 1) + '.' },
+          { t: String(2 * n), why: n + '² means ' + n + ' × ' + n + ', not ' + n + ' + ' + n + '.' } ]); } },
+    { title: 'Boss gate 2 — the cube vault', hint: '∛' + (c * c * c) + ' asks: which edge cubed makes ' + (c * c * c) + '?',
+      prompt: 'The vault code is <b>∛' + (c * c * c) + '</b>. Enter it!',
+      render: (a, api) => { add(cubeView(Math.min(c, 6)) + eq('edge × edge × edge = ' + (c * c * c)), 'div', 'arena-view', null, a);
+        choiceStep(a, api, [
+          { t: String(c), ok: true, why: c + '³ = ' + (c * c * c) + ', so ∛' + (c * c * c) + ' = ' + c + '.' },
+          { t: String(c + 1), why: (c + 1) + '³ = ' + ((c + 1) ** 3) + ' — too big. Step down one.' },
+          { t: String(c - 1), why: (c - 1) + '³ = ' + ((c - 1) ** 3) + ' — too small. Step up one.' } ]); } },
+    { title: 'Boss gate 3 — factor shield', hint: 'Pair the primes of ' + (f[0] * f[0]) + '; one from each pair gives the root.',
+      prompt: 'Using prime factorisation, <b>√' + (f[0] * f[0]) + '</b> = ?',
+      render: (a, api) => { add(eq(f[0] + ' = ' + f[1] + ' &nbsp;→&nbsp; ' + (f[0] * f[0]) + ' has every prime paired'), 'div', 'arena-view', null, a);
+        choiceStep(a, api, [
+          { t: String(f[0]), ok: true, why: f[0] + ' × ' + f[0] + ' = ' + (f[0] * f[0]) + ', so √' + (f[0] * f[0]) + ' = ' + f[0] + '. Pairing wins again!' },
+          { t: String(f[0] + 2), why: (f[0] + 2) + '² = ' + ((f[0] + 2) ** 2) + ' — too big.' },
+          { t: String(f[0] - 2), why: (f[0] - 2) + '² = ' + ((f[0] - 2) ** 2) + ' — too small.' } ]); } },
+    { title: 'Boss gate 4 — the odd bridge', hint: 'First ' + k + ' odd numbers sum to ' + k + '².',
+      prompt: 'Cross the bridge: <b>1 + 3 + 5 + …</b> (first ' + k + ' odd numbers) = ?',
+      render: (a, api) => { add(tileGrid(Math.min(k, 12), 'border') + eq(k + ' odd borders build a ' + k + ' × ' + k + ' square'), 'div', 'arena-view', null, a);
+        choiceStep(a, api, [
+          { t: String(k * k), ok: true, why: 'First ' + k + ' odd numbers sum to ' + k + '² = ' + (k * k) + '. The castle is yours! 👑' },
+          { t: String(k * k - k), why: 'That misses a border. ' + k + ' odds → ' + k + ' × ' + k + '.' },
+          { t: String(2 * k - 1), why: 'That is only the last odd number. Add all ' + k + ' borders: ' + k + '².' } ]); } }
+    ];
+  } }
+];
+
+/* ---------- journey engine ---------- */
+function totalStars() { return stars.reduce((x, y) => x + y, 0); }
+function town() {
+  hearts = 3; hud(); say('');
+  g.innerHTML = '<h2>🟩 Garden Plot — Square &amp; Cube Town</h2>' +
+    '<p class="sub">Chapter 1: A Square and A Cube · Build, stack and unlock your way through 8 places. ⭐ ' + totalStars() + ' of 24</p>';
+  const map = add('', 'div', 'map');
+  STAGES.forEach((s, i) => {
+    add('<span class="place-icon">' + s.icon + '</span><span class="place-name">' + (i + 1) + '. ' + s.name + '</span>' +
+        '<small>' + s.concept + '</small><span class="place-stars">' + ('⭐'.repeat(stars[i] || 0) || '☆☆☆') + '</span>',
+      'button', 'place', () => startStage(i), map);
+  });
+  add('➡️ Part 1 Chapter 2: Power Play', 'button', 'wide', () => { location.href = 'class8-part1-chapter-2.html'; });
+}
+function startStage(i) {
+  stageIdx = i; stepIdx = 0; hearts = 3; replayStage = (stars[i] || 0) > 0;
+  steps = STAGES[i].steps();
+  renderStep();
+}
+function renderStep() {
+  tried = false; solved = false; hud(); say('');
+  const s = STAGES[stageIdx], step = steps[stepIdx];
+  g.innerHTML = '';
+  add('<div class="stage-head"><span>' + s.icon + ' ' + s.name + '</span><span class="stage-count">Step ' + (stepIdx + 1) + ' of ' + steps.length + '</span></div>' +
+      '<div class="pbar"><div class="pfill" style="width:' + Math.round(stepIdx / steps.length * 100) + '%"></div></div>' +
+      '<h3 class="step-title">' + step.title + '</h3><p class="prompt">' + step.prompt + '</p>');
+  const arena = add('', 'div', 'arena');
+  const controls = add('', 'div', 'controls');
+  const api = {
+    nudge: t => { if (!solved) say('💡 ' + t); },
+    bad: t => {
+      if (solved) return;
+      tried = true; hearts--; hud(); say('❌ ' + t);
+      if (hearts <= 0) stageFail();
+    },
+    ok: t => {
+      if (solved) return;
+      solved = true;
+      if (t) { coins += (replayStage || tried) ? 5 : 10; hud(); say('✅ ' + t); confetti(12); }
+      const last = stepIdx === steps.length - 1;
+      const b = add(last ? '🏁 Finish ' + s.name : 'Next ▶', 'button', 'next-btn', () => {
+        if (!last) { stepIdx++; renderStep(); } else finishStage();
+      }, controls);
+      b.focus({ preventScroll: true });
+    }
+  };
+  step.render(arena, api);
+  add('💡 Hint', 'button', 'hint-btn', () => { if (!solved) say('💡 ' + step.hint); }, controls);
+}
+function stageFail() {
+  g.innerHTML = '<div class="emo">💪</div><h3>So close!</h3><p>The gate closed, but every builder tries again. Revisit the pictures — they hold the trick.</p>';
+  say('');
+  add('↻ Try ' + STAGES[stageIdx].name + ' again', 'button', 'wide', () => startStage(stageIdx));
+  add('🏠 Back to the town map', 'button', 'wide', town);
+}
+function finishStage() {
+  const s = STAGES[stageIdx];
+  stars[stageIdx] = Math.max(stars[stageIdx] || 0, hearts);
+  save(); hud(); confetti(26);
+  const allDone = stars.every(v => v > 0);
+  g.innerHTML = '<div class="emo finish-emo">' + s.icon + '</div><h3>' + s.name + ' complete! ' + '⭐'.repeat(hearts) + '</h3>' +
+    '<p class="recap">🧠 <b>Remember:</b> ' + s.recap + '</p>' +
+    '<p class="sub">Town stars: ⭐ ' + totalStars() + ' of 24 · 🪙 ' + coins + '</p>';
+  say(allDone ? '🏆 Congratulations! Town complete — you have ' + totalStars() + ' of 24 stars!' :
+                '✅ ' + s.name + ' complete! You have ' + totalStars() + ' of 24 stars.');
+  const next = (stageIdx + 1) % STAGES.length;
+  add('🚀 Next place: ' + STAGES[next].icon + ' ' + STAGES[next].name, 'button', 'wide', () => startStage(next));
+  add('🏠 Town map', 'button', 'wide', town);
+  add('↻ Replay ' + s.name + ' (new numbers!)', 'button', 'wide', () => startStage(stageIdx));
+  if (allDone) add('➡️ Part 1 Chapter 2: Power Play', 'button', 'wide', () => { location.href = 'class8-part1-chapter-2.html'; });
+}
 
 // --- No guest mode (Dibin, 2026-12-27) ---
 // Class 8 Part 1 Chapter 1: free first-2 chapter, any registered member after login. Guest = login screen, never play.
@@ -66,15 +672,6 @@ add('← Back to DP MATH WORLD','button','wide',()=>{location.href='./'})}
 function gateScreen(){if(readGateAccess()==='full')town();else loginGate()}
 $('home').onclick=gateScreen;
 gateScreen();
-</script><style>.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none}@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}@media(prefers-reduced-motion:reduce){.pop{display:none}}</style>
-<script>
-const done0=done;done=t=>{done0(t);
-const cheer=['Brilliant!','You’re on a roll!','Super solving!','Your town is proud of you!'][Math.floor(Math.random()*4)];
-$('msg').insertAdjacentHTML('afterbegin','🌟 '+cheer+'<br>');
-for(let i=0;i<14;i++){const e=document.createElement('span');e.className='pop';e.textContent=['🎉','⭐','🪙'][i%3];e.style.left=Math.random()*90+'vw';e.style.animationDelay=Math.random()/2+'s';document.body.append(e);setTimeout(()=>e.remove(),2500)}
-const b=g.lastElementChild,f=b.onclick;
-if(/Finish|Close/.test(b.textContent))b.onclick=()=>{const j=(at+1)%places.length;f();const total=stars.reduce((x,y)=>x+y,0);
-const nb=add('🚀 Well done! You have '+total+' of 12 stars.<br>Play next: '+places[j][0],'button','wide',()=>{at=j;n=0;hearts=3;replay=(stars[j]||0)>0;ord=C[j][2].map((_,k)=>k);for(let k=ord.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[ord[k],ord[r]]=[ord[r],ord[k]]}next()});g.prepend(nb)}};
 </script>
-<script src="town-shell.js?v=20261228-townbatch2" defer></script><script src="town-audio.js?v=20261228-townbatch2" defer></script>
+<script src="town-shell.js?v=20261228-townpilot-c8ch1" defer></script><script src="town-audio.js?v=20261228-townpilot-c8ch1" defer></script>
 </body></html>
