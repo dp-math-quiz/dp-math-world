@@ -37,9 +37,10 @@ button:disabled{opacity:.45;box-shadow:none}
 #msg{font-weight:700;min-height:2.6em;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:10px 14px;backdrop-filter:blur(10px)}
 @media(max-width:560px){#hud{padding:7px 7px}#home{padding:9px 10px}#st{padding:6px 8px;font-size:.92rem}main{padding:10px 10px 14px}.card{padding:18px 12px}button{padding:11px 14px}.back{font-size:.8rem;padding:9px 8px}}
 @media(prefers-reduced-motion:reduce){.emo{animation:none}button{transition:none}}
-.dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}</style><script>try{var t=localStorage.getItem('dp-theme')||localStorage.getItem('theme')||localStorage.getItem('dpTheme');if(t)document.documentElement.dataset.theme=t}catch(e){}/*dpTownTheme*/</script></head><body><main>
+.dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}</style><link rel="stylesheet" href="town-shell.css?v=20261228-townshell1"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script></head><body><main>
+<div class="dp-brand"><img src="images/dp-logo.svg" alt="DP MATH WORLD logo"><span><span class="dp-brand-name">DP MATH WORLD</span><br><span class="dp-brand-sub">🏘️ Maths Town · Maths Made Easy</span></span><button type="button" class="dp-theme-btn" aria-label="Switch theme">☀️</button></div>
 <div id="hud"><span><a class="back" href="./#portal">← Class 8 Chapters</a><button id="home">🏠 Town</button></span><span id="st"></span></div>
-<details class="dp-howto"><summary>▶ How to play — Number Story</summary><p>Tap a place or level to start. Follow the picture and the question, then tap your answer. Correct answers earn coins and stars; wrong answers lose a heart. Finish the level to collect your stars, then try the next place!</p><p class="dp-howto-ml">കളിക്കാൻ ഒരു place/level തിരഞ്ഞെടുക്കൂ. ചോദ്യം വായിച്ച് ഉത്തരം തിരഞ്ഞെടുക്കൂ. ശരിയായാൽ coins-ഉം stars-ഉം കിട്ടും.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
+<details class="dp-howto"><summary>▶ How to play — Number Story</summary><p>Tap a place or level to start. Follow the picture and the question, then tap your answer. Correct answers earn coins and stars; wrong answers lose a heart. Finish the level to collect your stars, then try the next place!</p><p class="dp-howto-ml">സ്ക്രീനിലെ നിർദ്ദേശം വായിച്ച്, game ചോദിക്കുന്നതുപോലെ ഉത്തരം തിരഞ്ഞെടുക്കുകയോ ഉണ്ടാക്കുകയോ ചെയ്യൂ. ഓരോ നീക്കത്തിനും ശേഷം വരുന്ന message ശ്രദ്ധിക്കൂ. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
 </main><script>
 const $=i=>document.getElementById(i),g=$('g');
 let coins=0,hearts=3,at=0,n=0,stars=[0,0];
@@ -80,5 +81,5 @@ const b=g.lastElementChild,f=b.onclick;
 if(/Finish|Close/.test(b.textContent))b.onclick=()=>{const j=(at+1)%places.length;f();const total=stars.reduce((x,y)=>x+y,0);
 const nb=add('🚀 Well done! You have '+total+' of 6 stars.<br>Play next: '+places[j][0],'button','wide',()=>{at=j;n=0;hearts=3;next()});g.prepend(nb)}};
 </script>
-<script src="town-audio.js?v=20261227-layouttext1" defer></script>
+<script src="town-shell.js?v=20261228-townshell1" defer></script><script src="town-audio.js?v=20261228-townshell1" defer></script>
 </body></html>

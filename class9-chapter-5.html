@@ -46,9 +46,10 @@ button:disabled{opacity:.45;box-shadow:none}
 #c label{display:block;margin:8px 0;font-weight:700}
 #c input[type=range]{accent-color:#ffd43b;vertical-align:middle}
 @media(max-width:560px){.gamebox{padding:14px 8px}#b{max-width:100%}}
-</style><script>try{var t=localStorage.getItem('dpMathTheme')||localStorage.getItem('dp-theme')||localStorage.getItem('theme')||localStorage.getItem('dpTheme');document.documentElement.dataset.theme=t||'dark'}catch(e){}/*dpTownTheme*/</script><body><main>
+</style><link rel="stylesheet" href="town-shell.css?v=20261228-townshell1"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script><body><main>
+<div class="dp-brand"><img src="images/dp-logo.svg" alt="DP MATH WORLD logo"><span><span class="dp-brand-name">DP MATH WORLD</span><br><span class="dp-brand-sub">🏘️ Maths Town · Maths Made Easy</span></span><button type="button" class="dp-theme-btn" aria-label="Switch theme">☀️</button></div>
 <div id="hud"><span><a class="back" href="./#portal">← Class 9 Chapters</a><button id="home">🏠 Town</button></span><span id="st"></span></div>
-<details class="dp-howto"><summary>▶ How to play — Tower Signal</summary><p>Tap to place the tower. It must be equally far from all three houses — the centre of their circle.</p><p class="dp-howto-ml">കളിക്കാൻ നിർദ്ദേശങ്ങൾ പിന്തുടരൂ. ശരിയായ നീക്കങ്ങൾക്ക് സൗണ്ട് കേൾക്കാം, 🔊 ബട്ടൺ കൊണ്ട് ഓഫ് ആക്കാം.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
+<details class="dp-howto"><summary>▶ How to play — Tower Signal</summary><p>Tap to place the tower. It must be equally far from all three houses — the centre of their circle.</p><p class="dp-howto-ml">സ്ക്രീനിലെ നിർദ്ദേശം വായിച്ച്, game ചോദിക്കുന്നതുപോലെ ഉത്തരം തിരഞ്ഞെടുക്കുകയോ ഉണ്ടാക്കുകയോ ചെയ്യൂ. ഓരോ നീക്കത്തിനും ശേഷം വരുന്ന message ശ്രദ്ധിക്കൂ. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
 </main><script>
 const $=i=>document.getElementById(i),g=$('g');
 const hud=()=>{$('st').textContent='🏘️ Tower Signal'};
@@ -89,5 +90,5 @@ $('home').onclick=gateScreen;
 $('home').onclick=gateScreen;
 gateScreen();
 </script>
-<script src="town-audio.js?v=20261228-townupd1" defer></script>
+<script src="town-shell.js?v=20261228-townshell1" defer></script><script src="town-audio.js?v=20261228-townshell1" defer></script>
 </body></html>

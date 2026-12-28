@@ -38,7 +38,8 @@ button:disabled{opacity:.45;box-shadow:none}
 #ctl button{width:auto;display:inline-block}#view button{width:auto;display:inline-block}
 #gate{display:none}.navlinks{margin-top:10px}#ask{font-weight:800;font-size:1.1rem}
 button.on{background:#e8590c}
-.dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}</style><script>try{var t=localStorage.getItem('dp-theme')||localStorage.getItem('theme')||localStorage.getItem('dpTheme');if(t)document.documentElement.dataset.theme=t}catch(e){}/*dpTownTheme*/</script></head><body><main>
+.dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}</style><link rel="stylesheet" href="town-shell.css?v=20261228-townshell1"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script></head><body><main>
+<div class="dp-brand"><img src="images/dp-logo.svg" alt="DP MATH WORLD logo"><span><span class="dp-brand-name">DP MATH WORLD</span><br><span class="dp-brand-sub">🏘️ Maths Town · Maths Made Easy</span></span><button type="button" class="dp-theme-btn" aria-label="Switch theme">☀️</button></div>
 <div id="hud"><span><a class="back" href="./#portal">← Class 7 Chapters</a></span><span id="st">🛣️ Road Builder</span></div>
 <div class="card" id="gameCard"><b id="hud2"></b><div class="c" id="ask"></div><div class="c" id="view"></div><div id="ctl"></div><div id="msg" role="status"></div>
 <div class="navlinks"><button class="wide" onclick="location.href='class7-chapter-4.html'">⬅️ Chapter 4: Expressions using Letter-Numbers</button>
@@ -46,7 +47,7 @@ button.on{background:#e8590c}
 </div>
 </div>
 <div class="card" id="gate"></div>
-<details class="dp-howto"><summary>▶ How to play — Road Builder</summary><p>Tap a place or level to start. Read the short instruction on screen and play with the objects — tap, choose or build as the game asks. Correct moves earn coins and stars; wrong moves lose a heart. Finish to collect your stars!</p><p class="dp-howto-ml">കളിക്കാൻ ഒരു place/level തിരഞ്ഞെടുക്കൂ. ചോദ്യം വായിച്ച് ഉത്തരം തിരഞ്ഞെടുക്കൂ. ശരിയായാൽ coins-ഉം stars-ഉം കിട്ടും.</p></details></main><script>
+<details class="dp-howto"><summary>▶ How to play — Road Builder</summary><p>Read the instruction on screen, then tap, choose or build your answer as the game asks. Watch the message after each move — it tells you if you are right. Sound is ON; tap 🔊 to turn it off.</p><p class="dp-howto-ml">സ്ക്രീനിലെ നിർദ്ദേശം വായിച്ച്, game ചോദിക്കുന്നതുപോലെ ഉത്തരം തിരഞ്ഞെടുക്കുകയോ ഉണ്ടാക്കുകയോ ചെയ്യൂ. ഓരോ നീക്കത്തിനും ശേഷം വരുന്ന message ശ്രദ്ധിക്കൂ. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details></main><script>
 const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 let score=0,life=3,round=0,lv=0,time=0;
 const say=t=>$('msg').textContent=t,hud=()=>$('hud2').textContent='🪙 '+score+' · Level '+(lv+1)+' · '+'❤️'.repeat(life)+' · ⏱️ '+time;
@@ -74,5 +75,5 @@ function premiumGate(){gateShow('<div class="num">🔒</div><h2>Premium chapter<
 $('gatePremium').onclick=function(){window.open('https://wa.me/919747955576?text='+encodeURIComponent('Namaste, I want the DP MATH WORLD Class 7 Premium Pack (₹99/month).'),'_blank')}}
 function gateScreen(){const a=readGateAccess();if(a==='full')next();else if(a==='premium')premiumGate();else loginGate()}
 gateScreen();
-</script><script src="town-audio.js?v=20261227-layouttext1" defer></script>
+</script><script src="town-shell.js?v=20261228-townshell1" defer></script><script src="town-audio.js?v=20261228-townshell1" defer></script>
 </body></html>
