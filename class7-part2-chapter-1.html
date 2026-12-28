@@ -1,6 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Class 7 Part 2 Chapter 1: Geometric Twins — Twin Triangles Game | DP MATH WORLD</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Class 7 Part 2 Part 2 Chapter 1: Geometric Twins — Twin Town Game | DP MATH WORLD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <meta name="robots" content="noindex">
+<meta name="claude:search" content="A game journey through 8 places for CBSE Class 7 Geometric Twins: learn the chapter concepts by playing, guided then independent, with a boss level.">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#e91e63;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}}
@@ -33,48 +37,648 @@ button:disabled{opacity:.45;box-shadow:none}
 #msg{font-weight:700;min-height:2.6em;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:10px 14px;backdrop-filter:blur(10px)}
 @media(max-width:560px){#hud{padding:7px 7px}#home{padding:9px 10px}#st{padding:6px 8px;font-size:.92rem}main{padding:10px 10px 14px}.card{padding:18px 12px}button{padding:11px 14px}.back{font-size:.8rem;padding:9px 8px}}
 @media(prefers-reduced-motion:reduce){.emo{animation:none}button{transition:none}}
-
-.c{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:10px;margin:8px 0}
-#ctl button{width:auto;display:inline-block}#view button{width:auto;display:inline-block}
-#gate{display:none}.navlinks{margin-top:10px}#ask{font-weight:800;font-size:1.1rem}
-button.on{background:#e8590c}
-.dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}</style><link rel="stylesheet" href="town-shell.css?v=20261228-townshell1"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script></head><body><main>
+.dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}
+.bars{text-align:left;margin:8px auto;max-width:520px}.bar-row{display:flex;align-items:center;gap:8px;margin:6px 0}.bar-lab{width:110px;text-align:right;font-weight:700;font-size:.9em}.bar-track{flex:1;background:var(--glass2);border:1px solid var(--line);border-radius:999px;height:22px;overflow:hidden}.bar-fill{height:100%;background:var(--grad);border-radius:999px;min-width:8px}.bar-val{width:64px;font-weight:800}
+.rgrid{display:grid;gap:3px;justify-content:center;margin:8px auto}.rcell{width:26px;height:26px;border-radius:6px;background:linear-gradient(135deg,rgba(233,30,99,.55),rgba(37,99,235,.55));border:1px solid var(--line)}
+.shapebox{margin:8px auto;max-width:420px}.shapebox svg{width:100%;height:auto;max-height:150px}.shape-lab{font-weight:700;margin-top:4px}
+.seqrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.seqchip{background:var(--glass2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800}.seqchip.hl{background:var(--grad);color:#fff}
+table.dp-tab{margin:8px auto;border-collapse:collapse;background:var(--glass2);border-radius:12px;overflow:hidden}table.dp-tab th,table.dp-tab td{padding:8px 14px;border:1px solid var(--line);font-weight:700}
+</style><link rel="stylesheet" href="town-shell.css?v=20261228-townc7games"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script><style>
+/* Pilot game journey styles (Class 8 Ch.1) — theme-aware, phone-first */
+.card{justify-content:flex-start;padding:16px 16px 14px}
+.sub{color:var(--mut);font-weight:600;margin:.2em 0 .6em}
+.map{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:6px 0 4px}
+@media(min-width:640px){.map{grid-template-columns:repeat(4,1fr)}}
+.place{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;color:var(--ink);
+  background:var(--glass2);border:1px solid var(--line);border-radius:16px;padding:12px 8px;margin:0;
+  box-shadow:0 8px 22px rgba(10,16,60,.10)}
+.place:hover{border-color:var(--acc)}
+.place-icon{font-size:1.7rem;line-height:1.1}
+.place-name{font-weight:800;font-size:.95rem;line-height:1.2}
+.place small{color:var(--mut);font-weight:600;font-size:.76rem;line-height:1.25}
+.place-stars{font-size:.85rem;letter-spacing:2px}
+.stage-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800}
+.stage-count{color:var(--mut);font-size:.85rem;white-space:nowrap}
+.pbar{height:9px;border-radius:99px;background:var(--glass2);border:1px solid var(--line);overflow:hidden;margin:8px 0 4px}
+.pfill{height:100%;background:var(--grad);border-radius:99px;transition:width .4s}
+.step-title{margin:.35em 0 .1em;font-size:1.18rem}
+.prompt{margin:.2em 0 .4em;font-size:1.02rem}
+.arena{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0 2px}
+.arena-view{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.eq{font-weight:700;font-size:1rem;line-height:1.45}
+.eq small{color:var(--mut);font-weight:600}
+.tgrid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;width:min(228px,68vw);aspect-ratio:1}
+.tgrid-rect{width:min(300px,80vw);aspect-ratio:8/6}
+.tile{border-radius:22%;background:linear-gradient(145deg,#22c55e,#15803d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);animation:tilepop .35s both}
+.tile-new{background:linear-gradient(145deg,#fb923c,#ea580c)}
+@keyframes tilepop{from{transform:scale(.4);opacity:0}}
+.cube{position:relative;width:190px;height:168px;margin:26px 0 0 -30px}
+.clayer{position:absolute;left:34px;bottom:6px;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;width:118px;aspect-ratio:1}
+.ctile{border-radius:18%;background:linear-gradient(145deg,#38bdf8,#2563eb);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.chips{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 10px;
+  border-radius:13px;font-weight:800;font-size:1.15rem;color:var(--ink);background:var(--glass2);
+  border:2px solid var(--line)}
+.chip-btn{margin:0;box-shadow:none}
+.chip-paired{background:linear-gradient(145deg,#22c55e,#15803d);color:#fff;border-color:transparent}
+.chip-lonely{background:linear-gradient(145deg,#fb923c,#ea580c);color:#fff;border-color:transparent;animation:pulse 1.1s infinite}
+.chip-sel{border-color:var(--acc);transform:scale(1.12)}
+.chip-x{color:var(--mut);font-weight:800}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.nline{position:relative;width:min(420px,88vw);height:74px;margin-top:6px}
+.nline-bar{position:absolute;left:4%;right:4%;top:34px;height:6px;border-radius:99px;background:var(--grad)}
+.nline-end{position:absolute;top:44px;font-weight:800;line-height:1.15}
+.nline-end small{color:var(--mut);font-weight:700}
+.nline-mark{position:absolute;top:0;transform:translateX(-50%);font-weight:800;color:var(--acc);line-height:1.15}
+.opts{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;width:100%}
+.opt{min-width:104px;padding:13px 16px;margin:0;font-size:1.05rem;color:var(--ink);
+  background:var(--glass2);border:2px solid var(--line);border-radius:15px;box-shadow:0 6px 16px rgba(10,16,60,.10)}
+.opt:hover{border-color:var(--acc)}
+.opt-ok{background:linear-gradient(145deg,#22c55e,#15803d)!important;color:#fff!important;border-color:transparent!important;opacity:1!important}
+.opt-bad{opacity:.4}
+.stone{min-width:58px;border-radius:46% 54% 52% 48%/54% 46% 54% 46%}
+.stone-on{background:linear-gradient(145deg,#f59e0b,#d97706)!important;color:#fff!important;border-color:transparent!important}
+.stepper{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.step-btn{width:52px;height:52px;margin:0;padding:0;font-size:1.6rem;border-radius:50%}
+.step-val{font-weight:800;font-size:1.15rem;min-width:92px}
+.check-btn{margin:0;padding:13px 20px;font-size:1.02rem}
+.controls{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;min-height:50px}
+.next-btn{margin:0;padding:13px 26px;font-size:1.05rem;background:linear-gradient(135deg,#16a34a,#2563eb)}
+.hint-btn{margin:0;color:var(--ink);background:var(--glass2);border:1px solid var(--line);box-shadow:none}
+.recap{background:var(--glass2);border:1px solid var(--line);border-left:6px solid #16a34a;border-radius:14px;padding:12px 14px;text-align:left}
+.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none;z-index:9998}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+#msg{min-height:2.4em}
+@media(max-width:560px){
+  .card{padding:13px 11px 11px}
+  .place{padding:9px 6px}.place-icon{font-size:1.45rem}.place-name{font-size:.88rem}
+  .opt{min-width:92px;padding:12px 12px}
+  .cube{width:170px;height:150px}
+  .prompt{font-size:.98rem}
+}
+@media(prefers-reduced-motion:reduce){.tile,.chip-lonely,.pop{animation:none}.pfill{transition:none}}
+/* compact phone fit: play screen without scrolling */
+.card{flex:1;justify-content:center}
+@media(max-width:560px){
+  main{padding:8px 9px 10px}
+  .dp-brand{padding:6px 9px;margin-bottom:7px}
+  #hud{flex-wrap:nowrap;padding:6px 7px}
+  #hud>span{flex-wrap:nowrap;gap:5px}
+  .back{font-size:.78rem;padding:8px 7px}
+  #home{padding:8px 9px;font-size:.9rem}
+  #st{font-size:.85rem;padding:6px 8px;white-space:nowrap}
+  .dp-howto{padding:8px 12px;margin:7px 0}
+  .dp-howto summary{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card{margin:8px 0 8px;padding:12px 11px 10px}
+  #g h2{font-size:1.32rem;line-height:1.25}
+  .sub{font-size:.9rem}
+  .map{gap:7px}
+  .place{padding:7px 5px;gap:0}
+  .place-icon{font-size:1.25rem}
+  .place-name{font-size:.85rem}
+  .place small{font-size:.7rem}
+  .place-stars{font-size:.75rem}
+  .wide{padding:11px 14px;margin:7px 5px}
+  .tgrid{width:min(196px,56vw)}
+  .tgrid-rect{width:min(280px,78vw)}
+  .step-btn{width:46px;height:46px}
+  .check-btn{padding:11px 16px}
+  .controls{min-height:44px;margin-top:7px}
+  .chip{min-width:48px;height:48px}
+  .cube{height:140px;margin-top:20px}
+  #msg{min-height:2.2em;padding:8px 12px}
+}
+@media(max-width:560px){.dp-brand{margin-bottom:6px}.card{margin:6px 0 7px}#msg{min-height:2em}}
+@media(min-width:561px){.cube{height:150px;margin-top:20px}.card{padding:14px 16px 12px}}
+@media(max-width:560px){main{padding-bottom:6px}.dp-howto{margin:6px 0}}
+.finish-emo{font-size:2.5rem;line-height:1.15}
+.nline-end{text-align:left}.nline-end:last-child{text-align:right}
+@media(max-width:560px){.finish-emo{font-size:2.1rem}.recap{padding:10px 12px;font-size:.95rem}}
+</style></head><body><main>
 <div class="dp-brand"><img src="images/dp-logo.svg" alt="DP MATH WORLD logo"><span><span class="dp-brand-name">DP MATH WORLD</span><br><span class="dp-brand-sub">🏘️ Maths Town · Maths Made Easy</span></span><button type="button" class="dp-theme-btn" aria-label="Switch theme">☀️</button></div>
-<div id="hud"><span><a class="back" href="./#portal">← Class 7 Chapters</a></span><span id="st">👯 Twin Triangles</span></div>
-<div class="card" id="gameCard"><b id="hud2"></b><div class="c" id="ask"></div><div class="c" id="view"></div><div id="ctl"></div><div id="msg" role="status"></div>
-<div class="navlinks"><button class="wide" onclick="location.href='class7-chapter-8.html'">⬅️ Chapter 8: Working with Fractions</button>
-<button class="wide" onclick="location.href='class7-part2-chapter-2.html'">➡️ Part 2 Chapter 2: Operations with Integers</button>
-</div>
-</div>
-<div class="card" id="gate"></div>
-<details class="dp-howto"><summary>▶ How to play — Twin Triangles</summary><p>Read the instruction on screen, then tap, choose or build your answer as the game asks. Watch the message after each move — it tells you if you are right. Sound is ON; tap 🔊 to turn it off.</p><p class="dp-howto-ml">സ്ക്രീനിലെ നിർദ്ദേശം വായിച്ച്, game ചോദിക്കുന്നതുപോലെ ഉത്തരം തിരഞ്ഞെടുക്കുകയോ ഉണ്ടാക്കുകയോ ചെയ്യൂ. ഓരോ നീക്കത്തിനും ശേഷം വരുന്ന message ശ്രദ്ധിക്കൂ. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details></main><script>
-const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-let score=0,life=3,round=0,lv=0,time=0;
-const say=t=>$('msg').textContent=t,hud=()=>$('hud2').textContent='🪙 '+score+' · Level '+(lv+1)+' · '+'❤️'.repeat(life)+' · ⏱️ '+time;
-function btn(t,f){const b=document.createElement('button');b.textContent=t;b.onclick=f;$('ctl').append(b);return b}
-function next(){lv=Math.min(2,Math.floor(round/3));time=60-lv*10;$('ctl').innerHTML='';hud();setup()}
-function win(){score+=10+Math.ceil(time/5);round++;say('🎉 Well done!'+(round%3===0&&round<9?' Level up!':''));next()}
-function lose(t){life--;say('😮 '+t);if(life>0)return next();time=0;hud();$('ctl').innerHTML='';$('ask').textContent='Game over. Coins: '+score;btn('Play again',()=>{score=round=0;life=3;say('');next()})}
-setInterval(()=>{if(life>0&&time>0&&!document.hidden){time--;hud();if(!time)lose('Time up!')}},1000);
-function grid(label,tap){$('view').innerHTML='';for(let y=0;y<7;y++)for(let x=0;x<7;x++){const b=document.createElement('button');b.textContent=label(x,y)||'·';b.style.cssText='width:13%;padding:6px 0;margin:1px';b.onclick=()=>tap(x,y,b);$('view').append(b)}}
-const d2=(p,q)=>(p[0]-q[0])**2+(p[1]-q[1])**2;
-function setup(){const w=R(2,4),c=R(0,w),h=R(2,3),A=[0,0],B=[w,0],C=[c,h],m=[p=>[p[0]+2,p[1]+2],p=>[5-p[0],p[1]+2],p=>[5-p[1],p[0]+1]][lv],D=m(A),E=m(B),is=(p,x,y)=>p[0]===x&&p[1]===y;
-$('ask').innerHTML='👯 Build the twin of this triangle. D matches A and E matches B. Tap the dot for F.<br><svg viewBox="-15 -15 150 120" width="170"><path d="M0 0H'+w*30+'L'+c*30+' '+h*30+'Z" fill="#ffc9de" stroke="#333"/><text x="-12" y="4">A</text><text x="'+(w*30+4)+'" y="4">B</text><text x="'+c*30+'" y="'+(h*30+13)+'">C</text></svg>';
-grid((x,y)=>is(D,x,y)?'D':is(E,x,y)?'E':'',(x,y)=>d2([x,y],D)===d2(C,A)&&d2([x,y],E)===d2(C,B)?win():lose('Not congruent. Check both sides.'))}
+<div id="hud"><span><a class="back" href="./#portal">← Class 7 Chapters</a><button id="home">🏠 Town</button></span><span id="st"></span></div>
+<details class="dp-howto"><summary>▶ How to play — Twin Town</summary><p>Travel through 8 places in Twin Town. First watch or build the picture, then play the guided move, then solve on your own. Correct moves earn coins; wrong moves lose a heart (💡 Hint is always free). Finish a place to collect up to ⭐⭐⭐, then try the next place. Replay any place for new numbers!</p><p class="dp-howto-ml">8 സ്ഥലങ്ങളിലൂടെ സഞ്ചരിക്കൂ. ആദ്യം ചിത്രം കണ്ടു/ഉണ്ടാക്കി പഠിക്കൂ, പിന്നെ guided ആയി കളിക്കൂ, പിന്നെ സ്വന്തമായി ചെയ്യൂ. ശരിയായാൽ coins, തെറ്റിയാൽ ഒരു heart പോകും (💡 Hint സൗജന്യമാണ്). ഓരോ സ്ഥലവും തീർത്താൽ ⭐⭐⭐ വരെ കിട്ടും. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
+</main><script>
+/* DP MATH WORLD Maths Town game journey Class 7 Part 2 Chapter 1: Geometric Twins (2026-12-28) pilot pattern */
+const $ = i => document.getElementById(i), g = $('g');
+let coins = 0, hearts = 3, stars = [0,0,0,0,0,0,0,0];
+let stageIdx = 0, stepIdx = 0, steps = [], tried = false, solved = false, replayStage = false;
+try {
+  const s = JSON.parse(localStorage.getItem('dpClass7Part2Town1_v1') || localStorage.getItem('c7p2ch1'));
+  if (s) { coins = s.c || 0; if (s.v === 2 && Array.isArray(s.s)) stars = stars.map((_, i) => s.s[i] || 0); }
+} catch (e) {}
+const hud = () => $('st').textContent = '🪙 ' + coins + '  ' + '❤️'.repeat(Math.max(hearts, 0));
+const say = t => $('msg').innerHTML = t;
+function add(h, tag = 'div', cls, fn, parent) {
+  const e = document.createElement(tag); e.innerHTML = h;
+  if (cls) e.className = cls; if (fn) e.onclick = fn;
+  (parent || g).append(e); return e;
+}
+function save() { try { localStorage.setItem('dpClass7Part2Town1_v1', JSON.stringify({ c: coins, s: stars, v: 2 })); } catch (e) {} }
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function shuffle(a) { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
+function confetti(n) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i = 0; i < (n || 14); i++) {
+    const e = document.createElement('span'); e.className = 'pop';
+    e.textContent = ['🎉', '⭐', '🪙', '🌱'][i % 4];
+    e.style.left = Math.random() * 92 + 'vw'; e.style.animationDelay = Math.random() / 2 + 's';
+    document.body.append(e); setTimeout(() => e.remove(), 2600);
+  }
+}
+
+/* ---------- visual builders (the teaching pictures) ---------- */
+function tileGrid(n, mode) {
+  // mode: 'border' highlights the newest L-shaped border; 'plain' all tiles
+  let cells = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    const border = mode === 'border' && (r === n - 1 || c === n - 1);
+    cells += '<span class="tile' + (border ? ' tile-new' : '') + '"></span>';
+  }
+  return '<div class="tgrid" style="--n:' + n + '" aria-hidden="true">' + cells + '</div>';
+}
+function cubeView(edge, layers) {
+  layers = layers == null ? edge : layers;
+  let out = '<div class="cube" aria-hidden="true">';
+  for (let l = 0; l < layers; l++) {
+    let cells = '';
+    for (let i = 0; i < edge * edge; i++) cells += '<span class="ctile"></span>';
+    out += '<div class="clayer" style="--n:' + edge + ';transform:translate(' + (l * 13) + 'px,' + (-l * 13) + 'px);opacity:' + (0.45 + 0.55 * (l + 1) / Math.max(layers, 1)) + '">' + cells + '</div>';
+  }
+  return out + '</div>';
+}
+function chips(factors, paired, selected) {
+  return '<div class="chips">' + factors.map((f, i) =>
+    '<span class="chip' + (paired && paired[i] ? ' chip-paired' : '') + (selected === i ? ' chip-sel' : '') + '">' + f + '</span>').join('<span class="chip-x">×</span>') + '</div>';
+}
+function numberLine(loSq, hiSq, mark, lo, hi) {
+  const pos = Math.round((mark - loSq) / (hiSq - loSq) * 100);
+  return '<div class="nline" aria-hidden="true"><div class="nline-bar"></div>' +
+    '<span class="nline-end" style="left:0">' + lo + '<br><small>' + lo + '²=' + loSq + '</small></span>' +
+    '<span class="nline-mark" style="left:max(28px,min(calc(100% - 28px),' + pos + '%))">▼<br>√' + mark + '</span>' +
+    '<span class="nline-end" style="right:0">' + hi + '<br><small>' + hi + '²=' + hiSq + '</small></span></div>';
+}
+const eq = t => '<div class="eq">' + t + '</div>';
+
+/* ---------- step interaction helpers ---------- */
+function choiceStep(arena, api, options) {
+  const box = add('', 'div', 'opts', null, arena);
+  shuffle(options).forEach(o => {
+    const b = add(o.t, 'button', 'opt', () => {
+      if (solved) return;
+      if (o.ok) { b.classList.add('opt-ok'); box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(o.why); }
+      else { b.disabled = true; b.classList.add('opt-bad'); api.bad(o.why || 'Look at the picture again and try another one.'); }
+    }, box);
+  });
+}
+function stepperStep(arena, api, cfg) {
+  // cfg: start, min, max, target, render(v)->html, checkWhy(v)->msg, tooLow, tooHigh
+  let v = cfg.start;
+  const view = add('', 'div', 'arena-view', null, arena);
+  const row = add('', 'div', 'stepper', null, arena);
+  const minus = add('−', 'button', 'step-btn', () => { if (!solved && v > cfg.min) { v--; paint(); } }, row);
+  minus.setAttribute('aria-label', 'Decrease');
+  const val = add('', 'span', 'step-val', null, row);
+  const plus = add('+', 'button', 'step-btn', () => { if (!solved && v < cfg.max) { v++; paint(); } }, row);
+  plus.setAttribute('aria-label', 'Increase');
+  add(cfg.checkLabel || '✔ Check my build', 'button', 'check-btn', () => {
+    if (solved) return;
+    if (v === cfg.target) api.ok(cfg.checkWhy(v));
+    else api.bad(v < cfg.target ? cfg.tooLow(v) : cfg.tooHigh(v));
+  }, row);
+  function paint() { val.textContent = cfg.valLabel ? cfg.valLabel(v) : v; view.innerHTML = cfg.render(v); }
+  paint();
+}
+function multiStep(arena, api, items, correct, whyOk, whyBad) {
+  const chosen = new Set();
+  const box = add('', 'div', 'opts opts-stones', null, arena);
+  shuffle(items).forEach(v => {
+    const b = add(String(v), 'button', 'opt stone', () => {
+      if (solved) return;
+      if (chosen.has(v)) { chosen.delete(v); b.classList.remove('stone-on'); }
+      else { chosen.add(v); b.classList.add('stone-on'); }
+    }, box);
+  });
+  add('✔ Check my stones', 'button', 'check-btn', () => {
+    if (solved) return;
+    const ok = chosen.size === correct.length && correct.every(v => chosen.has(v));
+    if (ok) { box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(whyOk); }
+    else api.bad(whyBad);
+  }, arena);
+}
+function demoStep(arena, api, html, btnLabel) {
+  add(html, 'div', 'arena-view', null, arena);
+  add(btnLabel || 'I see it — my turn ▶', 'button', 'check-btn', () => { if (!solved) api.ok(''); }, arena);
+}
+
+/* ---------- the 8 places ---------- */
+
+function bars(pairs){const mx=Math.max(...pairs.map(p=>p[1]),1);return '<div class="bars">'+pairs.map(p=>'<div class="bar-row"><span class="bar-lab">'+p[0]+'</span><span class="bar-track"><span class="bar-fill" style="display:block;width:'+Math.max(4,Math.round(p[1]/mx*100))+'%"></span></span><span class="bar-val">'+p[1]+'</span></div>').join('')+'</div>'}
+function rectView(w,h,lw,lh){const dw=Math.min(w,12),dh=Math.min(h,10);let c='';for(let i=0;i<dw*dh;i++)c+='<span class="rcell"></span>';return '<div class="rgrid" style="grid-template-columns:repeat('+dw+',26px)">'+c+'</div>'+eq((lw||w)+' × '+(lh||h))}
+function shapeView(kind,labels){const P={parallelogram:'70,30 270,30 310,150 110,150',rhombus:'190,15 320,90 190,165 60,90',kite:'190,10 290,80 190,175 90,80',trapezium:'110,35 270,35 320,150 60,150',triangle:'190,20 320,160 60,160',rectangle:'70,35 310,35 310,150 70,150',square:'110,20 270,20 270,165 110,165'};const pts=P[kind]||P.rectangle;return '<div class="shapebox"><svg viewBox="0 0 380 190" role="img" aria-label="'+kind+'"><polygon points="'+pts+'" fill="rgba(124,58,237,.28)" stroke="#e91e63" stroke-width="4" stroke-linejoin="round"/></svg><div class="shape-lab">'+(labels||kind)+'</div></div>'}
+function seqView(items,hl){return '<div class="seqrow">'+items.map((x,i)=>'<span class="seqchip'+(i===hl?' hl':'')+'">'+x+'</span>').join('')+'</div>'}
+function tableView(rows){return '<table class="dp-tab">'+rows.map((r,i)=>'<tr>'+r.map(c=>i?'<td>'+c+'</td>':'<th>'+c+'</th>').join('')+'</tr>').join('')+'</table>'}
+
+/* DP MATH WORLD — Maths Town
+   Class 7 Part 2 Chapter 1: Geometric Twins
+   Twin Town — congruence, corresponding parts, SSS, SAS, ASA, RHS,
+   reading markings, CPCT. 8 places, 34 steps. */
+const STAGES = [
+{ icon: '👯', name: 'Twin Gate', concept: 'Congruent = same shape AND same size', recap: 'Congruent figures match exactly: same shape and same size, so one fits perfectly over the other. Turning or flipping does not break congruence; stretching does.',
+  steps: () => [
+    { title: 'Exact twins, any pose', hint: 'Slide, turn or flip a twin — it still fits exactly on its partner.',
+      prompt: 'Two triangles are <b>congruent</b> when one fits <b>exactly</b> over the other. Watch what changes and what does not.',
+      render: (a, api) => demoStep(a, api, shapeView('triangle', '△ABC sides 5, 6, 7') + shapeView('triangle', '△PQR sides 7, 5, 6 (turned around)') +
+        eq('<b>△ABC ≅ △PQR</b> &nbsp;<small>(≅ means congruent)</small><br><small>Same side lengths, same angles — only the pose changed. Same shape but bigger would be <b>similar</b>, not congruent.</small>')) },
+    { title: 'Guided: which pair is congruent?', hint: 'Congruent needs every side and angle equal — check sizes, not just shape.',
+      prompt: tableView([['pair', 'triangle 1', 'triangle 2'], ['A', 'sides 4, 5, 6', 'sides 4, 5, 6, flipped'], ['B', 'sides 4, 5, 6', 'sides 8, 10, 12'], ['C', 'angles 50°, 60°, 70°', 'angles 50°, 60°, 70°, much bigger'], ['D', 'sides 4, 5, 6', 'sides 4, 5, 7']]) +
+        'Which pair is <b>congruent</b>?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'Pair A', ok: true, why: 'Same sides 4, 5, 6 — flipping changes pose, not size. Pair A are exact twins.' },
+        { t: 'Pair B', why: 'Sides doubled (8, 10, 12): same shape, twice the size. That is similar, not congruent.' },
+        { t: 'Pair C', why: 'Equal angles alone give same shape, but a much bigger triangle cannot fit over the small one. Not congruent.' },
+        { t: 'Pair D', why: 'One side differs (6 vs 7), so they cannot match exactly. Every side must agree.' } ]) },
+    { title: 'Tap all that keep congruence', hint: 'Moves that do not stretch or shrink keep twins congruent.',
+      prompt: 'A paper triangle is moved. Tap <b>all moves that keep it congruent</b> to the original.',
+      render: (a, api) => multiStep(a, api, ['Slide it across', 'Turn it upside down', 'Flip it over (mirror)', 'Enlarge it ×2', 'Stretch one side longer', 'Shrink it to half'],
+        ['Slide it across', 'Turn it upside down', 'Flip it over (mirror)'],
+        'Sliding, turning and flipping change only position/orientation — size and shape stay, so congruence stays. Enlarging, stretching or shrinking change size.',
+        'Congruence survives slide/turn/flip. Anything that changes a length — enlarge, stretch, shrink — breaks it.') },
+    { title: 'Independent: symbol and meaning', hint: '≅ combines = (equal size) with ~ (same shape).',
+      prompt: eq('△DEF ≅ △XYZ') + 'This statement tells us…',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'Same shape and same size; matching parts equal', ok: true, why: '≅ means congruent: the triangles fit exactly, so corresponding sides and angles are equal.' },
+        { t: 'Same shape, but XYZ may be bigger', why: 'That is similarity. Congruence (≅) demands same size as well.' },
+        { t: 'Only their areas are equal', why: 'Equal area is weaker — different shapes can share an area. Congruent means exact fit.' },
+        { t: 'Only one pair of sides is equal', why: 'Congruence matches everything: all corresponding sides and angles.' } ]) }
+  ] },
+{ icon: '🗺️', name: 'Corresponding Parts Map', concept: 'Name order shows which part matches which', recap: 'In △ABC ≅ △PQR, letters match in order: A↔P, B↔Q, C↔R. So AB = PQ, BC = QR, CA = RP and angles A = P, B = Q, C = R.',
+  steps: () => {
+    const v = pick([
+      { t1: 'ABC', t2: 'PQR', side: 'BC', match: 'QR', ang: 'B', angMatch: 'Q' },
+      { t1: 'DEF', t2: 'XYZ', side: 'EF', match: 'YZ', ang: 'D', angMatch: 'X' },
+      { t1: 'KLM', t2: 'STU', side: 'KM', match: 'SU', ang: 'M', angMatch: 'U' },
+      { t1: 'ABC', t2: 'DEF', side: 'AC', match: 'DF', ang: 'C', angMatch: 'F' } ]);
+    const len = pick([6, 7, 8, 9, 11]);
+    const deg = pick([38, 58, 52, 64, 71]);
+    const otherSides = [v.t2[0] + v.t2[1], v.t2[1] + v.t2[2], v.t2[2] + v.t2[0]].filter(x => x !== v.match);
+    return [
+    { title: 'Letters in order are a map', hint: 'First letter matches first, second matches second, third matches third.',
+      prompt: 'In <b>△ABC ≅ △PQR</b>, the naming order is a treasure map of matching parts.',
+      render: (a, api) => demoStep(a, api, tableView([['vertex match', 'side match', 'angle match'], ['A ↔ P', 'AB = PQ', '∠A = ∠P'], ['B ↔ Q', 'BC = QR', '∠B = ∠Q'], ['C ↔ R', 'CA = RP', '∠C = ∠R']]) +
+        eq('<small>Read position by position. That is why the order of letters in a congruence statement matters!</small>')) },
+    { title: 'Guided: match the side', hint: 'Find the two letters in the first name; take the same positions in the second.',
+      prompt: eq('△' + v.t1 + ' ≅ △' + v.t2) +
+        'Side <b>' + v.side + '</b> corresponds to which side of △' + v.t2 + '?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: v.match, ok: true, why: 'Letters match by position in △' + v.t1 + ' ≅ △' + v.t2 + ', so ' + v.side + ' matches ' + v.match + '.' },
+        { t: otherSides[0], why: 'Check positions: ' + v.side + ' uses positions ' + (v.t1.indexOf(v.side[0]) + 1) + ' and ' + (v.t1.indexOf(v.side[1]) + 1) + ' of ' + v.t1 + ' — take those positions in ' + v.t2 + ' to get ' + v.match + '.' },
+        { t: otherSides[1], why: 'Position check needed: ' + v.side + ' corresponds to ' + v.match + ' when letters are matched in order.' },
+        { t: 'No corresponding side', why: 'Every part of a congruent triangle has a corresponding twin part. ' + v.side + ' ↔ ' + v.match + '.' } ]) },
+    { title: 'Use the map: equal length', hint: 'Corresponding sides of congruent triangles are equal — no measuring needed.',
+      prompt: shapeView('triangle', '△' + v.t1 + ' with ' + v.side + ' = ' + len + ' cm') +
+        '△' + v.t1 + ' ≅ △' + v.t2 + ' and <b>' + v.side + ' = ' + len + ' cm</b>. Step to the length of <b>' + v.match + '</b>.',
+      render: (a, api) => stepperStep(a, api, { start: Math.max(2, len - 4), min: 1, max: len + 8, target: len,
+        valLabel: x => v.match + ' = ' + x + ' cm',
+        render: x => eq(v.side + ' = ' + len + ' cm &nbsp;→&nbsp; ' + v.match + ' = <b>' + x + ' cm</b>'),
+        checkWhy: () => v.match + ' corresponds to ' + v.side + ', and corresponding parts of congruent triangles are equal, so ' + v.match + ' = <b>' + len + ' cm</b>.',
+        tooLow: x => x + ' cm is too short — a twin side must match ' + v.side + ' exactly (' + len + ' cm).',
+        tooHigh: x => x + ' cm is too long — congruent means identical size, so ' + v.match + ' = ' + len + ' cm.' }) },
+    { title: 'Independent: match the angle', hint: 'Angle letters match by position too.',
+      prompt: eq('△' + v.t1 + ' ≅ △' + v.t2 + ' &nbsp;and&nbsp; ∠' + v.ang + ' = ' + deg + '°') +
+        'Angle <b>∠' + v.angMatch + '</b> equals…',
+      render: (a, api) => choiceStep(a, api, [
+        { t: deg + '°', ok: true, why: '∠' + v.angMatch + ' corresponds to ∠' + v.ang + ' by letter position, so it is also ' + deg + '°.' },
+        { t: (180 - deg) + '°', why: 'That is the supplement, not the twin. Corresponding angles are equal: ' + deg + '°.' },
+        { t: (90 - deg > 0 ? (90 - deg) + '°' : '90°'), why: 'No complement rule here — congruence copies the angle exactly: ' + deg + '°.' },
+        { t: 'Cannot know', why: 'We can: the congruence statement maps ∠' + v.ang + ' to ∠' + v.angMatch + ', so it equals ' + deg + '°.' } ]) }
+    ];
+  } },
+{ icon: '📏', name: 'SSS Side Street', concept: 'SSS: three sides equal ⇒ congruent', recap: 'SSS criterion: if the three sides of one triangle equal the three sides of another, the triangles are congruent. Three fixed sides lock the shape completely.',
+  steps: () => {
+    const v = pick([
+      { s: '5, 6, 7', s2: '6, 7, 5' }, { s: '4, 4, 6', s2: '6, 4, 4' },
+      { s: '8, 9, 10', s2: '9, 10, 8' }, { s: '3, 4, 5', s2: '5, 3, 4' } ]);
+    return [
+    { title: 'Three sides lock the triangle', hint: 'Try to flex a triangle with fixed side lengths — it cannot change shape.',
+      prompt: 'Why do <b>three equal sides</b> guarantee congruence?',
+      render: (a, api) => demoStep(a, api, shapeView('triangle', 'sides 5, 6, 7') + shapeView('triangle', 'sides 5, 6, 7 in another order') +
+        eq('<b>SSS</b>: Side–Side–Side<br><small>Three fixed lengths can join in only one shape (up to flipping). Angles are forced to match too.</small>')) },
+    { title: 'Guided: apply SSS', hint: 'List both side sets — same three lengths?',
+      prompt: tableView([['triangle', 'sides (cm)'], ['△ABC', v.s], ['△PQR', v.s2]]) +
+        'Are the triangles congruent? By which criterion?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'Yes — SSS', ok: true, why: 'Both have sides ' + v.s + ' cm (order does not matter). Three sides match, so SSS gives congruence.' },
+        { t: 'Yes — SAS', why: 'No angle information is given. The match here is three sides: SSS.' },
+        { t: 'No — order of sides differs', why: 'Order in the list is just writing; the same three lengths are present, so SSS applies.' },
+        { t: 'Cannot say without angles', why: 'SSS needs no angles — three equal sides force the angles to match as well.' } ]) },
+    { title: 'Tap SSS-ready pairs', hint: 'SSS needs all three side lengths matching between the pair.',
+      prompt: 'Tap <b>all pairs that SSS proves congruent</b>.',
+      render: (a, api) => multiStep(a, api,
+        ['(4,5,6) and (6,4,5)', '(4,5,6) and (4,5,7)', '(7,7,7) and (7,7,7)', '(3,4,5) and (6,8,10)', '(9,10,11) and (11,9,10)'],
+        ['(4,5,6) and (6,4,5)', '(7,7,7) and (7,7,7)', '(9,10,11) and (11,9,10)'],
+        'Chosen pairs share all three lengths. (4,5,6) vs (4,5,7) differs in one side; (3,4,5) vs (6,8,10) is double size — similar, not congruent.',
+        'SSS needs the same three lengths. One different side fails, and doubled sides give a bigger similar triangle.') },
+    { title: 'Independent: missing side for SSS', hint: 'For SSS, the third side must copy the matching side of the twin.',
+      prompt: tableView([['triangle', 'sides (cm)'], ['△ABC', '6, 8, 10'], ['△PQR', '8, 10, ?']]) +
+        'Step to the value of <b>?</b> that makes SSS prove congruence.',
+      render: (a, api) => stepperStep(a, api, { start: 4, min: 1, max: 14, target: 6,
+        valLabel: x => '? = ' + x + ' cm',
+        render: x => eq('△PQR sides: 8, 10, <b>' + x + '</b> &nbsp;<small>must match 6, 8, 10</small>'),
+        checkWhy: () => '△ABC has sides 6, 8, 10; △PQR already has 8 and 10, so ? must be <b>6 cm</b> for SSS.',
+        tooLow: x => x + ' cm does not appear in 6, 8, 10 — SSS needs the exact same three lengths.',
+        tooHigh: x => x + ' cm does not match the missing length. The unmatched side of △ABC is 6 cm.' }) }
+    ];
+  } },
+{ icon: '📐', name: 'SAS Corner', concept: 'SAS: two sides and the INCLUDED angle', recap: 'SAS criterion: two sides and the angle between them (the included angle) equal in both triangles ⇒ congruent. The angle must be between the two sides!',
+  steps: () => {
+    const v = pick([
+      { s1: 5, s2: 7, ang: 40 }, { s1: 6, s2: 6, ang: 55 }, { s1: 4, s2: 9, ang: 70 }, { s1: 8, s2: 5, ang: 35 } ]);
+    return [
+    { title: 'The angle in the sandwich', hint: 'Included angle sits between the two given sides, touching both.',
+      prompt: 'SAS means <b>Side–Angle–Side</b>, with the angle <b>included</b> between the sides.',
+      render: (a, api) => demoStep(a, api, shapeView('triangle', 'sides 5 cm and 7 cm with 40° between them') +
+        eq('<b>SAS</b>: two sides + the angle <b>between</b> them<br><small>Fix two sides and the angle opening between them, and the third side is forced — the triangle is locked.</small>')) },
+    { title: 'Guided: spot SAS data', hint: 'Check: two sides equal AND the angle between them equal?',
+      prompt: tableView([['given equal parts', 'detail'], ['side 1', v.s1 + ' cm in both'], ['included angle', v.ang + '° in both, between the sides'], ['side 2', v.s2 + ' cm in both']]) +
+        'Which criterion proves congruence?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'SAS', ok: true, why: 'Two sides (' + v.s1 + ' cm, ' + v.s2 + ' cm) and the included angle (' + v.ang + '°) match — exactly SAS.' },
+        { t: 'SSS', why: 'Only two sides are given, not three. The angle between them makes it SAS.' },
+        { t: 'ASA', why: 'ASA needs two angles and the included side. Here we have two sides and one angle: SAS.' },
+        { t: 'No criterion works', why: 'SAS works: side–included angle–side is one of the standard congruence criteria.' } ]) },
+    { title: 'The SSA trap', hint: 'Angle not between the sides can swing to two different triangles.',
+      prompt: 'Two sides and a <b>non-included</b> angle match (SSA). Does that prove congruence?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'No — SSA is not a valid criterion', ok: true, why: 'With a non-included angle, the side can swing and form two different triangles with the same data. Only SAS (included angle) locks the shape.' },
+        { t: 'Yes — SSA works like SAS', why: 'Order matters! SAS requires the angle between the sides. SSA can give two different triangles, so it proves nothing.' },
+        { t: 'Yes — any three matching parts work', why: 'Not any three: AAA and SSA both fail. The valid sets are SSS, SAS, ASA and RHS.' },
+        { t: 'Only for right triangles', why: 'For right triangles the special criterion is RHS (hypotenuse + side), not SSA in general.' } ]) },
+    { title: 'Independent: read the markings', hint: 'Tick marks: equal sides. Arc marks: equal angles. Is the marked angle between the marked sides?',
+      prompt: tableView([['marking', 'meaning'], ['AB and PQ', 'single tick — equal'], ['∠B and ∠Q', 'single arc — equal'], ['BC and QR', 'double tick — equal']]) +
+        'In △ABC and △PQR, ∠B is between AB and BC; ∠Q is between PQ and QR. Criterion?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'SAS', ok: true, why: 'AB = PQ, BC = QR, and the included angles ∠B = ∠Q match — Side–Angle–Side.' },
+        { t: 'SSS', why: 'Only two side pairs are marked equal; the third pair is unknown. The equal included angle completes SAS.' },
+        { t: 'ASA', why: 'ASA needs two angle pairs. Here only one angle pair is marked, with two side pairs: SAS.' },
+        { t: 'RHS', why: 'RHS needs right-angled triangles with hypotenuse and a side. No right angle is marked here.' } ]) }
+    ];
+  } },
+{ icon: '🎯', name: 'ASA Arch', concept: 'ASA: two angles and the INCLUDED side', recap: 'ASA criterion: two angles and the side between them (included side) equal in both triangles ⇒ congruent. (Two angles fix the third by the 180° sum.)',
+  steps: () => {
+    const v = pick([
+      { a1: 50, a2: 60, side: 7 }, { a1: 40, a2: 75, side: 5 }, { a1: 65, a2: 45, side: 9 }, { a1: 30, a2: 90, side: 6 } ]);
+    const third = 180 - v.a1 - v.a2;
+    return [
+    { title: 'A side held by two angles', hint: 'The included side has an angle at each end.',
+      prompt: 'ASA means <b>Angle–Side–Angle</b>, the side lying <b>between</b> the two angles.',
+      render: (a, api) => demoStep(a, api, shapeView('triangle', 'base 7 cm with 50° and 60° at its ends') +
+        eq('<b>ASA</b>: two angles + the included side<br><small>Two rays leave the ends of a fixed side at fixed angles — they can meet in only one place. Triangle locked!</small>')) },
+    { title: 'Guided: apply ASA', hint: 'Two angles and the side between them — all matching?',
+      prompt: tableView([['part', '△ABC', '△PQR'], ['angle at one end', v.a1 + '°', v.a1 + '°'], ['included side', v.side + ' cm', v.side + ' cm'], ['angle at other end', v.a2 + '°', v.a2 + '°']]) +
+        'Criterion that proves congruence?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'ASA', ok: true, why: 'Angles ' + v.a1 + '° and ' + v.a2 + '° with included side ' + v.side + ' cm match — Angle–Side–Angle.' },
+        { t: 'SAS', why: 'SAS needs two sides and the included angle. Here two angles and one side are given: ASA.' },
+        { t: 'SSS', why: 'Only one side is given. Two angles plus included side is ASA.' },
+        { t: 'AAA', why: 'AAA is not a congruence criterion (size can differ). The included side ' + v.side + ' cm fixes the size — that makes ASA.' } ]) },
+    { title: 'The AAA trap', hint: 'Angles fix shape, never size.',
+      prompt: 'Both triangles have angles <b>50°, 60°, 70°</b>, but no side information. Congruent?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'Not necessarily — AAA gives similar, not congruent', ok: true, why: 'Same angles, any size: a small and a huge triangle can both have 50°, 60°, 70°. AAA proves similarity only; a matching side is needed for congruence.' },
+        { t: 'Yes — AAA is a criterion', why: 'AAA is the classic false criterion. Angles alone cannot fix size.' },
+        { t: 'Yes — angles determine sides', why: 'Angles determine side ratios, not lengths. Double every side and angles stay 50°, 60°, 70°.' },
+        { t: 'No — angles can never help', why: 'Angles do help inside ASA. It is angles alone (AAA) that cannot prove congruence.' } ]) },
+    { title: 'Independent: third angle from ASA data', hint: 'Angle sum 180° gives the third angle in both twins.',
+      prompt: shapeView('triangle', 'angles ' + v.a1 + '° and ' + v.a2 + '°, included side ' + v.side + ' cm') +
+        'ASA twins have angles <b>' + v.a1 + '°</b> and <b>' + v.a2 + '°</b>. Step to the third angle.',
+      render: (a, api) => stepperStep(a, api, { start: 40, min: 10, max: 160, target: third,
+        valLabel: x => x + '°',
+        render: x => eq(v.a1 + '° + ' + v.a2 + '° + ' + x + '° = <b>' + (v.a1 + v.a2 + x) + '°</b>'),
+        checkWhy: () => 'Third angle = 180° − ' + v.a1 + '° − ' + v.a2 + '° = <b>' + third + '°</b> in both triangles — ASA twins match everywhere.',
+        tooLow: x => 'Total ' + (v.a1 + v.a2 + x) + '° is below 180°. Third angle must be bigger.',
+        tooHigh: x => 'Total ' + (v.a1 + v.a2 + x) + '° is above 180°. Third angle must be smaller.' }) }
+    ];
+  } },
+{ icon: '🔺', name: 'RHS Right-Angle Roof', concept: 'RHS: right angle, hypotenuse, one side', recap: 'RHS criterion (right triangles only): hypotenuse and one side equal in both ⇒ congruent. Hypotenuse is the side opposite the right angle — the longest side.',
+  steps: () => {
+    const v = pick([
+      { hyp: 10, side: 6, other: 8 }, { hyp: 13, side: 5, other: 12 },
+      { hyp: 17, side: 8, other: 15 }, { hyp: 25, side: 7, other: 24 } ]);
+    return [
+    { title: 'Special rule for right triangles', hint: 'R = right angle, H = hypotenuse, S = one other side.',
+      prompt: 'Right-angled twins get their own shortcut: <b>RHS</b>.',
+      render: (a, api) => demoStep(a, api, shapeView('triangle', 'right-angled, hypotenuse 10 cm, one side 6 cm') +
+        eq('<b>RHS</b>: Right angle + Hypotenuse + Side<br><small>Hypotenuse = side opposite the 90° angle, always the longest. Fix it and one more side, and the right triangle is locked.</small>')) },
+    { title: 'Guided: apply RHS', hint: 'Both right-angled? Hypotenuses equal? One side equal?',
+      prompt: tableView([['part', '△ABC', '△PQR'], ['right angle', 'at B', 'at Q'], ['hypotenuse', v.hyp + ' cm', v.hyp + ' cm'], ['one side', v.side + ' cm', v.side + ' cm']]) +
+        'Criterion that proves congruence?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'RHS', ok: true, why: 'Both right-angled, hypotenuse ' + v.hyp + ' cm equal, one side ' + v.side + ' cm equal — exactly RHS.' },
+        { t: 'SSS', why: 'Only two sides are given (hypotenuse + one side). The right angle completes RHS, not SSS.' },
+        { t: 'SAS', why: 'The right angle is not between the hypotenuse and the given side in SAS position. This is the RHS pattern.' },
+        { t: 'ASA', why: 'Only one angle (the right angle) is given. RHS uses right angle + hypotenuse + side.' } ]) },
+    { title: 'Spot the hypotenuse', hint: 'Hypotenuse faces the right angle — find the 90° corner first.',
+      prompt: shapeView('triangle', '△XYZ right-angled at Y; sides XY, YZ, XZ') +
+        'In △XYZ, right-angled at <b>Y</b>, the hypotenuse is…',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'XZ', ok: true, why: 'XZ is opposite the right angle at Y, so XZ is the hypotenuse (and the longest side).' },
+        { t: 'XY', why: 'XY touches the right angle at Y — it is a leg, not the hypotenuse. Hypotenuse is opposite 90°: XZ.' },
+        { t: 'YZ', why: 'YZ also touches the right angle — a leg. The side across from Y is XZ.' },
+        { t: 'Whichever side is drawn longest', why: 'Drawing can mislead; definition decides: opposite the right angle. Here that is XZ.' } ]) },
+    { title: 'Independent: RHS twins, third side', hint: 'Congruent twins share every side — the unknown side copies its twin.',
+      prompt: tableView([['right triangle', 'hypotenuse', 'known side', 'third side'], ['△ABC', v.hyp + ' cm', v.side + ' cm', v.other + ' cm'], ['△PQR', v.hyp + ' cm', v.side + ' cm', '?']]) +
+        'RHS proves △ABC ≅ △PQR. Step to the <b>third side of △PQR</b>.',
+      render: (a, api) => stepperStep(a, api, { start: Math.max(2, v.other - 4), min: 1, max: v.hyp + 4, target: v.other,
+        valLabel: x => x + ' cm',
+        render: x => eq('△PQR sides: ' + v.hyp + ' cm, ' + v.side + ' cm, <b>' + x + ' cm</b>'),
+        checkWhy: () => 'Congruent triangles match in every part, so the third side copies △ABC: <b>' + v.other + ' cm</b>. (Check: ' + v.side + '² + ' + v.other + '² = ' + v.hyp + '².)',
+        tooLow: x => x + ' cm is too short — twins match exactly; △ABC third side is ' + v.other + ' cm.',
+        tooHigh: x => x + ' cm is too long — it must copy the corresponding side, ' + v.other + ' cm.' }) }
+    ];
+  } },
+{ icon: '🔍', name: 'Markings Detective & CPCT', concept: 'Read tick/arc marks; CPCT: matching parts equal', recap: 'Same tick marks = equal sides; same arc marks = equal angles; square mark = right angle. Once congruent, CPCT (Corresponding Parts of Congruent Triangles) says every matching part is equal.',
+  steps: () => {
+    const v = pick([
+      { desc: 'AB = PQ (tick), ∠A = ∠P (arc), AC = PR (double tick), ∠A between AB and AC', ok: 'SAS',
+        why: 'Two sides with the included angle equal: AB = PQ, ∠A = ∠P, AC = PR — SAS.' },
+      { desc: '∠A = ∠P, AB = PQ (included side), ∠B = ∠Q', ok: 'ASA',
+        why: 'Two angles with the included side equal — ASA.' },
+      { desc: 'AB = PQ, BC = QR, CA = RP (all sides ticked in matching pairs)', ok: 'SSS',
+        why: 'All three side pairs equal — SSS.' },
+      { desc: '∠B = ∠Q = 90° (square marks), hypotenuse AC = PR, side AB = PQ', ok: 'RHS',
+        why: 'Right-angled, hypotenuse equal, one side equal — RHS.' } ]);
+    const names = ['SSS', 'SAS', 'ASA', 'RHS'];
+    const len = pick([9, 12, 14, 15]);
+    return [
+    { title: 'Marks are a secret code', hint: 'Count ticks for sides, arcs for angles, look for the square.',
+      prompt: 'Diagrams speak in <b>markings</b>. Learn the code before detective work.',
+      render: (a, api) => demoStep(a, api,
+        tableView([['mark', 'meaning'], ['same number of ticks on sides', 'those sides are equal'], ['same number of arcs on angles', 'those angles are equal'], ['small square at a corner', 'right angle (90°)'], ['matching arrowheads on lines', 'lines are parallel']]) +
+        eq('<small>Read the marks, list the equal parts, then choose SSS / SAS / ASA / RHS.</small>')) },
+    { title: 'Guided detective case', hint: 'List equal parts first: sides? angles? included? right-angled?',
+      prompt: eq(v.desc) + 'Which criterion proves △ABC ≅ △PQR?',
+      render: (a, api) => choiceStep(a, api, names.map(n => ({ t: n, ok: n === v.ok,
+        why: n === v.ok ? v.why : 'Re-read the marks: ' + v.why }))) },
+    { title: 'CPCT: collect the winnings', hint: 'After congruence is proved, every corresponding part is equal for free.',
+      prompt: '△ABC ≅ △PQR is proved, and <b>BC = ' + len + ' cm</b>. By CPCT, QR = ? Step to it.',
+      render: (a, api) => stepperStep(a, api, { start: Math.max(2, len - 5), min: 1, max: len + 8, target: len,
+        valLabel: x => 'QR = ' + x + ' cm',
+        render: x => eq('BC = ' + len + ' cm &nbsp;→&nbsp; QR = <b>' + x + ' cm</b> &nbsp;<small>(CPCT)</small>'),
+        checkWhy: () => 'QR corresponds to BC, and CPCT says corresponding parts of congruent triangles are equal: QR = <b>' + len + ' cm</b>.',
+        tooLow: x => x + ' cm is too short — CPCT copies the corresponding side exactly: ' + len + ' cm.',
+        tooHigh: x => x + ' cm is too long — congruent twins match part for part: QR = ' + len + ' cm.' }) },
+    { title: 'Tap valid criteria only', hint: 'Four criteria work; two famous fakes hide in the list.',
+      prompt: 'Tap <b>all valid congruence criteria</b>.',
+      render: (a, api) => multiStep(a, api, ['SSS', 'SAS', 'ASA', 'RHS', 'AAA', 'SSA'], ['SSS', 'SAS', 'ASA', 'RHS'],
+        'SSS, SAS, ASA and RHS are the four valid criteria. AAA fixes shape only (similar), and SSA can swing into two different triangles.',
+        'AAA and SSA are the fakes: angles alone allow any size, and a non-included angle lets the side swing. Keep SSS, SAS, ASA, RHS.') },
+    { title: 'Independent: CPCT angle hunt', hint: 'Prove congruence first in your head, then copy the corresponding angle.',
+      prompt: tableView([['given', 'detail'], ['△ABC and △DEF', 'AB = DE, ∠B = ∠E, BC = EF (∠B, ∠E included)'], ['∠A', '48°']]) +
+        'Triangles are congruent by SAS. By CPCT, ∠D = ?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: '48°', ok: true, why: 'SAS proves △ABC ≅ △DEF with A ↔ D, so CPCT gives ∠D = ∠A = 48°.' },
+        { t: '132°', why: 'That is the supplement of 48°. CPCT copies the angle exactly, no supplement.' },
+        { t: '42°', why: 'That is the complement. Corresponding angles in congruent triangles are equal: 48°.' },
+        { t: 'Cannot know', why: 'SAS proves congruence, then CPCT hands us every corresponding part, including ∠D = 48°.' } ]) }
+    ];
+  } },
+{ icon: '👑', name: 'Boss: Twin Master', concept: 'Mixed gates — SSS, SAS, ASA, RHS, CPCT', recap: 'You recognised exact twins, read corresponding parts and markings, used SSS, SAS, ASA and RHS, rejected AAA and SSA, and collected equal parts by CPCT. Twin Town mastered!',
+  steps: () => {
+    const v = pick([
+      { desc: 'AB = DE, BC = EF, CA = FD', ok: 'SSS', why: 'All three side pairs equal — SSS.' },
+      { desc: '∠A = ∠D, AB = DE (included side), ∠B = ∠E', ok: 'ASA', why: 'Two angles and the included side — ASA.' },
+      { desc: 'AB = DE, ∠B = ∠E (included), BC = EF', ok: 'SAS', why: 'Two sides and the included angle — SAS.' },
+      { desc: '∠B = ∠E = 90°, hypotenuse AC = DF, AB = DE', ok: 'RHS', why: 'Right angle, hypotenuse and one side — RHS.' } ]);
+    const names = ['SSS', 'SAS', 'ASA', 'RHS'];
+    const deg = pick([57, 63, 44, 71]);
+    return [
+    { title: 'Boss gate map', hint: 'Four gates: name the criterion, reject the fake, CPCT, corresponding parts.',
+      prompt: 'The Twin Master checks <b>every criterion</b>. Review the map, then enter!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['criterion', 'needs'], ['SSS', '3 sides'], ['SAS', '2 sides + included angle'], ['ASA', '2 angles + included side'], ['RHS', 'right angle + hypotenuse + side'], ['AAA / SSA', 'NOT valid ✗']]) +
+        eq('List the equal parts, then pick the criterion that fits — that is the whole game.')) },
+    { title: 'Gate 1: name the criterion', hint: 'Count side pairs and angle pairs; check included/right-angle clues.',
+      prompt: eq(v.desc) + 'Gate 1: △ABC ≅ △DEF by which criterion?',
+      render: (a, api) => choiceStep(a, api, names.map(n => ({ t: n, ok: n === v.ok,
+        why: n === v.ok ? v.why : 'Re-list the equal parts: ' + v.why }))) },
+    { title: 'Gate 2: reject the fake proof', hint: 'One proof uses a criterion that does not exist.',
+      prompt: tableView([['proof', 'claim'], ['A', 'Sides 5,6,7 and 5,6,7 → SSS'], ['B', 'Angles 40°,60°,80° in both → AAA'], ['C', 'Right triangles, hyp 13, side 5 in both → RHS'], ['D', 'Sides 4,6 with 50° included in both → SAS']]) +
+        'Gate 2: which proof is <b>invalid</b>?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'Proof B (AAA)', ok: true, why: 'AAA gives same shape at any size — similar, not congruent. The other three use valid criteria.' },
+        { t: 'Proof A (SSS)', why: 'SSS is valid: three matching sides lock the triangle.' },
+        { t: 'Proof C (RHS)', why: 'RHS is valid for right triangles: hypotenuse and one side matching.' },
+        { t: 'Proof D (SAS)', why: 'SAS is valid because the 50° angle is included between the sides.' } ]) },
+    { title: 'Gate 3: CPCT collection', hint: 'Corresponding angle copies exactly.',
+      prompt: eq('△ABC ≅ △DEF &nbsp;and&nbsp; ∠C = ' + deg + '°') +
+        'Gate 3: by CPCT, step to <b>∠F</b>.',
+      render: (a, api) => stepperStep(a, api, { start: 35, min: 10, max: 170, target: deg,
+        valLabel: x => '∠F = ' + x + '°',
+        render: x => eq('∠C = ' + deg + '° &nbsp;→&nbsp; ∠F = <b>' + x + '°</b> &nbsp;<small>(C ↔ F by letter order)</small>'),
+        checkWhy: () => 'C corresponds to F, so CPCT gives ∠F = ∠C = <b>' + deg + '°</b>.',
+        tooLow: x => x + '° is too small — CPCT copies the corresponding angle exactly: ' + deg + '°.',
+        tooHigh: x => x + '° is too big — twins match angle for angle: ∠F = ' + deg + '°.' }) },
+    { title: 'Final gate: corresponding side', hint: 'Match letter positions: A↔D, B↔E, C↔F.',
+      prompt: eq('△ABC ≅ △DEF, &nbsp;AB = 8 cm, BC = 11 cm, CA = 9 cm') +
+        'Final gate: side <b>EF</b> equals…',
+      render: (a, api) => choiceStep(a, api, [
+        { t: '11 cm', ok: true, why: 'EF corresponds to BC (positions 2–3), so EF = BC = 11 cm by CPCT. Boss defeated! 👑' },
+        { t: '8 cm', why: '8 cm is AB, which corresponds to DE. EF matches BC: 11 cm.' },
+        { t: '9 cm', why: '9 cm is CA, corresponding to FD. EF matches BC: 11 cm.' },
+        { t: '28 cm', why: 'That is the perimeter. CPCT copies one corresponding side: EF = BC = 11 cm.' } ]) }
+    ];
+  } }
+];
+
+function totalStars() { return stars.reduce((x, y) => x + y, 0); }
+function town() {
+  hearts = 3; hud(); say('');
+  g.innerHTML = '<h2>👯 Twin Town</h2>' +
+    '<p class="sub">Part 2 Chapter 1: Geometric Twins · Find identical triangles through 8 places. ⭐ ' + totalStars() + ' of 24</p>';
+  const map = add('', 'div', 'map');
+  STAGES.forEach((s, i) => {
+    add('<span class="place-icon">' + s.icon + '</span><span class="place-name">' + (i + 1) + '. ' + s.name + '</span>' +
+        '<small>' + s.concept + '</small><span class="place-stars">' + ('⭐'.repeat(stars[i] || 0) || '☆☆☆') + '</span>',
+      'button', 'place', () => startStage(i), map);
+  });
+  add('➡️ Part 2 Chapter 2: Operations with Integers', 'button', 'wide', () => { location.href = 'class7-part2-chapter-2.html'; });
+}
+function startStage(i) {
+  stageIdx = i; stepIdx = 0; hearts = 3; replayStage = (stars[i] || 0) > 0;
+  steps = STAGES[i].steps();
+  renderStep();
+}
+function renderStep() {
+  tried = false; solved = false; hud(); say('');
+  const s = STAGES[stageIdx], step = steps[stepIdx];
+  g.innerHTML = '';
+  add('<div class="stage-head"><span>' + s.icon + ' ' + s.name + '</span><span class="stage-count">Step ' + (stepIdx + 1) + ' of ' + steps.length + '</span></div>' +
+      '<div class="pbar"><div class="pfill" style="width:' + Math.round(stepIdx / steps.length * 100) + '%"></div></div>' +
+      '<h3 class="step-title">' + step.title + '</h3><p class="prompt">' + step.prompt + '</p>');
+  const arena = add('', 'div', 'arena');
+  const controls = add('', 'div', 'controls');
+  const api = {
+    nudge: t => { if (!solved) say('💡 ' + t); },
+    bad: t => {
+      if (solved) return;
+      tried = true; hearts--; hud(); say('❌ ' + t);
+      if (hearts <= 0) stageFail();
+    },
+    ok: t => {
+      if (solved) return;
+      solved = true;
+      if (t) { coins += (replayStage || tried) ? 5 : 10; hud(); say('✅ ' + t); confetti(12); }
+      const last = stepIdx === steps.length - 1;
+      const b = add(last ? '🏁 Finish ' + s.name : 'Next ▶', 'button', 'next-btn', () => {
+        if (!last) { stepIdx++; renderStep(); } else finishStage();
+      }, controls);
+      b.focus({ preventScroll: true });
+    }
+  };
+  step.render(arena, api);
+  add('💡 Hint', 'button', 'hint-btn', () => { if (!solved) say('💡 ' + step.hint); }, controls);
+}
+function stageFail() {
+  g.innerHTML = '<div class="emo">💪</div><h3>So close!</h3><p>The gate closed, but every builder tries again. Revisit the pictures — they hold the trick.</p>';
+  say('');
+  add('↻ Try ' + STAGES[stageIdx].name + ' again', 'button', 'wide', () => startStage(stageIdx));
+  add('🏠 Back to the town map', 'button', 'wide', town);
+}
+function finishStage() {
+  const s = STAGES[stageIdx];
+  stars[stageIdx] = Math.max(stars[stageIdx] || 0, hearts);
+  save(); hud(); confetti(26);
+  const allDone = stars.every(v => v > 0);
+  g.innerHTML = '<div class="emo finish-emo">' + s.icon + '</div><h3>' + s.name + ' complete! ' + '⭐'.repeat(hearts) + '</h3>' +
+    '<p class="recap">🧠 <b>Remember:</b> ' + s.recap + '</p>' +
+    '<p class="sub">Town stars: ⭐ ' + totalStars() + ' of 24 · 🪙 ' + coins + '</p>';
+  say(allDone ? '🏆 Congratulations! Town complete — you have ' + totalStars() + ' of 24 stars!' :
+                '✅ ' + s.name + ' complete! You have ' + totalStars() + ' of 24 stars.');
+  const next = (stageIdx + 1) % STAGES.length;
+  add('🚀 Next place: ' + STAGES[next].icon + ' ' + STAGES[next].name, 'button', 'wide', () => startStage(next));
+  add('🏠 Town map', 'button', 'wide', town);
+  add('↻ Replay ' + s.name + ' (new numbers!)', 'button', 'wide', () => startStage(stageIdx));
+  if (allDone) add('➡️ Part 2 Chapter 2: Operations with Integers', 'button', 'wide', () => { location.href = 'class7-part2-chapter-2.html'; });
+}
+
+
 // --- No guest mode (Dibin, 2026-12-27) ---
-// Class 7 Part 2 Chapter 1 Twin Triangles (updated game): Premium, Class 7 Pack/PIN/Admin/Free Mode after login.
+// Class 7 Part 2 Chapter 1: Geometric Twins: Premium, Class 7 Pack/PIN/Admin/Free Mode after login. Guest = login screen, never play.
 function readGateAccess(){try{var school=JSON.parse(localStorage.getItem('dpMathSchoolSession_v1')||'null');if(school&&school.expiresAt&&Date.now()<Number(school.expiresAt))return 'full'}catch(e){}
 try{var rec=JSON.parse(localStorage.getItem('dp3dAccess_v1')||'null');if(rec&&rec.expiresAt&&Date.now()<Number(rec.expiresAt)){if(rec.class7===true)return 'full';return 'premium'}}catch(e){}return 'login'}
-function gateShow(html){$('gameCard').style.display='none';var g=$('gate');g.style.display='block';g.innerHTML=html}
-function loginGate(){gateShow('<div class="num">🔐</div><h2>Login required</h2>👯 Twin Triangles is for registered members. Class 7 Part 2 Chapter 1 is Premium after login/register.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.'+
-'<button class="wide" id="gateLogin">🔐 Login / Register Free</button><button class="wide" onclick="location.href=\'./\'">← Back to DP MATH WORLD</button>');
-$('gateLogin').onclick=function(){try{sessionStorage.setItem('dpPendingView_v1','class7-part2-town-1')}catch(e){}location.href='./#member-login'}}
-function premiumGate(){gateShow('<div class="num">🔒</div><h2>Premium chapter</h2>👯 Class 7 Part 2 Chapter 1 Twin Triangles is a Premium chapter, like the chapter quiz. Chapters 1–2 are free to play.'+
-'<button class="wide" id="gatePremium">⭐ Go Premium — Class 7 Pack ₹99/month</button>'+
-'<button class="wide" onclick="location.href=\'class7-chapter-2.html\'">🆓 Play Chapter 2 (Free)</button>'+
-'<button class="wide" onclick="location.href=\'./#portal\'">← Class 7 Chapters</button>');
-$('gatePremium').onclick=function(){window.open('https://wa.me/919747955576?text='+encodeURIComponent('Namaste, I want the DP MATH WORLD Class 7 Premium Pack (₹99/month).'),'_blank')}}
-function gateScreen(){const a=readGateAccess();if(a==='full')next();else if(a==='premium')premiumGate();else loginGate()}
+function loginGate(){hud();g.innerHTML='';say('');
+add('🔐','div','num');add('<h2>Login required</h2>🏘️ Twin Town is for registered members. Class 7 Part 2 Chapter 1: Geometric Twins is a Premium chapter, like the chapter quiz.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.');
+add('🔐 Login / Register Free','button','wide',()=>{try{sessionStorage.setItem('dpPendingView_v1','class7-part2-town-1')}catch(e){}location.href='./#member-login'});
+add('← Back to DP MATH WORLD','button','wide',()=>{location.href='./'})}
+function premiumGate(){hud();g.innerHTML='';say('');
+add('🔒','div','num');add('<h2>Premium chapter</h2>🏘️ Class 7 Part 2 Chapter 1: Geometric Twins Twin Town is a Premium chapter, like the chapter quiz. Chapters 1–2 are free to play.');
+add('⭐ Go Premium — Class 7 Pack ₹99/month','button','wide',()=>{window.open('https://wa.me/919747955576?text='+encodeURIComponent('Namaste, I want the DP MATH WORLD Class 7 Premium Pack (₹99/month).'),'_blank')});
+add('🆓 Play Chapter 1 (Free)','button','wide',()=>{location.href='class7-chapter-1.html'});
+add('← Class 7 Chapters','button','wide',()=>{location.href='./#portal'})}
+function gateScreen(){const a=readGateAccess();if(a==='full')town();else if(a==='premium')premiumGate();else loginGate()}
+$('home').onclick=gateScreen;
 gateScreen();
-</script><script src="town-shell.js?v=20261228-townshell1" defer></script><script src="town-audio.js?v=20261228-townshell1" defer></script>
+</script>
+<script src="town-shell.js?v=20261228-townc7games" defer></script><script src="town-audio.js?v=20261228-townc7games" defer></script>
 </body></html>

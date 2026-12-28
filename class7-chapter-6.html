@@ -1,8 +1,12 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Class 7 Chapter 6: Number Play — Magic Square Game | DP MATH WORLD</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Class 7 Chapter 6: Number Play — Magic Town Game | DP MATH WORLD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <meta name="robots" content="noindex">
+<meta name="claude:search" content="A game journey through 8 places for CBSE Class 7 Number Play: learn the chapter concepts by playing, guided then independent, with a boss level.">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#7c3aed;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#e91e63;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}}
 :root[data-theme=dark]{color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}
 *{box-sizing:border-box}
@@ -33,48 +37,667 @@ button:disabled{opacity:.45;box-shadow:none}
 #msg{font-weight:700;min-height:2.6em;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:10px 14px;backdrop-filter:blur(10px)}
 @media(max-width:560px){#hud{padding:7px 7px}#home{padding:9px 10px}#st{padding:6px 8px;font-size:.92rem}main{padding:10px 10px 14px}.card{padding:18px 12px}button{padding:11px 14px}.back{font-size:.8rem;padding:9px 8px}}
 @media(prefers-reduced-motion:reduce){.emo{animation:none}button{transition:none}}
-
-.c{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:10px;margin:8px 0}
-#ctl button{width:auto;display:inline-block}#view button{width:auto;display:inline-block}
-#gate{display:none}.navlinks{margin-top:10px}#ask{font-weight:800;font-size:1.1rem}
-button.on{background:#e8590c}
-.dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}</style><link rel="stylesheet" href="town-shell.css?v=20261228-townshell1"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script></head><body><main>
+.dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}
+.bars{text-align:left;margin:8px auto;max-width:520px}.bar-row{display:flex;align-items:center;gap:8px;margin:6px 0}.bar-lab{width:110px;text-align:right;font-weight:700;font-size:.9em}.bar-track{flex:1;background:var(--glass2);border:1px solid var(--line);border-radius:999px;height:22px;overflow:hidden}.bar-fill{height:100%;background:var(--grad);border-radius:999px;min-width:8px}.bar-val{width:64px;font-weight:800}
+.rgrid{display:grid;gap:3px;justify-content:center;margin:8px auto}.rcell{width:26px;height:26px;border-radius:6px;background:linear-gradient(135deg,rgba(233,30,99,.55),rgba(37,99,235,.55));border:1px solid var(--line)}
+.shapebox{margin:8px auto;max-width:420px}.shapebox svg{width:100%;height:auto;max-height:150px}.shape-lab{font-weight:700;margin-top:4px}
+.seqrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.seqchip{background:var(--glass2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800}.seqchip.hl{background:var(--grad);color:#fff}
+table.dp-tab{margin:8px auto;border-collapse:collapse;background:var(--glass2);border-radius:12px;overflow:hidden}table.dp-tab th,table.dp-tab td{padding:8px 14px;border:1px solid var(--line);font-weight:700}
+</style><link rel="stylesheet" href="town-shell.css?v=20261228-townc7games"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script><style>
+/* Pilot game journey styles (Class 8 Ch.1) — theme-aware, phone-first */
+.card{justify-content:flex-start;padding:16px 16px 14px}
+.sub{color:var(--mut);font-weight:600;margin:.2em 0 .6em}
+.map{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:6px 0 4px}
+@media(min-width:640px){.map{grid-template-columns:repeat(4,1fr)}}
+.place{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;color:var(--ink);
+  background:var(--glass2);border:1px solid var(--line);border-radius:16px;padding:12px 8px;margin:0;
+  box-shadow:0 8px 22px rgba(10,16,60,.10)}
+.place:hover{border-color:var(--acc)}
+.place-icon{font-size:1.7rem;line-height:1.1}
+.place-name{font-weight:800;font-size:.95rem;line-height:1.2}
+.place small{color:var(--mut);font-weight:600;font-size:.76rem;line-height:1.25}
+.place-stars{font-size:.85rem;letter-spacing:2px}
+.stage-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800}
+.stage-count{color:var(--mut);font-size:.85rem;white-space:nowrap}
+.pbar{height:9px;border-radius:99px;background:var(--glass2);border:1px solid var(--line);overflow:hidden;margin:8px 0 4px}
+.pfill{height:100%;background:var(--grad);border-radius:99px;transition:width .4s}
+.step-title{margin:.35em 0 .1em;font-size:1.18rem}
+.prompt{margin:.2em 0 .4em;font-size:1.02rem}
+.arena{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0 2px}
+.arena-view{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.eq{font-weight:700;font-size:1rem;line-height:1.45}
+.eq small{color:var(--mut);font-weight:600}
+.tgrid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;width:min(228px,68vw);aspect-ratio:1}
+.tgrid-rect{width:min(300px,80vw);aspect-ratio:8/6}
+.tile{border-radius:22%;background:linear-gradient(145deg,#22c55e,#15803d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);animation:tilepop .35s both}
+.tile-new{background:linear-gradient(145deg,#fb923c,#ea580c)}
+@keyframes tilepop{from{transform:scale(.4);opacity:0}}
+.cube{position:relative;width:190px;height:168px;margin:26px 0 0 -30px}
+.clayer{position:absolute;left:34px;bottom:6px;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;width:118px;aspect-ratio:1}
+.ctile{border-radius:18%;background:linear-gradient(145deg,#38bdf8,#2563eb);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.chips{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 10px;
+  border-radius:13px;font-weight:800;font-size:1.15rem;color:var(--ink);background:var(--glass2);
+  border:2px solid var(--line)}
+.chip-btn{margin:0;box-shadow:none}
+.chip-paired{background:linear-gradient(145deg,#22c55e,#15803d);color:#fff;border-color:transparent}
+.chip-lonely{background:linear-gradient(145deg,#fb923c,#ea580c);color:#fff;border-color:transparent;animation:pulse 1.1s infinite}
+.chip-sel{border-color:var(--acc);transform:scale(1.12)}
+.chip-x{color:var(--mut);font-weight:800}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.nline{position:relative;width:min(420px,88vw);height:74px;margin-top:6px}
+.nline-bar{position:absolute;left:4%;right:4%;top:34px;height:6px;border-radius:99px;background:var(--grad)}
+.nline-end{position:absolute;top:44px;font-weight:800;line-height:1.15}
+.nline-end small{color:var(--mut);font-weight:700}
+.nline-mark{position:absolute;top:0;transform:translateX(-50%);font-weight:800;color:var(--acc);line-height:1.15}
+.opts{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;width:100%}
+.opt{min-width:104px;padding:13px 16px;margin:0;font-size:1.05rem;color:var(--ink);
+  background:var(--glass2);border:2px solid var(--line);border-radius:15px;box-shadow:0 6px 16px rgba(10,16,60,.10)}
+.opt:hover{border-color:var(--acc)}
+.opt-ok{background:linear-gradient(145deg,#22c55e,#15803d)!important;color:#fff!important;border-color:transparent!important;opacity:1!important}
+.opt-bad{opacity:.4}
+.stone{min-width:58px;border-radius:46% 54% 52% 48%/54% 46% 54% 46%}
+.stone-on{background:linear-gradient(145deg,#f59e0b,#d97706)!important;color:#fff!important;border-color:transparent!important}
+.stepper{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.step-btn{width:52px;height:52px;margin:0;padding:0;font-size:1.6rem;border-radius:50%}
+.step-val{font-weight:800;font-size:1.15rem;min-width:92px}
+.check-btn{margin:0;padding:13px 20px;font-size:1.02rem}
+.controls{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;min-height:50px}
+.next-btn{margin:0;padding:13px 26px;font-size:1.05rem;background:linear-gradient(135deg,#16a34a,#2563eb)}
+.hint-btn{margin:0;color:var(--ink);background:var(--glass2);border:1px solid var(--line);box-shadow:none}
+.recap{background:var(--glass2);border:1px solid var(--line);border-left:6px solid #16a34a;border-radius:14px;padding:12px 14px;text-align:left}
+.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none;z-index:9998}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+#msg{min-height:2.4em}
+@media(max-width:560px){
+  .card{padding:13px 11px 11px}
+  .place{padding:9px 6px}.place-icon{font-size:1.45rem}.place-name{font-size:.88rem}
+  .opt{min-width:92px;padding:12px 12px}
+  .cube{width:170px;height:150px}
+  .prompt{font-size:.98rem}
+}
+@media(prefers-reduced-motion:reduce){.tile,.chip-lonely,.pop{animation:none}.pfill{transition:none}}
+/* compact phone fit: play screen without scrolling */
+.card{flex:1;justify-content:center}
+@media(max-width:560px){
+  main{padding:8px 9px 10px}
+  .dp-brand{padding:6px 9px;margin-bottom:7px}
+  #hud{flex-wrap:nowrap;padding:6px 7px}
+  #hud>span{flex-wrap:nowrap;gap:5px}
+  .back{font-size:.78rem;padding:8px 7px}
+  #home{padding:8px 9px;font-size:.9rem}
+  #st{font-size:.85rem;padding:6px 8px;white-space:nowrap}
+  .dp-howto{padding:8px 12px;margin:7px 0}
+  .dp-howto summary{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card{margin:8px 0 8px;padding:12px 11px 10px}
+  #g h2{font-size:1.32rem;line-height:1.25}
+  .sub{font-size:.9rem}
+  .map{gap:7px}
+  .place{padding:7px 5px;gap:0}
+  .place-icon{font-size:1.25rem}
+  .place-name{font-size:.85rem}
+  .place small{font-size:.7rem}
+  .place-stars{font-size:.75rem}
+  .wide{padding:11px 14px;margin:7px 5px}
+  .tgrid{width:min(196px,56vw)}
+  .tgrid-rect{width:min(280px,78vw)}
+  .step-btn{width:46px;height:46px}
+  .check-btn{padding:11px 16px}
+  .controls{min-height:44px;margin-top:7px}
+  .chip{min-width:48px;height:48px}
+  .cube{height:140px;margin-top:20px}
+  #msg{min-height:2.2em;padding:8px 12px}
+}
+@media(max-width:560px){.dp-brand{margin-bottom:6px}.card{margin:6px 0 7px}#msg{min-height:2em}}
+@media(min-width:561px){.cube{height:150px;margin-top:20px}.card{padding:14px 16px 12px}}
+@media(max-width:560px){main{padding-bottom:6px}.dp-howto{margin:6px 0}}
+.finish-emo{font-size:2.5rem;line-height:1.15}
+.nline-end{text-align:left}.nline-end:last-child{text-align:right}
+@media(max-width:560px){.finish-emo{font-size:2.1rem}.recap{padding:10px 12px;font-size:.95rem}}
+</style></head><body><main>
 <div class="dp-brand"><img src="images/dp-logo.svg" alt="DP MATH WORLD logo"><span><span class="dp-brand-name">DP MATH WORLD</span><br><span class="dp-brand-sub">🏘️ Maths Town · Maths Made Easy</span></span><button type="button" class="dp-theme-btn" aria-label="Switch theme">☀️</button></div>
-<div id="hud"><span><a class="back" href="./#portal">← Class 7 Chapters</a></span><span id="st">✨ Magic Square</span></div>
-<div class="card" id="gameCard"><b id="hud2"></b><div class="c" id="ask"></div><div class="c" id="view"></div><div id="ctl"></div><div id="msg" role="status"></div>
-<div class="navlinks"><button class="wide" onclick="location.href='class7-chapter-5.html'">⬅️ Chapter 5: Parallel and Intersecting Lines</button>
-<button class="wide" onclick="location.href='class7-chapter-7.html'">➡️ Chapter 7: A Tale of Three Intersecting Lines</button>
-</div>
-</div>
-<div class="card" id="gate"></div>
-<details class="dp-howto"><summary>▶ How to play — Magic Square</summary><p>Read the instruction on screen, then tap, choose or build your answer as the game asks. Watch the message after each move — it tells you if you are right. Sound is ON; tap 🔊 to turn it off.</p><p class="dp-howto-ml">സ്ക്രീനിലെ നിർദ്ദേശം വായിച്ച്, game ചോദിക്കുന്നതുപോലെ ഉത്തരം തിരഞ്ഞെടുക്കുകയോ ഉണ്ടാക്കുകയോ ചെയ്യൂ. ഓരോ നീക്കത്തിനും ശേഷം വരുന്ന message ശ്രദ്ധിക്കൂ. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details></main><script>
-const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-let score=0,life=3,round=0,lv=0,time=0;
-const say=t=>$('msg').textContent=t,hud=()=>$('hud2').textContent='🪙 '+score+' · Level '+(lv+1)+' · '+'❤️'.repeat(life)+' · ⏱️ '+time;
-function btn(t,f){const b=document.createElement('button');b.textContent=t;b.onclick=f;$('ctl').append(b);return b}
-function next(){lv=Math.min(2,Math.floor(round/3));time=60-lv*10;$('ctl').innerHTML='';hud();setup()}
-function win(){score+=10+Math.ceil(time/5);round++;say('🎉 Well done!'+(round%3===0&&round<9?' Level up!':''));next()}
-function lose(t){life--;say('😮 '+t);if(life>0)return next();time=0;hud();$('ctl').innerHTML='';$('ask').textContent='Game over. Coins: '+score;btn('Play again',()=>{score=round=0;life=3;say('');next()})}
-setInterval(()=>{if(life>0&&time>0&&!document.hidden){time--;hud();if(!time)lose('Time up!')}},1000);
-function setup(){let s=[2,7,6,9,5,1,4,3,8];for(let k=R(0,3);k--;)s=[6,3,0,7,4,1,8,5,2].map(i=>s[i]);const hole=[...Array(9).keys()].sort(()=>Math.random()-.5).slice(0,2+lv*2),g=s.map((n,i)=>hole.includes(i)?0:n);let sel=0;
-$('ask').textContent='✨ Make every row, column and diagonal add to 15, using 1 to 9 once. Tap a number, then an empty box.';
-const draw=()=>{$('view').innerHTML='';$('ctl').innerHTML='';g.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n||'?';b.style.width='28%';if(hole.includes(i))b.className='on';b.onclick=()=>{if(!hole.includes(i))return;g[i]=g[i]?0:sel;sel=0;draw()};$('view').append(b)});
-for(let n=1;n<=9;n++)if(!g.includes(n)){const b=btn(n,()=>{sel=n;draw()});if(sel===n)b.className='on'}
-btn('Cast the spell',()=>{const ok=new Set(g).size===9&&!g.includes(0)&&['012','345','678','036','147','258','048','246'].every(l=>[...l].reduce((t,i)=>t+g[i],0)===15);ok?win():lose('Some line is not 15.')})};draw()}
+<div id="hud"><span><a class="back" href="./#portal">← Class 7 Chapters</a><button id="home">🏠 Town</button></span><span id="st"></span></div>
+<details class="dp-howto"><summary>▶ How to play — Magic Town</summary><p>Travel through 8 places in Magic Town. First watch or build the picture, then play the guided move, then solve on your own. Correct moves earn coins; wrong moves lose a heart (💡 Hint is always free). Finish a place to collect up to ⭐⭐⭐, then try the next place. Replay any place for new numbers!</p><p class="dp-howto-ml">8 സ്ഥലങ്ങളിലൂടെ സഞ്ചരിക്കൂ. ആദ്യം ചിത്രം കണ്ടു/ഉണ്ടാക്കി പഠിക്കൂ, പിന്നെ guided ആയി കളിക്കൂ, പിന്നെ സ്വന്തമായി ചെയ്യൂ. ശരിയായാൽ coins, തെറ്റിയാൽ ഒരു heart പോകും (💡 Hint സൗജന്യമാണ്). ഓരോ സ്ഥലവും തീർത്താൽ ⭐⭐⭐ വരെ കിട്ടും. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
+</main><script>
+/* DP MATH WORLD Maths Town game journey Class 7 Chapter 6: Number Play (2026-12-28) pilot pattern */
+const $ = i => document.getElementById(i), g = $('g');
+let coins = 0, hearts = 3, stars = [0,0,0,0,0,0,0,0];
+let stageIdx = 0, stepIdx = 0, steps = [], tried = false, solved = false, replayStage = false;
+try {
+  const s = JSON.parse(localStorage.getItem('dpClass7Town6_v1') || localStorage.getItem('c7ch6'));
+  if (s) { coins = s.c || 0; if (s.v === 2 && Array.isArray(s.s)) stars = stars.map((_, i) => s.s[i] || 0); }
+} catch (e) {}
+const hud = () => $('st').textContent = '🪙 ' + coins + '  ' + '❤️'.repeat(Math.max(hearts, 0));
+const say = t => $('msg').innerHTML = t;
+function add(h, tag = 'div', cls, fn, parent) {
+  const e = document.createElement(tag); e.innerHTML = h;
+  if (cls) e.className = cls; if (fn) e.onclick = fn;
+  (parent || g).append(e); return e;
+}
+function save() { try { localStorage.setItem('dpClass7Town6_v1', JSON.stringify({ c: coins, s: stars, v: 2 })); } catch (e) {} }
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function shuffle(a) { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
+function confetti(n) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i = 0; i < (n || 14); i++) {
+    const e = document.createElement('span'); e.className = 'pop';
+    e.textContent = ['🎉', '⭐', '🪙', '🌱'][i % 4];
+    e.style.left = Math.random() * 92 + 'vw'; e.style.animationDelay = Math.random() / 2 + 's';
+    document.body.append(e); setTimeout(() => e.remove(), 2600);
+  }
+}
+
+/* ---------- visual builders (the teaching pictures) ---------- */
+function tileGrid(n, mode) {
+  // mode: 'border' highlights the newest L-shaped border; 'plain' all tiles
+  let cells = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    const border = mode === 'border' && (r === n - 1 || c === n - 1);
+    cells += '<span class="tile' + (border ? ' tile-new' : '') + '"></span>';
+  }
+  return '<div class="tgrid" style="--n:' + n + '" aria-hidden="true">' + cells + '</div>';
+}
+function cubeView(edge, layers) {
+  layers = layers == null ? edge : layers;
+  let out = '<div class="cube" aria-hidden="true">';
+  for (let l = 0; l < layers; l++) {
+    let cells = '';
+    for (let i = 0; i < edge * edge; i++) cells += '<span class="ctile"></span>';
+    out += '<div class="clayer" style="--n:' + edge + ';transform:translate(' + (l * 13) + 'px,' + (-l * 13) + 'px);opacity:' + (0.45 + 0.55 * (l + 1) / Math.max(layers, 1)) + '">' + cells + '</div>';
+  }
+  return out + '</div>';
+}
+function chips(factors, paired, selected) {
+  return '<div class="chips">' + factors.map((f, i) =>
+    '<span class="chip' + (paired && paired[i] ? ' chip-paired' : '') + (selected === i ? ' chip-sel' : '') + '">' + f + '</span>').join('<span class="chip-x">×</span>') + '</div>';
+}
+function numberLine(loSq, hiSq, mark, lo, hi) {
+  const pos = Math.round((mark - loSq) / (hiSq - loSq) * 100);
+  return '<div class="nline" aria-hidden="true"><div class="nline-bar"></div>' +
+    '<span class="nline-end" style="left:0">' + lo + '<br><small>' + lo + '²=' + loSq + '</small></span>' +
+    '<span class="nline-mark" style="left:max(28px,min(calc(100% - 28px),' + pos + '%))">▼<br>√' + mark + '</span>' +
+    '<span class="nline-end" style="right:0">' + hi + '<br><small>' + hi + '²=' + hiSq + '</small></span></div>';
+}
+const eq = t => '<div class="eq">' + t + '</div>';
+
+/* ---------- step interaction helpers ---------- */
+function choiceStep(arena, api, options) {
+  const box = add('', 'div', 'opts', null, arena);
+  shuffle(options).forEach(o => {
+    const b = add(o.t, 'button', 'opt', () => {
+      if (solved) return;
+      if (o.ok) { b.classList.add('opt-ok'); box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(o.why); }
+      else { b.disabled = true; b.classList.add('opt-bad'); api.bad(o.why || 'Look at the picture again and try another one.'); }
+    }, box);
+  });
+}
+function stepperStep(arena, api, cfg) {
+  // cfg: start, min, max, target, render(v)->html, checkWhy(v)->msg, tooLow, tooHigh
+  let v = cfg.start;
+  const view = add('', 'div', 'arena-view', null, arena);
+  const row = add('', 'div', 'stepper', null, arena);
+  const minus = add('−', 'button', 'step-btn', () => { if (!solved && v > cfg.min) { v--; paint(); } }, row);
+  minus.setAttribute('aria-label', 'Decrease');
+  const val = add('', 'span', 'step-val', null, row);
+  const plus = add('+', 'button', 'step-btn', () => { if (!solved && v < cfg.max) { v++; paint(); } }, row);
+  plus.setAttribute('aria-label', 'Increase');
+  add(cfg.checkLabel || '✔ Check my build', 'button', 'check-btn', () => {
+    if (solved) return;
+    if (v === cfg.target) api.ok(cfg.checkWhy(v));
+    else api.bad(v < cfg.target ? cfg.tooLow(v) : cfg.tooHigh(v));
+  }, row);
+  function paint() { val.textContent = cfg.valLabel ? cfg.valLabel(v) : v; view.innerHTML = cfg.render(v); }
+  paint();
+}
+function multiStep(arena, api, items, correct, whyOk, whyBad) {
+  const chosen = new Set();
+  const box = add('', 'div', 'opts opts-stones', null, arena);
+  shuffle(items).forEach(v => {
+    const b = add(String(v), 'button', 'opt stone', () => {
+      if (solved) return;
+      if (chosen.has(v)) { chosen.delete(v); b.classList.remove('stone-on'); }
+      else { chosen.add(v); b.classList.add('stone-on'); }
+    }, box);
+  });
+  add('✔ Check my stones', 'button', 'check-btn', () => {
+    if (solved) return;
+    const ok = chosen.size === correct.length && correct.every(v => chosen.has(v));
+    if (ok) { box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(whyOk); }
+    else api.bad(whyBad);
+  }, arena);
+}
+function demoStep(arena, api, html, btnLabel) {
+  add(html, 'div', 'arena-view', null, arena);
+  add(btnLabel || 'I see it — my turn ▶', 'button', 'check-btn', () => { if (!solved) api.ok(''); }, arena);
+}
+
+/* ---------- the 8 places ---------- */
+
+function bars(pairs){const mx=Math.max(...pairs.map(p=>p[1]),1);return '<div class="bars">'+pairs.map(p=>'<div class="bar-row"><span class="bar-lab">'+p[0]+'</span><span class="bar-track"><span class="bar-fill" style="display:block;width:'+Math.max(4,Math.round(p[1]/mx*100))+'%"></span></span><span class="bar-val">'+p[1]+'</span></div>').join('')+'</div>'}
+function rectView(w,h,lw,lh){const dw=Math.min(w,12),dh=Math.min(h,10);let c='';for(let i=0;i<dw*dh;i++)c+='<span class="rcell"></span>';return '<div class="rgrid" style="grid-template-columns:repeat('+dw+',26px)">'+c+'</div>'+eq((lw||w)+' × '+(lh||h))}
+function shapeView(kind,labels){const P={parallelogram:'70,30 270,30 310,150 110,150',rhombus:'190,15 320,90 190,165 60,90',kite:'190,10 290,80 190,175 90,80',trapezium:'110,35 270,35 320,150 60,150',triangle:'190,20 320,160 60,160',rectangle:'70,35 310,35 310,150 70,150',square:'110,20 270,20 270,165 110,165'};const pts=P[kind]||P.rectangle;return '<div class="shapebox"><svg viewBox="0 0 380 190" role="img" aria-label="'+kind+'"><polygon points="'+pts+'" fill="rgba(124,58,237,.28)" stroke="#e91e63" stroke-width="4" stroke-linejoin="round"/></svg><div class="shape-lab">'+(labels||kind)+'</div></div>'}
+function seqView(items,hl){return '<div class="seqrow">'+items.map((x,i)=>'<span class="seqchip'+(i===hl?' hl':'')+'">'+x+'</span>').join('')+'</div>'}
+function tableView(rows){return '<table class="dp-tab">'+rows.map((r,i)=>'<tr>'+r.map(c=>i?'<td>'+c+'</td>':'<th>'+c+'</th>').join('')+'</tr>').join('')+'</table>'}
+
+/* DP MATH WORLD — Maths Town, Class 7 Part 1 Chapter 6 Number Play.
+   Magic Town. 8 places, 32 steps: teach visually first, guided, independent.
+   Coverage: magic squares (and beyond: patterns/sequences, parity even-odd
+   reasoning, sums of consecutive numbers, Kaprekar/digit play, reasoning and
+   prediction, patterns in multiples). */
+const STAGES = [
+{ icon: '🔮', name: 'Magic Square Gate', concept: 'Rows, columns, diagonals — same sum',
+  recap: 'In a 3 × 3 magic square using 1–9, every row, column and diagonal adds to 15, and the centre is always 5.',
+  steps: () => {
+    const show = (a, html) => { if (typeof add === 'function') add(html, 'div', 'arena-view', null, a); };
+    return [
+    { title: 'The square that balances', hint: 'Add any row, any column, any diagonal — watch the total.',
+      prompt: 'A <b>magic square</b> hides the same sum in every direction. Behold the classic 1–9 square!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['8', '1', '6'], ['3', '5', '7'], ['4', '9', '2']]) +
+        eq('Rows: 8+1+6 = 15, 3+5+7 = 15, 4+9+2 = 15 ✓<br>Columns: 8+3+4 = 15, 1+5+9 = 15, 6+7+2 = 15 ✓<br>Diagonals: 8+5+2 = 15, 6+5+4 = 15 ✓<br><b>Magic sum = 15</b>, and the centre is <b>5</b> — the middle number.')) },
+    { title: 'Fill the missing cell', hint: 'The first row must total 15: 8 + ? + 6 = 15.',
+      prompt: 'In the magic square, the top row is <b>8, ?, 6</b> and the magic sum is <b>15</b>. Set the <b>missing number</b>.',
+      render: (a, api) => stepperStep(a, api, { start: 5, min: 1, max: 9, target: 1,
+        valLabel: v => 'missing number ' + v,
+        render: v => tableView([['8', String(v), '6'], ['3', '5', '7'], ['4', '9', '2']]) +
+          eq('Top row: 8 + ' + v + ' + 6 = <b>' + (14 + v) + '</b> &nbsp;(goal: 15)'),
+        checkWhy: () => '8 + 1 + 6 = 15 ✓. The missing number is <b>1</b> — check its column too: 1 + 5 + 9 = 15.',
+        tooLow: v => 'Row total ' + (14 + v) + ' is below 15. Increase the missing number.',
+        tooHigh: v => 'Row total ' + (14 + v) + ' is above 15. The missing number is smaller.' }) },
+    { title: 'Why is the centre 5?', hint: 'The centre sits in 4 lines: middle row, middle column, both diagonals.',
+      prompt: 'In every 3 × 3 magic square using 1–9, the centre must be…?',
+      render: (a, api) => { show(a, tableView([['8', '1', '6'], ['3', '?', '7'], ['4', '9', '2']]));
+        choiceStep(a, api, [
+          { t: '5', ok: true, why: 'The centre lies on 4 lines, so it must pair fairly with everyone: opposite cells add to 10 (8+2, 6+4, 1+9, 3+7), leaving the middle number <b>5</b> in the centre.' },
+          { t: '1', why: '1 sits on an edge in the classic square. The centre needs the number that balances all pairs: 5.' },
+          { t: '9', why: '9 is too big for the centre — any line through it would overshoot 15 with two positive partners.' },
+          { t: 'Any number works', why: 'Try it: only 5 lets all 4 lines through the centre total 15 with numbers 1–9.' } ]); } },
+    { title: 'Make a new magic square', hint: 'Add the same number to every cell: each line gains 3 times that number.',
+      prompt: 'Add <b>10 to every cell</b> of the classic square. The new magic sum is…?',
+      render: (a, api) => { show(a, tableView([['18', '11', '16'], ['13', '15', '17'], ['14', '19', '12']]));
+        choiceStep(a, api, [
+          { t: '45', ok: true, why: 'Each line has 3 cells, each gaining 10, so the sum gains 30: 15 + 30 = <b>45</b>. Check: 18 + 11 + 16 = 45 ✓. Magic squares can be shifted!' },
+          { t: '25', why: 'That adds 10 only once. Three cells per line each gain 10: +30 in total.' },
+          { t: '15', why: 'The numbers grew, so the sums must grow too: 18 + 11 + 16 = 45.' },
+          { t: '150', why: 'That multiplies by 10. We added 10 to each of 3 cells: 15 + 30 = 45.' } ]); } }
+    ];
+  } },
+{ icon: '🪜', name: 'Number Pattern Lane', concept: 'Sequences grow by a rule',
+  recap: 'Find the rule between terms: add the same number, multiply, or grow the gaps. The rule predicts every later term.',
+  steps: () => {
+    const show = (a, html) => { if (typeof add === 'function') add(html, 'div', 'arena-view', null, a); };
+    const start = pick([3, 4, 5]), step = pick([3, 4, 6]);
+    const seq = [start, start + step, start + 2 * step, start + 3 * step];
+    return [
+    { title: 'Stepping stones with a rule', hint: 'Look at the jump from each number to the next.',
+      prompt: 'Number patterns are stepping stones: each step follows a <b>rule</b>. Spot the jump!',
+      render: (a, api) => demoStep(a, api,
+        seqView(['2', '5', '8', '11', '?'], 4) +
+        eq('Jumps: 2 → 5 (+3), 5 → 8 (+3), 8 → 11 (+3). Rule: <b>add 3 each time</b>.<br>Next: 11 + 3 = <b>14</b>. Other patterns multiply (×2: 3, 6, 12, 24) or grow their jumps (+1, +2, +3…).')) },
+    { title: 'Next stepping stone', hint: 'The jump is +' + step + ' every time.',
+      prompt: 'Pattern: <b>' + seq.join(', ') + ', ?</b> Set the <b>next number</b>.',
+      render: (a, api) => stepperStep(a, api, { start: seq[3], min: 0, max: 60, target: seq[3] + step,
+        valLabel: v => 'next number ' + v,
+        render: v => seqView(seq.map(String).concat([String(v)]), 4) +
+          eq('Jumps of +' + step + ': last jump ' + seq[3] + ' → ' + v + ' is <b>+' + (v - seq[3]) + '</b> &nbsp;(goal jump: +' + step + ')'),
+        checkWhy: () => 'Rule: add ' + step + ' each time. Next = ' + seq[3] + ' + ' + step + ' = <b>' + (seq[3] + step) + '</b>.',
+        tooLow: v => 'Jump of +' + (v - seq[3]) + ' is smaller than the pattern jump +' + step + '. Go further.',
+        tooHigh: v => 'Jump of +' + (v - seq[3]) + ' overshoots the pattern jump +' + step + '. Come back.' }) },
+    { title: 'Growing jumps', hint: 'The gaps themselves grow: +2, +3, +4, so next +5.',
+      prompt: 'Pattern: <b>1, 3, 6, 10, ?</b> (gaps +2, +3, +4). The next number is…?',
+      render: (a, api) => { show(a, seqView(['1', '+2 → 3', '+3 → 6', '+4 → 10', '+5 → ?'], 4));
+        choiceStep(a, api, [
+          { t: '15', ok: true, why: 'Gaps grow by 1: +2, +3, +4, next +5. So 10 + 5 = <b>15</b>. These are triangular numbers!' },
+          { t: '14', why: 'That repeats the +4 gap. The gaps grow: next gap is +5.' },
+          { t: '20', why: 'That doubles 10. The rule is growing gaps, not doubling.' },
+          { t: '13', why: 'That uses a +3 gap, going backwards in the gap pattern. Next gap: +5.' } ]); } },
+    { title: 'Doubling spell', hint: 'Each term is twice the one before.',
+      prompt: 'Pattern: <b>3, 6, 12, 24, ?</b> The next number is…?',
+      render: (a, api) => { show(a, bars([['3', 3], ['6', 6], ['12', 12], ['24', 24]]));
+        choiceStep(a, api, [
+          { t: '48', ok: true, why: 'Rule: multiply by 2 each time. 24 × 2 = <b>48</b>. Doubling grows very fast!' },
+          { t: '36', why: 'That adds 12. But gaps double too (+3, +6, +12, next +24): 24 + 24 = 48.' },
+          { t: '30', why: 'That adds 6, an old gap. Each term doubles: 24 × 2.' },
+          { t: '26', why: 'That adds 2. Look again: 3, 6, 12, 24 — every term is double the last.' } ]); } }
+    ];
+  } },
+{ icon: '⚖️', name: 'Even–Odd Balance', concept: 'Parity reasoning',
+  recap: 'Even + even = even. Odd + odd = even. Even + odd = odd. Even × anything = even. Odd × odd = odd.',
+  steps: () => {
+    const show = (a, html) => { if (typeof add === 'function') add(html, 'div', 'arena-view', null, a); };
+    const odd1 = pick([7, 9, 13]), odd2 = pick([5, 11, 15]);
+    return [
+    { title: 'Pairs and leftovers', hint: 'Even numbers pair up fully; odd numbers leave one leftover.',
+      prompt: 'Think of counters in pairs. <b>Even</b> = all paired. <b>Odd</b> = pairs plus one leftover. Parity rules follow!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Sum', 'Leftovers', 'Result'],
+          ['even + even', '0 + 0', 'even'], ['odd + odd', '1 + 1 = a pair', 'even'],
+          ['even + odd', '0 + 1', 'odd'], ['odd − odd', 'leftovers cancel', 'even']]) +
+        eq('Multiplication: <b>even × anything = even</b> (pairs everywhere).<br><b>odd × odd = odd</b> (one leftover survives).')) },
+    { title: 'Odd plus odd', hint: 'Two leftovers pair up — so the total is even.',
+      prompt: 'Without calculating fully: <b>' + odd1 + ' + ' + odd2 + '</b> (odd + odd) is…?',
+      render: (a, api) => { show(a, seqView([odd1 + ' (odd)', '+ ' + odd2 + ' (odd)', 'leftovers pair up', '= ?'], 3));
+        choiceStep(a, api, [
+          { t: 'Even (' + (odd1 + odd2) + ')', ok: true, why: 'Odd + odd = <b>even</b>: the two leftovers form a pair. Indeed ' + odd1 + ' + ' + odd2 + ' = ' + (odd1 + odd2) + ', an even number.' },
+          { t: 'Odd', why: 'Each odd leaves 1 leftover; together the leftovers pair up, giving an even total.' },
+          { t: 'Sometimes even, sometimes odd', why: 'Parity rules never break: odd + odd is always even, whatever the numbers.' },
+          { t: 'Cannot tell without adding', why: 'Parity reasoning tells us instantly — that is its magic. Odd + odd = even.' } ]); } },
+    { title: 'Tap the true parity stones', hint: 'Test each claim with small examples in your head.',
+      prompt: 'Tap <b>every true statement</b>, then check.',
+      render: (a, api) => { show(a, tableView([['Test', 'Example'], ['even + odd', '4 + 3 = 7'], ['odd × odd', '3 × 5 = 15'], ['even × odd', '4 × 3 = 12']]));
+        multiStep(a, api,
+          ['Even + odd = odd', 'Odd × odd = odd', 'Even × anything = even', 'Odd + odd = odd', 'Even − odd = even'],
+          ['Even + odd = odd', 'Odd × odd = odd', 'Even × anything = even'],
+          'Even + odd leaves one leftover (odd); odd × odd stays odd; any product with an even factor is even.',
+          'One stone is wrong. Odd + odd = even, and even − odd = odd (like 8 − 3 = 5).'); } },
+    { title: 'The impossible sum', hint: 'Five odd numbers: pair four of them, one leftover remains.',
+      prompt: 'Can the sum of <b>5 odd numbers</b> ever be <b>even</b>?',
+      render: (a, api) => { show(a, seqView(['odd', '+ odd = even', '+ odd = odd', '+ odd = even', '+ odd = ?'], 4));
+        choiceStep(a, api, [
+          { t: 'No — it is always odd', ok: true, why: 'Pair up four odds into two evens; the fifth odd leaves a leftover. Sum of an odd count of odds is <b>always odd</b>.' },
+          { t: 'Yes, if numbers are big', why: 'Size does not matter — parity rules hold for all numbers. Five leftovers: two pairs plus one.' },
+          { t: 'Yes, if one number is 1', why: '1 is odd like the rest. Count the odds: 5 is odd, so the sum is odd.' },
+          { t: 'Sometimes', why: 'Never sometimes in parity land: odd count of odds → odd sum, always.' } ]); } }
+    ];
+  } },
+{ icon: '🌉', name: 'Consecutive Numbers Bridge', concept: 'Sums of numbers in a row',
+  recap: 'Consecutive numbers follow one after another: n, n + 1, n + 2. Three in a row sum to 3 × the middle number. Odd numbers 1 + 3 + 5 + … build squares.',
+  steps: () => {
+    const show = (a, html) => { if (typeof add === 'function') add(html, 'div', 'arena-view', null, a); };
+    const mid = pick([10, 14, 20]);
+    const rows = pick([4, 5, 6]);
+    return [
+    { title: 'Numbers holding hands', hint: 'Consecutive means each is 1 more than the one before.',
+      prompt: '<b>Consecutive numbers</b> march in a row: 7, 8, 9, 10… Their sums hide a shortcut!',
+      render: (a, api) => demoStep(a, api,
+        seqView(['8', '9', '10', 'sum = 27', '3 × 9 = 27 ✓'], 4) +
+        eq('Three consecutive numbers: (n − 1) + n + (n + 1) = <b>3n</b>.<br>The −1 and +1 cancel! Sum = <b>3 × middle number</b>.<br>Odd march: 1 = 1², 1+3 = 4 = 2², 1+3+5 = 9 = 3², 1+3+5+7 = 16 = 4².')) },
+    { title: 'Use the middle shortcut', hint: 'Three consecutive numbers sum to 3 times the middle one.',
+      prompt: 'Three consecutive numbers have middle number <b>' + mid + '</b>. Set their <b>sum</b>.',
+      render: (a, api) => stepperStep(a, api, { start: mid, min: 0, max: 90, target: 3 * mid,
+        valLabel: v => 'sum ' + v,
+        render: v => seqView([String(mid - 1), String(mid), String(mid + 1), 'your sum ' + v], 3) +
+          eq((mid - 1) + ' + ' + mid + ' + ' + (mid + 1) + ' &nbsp;•&nbsp; shortcut 3 × ' + mid + ' &nbsp;•&nbsp; your setting: <b>' + v + '</b>'),
+        checkWhy: () => (mid - 1) + ' + ' + mid + ' + ' + (mid + 1) + ' = <b>' + (3 * mid) + '</b> = 3 × ' + mid + '. The neighbours balance around the middle.',
+        tooLow: v => v + ' is below 3 × ' + mid + '. Add all three numbers.',
+        tooHigh: v => v + ' is above 3 × ' + mid + '. The −1 and +1 cancel around the middle.' }) },
+    { title: 'Odd numbers build squares', hint: 'Count the odd numbers: the sum is that count squared.',
+      prompt: 'What is <b>1 + 3 + 5 + … </b> up to the <b>' + rows + 'th odd number</b> (' + (2 * rows - 1) + ')?',
+      render: (a, api) => { show(a, tableView([['Odd numbers added', 'Sum', 'Square'], ['1', '1', '1²'], ['1 + 3', '4', '2²'], ['1 + 3 + 5', '9', '3²'], [rows + ' odds', '?', rows + '²']]));
+        choiceStep(a, api, [
+          { t: String(rows * rows), ok: true, why: 'Sum of the first ' + rows + ' odd numbers = ' + rows + '² = <b>' + (rows * rows) + '</b>. Each new odd number wraps an L-shape around the square!' },
+          { t: String(rows * rows - rows), why: 'That is ' + rows + ' × ' + (rows - 1) + '. The odd-sum pattern gives a perfect square: ' + rows + '².' },
+          { t: String(2 * rows - 1), why: 'That is just the last odd number. We need the sum of all ' + rows + ' of them.' },
+          { t: String(rows * rows + 1), why: 'One too many: 1 + 3 + 5 pattern lands exactly on ' + rows + '² = ' + (rows * rows) + '.' } ]); } },
+    { title: 'Find the three numbers', hint: 'Divide the sum by 3 to get the middle number.',
+      prompt: 'Three consecutive numbers add to <b>' + (3 * (mid + 2)) + '</b>. The <b>largest</b> of them is…?',
+      render: (a, api) => { show(a, seqView(['sum ' + (3 * (mid + 2)), '÷ 3 = middle', 'largest = middle + 1'], 1));
+        choiceStep(a, api, [
+          { t: String(mid + 3), ok: true, why: 'Middle = ' + (3 * (mid + 2)) + ' ÷ 3 = ' + (mid + 2) + '. Numbers: ' + (mid + 1) + ', ' + (mid + 2) + ', ' + (mid + 3) + '. Largest = <b>' + (mid + 3) + '</b>.' },
+          { t: String(mid + 2), why: 'That is the middle number. The largest is one more.' },
+          { t: String(mid + 1), why: 'That is the smallest of the three. Largest = middle + 1.' },
+          { t: String(3 * (mid + 2)), why: 'That copies the whole sum. Divide by 3 first to find the middle.' } ]); } }
+    ];
+  } },
+{ icon: '🕳️', name: 'Kaprekar Cave', concept: 'Digit play and 6174',
+  recap: 'Reverse-and-subtract always gives a multiple of 9. Kaprekar routine on 4 digits (not all same) always reaches 6174.',
+  steps: () => {
+    const show = (a, html) => { if (typeof add === 'function') add(html, 'div', 'arena-view', null, a); };
+    const two = pick([[63, 36], [91, 19], [74, 47], [52, 25]]);
+    return [
+    { title: 'The cave of 6174', hint: 'Arrange digits biggest-first and smallest-first, subtract, repeat.',
+      prompt: 'Mathematician <b>Kaprekar</b> found a magic routine: sort a 4-digit number’s digits descending and ascending, subtract, repeat…',
+      render: (a, api) => demoStep(a, api,
+        seqView(['start 4321', '4321 − 1234 = 3087', '8730 − 0378 = 8352', '8532 − 2358 = 6174', '7641 − 1467 = 6174!'], 4) +
+        eq('Once you reach <b>6174</b> it repeats forever: 7641 − 1467 = 6174.<br>Every 4-digit start (digits not all equal) reaches 6174 in at most 7 steps. Pure number magic — with a proof!')) },
+    { title: 'Reverse and subtract', hint: 'Reverse the digits, subtract the smaller from the bigger.',
+      prompt: 'Take <b>' + two[0] + '</b>, reverse it to <b>' + two[1] + '</b>, and subtract: ' + two[0] + ' − ' + two[1] + ' = ? Set the answer.',
+      render: (a, api) => stepperStep(a, api, { start: 9, min: 0, max: 90, target: two[0] - two[1],
+        valLabel: v => 'answer ' + v,
+        render: v => seqView([String(two[0]), 'reverse ' + two[1], 'subtract', 'your answer ' + v], 3) +
+          eq(two[0] + ' − ' + two[1] + ' &nbsp;•&nbsp; your setting: <b>' + v + '</b> &nbsp;(notice: multiple of 9?)'),
+        checkWhy: () => two[0] + ' − ' + two[1] + ' = <b>' + (two[0] - two[1]) + '</b> = 9 × ' + ((two[0] - two[1]) / 9) + '. Reverse-subtract always gives a multiple of 9!',
+        tooLow: v => v + ' is below ' + two[0] + ' − ' + two[1] + '. Subtract again carefully.',
+        tooHigh: v => v + ' is above ' + two[0] + ' − ' + two[1] + '. Check the subtraction.' }) },
+    { title: 'One Kaprekar step', hint: 'Digits descending minus digits ascending.',
+      prompt: 'Apply one Kaprekar step to <b>8642</b>: descending 8642, ascending 2468. Result?',
+      render: (a, api) => { show(a, seqView(['8642 descending', '2468 ascending', 'subtract', '= ?'], 3));
+        choiceStep(a, api, [
+          { t: '6174 — straight to the magic number!', ok: true, why: '8642 − 2468 = <b>6174</b> in a single step. And 7641 − 1467 = 6174, so it stays there forever.' },
+          { t: '3087', why: 'That was the result from starting number 4321. Here: 8642 − 2468.' },
+          { t: '8352', why: 'That appeared mid-chain from 3087. Compute 8642 − 2468 directly.' },
+          { t: '11110', why: 'That adds the two arrangements. Kaprekar subtracts: 8642 − 2468.' } ]); } },
+    { title: 'Digit-play stones', hint: 'Think about multiples of 9 and the 6174 trap.',
+      prompt: 'Tap <b>every true statement</b>, then check.',
+      render: (a, api) => { show(a, seqView(['6174', '7641 − 1467', 'back to 6174'], 2));
+        multiStep(a, api,
+          ['Reverse-subtract (2-digit) gives a multiple of 9', 'Kaprekar routine reaches 6174', '6174 maps to itself under the routine', '1111 reaches 6174', 'Reverse-subtract gives a multiple of 11 always'],
+          ['Reverse-subtract (2-digit) gives a multiple of 9', 'Kaprekar routine reaches 6174', '6174 maps to itself under the routine'],
+          'Reverse-subtract gives multiples of 9; the Kaprekar routine lands on 6174 and stays there (7641 − 1467 = 6174).',
+          'One stone is wrong. 1111 gives 1111 − 1111 = 0 (all digits equal is excluded), and reverse-subtract multiples are of 9.'); } }
+    ];
+  } },
+{ icon: '✖️', name: 'Multiples Pattern Market', concept: 'Patterns inside multiples',
+  recap: 'Multiples of 9 have digit sums that are multiples of 9. Multiples of 5 end in 0 or 5. Even multiples alternate parity in a pattern.',
+  steps: () => {
+    const show = (a, html) => { if (typeof add === 'function') add(html, 'div', 'arena-view', null, a); };
+    const nine = pick([9 * 7, 9 * 8, 9 * 13, 9 * 16]);
+    const ds = String(nine).split('').reduce((s, c) => s + Number(c), 0);
+    return [
+    { title: 'The nine-times trick', hint: 'Add the digits of each multiple of 9 and watch.',
+      prompt: 'Multiples of 9 hide a pattern in their digits. Market sellers use it to check bills!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Multiple of 9', 'Digit sum'],
+          ['18', '1 + 8 = 9'], ['27', '2 + 7 = 9'], ['45', '4 + 5 = 9'], ['99', '9 + 9 = 18'], ['126', '1 + 2 + 6 = 9']]) +
+        eq('Digit sum of a multiple of 9 is <b>9, 18, 27…</b> — itself a multiple of 9.<br>Multiples of 5 end in <b>0 or 5</b>. Multiples of 2 are exactly the even numbers.')) },
+    { title: 'Check the bill', hint: 'Add the digits: ' + String(nine).split('').join(' + ') + '.',
+      prompt: 'A bill says <b>' + nine + '</b> is a multiple of 9. Its <b>digit sum</b> is…?',
+      render: (a, api) => { show(a, seqView([String(nine), 'digits ' + String(nine).split('').join(', '), 'add them', '= ?'], 3));
+        choiceStep(a, api, [
+          { t: String(ds), ok: true, why: 'Digit sum = ' + String(nine).split('').join(' + ') + ' = <b>' + ds + '</b>, a multiple of 9 — confirming ' + nine + ' is a multiple of 9 (' + nine + ' = 9 × ' + (nine / 9) + ').' },
+          { t: String(ds + 1), why: 'Add the digits again: ' + String(nine).split('').join(' + ') + ' = ' + ds + '.' },
+          { t: String(ds + 9), why: 'Digit sums of multiples of 9 can be 9, 18, 27…, but here adding the digits gives exactly ' + ds + '.' },
+          { t: String(nine % 10), why: 'That is only the last digit. Digit sum adds every digit.' } ]); } },
+    { title: 'Spot the multiple of 9', hint: 'Use digit sums — no division needed!',
+      prompt: 'Tap <b>every multiple of 9</b>, then check.',
+      render: (a, api) => { show(a, tableView([['Number', 'Digit sum'], ['72', '9'], ['85', '13'], ['108', '9'], ['64', '10']]));
+        multiStep(a, api,
+          ['72', '108', '144', '85', '64', '100'],
+          ['72', '108', '144'],
+          'Digit sums: 72 → 9, 108 → 9, 144 → 9. All multiples of 9! (72 = 9×8, 108 = 9×12, 144 = 9×16.)',
+          'One stone is wrong. Check digit sums: multiples of 9 have digit sum 9, 18, 27… — 85 → 13 and 64 → 10 fail.'); } },
+    { title: 'Last-digit patterns', hint: 'Multiples of 5 end in 0 or 5; multiples of 10 end in 0.',
+      prompt: 'A multiple of <b>5</b> that is also <b>odd</b> must end in which digit?',
+      render: (a, api) => { show(a, seqView(['5', '10', '15', '20', '25', '…'], 2));
+        choiceStep(a, api, [
+          { t: '5', ok: true, why: 'Multiples of 5 end in 0 (even) or 5 (odd), alternating. An odd multiple of 5 ends in <b>5</b>: 5, 15, 25, 35…' },
+          { t: '0', why: 'Numbers ending in 0 are even. Odd multiples of 5 end in 5.' },
+          { t: 'Any odd digit', why: 'Try 5 × 3 = 15, 5 × 7 = 35 — always ending in 5, never 1, 3, 7 or 9.' },
+          { t: 'It varies', why: 'The pattern is strict: 5, 10, 15, 20, 25… last digits alternate 5, 0, 5, 0.' } ]); } }
+    ];
+  } },
+{ icon: '🗼', name: 'Reasoning & Prediction Tower', concept: 'Predict, then prove',
+  recap: 'Pair numbers to add fast: 1 + 2 + … + 10 = 55. A pattern prediction is a guess until reasoning proves it always works.',
+  steps: () => {
+    const show = (a, html) => { if (typeof add === 'function') add(html, 'div', 'arena-view', null, a); };
+    const top = pick([20, 50, 100]);
+    const pairs = top / 2, pairSum = top + 1, total = pairs * pairSum;
+    return [
+    { title: 'Gauss and the pairing trick', hint: 'Pair first with last, second with second-last…',
+      prompt: 'Young Gauss added 1 to 100 in seconds by <b>pairing</b>. Steal his trick!',
+      render: (a, api) => demoStep(a, api,
+        seqView(['1 + 10 = 11', '2 + 9 = 11', '3 + 8 = 11', '4 + 7 = 11', '5 + 6 = 11'], 0) +
+        eq('1 + 2 + … + 10: <b>5 pairs</b>, each summing to 11 → 5 × 11 = <b>55</b>.<br>Reasoning beats adding one by one — and it proves the answer for any such sum.')) },
+    { title: 'Pair them up', hint: top + ' numbers make ' + pairs + ' pairs, each summing to ' + pairSum + '.',
+      prompt: 'Using pairing, <b>1 + 2 + … + ' + top + '</b> equals…?',
+      render: (a, api) => { show(a, tableView([['Pairs', 'Each pair sums to', 'Total'], [String(pairs), String(pairSum), '?']]));
+        choiceStep(a, api, [
+          { t: String(total), ok: true, why: pairs + ' pairs × ' + pairSum + ' = <b>' + total + '</b>. Pairing turns a long sum into one multiplication!' },
+          { t: String(total - pairs), why: 'Check the pair count: ' + top + ' numbers make ' + pairs + ' pairs, each ' + pairSum + '.' },
+          { t: String(top * pairSum), why: 'That forgets to halve: pairs = ' + top + ' ÷ 2 = ' + pairs + ', not ' + top + '.' },
+          { t: String(pairSum * 5), why: 'Pair sum is right (' + pairSum + ') but there are ' + pairs + ' pairs, not 5.' } ]); } },
+    { title: 'Always, sometimes, never?', hint: 'One counterexample destroys an “always” claim.',
+      prompt: 'Claim: “<b>Every odd number is prime.</b>” This claim is…?',
+      render: (a, api) => { show(a, seqView(['3 prime', '5 prime', '7 prime', '9 = 3 × 3 ?', 'pattern breaks!'], 3));
+        choiceStep(a, api, [
+          { t: 'False — 9 is odd but not prime', ok: true, why: '9 = 3 × 3, so 9 is odd but <b>not prime</b>. One counterexample breaks an “always” claim — patterns must be proved, not just spotted.' },
+          { t: 'True — 3, 5, 7 are prime', why: 'Three examples do not prove “every”. Check 9, 15, 21, 25 — odd but not prime.' },
+          { t: 'True for big numbers', why: 'Bigger odds fail too: 25 = 5 × 5, 27 = 3 × 9. The claim is simply false.' },
+          { t: 'Cannot be tested', why: 'It can: test odd numbers one by one. 9 is the first counterexample.' } ]); } },
+    { title: 'Predict the units digit', hint: 'Powers of 7 cycle: 7, 9, 3, 1, then repeat.',
+      prompt: 'Units digits of 7¹, 7², 7³, 7⁴ are <b>7, 9, 3, 1</b>, then the cycle repeats. Units digit of <b>7⁸</b> is…?',
+      render: (a, api) => { show(a, tableView([['Power', '7¹', '7²', '7³', '7⁴', '7⁵', '7⁸'], ['Units digit', '7', '9', '3', '1', '7', '?']]));
+        choiceStep(a, api, [
+          { t: '1', ok: true, why: 'Cycle length 4: 7⁴ ends in 1, so 7⁸ (two full cycles) also ends in <b>1</b>. Patterns let us predict huge powers!' },
+          { t: '7', why: '7 is for powers 1, 5, 9… (one more than a multiple of 4). Power 8 completes two cycles: units digit 1.' },
+          { t: '9', why: '9 appears at powers 2, 6, 10… Power 8 lands on the cycle end: 1.' },
+          { t: '3', why: '3 appears at powers 3, 7, 11… Power 8 is one step further: 1.' } ]); } }
+    ];
+  } },
+{ icon: '👑', name: 'Magic Town Boss', concept: 'Mixed gates — number play mastered',
+  recap: 'Boss cleared: magic squares, patterns, parity, consecutive sums, Kaprekar, multiples and pairing — number play mastered.',
+  steps: () => {
+    const show = (a, html) => { if (typeof add === 'function') add(html, 'div', 'arena-view', null, a); };
+    const mid = pick([12, 15, 18]);
+    return [
+    { title: 'The Boss spellbook', hint: 'Every trick from Magic Town is written here.',
+      prompt: 'Final gates! Your spellbook: <b>magic sum 15, pattern rules, parity, middle-number shortcut, 6174, digit sums, pairing</b>.',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Trick', 'Rule'],
+          ['Magic square 1–9', 'every line sums to 15, centre 5'],
+          ['Patterns', 'find the jump rule, then predict'],
+          ['Parity', 'odd + odd = even; even × anything = even'],
+          ['3 consecutive numbers', 'sum = 3 × middle'],
+          ['First n odd numbers', 'sum = n²'],
+          ['Kaprekar routine', 'always reaches 6174'],
+          ['Multiples of 9', 'digit sum is a multiple of 9'],
+          ['Pairing 1…n', 'pairs × (n + 1)']]) +
+        eq('Choose the right trick at each gate!')) },
+    { title: 'Gate 1 — consecutive riddle', hint: 'Middle = sum ÷ 3, then neighbours are one less and one more.',
+      prompt: 'Three consecutive numbers sum to <b>' + (3 * mid) + '</b>. Set the <b>middle number</b>.',
+      render: (a, api) => stepperStep(a, api, { start: mid - 5, min: 1, max: 40, target: mid,
+        valLabel: v => 'middle number ' + v,
+        render: v => seqView([String(v - 1), String(v), String(v + 1), 'sum ' + (3 * v)], 3) +
+          eq('Three consecutive sum = 3 × middle = 3 × ' + v + ' = <b>' + (3 * v) + '</b> &nbsp;(goal: ' + (3 * mid) + ')'),
+        checkWhy: () => 'Middle = ' + (3 * mid) + ' ÷ 3 = <b>' + mid + '</b>. Numbers: ' + (mid - 1) + ', ' + mid + ', ' + (mid + 1) + ' — sum ' + (3 * mid) + ' ✓.',
+        tooLow: v => 'Sum ' + (3 * v) + ' is below ' + (3 * mid) + '. Raise the middle number.',
+        tooHigh: v => 'Sum ' + (3 * v) + ' is above ' + (3 * mid) + '. Lower the middle number.' }) },
+    { title: 'Gate 2 — parity plus multiples', hint: 'Judge each stone with its own trick.',
+      prompt: 'Tap <b>every true statement</b>, then check.',
+      render: (a, api) => { show(a, seqView(['parity', 'digit sums', '6174', 'magic 15'], 0));
+        multiStep(a, api,
+          ['Odd + even = odd', 'Digit sum of 126 is 9, so 126 is a multiple of 9', 'Kaprekar routine ends at 6174', 'Magic square 1–9 has centre 5', 'Odd × even = odd', '1 + 3 + 5 + 7 = 20'],
+          ['Odd + even = odd', 'Digit sum of 126 is 9, so 126 is a multiple of 9', 'Kaprekar routine ends at 6174', 'Magic square 1–9 has centre 5'],
+          'Parity, digit sums, Kaprekar and the magic centre — four tricks used correctly!',
+          'One stone is wrong. Odd × even = even, and 1 + 3 + 5 + 7 = 16 = 4², not 20.'); } },
+    { title: 'Gate 3 — pattern prediction', hint: 'Gaps: +3, +5, +7 — odd gaps growing by 2.',
+      prompt: 'Pattern: <b>2, 5, 10, 17, ?</b> (gaps +3, +5, +7). Next number?',
+      render: (a, api) => { show(a, seqView(['2', '+3 → 5', '+5 → 10', '+7 → 17', '+9 → ?'], 4));
+        choiceStep(a, api, [
+          { t: '26', ok: true, why: 'Gaps grow by 2: +3, +5, +7, next +9. So 17 + 9 = <b>26</b>. (Secret: these are 1²+1, 2²+1, 3²+1, 4²+1, 5²+1!)' },
+          { t: '24', why: 'That repeats the +7 gap. Gaps grow: next is +9.' },
+          { t: '34', why: 'That doubles 17. The rule is growing odd gaps, not doubling.' },
+          { t: '25', why: 'Close: 17 + 8. But gaps are odd numbers +3, +5, +7, so next +9 gives 26.' } ]); } },
+    { title: 'Final gate — Gauss strikes', hint: 'Pair 1 with 50, 2 with 49… count the pairs.',
+      prompt: 'What is <b>1 + 2 + … + 50</b>?',
+      render: (a, api) => { show(a, tableView([['Pairs', 'Each pair', 'Total'], ['25', '51', '?']]));
+        choiceStep(a, api, [
+          { t: '1275', ok: true, why: '25 pairs, each summing to 51: 25 × 51 = <b>1275</b>. 👑 Magic Town is yours — number play mastered!' },
+          { t: '2550', why: 'That is 50 × 51, forgetting to halve. There are 25 pairs, not 50.' },
+          { t: '1250', why: 'That is 25 × 50. Each pair sums to 51 (1 + 50), not 50.' },
+          { t: '5050', why: 'That is the famous 1-to-100 sum. Here we stop at 50: 25 × 51 = 1275.' } ]); } }
+    ];
+  } }
+];
+
+function totalStars() { return stars.reduce((x, y) => x + y, 0); }
+function town() {
+  hearts = 3; hud(); say('');
+  g.innerHTML = '<h2>🎩 Magic Town</h2>' +
+    '<p class="sub">Chapter 6: Number Play · Spot patterns and play with numbers through 8 places. ⭐ ' + totalStars() + ' of 24</p>';
+  const map = add('', 'div', 'map');
+  STAGES.forEach((s, i) => {
+    add('<span class="place-icon">' + s.icon + '</span><span class="place-name">' + (i + 1) + '. ' + s.name + '</span>' +
+        '<small>' + s.concept + '</small><span class="place-stars">' + ('⭐'.repeat(stars[i] || 0) || '☆☆☆') + '</span>',
+      'button', 'place', () => startStage(i), map);
+  });
+  add('➡️ Chapter 7: A Tale of Three Intersecting Lines', 'button', 'wide', () => { location.href = 'class7-chapter-7.html'; });
+}
+function startStage(i) {
+  stageIdx = i; stepIdx = 0; hearts = 3; replayStage = (stars[i] || 0) > 0;
+  steps = STAGES[i].steps();
+  renderStep();
+}
+function renderStep() {
+  tried = false; solved = false; hud(); say('');
+  const s = STAGES[stageIdx], step = steps[stepIdx];
+  g.innerHTML = '';
+  add('<div class="stage-head"><span>' + s.icon + ' ' + s.name + '</span><span class="stage-count">Step ' + (stepIdx + 1) + ' of ' + steps.length + '</span></div>' +
+      '<div class="pbar"><div class="pfill" style="width:' + Math.round(stepIdx / steps.length * 100) + '%"></div></div>' +
+      '<h3 class="step-title">' + step.title + '</h3><p class="prompt">' + step.prompt + '</p>');
+  const arena = add('', 'div', 'arena');
+  const controls = add('', 'div', 'controls');
+  const api = {
+    nudge: t => { if (!solved) say('💡 ' + t); },
+    bad: t => {
+      if (solved) return;
+      tried = true; hearts--; hud(); say('❌ ' + t);
+      if (hearts <= 0) stageFail();
+    },
+    ok: t => {
+      if (solved) return;
+      solved = true;
+      if (t) { coins += (replayStage || tried) ? 5 : 10; hud(); say('✅ ' + t); confetti(12); }
+      const last = stepIdx === steps.length - 1;
+      const b = add(last ? '🏁 Finish ' + s.name : 'Next ▶', 'button', 'next-btn', () => {
+        if (!last) { stepIdx++; renderStep(); } else finishStage();
+      }, controls);
+      b.focus({ preventScroll: true });
+    }
+  };
+  step.render(arena, api);
+  add('💡 Hint', 'button', 'hint-btn', () => { if (!solved) say('💡 ' + step.hint); }, controls);
+}
+function stageFail() {
+  g.innerHTML = '<div class="emo">💪</div><h3>So close!</h3><p>The gate closed, but every builder tries again. Revisit the pictures — they hold the trick.</p>';
+  say('');
+  add('↻ Try ' + STAGES[stageIdx].name + ' again', 'button', 'wide', () => startStage(stageIdx));
+  add('🏠 Back to the town map', 'button', 'wide', town);
+}
+function finishStage() {
+  const s = STAGES[stageIdx];
+  stars[stageIdx] = Math.max(stars[stageIdx] || 0, hearts);
+  save(); hud(); confetti(26);
+  const allDone = stars.every(v => v > 0);
+  g.innerHTML = '<div class="emo finish-emo">' + s.icon + '</div><h3>' + s.name + ' complete! ' + '⭐'.repeat(hearts) + '</h3>' +
+    '<p class="recap">🧠 <b>Remember:</b> ' + s.recap + '</p>' +
+    '<p class="sub">Town stars: ⭐ ' + totalStars() + ' of 24 · 🪙 ' + coins + '</p>';
+  say(allDone ? '🏆 Congratulations! Town complete — you have ' + totalStars() + ' of 24 stars!' :
+                '✅ ' + s.name + ' complete! You have ' + totalStars() + ' of 24 stars.');
+  const next = (stageIdx + 1) % STAGES.length;
+  add('🚀 Next place: ' + STAGES[next].icon + ' ' + STAGES[next].name, 'button', 'wide', () => startStage(next));
+  add('🏠 Town map', 'button', 'wide', town);
+  add('↻ Replay ' + s.name + ' (new numbers!)', 'button', 'wide', () => startStage(stageIdx));
+  if (allDone) add('➡️ Chapter 7: A Tale of Three Intersecting Lines', 'button', 'wide', () => { location.href = 'class7-chapter-7.html'; });
+}
+
+
 // --- No guest mode (Dibin, 2026-12-27) ---
-// Class 7 Chapter 6 Magic Square (updated game): Premium, Class 7 Pack/PIN/Admin/Free Mode after login.
+// Class 7 Chapter 6: Number Play: Premium, Class 7 Pack/PIN/Admin/Free Mode after login. Guest = login screen, never play.
 function readGateAccess(){try{var school=JSON.parse(localStorage.getItem('dpMathSchoolSession_v1')||'null');if(school&&school.expiresAt&&Date.now()<Number(school.expiresAt))return 'full'}catch(e){}
 try{var rec=JSON.parse(localStorage.getItem('dp3dAccess_v1')||'null');if(rec&&rec.expiresAt&&Date.now()<Number(rec.expiresAt)){if(rec.class7===true)return 'full';return 'premium'}}catch(e){}return 'login'}
-function gateShow(html){$('gameCard').style.display='none';var g=$('gate');g.style.display='block';g.innerHTML=html}
-function loginGate(){gateShow('<div class="num">🔐</div><h2>Login required</h2>✨ Magic Square is for registered members. Class 7 Chapter 6 is Premium after login/register.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.'+
-'<button class="wide" id="gateLogin">🔐 Login / Register Free</button><button class="wide" onclick="location.href=\'./\'">← Back to DP MATH WORLD</button>');
-$('gateLogin').onclick=function(){try{sessionStorage.setItem('dpPendingView_v1','class7-town-6')}catch(e){}location.href='./#member-login'}}
-function premiumGate(){gateShow('<div class="num">🔒</div><h2>Premium chapter</h2>✨ Class 7 Chapter 6 Magic Square is a Premium chapter, like the chapter quiz. Chapters 1–2 are free to play.'+
-'<button class="wide" id="gatePremium">⭐ Go Premium — Class 7 Pack ₹99/month</button>'+
-'<button class="wide" onclick="location.href=\'class7-chapter-2.html\'">🆓 Play Chapter 2 (Free)</button>'+
-'<button class="wide" onclick="location.href=\'./#portal\'">← Class 7 Chapters</button>');
-$('gatePremium').onclick=function(){window.open('https://wa.me/919747955576?text='+encodeURIComponent('Namaste, I want the DP MATH WORLD Class 7 Premium Pack (₹99/month).'),'_blank')}}
-function gateScreen(){const a=readGateAccess();if(a==='full')next();else if(a==='premium')premiumGate();else loginGate()}
+function loginGate(){hud();g.innerHTML='';say('');
+add('🔐','div','num');add('<h2>Login required</h2>🏘️ Magic Town is for registered members. Class 7 Chapter 6: Number Play is a Premium chapter, like the chapter quiz.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.');
+add('🔐 Login / Register Free','button','wide',()=>{try{sessionStorage.setItem('dpPendingView_v1','class7-town-6')}catch(e){}location.href='./#member-login'});
+add('← Back to DP MATH WORLD','button','wide',()=>{location.href='./'})}
+function premiumGate(){hud();g.innerHTML='';say('');
+add('🔒','div','num');add('<h2>Premium chapter</h2>🏘️ Class 7 Chapter 6: Number Play Magic Town is a Premium chapter, like the chapter quiz. Chapters 1–2 are free to play.');
+add('⭐ Go Premium — Class 7 Pack ₹99/month','button','wide',()=>{window.open('https://wa.me/919747955576?text='+encodeURIComponent('Namaste, I want the DP MATH WORLD Class 7 Premium Pack (₹99/month).'),'_blank')});
+add('🆓 Play Chapter 1 (Free)','button','wide',()=>{location.href='class7-chapter-1.html'});
+add('← Class 7 Chapters','button','wide',()=>{location.href='./#portal'})}
+function gateScreen(){const a=readGateAccess();if(a==='full')town();else if(a==='premium')premiumGate();else loginGate()}
+$('home').onclick=gateScreen;
 gateScreen();
-</script><script src="town-shell.js?v=20261228-townshell1" defer></script><script src="town-audio.js?v=20261228-townshell1" defer></script>
+</script>
+<script src="town-shell.js?v=20261228-townc7games" defer></script><script src="town-audio.js?v=20261228-townc7games" defer></script>
 </body></html>

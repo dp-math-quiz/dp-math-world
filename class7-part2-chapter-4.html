@@ -1,8 +1,12 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Class 7 Part 2 Chapter 4: Another Peek Beyond the Point — Grocery Till Game | DP MATH WORLD</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Class 7 Part 2 Part 2 Chapter 4: Another Peek Beyond the Point — Grocery Town Game | DP MATH WORLD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <meta name="robots" content="noindex">
+<meta name="claude:search" content="A game journey through 8 places for CBSE Class 7 Another Peek Beyond the Point: learn the chapter concepts by playing, guided then independent, with a boss level.">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#d97706;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#e91e63;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}}
 :root[data-theme=dark]{color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}
 *{box-sizing:border-box}
@@ -33,46 +37,665 @@ button:disabled{opacity:.45;box-shadow:none}
 #msg{font-weight:700;min-height:2.6em;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:10px 14px;backdrop-filter:blur(10px)}
 @media(max-width:560px){#hud{padding:7px 7px}#home{padding:9px 10px}#st{padding:6px 8px;font-size:.92rem}main{padding:10px 10px 14px}.card{padding:18px 12px}button{padding:11px 14px}.back{font-size:.8rem;padding:9px 8px}}
 @media(prefers-reduced-motion:reduce){.emo{animation:none}button{transition:none}}
-
-.c{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:10px;margin:8px 0}
-#ctl button{width:auto;display:inline-block}#view button{width:auto;display:inline-block}
-#gate{display:none}.navlinks{margin-top:10px}#ask{font-weight:800;font-size:1.1rem}
-button.on{background:#e8590c}
-.dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}</style><link rel="stylesheet" href="town-shell.css?v=20261228-townshell1"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script></head><body><main>
+.dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}
+.bars{text-align:left;margin:8px auto;max-width:520px}.bar-row{display:flex;align-items:center;gap:8px;margin:6px 0}.bar-lab{width:110px;text-align:right;font-weight:700;font-size:.9em}.bar-track{flex:1;background:var(--glass2);border:1px solid var(--line);border-radius:999px;height:22px;overflow:hidden}.bar-fill{height:100%;background:var(--grad);border-radius:999px;min-width:8px}.bar-val{width:64px;font-weight:800}
+.rgrid{display:grid;gap:3px;justify-content:center;margin:8px auto}.rcell{width:26px;height:26px;border-radius:6px;background:linear-gradient(135deg,rgba(233,30,99,.55),rgba(37,99,235,.55));border:1px solid var(--line)}
+.shapebox{margin:8px auto;max-width:420px}.shapebox svg{width:100%;height:auto;max-height:150px}.shape-lab{font-weight:700;margin-top:4px}
+.seqrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.seqchip{background:var(--glass2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800}.seqchip.hl{background:var(--grad);color:#fff}
+table.dp-tab{margin:8px auto;border-collapse:collapse;background:var(--glass2);border-radius:12px;overflow:hidden}table.dp-tab th,table.dp-tab td{padding:8px 14px;border:1px solid var(--line);font-weight:700}
+</style><link rel="stylesheet" href="town-shell.css?v=20261228-townc7games"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script><style>
+/* Pilot game journey styles (Class 8 Ch.1) — theme-aware, phone-first */
+.card{justify-content:flex-start;padding:16px 16px 14px}
+.sub{color:var(--mut);font-weight:600;margin:.2em 0 .6em}
+.map{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:6px 0 4px}
+@media(min-width:640px){.map{grid-template-columns:repeat(4,1fr)}}
+.place{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;color:var(--ink);
+  background:var(--glass2);border:1px solid var(--line);border-radius:16px;padding:12px 8px;margin:0;
+  box-shadow:0 8px 22px rgba(10,16,60,.10)}
+.place:hover{border-color:var(--acc)}
+.place-icon{font-size:1.7rem;line-height:1.1}
+.place-name{font-weight:800;font-size:.95rem;line-height:1.2}
+.place small{color:var(--mut);font-weight:600;font-size:.76rem;line-height:1.25}
+.place-stars{font-size:.85rem;letter-spacing:2px}
+.stage-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800}
+.stage-count{color:var(--mut);font-size:.85rem;white-space:nowrap}
+.pbar{height:9px;border-radius:99px;background:var(--glass2);border:1px solid var(--line);overflow:hidden;margin:8px 0 4px}
+.pfill{height:100%;background:var(--grad);border-radius:99px;transition:width .4s}
+.step-title{margin:.35em 0 .1em;font-size:1.18rem}
+.prompt{margin:.2em 0 .4em;font-size:1.02rem}
+.arena{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0 2px}
+.arena-view{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.eq{font-weight:700;font-size:1rem;line-height:1.45}
+.eq small{color:var(--mut);font-weight:600}
+.tgrid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;width:min(228px,68vw);aspect-ratio:1}
+.tgrid-rect{width:min(300px,80vw);aspect-ratio:8/6}
+.tile{border-radius:22%;background:linear-gradient(145deg,#22c55e,#15803d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);animation:tilepop .35s both}
+.tile-new{background:linear-gradient(145deg,#fb923c,#ea580c)}
+@keyframes tilepop{from{transform:scale(.4);opacity:0}}
+.cube{position:relative;width:190px;height:168px;margin:26px 0 0 -30px}
+.clayer{position:absolute;left:34px;bottom:6px;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;width:118px;aspect-ratio:1}
+.ctile{border-radius:18%;background:linear-gradient(145deg,#38bdf8,#2563eb);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.chips{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 10px;
+  border-radius:13px;font-weight:800;font-size:1.15rem;color:var(--ink);background:var(--glass2);
+  border:2px solid var(--line)}
+.chip-btn{margin:0;box-shadow:none}
+.chip-paired{background:linear-gradient(145deg,#22c55e,#15803d);color:#fff;border-color:transparent}
+.chip-lonely{background:linear-gradient(145deg,#fb923c,#ea580c);color:#fff;border-color:transparent;animation:pulse 1.1s infinite}
+.chip-sel{border-color:var(--acc);transform:scale(1.12)}
+.chip-x{color:var(--mut);font-weight:800}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.nline{position:relative;width:min(420px,88vw);height:74px;margin-top:6px}
+.nline-bar{position:absolute;left:4%;right:4%;top:34px;height:6px;border-radius:99px;background:var(--grad)}
+.nline-end{position:absolute;top:44px;font-weight:800;line-height:1.15}
+.nline-end small{color:var(--mut);font-weight:700}
+.nline-mark{position:absolute;top:0;transform:translateX(-50%);font-weight:800;color:var(--acc);line-height:1.15}
+.opts{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;width:100%}
+.opt{min-width:104px;padding:13px 16px;margin:0;font-size:1.05rem;color:var(--ink);
+  background:var(--glass2);border:2px solid var(--line);border-radius:15px;box-shadow:0 6px 16px rgba(10,16,60,.10)}
+.opt:hover{border-color:var(--acc)}
+.opt-ok{background:linear-gradient(145deg,#22c55e,#15803d)!important;color:#fff!important;border-color:transparent!important;opacity:1!important}
+.opt-bad{opacity:.4}
+.stone{min-width:58px;border-radius:46% 54% 52% 48%/54% 46% 54% 46%}
+.stone-on{background:linear-gradient(145deg,#f59e0b,#d97706)!important;color:#fff!important;border-color:transparent!important}
+.stepper{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.step-btn{width:52px;height:52px;margin:0;padding:0;font-size:1.6rem;border-radius:50%}
+.step-val{font-weight:800;font-size:1.15rem;min-width:92px}
+.check-btn{margin:0;padding:13px 20px;font-size:1.02rem}
+.controls{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;min-height:50px}
+.next-btn{margin:0;padding:13px 26px;font-size:1.05rem;background:linear-gradient(135deg,#16a34a,#2563eb)}
+.hint-btn{margin:0;color:var(--ink);background:var(--glass2);border:1px solid var(--line);box-shadow:none}
+.recap{background:var(--glass2);border:1px solid var(--line);border-left:6px solid #16a34a;border-radius:14px;padding:12px 14px;text-align:left}
+.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none;z-index:9998}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+#msg{min-height:2.4em}
+@media(max-width:560px){
+  .card{padding:13px 11px 11px}
+  .place{padding:9px 6px}.place-icon{font-size:1.45rem}.place-name{font-size:.88rem}
+  .opt{min-width:92px;padding:12px 12px}
+  .cube{width:170px;height:150px}
+  .prompt{font-size:.98rem}
+}
+@media(prefers-reduced-motion:reduce){.tile,.chip-lonely,.pop{animation:none}.pfill{transition:none}}
+/* compact phone fit: play screen without scrolling */
+.card{flex:1;justify-content:center}
+@media(max-width:560px){
+  main{padding:8px 9px 10px}
+  .dp-brand{padding:6px 9px;margin-bottom:7px}
+  #hud{flex-wrap:nowrap;padding:6px 7px}
+  #hud>span{flex-wrap:nowrap;gap:5px}
+  .back{font-size:.78rem;padding:8px 7px}
+  #home{padding:8px 9px;font-size:.9rem}
+  #st{font-size:.85rem;padding:6px 8px;white-space:nowrap}
+  .dp-howto{padding:8px 12px;margin:7px 0}
+  .dp-howto summary{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card{margin:8px 0 8px;padding:12px 11px 10px}
+  #g h2{font-size:1.32rem;line-height:1.25}
+  .sub{font-size:.9rem}
+  .map{gap:7px}
+  .place{padding:7px 5px;gap:0}
+  .place-icon{font-size:1.25rem}
+  .place-name{font-size:.85rem}
+  .place small{font-size:.7rem}
+  .place-stars{font-size:.75rem}
+  .wide{padding:11px 14px;margin:7px 5px}
+  .tgrid{width:min(196px,56vw)}
+  .tgrid-rect{width:min(280px,78vw)}
+  .step-btn{width:46px;height:46px}
+  .check-btn{padding:11px 16px}
+  .controls{min-height:44px;margin-top:7px}
+  .chip{min-width:48px;height:48px}
+  .cube{height:140px;margin-top:20px}
+  #msg{min-height:2.2em;padding:8px 12px}
+}
+@media(max-width:560px){.dp-brand{margin-bottom:6px}.card{margin:6px 0 7px}#msg{min-height:2em}}
+@media(min-width:561px){.cube{height:150px;margin-top:20px}.card{padding:14px 16px 12px}}
+@media(max-width:560px){main{padding-bottom:6px}.dp-howto{margin:6px 0}}
+.finish-emo{font-size:2.5rem;line-height:1.15}
+.nline-end{text-align:left}.nline-end:last-child{text-align:right}
+@media(max-width:560px){.finish-emo{font-size:2.1rem}.recap{padding:10px 12px;font-size:.95rem}}
+</style></head><body><main>
 <div class="dp-brand"><img src="images/dp-logo.svg" alt="DP MATH WORLD logo"><span><span class="dp-brand-name">DP MATH WORLD</span><br><span class="dp-brand-sub">🏘️ Maths Town · Maths Made Easy</span></span><button type="button" class="dp-theme-btn" aria-label="Switch theme">☀️</button></div>
-<div id="hud"><span><a class="back" href="./#portal">← Class 7 Chapters</a></span><span id="st">🧺 Grocery Till</span></div>
-<div class="card" id="gameCard"><b id="hud2"></b><div class="c" id="ask"></div><div class="c" id="view"></div><div id="ctl"></div><div id="msg" role="status"></div>
-<div class="navlinks"><button class="wide" onclick="location.href='class7-part2-chapter-3.html'">⬅️ Part 2 Chapter 3: Finding Common Ground</button>
-<button class="wide" onclick="location.href='class7-part2-chapter-5.html'">➡️ Part 2 Chapter 5: Connecting the Dots</button>
-</div>
-</div>
-<div class="card" id="gate"></div>
-<details class="dp-howto"><summary>▶ How to play — Grocery Till</summary><p>Read the instruction on screen, then tap, choose or build your answer as the game asks. Watch the message after each move — it tells you if you are right. Sound is ON; tap 🔊 to turn it off.</p><p class="dp-howto-ml">സ്ക്രീനിലെ നിർദ്ദേശം വായിച്ച്, game ചോദിക്കുന്നതുപോലെ ഉത്തരം തിരഞ്ഞെടുക്കുകയോ ഉണ്ടാക്കുകയോ ചെയ്യൂ. ഓരോ നീക്കത്തിനും ശേഷം വരുന്ന message ശ്രദ്ധിക്കൂ. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details></main><script>
-const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-let score=0,life=3,round=0,lv=0,time=0;
-const say=t=>$('msg').textContent=t,hud=()=>$('hud2').textContent='🪙 '+score+' · Level '+(lv+1)+' · '+'❤️'.repeat(life)+' · ⏱️ '+time;
-function btn(t,f){const b=document.createElement('button');b.textContent=t;b.onclick=f;$('ctl').append(b);return b}
-function next(){lv=Math.min(2,Math.floor(round/3));time=60-lv*10;$('ctl').innerHTML='';hud();setup()}
-function win(){score+=10+Math.ceil(time/5);round++;say('🎉 Well done!'+(round%3===0&&round<9?' Level up!':''));next()}
-function lose(t){life--;say('😮 '+t);if(life>0)return next();time=0;hud();$('ctl').innerHTML='';$('ask').textContent='Game over. Coins: '+score;btn('Play again',()=>{score=round=0;life=3;say('');next()})}
-setInterval(()=>{if(life>0&&time>0&&!document.hidden){time--;hud();if(!time)lose('Time up!')}},1000);
-let v;function maker(q,goal,steps,f){v=0;$('ask').textContent=q;const draw=()=>$('view').innerHTML='<div class="big">'+f(v)+'</div>';draw();steps.forEach(s=>btn('+ '+f(s),()=>{v+=s;draw()}));steps.forEach(s=>btn('− '+f(s),()=>{v=Math.max(0,v-s);draw()}));btn('✅ Done',()=>v===goal?win():lose('The answer was '+f(goal)+'.'))}
-const rs=n=>'₹'+n.toLocaleString('en-IN');
-function setup(){const p=R(6,40)*20,q=lv===1?R(1,3)+.5:R(2,5),f=n=>'₹'+(n/100).toFixed(2);maker(lv<2?'🧺 Charge for '+q+' kg at '+f(p)+' per kg.':'🧺 '+q+' friends share a bill of '+f(p*q)+' equally. Collect one share.',lv<2?p*q:p,[1000,100,10],f)}
+<div id="hud"><span><a class="back" href="./#portal">← Class 7 Chapters</a><button id="home">🏠 Town</button></span><span id="st"></span></div>
+<details class="dp-howto"><summary>▶ How to play — Grocery Town</summary><p>Travel through 8 places in Grocery Town. First watch or build the picture, then play the guided move, then solve on your own. Correct moves earn coins; wrong moves lose a heart (💡 Hint is always free). Finish a place to collect up to ⭐⭐⭐, then try the next place. Replay any place for new numbers!</p><p class="dp-howto-ml">8 സ്ഥലങ്ങളിലൂടെ സഞ്ചരിക്കൂ. ആദ്യം ചിത്രം കണ്ടു/ഉണ്ടാക്കി പഠിക്കൂ, പിന്നെ guided ആയി കളിക്കൂ, പിന്നെ സ്വന്തമായി ചെയ്യൂ. ശരിയായാൽ coins, തെറ്റിയാൽ ഒരു heart പോകും (💡 Hint സൗജന്യമാണ്). ഓരോ സ്ഥലവും തീർത്താൽ ⭐⭐⭐ വരെ കിട്ടും. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
+</main><script>
+/* DP MATH WORLD Maths Town game journey Class 7 Part 2 Chapter 4: Another Peek Beyond the Point (2026-12-28) pilot pattern */
+const $ = i => document.getElementById(i), g = $('g');
+let coins = 0, hearts = 3, stars = [0,0,0,0,0,0,0,0];
+let stageIdx = 0, stepIdx = 0, steps = [], tried = false, solved = false, replayStage = false;
+try {
+  const s = JSON.parse(localStorage.getItem('dpClass7Part2Town4_v1') || localStorage.getItem('c7p2ch4'));
+  if (s) { coins = s.c || 0; if (s.v === 2 && Array.isArray(s.s)) stars = stars.map((_, i) => s.s[i] || 0); }
+} catch (e) {}
+const hud = () => $('st').textContent = '🪙 ' + coins + '  ' + '❤️'.repeat(Math.max(hearts, 0));
+const say = t => $('msg').innerHTML = t;
+function add(h, tag = 'div', cls, fn, parent) {
+  const e = document.createElement(tag); e.innerHTML = h;
+  if (cls) e.className = cls; if (fn) e.onclick = fn;
+  (parent || g).append(e); return e;
+}
+function save() { try { localStorage.setItem('dpClass7Part2Town4_v1', JSON.stringify({ c: coins, s: stars, v: 2 })); } catch (e) {} }
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function shuffle(a) { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
+function confetti(n) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i = 0; i < (n || 14); i++) {
+    const e = document.createElement('span'); e.className = 'pop';
+    e.textContent = ['🎉', '⭐', '🪙', '🌱'][i % 4];
+    e.style.left = Math.random() * 92 + 'vw'; e.style.animationDelay = Math.random() / 2 + 's';
+    document.body.append(e); setTimeout(() => e.remove(), 2600);
+  }
+}
+
+/* ---------- visual builders (the teaching pictures) ---------- */
+function tileGrid(n, mode) {
+  // mode: 'border' highlights the newest L-shaped border; 'plain' all tiles
+  let cells = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    const border = mode === 'border' && (r === n - 1 || c === n - 1);
+    cells += '<span class="tile' + (border ? ' tile-new' : '') + '"></span>';
+  }
+  return '<div class="tgrid" style="--n:' + n + '" aria-hidden="true">' + cells + '</div>';
+}
+function cubeView(edge, layers) {
+  layers = layers == null ? edge : layers;
+  let out = '<div class="cube" aria-hidden="true">';
+  for (let l = 0; l < layers; l++) {
+    let cells = '';
+    for (let i = 0; i < edge * edge; i++) cells += '<span class="ctile"></span>';
+    out += '<div class="clayer" style="--n:' + edge + ';transform:translate(' + (l * 13) + 'px,' + (-l * 13) + 'px);opacity:' + (0.45 + 0.55 * (l + 1) / Math.max(layers, 1)) + '">' + cells + '</div>';
+  }
+  return out + '</div>';
+}
+function chips(factors, paired, selected) {
+  return '<div class="chips">' + factors.map((f, i) =>
+    '<span class="chip' + (paired && paired[i] ? ' chip-paired' : '') + (selected === i ? ' chip-sel' : '') + '">' + f + '</span>').join('<span class="chip-x">×</span>') + '</div>';
+}
+function numberLine(loSq, hiSq, mark, lo, hi) {
+  const pos = Math.round((mark - loSq) / (hiSq - loSq) * 100);
+  return '<div class="nline" aria-hidden="true"><div class="nline-bar"></div>' +
+    '<span class="nline-end" style="left:0">' + lo + '<br><small>' + lo + '²=' + loSq + '</small></span>' +
+    '<span class="nline-mark" style="left:max(28px,min(calc(100% - 28px),' + pos + '%))">▼<br>√' + mark + '</span>' +
+    '<span class="nline-end" style="right:0">' + hi + '<br><small>' + hi + '²=' + hiSq + '</small></span></div>';
+}
+const eq = t => '<div class="eq">' + t + '</div>';
+
+/* ---------- step interaction helpers ---------- */
+function choiceStep(arena, api, options) {
+  const box = add('', 'div', 'opts', null, arena);
+  shuffle(options).forEach(o => {
+    const b = add(o.t, 'button', 'opt', () => {
+      if (solved) return;
+      if (o.ok) { b.classList.add('opt-ok'); box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(o.why); }
+      else { b.disabled = true; b.classList.add('opt-bad'); api.bad(o.why || 'Look at the picture again and try another one.'); }
+    }, box);
+  });
+}
+function stepperStep(arena, api, cfg) {
+  // cfg: start, min, max, target, render(v)->html, checkWhy(v)->msg, tooLow, tooHigh
+  let v = cfg.start;
+  const view = add('', 'div', 'arena-view', null, arena);
+  const row = add('', 'div', 'stepper', null, arena);
+  const minus = add('−', 'button', 'step-btn', () => { if (!solved && v > cfg.min) { v--; paint(); } }, row);
+  minus.setAttribute('aria-label', 'Decrease');
+  const val = add('', 'span', 'step-val', null, row);
+  const plus = add('+', 'button', 'step-btn', () => { if (!solved && v < cfg.max) { v++; paint(); } }, row);
+  plus.setAttribute('aria-label', 'Increase');
+  add(cfg.checkLabel || '✔ Check my build', 'button', 'check-btn', () => {
+    if (solved) return;
+    if (v === cfg.target) api.ok(cfg.checkWhy(v));
+    else api.bad(v < cfg.target ? cfg.tooLow(v) : cfg.tooHigh(v));
+  }, row);
+  function paint() { val.textContent = cfg.valLabel ? cfg.valLabel(v) : v; view.innerHTML = cfg.render(v); }
+  paint();
+}
+function multiStep(arena, api, items, correct, whyOk, whyBad) {
+  const chosen = new Set();
+  const box = add('', 'div', 'opts opts-stones', null, arena);
+  shuffle(items).forEach(v => {
+    const b = add(String(v), 'button', 'opt stone', () => {
+      if (solved) return;
+      if (chosen.has(v)) { chosen.delete(v); b.classList.remove('stone-on'); }
+      else { chosen.add(v); b.classList.add('stone-on'); }
+    }, box);
+  });
+  add('✔ Check my stones', 'button', 'check-btn', () => {
+    if (solved) return;
+    const ok = chosen.size === correct.length && correct.every(v => chosen.has(v));
+    if (ok) { box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(whyOk); }
+    else api.bad(whyBad);
+  }, arena);
+}
+function demoStep(arena, api, html, btnLabel) {
+  add(html, 'div', 'arena-view', null, arena);
+  add(btnLabel || 'I see it — my turn ▶', 'button', 'check-btn', () => { if (!solved) api.ok(''); }, arena);
+}
+
+/* ---------- the 8 places ---------- */
+
+function bars(pairs){const mx=Math.max(...pairs.map(p=>p[1]),1);return '<div class="bars">'+pairs.map(p=>'<div class="bar-row"><span class="bar-lab">'+p[0]+'</span><span class="bar-track"><span class="bar-fill" style="display:block;width:'+Math.max(4,Math.round(p[1]/mx*100))+'%"></span></span><span class="bar-val">'+p[1]+'</span></div>').join('')+'</div>'}
+function rectView(w,h,lw,lh){const dw=Math.min(w,12),dh=Math.min(h,10);let c='';for(let i=0;i<dw*dh;i++)c+='<span class="rcell"></span>';return '<div class="rgrid" style="grid-template-columns:repeat('+dw+',26px)">'+c+'</div>'+eq((lw||w)+' × '+(lh||h))}
+function shapeView(kind,labels){const P={parallelogram:'70,30 270,30 310,150 110,150',rhombus:'190,15 320,90 190,165 60,90',kite:'190,10 290,80 190,175 90,80',trapezium:'110,35 270,35 320,150 60,150',triangle:'190,20 320,160 60,160',rectangle:'70,35 310,35 310,150 70,150',square:'110,20 270,20 270,165 110,165'};const pts=P[kind]||P.rectangle;return '<div class="shapebox"><svg viewBox="0 0 380 190" role="img" aria-label="'+kind+'"><polygon points="'+pts+'" fill="rgba(124,58,237,.28)" stroke="#e91e63" stroke-width="4" stroke-linejoin="round"/></svg><div class="shape-lab">'+(labels||kind)+'</div></div>'}
+function seqView(items,hl){return '<div class="seqrow">'+items.map((x,i)=>'<span class="seqchip'+(i===hl?' hl':'')+'">'+x+'</span>').join('')+'</div>'}
+function tableView(rows){return '<table class="dp-tab">'+rows.map((r,i)=>'<tr>'+r.map(c=>i?'<td>'+c+'</td>':'<th>'+c+'</th>').join('')+'</tr>').join('')+'</table>'}
+
+/* DP MATH WORLD — Maths Town, Class 7 Part 2 Chapter 4 "Another Peek Beyond the Point".
+   Grocery Town: 8 places, 36 steps. Coverage: decimal place-value extension,
+   fraction <-> decimal, decimal multiplication (by whole and by decimal),
+   division by whole and by decimal, money and measurement contexts,
+   leap year / calendar (365.2422 days, divisibility by 4/100/400), estimation. */
+const STAGES = [
+{ icon: '🏷️', name: 'Decimal Shelves', concept: 'Place value beyond the point: tenths, hundredths, thousandths',
+  recap: 'Each place is one-tenth of the place before it: ones, tenths, hundredths, thousandths. In 3.475: 3 ones, 4 tenths, 7 hundredths, 5 thousandths.',
+  steps: () => {
+    const v = pick([['6.283', '8', 'hundredths', '0.08'], ['4.719', '1', 'hundredths', '0.01'], ['9.356', '5', 'hundredths', '0.05']]);
+    return [
+    { title: 'Shelves that shrink by ten', hint: 'Moving right past the point, each shelf holds pieces ten times smaller.',
+      prompt: 'Unpack the price-tag number <b>3.475</b> shelf by shelf.',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Place', 'Digit', 'Value'],
+          ['Ones', '3', '3'],
+          ['Tenths', '4', '4 × 0.1 = 0.4'],
+          ['Hundredths', '7', '7 × 0.01 = 0.07'],
+          ['Thousandths', '5', '5 × 0.001 = 0.005']]) +
+        eq('3.475 = 3 + 0.4 + 0.07 + 0.005. The pattern never stops: ten-thousandths, hundred-thousandths, … each <b>one-tenth</b> of the shelf before.')) },
+    { title: 'Value of a digit', hint: 'In ' + v[0] + ', count places after the point: first tenths, second hundredths.',
+      prompt: 'What is the value of the digit <b>' + v[1] + '</b> in <b>' + v[0] + '</b>?' +
+        tableView([['Number', 'Tenths digit', 'Hundredths digit', 'Thousandths digit'],
+          [v[0], v[0][2], v[0][3], v[0][4]]]),
+      render: (a, api) => choiceStep(a, api, [
+        { t: v[3] + ' (' + v[1] + ' ' + v[2] + ')', ok: true, why: 'The ' + v[1] + ' sits in the ' + v[2] + ' place, so its value is ' + v[1] + ' × 0.01 = ' + v[3] + '. Same digit, different shelf, different value — that is place value.' },
+        { t: '0.' + v[1] + ' (' + v[1] + ' tenths)', why: 'That would be the value if ' + v[1] + ' were immediately after the point. In ' + v[0] + ' it is one shelf further right, so it is ten times smaller.' },
+        { t: v[1] + ' (just ' + v[1] + ')', why: 'A digit after the decimal point is worth less than 1. The ' + v[1] + ' here is in the ' + v[2] + ' place, worth ' + v[3] + '.' } ]) },
+    { title: 'Between two shelves', hint: 'Compare tenths first: 2.4 is 2.40, and 2.5 is 2.50. What fits between?',
+      prompt: 'Tap <b>every</b> number between <b>2.4 and 2.5</b>, then check.',
+      render: (a, api) => multiStep(a, api, [2.45, 2.39, 2.401, 2.5, 2.499], [2.45, 2.401, 2.499],
+        '2.45, 2.401 and 2.499 all lie between 2.40 and 2.50. 2.39 is below 2.4, and 2.5 is the endpoint itself, not between. Between any two decimals there are always more decimals!',
+        'Rewrite the endpoints as 2.40 and 2.50, then compare hundredths. The endpoint 2.5 itself does not count as "between".') },
+    { title: 'Build thousandths', hint: 'Each step adds one thousandth: 0.001, 0.002, … Watch the hundredths shelf fill.',
+      prompt: 'Step up by <b>thousandths</b> until you reach <b>0.045</b> (45 thousandths).',
+      render: (a, api) => stepperStep(a, api, { start: 40, min: 30, max: 60, target: 45,
+        valLabel: x => x + ' thousandths',
+        render: x => eq(x + ' thousandths = <b>' + (x / 1000).toFixed(3) + '</b> &nbsp;·&nbsp; target 0.045'),
+        checkWhy: () => '45 thousandths = <b>0.045</b> = 4 hundredths + 5 thousandths. Reading decimals by their smallest shelf ("forty-five thousandths") keeps the places straight.',
+        tooLow: x => x + ' thousandths = ' + (x / 1000).toFixed(3) + ' is short of 0.045 — add more thousandths.',
+        tooHigh: x => x + ' thousandths = ' + (x / 1000).toFixed(3) + ' overshoots 0.045 — step back down.' }) }
+    ];
+  } },
+{ icon: '🍰', name: 'Fraction–Decimal Counter', concept: 'Converting fractions to decimals and back',
+  recap: 'Fraction → decimal: divide numerator by denominator, or rewrite with denominator 10, 100, 1000. Decimal → fraction: write over 10/100/1000 and simplify. 0.75 = 3/4.',
+  steps: () => {
+    const v = pick([[7, 20, '0.35'], [9, 25, '0.36'], [13, 20, '0.65']]);
+    return [
+    { title: 'Same amount, two labels', hint: 'Make the denominator 100: multiply top and bottom of 3/4 by 25.',
+      prompt: 'A cake is labelled <b>3/4</b> on one side and a decimal on the other. Watch them match.',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Fraction', 'Make denominator 100', 'Decimal'],
+          ['3/4', '75/100', '0.75'],
+          ['1/5', '20/100', '0.20'],
+          ['7/10', '70/100', '0.70'],
+          ['1/8', '125/1000', '0.125']]) +
+        eq('Multiply numerator and denominator to reach 10, 100 or 1000, then read off the decimal. <b>3/4 = 0.75</b> — the same amount, two labels.')) },
+    { title: 'Hundredths from a fraction', hint: 'Scale ' + v[0] + '/' + v[1] + ' to denominator 100 first: multiply top and bottom by ' + (100 / v[1]) + '.',
+      prompt: 'Set the number of <b>hundredths</b> in <b>' + v[0] + '/' + v[1] + '</b> as a decimal.',
+      render: (a, api) => stepperStep(a, api, { start: Math.round(parseFloat(v[2]) * 100) - 12, min: 0, max: 100, target: Math.round(parseFloat(v[2]) * 100),
+        valLabel: x => x + ' hundredths',
+        render: x => eq(v[0] + '/' + v[1] + ' = ' + (v[0] * (100 / v[1])) + '/100 &nbsp;·&nbsp; you set <b>' + (x / 100).toFixed(2) + '</b>'),
+        checkWhy: () => v[0] + '/' + v[1] + ' = ' + (v[0] * (100 / v[1])) + '/100 = <b>' + v[2] + '</b>. Scaling to denominator 100 turns the fraction into hundredths you can read directly.',
+        tooLow: x => (x / 100).toFixed(2) + ' is too small — scale ' + v[0] + '/' + v[1] + ' to /100: numerator becomes ' + (v[0] * (100 / v[1])) + '.',
+        tooHigh: x => (x / 100).toFixed(2) + ' is too big — ' + v[0] + '/' + v[1] + ' scaled to hundredths is ' + (v[0] * (100 / v[1])) + '/100.' }) },
+    { title: 'Decimal back to fraction', hint: '0.6 is 6 tenths: 6/10. Then simplify by the common factor 2.',
+      prompt: 'Which fraction equals <b>0.6</b> in simplest form?' +
+        tableView([['Decimal', 'Over 10', 'Simplify'], ['0.6', '6/10', 'divide top and bottom by 2']]),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '3/5', ok: true, why: '0.6 = 6/10 = 3/5 after dividing numerator and denominator by 2. Always simplify — 3/5 is the same amount in its neatest label.' },
+        { t: '6/100', why: '6/100 = 0.06, ten times too small. The 6 is in the tenths place, so the denominator is 10, not 100.' },
+        { t: '1/6', why: '1/6 ≈ 0.167, not 0.6. The digits do not simply flip into a fraction — use the place value: 6 tenths = 6/10 = 3/5.' } ]) },
+    { title: 'Which decimals terminate?', hint: 'A fraction terminates if its denominator (simplified) has only 2s and 5s as prime factors — like 8 = 2³.',
+      prompt: 'Tap <b>every</b> fraction whose decimal <b>terminates</b> (ends exactly), then check.',
+      render: (a, api) => multiStep(a, api,
+        ['1/8', '1/3', '3/5', '5/6', '7/20'],
+        ['1/8', '3/5', '7/20'],
+        '1/8 = 0.125, 3/5 = 0.6 and 7/20 = 0.35 all terminate — denominators 8, 5, 20 use only primes 2 and 5. But 1/3 = 0.333… and 5/6 = 0.8333… repeat forever.',
+        'Divide or scale each fraction: can the denominator become 10, 100 or 1000? Denominators hiding a prime 3 (like 3 and 6) never can.') }
+    ];
+  } },
+{ icon: '🛒', name: 'Multiplying Decimals', concept: 'Decimal × whole and decimal × decimal',
+  recap: 'Multiply as whole numbers, then place the point: total decimal places in the factors = decimal places in the product. 1.2 × 0.3 = 0.36 (1 + 1 = 2 places).',
+  steps: () => {
+    const v = pick([[2.5, 0.4, '1.00'], [1.5, 0.6, '0.90'], [3.5, 0.2, '0.70']]);
+    return [
+    { title: 'Tenths times tenths make hundredths', hint: 'Picture a 1 × 1 square cut into 10 × 10 = 100 small squares; shade 12 across and 3 down.',
+      prompt: 'Why is <b>1.2 × 0.3 = 0.36</b> and not 3.6?',
+      render: (a, api) => demoStep(a, api,
+        rectView(12, 3, '1.2', '0.3') +
+        eq('12 tenths × 3 tenths = 36 <b>hundredths</b> = 0.36.<br>Rule: multiply 12 × 3 = 36, then give the answer <b>1 + 1 = 2 decimal places</b>. Estimate first: 1.2 × 0.3 is about 1 × 0.3 = 0.3, so 0.36 is sensible and 3.6 is not.')) },
+    { title: 'Lots of 1.6 kg', hint: 'Each bag adds 1.6 kg: 1.6, 3.2, 4.8, … Build up to 5 bags and read the total.',
+      prompt: 'Build up <b>5 bags of 1.6 kg</b> to find <b>1.6 × 5</b>.',
+      render: (a, api) => stepperStep(a, api, { start: 1, min: 1, max: 9, target: 5,
+        valLabel: x => x + ' bags',
+        render: x => seqView(Array.from({ length: x }, (_, i) => ((i + 1) * 1.6).toFixed(1)), x - 1) +
+          eq(x + ' × 1.6 kg = <b>' + (x * 1.6).toFixed(1) + ' kg</b> &nbsp;·&nbsp; 16 tenths × ' + x + ' = ' + (16 * x) + ' tenths'),
+        checkWhy: () => '16 tenths × 5 = 80 tenths = <b>8.0</b>, so 1.6 × 5 = 8.0 kg. Decimal × whole: multiply as whole numbers (16 × 5 = 80), then restore the one decimal place.',
+        tooLow: x => 'Only ' + x + ' bags (' + (x * 1.6).toFixed(1) + ' kg) — keep adding bags until you have 5.',
+        tooHigh: x => x + ' bags is too many — the order is exactly 5 bags of 1.6 kg.' }) },
+    { title: 'Decimal times decimal', hint: 'Multiply ' + String(v[0]).replace('.', '') + ' × ' + String(v[1]).replace('.', '') + ', then count total decimal places: 1 + 1 = 2.',
+      prompt: 'What is <b>' + v[0] + ' × ' + v[1] + '</b>?' +
+        tableView([['Whole-number product', 'Decimal places', 'Answer'],
+          [String(v[0]).replace('.', '') + ' × ' + String(v[1]).replace('.', '') + ' = ' + (Math.round(v[0] * 10) * Math.round(v[1] * 10)), '1 + 1 = 2', '?']]),
+      render: (a, api) => choiceStep(a, api, [
+        { t: v[2] + ' (= ' + parseFloat(v[2]) + ')', ok: true, why: v[0] + ' × ' + v[1] + ': whole product ' + (Math.round(v[0] * 10) * Math.round(v[1] * 10)) + ' with 2 decimal places gives ' + v[2] + '. Estimate first and the size checks out: the answer is near 1, not near 10.' },
+        { t: String(parseFloat(v[2]) * 10), why: 'That has only one decimal place. Tenths × tenths = hundredths, so the product needs 1 + 1 = 2 decimal places.' },
+        { t: String(v[0] + v[1]), why: 'That adds instead of multiplying. For a product, multiply the whole numbers first, then place the point by counting places.' } ]) },
+    { title: 'Products smaller than 1', hint: 'Multiplying by a number below 1 shrinks: compare each factor with 1.',
+      prompt: 'Tap <b>every</b> product that is <b>less than 1</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['0.5 × 0.5', '1.5 × 0.5', '0.9 × 0.9', '2.5 × 0.4', '0.3 × 3'],
+        ['0.5 × 0.5', '1.5 × 0.5', '0.9 × 0.9', '0.3 × 3'],
+        '0.25, 0.75, 0.81 and 0.9 are all below 1. Only 2.5 × 0.4 = 1.0 exactly reaches 1. Multiplying by a decimal below 1 makes numbers smaller — unlike whole-number multiplication!',
+        'Estimate each product: half of 1.5 is 0.75, 0.9 × 0.9 is just under 0.9, and 2.5 × 0.4 is exactly 1 — not less than 1.') },
+    { title: 'Estimate before you calculate', hint: 'Round each factor to a friendly number: 19.8 ≈ 20 and 4.1 ≈ 4.',
+      prompt: 'A shopkeeper estimates <b>19.8 × 4.1</b> before billing. Best estimate?' +
+        tableView([['Factor', 'Rounded'], ['19.8', '≈ 20'], ['4.1', '≈ 4']]),
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'About 80 (exact: 81.18)', ok: true, why: '20 × 4 = 80, and the exact product 19.8 × 4.1 = 81.18 is close. Estimating first catches misplaced decimal points — 8.118 or 811.8 would be obviously wrong.' },
+        { t: 'About 8', why: 'That is 2 × 4 — you rounded 19.8 down to 2 instead of 20. Keep the size: 19.8 is nearly twenty.' },
+        { t: 'About 800', why: 'That is 20 × 40. 4.1 rounds to 4, not 40 — watch the place value when rounding.' } ]) }
+    ];
+  } },
+{ icon: '⚖️', name: 'Dividing by a Whole Number', concept: 'Sharing decimals equally; the point stays in line',
+  recap: 'Divide as with whole numbers, keeping the decimal point in line. 7.2 ÷ 3 = 2.4. Add zeros after the point when needed: 5 ÷ 4 = 1.25.',
+  steps: () => {
+    const v = pick([[4.56, 4, '1.14'], [6.84, 6, '1.14'], [9.36, 9, '1.04']]);
+    return [
+    { title: 'Sharing 7.2 kg of sugar', hint: 'Share the ones first (7 ÷ 3 = 2, remainder 1), then the tenths: 12 tenths ÷ 3.',
+      prompt: '<b>7.2 kg</b> of sugar is shared equally into <b>3 bags</b>. How much in each?',
+      render: (a, api) => demoStep(a, api,
+        bars([['bag 1', 24], ['bag 2', 24], ['bag 3', 24]]) +
+        eq('72 tenths ÷ 3 = 24 tenths = <b>2.4 kg</b> per bag.<br><small>Think in tenths (or hundredths) and the division is just whole-number division; then place the point.</small>')) },
+    { title: 'Hundredths shared out', hint: v[0] + ' is ' + Math.round(v[0] * 100) + ' hundredths. Divide by ' + v[1] + ', then convert back.',
+      prompt: 'Set <b>' + v[0] + ' ÷ ' + v[1] + '</b> in hundredths.',
+      render: (a, api) => stepperStep(a, api, { start: Math.round(parseFloat(v[2]) * 100) - 12, min: 0, max: 200, target: Math.round(parseFloat(v[2]) * 100),
+        valLabel: x => x + ' hundredths',
+        render: x => eq(Math.round(v[0] * 100) + ' hundredths ÷ ' + v[1] + ' &nbsp;·&nbsp; you set <b>' + (x / 100).toFixed(2) + '</b>'),
+        checkWhy: () => Math.round(v[0] * 100) + ' ÷ ' + v[1] + ' = ' + Math.round(parseFloat(v[2]) * 100) + ' hundredths = <b>' + v[2] + '</b>. Check by multiplying back: ' + v[2] + ' × ' + v[1] + ' = ' + v[0] + ' ✓.',
+        tooLow: x => (x / 100).toFixed(2) + ' is too small — multiply back: ' + (x / 100).toFixed(2) + ' × ' + v[1] + ' does not reach ' + v[0] + '.',
+        tooHigh: x => (x / 100).toFixed(2) + ' is too big — ' + (x / 100).toFixed(2) + ' × ' + v[1] + ' overshoots ' + v[0] + '. Estimate: ' + v[0] + ' ÷ ' + v[1] + ' is just above 1.' }) },
+    { title: 'When the division needs zeros', hint: '5 ÷ 4: 4 goes into 5 once, remainder 1 = 10 tenths; 10 ÷ 4 = 2, remainder 2 = 20 hundredths.',
+      prompt: 'What is <b>5 ÷ 4</b> as a decimal?' +
+        tableView([['Step', 'Working'], ['Ones', '5 ÷ 4 = 1, remainder 1'], ['Tenths', '10 ÷ 4 = 2, remainder 2'], ['Hundredths', '20 ÷ 4 = 5']]),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '1.25', ok: true, why: '5 ÷ 4 = 1.25 — keep dividing past the point by bringing down zeros (5 = 5.00). Check: 1.25 × 4 = 5 ✓. This is also the fraction 5/4 as a decimal.' },
+        { t: '1.1', why: 'That stops after one decimal place with remainder ignored. Continue: the remainder 2 tenths is 20 hundredths, and 20 ÷ 4 = 5.' },
+        { t: '0.8', why: '0.8 is 4 ÷ 5, the division flipped. Here 5 is shared into 4 parts, so each part is more than 1.' } ]) },
+    { title: 'Splitting the bill', hint: '₹' + '450' + ' ÷ 4: halve twice — 450 ÷ 2 = 225, then 225 ÷ 2.',
+      prompt: 'Four friends split a bill of <b>₹450</b> equally. How much does each pay?' +
+        bars([['friend 1', 112], ['friend 2', 112], ['friend 3', 112], ['friend 4', 112]]),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '₹112.50', ok: true, why: '450 ÷ 4 = 112.5, written as money: ₹112.50. The .5 is 50 paise — decimals and paise are the same idea (100 paise = ₹1).' },
+        { t: '₹112.05', why: '112.05 × 4 = 448.2, not 450. The remainder is half a rupee = 50 paise, so ₹112.50.' },
+        { t: '₹115', why: '115 × 4 = 460, too much. Estimate: 450 ÷ 4 is a little more than 440 ÷ 4 = 110, and exactly 112.5.' } ]) }
+    ];
+  } },
+{ icon: '🥄', name: 'Dividing by a Decimal', concept: 'Shift both points: make the divisor whole',
+  recap: 'Multiply dividend and divisor by the same power of 10 until the divisor is whole: 4.8 ÷ 0.6 = 48 ÷ 6 = 8. The quotient does not change.',
+  steps: () => {
+    const v = pick([[3.6, 0.12, 30], [4.5, 0.15, 30], [5.6, 0.14, 40]]);
+    return [
+    { title: 'How many 0.6 scoops in 4.8?', hint: 'Measure both in tenths: 4.8 = 48 tenths, 0.6 = 6 tenths. Now it is 48 ÷ 6.',
+      prompt: 'A jar holds <b>4.8 kg</b>; each scoop is <b>0.6 kg</b>. How many scoops?',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Division', '× 10 top and bottom', 'Quotient'],
+          ['4.8 ÷ 0.6', '48 ÷ 6', '8'],
+          ['1.44 ÷ 0.12', '144 ÷ 12', '12'],
+          ['7.5 ÷ 0.25', '750 ÷ 25', '30']]) +
+        eq('Shift <b>both</b> decimal points the same number of places — like simplifying a fraction, the answer is unchanged. <b>4.8 ÷ 0.6 = 8 scoops</b>.')) },
+    { title: 'Shift and divide', hint: 'Multiply both by 100: ' + v[0] + ' ÷ ' + v[1] + ' becomes ' + Math.round(v[0] * 100) + ' ÷ ' + Math.round(v[1] * 100) + '.',
+      prompt: 'Set the value of <b>' + v[0] + ' ÷ ' + v[1] + '</b>.',
+      render: (a, api) => stepperStep(a, api, { start: v[2] - 12, min: 0, max: 60, target: v[2],
+        valLabel: x => 'quotient ' + x,
+        render: x => eq(v[0] + ' ÷ ' + v[1] + ' = ' + Math.round(v[0] * 100) + ' ÷ ' + Math.round(v[1] * 100) + ' &nbsp;·&nbsp; you set <b>' + x + '</b>'),
+        checkWhy: () => v[0] + ' ÷ ' + v[1] + ' = ' + Math.round(v[0] * 100) + ' ÷ ' + Math.round(v[1] * 100) + ' = <b>' + v[2] + '</b>. Check: ' + v[2] + ' × ' + v[1] + ' = ' + v[0] + ' ✓.',
+        tooLow: x => x + ' is too small — check by multiplying back: ' + x + ' × ' + v[1] + ' = ' + (x * v[1]).toFixed(2) + ', short of ' + v[0] + '.',
+        tooHigh: x => x + ' is too big — ' + x + ' × ' + v[1] + ' = ' + (x * v[1]).toFixed(2) + ' overshoots ' + v[0] + '.' }) },
+    { title: 'Dividing by 0.1 and 0.01', hint: 'How many tenths in 5.3? Each one holds 10 tenths. Dividing by 0.1 multiplies by 10.',
+      prompt: 'What is <b>5.3 ÷ 0.1</b>?' +
+        seqView(['5.3 = 53 tenths', 'each scoop 1 tenth', '? scoops'], 2),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '53', ok: true, why: '5.3 contains 53 tenths, so 5.3 ÷ 0.1 = 53. Dividing by 0.1 shifts the point one place right (× 10); dividing by 0.01 shifts two places (× 100). Small scoops, many of them!' },
+        { t: '0.53', why: 'That is 5.3 × 0.1, not divided by 0.1. Dividing by a number below 1 gives an answer bigger than 5.3.' },
+        { t: '5.3', why: 'Dividing by 1 would leave 5.3 unchanged, but 0.1 is ten times smaller than 1, so ten times as many scoops fit: 53.' } ]) },
+    { title: 'Same quotient, shifted points', hint: 'A division keeps its value when both numbers are multiplied by the same power of 10.',
+      prompt: 'Tap <b>every</b> division equal to <b>2.4 ÷ 0.8</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['24 ÷ 8', '240 ÷ 80', '2.4 ÷ 8', '0.24 ÷ 0.08', '24 ÷ 0.8'],
+        ['24 ÷ 8', '240 ÷ 80', '0.24 ÷ 0.08'],
+        '2.4 ÷ 0.8 = 3, and 24 ÷ 8, 240 ÷ 80 and 0.24 ÷ 0.08 all shift both points equally, so all equal 3. But 2.4 ÷ 8 = 0.3 and 24 ÷ 0.8 = 30 shift only one side.',
+        'Both numbers must shift by the same amount. Shifting only one changes the quotient by × 10 or ÷ 10.') }
+    ];
+  } },
+{ icon: '🧾', name: 'Money, Measure & Estimation', concept: 'Decimals in rupees, metres and kilograms; sensible rounding',
+  recap: '₹1 = 100 paise, 1 m = 100 cm, 1 kg = 1000 g — decimals are how we write the smaller units. Estimate first, calculate second, check the size.',
+  steps: () => {
+    const v = pick([[3, 45.5, 136.5], [4, 32.5, 130], [6, 27.5, 165]]);
+    return [
+    { title: 'Units are decimals in disguise', hint: 'The smaller unit becomes the decimal part: 75 cm is 75 hundredths of a metre.',
+      prompt: 'Read these shop measurements as decimals.',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Measurement', 'As a decimal', 'Why'],
+          ['1 m 75 cm', '1.75 m', '75 cm = 75/100 m'],
+          ['2 kg 250 g', '2.250 kg', '250 g = 250/1000 kg'],
+          ['₹40 and 50 paise', '₹40.50', '50 paise = 50/100 rupee'],
+          ['3 litres 500 ml', '3.5 litres', '500 ml = 500/1000 litre']]) +
+        eq('Metric units step by 10, 100, 1000 — exactly the decimal shelves. That is why decimals and measurement fit together.')) },
+    { title: 'Total bill', hint: v[0] + ' × ' + v[1] + ': estimate ' + v[0] + ' × ' + Math.round(v[1]) + ' ≈ ₹' + (v[0] * Math.round(v[1])) + ' first, then compute exactly.',
+      prompt: 'What do <b>' + v[0] + ' kg</b> of apples at <b>₹' + v[1] + ' per kg</b> cost?' +
+        bars([['1 kg ₹' + v[1], Math.round(v[1])], [v[0] + ' kg ≈ ₹' + (v[0] * Math.round(v[1])), Math.round(v[2])]]),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '₹' + v[2].toFixed(2), ok: true, why: v[0] + ' × ' + v[1] + ' = ₹' + v[2].toFixed(2) + '. Estimate check: ' + v[0] + ' × ' + Math.round(v[1]) + ' ≈ ₹' + (v[0] * Math.round(v[1])) + ', so ₹' + v[2].toFixed(2) + ' is exactly the right size.' },
+        { t: '₹' + (v[2] / 10).toFixed(2), why: 'That is ten times too small — the decimal point slipped. Estimate: ' + v[0] + ' kg at about ₹' + Math.round(v[1]) + ' per kg must cost well over ₹100.' },
+        { t: '₹' + (v[1] + v[0]).toFixed(2), why: 'That adds the price and the quantity. Total cost = price per kg × number of kg: ' + v[1] + ' × ' + v[0] + '.' } ]) },
+    { title: 'Ribbon left over', hint: 'Convert to the same unit first: 2.5 m = 250 cm. Then subtract 175 cm.',
+      prompt: 'A ribbon is <b>2.5 m</b> long. <b>175 cm</b> is cut off. How much remains?' +
+        tableView([['Ribbon', 'Cut', 'Left'], ['2.5 m = 250 cm', '175 cm', '250 − 175 = ? cm']]),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '75 cm = 0.75 m', ok: true, why: '250 − 175 = 75 cm, and 75 cm = 0.75 m. Convert to one unit before subtracting — mixing metres and centimetres is the classic trap.' },
+        { t: '0.75 cm', why: 'The 0.75 is in metres, not centimetres: 0.75 m = 75 cm. Always state the unit with a decimal measurement.' },
+        { t: '1.75 m', why: 'That subtracts 0.75 m instead of 175 cm. 175 cm = 1.75 m, and 2.5 − 1.75 = 0.75 m.' } ]) },
+    { title: 'Sensible estimates', hint: 'Round each number to one friendly figure, then compute: 9.9 ≈ 10, 0.49 ≈ 0.5, 51 ≈ 50.',
+      prompt: 'Tap <b>every sensible estimate</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['9.9 × 5 ≈ 50', '0.49 × 200 ≈ 100', '51 × 19 ≈ 100', '3.02 × 4.9 ≈ 15', '198 ÷ 9.9 ≈ 2'],
+        ['9.9 × 5 ≈ 50', '0.49 × 200 ≈ 100', '3.02 × 4.9 ≈ 15'],
+        '10 × 5 = 50, 0.5 × 200 = 100 and 3 × 5 = 15 are sensible. But 51 × 19 ≈ 50 × 20 = 1000 (not 100), and 198 ÷ 9.9 ≈ 200 ÷ 10 = 20 (not 2) — both are out by × 10.',
+        'Round to friendly numbers and watch the size: 50 × 20 is a thousand, and 200 ÷ 10 is twenty. Place-value slips are what estimation catches.') }
+    ];
+  } },
+{ icon: '📅', name: 'Calendar Counter: Leap Years', concept: '365.2422 days a year, and the 4 / 100 / 400 rule',
+  recap: 'Earth takes about 365.2422 days to orbit the Sun. The extra ≈ 0.2422 day × 4 ≈ 1 day, so every 4th year gets Feb 29 — except century years, unless divisible by 400.',
+  steps: () => {
+    const v = pick([[2025, 2028], [2026, 2028], [2029, 2032]]);
+    return [
+    { title: 'The year is not a whole number of days', hint: 'The leftover 0.2422 day is about a quarter day. Four quarters make about one whole day.',
+      prompt: 'Why does February sometimes have <b>29 days</b>?',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Fact', 'Number'],
+          ['One orbit of Earth', '≈ 365.2422 days'],
+          ['Leftover each year', '0.2422 day ≈ 1/4 day'],
+          ['Leftover in 4 years', '4 × 0.2422 = 0.9688 day ≈ 1 day'],
+          ['Fix', 'add 1 day: Feb 29, a leap year']]) +
+        eq('Without leap days the calendar would drift by a day every 4 years — seasons would slowly slide. The decimal <b>0.2422</b> is why the calendar needs fixing.')) },
+    { title: 'Next leap year', hint: 'Leap years are divisible by 4: 2024 was one, so add 4 each time (no century year nearby).',
+      prompt: 'It is <b>' + v[0] + '</b>. Step to the <b>next leap year</b>.',
+      render: (a, api) => stepperStep(a, api, { start: v[0], min: 2020, max: 2040, target: v[1],
+        valLabel: x => 'year ' + x,
+        render: x => seqView([2024, 2028, 2032, 2036], 1) +
+          eq('Year <b>' + x + '</b>: ' + x + ' ÷ 4 = ' + (x % 4 === 0 ? (x / 4) + ' exactly ✓' : 'not whole ✗')),
+        checkWhy: () => '<b>' + v[1] + '</b> is divisible by 4 (' + v[1] + ' ÷ 4 = ' + (v[1] / 4) + ') and is not a century year, so it is the next leap year — February ' + v[1] + ' will have 29 days.',
+        tooLow: x => x + ' is not the next leap year — check divisibility by 4: leap years near now are 2024, 2028, 2032, …',
+        tooHigh: x => x + ' is a leap year, but an earlier one comes first after ' + v[0] + '. Leap years step by 4.' }) },
+    { title: 'The century trap', hint: 'Century years need divisibility by 400, not just by 4. Test 1900, 2000 and 2100 against 400.',
+      prompt: 'Which of these century years <b>was / will be a leap year</b>?' +
+        tableView([['Year', '÷ 4', '÷ 400'], ['1900', '475 ✓', 'not whole ✗'], ['2000', '500 ✓', '5 ✓'], ['2100', '525 ✓', 'not whole ✗']]),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '2000 only', ok: true, why: 'Century years are leap only if divisible by 400: 2000 ÷ 400 = 5 ✓, but 1900 and 2100 fail. The leftover is 0.2422, slightly less than 1/4, so adding a day every 4 years over-corrects — skipping 3 century leaps in 400 years fixes it.' },
+        { t: 'All three — all divisible by 4', why: 'Divisible by 4 is not enough for century years. 1900 was not a leap year and 2100 will not be; only 2000 (÷ 400) qualifies.' },
+        { t: 'None of them', why: '2000 ÷ 400 = 5 exactly, so 2000 was a leap year — February 2000 had 29 days.' } ]) },
+    { title: 'Leap or not?', hint: 'Rule: divisible by 4 → leap, unless divisible by 100 but not by 400.',
+      prompt: 'Tap <b>every leap year</b>, then check.',
+      render: (a, api) => multiStep(a, api, [2024, 2026, 2040, 2100, 2400], [2024, 2040, 2400],
+        '2024 and 2040 are divisible by 4 (not centuries) ✓. 2400 ÷ 400 = 6 ✓ leap. But 2026 is not divisible by 4, and 2100 is a century not divisible by 400 — both common years of 365 days.',
+        'Apply the full rule: ÷ 4 yes, but century years also need ÷ 400. One stone is a century trap.') },
+    { title: 'Estimating the drift', hint: '0.2422 × 100 ≈ 24.22 — about 24 extra days in a century if never corrected.',
+      prompt: 'Without any leap days, about how far would the calendar drift in <b>100 years</b>?' +
+        tableView([['Leftover per year', 'In 100 years'], ['0.2422 day', '100 × 0.2422 = ?']]),
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'About 24 days', ok: true, why: '100 × 0.2422 = 24.22 days — nearly a month of drift per century. Leap days (24 or 25 per century, with the century rule) cancel almost all of it.' },
+        { t: 'About 2.4 days', why: 'That is 10 × 0.2422 — the drift in 10 years. For 100 years multiply by 100: 24.22 days.' },
+        { t: 'About 242 days', why: 'That multiplies by 1000. 0.2422 × 100 moves the point two places: 24.22 days.' } ]) }
+    ];
+  } },
+{ icon: '👑', name: 'Boss: Grocery Master', concept: 'Mixed gates: multiply, divide, convert, estimate, calendar',
+  recap: 'Grocery Master! Place value, fraction ↔ decimal, decimal × and ÷ (shift both points), money and measure, estimation, and the leap-year rule — decimals beyond the point, mastered.',
+  steps: () => {
+    const v = pick([[0.75, 3, 4], [0.6, 3, 5], [0.8, 4, 5]]);
+    return [
+    { title: 'The master shopping list', hint: 'Every gate is a skill from the journey. Estimate the size before computing.',
+      prompt: 'The Boss shop has <b>five mixed gates</b>. Here is your list.',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Gate', 'Key you learned'],
+          ['Unit-price gate', 'divide, shift both points'],
+          ['Fraction gate', 'decimal = fraction over 100, simplify'],
+          ['True-or-false gate', 'estimate the size first'],
+          ['Change gate', 'money decimals, subtract carefully'],
+          ['Calendar gate', '÷ 4, century needs ÷ 400']]) +
+        eq('Five gates, five keys. Fill the basket!'), 'Start shopping ▶') },
+    { title: 'Gate 1: unit price', hint: 'Price per kg = total ÷ kg. Shift both points × 10: 67.5 ÷ 1.5 becomes 675 ÷ 15.',
+      prompt: '<b>1.5 kg</b> of tomatoes cost <b>₹67.5</b>. Set the price <b>per kg</b> in rupees.',
+      render: (a, api) => stepperStep(a, api, { start: 35, min: 0, max: 90, target: 45,
+        valLabel: x => '₹' + x + '/kg',
+        render: x => eq('67.5 ÷ 1.5 = 675 ÷ 15 &nbsp;·&nbsp; you set <b>₹' + x + ' per kg</b> &nbsp;·&nbsp; check: ' + x + ' × 1.5 = ₹' + (x * 1.5)),
+        checkWhy: () => '67.5 ÷ 1.5 = 675 ÷ 15 = <b>₹45 per kg</b>. Check: 45 × 1.5 = 67.5 ✓. Shifting both points made the divisor whole without changing the quotient.',
+        tooLow: x => '₹' + x + '/kg is too low — ' + x + ' × 1.5 = ₹' + (x * 1.5) + ', short of ₹67.5.',
+        tooHigh: x => '₹' + x + '/kg is too high — ' + x + ' × 1.5 = ₹' + (x * 1.5) + ' overshoots ₹67.5.' }) },
+    { title: 'Gate 2: decimal to fraction', hint: v[0] + ' = ' + Math.round(v[0] * 100) + '/100. Simplify by the common factor ' + (Math.round(v[0] * 100) / v[1]) + '.',
+      prompt: 'Which fraction equals <b>' + v[0] + '</b> in simplest form?' +
+        tableView([['Decimal', 'Over 100', 'Simplify'], [String(v[0]), Math.round(v[0] * 100) + '/100', 'divide top and bottom by ' + (Math.round(v[0] * 100) / v[1])]]),
+      render: (a, api) => choiceStep(a, api, [
+        { t: v[1] + '/' + v[2], ok: true, why: v[0] + ' = ' + Math.round(v[0] * 100) + '/100 = ' + v[1] + '/' + v[2] + ' after simplifying. And back again: ' + v[1] + ' ÷ ' + v[2] + ' = ' + v[0] + ' ✓ — fraction and decimal are two labels for one amount.' },
+        { t: Math.round(v[0] * 100) + '/10', why: Math.round(v[0] * 100) + '/10 = ' + (v[0] * 10) + ', ten times too big. Two decimal places means denominator 100.' },
+        { t: v[2] + '/' + v[1], why: 'That flips the fraction: ' + v[2] + '/' + v[1] + ' is greater than 1, but ' + v[0] + ' is less than 1. The smaller number goes on top.' } ]) },
+    { title: 'Gate 3: true or false?', hint: 'Estimate each one first: 0.4 × 0.5 ≈ 0.2; 6 ÷ 0.5 = 12 halves.',
+      prompt: 'Tap <b>every true statement</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['0.4 × 0.5 = 0.2', '6 ÷ 0.5 = 3', '1.25 × 8 = 10', '0.1 + 0.2 = 0.3 exactly', '3.6 ÷ 0.9 = 4'],
+        ['0.4 × 0.5 = 0.2', '1.25 × 8 = 10', '0.1 + 0.2 = 0.3 exactly', '3.6 ÷ 0.9 = 4'],
+        'All true except 6 ÷ 0.5: there are 12 halves in 6, so 6 ÷ 0.5 = 12, not 3. The rest check out: 0.4 × 0.5 = 0.20, 1.25 × 8 = 10, 0.1 + 0.2 = 0.3 and 3.6 ÷ 0.9 = 36 ÷ 9 = 4.',
+        'One statement halves when it should double: dividing by 0.5 counts how many halves fit — more than the number itself.') },
+    { title: 'Gate 4: change from ₹200', hint: 'Total first: 3 × 42.5 = 127.5. Then 200 − 127.5, aligning decimal points.',
+      prompt: 'Meera buys <b>3 packets at ₹42.50</b> and pays with <b>₹200</b>. Her change?' +
+        tableView([['Item', 'Cost'], ['3 × ₹42.50', '₹127.50'], ['Paid', '₹200.00'], ['Change', '200.00 − 127.50 = ?']]),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '₹72.50', ok: true, why: '3 × 42.50 = 127.50, and 200.00 − 127.50 = 72.50. Align the decimal points (₹200 = ₹200.00) so paise subtract from paise.' },
+        { t: '₹73.50', why: 'Check the subtraction: 200 − 127 = 73, but the extra 0.50 brings it to 72.50. Borrow carefully across the point.' },
+        { t: '₹72.05', why: 'The 50 paise became 5 paise — a place-value slip. 0.50 is fifty hundredths, written ₹72.50.' } ]) },
+    { title: 'Gate 5: the calendar till', hint: 'Apply the full rule to each year: ÷ 4, and centuries need ÷ 400.',
+      prompt: 'A diary printer must mark leap years. Tap <b>every leap year</b>, then check.',
+      render: (a, api) => multiStep(a, api, [2032, 2050, 2200, 2000, 2028], [2032, 2000, 2028],
+        '2032 and 2028 are divisible by 4; 2000 is divisible by 400. 2050 is not divisible by 4, and 2200 is a century not divisible by 400. 👑 Grocery Master — basket full, calendar correct!',
+        'Two traps: a year not divisible by 4, and a century year (2200) that fails the ÷ 400 test.') }
+    ];
+  } }
+];
+
+function totalStars() { return stars.reduce((x, y) => x + y, 0); }
+function town() {
+  hearts = 3; hud(); say('');
+  g.innerHTML = '<h2>🧾 Grocery Town</h2>' +
+    '<p class="sub">Part 2 Chapter 4: Another Peek Beyond the Point · Multiply, divide and date decimals through 8 places. ⭐ ' + totalStars() + ' of 24</p>';
+  const map = add('', 'div', 'map');
+  STAGES.forEach((s, i) => {
+    add('<span class="place-icon">' + s.icon + '</span><span class="place-name">' + (i + 1) + '. ' + s.name + '</span>' +
+        '<small>' + s.concept + '</small><span class="place-stars">' + ('⭐'.repeat(stars[i] || 0) || '☆☆☆') + '</span>',
+      'button', 'place', () => startStage(i), map);
+  });
+  add('➡️ Part 2 Chapter 5: Connecting the Dots', 'button', 'wide', () => { location.href = 'class7-part2-chapter-5.html'; });
+}
+function startStage(i) {
+  stageIdx = i; stepIdx = 0; hearts = 3; replayStage = (stars[i] || 0) > 0;
+  steps = STAGES[i].steps();
+  renderStep();
+}
+function renderStep() {
+  tried = false; solved = false; hud(); say('');
+  const s = STAGES[stageIdx], step = steps[stepIdx];
+  g.innerHTML = '';
+  add('<div class="stage-head"><span>' + s.icon + ' ' + s.name + '</span><span class="stage-count">Step ' + (stepIdx + 1) + ' of ' + steps.length + '</span></div>' +
+      '<div class="pbar"><div class="pfill" style="width:' + Math.round(stepIdx / steps.length * 100) + '%"></div></div>' +
+      '<h3 class="step-title">' + step.title + '</h3><p class="prompt">' + step.prompt + '</p>');
+  const arena = add('', 'div', 'arena');
+  const controls = add('', 'div', 'controls');
+  const api = {
+    nudge: t => { if (!solved) say('💡 ' + t); },
+    bad: t => {
+      if (solved) return;
+      tried = true; hearts--; hud(); say('❌ ' + t);
+      if (hearts <= 0) stageFail();
+    },
+    ok: t => {
+      if (solved) return;
+      solved = true;
+      if (t) { coins += (replayStage || tried) ? 5 : 10; hud(); say('✅ ' + t); confetti(12); }
+      const last = stepIdx === steps.length - 1;
+      const b = add(last ? '🏁 Finish ' + s.name : 'Next ▶', 'button', 'next-btn', () => {
+        if (!last) { stepIdx++; renderStep(); } else finishStage();
+      }, controls);
+      b.focus({ preventScroll: true });
+    }
+  };
+  step.render(arena, api);
+  add('💡 Hint', 'button', 'hint-btn', () => { if (!solved) say('💡 ' + step.hint); }, controls);
+}
+function stageFail() {
+  g.innerHTML = '<div class="emo">💪</div><h3>So close!</h3><p>The gate closed, but every builder tries again. Revisit the pictures — they hold the trick.</p>';
+  say('');
+  add('↻ Try ' + STAGES[stageIdx].name + ' again', 'button', 'wide', () => startStage(stageIdx));
+  add('🏠 Back to the town map', 'button', 'wide', town);
+}
+function finishStage() {
+  const s = STAGES[stageIdx];
+  stars[stageIdx] = Math.max(stars[stageIdx] || 0, hearts);
+  save(); hud(); confetti(26);
+  const allDone = stars.every(v => v > 0);
+  g.innerHTML = '<div class="emo finish-emo">' + s.icon + '</div><h3>' + s.name + ' complete! ' + '⭐'.repeat(hearts) + '</h3>' +
+    '<p class="recap">🧠 <b>Remember:</b> ' + s.recap + '</p>' +
+    '<p class="sub">Town stars: ⭐ ' + totalStars() + ' of 24 · 🪙 ' + coins + '</p>';
+  say(allDone ? '🏆 Congratulations! Town complete — you have ' + totalStars() + ' of 24 stars!' :
+                '✅ ' + s.name + ' complete! You have ' + totalStars() + ' of 24 stars.');
+  const next = (stageIdx + 1) % STAGES.length;
+  add('🚀 Next place: ' + STAGES[next].icon + ' ' + STAGES[next].name, 'button', 'wide', () => startStage(next));
+  add('🏠 Town map', 'button', 'wide', town);
+  add('↻ Replay ' + s.name + ' (new numbers!)', 'button', 'wide', () => startStage(stageIdx));
+  if (allDone) add('➡️ Part 2 Chapter 5: Connecting the Dots', 'button', 'wide', () => { location.href = 'class7-part2-chapter-5.html'; });
+}
+
+
 // --- No guest mode (Dibin, 2026-12-27) ---
-// Class 7 Part 2 Chapter 4 Grocery Till (updated game): Premium, Class 7 Pack/PIN/Admin/Free Mode after login.
+// Class 7 Part 2 Chapter 4: Another Peek Beyond the Point: Premium, Class 7 Pack/PIN/Admin/Free Mode after login. Guest = login screen, never play.
 function readGateAccess(){try{var school=JSON.parse(localStorage.getItem('dpMathSchoolSession_v1')||'null');if(school&&school.expiresAt&&Date.now()<Number(school.expiresAt))return 'full'}catch(e){}
 try{var rec=JSON.parse(localStorage.getItem('dp3dAccess_v1')||'null');if(rec&&rec.expiresAt&&Date.now()<Number(rec.expiresAt)){if(rec.class7===true)return 'full';return 'premium'}}catch(e){}return 'login'}
-function gateShow(html){$('gameCard').style.display='none';var g=$('gate');g.style.display='block';g.innerHTML=html}
-function loginGate(){gateShow('<div class="num">🔐</div><h2>Login required</h2>🧺 Grocery Till is for registered members. Class 7 Part 2 Chapter 4 is Premium after login/register.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.'+
-'<button class="wide" id="gateLogin">🔐 Login / Register Free</button><button class="wide" onclick="location.href=\'./\'">← Back to DP MATH WORLD</button>');
-$('gateLogin').onclick=function(){try{sessionStorage.setItem('dpPendingView_v1','class7-part2-town-4')}catch(e){}location.href='./#member-login'}}
-function premiumGate(){gateShow('<div class="num">🔒</div><h2>Premium chapter</h2>🧺 Class 7 Part 2 Chapter 4 Grocery Till is a Premium chapter, like the chapter quiz. Chapters 1–2 are free to play.'+
-'<button class="wide" id="gatePremium">⭐ Go Premium — Class 7 Pack ₹99/month</button>'+
-'<button class="wide" onclick="location.href=\'class7-chapter-2.html\'">🆓 Play Chapter 2 (Free)</button>'+
-'<button class="wide" onclick="location.href=\'./#portal\'">← Class 7 Chapters</button>');
-$('gatePremium').onclick=function(){window.open('https://wa.me/919747955576?text='+encodeURIComponent('Namaste, I want the DP MATH WORLD Class 7 Premium Pack (₹99/month).'),'_blank')}}
-function gateScreen(){const a=readGateAccess();if(a==='full')next();else if(a==='premium')premiumGate();else loginGate()}
+function loginGate(){hud();g.innerHTML='';say('');
+add('🔐','div','num');add('<h2>Login required</h2>🏘️ Grocery Town is for registered members. Class 7 Part 2 Chapter 4: Another Peek Beyond the Point is a Premium chapter, like the chapter quiz.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.');
+add('🔐 Login / Register Free','button','wide',()=>{try{sessionStorage.setItem('dpPendingView_v1','class7-part2-town-4')}catch(e){}location.href='./#member-login'});
+add('← Back to DP MATH WORLD','button','wide',()=>{location.href='./'})}
+function premiumGate(){hud();g.innerHTML='';say('');
+add('🔒','div','num');add('<h2>Premium chapter</h2>🏘️ Class 7 Part 2 Chapter 4: Another Peek Beyond the Point Grocery Town is a Premium chapter, like the chapter quiz. Chapters 1–2 are free to play.');
+add('⭐ Go Premium — Class 7 Pack ₹99/month','button','wide',()=>{window.open('https://wa.me/919747955576?text='+encodeURIComponent('Namaste, I want the DP MATH WORLD Class 7 Premium Pack (₹99/month).'),'_blank')});
+add('🆓 Play Chapter 1 (Free)','button','wide',()=>{location.href='class7-chapter-1.html'});
+add('← Class 7 Chapters','button','wide',()=>{location.href='./#portal'})}
+function gateScreen(){const a=readGateAccess();if(a==='full')town();else if(a==='premium')premiumGate();else loginGate()}
+$('home').onclick=gateScreen;
 gateScreen();
-</script><script src="town-shell.js?v=20261228-townshell1" defer></script><script src="town-audio.js?v=20261228-townshell1" defer></script>
+</script>
+<script src="town-shell.js?v=20261228-townc7games" defer></script><script src="town-audio.js?v=20261228-townc7games" defer></script>
 </body></html>

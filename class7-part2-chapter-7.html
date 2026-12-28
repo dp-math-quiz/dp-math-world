@@ -1,8 +1,12 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Class 7 Part 2 Chapter 7: Finding the Unknown — Balance Shop Game | DP MATH WORLD</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Class 7 Part 2 Part 2 Chapter 7: Finding the Unknown — Balance Town Game | DP MATH WORLD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <meta name="robots" content="noindex">
+<meta name="claude:search" content="A game journey through 8 places for CBSE Class 7 Finding the Unknown: learn the chapter concepts by playing, guided then independent, with a boss level.">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#059669;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#e91e63;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}}
 :root[data-theme=dark]{color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}
 *{box-sizing:border-box}
@@ -33,50 +37,623 @@ button:disabled{opacity:.45;box-shadow:none}
 #msg{font-weight:700;min-height:2.6em;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:10px 14px;backdrop-filter:blur(10px)}
 @media(max-width:560px){#hud{padding:7px 7px}#home{padding:9px 10px}#st{padding:6px 8px;font-size:.92rem}main{padding:10px 10px 14px}.card{padding:18px 12px}button{padding:11px 14px}.back{font-size:.8rem;padding:9px 8px}}
 @media(prefers-reduced-motion:reduce){.emo{animation:none}button{transition:none}}
-
-.c{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:10px;margin:8px 0}
-#ctl button{width:auto;display:inline-block}#view button{width:auto;display:inline-block}
-#gate{display:none}.navlinks{margin-top:10px}#ask{font-weight:800;font-size:1.1rem}
-button.on{background:#e8590c}
-.dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}</style><link rel="stylesheet" href="town-shell.css?v=20261228-townshell1"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script></head><body><main>
+.dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}
+.bars{text-align:left;margin:8px auto;max-width:520px}.bar-row{display:flex;align-items:center;gap:8px;margin:6px 0}.bar-lab{width:110px;text-align:right;font-weight:700;font-size:.9em}.bar-track{flex:1;background:var(--glass2);border:1px solid var(--line);border-radius:999px;height:22px;overflow:hidden}.bar-fill{height:100%;background:var(--grad);border-radius:999px;min-width:8px}.bar-val{width:64px;font-weight:800}
+.rgrid{display:grid;gap:3px;justify-content:center;margin:8px auto}.rcell{width:26px;height:26px;border-radius:6px;background:linear-gradient(135deg,rgba(233,30,99,.55),rgba(37,99,235,.55));border:1px solid var(--line)}
+.shapebox{margin:8px auto;max-width:420px}.shapebox svg{width:100%;height:auto;max-height:150px}.shape-lab{font-weight:700;margin-top:4px}
+.seqrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.seqchip{background:var(--glass2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800}.seqchip.hl{background:var(--grad);color:#fff}
+table.dp-tab{margin:8px auto;border-collapse:collapse;background:var(--glass2);border-radius:12px;overflow:hidden}table.dp-tab th,table.dp-tab td{padding:8px 14px;border:1px solid var(--line);font-weight:700}
+</style><link rel="stylesheet" href="town-shell.css?v=20261228-townc7games"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script><style>
+/* Pilot game journey styles (Class 8 Ch.1) — theme-aware, phone-first */
+.card{justify-content:flex-start;padding:16px 16px 14px}
+.sub{color:var(--mut);font-weight:600;margin:.2em 0 .6em}
+.map{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:6px 0 4px}
+@media(min-width:640px){.map{grid-template-columns:repeat(4,1fr)}}
+.place{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;color:var(--ink);
+  background:var(--glass2);border:1px solid var(--line);border-radius:16px;padding:12px 8px;margin:0;
+  box-shadow:0 8px 22px rgba(10,16,60,.10)}
+.place:hover{border-color:var(--acc)}
+.place-icon{font-size:1.7rem;line-height:1.1}
+.place-name{font-weight:800;font-size:.95rem;line-height:1.2}
+.place small{color:var(--mut);font-weight:600;font-size:.76rem;line-height:1.25}
+.place-stars{font-size:.85rem;letter-spacing:2px}
+.stage-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800}
+.stage-count{color:var(--mut);font-size:.85rem;white-space:nowrap}
+.pbar{height:9px;border-radius:99px;background:var(--glass2);border:1px solid var(--line);overflow:hidden;margin:8px 0 4px}
+.pfill{height:100%;background:var(--grad);border-radius:99px;transition:width .4s}
+.step-title{margin:.35em 0 .1em;font-size:1.18rem}
+.prompt{margin:.2em 0 .4em;font-size:1.02rem}
+.arena{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0 2px}
+.arena-view{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.eq{font-weight:700;font-size:1rem;line-height:1.45}
+.eq small{color:var(--mut);font-weight:600}
+.tgrid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;width:min(228px,68vw);aspect-ratio:1}
+.tgrid-rect{width:min(300px,80vw);aspect-ratio:8/6}
+.tile{border-radius:22%;background:linear-gradient(145deg,#22c55e,#15803d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);animation:tilepop .35s both}
+.tile-new{background:linear-gradient(145deg,#fb923c,#ea580c)}
+@keyframes tilepop{from{transform:scale(.4);opacity:0}}
+.cube{position:relative;width:190px;height:168px;margin:26px 0 0 -30px}
+.clayer{position:absolute;left:34px;bottom:6px;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;width:118px;aspect-ratio:1}
+.ctile{border-radius:18%;background:linear-gradient(145deg,#38bdf8,#2563eb);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.chips{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 10px;
+  border-radius:13px;font-weight:800;font-size:1.15rem;color:var(--ink);background:var(--glass2);
+  border:2px solid var(--line)}
+.chip-btn{margin:0;box-shadow:none}
+.chip-paired{background:linear-gradient(145deg,#22c55e,#15803d);color:#fff;border-color:transparent}
+.chip-lonely{background:linear-gradient(145deg,#fb923c,#ea580c);color:#fff;border-color:transparent;animation:pulse 1.1s infinite}
+.chip-sel{border-color:var(--acc);transform:scale(1.12)}
+.chip-x{color:var(--mut);font-weight:800}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.nline{position:relative;width:min(420px,88vw);height:74px;margin-top:6px}
+.nline-bar{position:absolute;left:4%;right:4%;top:34px;height:6px;border-radius:99px;background:var(--grad)}
+.nline-end{position:absolute;top:44px;font-weight:800;line-height:1.15}
+.nline-end small{color:var(--mut);font-weight:700}
+.nline-mark{position:absolute;top:0;transform:translateX(-50%);font-weight:800;color:var(--acc);line-height:1.15}
+.opts{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;width:100%}
+.opt{min-width:104px;padding:13px 16px;margin:0;font-size:1.05rem;color:var(--ink);
+  background:var(--glass2);border:2px solid var(--line);border-radius:15px;box-shadow:0 6px 16px rgba(10,16,60,.10)}
+.opt:hover{border-color:var(--acc)}
+.opt-ok{background:linear-gradient(145deg,#22c55e,#15803d)!important;color:#fff!important;border-color:transparent!important;opacity:1!important}
+.opt-bad{opacity:.4}
+.stone{min-width:58px;border-radius:46% 54% 52% 48%/54% 46% 54% 46%}
+.stone-on{background:linear-gradient(145deg,#f59e0b,#d97706)!important;color:#fff!important;border-color:transparent!important}
+.stepper{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.step-btn{width:52px;height:52px;margin:0;padding:0;font-size:1.6rem;border-radius:50%}
+.step-val{font-weight:800;font-size:1.15rem;min-width:92px}
+.check-btn{margin:0;padding:13px 20px;font-size:1.02rem}
+.controls{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;min-height:50px}
+.next-btn{margin:0;padding:13px 26px;font-size:1.05rem;background:linear-gradient(135deg,#16a34a,#2563eb)}
+.hint-btn{margin:0;color:var(--ink);background:var(--glass2);border:1px solid var(--line);box-shadow:none}
+.recap{background:var(--glass2);border:1px solid var(--line);border-left:6px solid #16a34a;border-radius:14px;padding:12px 14px;text-align:left}
+.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none;z-index:9998}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+#msg{min-height:2.4em}
+@media(max-width:560px){
+  .card{padding:13px 11px 11px}
+  .place{padding:9px 6px}.place-icon{font-size:1.45rem}.place-name{font-size:.88rem}
+  .opt{min-width:92px;padding:12px 12px}
+  .cube{width:170px;height:150px}
+  .prompt{font-size:.98rem}
+}
+@media(prefers-reduced-motion:reduce){.tile,.chip-lonely,.pop{animation:none}.pfill{transition:none}}
+/* compact phone fit: play screen without scrolling */
+.card{flex:1;justify-content:center}
+@media(max-width:560px){
+  main{padding:8px 9px 10px}
+  .dp-brand{padding:6px 9px;margin-bottom:7px}
+  #hud{flex-wrap:nowrap;padding:6px 7px}
+  #hud>span{flex-wrap:nowrap;gap:5px}
+  .back{font-size:.78rem;padding:8px 7px}
+  #home{padding:8px 9px;font-size:.9rem}
+  #st{font-size:.85rem;padding:6px 8px;white-space:nowrap}
+  .dp-howto{padding:8px 12px;margin:7px 0}
+  .dp-howto summary{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card{margin:8px 0 8px;padding:12px 11px 10px}
+  #g h2{font-size:1.32rem;line-height:1.25}
+  .sub{font-size:.9rem}
+  .map{gap:7px}
+  .place{padding:7px 5px;gap:0}
+  .place-icon{font-size:1.25rem}
+  .place-name{font-size:.85rem}
+  .place small{font-size:.7rem}
+  .place-stars{font-size:.75rem}
+  .wide{padding:11px 14px;margin:7px 5px}
+  .tgrid{width:min(196px,56vw)}
+  .tgrid-rect{width:min(280px,78vw)}
+  .step-btn{width:46px;height:46px}
+  .check-btn{padding:11px 16px}
+  .controls{min-height:44px;margin-top:7px}
+  .chip{min-width:48px;height:48px}
+  .cube{height:140px;margin-top:20px}
+  #msg{min-height:2.2em;padding:8px 12px}
+}
+@media(max-width:560px){.dp-brand{margin-bottom:6px}.card{margin:6px 0 7px}#msg{min-height:2em}}
+@media(min-width:561px){.cube{height:150px;margin-top:20px}.card{padding:14px 16px 12px}}
+@media(max-width:560px){main{padding-bottom:6px}.dp-howto{margin:6px 0}}
+.finish-emo{font-size:2.5rem;line-height:1.15}
+.nline-end{text-align:left}.nline-end:last-child{text-align:right}
+@media(max-width:560px){.finish-emo{font-size:2.1rem}.recap{padding:10px 12px;font-size:.95rem}}
+</style></head><body><main>
 <div class="dp-brand"><img src="images/dp-logo.svg" alt="DP MATH WORLD logo"><span><span class="dp-brand-name">DP MATH WORLD</span><br><span class="dp-brand-sub">🏘️ Maths Town · Maths Made Easy</span></span><button type="button" class="dp-theme-btn" aria-label="Switch theme">☀️</button></div>
-<div id="hud"><span><a class="back" href="./#portal">← Class 7 Chapters</a></span><span id="st">⚖️ Balance Shop</span></div>
-<div class="card" id="gameCard"><b id="hud2"></b><div class="c" id="ask"></div><div class="c" id="view"></div><div id="ctl"></div><div id="msg" role="status"></div>
-<div class="navlinks"><button class="wide" onclick="location.href='class7-part2-chapter-6.html'">⬅️ Part 2 Chapter 6: Constructions and Tilings</button>
-</div>
-</div>
-<div class="card" id="gate"></div>
-<details class="dp-howto"><summary>▶ How to play — Balance Shop</summary><p>Read the instruction on screen, then tap, choose or build your answer as the game asks. Watch the message after each move — it tells you if you are right. Sound is ON; tap 🔊 to turn it off.</p><p class="dp-howto-ml">സ്ക്രീനിലെ നിർദ്ദേശം വായിച്ച്, game ചോദിക്കുന്നതുപോലെ ഉത്തരം തിരഞ്ഞെടുക്കുകയോ ഉണ്ടാക്കുകയോ ചെയ്യൂ. ഓരോ നീക്കത്തിനും ശേഷം വരുന്ന message ശ്രദ്ധിക്കൂ. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details></main><script>
-const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-let score=0,life=3,round=0,lv=0,time=0;
-const say=t=>$('msg').textContent=t,hud=()=>$('hud2').textContent='🪙 '+score+' · Level '+(lv+1)+' · '+'❤️'.repeat(life)+' · ⏱️ '+time;
-function btn(t,f){const b=document.createElement('button');b.textContent=t;b.onclick=f;$('ctl').append(b);return b}
-function next(){lv=Math.min(2,Math.floor(round/3));time=60-lv*10;$('ctl').innerHTML='';hud();setup()}
-function win(){score+=10+Math.ceil(time/5);round++;say('🎉 Well done!'+(round%3===0&&round<9?' Level up!':''));next()}
-function lose(t){life--;say('😮 '+t);if(life>0)return next();time=0;hud();$('ctl').innerHTML='';$('ask').textContent='Game over. Coins: '+score;btn('Play again',()=>{score=round=0;life=3;say('');next()})}
-setInterval(()=>{if(life>0&&time>0&&!document.hidden){time--;hud();if(!time)lose('Time up!')}},1000);
-let L,Rt,x;
-function side(s){return '📦'.repeat(s[0])+' '+'⚪'.repeat(s[1])||'empty'}
-function view(){$('view').innerHTML='<div class="big">'+side(L)+'</div>⚖️ balances<div class="big">'+side(Rt)+'</div>';if(L[0]===1&&!L[1]&&!Rt[0]){$('ctl').innerHTML='';btn('Sell the box: it weighs '+Rt[1],win)}}
-function setup(){x=R(2,5);const a=R(2,3),b=R(1,4);L=lv===0?[1,b]:[a,b];Rt=lv===2?[1,(a-1)*x+b]:[0,L[0]*x+b];
-$('ask').textContent='Find the weight of one 📦. Do the same to both pans until one box is alone. Each ⚪ is 1 kg.';
-btn('Take 1 ⚪ from both',()=>{if(!L[1]||!Rt[1])return say('One pan has no ⚪ left.');L[1]--;Rt[1]--;say('');view()});
-btn('Take 1 📦 from both',()=>{if(L[0]<2||!Rt[0])return say('You cannot do that now.');L[0]--;Rt[0]--;say('');view()});
-btn('Share both pans equally',()=>{const n=L[0];if(n<2||L[1]||Rt[0]||Rt[1]%n)return say('First leave only boxes on one pan.');L[0]=1;Rt[1]/=n;say('Divided both by '+n);view()});view()}
+<div id="hud"><span><a class="back" href="./#portal">← Class 7 Chapters</a><button id="home">🏠 Town</button></span><span id="st"></span></div>
+<details class="dp-howto"><summary>▶ How to play — Balance Town</summary><p>Travel through 8 places in Balance Town. First watch or build the picture, then play the guided move, then solve on your own. Correct moves earn coins; wrong moves lose a heart (💡 Hint is always free). Finish a place to collect up to ⭐⭐⭐, then try the next place. Replay any place for new numbers!</p><p class="dp-howto-ml">8 സ്ഥലങ്ങളിലൂടെ സഞ്ചരിക്കൂ. ആദ്യം ചിത്രം കണ്ടു/ഉണ്ടാക്കി പഠിക്കൂ, പിന്നെ guided ആയി കളിക്കൂ, പിന്നെ സ്വന്തമായി ചെയ്യൂ. ശരിയായാൽ coins, തെറ്റിയാൽ ഒരു heart പോകും (💡 Hint സൗജന്യമാണ്). ഓരോ സ്ഥലവും തീർത്താൽ ⭐⭐⭐ വരെ കിട്ടും. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
+</main><script>
+/* DP MATH WORLD Maths Town game journey Class 7 Part 2 Chapter 7: Finding the Unknown (2026-12-28) pilot pattern */
+const $ = i => document.getElementById(i), g = $('g');
+let coins = 0, hearts = 3, stars = [0,0,0,0,0,0,0,0];
+let stageIdx = 0, stepIdx = 0, steps = [], tried = false, solved = false, replayStage = false;
+try {
+  const s = JSON.parse(localStorage.getItem('dpClass7Part2Town7_v1') || localStorage.getItem('c7p2ch7'));
+  if (s) { coins = s.c || 0; if (s.v === 2 && Array.isArray(s.s)) stars = stars.map((_, i) => s.s[i] || 0); }
+} catch (e) {}
+const hud = () => $('st').textContent = '🪙 ' + coins + '  ' + '❤️'.repeat(Math.max(hearts, 0));
+const say = t => $('msg').innerHTML = t;
+function add(h, tag = 'div', cls, fn, parent) {
+  const e = document.createElement(tag); e.innerHTML = h;
+  if (cls) e.className = cls; if (fn) e.onclick = fn;
+  (parent || g).append(e); return e;
+}
+function save() { try { localStorage.setItem('dpClass7Part2Town7_v1', JSON.stringify({ c: coins, s: stars, v: 2 })); } catch (e) {} }
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function shuffle(a) { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
+function confetti(n) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i = 0; i < (n || 14); i++) {
+    const e = document.createElement('span'); e.className = 'pop';
+    e.textContent = ['🎉', '⭐', '🪙', '🌱'][i % 4];
+    e.style.left = Math.random() * 92 + 'vw'; e.style.animationDelay = Math.random() / 2 + 's';
+    document.body.append(e); setTimeout(() => e.remove(), 2600);
+  }
+}
+
+/* ---------- visual builders (the teaching pictures) ---------- */
+function tileGrid(n, mode) {
+  // mode: 'border' highlights the newest L-shaped border; 'plain' all tiles
+  let cells = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    const border = mode === 'border' && (r === n - 1 || c === n - 1);
+    cells += '<span class="tile' + (border ? ' tile-new' : '') + '"></span>';
+  }
+  return '<div class="tgrid" style="--n:' + n + '" aria-hidden="true">' + cells + '</div>';
+}
+function cubeView(edge, layers) {
+  layers = layers == null ? edge : layers;
+  let out = '<div class="cube" aria-hidden="true">';
+  for (let l = 0; l < layers; l++) {
+    let cells = '';
+    for (let i = 0; i < edge * edge; i++) cells += '<span class="ctile"></span>';
+    out += '<div class="clayer" style="--n:' + edge + ';transform:translate(' + (l * 13) + 'px,' + (-l * 13) + 'px);opacity:' + (0.45 + 0.55 * (l + 1) / Math.max(layers, 1)) + '">' + cells + '</div>';
+  }
+  return out + '</div>';
+}
+function chips(factors, paired, selected) {
+  return '<div class="chips">' + factors.map((f, i) =>
+    '<span class="chip' + (paired && paired[i] ? ' chip-paired' : '') + (selected === i ? ' chip-sel' : '') + '">' + f + '</span>').join('<span class="chip-x">×</span>') + '</div>';
+}
+function numberLine(loSq, hiSq, mark, lo, hi) {
+  const pos = Math.round((mark - loSq) / (hiSq - loSq) * 100);
+  return '<div class="nline" aria-hidden="true"><div class="nline-bar"></div>' +
+    '<span class="nline-end" style="left:0">' + lo + '<br><small>' + lo + '²=' + loSq + '</small></span>' +
+    '<span class="nline-mark" style="left:max(28px,min(calc(100% - 28px),' + pos + '%))">▼<br>√' + mark + '</span>' +
+    '<span class="nline-end" style="right:0">' + hi + '<br><small>' + hi + '²=' + hiSq + '</small></span></div>';
+}
+const eq = t => '<div class="eq">' + t + '</div>';
+
+/* ---------- step interaction helpers ---------- */
+function choiceStep(arena, api, options) {
+  const box = add('', 'div', 'opts', null, arena);
+  shuffle(options).forEach(o => {
+    const b = add(o.t, 'button', 'opt', () => {
+      if (solved) return;
+      if (o.ok) { b.classList.add('opt-ok'); box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(o.why); }
+      else { b.disabled = true; b.classList.add('opt-bad'); api.bad(o.why || 'Look at the picture again and try another one.'); }
+    }, box);
+  });
+}
+function stepperStep(arena, api, cfg) {
+  // cfg: start, min, max, target, render(v)->html, checkWhy(v)->msg, tooLow, tooHigh
+  let v = cfg.start;
+  const view = add('', 'div', 'arena-view', null, arena);
+  const row = add('', 'div', 'stepper', null, arena);
+  const minus = add('−', 'button', 'step-btn', () => { if (!solved && v > cfg.min) { v--; paint(); } }, row);
+  minus.setAttribute('aria-label', 'Decrease');
+  const val = add('', 'span', 'step-val', null, row);
+  const plus = add('+', 'button', 'step-btn', () => { if (!solved && v < cfg.max) { v++; paint(); } }, row);
+  plus.setAttribute('aria-label', 'Increase');
+  add(cfg.checkLabel || '✔ Check my build', 'button', 'check-btn', () => {
+    if (solved) return;
+    if (v === cfg.target) api.ok(cfg.checkWhy(v));
+    else api.bad(v < cfg.target ? cfg.tooLow(v) : cfg.tooHigh(v));
+  }, row);
+  function paint() { val.textContent = cfg.valLabel ? cfg.valLabel(v) : v; view.innerHTML = cfg.render(v); }
+  paint();
+}
+function multiStep(arena, api, items, correct, whyOk, whyBad) {
+  const chosen = new Set();
+  const box = add('', 'div', 'opts opts-stones', null, arena);
+  shuffle(items).forEach(v => {
+    const b = add(String(v), 'button', 'opt stone', () => {
+      if (solved) return;
+      if (chosen.has(v)) { chosen.delete(v); b.classList.remove('stone-on'); }
+      else { chosen.add(v); b.classList.add('stone-on'); }
+    }, box);
+  });
+  add('✔ Check my stones', 'button', 'check-btn', () => {
+    if (solved) return;
+    const ok = chosen.size === correct.length && correct.every(v => chosen.has(v));
+    if (ok) { box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(whyOk); }
+    else api.bad(whyBad);
+  }, arena);
+}
+function demoStep(arena, api, html, btnLabel) {
+  add(html, 'div', 'arena-view', null, arena);
+  add(btnLabel || 'I see it — my turn ▶', 'button', 'check-btn', () => { if (!solved) api.ok(''); }, arena);
+}
+
+/* ---------- the 8 places ---------- */
+
+function bars(pairs){const mx=Math.max(...pairs.map(p=>p[1]),1);return '<div class="bars">'+pairs.map(p=>'<div class="bar-row"><span class="bar-lab">'+p[0]+'</span><span class="bar-track"><span class="bar-fill" style="display:block;width:'+Math.max(4,Math.round(p[1]/mx*100))+'%"></span></span><span class="bar-val">'+p[1]+'</span></div>').join('')+'</div>'}
+function rectView(w,h,lw,lh){const dw=Math.min(w,12),dh=Math.min(h,10);let c='';for(let i=0;i<dw*dh;i++)c+='<span class="rcell"></span>';return '<div class="rgrid" style="grid-template-columns:repeat('+dw+',26px)">'+c+'</div>'+eq((lw||w)+' × '+(lh||h))}
+function shapeView(kind,labels){const P={parallelogram:'70,30 270,30 310,150 110,150',rhombus:'190,15 320,90 190,165 60,90',kite:'190,10 290,80 190,175 90,80',trapezium:'110,35 270,35 320,150 60,150',triangle:'190,20 320,160 60,160',rectangle:'70,35 310,35 310,150 70,150',square:'110,20 270,20 270,165 110,165'};const pts=P[kind]||P.rectangle;return '<div class="shapebox"><svg viewBox="0 0 380 190" role="img" aria-label="'+kind+'"><polygon points="'+pts+'" fill="rgba(124,58,237,.28)" stroke="#e91e63" stroke-width="4" stroke-linejoin="round"/></svg><div class="shape-lab">'+(labels||kind)+'</div></div>'}
+function seqView(items,hl){return '<div class="seqrow">'+items.map((x,i)=>'<span class="seqchip'+(i===hl?' hl':'')+'">'+x+'</span>').join('')+'</div>'}
+function tableView(rows){return '<table class="dp-tab">'+rows.map((r,i)=>'<tr>'+r.map(c=>i?'<td>'+c+'</td>':'<th>'+c+'</th>').join('')+'</tr>').join('')+'</table>'}
+
+const STAGES = [
+{ icon: '❓', name: 'Unknown Gate', concept: 'What an unknown and an equation are',
+  recap: 'An unknown is a number we do not know yet, written as a letter like x. An equation says two sides are equal.',
+  steps: () => {
+    const ctx = pick([['a bag of marbles', 'marbles'], ['a box of pens', 'pens'], ['a pack of cards', 'cards']]);
+    return [
+    { title: 'A letter for a hidden number', hint: 'x is not a mystery forever — it stands for one definite number we must find.',
+      prompt: 'In Balance Town, a letter hides a number. Our job is to unmask it.',
+      render: (a, api) => demoStep(a, api,
+        eq('x + 3 = 10') +
+        eq('x is the <b>unknown</b>. The equals sign says both sides balance.<br>Only x = <b>7</b> makes 7 + 3 = 10 true — that value is the <b>solution</b>.')) },
+    { title: 'Write the unknown', hint: 'Give the hidden number a letter, then write what happens to it.',
+      prompt: eq('There are some ' + ctx[1] + ' in ' + ctx[0] + '. Adding 5 more makes 17 in all.') +
+        'Which equation describes this?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'x + 5 = 17', ok: true, why: 'x ' + ctx[1] + ' plus 5 more equals 17. The equation mirrors the story exactly.' },
+        { t: 'x − 5 = 17', why: 'Minus would mean 5 were taken away. The story adds 5, so it is x + 5.' },
+        { t: '5x = 17', why: '5x means five bags. Here there is one bag with 5 extra ' + ctx[1] + ' added.' } ]) },
+    { title: 'Equation or expression?', hint: 'An equation has an equals sign balancing two sides. An expression is just a phrase.',
+      prompt: eq('Tap <b>every equation</b> (not mere expressions), then check your stones.') + 'Which of these are equations?',
+      render: (a, api) => multiStep(a, api,
+        ['x + 4 = 9', '3x + 2', 'y − 5 = 12', '2a + 7b', 'm ÷ 3 = 6'],
+        ['x + 4 = 9', 'y − 5 = 12', 'm ÷ 3 = 6'],
+        'Equations carry an equals sign: two sides in balance. Without "=", it is only an expression — nothing to solve yet.',
+        'Look for the equals sign. Expressions like 3x + 2 describe a value; equations state that two values are equal.') },
+    { title: 'What does 3x mean?', hint: 'A number written against a letter means multiplication: 3x is 3 times x.',
+      prompt: bars([['One bag (x)', 6], ['Three bags (3x)', 18]]) +
+        'If one bag holds <b>x = 6</b> sweets, what does <b>3x</b> stand for?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: '18 sweets — 3 × 6', ok: true, why: '3x means 3 × x = 3 × 6 = 18. The number in front multiplies the unknown.' },
+        { t: '9 sweets — 3 + 6', why: '3x is not 3 + x. A number touching a letter multiplies it: 3 × 6.' },
+        { t: '36 sweets — 6 × 6', why: 'That squares x. 3x is three lots of x: 6 + 6 + 6 = 18.' } ]) }
+    ];
+  } },
+{ icon: '⚖️', name: 'Balance Model Bridge', concept: 'Do the same to both sides',
+  recap: 'An equation is a balance. Whatever you do to one side, do the same to the other, and it stays balanced.',
+  steps: () => [
+    { title: 'Keep the balance', hint: 'Removing the same weight from both pans keeps the beam level.',
+      prompt: 'Picture an equation as a <b>balance scale</b>: left pan, right pan, perfectly level.',
+      render: (a, api) => demoStep(a, api,
+        eq('x + 4 = 11') +
+        eq('Take 4 from <b>both</b> sides: x + 4 − 4 = 11 − 4<br>So x = <b>7</b> — and the balance never tipped.') +
+        bars([['Left pan after', 7], ['Right pan after', 7]])) },
+    { title: 'Your first balance move', hint: 'To free x, remove the +6 — from both sides equally.',
+      prompt: eq('x + 6 = 15') + 'What is the correct first move to solve this?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'Subtract 6 from both sides', ok: true, why: 'x + 6 − 6 = 15 − 6 gives x = 9. Same move on both sides keeps the balance true.' },
+        { t: 'Subtract 6 from the left side only', why: 'That tips the balance — the sides would no longer be equal, so the equation breaks.' },
+        { t: 'Add 6 to both sides', why: 'That keeps balance but buries x deeper: x + 12 = 21. Undo the +6 instead of adding more.' } ]) },
+    { title: 'Allowed balance moves', hint: 'Any operation is allowed if it is done identically to both sides (except dividing by zero).',
+      prompt: eq('Tap <b>every</b> move that keeps an equation balanced, then check.') + 'Which moves keep the balance?',
+      render: (a, api) => multiStep(a, api,
+        ['Add 5 to both sides', 'Add 5 to the left side only', 'Multiply both sides by 3',
+         'Divide both sides by 2', 'Swap the two sides around'],
+        ['Add 5 to both sides', 'Multiply both sides by 3', 'Divide both sides by 2', 'Swap the two sides around'],
+        'Same operation on both sides — or simply swapping them — always preserves equality.',
+        'Touching one side only destroys equality. Every move must be mirrored on the other side.') },
+    { title: 'Balance the pans', hint: 'The left pan holds x + 5. Set x so both pans weigh the same.',
+      prompt: bars([['Right pan', 13], ['Extra weight on left', 5]]) +
+        'Left pan: a bag of <b>x kg</b> plus 5 kg. Right pan: 13 kg. Set x to balance.',
+      render: (a, api) => stepperStep(a, api, { start: 5, min: 1, max: 15, target: 8,
+        valLabel: v => 'x = ' + v + ' kg',
+        render: v => bars([['Left pan (x + 5)', v + 5], ['Right pan', 13]]) +
+          eq('x + 5 = 13 &nbsp;·&nbsp; your left pan = <b>' + (v + 5) + ' kg</b>'),
+        checkWhy: () => 'x + 5 = 13 gives x = <b>8 kg</b>. Subtracting 5 from both sides is exactly removing 5 kg from both pans.',
+        tooLow: v => 'Left pan ' + (v + 5) + ' kg is lighter than 13 kg — the bag must be heavier.',
+        tooHigh: v => 'Left pan ' + (v + 5) + ' kg outweighs 13 kg — the bag must be lighter.' }) }
+  ] },
+{ icon: '↩️', name: 'Inverse Operations Inn', concept: 'Solving x + a and x − a by undoing',
+  recap: 'Undo addition with subtraction, and subtraction with addition. Inverse operations peel the equation back to x alone.',
+  steps: () => {
+    const eqv = pick([[7, 15], [9, 17], [6, 14]]);
+    return [
+    { title: 'Undo, do not guess', hint: 'Addition and subtraction are inverses: each undoes the other.',
+      prompt: 'Solving means <b>undoing</b> whatever was done to x, one inverse step at a time.',
+      render: (a, api) => demoStep(a, api,
+        eq('x + ' + eqv[0] + ' = ' + eqv[1] + ' &nbsp;→&nbsp; subtract ' + eqv[0] + ' from both sides &nbsp;→&nbsp; x = ' + (eqv[1] - eqv[0])) +
+        eq('x − 4 = 9 &nbsp;→&nbsp; add 4 to both sides &nbsp;→&nbsp; x = <b>13</b><br><small>Whatever was done to x, do the opposite to both sides.</small>')) },
+    { title: 'Undo the subtraction', hint: 'x had 4 taken away. Give 4 back to both sides.',
+      prompt: eq('x − 4 = 9') + 'Set x so the equation holds.',
+      render: (a, api) => stepperStep(a, api, { start: 8, min: 1, max: 20, target: 13,
+        valLabel: v => 'x = ' + v,
+        render: v => bars([['Your x − 4', Math.max(v - 4, 0)], ['Right side', 9]]) +
+          eq(v + ' − 4 = <b>' + (v - 4) + '</b> &nbsp;(goal: 9)'),
+        checkWhy: () => 'x = 9 + 4 = <b>13</b>, and 13 − 4 = 9 ✓. Adding undoes subtracting.',
+        tooLow: v => v + ' − 4 = ' + (v - 4) + ', below 9. x started bigger than that.',
+        tooHigh: v => v + ' − 4 = ' + (v - 4) + ', above 9. x started smaller than that.' }) },
+    { title: 'Undo the addition', hint: 'x + 9 = 20. Subtract 9 from both sides — do not add it.',
+      prompt: eq('x + 9 = 20') + 'The solution is…',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'x = 11', ok: true, why: 'x = 20 − 9 = 11, and 11 + 9 = 20 ✓. Subtraction undoes the addition.' },
+        { t: 'x = 29', why: '29 comes from adding 9 again. To undo +9, subtract 9 from both sides.' },
+        { t: 'x = 20', why: 'That ignores the +9 entirely. x alone must be 9 less than 20.' } ]) },
+    { title: 'Unknown on the right', hint: 'Swap the sides in your head: x − 3 = 8, then add 3 to both sides.',
+      prompt: eq('8 = x − 3') + 'The solution is…',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'x = 11', ok: true, why: 'x − 3 = 8, so x = 8 + 3 = 11. The unknown may sit on either side; the undoing is the same.' },
+        { t: 'x = 5', why: '5 comes from 8 − 3. But x had 3 removed to leave 8, so x must be bigger than 8.' },
+        { t: 'x = 24', why: '24 multiplies 8 × 3. Nothing here multiplies — undo the subtraction by adding.' } ]) }
+    ];
+  } },
+{ icon: '✖️', name: 'Multiply–Divide Mill', concept: 'Solving ax and x ÷ a by undoing',
+  recap: 'Undo multiplication with division, and division with multiplication.',
+  steps: () => {
+    const mult = pick([[4, 28], [6, 42], [7, 35]]);
+    return [
+    { title: 'Undo times and divide', hint: 'Multiplication and division are inverses, just like addition and subtraction.',
+      prompt: 'When x is multiplied or divided, undo with the opposite operation.',
+      render: (a, api) => demoStep(a, api,
+        eq('3x = 18 &nbsp;→&nbsp; divide both sides by 3 &nbsp;→&nbsp; x = <b>6</b>') +
+        eq('x ÷ 4 = 5 &nbsp;→&nbsp; multiply both sides by 4 &nbsp;→&nbsp; x = <b>20</b><br><small>3x means 3 × x, so division frees x. x ÷ 4 means x was shared into 4, so multiplication rebuilds it.</small>')) },
+    { title: 'Share it back', hint: 'x ÷ 4 = 6 means x was split into 4 equal parts of 6.',
+      prompt: eq('x ÷ 4 = 6') + 'Set x so the equation holds.',
+      render: (a, api) => stepperStep(a, api, { start: 12, min: 4, max: 40, target: 24,
+        valLabel: v => 'x = ' + v,
+        render: v => bars([['Your x', v], ['One part (x ÷ 4)', v / 4]]) +
+          eq(v + ' ÷ 4 = <b>' + (v / 4) + '</b> &nbsp;(goal: 6)'),
+        checkWhy: () => 'x = 6 × 4 = <b>24</b>, and 24 ÷ 4 = 6 ✓. Multiplication undoes division.',
+        tooLow: v => v + ' ÷ 4 = ' + (v / 4) + ', below 6. The whole x must be larger.',
+        tooHigh: v => v + ' ÷ 4 = ' + (v / 4) + ', above 6. The whole x must be smaller.' }) },
+    { title: 'Divide to free x', hint: 'Divide both sides by ' + mult[0] + ' — the number multiplying x.',
+      prompt: eq(mult[0] + 'x = ' + mult[1]) + 'The solution is…',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'x = ' + (mult[1] / mult[0]), ok: true, why: 'x = ' + mult[1] + ' ÷ ' + mult[0] + ' = ' + (mult[1] / mult[0]) + ', and ' + mult[0] + ' × ' + (mult[1] / mult[0]) + ' = ' + mult[1] + ' ✓.' },
+        { t: 'x = ' + (mult[1] - mult[0]), why: 'That subtracts ' + mult[0] + ', but x was multiplied by ' + mult[0] + '. Undo multiplication with division.' },
+        { t: 'x = ' + mult[1], why: 'That leaves the ' + mult[0] + ' attached to x. Divide both sides by ' + mult[0] + ' to free it.' } ]) },
+    { title: 'The division trap', hint: 'x ÷ 3 = 7. Ask: what number, shared into 3, gives 7 each?',
+      prompt: eq('x ÷ 3 = 7') + 'The solution is…',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'x = 21', ok: true, why: 'x = 7 × 3 = 21, and 21 ÷ 3 = 7 ✓. Rebuild the whole from its parts.' },
+        { t: 'x = 10', why: '10 comes from adding 3. Division is undone by multiplication, not addition.' },
+        { t: 'x = 4', why: '4 comes from subtracting 3. But x ÷ 3 = 7 means x is three lots of 7.' } ]) }
+    ];
+  } },
+{ icon: '🪜', name: 'Two-Step Tower', concept: 'Two-step equations: undo in reverse order',
+  recap: 'Undo the last operation first: for 2x + 3 = 11, subtract 3, then divide by 2.',
+  steps: () => [
+    { title: 'Peel in reverse', hint: 'x was multiplied, then added to. Undo the addition first, then the multiplication.',
+      prompt: 'Two operations wrap x. Peel them off in <b>reverse order</b>.',
+      render: (a, api) => demoStep(a, api,
+        eq('2x + 3 = 11') +
+        eq('Subtract 3 from both sides: 2x = 8<br>Divide both sides by 2: x = <b>4</b>') +
+        eq('<small>Check: 2 × 4 + 3 = 11 ✓. Last done to x (the +3) is first undone.</small>')) },
+    { title: 'Climb the tower', hint: 'First undo −5 by adding 5: 3x = 21. Then divide by 3.',
+      prompt: eq('3x − 5 = 16') + 'Set x so the equation holds.',
+      render: (a, api) => stepperStep(a, api, { start: 4, min: 1, max: 12, target: 7,
+        valLabel: v => 'x = ' + v,
+        render: v => bars([['Your 3x − 5', Math.max(3 * v - 5, 0)], ['Right side', 16]]) +
+          eq('3 × ' + v + ' − 5 = <b>' + (3 * v - 5) + '</b> &nbsp;(goal: 16)'),
+        checkWhy: () => '3x = 16 + 5 = 21, so x = <b>7</b>. Check: 3 × 7 − 5 = 16 ✓.',
+        tooLow: v => '3 × ' + v + ' − 5 = ' + (3 * v - 5) + ', below 16. x must be larger.',
+        tooHigh: v => '3 × ' + v + ' − 5 = ' + (3 * v - 5) + ', above 16. x must be smaller.' }) },
+    { title: 'Order matters', hint: 'The +4 was applied after the division, so it is undone first.',
+      prompt: eq('x ÷ 2 + 4 = 10') + 'What are the correct undoing steps, in order?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'Subtract 4, then multiply by 2: x = 12', ok: true, why: 'x ÷ 2 = 6, then x = 12. Check: 12 ÷ 2 + 4 = 10 ✓. Undo in reverse order.' },
+        { t: 'Multiply by 2, then subtract 4: x = 16', why: 'That order gives 16, but 16 ÷ 2 + 4 = 12, not 10. The +4 must be undone first.' },
+        { t: 'Subtract 4, then divide by 2: x = 3', why: 'Division is undone by multiplication. After x ÷ 2 = 6, multiply by 2 to get x = 12.' } ]) },
+    { title: 'Two steps, one answer', hint: 'Undo +7 first: 5x = 30. Then divide by 5.',
+      prompt: eq('5x + 7 = 37') + 'The solution is…',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'x = 6', ok: true, why: '5x = 37 − 7 = 30, so x = 30 ÷ 5 = 6. Check: 5 × 6 + 7 = 37 ✓.' },
+        { t: 'x = 7.4', why: 'That divides 37 by 5 before removing the +7. Undo the addition first.' },
+        { t: 'x = 30', why: '30 is the value of 5x, not x. One more step: divide by 5.' } ]) }
+  ] },
+{ icon: '📝', name: 'Word Story Workshop', concept: 'Forming equations from words: age, money, numbers',
+  recap: 'Name the unknown, translate the story phrase by phrase, then solve and answer the actual question.',
+  steps: () => {
+    const story = pick([['Asha', 4, 19], ['Ravi', 5, 21], ['Meena', 3, 17]]);
+    return [
+    { title: 'Story into symbols', hint: 'Let x be the unknown. "5 more than x" is x + 5; "twice x" is 2x; "is" means equals.',
+      prompt: 'Every word problem hides an equation. Translate it <b>phrase by phrase</b>.',
+      render: (a, api) => demoStep(a, api,
+        eq('“Twice a number, plus 3, is 15.”') +
+        eq('Number = x → twice = 2x → plus 3 = 2x + 3 → is 15: <b>2x + 3 = 15</b>') +
+        eq('<small>Solve: 2x = 12, x = 6. The story and the equation say the same thing.</small>')) },
+    { title: 'Age equation', hint: 'In ' + story[1] + ' years, ' + story[0] + ' will be x + ' + story[1] + '.',
+      prompt: eq(story[0] + ' is x years old. In ' + story[1] + ' years, ' + story[0] + ' will be ' + story[2] + '.') +
+        'Which equation fits, and what is the age?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'x + ' + story[1] + ' = ' + story[2] + ', so x = ' + (story[2] - story[1]), ok: true, why: 'Age now plus ' + story[1] + ' years equals ' + story[2] + ', so x = ' + story[2] + ' − ' + story[1] + ' = ' + (story[2] - story[1]) + ' years old.' },
+        { t: 'x − ' + story[1] + ' = ' + story[2] + ', so x = ' + (story[2] + story[1]), why: 'That would make ' + story[0] + ' older now than in the future. Future age adds years: x + ' + story[1] + '.' },
+        { t: story[1] + 'x = ' + story[2] + ', so x = ' + story[2] + ' ÷ ' + story[1], why: 'Years passing adds to age; it does not multiply it. The equation is x + ' + story[1] + ' = ' + story[2] + '.' } ]) },
+    { title: 'Money equation', hint: 'Each notebook costs ₹x, so 4 notebooks cost 4x. Add the pen.',
+      prompt: eq('4 notebooks at ₹x each, plus a ₹10 pen, cost ₹70 in total.') +
+        'Set the price of one notebook.',
+      render: (a, api) => stepperStep(a, api, { start: 10, min: 1, max: 30, target: 15,
+        valLabel: v => '₹' + v + ' each',
+        render: v => bars([['4 notebooks (4x)', 4 * v], ['Pen', 10], ['Total paid', 70]]) +
+          eq('4x + 10 = 70 &nbsp;·&nbsp; your total = <b>₹' + (4 * v + 10) + '</b>'),
+        checkWhy: () => '4x = 70 − 10 = 60, so x = <b>₹15</b> per notebook. Check: 4 × 15 + 10 = 70 ✓.',
+        tooLow: v => 'Total ₹' + (4 * v + 10) + ' is below ₹70 — each notebook must cost more.',
+        tooHigh: v => 'Total ₹' + (4 * v + 10) + ' passes ₹70 — each notebook must cost less.' }) },
+    { title: 'Translate the phrases', hint: '"Less than" reverses order: 5 less than x is x − 5, not 5 − x.',
+      prompt: eq('Tap <b>every</b> correct translation, then check your stones.') + 'Which translations are correct?',
+      render: (a, api) => multiStep(a, api,
+        ['“5 more than x” → x + 5', '“5 less than x” → 5 − x', '“Twice x” → 2x',
+         '“Half of x” → x ÷ 2', '“x shared among 4” → 4 ÷ x'],
+        ['“5 more than x” → x + 5', '“Twice x” → 2x', '“Half of x” → x ÷ 2'],
+        'More than adds, twice doubles, half divides by 2. But "5 less than x" is x − 5, and sharing x among 4 is x ÷ 4 — order matters.',
+        'Watch reversed phrases: "less than" and "shared among" start from x, so x comes first in symbols.') }
+    ];
+  } },
+{ icon: '🔍', name: 'Check & Trial Court', concept: 'Checking solutions; trial versus systematic solving',
+  recap: 'Check by substituting back: both sides must match. Trial can work for small numbers, but inverse operations always work.',
+  steps: () => [
+    { title: 'Substitute and see', hint: 'Replace x with the candidate value and compute both sides separately.',
+      prompt: 'A solution must make the equation <b>true</b>. Checking proves it.',
+      render: (a, api) => demoStep(a, api,
+        eq('Is x = 6 a solution of 2x + 5 = 17?') +
+        eq('Left side: 2 × 6 + 5 = 17. Right side: 17. <b>Equal — x = 6 is correct ✓</b>') +
+        eq('<small>Trial: guess, test, adjust. Systematic: undo with inverses. Trial struggles when answers are large or fractional; undoing never does.</small>')) },
+    { title: 'Judge the candidate', hint: 'Substitute x = 8 into the left side and compare with 29.',
+      prompt: eq('3x + 5 = 29') + 'Is <b>x = 8</b> the solution?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'Yes — 3 × 8 + 5 = 29', ok: true, why: 'Substituting gives 24 + 5 = 29, matching the right side exactly. x = 8 is the solution.' },
+        { t: 'No — the solution is 24', why: '24 is the value of 3x, not x. Checking x = 8 gives 29, so 8 is correct.' },
+        { t: 'No — solutions must be checked by guessing again', why: 'Substitution is the check: if both sides match, the value is certainly the solution.' } ]) },
+    { title: 'Catch the wrong solution', hint: 'Test each candidate in 4x − 3 = 25. Only one makes both sides equal.',
+      prompt: bars([['Right side', 25], ['x = 6 gives', 21], ['x = 7 gives', 25], ['x = 8 gives', 29]]) +
+        'Which value solves <b>4x − 3 = 25</b>?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'x = 7', ok: true, why: '4 × 7 − 3 = 25 ✓. Systematically: 4x = 28, x = 7 — and substitution confirms it.' },
+        { t: 'x = 6', why: '4 × 6 − 3 = 21, not 25. Too small — trial would need another guess.' },
+        { t: 'x = 8', why: '4 × 8 − 3 = 29, past 25. Checking by substitution exposes it at once.' } ]) },
+    { title: 'Trial or systematic?', hint: 'Think about which method survives big numbers, fractions and two steps.',
+      prompt: eq('Tap <b>every</b> true statement about solving methods, then check.') + 'Which statements are true?',
+      render: (a, api) => multiStep(a, api,
+        ['Trial works well for small whole-number answers', 'Inverse operations solve any of these equations directly',
+         'Trial is faster when the answer is 137.5', 'Checking by substitution proves a solution',
+         'Guessing is the only way to solve two-step equations'],
+        ['Trial works well for small whole-number answers', 'Inverse operations solve any of these equations directly',
+         'Checking by substitution proves a solution'],
+        'Trial is fine for friendly numbers, but undoing with inverses is systematic and always lands on the answer — then substitution proves it.',
+        'Large or fractional answers defeat guessing. Undo step by step, then substitute to check.') }
+  ] },
+{ icon: '👑', name: 'Boss: Balance Vault Final', concept: 'Mixed gates: age, money, numbers, checking',
+  recap: 'Form the equation, undo in reverse, solve, then substitute to check. That chain opens every gate.',
+  steps: () => [
+    { title: 'The Boss balance map', hint: 'Form, undo, solve, check — four moves, every time.',
+      prompt: 'Final vault. The whole method on one map:',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Move', 'How'], ['Form', 'Name x, translate the story'],
+          ['Undo', 'Inverse operations, reverse order, both sides'],
+          ['Solve', 'x alone on one side'],
+          ['Check', 'Substitute back; both sides must match']]) +
+        eq('Example: 2x + 3 = 15 → 2x = 12 → x = 6 → check 2 × 6 + 3 = 15 ✓')) },
+    { title: 'Gate 1: Consecutive numbers', hint: 'Call them x and x + 1. Their sum is 2x + 1 = 35.',
+      prompt: seqView(['x', 'x + 1']) +
+        'Two consecutive whole numbers add to <b>35</b>. Set the smaller number.',
+      render: (a, api) => stepperStep(a, api, { start: 14, min: 5, max: 25, target: 17,
+        valLabel: v => 'smaller = ' + v,
+        render: v => bars([['Smaller (x)', v], ['Larger (x + 1)', v + 1], ['Sum needed', 35]]) +
+          eq('x + (x + 1) = 35 &nbsp;·&nbsp; your sum = <b>' + (2 * v + 1) + '</b>'),
+        checkWhy: () => '2x + 1 = 35 gives 2x = 34, x = <b>17</b>, and 17 + 18 = 35 ✓.',
+        tooLow: v => 'Sum ' + (2 * v + 1) + ' is below 35 — both numbers must grow.',
+        tooHigh: v => 'Sum ' + (2 * v + 1) + ' passes 35 — both numbers must shrink.' }) },
+    { title: 'Gate 2: Father and son', hint: 'Son is x, father is 3x. Together: 4x = 48.',
+      prompt: eq('A father is 3 times as old as his son. Their ages add to 48 years.') +
+        'The son’s age is…',
+      render: (a, api) => choiceStep(a, api, [
+        { t: '12 years', ok: true, why: 'x + 3x = 48 gives 4x = 48, x = 12. Father is 36, and 12 + 36 = 48 ✓.' },
+        { t: '16 years', why: '16 is 48 ÷ 3, but the total has 4 parts (1 for son, 3 for father), not 3.' },
+        { t: '36 years', why: '36 is the father’s age. The question asks for the son: 48 ÷ 4 = 12.' } ]) },
+    { title: 'Gate 3: Money left over', hint: 'Spent 3x, started with ₹100, left with ₹25: 100 − 3x = 25.',
+      prompt: bars([['Started with', 100], ['Left over', 25], ['Spent on 3 books', 75]]) +
+        'From ₹100, buying 3 books at ₹x each leaves ₹25. Each book costs…',
+      render: (a, api) => choiceStep(a, api, [
+        { t: '₹25', ok: true, why: '100 − 3x = 25 gives 3x = 75, x = ₹25. Check: 100 − 75 = 25 ✓.' },
+        { t: '₹75', why: '₹75 is the total spent on all 3 books. Divide by 3 for one book: ₹25.' },
+        { t: '₹8.33 approx', why: 'That divides 25 by 3, using the leftover as the spend. The spend is 100 − 25 = ₹75.' } ]) },
+    { title: 'Final gate: True stones only', hint: 'Watch for one-sided moves and wrong undo order.',
+      prompt: eq('Tap <b>every true statement</b>, then check — the Boss is watching!') + 'Which statements are true?',
+      render: (a, api) => multiStep(a, api,
+        ['Doing the same to both sides keeps an equation true',
+         'x ÷ 5 = 4 is solved by dividing by 5 again',
+         '2x + 6 = 20 is solved by subtracting 6 first',
+         'Substituting the answer back checks the solution',
+         '“7 less than x” is written 7 − x'],
+        ['Doing the same to both sides keeps an equation true',
+         '2x + 6 = 20 is solved by subtracting 6 first',
+         'Substituting the answer back checks the solution'],
+        'Balance both sides, undo in reverse order, and check by substitution. Division undoes with multiplication, and "7 less than x" is x − 7.',
+        'Two traps: undo division by multiplying, and "less than" phrases start from x.') }
+  ] }
+];
+
+function totalStars() { return stars.reduce((x, y) => x + y, 0); }
+function town() {
+  hearts = 3; hud(); say('');
+  g.innerHTML = '<h2>⚖️ Balance Town</h2>' +
+    '<p class="sub">Part 2 Chapter 7: Finding the Unknown · Balance equations and find x through 8 places. ⭐ ' + totalStars() + ' of 24</p>';
+  const map = add('', 'div', 'map');
+  STAGES.forEach((s, i) => {
+    add('<span class="place-icon">' + s.icon + '</span><span class="place-name">' + (i + 1) + '. ' + s.name + '</span>' +
+        '<small>' + s.concept + '</small><span class="place-stars">' + ('⭐'.repeat(stars[i] || 0) || '☆☆☆') + '</span>',
+      'button', 'place', () => startStage(i), map);
+  });
+  add('🆓 Play Chapter 1: Large Numbers Around Us (Free)', 'button', 'wide', () => { location.href = 'class7-chapter-1.html'; });
+}
+function startStage(i) {
+  stageIdx = i; stepIdx = 0; hearts = 3; replayStage = (stars[i] || 0) > 0;
+  steps = STAGES[i].steps();
+  renderStep();
+}
+function renderStep() {
+  tried = false; solved = false; hud(); say('');
+  const s = STAGES[stageIdx], step = steps[stepIdx];
+  g.innerHTML = '';
+  add('<div class="stage-head"><span>' + s.icon + ' ' + s.name + '</span><span class="stage-count">Step ' + (stepIdx + 1) + ' of ' + steps.length + '</span></div>' +
+      '<div class="pbar"><div class="pfill" style="width:' + Math.round(stepIdx / steps.length * 100) + '%"></div></div>' +
+      '<h3 class="step-title">' + step.title + '</h3><p class="prompt">' + step.prompt + '</p>');
+  const arena = add('', 'div', 'arena');
+  const controls = add('', 'div', 'controls');
+  const api = {
+    nudge: t => { if (!solved) say('💡 ' + t); },
+    bad: t => {
+      if (solved) return;
+      tried = true; hearts--; hud(); say('❌ ' + t);
+      if (hearts <= 0) stageFail();
+    },
+    ok: t => {
+      if (solved) return;
+      solved = true;
+      if (t) { coins += (replayStage || tried) ? 5 : 10; hud(); say('✅ ' + t); confetti(12); }
+      const last = stepIdx === steps.length - 1;
+      const b = add(last ? '🏁 Finish ' + s.name : 'Next ▶', 'button', 'next-btn', () => {
+        if (!last) { stepIdx++; renderStep(); } else finishStage();
+      }, controls);
+      b.focus({ preventScroll: true });
+    }
+  };
+  step.render(arena, api);
+  add('💡 Hint', 'button', 'hint-btn', () => { if (!solved) say('💡 ' + step.hint); }, controls);
+}
+function stageFail() {
+  g.innerHTML = '<div class="emo">💪</div><h3>So close!</h3><p>The gate closed, but every builder tries again. Revisit the pictures — they hold the trick.</p>';
+  say('');
+  add('↻ Try ' + STAGES[stageIdx].name + ' again', 'button', 'wide', () => startStage(stageIdx));
+  add('🏠 Back to the town map', 'button', 'wide', town);
+}
+function finishStage() {
+  const s = STAGES[stageIdx];
+  stars[stageIdx] = Math.max(stars[stageIdx] || 0, hearts);
+  save(); hud(); confetti(26);
+  const allDone = stars.every(v => v > 0);
+  g.innerHTML = '<div class="emo finish-emo">' + s.icon + '</div><h3>' + s.name + ' complete! ' + '⭐'.repeat(hearts) + '</h3>' +
+    '<p class="recap">🧠 <b>Remember:</b> ' + s.recap + '</p>' +
+    '<p class="sub">Town stars: ⭐ ' + totalStars() + ' of 24 · 🪙 ' + coins + '</p>';
+  say(allDone ? '🏆 Congratulations! Town complete — you have ' + totalStars() + ' of 24 stars!' :
+                '✅ ' + s.name + ' complete! You have ' + totalStars() + ' of 24 stars.');
+  const next = (stageIdx + 1) % STAGES.length;
+  add('🚀 Next place: ' + STAGES[next].icon + ' ' + STAGES[next].name, 'button', 'wide', () => startStage(next));
+  add('🏠 Town map', 'button', 'wide', town);
+  add('↻ Replay ' + s.name + ' (new numbers!)', 'button', 'wide', () => startStage(stageIdx));
+  if (allDone) add('🆓 Play Chapter 1: Large Numbers Around Us (Free)', 'button', 'wide', () => { location.href = 'class7-chapter-1.html'; });
+}
+
+
 // --- No guest mode (Dibin, 2026-12-27) ---
-// Class 7 Part 2 Chapter 7 Balance Shop (updated game): Premium, Class 7 Pack/PIN/Admin/Free Mode after login.
+// Class 7 Part 2 Chapter 7: Finding the Unknown: Premium, Class 7 Pack/PIN/Admin/Free Mode after login. Guest = login screen, never play.
 function readGateAccess(){try{var school=JSON.parse(localStorage.getItem('dpMathSchoolSession_v1')||'null');if(school&&school.expiresAt&&Date.now()<Number(school.expiresAt))return 'full'}catch(e){}
 try{var rec=JSON.parse(localStorage.getItem('dp3dAccess_v1')||'null');if(rec&&rec.expiresAt&&Date.now()<Number(rec.expiresAt)){if(rec.class7===true)return 'full';return 'premium'}}catch(e){}return 'login'}
-function gateShow(html){$('gameCard').style.display='none';var g=$('gate');g.style.display='block';g.innerHTML=html}
-function loginGate(){gateShow('<div class="num">🔐</div><h2>Login required</h2>⚖️ Balance Shop is for registered members. Class 7 Part 2 Chapter 7 is Premium after login/register.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.'+
-'<button class="wide" id="gateLogin">🔐 Login / Register Free</button><button class="wide" onclick="location.href=\'./\'">← Back to DP MATH WORLD</button>');
-$('gateLogin').onclick=function(){try{sessionStorage.setItem('dpPendingView_v1','class7-part2-town-7')}catch(e){}location.href='./#member-login'}}
-function premiumGate(){gateShow('<div class="num">🔒</div><h2>Premium chapter</h2>⚖️ Class 7 Part 2 Chapter 7 Balance Shop is a Premium chapter, like the chapter quiz. Chapters 1–2 are free to play.'+
-'<button class="wide" id="gatePremium">⭐ Go Premium — Class 7 Pack ₹99/month</button>'+
-'<button class="wide" onclick="location.href=\'class7-chapter-2.html\'">🆓 Play Chapter 2 (Free)</button>'+
-'<button class="wide" onclick="location.href=\'./#portal\'">← Class 7 Chapters</button>');
-$('gatePremium').onclick=function(){window.open('https://wa.me/919747955576?text='+encodeURIComponent('Namaste, I want the DP MATH WORLD Class 7 Premium Pack (₹99/month).'),'_blank')}}
-function gateScreen(){const a=readGateAccess();if(a==='full')next();else if(a==='premium')premiumGate();else loginGate()}
+function loginGate(){hud();g.innerHTML='';say('');
+add('🔐','div','num');add('<h2>Login required</h2>🏘️ Balance Town is for registered members. Class 7 Part 2 Chapter 7: Finding the Unknown is a Premium chapter, like the chapter quiz.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.');
+add('🔐 Login / Register Free','button','wide',()=>{try{sessionStorage.setItem('dpPendingView_v1','class7-part2-town-7')}catch(e){}location.href='./#member-login'});
+add('← Back to DP MATH WORLD','button','wide',()=>{location.href='./'})}
+function premiumGate(){hud();g.innerHTML='';say('');
+add('🔒','div','num');add('<h2>Premium chapter</h2>🏘️ Class 7 Part 2 Chapter 7: Finding the Unknown Balance Town is a Premium chapter, like the chapter quiz. Chapters 1–2 are free to play.');
+add('⭐ Go Premium — Class 7 Pack ₹99/month','button','wide',()=>{window.open('https://wa.me/919747955576?text='+encodeURIComponent('Namaste, I want the DP MATH WORLD Class 7 Premium Pack (₹99/month).'),'_blank')});
+add('🆓 Play Chapter 1 (Free)','button','wide',()=>{location.href='class7-chapter-1.html'});
+add('← Class 7 Chapters','button','wide',()=>{location.href='./#portal'})}
+function gateScreen(){const a=readGateAccess();if(a==='full')town();else if(a==='premium')premiumGate();else loginGate()}
+$('home').onclick=gateScreen;
 gateScreen();
-</script><script src="town-shell.js?v=20261228-townshell1" defer></script><script src="town-audio.js?v=20261228-townshell1" defer></script>
+</script>
+<script src="town-shell.js?v=20261228-townc7games" defer></script><script src="town-audio.js?v=20261228-townc7games" defer></script>
 </body></html>
