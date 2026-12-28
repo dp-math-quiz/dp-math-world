@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Class 9 Chapter 14: Surface Area and Volume — Box Factory Game | DP MATH WORLD</title>
+<title>Class 9 Chapter 14: Surface Area and Volume — Box Factory Town Game | DP MATH WORLD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <meta name="robots" content="noindex">
+<meta name="claude:search" content="A game journey through 8 places for CBSE Class 9 Surface Area and Volume: learn the chapter concepts by playing, guided then independent, with a boss level.">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#be185d;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#e91e63;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}}
 :root[data-theme=dark]{color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}
 *{box-sizing:border-box}
@@ -37,57 +38,633 @@ button:disabled{opacity:.45;box-shadow:none}
 @media(max-width:560px){#hud{padding:7px 7px}#home{padding:9px 10px}#st{padding:6px 8px;font-size:.92rem}main{padding:10px 10px 14px}.card{padding:18px 12px}button{padding:11px 14px}.back{font-size:.8rem;padding:9px 8px}}
 @media(prefers-reduced-motion:reduce){.emo{animation:none}button{transition:none}}
 .dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}
-.gamebox{background:linear-gradient(160deg,rgba(10,16,52,.94),rgba(24,20,72,.92));border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:16px 12px;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 16px 38px rgba(10,16,60,.28)}
-.gamebox h2{margin:.1em 0}.gamebox .intro{opacity:.88}
-#b{display:grid;gap:6px;max-width:460px;margin:12px auto;touch-action:none}
-#b>*{min-width:0;margin:0;aspect-ratio:1;border:0;border-radius:14px;font:800 20px "Plus Jakarta Sans",system-ui;background:rgba(255,255,255,.14);color:#fff;transition:.2s}
-#i{font-weight:800;min-height:3em;margin:6px 0}
-#c button{margin:4px}
-#c label{display:block;margin:8px 0;font-weight:700}
-#c input[type=range]{accent-color:#ffd43b;vertical-align:middle}
-@media(max-width:560px){.gamebox{padding:14px 8px}#b{max-width:100%}}
-</style><link rel="stylesheet" href="town-shell.css?v=20261228-townshell1"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script><body><main>
+.bars{text-align:left;margin:8px auto;max-width:520px}.bar-row{display:flex;align-items:center;gap:8px;margin:6px 0}.bar-lab{width:110px;text-align:right;font-weight:700;font-size:.9em}.bar-track{flex:1;background:var(--glass2);border:1px solid var(--line);border-radius:999px;height:22px;overflow:hidden}.bar-fill{height:100%;background:var(--grad);border-radius:999px;min-width:8px}.bar-val{width:64px;font-weight:800}
+.rgrid{display:grid;gap:3px;justify-content:center;margin:8px auto}.rcell{width:26px;height:26px;border-radius:6px;background:linear-gradient(135deg,rgba(233,30,99,.55),rgba(37,99,235,.55));border:1px solid var(--line)}
+.shapebox{margin:8px auto;max-width:420px}.shapebox svg{width:100%;height:auto;max-height:150px}.shape-lab{font-weight:700;margin-top:4px}
+.seqrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.seqchip{background:var(--glass2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800}.seqchip.hl{background:var(--grad);color:#fff}
+table.dp-tab{margin:8px auto;border-collapse:collapse;background:var(--glass2);border-radius:12px;overflow:hidden}table.dp-tab th,table.dp-tab td{padding:8px 14px;border:1px solid var(--line);font-weight:700}
+</style><link rel="stylesheet" href="town-shell.css?v=20261228-townc9games"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script><style>
+/* Pilot game journey styles (Class 8 Ch.1) — theme-aware, phone-first */
+.card{justify-content:flex-start;padding:16px 16px 14px}
+.sub{color:var(--mut);font-weight:600;margin:.2em 0 .6em}
+.map{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:6px 0 4px}
+@media(min-width:640px){.map{grid-template-columns:repeat(4,1fr)}}
+.place{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;color:var(--ink);
+  background:var(--glass2);border:1px solid var(--line);border-radius:16px;padding:12px 8px;margin:0;
+  box-shadow:0 8px 22px rgba(10,16,60,.10)}
+.place:hover{border-color:var(--acc)}
+.place-icon{font-size:1.7rem;line-height:1.1}
+.place-name{font-weight:800;font-size:.95rem;line-height:1.2}
+.place small{color:var(--mut);font-weight:600;font-size:.76rem;line-height:1.25}
+.place-stars{font-size:.85rem;letter-spacing:2px}
+.stage-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800}
+.stage-count{color:var(--mut);font-size:.85rem;white-space:nowrap}
+.pbar{height:9px;border-radius:99px;background:var(--glass2);border:1px solid var(--line);overflow:hidden;margin:8px 0 4px}
+.pfill{height:100%;background:var(--grad);border-radius:99px;transition:width .4s}
+.step-title{margin:.35em 0 .1em;font-size:1.18rem}
+.prompt{margin:.2em 0 .4em;font-size:1.02rem}
+.arena{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0 2px}
+.arena-view{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.eq{font-weight:700;font-size:1rem;line-height:1.45}
+.eq small{color:var(--mut);font-weight:600}
+.tgrid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;width:min(228px,68vw);aspect-ratio:1}
+.tgrid-rect{width:min(300px,80vw);aspect-ratio:8/6}
+.tile{border-radius:22%;background:linear-gradient(145deg,#22c55e,#15803d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);animation:tilepop .35s both}
+.tile-new{background:linear-gradient(145deg,#fb923c,#ea580c)}
+@keyframes tilepop{from{transform:scale(.4);opacity:0}}
+.cube{position:relative;width:190px;height:168px;margin:26px 0 0 -30px}
+.clayer{position:absolute;left:34px;bottom:6px;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;width:118px;aspect-ratio:1}
+.ctile{border-radius:18%;background:linear-gradient(145deg,#38bdf8,#2563eb);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.chips{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 10px;
+  border-radius:13px;font-weight:800;font-size:1.15rem;color:var(--ink);background:var(--glass2);
+  border:2px solid var(--line)}
+.chip-btn{margin:0;box-shadow:none}
+.chip-paired{background:linear-gradient(145deg,#22c55e,#15803d);color:#fff;border-color:transparent}
+.chip-lonely{background:linear-gradient(145deg,#fb923c,#ea580c);color:#fff;border-color:transparent;animation:pulse 1.1s infinite}
+.chip-sel{border-color:var(--acc);transform:scale(1.12)}
+.chip-x{color:var(--mut);font-weight:800}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.nline{position:relative;width:min(420px,88vw);height:74px;margin-top:6px}
+.nline-bar{position:absolute;left:4%;right:4%;top:34px;height:6px;border-radius:99px;background:var(--grad)}
+.nline-end{position:absolute;top:44px;font-weight:800;line-height:1.15}
+.nline-end small{color:var(--mut);font-weight:700}
+.nline-mark{position:absolute;top:0;transform:translateX(-50%);font-weight:800;color:var(--acc);line-height:1.15}
+.opts{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;width:100%}
+.opt{min-width:104px;padding:13px 16px;margin:0;font-size:1.05rem;color:var(--ink);
+  background:var(--glass2);border:2px solid var(--line);border-radius:15px;box-shadow:0 6px 16px rgba(10,16,60,.10)}
+.opt:hover{border-color:var(--acc)}
+.opt-ok{background:linear-gradient(145deg,#22c55e,#15803d)!important;color:#fff!important;border-color:transparent!important;opacity:1!important}
+.opt-bad{opacity:.4}
+.stone{min-width:58px;border-radius:46% 54% 52% 48%/54% 46% 54% 46%}
+.stone-on{background:linear-gradient(145deg,#f59e0b,#d97706)!important;color:#fff!important;border-color:transparent!important}
+.stepper{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.step-btn{width:52px;height:52px;margin:0;padding:0;font-size:1.6rem;border-radius:50%}
+.step-val{font-weight:800;font-size:1.15rem;min-width:92px}
+.check-btn{margin:0;padding:13px 20px;font-size:1.02rem}
+.controls{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;min-height:50px}
+.next-btn{margin:0;padding:13px 26px;font-size:1.05rem;background:linear-gradient(135deg,#16a34a,#2563eb)}
+.hint-btn{margin:0;color:var(--ink);background:var(--glass2);border:1px solid var(--line);box-shadow:none}
+.recap{background:var(--glass2);border:1px solid var(--line);border-left:6px solid #16a34a;border-radius:14px;padding:12px 14px;text-align:left}
+.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none;z-index:9998}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+#msg{min-height:2.4em}
+@media(max-width:560px){
+  .card{padding:13px 11px 11px}
+  .place{padding:9px 6px}.place-icon{font-size:1.45rem}.place-name{font-size:.88rem}
+  .opt{min-width:92px;padding:12px 12px}
+  .cube{width:170px;height:150px}
+  .prompt{font-size:.98rem}
+}
+@media(prefers-reduced-motion:reduce){.tile,.chip-lonely,.pop{animation:none}.pfill{transition:none}}
+/* compact phone fit: play screen without scrolling */
+.card{flex:1;justify-content:center}
+@media(max-width:560px){
+  main{padding:8px 9px 10px}
+  .dp-brand{padding:6px 9px;margin-bottom:7px}
+  #hud{flex-wrap:nowrap;padding:6px 7px}
+  #hud>span{flex-wrap:nowrap;gap:5px}
+  .back{font-size:.78rem;padding:8px 7px}
+  #home{padding:8px 9px;font-size:.9rem}
+  #st{font-size:.85rem;padding:6px 8px;white-space:nowrap}
+  .dp-howto{padding:8px 12px;margin:7px 0}
+  .dp-howto summary{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card{margin:8px 0 8px;padding:12px 11px 10px}
+  #g h2{font-size:1.32rem;line-height:1.25}
+  .sub{font-size:.9rem}
+  .map{gap:7px}
+  .place{padding:7px 5px;gap:0}
+  .place-icon{font-size:1.25rem}
+  .place-name{font-size:.85rem}
+  .place small{font-size:.7rem}
+  .place-stars{font-size:.75rem}
+  .wide{padding:11px 14px;margin:7px 5px}
+  .tgrid{width:min(196px,56vw)}
+  .tgrid-rect{width:min(280px,78vw)}
+  .step-btn{width:46px;height:46px}
+  .check-btn{padding:11px 16px}
+  .controls{min-height:44px;margin-top:7px}
+  .chip{min-width:48px;height:48px}
+  .cube{height:140px;margin-top:20px}
+  #msg{min-height:2.2em;padding:8px 12px}
+}
+@media(max-width:560px){.dp-brand{margin-bottom:6px}.card{margin:6px 0 7px}#msg{min-height:2em}}
+@media(min-width:561px){.cube{height:150px;margin-top:20px}.card{padding:14px 16px 12px}}
+@media(max-width:560px){main{padding-bottom:6px}.dp-howto{margin:6px 0}}
+.finish-emo{font-size:2.5rem;line-height:1.15}
+.nline-end{text-align:left}.nline-end:last-child{text-align:right}
+@media(max-width:560px){.finish-emo{font-size:2.1rem}.recap{padding:10px 12px;font-size:.95rem}}
+</style></head><body><main>
 <div class="dp-brand"><img src="images/dp-logo.svg" alt="DP MATH WORLD logo"><span><span class="dp-brand-name">DP MATH WORLD</span><br><span class="dp-brand-sub">🏘️ Maths Town · Maths Made Easy</span></span><button type="button" class="dp-theme-btn" aria-label="Switch theme">☀️</button></div>
 <div id="hud"><span><a class="back" href="./#portal">← Class 9 Chapters</a><button id="home">🏠 Town</button></span><span id="st"></span></div>
-<details class="dp-howto"><summary>▶ How to play — Box Factory</summary><p>Set length, width and height, then make the box. Earn the most from 900 units of cardboard and at most 8 boxes.</p><p class="dp-howto-ml">സ്ക്രീനിലെ നിർദ്ദേശം വായിച്ച്, game ചോദിക്കുന്നതുപോലെ ഉത്തരം തിരഞ്ഞെടുക്കുകയോ ഉണ്ടാക്കുകയോ ചെയ്യൂ. ഓരോ നീക്കത്തിനും ശേഷം വരുന്ന message ശ്രദ്ധിക്കൂ. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
+<details class="dp-howto"><summary>▶ How to play — Box Factory Town</summary><p>Travel through 8 places in Box Factory Town. First watch or build the picture, then play the guided move, then solve on your own. Correct moves earn coins; wrong moves lose a heart (💡 Hint is always free). Finish a place to collect up to ⭐⭐⭐, then try the next place. Replay any place for new numbers!</p><p class="dp-howto-ml">8 സ്ഥലങ്ങളിലൂടെ സഞ്ചരിക്കൂ. ആദ്യം ചിത്രം കണ്ടു/ഉണ്ടാക്കി പഠിക്കൂ, പിന്നെ guided ആയി കളിക്കൂ, പിന്നെ സ്വന്തമായി ചെയ്യൂ. ശരിയായാൽ coins, തെറ്റിയാൽ ഒരു heart പോകും (💡 Hint സൗജന്യമാണ്). ഓരോ സ്ഥലവും തീർത്താൽ ⭐⭐⭐ വരെ കിട്ടും. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
 </main><script>
-const $=i=>document.getElementById(i),g=$('g');
-const hud=()=>{$('st').textContent='🏘️ Box Factory'};
-function add(h,tag='div',cls,fn){const e=document.createElement(tag);e.innerHTML=h;if(cls)e.className=cls;if(fn)e.onclick=fn;g.append(e);return e}
-function renderGame(){hud();g.innerHTML='<div class="gamebox"><h2>Box Factory</h2><div class="intro">Design boxes that hold more using less cardboard.</div><h3 id="s"></h3><div id="i"></div><div id="b"></div><div id="c"></div></div><button class="wide" onclick=\"location.href=\'class9-chapter-13.html\'\">⬅️ Chapter 13: Two Variables, One Line</button>';$('msg').innerHTML='';window.__dpStarted=true;if(!window.__dpStart)window.__dpStart=initGame();window.__dpStart()}
-</script><script>
-function initGame(){
-
-const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));const $=i=>document.getElementById(i),B=$('b'),say=t=>$('i').innerHTML=t;
-function btn(t,f){const b=document.createElement('button');b.textContent=t;b.onclick=f;$('c').append(b)}
-const big=h=>{B.style.display='block';B.innerHTML='<div style="aspect-ratio:auto;background:none">'+h+'</div>'};let card,gold,v,order,best=0,done;try{best=+localStorage.getItem('boxes')||0}catch(e){}
-const area=()=>2*(v[0]*v[1]+v[1]*v[2]+v[0]*v[2]),vol=()=>v[0]*v[1]*v[2];
-function draw(){const [l,w,h]=v,u=14,d=w*u*.5;$('s').textContent='🪙 '+gold+' · 📦 Order '+order+'/8 · Cardboard left '+card+' · Best '+best;big('<svg viewBox="0 0 220 190" width="80%"><g stroke="#5c3b12" transform="translate(20 180)"><path fill="#d9a05b" d="M0 0h'+l*u+'v'+-h*u+'h'+-l*u+'z"/><path fill="#f0c27f" d="M0 '+-h*u+'l'+d+' '+-d+'h'+l*u+'l'+-d+' '+d+'z"/><path fill="#b57f3f" d="M'+l*u+' 0l'+d+' '+-d+'v'+-h*u+'l'+-d+' '+d+'z"/></g></svg><br>Volume <b>'+vol()+'</b> (pays '+vol()+') · Cardboard used <b>'+area()+'</b>')}
-function make(){if(done)return;if(area()>card)return say('Not enough cardboard for this box.');card-=area();gold+=vol();order++;say('✅ Sold for '+vol()+'. Cube-like boxes waste less.');if(order>8||card<6){done=true;order=8;best=Math.max(best,gold);try{localStorage.setItem('boxes',best)}catch(e){}say('🏆 Factory closed. You earned '+gold)}draw()}
-function start(){card=900;gold=0;order=1;v=[2,2,2];done=false;say('Earn the most from 900 units of cardboard and at most 8 boxes.');draw()}
-['Length','Width','Height'].forEach((n,i)=>[['−',-1],['+',1]].forEach(([s,k])=>btn(n+' '+s,()=>{v[i]=Math.max(1,Math.min(8,v[i]+k));draw()})));btn('🏭 Make box',make);btn('New game',start);
-return start;
+/* DP MATH WORLD Maths Town game journey Class 9 Chapter 14: Surface Area and Volume (2026-12-28) pilot pattern */
+const $ = i => document.getElementById(i), g = $('g');
+let coins = 0, hearts = 3, stars = [0,0,0,0,0,0,0,0];
+let stageIdx = 0, stepIdx = 0, steps = [], tried = false, solved = false, replayStage = false;
+try {
+  const s = JSON.parse(localStorage.getItem('dpClass9Town14_v1') || localStorage.getItem('c9ch14'));
+  if (s) { coins = s.c || 0; if (s.v === 2 && Array.isArray(s.s)) stars = stars.map((_, i) => s.s[i] || 0); }
+} catch (e) {}
+const hud = () => $('st').textContent = '🪙 ' + coins + '  ' + '❤️'.repeat(Math.max(hearts, 0));
+const say = t => $('msg').innerHTML = t;
+function add(h, tag = 'div', cls, fn, parent) {
+  const e = document.createElement(tag); e.innerHTML = h;
+  if (cls) e.className = cls; if (fn) e.onclick = fn;
+  (parent || g).append(e); return e;
 }
-</script><script>
-const sayGate=t=>$('msg').innerHTML=t;
+function save() { try { localStorage.setItem('dpClass9Town14_v1', JSON.stringify({ c: coins, s: stars, v: 2 })); } catch (e) {} }
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function shuffle(a) { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
+function confetti(n) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i = 0; i < (n || 14); i++) {
+    const e = document.createElement('span'); e.className = 'pop';
+    e.textContent = ['🎉', '⭐', '🪙', '🌱'][i % 4];
+    e.style.left = Math.random() * 92 + 'vw'; e.style.animationDelay = Math.random() / 2 + 's';
+    document.body.append(e); setTimeout(() => e.remove(), 2600);
+  }
+}
+
+/* ---------- visual builders (the teaching pictures) ---------- */
+function tileGrid(n, mode) {
+  // mode: 'border' highlights the newest L-shaped border; 'plain' all tiles
+  let cells = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    const border = mode === 'border' && (r === n - 1 || c === n - 1);
+    cells += '<span class="tile' + (border ? ' tile-new' : '') + '"></span>';
+  }
+  return '<div class="tgrid" style="--n:' + n + '" aria-hidden="true">' + cells + '</div>';
+}
+function cubeView(edge, layers) {
+  layers = layers == null ? edge : layers;
+  let out = '<div class="cube" aria-hidden="true">';
+  for (let l = 0; l < layers; l++) {
+    let cells = '';
+    for (let i = 0; i < edge * edge; i++) cells += '<span class="ctile"></span>';
+    out += '<div class="clayer" style="--n:' + edge + ';transform:translate(' + (l * 13) + 'px,' + (-l * 13) + 'px);opacity:' + (0.45 + 0.55 * (l + 1) / Math.max(layers, 1)) + '">' + cells + '</div>';
+  }
+  return out + '</div>';
+}
+function chips(factors, paired, selected) {
+  return '<div class="chips">' + factors.map((f, i) =>
+    '<span class="chip' + (paired && paired[i] ? ' chip-paired' : '') + (selected === i ? ' chip-sel' : '') + '">' + f + '</span>').join('<span class="chip-x">×</span>') + '</div>';
+}
+function numberLine(loSq, hiSq, mark, lo, hi) {
+  const pos = Math.round((mark - loSq) / (hiSq - loSq) * 100);
+  return '<div class="nline" aria-hidden="true"><div class="nline-bar"></div>' +
+    '<span class="nline-end" style="left:0">' + lo + '<br><small>' + lo + '²=' + loSq + '</small></span>' +
+    '<span class="nline-mark" style="left:max(28px,min(calc(100% - 28px),' + pos + '%))">▼<br>√' + mark + '</span>' +
+    '<span class="nline-end" style="right:0">' + hi + '<br><small>' + hi + '²=' + hiSq + '</small></span></div>';
+}
+const eq = t => '<div class="eq">' + t + '</div>';
+
+/* ---------- step interaction helpers ---------- */
+function choiceStep(arena, api, options) {
+  const box = add('', 'div', 'opts', null, arena);
+  shuffle(options).forEach(o => {
+    const b = add(o.t, 'button', 'opt', () => {
+      if (solved) return;
+      if (o.ok) { b.classList.add('opt-ok'); box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(o.why); }
+      else { b.disabled = true; b.classList.add('opt-bad'); api.bad(o.why || 'Look at the picture again and try another one.'); }
+    }, box);
+  });
+}
+function stepperStep(arena, api, cfg) {
+  // cfg: start, min, max, target, render(v)->html, checkWhy(v)->msg, tooLow, tooHigh
+  let v = cfg.start;
+  const view = add('', 'div', 'arena-view', null, arena);
+  const row = add('', 'div', 'stepper', null, arena);
+  const minus = add('−', 'button', 'step-btn', () => { if (!solved && v > cfg.min) { v--; paint(); } }, row);
+  minus.setAttribute('aria-label', 'Decrease');
+  const val = add('', 'span', 'step-val', null, row);
+  const plus = add('+', 'button', 'step-btn', () => { if (!solved && v < cfg.max) { v++; paint(); } }, row);
+  plus.setAttribute('aria-label', 'Increase');
+  add(cfg.checkLabel || '✔ Check my build', 'button', 'check-btn', () => {
+    if (solved) return;
+    if (v === cfg.target) api.ok(cfg.checkWhy(v));
+    else api.bad(v < cfg.target ? cfg.tooLow(v) : cfg.tooHigh(v));
+  }, row);
+  function paint() { val.textContent = cfg.valLabel ? cfg.valLabel(v) : v; view.innerHTML = cfg.render(v); }
+  paint();
+}
+function multiStep(arena, api, items, correct, whyOk, whyBad) {
+  const chosen = new Set();
+  const box = add('', 'div', 'opts opts-stones', null, arena);
+  shuffle(items).forEach(v => {
+    const b = add(String(v), 'button', 'opt stone', () => {
+      if (solved) return;
+      if (chosen.has(v)) { chosen.delete(v); b.classList.remove('stone-on'); }
+      else { chosen.add(v); b.classList.add('stone-on'); }
+    }, box);
+  });
+  add('✔ Check my stones', 'button', 'check-btn', () => {
+    if (solved) return;
+    const ok = chosen.size === correct.length && correct.every(v => chosen.has(v));
+    if (ok) { box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(whyOk); }
+    else api.bad(whyBad);
+  }, arena);
+}
+function demoStep(arena, api, html, btnLabel) {
+  add(html, 'div', 'arena-view', null, arena);
+  add(btnLabel || 'I see it — my turn ▶', 'button', 'check-btn', () => { if (!solved) api.ok(''); }, arena);
+}
+
+/* ---------- the 8 places ---------- */
+
+function bars(pairs){const mx=Math.max(...pairs.map(p=>p[1]),1);return '<div class="bars">'+pairs.map(p=>'<div class="bar-row"><span class="bar-lab">'+p[0]+'</span><span class="bar-track"><span class="bar-fill" style="display:block;width:'+Math.max(4,Math.round(p[1]/mx*100))+'%"></span></span><span class="bar-val">'+p[1]+'</span></div>').join('')+'</div>'}
+function rectView(w,h,lw,lh){const dw=Math.min(w,12),dh=Math.min(h,10);let c='';for(let i=0;i<dw*dh;i++)c+='<span class="rcell"></span>';return '<div class="rgrid" style="grid-template-columns:repeat('+dw+',26px)">'+c+'</div>'+eq((lw||w)+' × '+(lh||h))}
+function shapeView(kind,labels){const P={parallelogram:'70,30 270,30 310,150 110,150',rhombus:'190,15 320,90 190,165 60,90',kite:'190,10 290,80 190,175 90,80',trapezium:'110,35 270,35 320,150 60,150',triangle:'190,20 320,160 60,160',rectangle:'70,35 310,35 310,150 70,150',square:'110,20 270,20 270,165 110,165'};const pts=P[kind]||P.rectangle;return '<div class="shapebox"><svg viewBox="0 0 380 190" role="img" aria-label="'+kind+'"><polygon points="'+pts+'" fill="rgba(124,58,237,.28)" stroke="#e91e63" stroke-width="4" stroke-linejoin="round"/></svg><div class="shape-lab">'+(labels||kind)+'</div></div>'}
+function seqView(items,hl){return '<div class="seqrow">'+items.map((x,i)=>'<span class="seqchip'+(i===hl?' hl':'')+'">'+x+'</span>').join('')+'</div>'}
+function tableView(rows){return '<table class="dp-tab">'+rows.map((r,i)=>'<tr>'+r.map(c=>i?'<td>'+c+'</td>':'<th>'+c+'</th>').join('')+'</tr>').join('')+'</table>'}
+
+/* DP MATH WORLD — Maths Town, Class 9 Chapter 14 "Surface Area and Volume"
+   Box Factory Town: cuboid/cube TSA, LSA and volume, cylinder CSA, TSA
+   and volume, cone and sphere ideas, capacity and unit conversion,
+   composite solids, painting cost and scaling, Boss. π = 22/7 or 3.14. */
+const STAGES = [
+{ icon: '📦', name: 'Cuboid Crate Yard', concept: 'Cuboid and cube: total surface area (TSA) and lateral surface area (LSA)', recap: 'Cuboid TSA = 2(lb + bh + hl); LSA (4 side faces) = 2h(l + b). Cube TSA = 6a² and LSA = 4a². Surface area is measured in square units.',
+  steps: () => {
+    return [
+    { title: 'Faces of a crate', hint: 'Opposite faces of a cuboid are equal — three pairs of faces.',
+      prompt: 'A crate is <b>5 cm × 4 cm × 3 cm</b> (l × b × h). Count its surface!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Face pair', 'One face', 'Pair total'], ['Top & bottom (l × b)', '5 × 4 = 20 cm²', '40 cm²'], ['Front & back (l × h)', '5 × 3 = 15 cm²', '30 cm²'], ['Sides (b × h)', '4 × 3 = 12 cm²', '24 cm²'], ['Total surface area', '', '94 cm²']]) +
+        eq('<b>TSA = 2(lb + bh + hl)</b> = 2(20 + 12 + 15) = <b>94 cm²</b><br><small><b>LSA</b> leaves out top and bottom: 2h(l + b) = 2(3)(5 + 4) = <b>54 cm²</b>. For a cube of edge a: <b>TSA = 6a², LSA = 4a²</b>.</small>')) },
+    { title: 'Wrap the cube', hint: 'A cube has 6 equal square faces, each a × a.',
+      prompt: 'A cube has edge <b>3 cm</b>. Set its <b>total surface area</b> in cm²!',
+      render: (a, api) => stepperStep(a, api, { start: pick([27, 36, 72]), min: 0, max: 108, target: 54,
+        valLabel: v => v + ' cm²',
+        render: v => bars([['Your TSA', v], ['One face', 9]]) + eq('One face = 3 × 3 = 9 cm² &nbsp;•&nbsp; Your TSA = <b>' + v + ' cm²</b> &nbsp;(6 faces to cover)'),
+        checkWhy: () => 'TSA = 6a² = 6 × 3² = 6 × 9 = <b>54 cm²</b>. Six faces, each 9 cm².',
+        tooLow: v => v + ' cm² covers fewer than 6 faces of 9 cm². TSA = 6 × 9.',
+        tooHigh: v => v + ' cm² is more than 6 faces of 9 cm². TSA = 6a² = 6 × 9.' }) },
+    { title: 'Paint only the sides', hint: 'LSA = 2h(l + b) — top and bottom are not painted.',
+      prompt: 'A box <b>7 cm × 4 cm × 3 cm</b> is painted on its <b>four side faces only</b>. Painted area?' +
+        eq('LSA = 2h(l + b) = 2(3)(7 + 4) = ?'),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '66 cm²', ok: true, why: 'LSA = 2 × 3 × (7 + 4) = 6 × 11 = 66 cm². The top and bottom (7 × 4 each) are excluded.' },
+        { t: '122 cm²', why: 'That is the TSA, 2(28 + 12 + 21) = 122 cm² — it includes top and bottom, which are not painted here.' },
+        { t: '84 cm²', why: 'That is the volume, 7 × 4 × 3 = 84 cm³. Painted area is LSA = 66 cm² — watch the units!' } ]) },
+    { title: 'Tap the true surface cards', hint: 'TSA counts every face; LSA counts only the side faces.',
+      prompt: 'Tap <b>every true card</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['Cuboid TSA = 2(lb + bh + hl)', 'Cuboid LSA = 2h(l + b)', 'Cube TSA = 6a²', 'Cube LSA = 6a²', 'Cuboid LSA includes the top face', 'Surface area is measured in cm³'],
+        ['Cuboid TSA = 2(lb + bh + hl)', 'Cuboid LSA = 2h(l + b)', 'Cube TSA = 6a²'],
+        'TSA counts all faces, LSA only the four sides — so cube LSA = 4a², not 6a². Areas use square units like cm²; cm³ is for volume.',
+        'One card is wrong. LSA excludes top and bottom, and area always carries square units.') }
+    ];
+  } },
+{ icon: '🧊', name: 'Volume Vault', concept: 'Volume of cuboid and cube; finding a missing dimension', recap: 'Volume = space occupied: cuboid V = l × b × h, cube V = a³, in cubic units. Missing dimension = volume ÷ (product of the other two).',
+  steps: () => {
+    return [
+    { title: 'Layers of unit cubes', hint: 'One layer holds l × b unit cubes; there are h layers.',
+      prompt: 'Fill a <b>5 cm × 4 cm × 3 cm</b> box with 1 cm cubes!',
+      render: (a, api) => demoStep(a, api,
+        seqView(['Base layer: 5 × 4 = 20 cubes', '3 layers high', 'Total: 20 × 3 = 60 cubes'], 2) +
+        eq('<b>Volume of cuboid = l × b × h</b> = 5 × 4 × 3 = <b>60 cm³</b><br><small>For a cube, l = b = h = a, so <b>V = a³</b>: a 4 cm cube holds 4³ = 64 cm³.</small>')) },
+    { title: 'Find the missing length', hint: 'Length = volume ÷ (breadth × height).',
+      prompt: 'A cuboid has volume <b>120 cm³</b>, breadth <b>5 cm</b> and height <b>4 cm</b>. Set its <b>length</b> in cm!',
+      render: (a, api) => stepperStep(a, api, { start: pick([3, 9, 10]), min: 1, max: 15, target: 6,
+        valLabel: v => v + ' cm',
+        render: v => bars([['Your volume', v * 20], ['Needed volume', 120]]) + eq('Volume = ' + v + ' × 5 × 4 = <b>' + (v * 20) + ' cm³</b> &nbsp;(goal: 120 cm³)'),
+        checkWhy: () => 'Length = 120 ÷ (5 × 4) = 120 ÷ 20 = <b>6 cm</b>. Divide the volume by the known face area.',
+        tooLow: v => 'Volume is only ' + (v * 20) + ' cm³. Length = 120 ÷ 20 — it must be larger.',
+        tooHigh: v => 'Volume ' + (v * 20) + ' cm³ overshoots 120 cm³. Length = 120 ÷ (5 × 4) exactly.' }) },
+    { title: 'Cube volume check', hint: 'Cube volume is edge cubed: a × a × a.',
+      prompt: 'What is the volume of a cube of edge <b>5 cm</b>?' + eq('V = a³ = 5 × 5 × 5 = ?'),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '125 cm³', ok: true, why: 'V = 5³ = 125 cm³. Five layers, each holding 5 × 5 = 25 unit cubes.' },
+        { t: '25 cm³', why: '25 cm² is the area of one face (5 × 5). Volume needs the third multiplication: 25 × 5 = 125 cm³.' },
+        { t: '150 cm³', why: '150 cm² is the TSA (6 × 25). Volume is a³ = 125 cm³ — different quantity, different unit.' } ]) },
+    { title: 'Tap the true volume cards', hint: 'Volume counts unit cubes filling the solid.',
+      prompt: 'Tap <b>every true card</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['Cuboid volume = l × b × h', 'Cube volume = a³', 'Volume uses cubic units like cm³', 'Cuboid volume = 2(lb + bh + hl)', 'Doubling the height halves the volume', 'Cube volume = 6a²'],
+        ['Cuboid volume = l × b × h', 'Cube volume = a³', 'Volume uses cubic units like cm³'],
+        'V = lbh for a cuboid and a³ for a cube, in cubic units. The 2(lb + bh + hl) and 6a² formulas are surface areas, not volumes!',
+        'One card mixes area with volume. Volume multiplies three lengths and uses cm³.') }
+    ];
+  } },
+{ icon: '🥫', name: 'Cylinder Rolling Mill', concept: 'Cylinder curved surface area: CSA = 2πrh', recap: 'Unroll the curved surface: it is a rectangle of length 2πr (circumference) and breadth h, so CSA = 2πrh. The two circular ends are not included.',
+  steps: () => {
+    return [
+    { title: 'Unroll the tin', hint: 'The curved surface flattens into a rectangle wrapping the circle.',
+      prompt: 'A cylinder has radius <b>7 cm</b> and height <b>10 cm</b> (π = 22/7). Unroll its curved surface!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Part', 'Value'], ['Circumference 2πr', '2 × (22/7) × 7 = 44 cm'], ['Height h', '10 cm'], ['Unrolled rectangle', '44 cm × 10 cm'], ['Curved surface area', '44 × 10 = 440 cm²']]) +
+        eq('<b>CSA = 2πrh</b> = 2 × (22/7) × 7 × 10 = <b>440 cm²</b><br><small>The label on a tin covers exactly this rectangle — the circular top and bottom are separate.</small>')) },
+    { title: 'Label the smaller tin', hint: 'Circumference is still 44 cm; multiply by the new height.',
+      prompt: 'A cylinder of radius <b>7 cm</b> and height <b>5 cm</b> needs a label (π = 22/7). Set the label area in <b>tens of cm²</b>!',
+      render: (a, api) => stepperStep(a, api, { start: pick([11, 33, 44]), min: 0, max: 66, target: 22,
+        valLabel: v => (v * 10) + ' cm²',
+        render: v => bars([['Your label area', v * 10], ['Circumference × height', 220]]) + eq('Your area: <b>' + (v * 10) + ' cm²</b> &nbsp;(unrolled rectangle: 44 cm × 5 cm)'),
+        checkWhy: () => 'CSA = 2πrh = 44 × 5 = <b>220 cm²</b>. Halving the height halves the curved surface.',
+        tooLow: v => (v * 10) + ' cm² is too small — the rectangle is 44 cm long and 5 cm wide: 44 × 5.',
+        tooHigh: v => (v * 10) + ' cm² overshoots. CSA = 2πrh = 44 × 5 exactly.' }) },
+    { title: 'CSA with π = 3.14', hint: 'CSA = 2πrh — do not drop the 2.',
+      prompt: 'Radius <b>10 cm</b>, height <b>5 cm</b>, π = 3.14. Curved surface area?' +
+        eq('CSA = 2 × 3.14 × 10 × 5 = ?'),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '314 cm²', ok: true, why: '2 × 3.14 × 10 × 5 = 314 cm². The circumference is 62.8 cm and 62.8 × 5 = 314.' },
+        { t: '157 cm²', why: 'That is πrh — the 2 from the circumference 2πr went missing. CSA = 2πrh = 314 cm².' },
+        { t: '628 cm²', why: 'That doubles once too often. 2 × 3.14 × 10 × 5 = 314 cm².' } ]) },
+    { title: 'Tap the true rolling cards', hint: 'CSA = 2πrh: it grows in proportion to r and to h separately.',
+      prompt: 'Tap <b>every true card</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['CSA = 2πrh', 'The curved surface unrolls into a rectangle', 'Doubling h doubles the CSA', 'CSA includes both circular ends', 'CSA = πr²h', 'Doubling r quadruples the CSA'],
+        ['CSA = 2πrh', 'The curved surface unrolls into a rectangle', 'Doubling h doubles the CSA'],
+        'CSA = 2πrh is the unrolled rectangle (circumference × height), ends excluded. It is proportional to r and to h, so doubling either one doubles it. πr²h is the volume!',
+        'One card is wrong. CSA excludes the circular ends, and doubling r only doubles 2πrh.') }
+    ];
+  } },
+{ icon: '🛢️', name: 'Drum Works', concept: 'Cylinder total surface area and volume', recap: 'TSA = CSA + two circles = 2πr(r + h). Volume = base area × height = πr²h. Area in square units, volume in cubic units.',
+  steps: () => {
+    return [
+    { title: 'Whole drum, inside space', hint: 'TSA adds the two circular ends to the CSA; volume stacks circular layers.',
+      prompt: 'A drum has radius <b>7 cm</b> and height <b>10 cm</b> (π = 22/7). Find TSA and volume!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Part', 'Calculation', 'Result'], ['CSA = 2πrh', '44 × 10', '440 cm²'], ['Two ends = 2πr²', '2 × (22/7) × 49', '308 cm²'], ['TSA', '440 + 308', '748 cm²'], ['Volume = πr²h', '154 × 10', '1540 cm³']]) +
+        eq('<b>TSA = 2πr(r + h)</b> and <b>V = πr²h</b><br><small>One circle has area πr² = 154 cm². TSA wraps the drum; volume fills it.</small>')) },
+    { title: 'Total surface of a tin', hint: 'TSA = 2πr(r + h): add r and h before multiplying.',
+      prompt: 'Radius <b>7 cm</b>, height <b>5 cm</b>, π = 22/7. Total surface area?' +
+        eq('TSA = 2 × (22/7) × 7 × (7 + 5) = 44 × 12 = ?'),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '528 cm²', ok: true, why: 'TSA = 44 × 12 = 528 cm²: CSA 220 cm² plus two ends 308 cm².' },
+        { t: '220 cm²', why: 'That is only the CSA. Total surface must add both circular ends: 220 + 308 = 528 cm².' },
+        { t: '308 cm²', why: 'That is only the two ends (2 × 154). Add the curved surface 220 cm² to get 528 cm².' } ]) },
+    { title: 'Fill the tin', hint: 'Volume = area of circular base × height = 154 × 5.',
+      prompt: 'The same tin (r = 7 cm, h = 5 cm, π = 22/7) is filled. Set its volume in <b>tens of cm³</b>!',
+      render: (a, api) => stepperStep(a, api, { start: pick([55, 99, 110]), min: 0, max: 154, target: 77,
+        valLabel: v => (v * 10) + ' cm³',
+        render: v => bars([['Your volume', v * 10], ['Base area × height', 770]]) + eq('Your volume: <b>' + (v * 10) + ' cm³</b> &nbsp;(base area 154 cm², height 5 cm)'),
+        checkWhy: () => 'V = πr²h = 154 × 5 = <b>770 cm³</b>. Each 1 cm layer holds 154 cm³, and there are 5 layers.',
+        tooLow: v => (v * 10) + ' cm³ is too little — even one layer is 154 cm³ and there are 5 layers: 154 × 5.',
+        tooHigh: v => (v * 10) + ' cm³ overshoots. V = πr²h = 154 × 5 exactly.' }) },
+    { title: 'Tap the true drum cards', hint: 'Separate wrapping (area) from filling (volume).',
+      prompt: 'Tap <b>every true card</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['Cylinder TSA = 2πr(r + h)', 'Cylinder volume = πr²h', 'TSA = CSA + area of two circles', 'Cylinder volume = 2πrh', 'TSA is measured in cm³', 'Volume = circumference × height'],
+        ['Cylinder TSA = 2πr(r + h)', 'Cylinder volume = πr²h', 'TSA = CSA + area of two circles'],
+        'TSA = 2πr(r + h) wraps the drum in cm²; V = πr²h fills it in cm³. 2πrh is the CSA, and circumference × height is that same CSA — not the volume.',
+        'One card swaps area and volume. Volume uses the base area πr²; CSA uses the circumference 2πr.') },
+    { title: 'How tall is the drum?', hint: 'Height = volume ÷ base area.',
+      prompt: 'A cylinder has base area <b>154 cm²</b> and volume <b>1540 cm³</b>. Its height?' +
+        eq('h = V ÷ πr² = 1540 ÷ 154 = ?'),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '10 cm', ok: true, why: 'h = 1540 ÷ 154 = 10 cm. Ten layers of 154 cm³ make 1540 cm³.' },
+        { t: '5 cm', why: '154 × 5 = 770, only half the volume. h = 1540 ÷ 154 = 10 cm.' },
+        { t: '20 cm', why: '154 × 20 = 3080, double the volume. Divide, do not multiply: h = 10 cm.' } ]) }
+    ];
+  } },
+{ icon: '🍦', name: 'Cone & Sphere Corner', concept: 'Cone and sphere: volume and surface area ideas', recap: 'Cone V = (1/3)πr²h — exactly one-third of its cylinder; cone CSA = πrl. Sphere surface area = 4πr² and V = (4/3)πr³.',
+  steps: () => {
+    return [
+    { title: 'One-third of a cylinder', hint: 'Same base, same height: three cones fill one cylinder.',
+      prompt: 'Meet the <b>cone</b> and the <b>sphere</b> and their formulas!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Solid', 'Volume', 'Curved / total surface'], ['Cone (r, h, slant l)', '(1/3)πr²h', 'CSA = πrl'], ['Sphere (r)', '(4/3)πr³', 'Surface = 4πr²']]) +
+        eq('Pour water from a cone into a cylinder of the same base and height: it takes <b>exactly 3 cones</b> to fill it — hence the <b>1/3</b>.<br><small>A sphere’s surface equals <b>4 great circles</b>: 4πr².</small>')) },
+    { title: 'How many cones fill it?', hint: 'Cone volume is one-third of the matching cylinder.',
+      prompt: 'A cone and cylinder share the same base and height. Set how many <b>full cones</b> fill the cylinder!',
+      render: (a, api) => stepperStep(a, api, { start: pick([1, 5, 6]), min: 1, max: 8, target: 3,
+        valLabel: v => v + ' cones',
+        render: v => bars([['Water from your cones (cone units)', v], ['Cylinder capacity (cone units)', 3]]) + eq('Cone V = (1/3)πr²h &nbsp;•&nbsp; Cylinder V = πr²h &nbsp;•&nbsp; Your cones: <b>' + v + '</b>'),
+        checkWhy: () => 'Cylinder V = πr²h and cone V = (1/3)πr²h, so exactly <b>3 cones</b> fill the cylinder.',
+        tooLow: v => v + ' cone(s) fill only ' + v + '/3 of the cylinder. Each cone is one-third of it.',
+        tooHigh: v => v + ' cones overflow — the cylinder holds exactly 3 cone-volumes.' }) },
+    { title: 'Volume of a cone', hint: 'First the matching cylinder: 154 × 12, then take one-third.',
+      prompt: 'Cone radius <b>7 cm</b>, height <b>12 cm</b>, π = 22/7. Volume?' +
+        eq('V = (1/3) × (22/7) × 7² × 12 = (1/3) × 154 × 12 = ?'),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '616 cm³', ok: true, why: 'V = (1/3) × 154 × 12 = 154 × 4 = 616 cm³ — one-third of the matching cylinder (1848 cm³).' },
+        { t: '1848 cm³', why: 'That is the full cylinder πr²h. A cone holds one-third of it: 1848 ÷ 3 = 616 cm³.' },
+        { t: '462 cm³', why: 'That uses height 9 in place of 12. V = (1/3) × 154 × 12 = 616 cm³.' } ]) },
+    { title: 'Surface of a sphere', hint: 'Sphere surface = 4 × area of its great circle.',
+      prompt: 'A ball has radius <b>7 cm</b> (π = 22/7). Its surface area?' +
+        eq('Surface = 4πr² = 4 × (22/7) × 49 = 4 × 154 = ?'),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '616 cm²', ok: true, why: '4πr² = 4 × 154 = 616 cm². The ball’s skin equals four great circles of area 154 cm² each.' },
+        { t: '154 cm²', why: 'That is just one great circle, πr². A sphere needs four of them: 4 × 154 = 616 cm².' },
+        { t: '308 cm²', why: 'That is two great circles. Sphere surface = 4πr² = 616 cm².' } ]) },
+    { title: 'Tap the true corner cards', hint: 'Cone: one-third. Sphere surface: four circles.',
+      prompt: 'Tap <b>every true card</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['Cone volume = (1/3)πr²h', 'Cone CSA = πrl', 'Sphere surface area = 4πr²', 'Cone volume = πr²h', 'Sphere surface area = πr²', 'Sphere volume = (1/3)πr³'],
+        ['Cone volume = (1/3)πr²h', 'Cone CSA = πrl', 'Sphere surface area = 4πr²'],
+        'Cone V = (1/3)πr²h with CSA = πrl (l is slant height); sphere surface = 4πr² and sphere V = (4/3)πr³. The fractions are the whole story here!',
+        'One card drops a fraction. Cone volume carries 1/3, sphere surface carries 4, sphere volume carries 4/3.') }
+    ];
+  } },
+{ icon: '🚰', name: 'Capacity Tank', concept: 'Capacity and unit conversion: cm³, litres, m³', recap: '1 litre = 1000 cm³ = 1000 mL, and 1 m³ = 1000 litres. Convert volume to cm³ first, then divide by 1000 for litres.',
+  steps: () => {
+    return [
+    { title: 'From cubic centimetres to litres', hint: 'A 10 cm × 10 cm × 10 cm cube holds exactly 1 litre.',
+      prompt: 'How much water is <b>1000 cm³</b>? Learn the capacity ladder!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Volume', 'Capacity'], ['1 cm³', '1 mL'], ['1000 cm³', '1 litre'], ['1 m³ = 10,00,000 cm³', '1000 litres']]) +
+        eq('<b>1 litre = 1000 cm³</b> and <b>1 m³ = 1000 litres</b><br><small>So: litres = cm³ ÷ 1000, and cm³ = litres × 1000.</small>')) },
+    { title: 'Convert to litres', hint: 'Divide the cm³ by 1000.',
+      prompt: 'A bottle holds <b>6000 cm³</b>. Set its capacity in <b>litres</b>!',
+      render: (a, api) => stepperStep(a, api, { start: pick([3, 9, 12]), min: 0, max: 15, target: 6,
+        valLabel: v => v + ' litres',
+        render: v => bars([['Your capacity (cm³)', v * 1000], ['Bottle volume (cm³)', 6000]]) + eq(v + ' litres = <b>' + (v * 1000) + ' cm³</b> &nbsp;(goal: 6000 cm³)'),
+        checkWhy: () => '6000 ÷ 1000 = <b>6 litres</b>. Every 1000 cm³ is one litre.',
+        tooLow: v => v + ' litres is only ' + (v * 1000) + ' cm³ — short of 6000 cm³. Divide 6000 by 1000.',
+        tooHigh: v => v + ' litres is ' + (v * 1000) + ' cm³ — more than the bottle holds. Litres = 6000 ÷ 1000.' }) },
+    { title: 'Cubic metres to litres', hint: 'Each cubic metre holds 1000 litres.',
+      prompt: 'A tank has volume <b>2.5 m³</b>. Its capacity in litres?' + eq('1 m³ = 1000 litres &nbsp;→&nbsp; 2.5 m³ = ?'),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '2500 litres', ok: true, why: '2.5 × 1000 = 2500 litres. A cubic metre is a big unit — a thousand litres!' },
+        { t: '250 litres', why: 'A zero went missing: 2.5 × 1000 = 2500 litres, since 1 m³ = 1000 litres.' },
+        { t: '25,000 litres', why: 'That multiplies by 10,000. 1 m³ = 1000 litres, so 2.5 m³ = 2500 litres.' } ]) },
+    { title: 'Tap the true capacity cards', hint: 'Anchor: 1000 cm³ = 1 litre; 1 m³ = 1000 litres.',
+      prompt: 'Tap <b>every true card</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['1 litre = 1000 cm³', '500 cm³ = 0.5 litre', '3 m³ = 3000 litres', '1 litre = 100 cm³', '500 cm³ = 5 litres', '3 m³ = 300 litres'],
+        ['1 litre = 1000 cm³', '500 cm³ = 0.5 litre', '3 m³ = 3000 litres'],
+        'Divide cm³ by 1000 for litres (500 cm³ = 0.5 L) and multiply m³ by 1000 (3 m³ = 3000 L).',
+        'One card misplaces a zero. 1000 cm³ = 1 litre and 1 m³ = 1000 litres are the anchors.') },
+    { title: 'Capacity of a water tank', hint: 'Volume first (l × b × h in cm), then divide by 1000.',
+      prompt: 'A tank is <b>80 cm × 50 cm × 40 cm</b>. How many litres does it hold?' +
+        eq('Volume = 80 × 50 × 40 = 1,60,000 cm³'),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '160 litres', ok: true, why: 'Volume = 1,60,000 cm³, and 1,60,000 ÷ 1000 = 160 litres.' },
+        { t: '16 litres', why: 'A zero dropped in conversion: 1,60,000 ÷ 1000 = 160 litres.' },
+        { t: '1600 litres', why: 'That divides by 100 instead of 1000. Litres = cm³ ÷ 1000 = 160.' } ]) }
+    ];
+  } },
+{ icon: '🎨', name: 'Paint & Join Workshop', concept: 'Composite solids, painting cost, and scaling', recap: 'Composite volume = sum of the parts. Painting cost = area painted × rate (walls = LSA of the room). Doubling every length multiplies area by 4 and volume by 8.',
+  steps: () => {
+    return [
+    { title: 'Painting a room', hint: 'Four walls of a room are exactly the LSA of a cuboid.',
+      prompt: 'A room is <b>5 m × 4 m</b> with height <b>3 m</b>. Paint its four walls at <b>₹50 per m²</b>!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Step', 'Calculation', 'Result'], ['Wall area = 2h(l + b)', '2 × 3 × (5 + 4)', '54 m²'], ['Cost = area × rate', '54 × ₹50', '₹2700']]) +
+        eq('Floor and ceiling are not walls, so use <b>LSA</b>, not TSA.<br><small>Same idea for an open box: paint TSA minus the missing top. Always ask: <b>which faces are actually painted?</b></small>')) },
+    { title: 'Cost the painting', hint: 'Cost = area × rate; work in hundreds of rupees.',
+      prompt: 'Wall area is <b>54 m²</b> and painting costs <b>₹50 per m²</b>. Set the total cost in <b>hundreds of rupees</b>!',
+      render: (a, api) => stepperStep(a, api, { start: pick([15, 40, 54]), min: 0, max: 60, target: 27,
+        valLabel: v => '₹' + (v * 100),
+        render: v => bars([['Your cost (₹)', v * 100], ['Area × rate (₹)', 2700]]) + eq('Your cost: <b>₹' + (v * 100) + '</b> &nbsp;(54 m² × ₹50 per m²)'),
+        checkWhy: () => 'Cost = 54 × 50 = <b>₹2700</b>. Area first, then multiply by the rate.',
+        tooLow: v => '₹' + (v * 100) + ' is too little — 54 m² at ₹50 each already passes ₹2500. Multiply 54 × 50.',
+        tooHigh: v => '₹' + (v * 100) + ' overshoots. Cost = 54 × 50 exactly.' }) },
+    { title: 'Join two blocks', hint: 'Composite volume is the sum of the volumes of the parts.',
+      prompt: 'A solid is a block <b>8 cm × 5 cm × 3 cm</b> with a smaller block <b>4 cm × 5 cm × 2 cm</b> on top. Total volume?' +
+        eq('V = (8 × 5 × 3) + (4 × 5 × 2) = ?'),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '160 cm³', ok: true, why: '120 + 40 = 160 cm³. Split a composite solid into familiar parts and add their volumes.' },
+        { t: '120 cm³', why: 'That is only the big block. Add the small block: 120 + 40 = 160 cm³.' },
+        { t: '200 cm³', why: 'The small block is 4 × 5 × 2 = 40 cm³, not 80. Total = 120 + 40 = 160 cm³.' } ]) },
+    { title: 'Double every length', hint: 'Area uses two lengths; volume uses three.',
+      prompt: 'Every edge of a cube is <b>doubled</b>. What happens to its surface area and volume?' +
+        seqView(['Edge a → 2a', 'Face a² → (2a)²', 'Volume a³ → (2a)³']),
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'Area × 4, volume × 8', ok: true, why: 'Area scales with the square: 2² = 4. Volume scales with the cube: 2³ = 8. A double-size box holds eight times as much!' },
+        { t: 'Area × 2, volume × 4', why: 'That treats area as one-dimensional. Face area (2a)² = 4a², and volume (2a)³ = 8a³.' },
+        { t: 'Area × 8, volume × 4', why: 'Swapped: area gets the square (×4) and volume gets the cube (×8).' } ]) }
+    ];
+  } },
+{ icon: '👑', name: 'Box Factory Boss', concept: 'Mixed boss gates: areas, volumes, capacity, painting, scaling', recap: 'You wrapped and filled cuboids, cubes, cylinders, cones and spheres, converted capacity, costed painting and scaled solids. Box Factory Town complete!',
+  steps: () => {
+    const bossSet = pick([
+      { items: ['Cuboid TSA = 2(lb + bh + hl)', 'Cylinder volume = πr²h', '1 litre = 1000 cm³', 'Doubling lengths multiplies volume by 8', 'Cube LSA = 6a²', 'Cone volume = πr²h', '1 m³ = 100 litres'],
+        correct: ['Cuboid TSA = 2(lb + bh + hl)', 'Cylinder volume = πr²h', '1 litre = 1000 cm³', 'Doubling lengths multiplies volume by 8'],
+        why: 'TSA wraps all faces; cylinder V = πr²h; 1000 cm³ = 1 litre; and volume scales with the cube, 2³ = 8. Every factory skill at once!' },
+      { items: ['Cube TSA = 6a²', 'Cylinder CSA = 2πrh', 'Sphere surface area = 4πr²', 'Doubling lengths multiplies area by 4', 'Cuboid LSA includes the top', 'Cone CSA = 2πrl', '500 cm³ = 5 litres'],
+        correct: ['Cube TSA = 6a²', 'Cylinder CSA = 2πrh', 'Sphere surface area = 4πr²', 'Doubling lengths multiplies area by 4'],
+        why: 'Cube TSA = 6a²; cylinder CSA = 2πrh; sphere surface = 4πr²; and area scales with the square, 2² = 4. Every factory skill at once!' }]);
+    return [
+    { title: 'The Boss blueprint', hint: 'One map for every gate: wrap, fill, convert, scale.',
+      prompt: 'The Factory Boss guards the main hall. Study the <b>blueprint</b> first!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Solid', 'Surface area', 'Volume'],
+          ['Cuboid', 'TSA 2(lb + bh + hl), LSA 2h(l + b)', 'lbh'],
+          ['Cube', 'TSA 6a², LSA 4a²', 'a³'],
+          ['Cylinder', 'CSA 2πrh, TSA 2πr(r + h)', 'πr²h'],
+          ['Cone / Sphere', 'πrl / 4πr²', '(1/3)πr²h / (4/3)πr³'],
+          ['Capacity & scaling', '1 L = 1000 cm³, 1 m³ = 1000 L', 'Lengths ×k → area ×k², volume ×k³']]) +
+        eq('Five rows, one Boss. Open every gate! 👑')) },
+    { title: 'Gate 1: the missing height', hint: 'Height = volume ÷ (length × breadth).',
+      prompt: 'A box of volume <b>240 cm³</b> has length <b>10 cm</b> and breadth <b>6 cm</b>. Set its <b>height</b> in cm!',
+      render: (a, api) => stepperStep(a, api, { start: pick([2, 6, 8]), min: 1, max: 12, target: 4,
+        valLabel: v => v + ' cm',
+        render: v => bars([['Your volume', v * 60], ['Needed volume', 240]]) + eq('Volume = 10 × 6 × ' + v + ' = <b>' + (v * 60) + ' cm³</b> &nbsp;(goal: 240 cm³)'),
+        checkWhy: () => 'Height = 240 ÷ (10 × 6) = 240 ÷ 60 = <b>4 cm</b>. Gate 1 open!',
+        tooLow: v => 'Volume is only ' + (v * 60) + ' cm³. Height = 240 ÷ 60 — it must be larger.',
+        tooHigh: v => 'Volume ' + (v * 60) + ' cm³ overshoots 240 cm³. Height = 240 ÷ 60 exactly.' }) },
+    { title: 'Gate 2: tap the true blueprint stones', hint: 'Test each stone: formula, capacity, scaling.',
+      prompt: 'Tap <b>every true stone</b>, then check.',
+      render: (a, api) => multiStep(a, api, bossSet.items, bossSet.correct, bossSet.why,
+        'One stone is false. Anchors: LSA excludes top and bottom, cone volume carries 1/3, and 1000 cm³ = 1 litre.') },
+    { title: 'Gate 3: paint the hall', hint: 'Walls = 2h(l + b); then multiply by the rate.',
+      prompt: 'A hall <b>6 m × 4 m</b>, height <b>3 m</b>, is painted on its four walls at <b>₹40 per m²</b>. Total cost?' +
+        eq('Wall area = 2 × 3 × (6 + 4) = 60 m²'),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '₹2400', ok: true, why: 'Wall area = 60 m², so cost = 60 × 40 = ₹2400. Gate 3 open!' },
+        { t: '₹240', why: 'A zero went missing: 60 × 40 = 2400, not 240.' },
+        { t: '₹4320', why: 'That paints floor and ceiling too (TSA = 108 m²). Four walls only: 60 m² × ₹40 = ₹2400.' } ]) },
+    { title: 'Final gate: the doubled tank', hint: 'Capacity follows volume, and volume scales with the cube.',
+      prompt: 'A cubical tank of edge <b>50 cm</b> holds <b>125 litres</b>. A similar tank has edge <b>100 cm</b> (double). Its capacity?' +
+        eq('Lengths × 2 &nbsp;→&nbsp; volume × 2³'),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '1000 litres', ok: true, why: 'Doubling the edge multiplies volume by 8: 125 × 8 = 1000 litres (indeed 100³ cm³ = 1 m³ = 1000 L). The factory is yours — Box Factory Town complete! 👑' },
+        { t: '250 litres', why: 'That only doubles capacity. Volume scales with the cube: ×8, giving 1000 litres.' },
+        { t: '500 litres', why: 'That is ×4, the area scaling. Capacity is volume: ×2³ = ×8, so 1000 litres.' } ]) }
+    ];
+  } }
+];
+
+function totalStars() { return stars.reduce((x, y) => x + y, 0); }
+function town() {
+  hearts = 3; hud(); say('');
+  g.innerHTML = '<h2>📦 Box Factory Town</h2>' +
+    '<p class="sub">Chapter 14: Surface Area and Volume · Pack the factory through 8 places. ⭐ ' + totalStars() + ' of 24</p>';
+  const map = add('', 'div', 'map');
+  STAGES.forEach((s, i) => {
+    add('<span class="place-icon">' + s.icon + '</span><span class="place-name">' + (i + 1) + '. ' + s.name + '</span>' +
+        '<small>' + s.concept + '</small><span class="place-stars">' + ('⭐'.repeat(stars[i] || 0) || '☆☆☆') + '</span>',
+      'button', 'place', () => startStage(i), map);
+  });
+  add('🆓 Play Chapter 1: The Use of Coordinates (Free)', 'button', 'wide', () => { location.href = 'class9-chapter-1.html'; });
+}
+function startStage(i) {
+  stageIdx = i; stepIdx = 0; hearts = 3; replayStage = (stars[i] || 0) > 0;
+  steps = STAGES[i].steps();
+  renderStep();
+}
+function renderStep() {
+  tried = false; solved = false; hud(); say('');
+  const s = STAGES[stageIdx], step = steps[stepIdx];
+  g.innerHTML = '';
+  add('<div class="stage-head"><span>' + s.icon + ' ' + s.name + '</span><span class="stage-count">Step ' + (stepIdx + 1) + ' of ' + steps.length + '</span></div>' +
+      '<div class="pbar"><div class="pfill" style="width:' + Math.round(stepIdx / steps.length * 100) + '%"></div></div>' +
+      '<h3 class="step-title">' + step.title + '</h3><p class="prompt">' + step.prompt + '</p>');
+  const arena = add('', 'div', 'arena');
+  const controls = add('', 'div', 'controls');
+  const api = {
+    nudge: t => { if (!solved) say('💡 ' + t); },
+    bad: t => {
+      if (solved) return;
+      tried = true; hearts--; hud(); say('❌ ' + t);
+      if (hearts <= 0) stageFail();
+    },
+    ok: t => {
+      if (solved) return;
+      solved = true;
+      if (t) { coins += (replayStage || tried) ? 5 : 10; hud(); say('✅ ' + t); confetti(12); }
+      const last = stepIdx === steps.length - 1;
+      const b = add(last ? '🏁 Finish ' + s.name : 'Next ▶', 'button', 'next-btn', () => {
+        if (!last) { stepIdx++; renderStep(); } else finishStage();
+      }, controls);
+      b.focus({ preventScroll: true });
+    }
+  };
+  step.render(arena, api);
+  add('💡 Hint', 'button', 'hint-btn', () => { if (!solved) say('💡 ' + step.hint); }, controls);
+}
+function stageFail() {
+  g.innerHTML = '<div class="emo">💪</div><h3>So close!</h3><p>The gate closed, but every builder tries again. Revisit the pictures — they hold the trick.</p>';
+  say('');
+  add('↻ Try ' + STAGES[stageIdx].name + ' again', 'button', 'wide', () => startStage(stageIdx));
+  add('🏠 Back to the town map', 'button', 'wide', town);
+}
+function finishStage() {
+  const s = STAGES[stageIdx];
+  stars[stageIdx] = Math.max(stars[stageIdx] || 0, hearts);
+  save(); hud(); confetti(26);
+  const allDone = stars.every(v => v > 0);
+  g.innerHTML = '<div class="emo finish-emo">' + s.icon + '</div><h3>' + s.name + ' complete! ' + '⭐'.repeat(hearts) + '</h3>' +
+    '<p class="recap">🧠 <b>Remember:</b> ' + s.recap + '</p>' +
+    '<p class="sub">Town stars: ⭐ ' + totalStars() + ' of 24 · 🪙 ' + coins + '</p>';
+  say(allDone ? '🏆 Congratulations! Town complete — you have ' + totalStars() + ' of 24 stars!' :
+                '✅ ' + s.name + ' complete! You have ' + totalStars() + ' of 24 stars.');
+  const next = (stageIdx + 1) % STAGES.length;
+  add('🚀 Next place: ' + STAGES[next].icon + ' ' + STAGES[next].name, 'button', 'wide', () => startStage(next));
+  add('🏠 Town map', 'button', 'wide', town);
+  add('↻ Replay ' + s.name + ' (new numbers!)', 'button', 'wide', () => startStage(stageIdx));
+  if (allDone) add('🆓 Play Chapter 1: The Use of Coordinates (Free)', 'button', 'wide', () => { location.href = 'class9-chapter-1.html'; });
+}
+
+
 // --- No guest mode (Dibin, 2026-12-27) ---
-// Class 9 Chapter 14: Premium chapter, Class 9 Pack/PIN/Admin/Free Mode after login. Guest = login screen, never play.
+// Class 9 Chapter 14: Surface Area and Volume: Premium, Class 9 Pack/PIN/Admin/Free Mode after login. Guest = login screen, never play.
 function readGateAccess(){try{var school=JSON.parse(localStorage.getItem('dpMathSchoolSession_v1')||'null');if(school&&school.expiresAt&&Date.now()<Number(school.expiresAt))return 'full'}catch(e){}
 try{var rec=JSON.parse(localStorage.getItem('dp3dAccess_v1')||'null');if(rec&&rec.expiresAt&&Date.now()<Number(rec.expiresAt)){if(rec.class9===true)return 'full';return 'premium'}}catch(e){}return 'login'}
-function loginGate(){hud();g.innerHTML='';sayGate('');
-add('🔐','div','num');add('<h2>Login required</h2>🏘️ This game is for registered members. Class 9 Chapter 14 is Premium after login/register.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.');
+function loginGate(){hud();g.innerHTML='';say('');
+add('🔐','div','num');add('<h2>Login required</h2>🏘️ Box Factory Town is for registered members. Class 9 Chapter 14: Surface Area and Volume is a Premium chapter, like the chapter quiz.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.');
 add('🔐 Login / Register Free','button','wide',()=>{try{sessionStorage.setItem('dpPendingView_v1','class9-town-14')}catch(e){}location.href='./#member-login'});
 add('← Back to DP MATH WORLD','button','wide',()=>{location.href='./'})}
-function premiumGate(){hud();g.innerHTML='';sayGate('');
-add('🔒','div','num');add('<h2>Premium chapter</h2>🏘️ Class 9 Chapter 14 game is a Premium chapter, like the Chapter 14 quiz. Chapters 1–2 are free to play.');
+function premiumGate(){hud();g.innerHTML='';say('');
+add('🔒','div','num');add('<h2>Premium chapter</h2>🏘️ Class 9 Chapter 14: Surface Area and Volume Box Factory Town is a Premium chapter, like the chapter quiz. Chapters 1–2 are free to play.');
 add('⭐ Go Premium — Class 9 Pack ₹99/month','button','wide',()=>{window.open('https://wa.me/919747955576?text='+encodeURIComponent('Namaste, I want the DP MATH WORLD Class 9 Premium Pack (₹99/month).'),'_blank')});
-add('🆓 Play Chapter 2: Linear Polynomials (Free)','button','wide',()=>{location.href='class9-chapter-2.html'});
+add('🆓 Play Chapter 1 (Free)','button','wide',()=>{location.href='class9-chapter-1.html'});
 add('← Class 9 Chapters','button','wide',()=>{location.href='./#portal'})}
-function gateScreen(){const a=readGateAccess();if(a==='full')renderGame();else if(a==='premium')premiumGate();else loginGate()}
-$('home').onclick=gateScreen;
-
+function gateScreen(){const a=readGateAccess();if(a==='full')town();else if(a==='premium')premiumGate();else loginGate()}
 $('home').onclick=gateScreen;
 gateScreen();
 </script>
-<script src="town-shell.js?v=20261228-townshell1" defer></script><script src="town-audio.js?v=20261228-townshell1" defer></script>
+<script src="town-shell.js?v=20261228-townc9games" defer></script><script src="town-audio.js?v=20261228-townc9games" defer></script>
 </body></html>

@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Class 9 Chapter 11: The World of Algorithms — Robot Coder Game | DP MATH WORLD</title>
+<title>Class 9 Chapter 11: The World of Algorithms — Robot Town Game | DP MATH WORLD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <meta name="robots" content="noindex">
+<meta name="claude:search" content="A game journey through 8 places for CBSE Class 9 The World of Algorithms: learn the chapter concepts by playing, guided then independent, with a boss level.">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#9333ea;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#e91e63;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}}
 :root[data-theme=dark]{color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}
 *{box-sizing:border-box}
@@ -37,59 +38,615 @@ button:disabled{opacity:.45;box-shadow:none}
 @media(max-width:560px){#hud{padding:7px 7px}#home{padding:9px 10px}#st{padding:6px 8px;font-size:.92rem}main{padding:10px 10px 14px}.card{padding:18px 12px}button{padding:11px 14px}.back{font-size:.8rem;padding:9px 8px}}
 @media(prefers-reduced-motion:reduce){.emo{animation:none}button{transition:none}}
 .dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}
-.gamebox{background:linear-gradient(160deg,rgba(10,16,52,.94),rgba(24,20,72,.92));border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:16px 12px;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 16px 38px rgba(10,16,60,.28)}
-.gamebox h2{margin:.1em 0}.gamebox .intro{opacity:.88}
-#b{display:grid;gap:6px;max-width:460px;margin:12px auto;touch-action:none}
-#b>*{min-width:0;margin:0;aspect-ratio:1;border:0;border-radius:14px;font:800 20px "Plus Jakarta Sans",system-ui;background:rgba(255,255,255,.14);color:#fff;transition:.2s}
-#i{font-weight:800;min-height:3em;margin:6px 0}
-#c button{margin:4px}
-#c label{display:block;margin:8px 0;font-weight:700}
-#c input[type=range]{accent-color:#ffd43b;vertical-align:middle}
-@media(max-width:560px){.gamebox{padding:14px 8px}#b{max-width:100%}}
-</style><link rel="stylesheet" href="town-shell.css?v=20261228-townshell1"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script><body><main>
+.bars{text-align:left;margin:8px auto;max-width:520px}.bar-row{display:flex;align-items:center;gap:8px;margin:6px 0}.bar-lab{width:110px;text-align:right;font-weight:700;font-size:.9em}.bar-track{flex:1;background:var(--glass2);border:1px solid var(--line);border-radius:999px;height:22px;overflow:hidden}.bar-fill{height:100%;background:var(--grad);border-radius:999px;min-width:8px}.bar-val{width:64px;font-weight:800}
+.rgrid{display:grid;gap:3px;justify-content:center;margin:8px auto}.rcell{width:26px;height:26px;border-radius:6px;background:linear-gradient(135deg,rgba(233,30,99,.55),rgba(37,99,235,.55));border:1px solid var(--line)}
+.shapebox{margin:8px auto;max-width:420px}.shapebox svg{width:100%;height:auto;max-height:150px}.shape-lab{font-weight:700;margin-top:4px}
+.seqrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.seqchip{background:var(--glass2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800}.seqchip.hl{background:var(--grad);color:#fff}
+table.dp-tab{margin:8px auto;border-collapse:collapse;background:var(--glass2);border-radius:12px;overflow:hidden}table.dp-tab th,table.dp-tab td{padding:8px 14px;border:1px solid var(--line);font-weight:700}
+</style><link rel="stylesheet" href="town-shell.css?v=20261228-townc9games"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script><style>
+/* Pilot game journey styles (Class 8 Ch.1) — theme-aware, phone-first */
+.card{justify-content:flex-start;padding:16px 16px 14px}
+.sub{color:var(--mut);font-weight:600;margin:.2em 0 .6em}
+.map{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:6px 0 4px}
+@media(min-width:640px){.map{grid-template-columns:repeat(4,1fr)}}
+.place{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;color:var(--ink);
+  background:var(--glass2);border:1px solid var(--line);border-radius:16px;padding:12px 8px;margin:0;
+  box-shadow:0 8px 22px rgba(10,16,60,.10)}
+.place:hover{border-color:var(--acc)}
+.place-icon{font-size:1.7rem;line-height:1.1}
+.place-name{font-weight:800;font-size:.95rem;line-height:1.2}
+.place small{color:var(--mut);font-weight:600;font-size:.76rem;line-height:1.25}
+.place-stars{font-size:.85rem;letter-spacing:2px}
+.stage-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800}
+.stage-count{color:var(--mut);font-size:.85rem;white-space:nowrap}
+.pbar{height:9px;border-radius:99px;background:var(--glass2);border:1px solid var(--line);overflow:hidden;margin:8px 0 4px}
+.pfill{height:100%;background:var(--grad);border-radius:99px;transition:width .4s}
+.step-title{margin:.35em 0 .1em;font-size:1.18rem}
+.prompt{margin:.2em 0 .4em;font-size:1.02rem}
+.arena{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0 2px}
+.arena-view{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.eq{font-weight:700;font-size:1rem;line-height:1.45}
+.eq small{color:var(--mut);font-weight:600}
+.tgrid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;width:min(228px,68vw);aspect-ratio:1}
+.tgrid-rect{width:min(300px,80vw);aspect-ratio:8/6}
+.tile{border-radius:22%;background:linear-gradient(145deg,#22c55e,#15803d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);animation:tilepop .35s both}
+.tile-new{background:linear-gradient(145deg,#fb923c,#ea580c)}
+@keyframes tilepop{from{transform:scale(.4);opacity:0}}
+.cube{position:relative;width:190px;height:168px;margin:26px 0 0 -30px}
+.clayer{position:absolute;left:34px;bottom:6px;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;width:118px;aspect-ratio:1}
+.ctile{border-radius:18%;background:linear-gradient(145deg,#38bdf8,#2563eb);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.chips{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 10px;
+  border-radius:13px;font-weight:800;font-size:1.15rem;color:var(--ink);background:var(--glass2);
+  border:2px solid var(--line)}
+.chip-btn{margin:0;box-shadow:none}
+.chip-paired{background:linear-gradient(145deg,#22c55e,#15803d);color:#fff;border-color:transparent}
+.chip-lonely{background:linear-gradient(145deg,#fb923c,#ea580c);color:#fff;border-color:transparent;animation:pulse 1.1s infinite}
+.chip-sel{border-color:var(--acc);transform:scale(1.12)}
+.chip-x{color:var(--mut);font-weight:800}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.nline{position:relative;width:min(420px,88vw);height:74px;margin-top:6px}
+.nline-bar{position:absolute;left:4%;right:4%;top:34px;height:6px;border-radius:99px;background:var(--grad)}
+.nline-end{position:absolute;top:44px;font-weight:800;line-height:1.15}
+.nline-end small{color:var(--mut);font-weight:700}
+.nline-mark{position:absolute;top:0;transform:translateX(-50%);font-weight:800;color:var(--acc);line-height:1.15}
+.opts{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;width:100%}
+.opt{min-width:104px;padding:13px 16px;margin:0;font-size:1.05rem;color:var(--ink);
+  background:var(--glass2);border:2px solid var(--line);border-radius:15px;box-shadow:0 6px 16px rgba(10,16,60,.10)}
+.opt:hover{border-color:var(--acc)}
+.opt-ok{background:linear-gradient(145deg,#22c55e,#15803d)!important;color:#fff!important;border-color:transparent!important;opacity:1!important}
+.opt-bad{opacity:.4}
+.stone{min-width:58px;border-radius:46% 54% 52% 48%/54% 46% 54% 46%}
+.stone-on{background:linear-gradient(145deg,#f59e0b,#d97706)!important;color:#fff!important;border-color:transparent!important}
+.stepper{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.step-btn{width:52px;height:52px;margin:0;padding:0;font-size:1.6rem;border-radius:50%}
+.step-val{font-weight:800;font-size:1.15rem;min-width:92px}
+.check-btn{margin:0;padding:13px 20px;font-size:1.02rem}
+.controls{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;min-height:50px}
+.next-btn{margin:0;padding:13px 26px;font-size:1.05rem;background:linear-gradient(135deg,#16a34a,#2563eb)}
+.hint-btn{margin:0;color:var(--ink);background:var(--glass2);border:1px solid var(--line);box-shadow:none}
+.recap{background:var(--glass2);border:1px solid var(--line);border-left:6px solid #16a34a;border-radius:14px;padding:12px 14px;text-align:left}
+.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none;z-index:9998}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+#msg{min-height:2.4em}
+@media(max-width:560px){
+  .card{padding:13px 11px 11px}
+  .place{padding:9px 6px}.place-icon{font-size:1.45rem}.place-name{font-size:.88rem}
+  .opt{min-width:92px;padding:12px 12px}
+  .cube{width:170px;height:150px}
+  .prompt{font-size:.98rem}
+}
+@media(prefers-reduced-motion:reduce){.tile,.chip-lonely,.pop{animation:none}.pfill{transition:none}}
+/* compact phone fit: play screen without scrolling */
+.card{flex:1;justify-content:center}
+@media(max-width:560px){
+  main{padding:8px 9px 10px}
+  .dp-brand{padding:6px 9px;margin-bottom:7px}
+  #hud{flex-wrap:nowrap;padding:6px 7px}
+  #hud>span{flex-wrap:nowrap;gap:5px}
+  .back{font-size:.78rem;padding:8px 7px}
+  #home{padding:8px 9px;font-size:.9rem}
+  #st{font-size:.85rem;padding:6px 8px;white-space:nowrap}
+  .dp-howto{padding:8px 12px;margin:7px 0}
+  .dp-howto summary{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card{margin:8px 0 8px;padding:12px 11px 10px}
+  #g h2{font-size:1.32rem;line-height:1.25}
+  .sub{font-size:.9rem}
+  .map{gap:7px}
+  .place{padding:7px 5px;gap:0}
+  .place-icon{font-size:1.25rem}
+  .place-name{font-size:.85rem}
+  .place small{font-size:.7rem}
+  .place-stars{font-size:.75rem}
+  .wide{padding:11px 14px;margin:7px 5px}
+  .tgrid{width:min(196px,56vw)}
+  .tgrid-rect{width:min(280px,78vw)}
+  .step-btn{width:46px;height:46px}
+  .check-btn{padding:11px 16px}
+  .controls{min-height:44px;margin-top:7px}
+  .chip{min-width:48px;height:48px}
+  .cube{height:140px;margin-top:20px}
+  #msg{min-height:2.2em;padding:8px 12px}
+}
+@media(max-width:560px){.dp-brand{margin-bottom:6px}.card{margin:6px 0 7px}#msg{min-height:2em}}
+@media(min-width:561px){.cube{height:150px;margin-top:20px}.card{padding:14px 16px 12px}}
+@media(max-width:560px){main{padding-bottom:6px}.dp-howto{margin:6px 0}}
+.finish-emo{font-size:2.5rem;line-height:1.15}
+.nline-end{text-align:left}.nline-end:last-child{text-align:right}
+@media(max-width:560px){.finish-emo{font-size:2.1rem}.recap{padding:10px 12px;font-size:.95rem}}
+</style></head><body><main>
 <div class="dp-brand"><img src="images/dp-logo.svg" alt="DP MATH WORLD logo"><span><span class="dp-brand-name">DP MATH WORLD</span><br><span class="dp-brand-sub">🏘️ Maths Town · Maths Made Easy</span></span><button type="button" class="dp-theme-btn" aria-label="Switch theme">☀️</button></div>
 <div id="hud"><span><a class="back" href="./#portal">← Class 9 Chapters</a><button id="home">🏠 Town</button></span><span id="st"></span></div>
-<details class="dp-howto"><summary>▶ How to play — Robot Coder</summary><p>Write the whole program with arrow steps first, then run it. Reach the battery without crashing into walls.</p><p class="dp-howto-ml">സ്ക്രീനിലെ നിർദ്ദേശം വായിച്ച്, game ചോദിക്കുന്നതുപോലെ ഉത്തരം തിരഞ്ഞെടുക്കുകയോ ഉണ്ടാക്കുകയോ ചെയ്യൂ. ഓരോ നീക്കത്തിനും ശേഷം വരുന്ന message ശ്രദ്ധിക്കൂ. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
+<details class="dp-howto"><summary>▶ How to play — Robot Town</summary><p>Travel through 8 places in Robot Town. First watch or build the picture, then play the guided move, then solve on your own. Correct moves earn coins; wrong moves lose a heart (💡 Hint is always free). Finish a place to collect up to ⭐⭐⭐, then try the next place. Replay any place for new numbers!</p><p class="dp-howto-ml">8 സ്ഥലങ്ങളിലൂടെ സഞ്ചരിക്കൂ. ആദ്യം ചിത്രം കണ്ടു/ഉണ്ടാക്കി പഠിക്കൂ, പിന്നെ guided ആയി കളിക്കൂ, പിന്നെ സ്വന്തമായി ചെയ്യൂ. ശരിയായാൽ coins, തെറ്റിയാൽ ഒരു heart പോകും (💡 Hint സൗജന്യമാണ്). ഓരോ സ്ഥലവും തീർത്താൽ ⭐⭐⭐ വരെ കിട്ടും. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
 </main><script>
-const $=i=>document.getElementById(i),g=$('g');
-const hud=()=>{$('st').textContent='🏘️ Robot Coder'};
-function add(h,tag='div',cls,fn){const e=document.createElement(tag);e.innerHTML=h;if(cls)e.className=cls;if(fn)e.onclick=fn;g.append(e);return e}
-function renderGame(){hud();g.innerHTML='<div class="gamebox"><h2>Robot Coder</h2><div class="intro">Program the robot to reach its battery.</div><h3 id="s"></h3><div id="i"></div><div id="b"></div><div id="c"></div></div><button class="wide" onclick=\"location.href=\'class9-chapter-10.html\'\">⬅️ Chapter 10: Understanding Data</button><button class="wide" onclick=\"location.href=\'class9-chapter-12.html\'\">➡️ Chapter 12: Quadrilaterals</button>';$('msg').innerHTML='';window.__dpStarted=true;if(!window.__dpStart)window.__dpStart=initGame();window.__dpStart()}
-</script><script>
-function initGame(){
-
-const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));const $=i=>document.getElementById(i),B=$('b'),say=t=>$('i').innerHTML=t;
-function btn(t,f){const b=document.createElement('button');b.textContent=t;b.onclick=f;$('c').append(b)}
-let level=0,prog,pos,walls,goal,running;B.style.gridTemplateColumns='repeat(6,1fr)';B.style.gap='2px';const D={'⬆️':[0,-1],'⬇️':[0,1],'⬅️':[-1,0],'➡️':[1,0]};
-function reach(){const seen=new Set(['0,5']),q=[[0,5]];while(q.length){const [x,y]=q.shift();for(const [a,b] of Object.values(D)){const u=x+a,v=y+b,k=u+','+v;if(u>=0&&v>=0&&u<6&&v<6&&!walls.has(k)&&!seen.has(k)){seen.add(k);q.push([u,v])}}}return seen.has('5,0')}
-function start(){do{walls=new Set;while(walls.size<6+Math.min(level,6))walls.add(R(0,5)+','+R(0,5));walls.delete('0,5');walls.delete('5,0')}while(!reach());prog=[];pos=[0,5];running=false;$('c').innerHTML='';
-Object.keys(D).forEach(k=>btn(k,()=>add([k])));btn('🔁 ×2 last',()=>prog.length&&add([prog.at(-1),prog.at(-1)].slice(1)));btn('⌫',()=>{if(!running){prog.pop();draw()}});btn('▶ Run',run);say('Write the whole program first, then run it.');draw()}
-function add(a){if(!running&&prog.length<20){prog.push(...a);draw()}}
-function draw(){$('s').innerHTML='🤖 Level '+(level+1)+'<br><small>'+(prog.join(' ')||'Your program is empty')+'</small>';B.innerHTML='';for(let y=0;y<6;y++)for(let x=0;x<6;x++){const d=document.createElement('div');d.style.cssText='border-radius:5px;font-size:28px;display:flex;align-items:center;justify-content:center';d.textContent=pos[0]===x&&pos[1]===y?'🤖':x===5&&!y?'🔋':walls.has(x+','+y)?'🧱':'';B.append(d)}}
-function run(){if(running||!prog.length)return;running=true;pos=[0,5];let i=0;const step=()=>{if(pos[0]===5&&!pos[1]){level++;say('🏆 Charged in '+prog.length+' steps!');$('c').innerHTML='';return btn('Next level',start)}
-if(i===prog.length){running=false;pos=[0,5];draw();return say('❌ Stopped before the battery. Fix your program.')}const [a,b]=D[prog[i++]],x=pos[0]+a,y=pos[1]+b;if(x<0||y<0||x>5||y>5||walls.has(x+','+y)){running=false;say('❌ Crash at step '+i);pos=[0,5];return draw()}pos=[x,y];draw();setTimeout(step,300)};step()}
-return start;
+/* DP MATH WORLD Maths Town game journey Class 9 Chapter 11: The World of Algorithms (2026-12-28) pilot pattern */
+const $ = i => document.getElementById(i), g = $('g');
+let coins = 0, hearts = 3, stars = [0,0,0,0,0,0,0,0];
+let stageIdx = 0, stepIdx = 0, steps = [], tried = false, solved = false, replayStage = false;
+try {
+  const s = JSON.parse(localStorage.getItem('dpClass9Town11_v1') || localStorage.getItem('c9ch11'));
+  if (s) { coins = s.c || 0; if (s.v === 2 && Array.isArray(s.s)) stars = stars.map((_, i) => s.s[i] || 0); }
+} catch (e) {}
+const hud = () => $('st').textContent = '🪙 ' + coins + '  ' + '❤️'.repeat(Math.max(hearts, 0));
+const say = t => $('msg').innerHTML = t;
+function add(h, tag = 'div', cls, fn, parent) {
+  const e = document.createElement(tag); e.innerHTML = h;
+  if (cls) e.className = cls; if (fn) e.onclick = fn;
+  (parent || g).append(e); return e;
 }
-</script><script>
-const sayGate=t=>$('msg').innerHTML=t;
+function save() { try { localStorage.setItem('dpClass9Town11_v1', JSON.stringify({ c: coins, s: stars, v: 2 })); } catch (e) {} }
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function shuffle(a) { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
+function confetti(n) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i = 0; i < (n || 14); i++) {
+    const e = document.createElement('span'); e.className = 'pop';
+    e.textContent = ['🎉', '⭐', '🪙', '🌱'][i % 4];
+    e.style.left = Math.random() * 92 + 'vw'; e.style.animationDelay = Math.random() / 2 + 's';
+    document.body.append(e); setTimeout(() => e.remove(), 2600);
+  }
+}
+
+/* ---------- visual builders (the teaching pictures) ---------- */
+function tileGrid(n, mode) {
+  // mode: 'border' highlights the newest L-shaped border; 'plain' all tiles
+  let cells = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    const border = mode === 'border' && (r === n - 1 || c === n - 1);
+    cells += '<span class="tile' + (border ? ' tile-new' : '') + '"></span>';
+  }
+  return '<div class="tgrid" style="--n:' + n + '" aria-hidden="true">' + cells + '</div>';
+}
+function cubeView(edge, layers) {
+  layers = layers == null ? edge : layers;
+  let out = '<div class="cube" aria-hidden="true">';
+  for (let l = 0; l < layers; l++) {
+    let cells = '';
+    for (let i = 0; i < edge * edge; i++) cells += '<span class="ctile"></span>';
+    out += '<div class="clayer" style="--n:' + edge + ';transform:translate(' + (l * 13) + 'px,' + (-l * 13) + 'px);opacity:' + (0.45 + 0.55 * (l + 1) / Math.max(layers, 1)) + '">' + cells + '</div>';
+  }
+  return out + '</div>';
+}
+function chips(factors, paired, selected) {
+  return '<div class="chips">' + factors.map((f, i) =>
+    '<span class="chip' + (paired && paired[i] ? ' chip-paired' : '') + (selected === i ? ' chip-sel' : '') + '">' + f + '</span>').join('<span class="chip-x">×</span>') + '</div>';
+}
+function numberLine(loSq, hiSq, mark, lo, hi) {
+  const pos = Math.round((mark - loSq) / (hiSq - loSq) * 100);
+  return '<div class="nline" aria-hidden="true"><div class="nline-bar"></div>' +
+    '<span class="nline-end" style="left:0">' + lo + '<br><small>' + lo + '²=' + loSq + '</small></span>' +
+    '<span class="nline-mark" style="left:max(28px,min(calc(100% - 28px),' + pos + '%))">▼<br>√' + mark + '</span>' +
+    '<span class="nline-end" style="right:0">' + hi + '<br><small>' + hi + '²=' + hiSq + '</small></span></div>';
+}
+const eq = t => '<div class="eq">' + t + '</div>';
+
+/* ---------- step interaction helpers ---------- */
+function choiceStep(arena, api, options) {
+  const box = add('', 'div', 'opts', null, arena);
+  shuffle(options).forEach(o => {
+    const b = add(o.t, 'button', 'opt', () => {
+      if (solved) return;
+      if (o.ok) { b.classList.add('opt-ok'); box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(o.why); }
+      else { b.disabled = true; b.classList.add('opt-bad'); api.bad(o.why || 'Look at the picture again and try another one.'); }
+    }, box);
+  });
+}
+function stepperStep(arena, api, cfg) {
+  // cfg: start, min, max, target, render(v)->html, checkWhy(v)->msg, tooLow, tooHigh
+  let v = cfg.start;
+  const view = add('', 'div', 'arena-view', null, arena);
+  const row = add('', 'div', 'stepper', null, arena);
+  const minus = add('−', 'button', 'step-btn', () => { if (!solved && v > cfg.min) { v--; paint(); } }, row);
+  minus.setAttribute('aria-label', 'Decrease');
+  const val = add('', 'span', 'step-val', null, row);
+  const plus = add('+', 'button', 'step-btn', () => { if (!solved && v < cfg.max) { v++; paint(); } }, row);
+  plus.setAttribute('aria-label', 'Increase');
+  add(cfg.checkLabel || '✔ Check my build', 'button', 'check-btn', () => {
+    if (solved) return;
+    if (v === cfg.target) api.ok(cfg.checkWhy(v));
+    else api.bad(v < cfg.target ? cfg.tooLow(v) : cfg.tooHigh(v));
+  }, row);
+  function paint() { val.textContent = cfg.valLabel ? cfg.valLabel(v) : v; view.innerHTML = cfg.render(v); }
+  paint();
+}
+function multiStep(arena, api, items, correct, whyOk, whyBad) {
+  const chosen = new Set();
+  const box = add('', 'div', 'opts opts-stones', null, arena);
+  shuffle(items).forEach(v => {
+    const b = add(String(v), 'button', 'opt stone', () => {
+      if (solved) return;
+      if (chosen.has(v)) { chosen.delete(v); b.classList.remove('stone-on'); }
+      else { chosen.add(v); b.classList.add('stone-on'); }
+    }, box);
+  });
+  add('✔ Check my stones', 'button', 'check-btn', () => {
+    if (solved) return;
+    const ok = chosen.size === correct.length && correct.every(v => chosen.has(v));
+    if (ok) { box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(whyOk); }
+    else api.bad(whyBad);
+  }, arena);
+}
+function demoStep(arena, api, html, btnLabel) {
+  add(html, 'div', 'arena-view', null, arena);
+  add(btnLabel || 'I see it — my turn ▶', 'button', 'check-btn', () => { if (!solved) api.ok(''); }, arena);
+}
+
+/* ---------- the 8 places ---------- */
+
+function bars(pairs){const mx=Math.max(...pairs.map(p=>p[1]),1);return '<div class="bars">'+pairs.map(p=>'<div class="bar-row"><span class="bar-lab">'+p[0]+'</span><span class="bar-track"><span class="bar-fill" style="display:block;width:'+Math.max(4,Math.round(p[1]/mx*100))+'%"></span></span><span class="bar-val">'+p[1]+'</span></div>').join('')+'</div>'}
+function rectView(w,h,lw,lh){const dw=Math.min(w,12),dh=Math.min(h,10);let c='';for(let i=0;i<dw*dh;i++)c+='<span class="rcell"></span>';return '<div class="rgrid" style="grid-template-columns:repeat('+dw+',26px)">'+c+'</div>'+eq((lw||w)+' × '+(lh||h))}
+function shapeView(kind,labels){const P={parallelogram:'70,30 270,30 310,150 110,150',rhombus:'190,15 320,90 190,165 60,90',kite:'190,10 290,80 190,175 90,80',trapezium:'110,35 270,35 320,150 60,150',triangle:'190,20 320,160 60,160',rectangle:'70,35 310,35 310,150 70,150',square:'110,20 270,20 270,165 110,165'};const pts=P[kind]||P.rectangle;return '<div class="shapebox"><svg viewBox="0 0 380 190" role="img" aria-label="'+kind+'"><polygon points="'+pts+'" fill="rgba(124,58,237,.28)" stroke="#e91e63" stroke-width="4" stroke-linejoin="round"/></svg><div class="shape-lab">'+(labels||kind)+'</div></div>'}
+function seqView(items,hl){return '<div class="seqrow">'+items.map((x,i)=>'<span class="seqchip'+(i===hl?' hl':'')+'">'+x+'</span>').join('')+'</div>'}
+function tableView(rows){return '<table class="dp-tab">'+rows.map((r,i)=>'<tr>'+r.map(c=>i?'<td>'+c+'</td>':'<th>'+c+'</th>').join('')+'</tr>').join('')+'</table>'}
+
+/* DP MATH WORLD — Maths Town, Class 9 Chapter 11 "World of Algorithms"
+   Robot Town: algorithm steps, flowcharts, input/process/output,
+   loops, conditions & branches, variables, tracing, efficiency & finiteness,
+   mixed Boss. */
+const STAGES = [
+{ icon: '🤖', name: 'Instruction Dock', concept: 'What an algorithm is: finite, ordered, unambiguous steps', recap: 'An algorithm is a finite sequence of clear, ordered steps that solves a problem. Order matters, every step must be unambiguous, and the steps must eventually stop.',
+  steps: () => {
+    return [
+    { title: 'Robots obey literally', hint: 'A robot does exactly what the steps say — nothing more.',
+      prompt: 'Meet Bolt the robot. He follows <b>algorithms</b>: step-by-step instructions!',
+      render: (a, api) => demoStep(a, api,
+        seqView(['1. Take a cup', '2. Pour water into the cup', '3. Drink the water'], 1) +
+        eq('An <b>algorithm</b> is a <b>finite</b> list of <b>clear, ordered steps</b> that solves a problem.<br><small>Swap steps 2 and 3 and Bolt drinks from an empty cup! <b>Order matters</b>, and “add some water” is too vague — every step must be <b>unambiguous</b>.</small>')) },
+    { title: 'Order the tea algorithm', hint: 'Think about what must exist before each step can happen.',
+      prompt: 'Which order correctly makes a cup of tea?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'Boil water → add tea leaves → pour into cup → add milk', ok: true, why: 'Each step prepares the next: hot water first, brew, pour, then milk. A correct algorithm respects these dependencies in order.' },
+        { t: 'Pour into cup → boil water → add milk → add tea leaves', why: 'Bolt would pour from an empty kettle! Steps that need hot water must come after boiling.' },
+        { t: 'Add milk → add tea leaves → boil water → pour into cup', why: 'Milk and leaves go in before there is any hot water or cup ready. Order is part of the algorithm, not decoration.' } ]) },
+    { title: 'Spot the vague step', hint: 'A robot cannot guess amounts, times or choices.',
+      prompt: 'Which instruction is <b>unambiguous</b> enough for Bolt?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'Add exactly 200 ml of water', ok: true, why: 'Precise and measurable — Bolt needs no guessing. Algorithms demand exact quantities, conditions and stopping rules.' },
+        { t: 'Add some water', why: '“Some” could be a spoon or a bucket. A robot (or a careful human) cannot execute a vague step reliably.' },
+        { t: 'Cook until it looks nice', why: '“Looks nice” is an opinion, not a testable condition. Give a time or temperature instead: “cook for 5 minutes”.' } ]) },
+    { title: 'Tap the true algorithm cards', hint: 'Finite, ordered, clear, and it solves the problem.',
+      prompt: 'Tap <b>every true card</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['An algorithm has ordered steps', 'An algorithm must eventually stop', 'Every step should be unambiguous', 'Step order never matters', 'Vague steps are fine for robots', 'An algorithm may run forever'],
+        ['An algorithm has ordered steps', 'An algorithm must eventually stop', 'Every step should be unambiguous'],
+        'Ordered, unambiguous and finite — miss any one and Bolt gets stuck, guesses, or loops forever. That trio defines an algorithm!',
+        'One card is wrong. Anchors: ordered steps, clear meaning, and a definite end.') }
+    ];
+  } },
+{ icon: '🗺️', name: 'Flowchart Factory', concept: 'Flowchart symbols: start/end, input/output, process, decision, arrows', recap: 'Flowcharts draw algorithms: oval = start/end, parallelogram = input/output, rectangle = process, diamond = decision, arrows show the flow. Every path must be followable.',
+  steps: () => {
+    return [
+    { title: 'Shapes that speak', hint: 'Each flowchart shape has one fixed job.',
+      prompt: 'Bolt’s factory draws algorithms as <b>flowcharts</b>. Learn the shapes!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Shape', 'Name', 'Job'], ['⬭ Oval', 'Terminal', 'Start or End'], ['▱ Parallelogram', 'Input / Output', 'Read data or display result'], ['▭ Rectangle', 'Process', 'Calculate or assign'], ['◇ Diamond', 'Decision', 'Yes/No question — branch']]) +
+        eq('Arrows connect the shapes and show the <b>direction of flow</b>.<br><small>Start → Input → Process → Decision → Output → End is a classic journey.</small>')) },
+    { title: 'Choose the decision shape', hint: 'A question with Yes/No exits needs two outgoing arrows.',
+      prompt: 'The flowchart must ask: <b>“Is the number even?”</b> Which shape holds this?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: '◇ Diamond', ok: true, why: 'The diamond is the decision shape: one arrow in, two arrows out labelled Yes and No. Every question in a flowchart lives in a diamond.' },
+        { t: '▭ Rectangle', why: 'Rectangles are for processes like “total = total + 5”. A question needs a diamond so both answers have paths.' },
+        { t: '⬭ Oval', why: 'Ovals only mark Start and End. Putting a question there leaves no way to branch on the answer.' } ]) },
+    { title: 'Trace the flow', hint: 'Follow arrows in order: start, input, process, output, end.',
+      prompt: 'A flowchart reads: <b>Start → Input n → s = n × n → Output s → End</b>. If n = 7, what is output?' +
+        seqView(['Start', 'Input n = 7', 's = n × n', 'Output s', 'End'], 2),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '49', ok: true, why: 'The process box computes s = 7 × 7 = 49, and the output box displays 49. Following the arrows in order gives the result.' },
+        { t: '14', why: 'That doubles 7 instead of squaring it. The process says n × n = 7 × 7 = 49.' },
+        { t: '7', why: 'That just echoes the input and skips the process box. Flow must pass through every box on the path.' } ]) },
+    { title: 'Tap the true flowchart cards', hint: 'Oval, parallelogram, rectangle, diamond — one job each.',
+      prompt: 'Tap <b>every true card</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['Oval means Start or End', 'Diamond asks a Yes/No question', 'Arrows show direction of flow', 'Rectangle means input data', 'Parallelogram means decision', 'Flowcharts need no Start'],
+        ['Oval means Start or End', 'Diamond asks a Yes/No question', 'Arrows show direction of flow'],
+        'Oval = start/end, parallelogram = input/output, rectangle = process, diamond = decision, arrows = flow. With those five, you can read any flowchart in Robot Town!',
+        'One card is wrong. Anchors: oval terminal, diamond decision, arrows for flow.') }
+    ];
+  } },
+{ icon: '🏭', name: 'Input–Process–Output Bay', concept: 'IPO model: data in, processing, result out; designing simple algorithms', recap: 'Almost every algorithm follows Input → Process → Output: read the data, compute with it, display the result. Identify the three parts before writing steps.',
+  steps: () => {
+    const set = pick([
+      { l: 12, b: 5 }, { l: 9, b: 7 }, { l: 15, b: 4 }]);
+    const area = set.l * set.b;
+    return [
+    { title: 'The three-part machine', hint: 'Data enters, gets processed, and a result leaves.',
+      prompt: 'Bolt adds two numbers. See the <b>Input–Process–Output</b> pattern!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Stage', 'What happens', 'Example'], ['Input', 'Read data', 'Read a = 8, b = 5'], ['Process', 'Compute', 'sum = a + b = 13'], ['Output', 'Display result', 'Print sum → 13']]) +
+        eq('<b>Input → Process → Output</b> is the skeleton of nearly every algorithm.<br><small>Before writing steps, ask: What data goes in? What computation happens? What result comes out?</small>')) },
+    { title: 'Run the area machine', hint: 'Process: area = length × breadth.',
+      prompt: 'Inputs: <b>length = ' + set.l + ' cm</b>, <b>breadth = ' + set.b + ' cm</b>. Process: area = length × breadth. Set the output!',
+      render: (a, api) => stepperStep(a, api, { start: area + pick([-20, 15, 30]), min: 0, max: area + 60, target: area,
+        valLabel: v => 'area ' + v + ' cm²',
+        render: v => bars([['Your output', v], ['length × breadth', area]]) + eq(set.l + ' × ' + set.b + ' = ?'),
+        checkWhy: () => set.l + ' × ' + set.b + ' = <b>' + area + ' cm²</b>. Input (two sides) → Process (multiply) → Output (area) — the IPO pattern in action.',
+        tooLow: v => v + ' cm² is too small for ' + set.l + ' × ' + set.b + '. Multiply, do not add.',
+        tooHigh: v => v + ' cm² overshoots ' + set.l + ' × ' + set.b + ' = ' + area + '.' }) },
+    { title: 'Name the stages', hint: 'Reading is input, calculating is process, printing is output.',
+      prompt: 'Algorithm: <b>Read marks → percentage = marks ÷ 500 × 100 → Print percentage</b>. Which labelling is right?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'Input: marks; Process: percentage calculation; Output: printed percentage', ok: true, why: 'Marks enter as input, the formula processes them, and the printed percentage is the output. Clean IPO labelling!' },
+        { t: 'Input: percentage; Process: reading marks; Output: marks', why: 'Reversed! Data flows in as marks and out as percentage — input is what you read first, output is what you finally display.' },
+        { t: 'All three steps are process', why: 'Reading and printing are not calculations. Input and output steps move data; only the formula is process.' } ]) },
+    { title: 'Tap the true IPO cards', hint: 'What enters, what computes, what leaves?',
+      prompt: 'Tap <b>every true card</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['Input is data given to the algorithm', 'Process computes with the input', 'Output is the result displayed', 'Output comes before input', 'Process means printing the answer', 'Algorithms need no input ever'],
+        ['Input is data given to the algorithm', 'Process computes with the input', 'Output is the result displayed'],
+        'Input feeds the process, the process computes, and output presents the result — in that order. Naming the three parts first makes algorithm design far easier!',
+        'One card is wrong. Anchors: input in, process computes, output out.') }
+    ];
+  } },
+{ icon: '🔁', name: 'Loop Lane', concept: 'Repetition: loops, counters, stopping conditions, avoiding infinite loops', recap: 'A loop repeats steps while a condition holds. A counter that moves toward the stopping condition guarantees the loop ends; without one, the loop may run forever.',
+  steps: () => {
+    const set = pick([
+      { start: 2, add: 3, times: 4 }, { start: 5, add: 2, times: 5 }, { start: 1, add: 4, times: 4 }]);
+    const end = set.start + set.add * set.times;
+    return [
+    { title: 'Repeat with a counter', hint: 'The counter climbs until the stopping condition fails.',
+      prompt: 'Bolt prints the 3-times table using a <b>loop</b>. Watch the counter!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Counter i', 'Print 3 × i', 'Continue? i ≤ 5'], ['1', '3', 'Yes'], ['2', '6', 'Yes'], ['3', '9', 'Yes'], ['4', '12', 'Yes'], ['5', '15', 'Yes'], ['6', '—', 'No: stop']]) +
+        eq('A <b>loop</b> repeats steps while a condition is true.<br><small>Each round, i increases by 1, moving toward the exit. When i becomes 6, the condition fails and the loop <b>stops</b> — every loop needs this escape route.</small>')) },
+    { title: 'Run the loop yourself', hint: 'Apply the addition once per repetition.',
+      prompt: 'Start with <b>x = ' + set.start + '</b>. Repeat <b>' + set.times + ' times</b>: x = x + ' + set.add + '. Set the final x!',
+      render: (a, api) => stepperStep(a, api, { start: end + pick([-6, 4, 9]), min: 0, max: end + 20, target: end,
+        valLabel: v => 'final x = ' + v,
+        render: v => bars([['Start x', set.start], ['Your final x', v]]) + eq(set.start + ' + ' + set.times + ' × ' + set.add + ' = ?'),
+        checkWhy: () => 'Each of the ' + set.times + ' rounds adds ' + set.add + ': x = ' + set.start + ' + ' + set.times + ' × ' + set.add + ' = <b>' + end + '</b>. Tracing round by round is the reliable way.',
+        tooLow: v => v + ' is too low — did you run all ' + set.times + ' repetitions of +' + set.add + '?',
+        tooHigh: v => v + ' is too high — exactly ' + set.times + ' additions of ' + set.add + ', no more.' }) },
+    { title: 'Count the repetitions', hint: 'List the counter values that pass the condition.',
+      prompt: 'Loop: <b>i starts at 1; while i ≤ 10, print i, then i = i + 2</b>. How many numbers print?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: '5 numbers: 1, 3, 5, 7, 9', ok: true, why: 'i takes 1, 3, 5, 7, 9 — all ≤ 10 — then i = 11 fails the condition and the loop stops. Five prints in total.' },
+        { t: '10 numbers: 1 to 10', why: 'That ignores the +2 step. i jumps over even numbers: 1, 3, 5, 7, 9 only.' },
+        { t: 'It never stops', why: 'i grows by 2 each round, so it must pass 10 and exit. A counter moving toward the limit guarantees termination.' } ]) },
+    { title: 'Tap the true loop cards', hint: 'Condition, counter, and a guaranteed exit.',
+      prompt: 'Tap <b>every true card</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['A loop repeats steps while its condition is true', 'A counter helps control repetitions', 'Every loop needs a way to stop', 'Loops should run forever', 'The condition is checked only once ever', 'Counters must never change'],
+        ['A loop repeats steps while its condition is true', 'A counter helps control repetitions', 'Every loop needs a way to stop'],
+        'Condition controls the loop, the counter moves it toward exit, and a stopping route is compulsory. A loop with no exit is an infinite loop — Bolt’s worst nightmare!',
+        'One card is wrong. Anchors: repeat while true, counter progresses, exit guaranteed.') }
+    ];
+  } },
+{ icon: '🔀', name: 'Decision Junction', concept: 'Conditions & branching: if–else, comparisons, nested choices', recap: 'A condition is a Yes/No test using comparisons like >, <, ≥, ≤, =. If–else branching runs exactly one path, and conditions must cover every case without overlap.',
+  steps: () => {
+    const mark = pick([38, 45, 52, 67]);
+    const verdict = mark >= 40 ? 'Pass' : 'Try again';
+    return [
+    { title: 'The Yes/No junction', hint: 'Exactly one branch runs, depending on the condition.',
+      prompt: 'Bolt checks results with a <b>condition</b>. Follow both paths!',
+      render: (a, api) => demoStep(a, api,
+        seqView(['Input marks', '◇ marks ≥ 40?', 'Yes → Print “Pass”', 'No → Print “Try again”'], 1) +
+        eq('A <b>condition</b> is a test that is either <b>true</b> or <b>false</b>.<br><small><b>If–else</b> branching: if the condition is true, run one set of steps; else, run the other. Exactly one path executes — never both, never none.</small>')) },
+    { title: 'Take the right branch', hint: 'Compare the marks with 40, including equality in ≥.',
+      prompt: 'Input <b>marks = ' + mark + '</b>. Condition: <b>marks ≥ 40 → “Pass”</b>, else <b>“Try again”</b>. What prints?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: '“' + verdict + '”', ok: true, why: mark + (mark >= 40 ? ' ≥ 40 is true, so the Yes branch prints “Pass”.' : ' ≥ 40 is false, so the else branch prints “Try again”.') + ' Testing the condition with the actual value decides the branch.' },
+        { t: '“' + (mark >= 40 ? 'Try again' : 'Pass') + '”', why: 'That is the other branch. Check the test: is ' + mark + ' ≥ 40 true or false? Follow that answer’s arrow.' },
+        { t: 'Both messages print', why: 'If–else runs exactly one branch. Both printing would mean the decision shape was ignored.' } ]) },
+    { title: 'Cover every case', hint: 'Grades: ≥ 90 A, ≥ 75 B, ≥ 60 C, else D — check from the top.',
+      prompt: 'Grade rules checked <b>in order</b>: marks ≥ 90 → A; else if ≥ 75 → B; else if ≥ 60 → C; else → D. Marks = <b>82</b>. Grade?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'B', ok: true, why: '82 ≥ 90 is false, then 82 ≥ 75 is true, so grade B prints and later tests are skipped. Checking highest-first makes chained conditions work.' },
+        { t: 'C', why: '82 also satisfies ≥ 60, but the ≥ 75 test comes first and already matches. In a chain, the first true condition wins.' },
+        { t: 'A', why: '82 < 90, so the A branch cannot run. Test each condition honestly from the top.' } ]) },
+    { title: 'Tap the true branching cards', hint: 'True/false tests, one path, all cases covered.',
+      prompt: 'Tap <b>every true card</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['A condition is true or false', 'If–else runs exactly one branch', '≥ includes the equal case', 'Both branches always run', 'Conditions need no comparison', '40 ≥ 40 is false'],
+        ['A condition is true or false', 'If–else runs exactly one branch', '≥ includes the equal case'],
+        'Conditions test true/false, if–else picks exactly one path, and ≥ includes equality (40 ≥ 40 is true). Good branching covers every case exactly once!',
+        'One card is wrong. Anchors: true/false test, one branch runs, ≥ includes equal.') }
+    ];
+  } },
+{ icon: '📦', name: 'Variable Vault', concept: 'Variables as named boxes: assignment, updating, swapping with a temporary', recap: 'A variable is a named box holding a value. Assignment x = x + 1 reads the old value, computes, and stores the new one. Swapping two variables needs a temporary box.',
+  steps: () => {
+    const set = pick([
+      { x: 4, y: 9 }, { x: 7, y: 3 }, { x: 12, y: 5 }]);
+    return [
+    { title: 'Boxes with names', hint: 'Assignment stores a value; the old value is replaced.',
+      prompt: 'Bolt stores numbers in <b>variables</b> — named boxes!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Step', 'Box score', 'What happened'], ['score = 10', '10', 'Store 10'], ['score = score + 5', '15', 'Read 10, add 5, store 15'], ['score = score × 2', '30', 'Read 15, double, store 30']]) +
+        eq('A <b>variable</b> is a named box holding one value at a time.<br><small><b>score = score + 5</b> is not an equation — it means “take the old score, add 5, store it back”. The old value is gone.</small>')) },
+    { title: 'Update the box', hint: 'Apply each assignment in order, using the latest value.',
+      prompt: 'Start: <b>x = ' + set.x + '</b>. Then <b>x = x + ' + set.y + '</b>, then <b>x = x × 2</b>. Set the final x!',
+      render: (a, api) => stepperStep(a, api, { start: (set.x + set.y) * 2 + pick([-8, 6, 12]), min: 0, max: (set.x + set.y) * 2 + 30, target: (set.x + set.y) * 2,
+        valLabel: v => 'final x = ' + v,
+        render: v => bars([['Start x', set.x], ['Your final x', v]]) + eq('x = ' + set.x + ' → x = x + ' + set.y + ' → x = x × 2 = ?'),
+        checkWhy: () => 'x = ' + set.x + ', then x = ' + set.x + ' + ' + set.y + ' = ' + (set.x + set.y) + ', then x = ' + (set.x + set.y) + ' × 2 = <b>' + ((set.x + set.y) * 2) + '</b>. Each step uses the newest stored value.',
+        tooLow: v => v + ' is too low — remember the final doubling applies to the updated x, not the start.',
+        tooHigh: v => v + ' is too high — trace in order: add first, then double the result.' }) },
+    { title: 'Swap without losing', hint: 'Overwriting a box destroys its old value — save it first.',
+      prompt: 'Boxes: <b>a = 3, b = 8</b>. Which steps correctly <b>swap</b> them?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'temp = a; a = b; b = temp', ok: true, why: 'temp saves 3, a becomes 8, then b receives the saved 3. Result: a = 8, b = 3 — swapped with nothing lost. The temporary box is the key trick!' },
+        { t: 'a = b; b = a', why: 'After a = b, both boxes hold 8 and the 3 is destroyed forever. Then b = a just copies 8 again. No swap happened.' },
+        { t: 'b = a; a = b', why: 'Same trap mirrored: b becomes 3, the 8 is lost, and a copies 3 back. Both end at 3.' } ]) },
+    { title: 'Tap the true variable cards', hint: 'One value per box; assignment replaces.',
+      prompt: 'Tap <b>every true card</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['A variable holds one value at a time', 'x = x + 1 increases x by 1', 'Swapping safely needs a temporary variable', 'A variable keeps all its old values', 'x = x + 1 is impossible nonsense', 'Assignment never changes a value'],
+        ['A variable holds one value at a time', 'x = x + 1 increases x by 1', 'Swapping safely needs a temporary variable'],
+        'One value per box, assignment replaces it, x = x + 1 updates using the old value, and swaps need a temp box. Variables are how algorithms remember!',
+        'One card is wrong. Anchors: one value at a time, assignment replaces, temp saves swaps.') }
+    ];
+  } },
+{ icon: '🔬', name: 'Tracing & Efficiency Lab', concept: 'Trace tables, finiteness, comparing efficiency by step count', recap: 'A trace table records every variable after each step to verify an algorithm. Good algorithms are finite, correct for all inputs, and efficient — fewer steps for the same job.',
+  steps: () => {
+    const n = pick([4, 5, 6]);
+    const sum = n * (n + 1) / 2;
+    return [
+    { title: 'Trace it to trust it', hint: 'Record variables after every step; errors cannot hide.',
+      prompt: 'Bolt sums 1 to 4 with a loop. The <b>trace table</b> proves it works!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['i', 'total = total + i', 'total now'], ['start', '—', '0'], ['1', '0 + 1', '1'], ['2', '1 + 2', '3'], ['3', '3 + 3', '6'], ['4', '6 + 4', '10']]) +
+        eq('Final total = <b>10</b> = 1 + 2 + 3 + 4 ✓<br><small><b>Tracing</b> means simulating the algorithm by hand, writing every variable’s value step by step. It catches logic errors before Bolt ever runs.</small>')) },
+    { title: 'Trace the sum loop', hint: 'Add 1, then 2, then 3 … up to the limit.',
+      prompt: 'Loop adds <b>1 + 2 + … + ' + n + '</b> into total (starting at 0). Set the final total!',
+      render: (a, api) => stepperStep(a, api, { start: sum + pick([-5, 4, 8]), min: 0, max: sum + 20, target: sum,
+        valLabel: v => 'total = ' + v,
+        render: v => bars([['Your total', v], ['1 + 2 + … + ' + n, sum]]) + eq('Trace: total grows by 1, then 2, then 3 … up to ' + n + '.'),
+        checkWhy: () => 'Tracing: the running totals end at <b>' + sum + '</b>. (Shortcut check: n(n + 1) ÷ 2 = ' + n + ' × ' + (n + 1) + ' ÷ 2 = ' + sum + '.)',
+        tooLow: v => v + ' is too low — make sure every number up to ' + n + ' was added.',
+        tooHigh: v => v + ' is too high — the loop stops at ' + n + ', it does not add beyond.' }) },
+    { title: 'Which algorithm is faster?', hint: 'Count the steps each method needs for the same job.',
+      prompt: 'Find whether <b>97</b> is in a sorted list of 100 numbers. Method A checks one by one from the start. Method B repeatedly halves the list (binary search). Which is more efficient?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'Method B — about 7 halvings instead of up to 100 checks', ok: true, why: 'Halving 100 → 50 → 25 → 12 → 6 → 3 → 1 takes about 7 steps, while one-by-one may need 100. Same correct answer, far fewer steps: that is efficiency!' },
+        { t: 'Method A — simpler steps are always faster', why: 'Simple steps repeated 100 times lose to clever steps repeated 7 times. Efficiency counts total steps, not step simplicity.' },
+        { t: 'Both take exactly the same steps', why: 'One-by-one worst case is 100 checks; halving worst case is about 7. Step counts differ hugely as lists grow.' } ]) },
+    { title: 'Tap the true lab cards', hint: 'Finite, correct, traced, efficient.',
+      prompt: 'Tap <b>every true card</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['A trace table records variables step by step', 'A good algorithm is finite', 'Fewer steps for the same job means more efficient', 'Infinite loops are efficient', 'Tracing is useless for finding errors', 'Correctness matters only for one input'],
+        ['A trace table records variables step by step', 'A good algorithm is finite', 'Fewer steps for the same job means more efficient'],
+        'Trace to verify, insist on finiteness and correctness for all inputs, and prefer fewer steps. That is how Robot Town judges every algorithm!',
+        'One card is wrong. Anchors: trace tables verify, finite always, efficiency = fewer steps.') }
+    ];
+  } },
+{ icon: '👑', name: 'Robot Town Boss', concept: 'Mixed boss gates: flowcharts, loops, branches, variables, tracing', recap: 'You designed ordered, unambiguous, finite algorithms with flowcharts, loops, decisions and variables — and traced them to prove they work. Robot Town complete!',
+  steps: () => {
+    const bossSet = pick([
+      { items: ['Diamond means decision', 'x = x + 1 updates x', 'Loops need a stopping condition', 'Main steps: input → process → output', 'Rectangle means decision', 'Loops should never stop', 'Variables keep every old value'],
+        correct: ['Diamond means decision', 'x = x + 1 updates x', 'Loops need a stopping condition', 'Main steps: input → process → output'],
+        why: 'Diamond decides, assignment updates, loops must exit, and IPO orders the whole design. Bolt salutes you!' },
+      { items: ['Oval means start or end', 'A condition is true or false', 'Swapping needs a temporary variable', 'Tracing records variables step by step', 'Oval means process', 'Both if–else branches always run', 'Vague steps suit robots'],
+        correct: ['Oval means start or end', 'A condition is true or false', 'Swapping needs a temporary variable', 'Tracing records variables step by step'],
+        why: 'Ovals terminate, conditions decide, temp boxes swap safely, and trace tables verify. Bolt salutes you!' }]);
+    const set = pick([
+      { start: 3, times: 4, add: 2 }, { start: 2, times: 5, add: 3 }, { start: 6, times: 3, add: 4 }]);
+    const end = set.start + set.times * set.add;
+    return [
+    { title: 'The Boss blueprint', hint: 'One map for every gate: design, draw, repeat, decide, trace.',
+      prompt: 'The Robot Boss guards the master program. Study the <b>blueprint</b> first!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Skill', 'Key idea', 'Example'],
+          ['Algorithm', 'Finite, ordered, unambiguous steps', 'Boil → brew → pour'],
+          ['Flowchart', 'Oval / parallelogram / rectangle / diamond', '◇ marks ≥ 40?'],
+          ['IPO', 'Input → Process → Output', 'Read, compute, print'],
+          ['Loop & branch', 'Repeat while true; if–else picks one path', 'i ≤ 5; Pass / Try again'],
+          ['Variables & tracing', 'Named boxes; record every step', 'x = x + 1; trace table']]) +
+        eq('Five skills, one Boss. Run every gate! 👑')) },
+    { title: 'Gate 1: run Bolt’s loop', hint: 'Trace each repetition of the update.',
+      prompt: 'Start <b>score = ' + set.start + '</b>. Repeat <b>' + set.times + ' times</b>: score = score + ' + set.add + '. Set the final score!',
+      render: (a, api) => stepperStep(a, api, { start: end + pick([-7, 5, 10]), min: 0, max: end + 25, target: end,
+        valLabel: v => 'final score ' + v,
+        render: v => bars([['Start score', set.start], ['Your final score', v]]) + eq(set.start + ' + ' + set.times + ' × ' + set.add + ' = ?'),
+        checkWhy: () => set.start + ' + ' + set.times + ' × ' + set.add + ' = <b>' + end + '</b>. Loop traced, gate open!',
+        tooLow: v => v + ' is too low — all ' + set.times + ' repetitions must run.',
+        tooHigh: v => v + ' is too high — exactly ' + set.times + ' additions of ' + set.add + '.' }) },
+    { title: 'Gate 2: tap the true blueprint stones', hint: 'Test each stone: shapes, variables, loops, order.',
+      prompt: 'Tap <b>every true stone</b>, then check.',
+      render: (a, api) => multiStep(a, api, bossSet.items, bossSet.correct, bossSet.why,
+        'One stone is false. Anchors: diamond decides, assignment updates, loops exit, IPO orders.') },
+    { title: 'Gate 3: branch and swap', hint: 'Test the condition, then protect values during the swap.',
+      prompt: 'Boxes <b>p = 6, q = 10</b>. Steps: <b>temp = p; p = q; q = temp</b>. Then <b>if p > q print p else print q</b>. What prints?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: '10', ok: true, why: 'The swap gives p = 10, q = 6. Condition p > q (10 > 6) is true, so p = 10 prints. Swap plus branch — gate open!' },
+        { t: '6', why: 'After swapping, p holds 10 and q holds 6, so p > q is true and 10 prints, not 6.' },
+        { t: '16', why: 'Nothing adds p and q here. The algorithm swaps, compares, and prints the larger: 10.' } ]) },
+    { title: 'Final gate: design the master algorithm', hint: 'Input, loop with counter, decision, output — all finite.',
+      prompt: 'Bolt must print <b>even numbers from 2 to 20</b>. Which design is correct and finite?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'i = 2; while i ≤ 20: print i; i = i + 2; stop', ok: true, why: 'Counter starts at 2, prints, jumps by 2, and the condition i ≤ 20 guarantees exit after 20. Finite, ordered, unambiguous — the master program is yours. Robot Town complete! 👑' },
+        { t: 'i = 2; repeat forever: print i; i = i + 2', why: 'No stopping condition means an infinite loop — Bolt prints past 20 forever. Every loop needs its exit test.' },
+        { t: 'Print some even numbers until it looks done', why: '“Some” and “looks done” are ambiguous. Robots need exact start, step and stopping condition.' } ]) }
+    ];
+  } }
+];
+
+function totalStars() { return stars.reduce((x, y) => x + y, 0); }
+function town() {
+  hearts = 3; hud(); say('');
+  g.innerHTML = '<h2>🤖 Robot Town</h2>' +
+    '<p class="sub">Chapter 11: The World of Algorithms · Program the robot through 8 places. ⭐ ' + totalStars() + ' of 24</p>';
+  const map = add('', 'div', 'map');
+  STAGES.forEach((s, i) => {
+    add('<span class="place-icon">' + s.icon + '</span><span class="place-name">' + (i + 1) + '. ' + s.name + '</span>' +
+        '<small>' + s.concept + '</small><span class="place-stars">' + ('⭐'.repeat(stars[i] || 0) || '☆☆☆') + '</span>',
+      'button', 'place', () => startStage(i), map);
+  });
+  add('➡️ Chapter 12: Quadrilaterals', 'button', 'wide', () => { location.href = 'class9-chapter-12.html'; });
+}
+function startStage(i) {
+  stageIdx = i; stepIdx = 0; hearts = 3; replayStage = (stars[i] || 0) > 0;
+  steps = STAGES[i].steps();
+  renderStep();
+}
+function renderStep() {
+  tried = false; solved = false; hud(); say('');
+  const s = STAGES[stageIdx], step = steps[stepIdx];
+  g.innerHTML = '';
+  add('<div class="stage-head"><span>' + s.icon + ' ' + s.name + '</span><span class="stage-count">Step ' + (stepIdx + 1) + ' of ' + steps.length + '</span></div>' +
+      '<div class="pbar"><div class="pfill" style="width:' + Math.round(stepIdx / steps.length * 100) + '%"></div></div>' +
+      '<h3 class="step-title">' + step.title + '</h3><p class="prompt">' + step.prompt + '</p>');
+  const arena = add('', 'div', 'arena');
+  const controls = add('', 'div', 'controls');
+  const api = {
+    nudge: t => { if (!solved) say('💡 ' + t); },
+    bad: t => {
+      if (solved) return;
+      tried = true; hearts--; hud(); say('❌ ' + t);
+      if (hearts <= 0) stageFail();
+    },
+    ok: t => {
+      if (solved) return;
+      solved = true;
+      if (t) { coins += (replayStage || tried) ? 5 : 10; hud(); say('✅ ' + t); confetti(12); }
+      const last = stepIdx === steps.length - 1;
+      const b = add(last ? '🏁 Finish ' + s.name : 'Next ▶', 'button', 'next-btn', () => {
+        if (!last) { stepIdx++; renderStep(); } else finishStage();
+      }, controls);
+      b.focus({ preventScroll: true });
+    }
+  };
+  step.render(arena, api);
+  add('💡 Hint', 'button', 'hint-btn', () => { if (!solved) say('💡 ' + step.hint); }, controls);
+}
+function stageFail() {
+  g.innerHTML = '<div class="emo">💪</div><h3>So close!</h3><p>The gate closed, but every builder tries again. Revisit the pictures — they hold the trick.</p>';
+  say('');
+  add('↻ Try ' + STAGES[stageIdx].name + ' again', 'button', 'wide', () => startStage(stageIdx));
+  add('🏠 Back to the town map', 'button', 'wide', town);
+}
+function finishStage() {
+  const s = STAGES[stageIdx];
+  stars[stageIdx] = Math.max(stars[stageIdx] || 0, hearts);
+  save(); hud(); confetti(26);
+  const allDone = stars.every(v => v > 0);
+  g.innerHTML = '<div class="emo finish-emo">' + s.icon + '</div><h3>' + s.name + ' complete! ' + '⭐'.repeat(hearts) + '</h3>' +
+    '<p class="recap">🧠 <b>Remember:</b> ' + s.recap + '</p>' +
+    '<p class="sub">Town stars: ⭐ ' + totalStars() + ' of 24 · 🪙 ' + coins + '</p>';
+  say(allDone ? '🏆 Congratulations! Town complete — you have ' + totalStars() + ' of 24 stars!' :
+                '✅ ' + s.name + ' complete! You have ' + totalStars() + ' of 24 stars.');
+  const next = (stageIdx + 1) % STAGES.length;
+  add('🚀 Next place: ' + STAGES[next].icon + ' ' + STAGES[next].name, 'button', 'wide', () => startStage(next));
+  add('🏠 Town map', 'button', 'wide', town);
+  add('↻ Replay ' + s.name + ' (new numbers!)', 'button', 'wide', () => startStage(stageIdx));
+  if (allDone) add('➡️ Chapter 12: Quadrilaterals', 'button', 'wide', () => { location.href = 'class9-chapter-12.html'; });
+}
+
+
 // --- No guest mode (Dibin, 2026-12-27) ---
-// Class 9 Chapter 11: Premium chapter, Class 9 Pack/PIN/Admin/Free Mode after login. Guest = login screen, never play.
+// Class 9 Chapter 11: The World of Algorithms: Premium, Class 9 Pack/PIN/Admin/Free Mode after login. Guest = login screen, never play.
 function readGateAccess(){try{var school=JSON.parse(localStorage.getItem('dpMathSchoolSession_v1')||'null');if(school&&school.expiresAt&&Date.now()<Number(school.expiresAt))return 'full'}catch(e){}
 try{var rec=JSON.parse(localStorage.getItem('dp3dAccess_v1')||'null');if(rec&&rec.expiresAt&&Date.now()<Number(rec.expiresAt)){if(rec.class9===true)return 'full';return 'premium'}}catch(e){}return 'login'}
-function loginGate(){hud();g.innerHTML='';sayGate('');
-add('🔐','div','num');add('<h2>Login required</h2>🏘️ This game is for registered members. Class 9 Chapter 11 is Premium after login/register.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.');
+function loginGate(){hud();g.innerHTML='';say('');
+add('🔐','div','num');add('<h2>Login required</h2>🏘️ Robot Town is for registered members. Class 9 Chapter 11: The World of Algorithms is a Premium chapter, like the chapter quiz.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.');
 add('🔐 Login / Register Free','button','wide',()=>{try{sessionStorage.setItem('dpPendingView_v1','class9-town-11')}catch(e){}location.href='./#member-login'});
 add('← Back to DP MATH WORLD','button','wide',()=>{location.href='./'})}
-function premiumGate(){hud();g.innerHTML='';sayGate('');
-add('🔒','div','num');add('<h2>Premium chapter</h2>🏘️ Class 9 Chapter 11 game is a Premium chapter, like the Chapter 11 quiz. Chapters 1–2 are free to play.');
+function premiumGate(){hud();g.innerHTML='';say('');
+add('🔒','div','num');add('<h2>Premium chapter</h2>🏘️ Class 9 Chapter 11: The World of Algorithms Robot Town is a Premium chapter, like the chapter quiz. Chapters 1–2 are free to play.');
 add('⭐ Go Premium — Class 9 Pack ₹99/month','button','wide',()=>{window.open('https://wa.me/919747955576?text='+encodeURIComponent('Namaste, I want the DP MATH WORLD Class 9 Premium Pack (₹99/month).'),'_blank')});
-add('🆓 Play Chapter 2: Linear Polynomials (Free)','button','wide',()=>{location.href='class9-chapter-2.html'});
+add('🆓 Play Chapter 1 (Free)','button','wide',()=>{location.href='class9-chapter-1.html'});
 add('← Class 9 Chapters','button','wide',()=>{location.href='./#portal'})}
-function gateScreen(){const a=readGateAccess();if(a==='full')renderGame();else if(a==='premium')premiumGate();else loginGate()}
-$('home').onclick=gateScreen;
-
+function gateScreen(){const a=readGateAccess();if(a==='full')town();else if(a==='premium')premiumGate();else loginGate()}
 $('home').onclick=gateScreen;
 gateScreen();
 </script>
-<script src="town-shell.js?v=20261228-townshell1" defer></script><script src="town-audio.js?v=20261228-townshell1" defer></script>
+<script src="town-shell.js?v=20261228-townc9games" defer></script><script src="town-audio.js?v=20261228-townc9games" defer></script>
 </body></html>
