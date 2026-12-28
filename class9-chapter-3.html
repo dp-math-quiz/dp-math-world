@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Class 9 Chapter 3: The World of Numbers — Number Line Duel Game | DP MATH WORLD</title>
+<title>Class 9 Chapter 3: The World of Numbers — Number Line Town Game | DP MATH WORLD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <meta name="robots" content="noindex">
+<meta name="claude:search" content="A game journey through 8 places for CBSE Class 9 The World of Numbers: learn the chapter concepts by playing, guided then independent, with a boss level.">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#2563eb;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#e91e63;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}}
 :root[data-theme=dark]{color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}
 *{box-sizing:border-box}
@@ -37,60 +38,651 @@ button:disabled{opacity:.45;box-shadow:none}
 @media(max-width:560px){#hud{padding:7px 7px}#home{padding:9px 10px}#st{padding:6px 8px;font-size:.92rem}main{padding:10px 10px 14px}.card{padding:18px 12px}button{padding:11px 14px}.back{font-size:.8rem;padding:9px 8px}}
 @media(prefers-reduced-motion:reduce){.emo{animation:none}button{transition:none}}
 .dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}
-.gamebox{background:linear-gradient(160deg,rgba(10,16,52,.94),rgba(24,20,72,.92));border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:16px 12px;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 16px 38px rgba(10,16,60,.28)}
-.gamebox h2{margin:.1em 0}.gamebox .intro{opacity:.88}
-#b{display:grid;gap:6px;max-width:460px;margin:12px auto;touch-action:none}
-#b>*{min-width:0;margin:0;aspect-ratio:1;border:0;border-radius:14px;font:800 20px "Plus Jakarta Sans",system-ui;background:rgba(255,255,255,.14);color:#fff;transition:.2s}
-#i{font-weight:800;min-height:3em;margin:6px 0}
-#c button{margin:4px}
-#c label{display:block;margin:8px 0;font-weight:700}
-#c input[type=range]{accent-color:#ffd43b;vertical-align:middle}
-@media(max-width:560px){.gamebox{padding:14px 8px}#b{max-width:100%}}
-</style><link rel="stylesheet" href="town-shell.css?v=20261228-townshell1"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script><body><main>
+.bars{text-align:left;margin:8px auto;max-width:520px}.bar-row{display:flex;align-items:center;gap:8px;margin:6px 0}.bar-lab{width:110px;text-align:right;font-weight:700;font-size:.9em}.bar-track{flex:1;background:var(--glass2);border:1px solid var(--line);border-radius:999px;height:22px;overflow:hidden}.bar-fill{height:100%;background:var(--grad);border-radius:999px;min-width:8px}.bar-val{width:64px;font-weight:800}
+.rgrid{display:grid;gap:3px;justify-content:center;margin:8px auto}.rcell{width:26px;height:26px;border-radius:6px;background:linear-gradient(135deg,rgba(233,30,99,.55),rgba(37,99,235,.55));border:1px solid var(--line)}
+.shapebox{margin:8px auto;max-width:420px}.shapebox svg{width:100%;height:auto;max-height:150px}.shape-lab{font-weight:700;margin-top:4px}
+.seqrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.seqchip{background:var(--glass2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800}.seqchip.hl{background:var(--grad);color:#fff}
+table.dp-tab{margin:8px auto;border-collapse:collapse;background:var(--glass2);border-radius:12px;overflow:hidden}table.dp-tab th,table.dp-tab td{padding:8px 14px;border:1px solid var(--line);font-weight:700}
+</style><link rel="stylesheet" href="town-shell.css?v=20261228-townc9games"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script><style>
+/* Pilot game journey styles (Class 8 Ch.1) — theme-aware, phone-first */
+.card{justify-content:flex-start;padding:16px 16px 14px}
+.sub{color:var(--mut);font-weight:600;margin:.2em 0 .6em}
+.map{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:6px 0 4px}
+@media(min-width:640px){.map{grid-template-columns:repeat(4,1fr)}}
+.place{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;color:var(--ink);
+  background:var(--glass2);border:1px solid var(--line);border-radius:16px;padding:12px 8px;margin:0;
+  box-shadow:0 8px 22px rgba(10,16,60,.10)}
+.place:hover{border-color:var(--acc)}
+.place-icon{font-size:1.7rem;line-height:1.1}
+.place-name{font-weight:800;font-size:.95rem;line-height:1.2}
+.place small{color:var(--mut);font-weight:600;font-size:.76rem;line-height:1.25}
+.place-stars{font-size:.85rem;letter-spacing:2px}
+.stage-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800}
+.stage-count{color:var(--mut);font-size:.85rem;white-space:nowrap}
+.pbar{height:9px;border-radius:99px;background:var(--glass2);border:1px solid var(--line);overflow:hidden;margin:8px 0 4px}
+.pfill{height:100%;background:var(--grad);border-radius:99px;transition:width .4s}
+.step-title{margin:.35em 0 .1em;font-size:1.18rem}
+.prompt{margin:.2em 0 .4em;font-size:1.02rem}
+.arena{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0 2px}
+.arena-view{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.eq{font-weight:700;font-size:1rem;line-height:1.45}
+.eq small{color:var(--mut);font-weight:600}
+.tgrid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;width:min(228px,68vw);aspect-ratio:1}
+.tgrid-rect{width:min(300px,80vw);aspect-ratio:8/6}
+.tile{border-radius:22%;background:linear-gradient(145deg,#22c55e,#15803d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);animation:tilepop .35s both}
+.tile-new{background:linear-gradient(145deg,#fb923c,#ea580c)}
+@keyframes tilepop{from{transform:scale(.4);opacity:0}}
+.cube{position:relative;width:190px;height:168px;margin:26px 0 0 -30px}
+.clayer{position:absolute;left:34px;bottom:6px;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;width:118px;aspect-ratio:1}
+.ctile{border-radius:18%;background:linear-gradient(145deg,#38bdf8,#2563eb);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.chips{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 10px;
+  border-radius:13px;font-weight:800;font-size:1.15rem;color:var(--ink);background:var(--glass2);
+  border:2px solid var(--line)}
+.chip-btn{margin:0;box-shadow:none}
+.chip-paired{background:linear-gradient(145deg,#22c55e,#15803d);color:#fff;border-color:transparent}
+.chip-lonely{background:linear-gradient(145deg,#fb923c,#ea580c);color:#fff;border-color:transparent;animation:pulse 1.1s infinite}
+.chip-sel{border-color:var(--acc);transform:scale(1.12)}
+.chip-x{color:var(--mut);font-weight:800}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.nline{position:relative;width:min(420px,88vw);height:74px;margin-top:6px}
+.nline-bar{position:absolute;left:4%;right:4%;top:34px;height:6px;border-radius:99px;background:var(--grad)}
+.nline-end{position:absolute;top:44px;font-weight:800;line-height:1.15}
+.nline-end small{color:var(--mut);font-weight:700}
+.nline-mark{position:absolute;top:0;transform:translateX(-50%);font-weight:800;color:var(--acc);line-height:1.15}
+.opts{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;width:100%}
+.opt{min-width:104px;padding:13px 16px;margin:0;font-size:1.05rem;color:var(--ink);
+  background:var(--glass2);border:2px solid var(--line);border-radius:15px;box-shadow:0 6px 16px rgba(10,16,60,.10)}
+.opt:hover{border-color:var(--acc)}
+.opt-ok{background:linear-gradient(145deg,#22c55e,#15803d)!important;color:#fff!important;border-color:transparent!important;opacity:1!important}
+.opt-bad{opacity:.4}
+.stone{min-width:58px;border-radius:46% 54% 52% 48%/54% 46% 54% 46%}
+.stone-on{background:linear-gradient(145deg,#f59e0b,#d97706)!important;color:#fff!important;border-color:transparent!important}
+.stepper{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.step-btn{width:52px;height:52px;margin:0;padding:0;font-size:1.6rem;border-radius:50%}
+.step-val{font-weight:800;font-size:1.15rem;min-width:92px}
+.check-btn{margin:0;padding:13px 20px;font-size:1.02rem}
+.controls{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;min-height:50px}
+.next-btn{margin:0;padding:13px 26px;font-size:1.05rem;background:linear-gradient(135deg,#16a34a,#2563eb)}
+.hint-btn{margin:0;color:var(--ink);background:var(--glass2);border:1px solid var(--line);box-shadow:none}
+.recap{background:var(--glass2);border:1px solid var(--line);border-left:6px solid #16a34a;border-radius:14px;padding:12px 14px;text-align:left}
+.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none;z-index:9998}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+#msg{min-height:2.4em}
+@media(max-width:560px){
+  .card{padding:13px 11px 11px}
+  .place{padding:9px 6px}.place-icon{font-size:1.45rem}.place-name{font-size:.88rem}
+  .opt{min-width:92px;padding:12px 12px}
+  .cube{width:170px;height:150px}
+  .prompt{font-size:.98rem}
+}
+@media(prefers-reduced-motion:reduce){.tile,.chip-lonely,.pop{animation:none}.pfill{transition:none}}
+/* compact phone fit: play screen without scrolling */
+.card{flex:1;justify-content:center}
+@media(max-width:560px){
+  main{padding:8px 9px 10px}
+  .dp-brand{padding:6px 9px;margin-bottom:7px}
+  #hud{flex-wrap:nowrap;padding:6px 7px}
+  #hud>span{flex-wrap:nowrap;gap:5px}
+  .back{font-size:.78rem;padding:8px 7px}
+  #home{padding:8px 9px;font-size:.9rem}
+  #st{font-size:.85rem;padding:6px 8px;white-space:nowrap}
+  .dp-howto{padding:8px 12px;margin:7px 0}
+  .dp-howto summary{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card{margin:8px 0 8px;padding:12px 11px 10px}
+  #g h2{font-size:1.32rem;line-height:1.25}
+  .sub{font-size:.9rem}
+  .map{gap:7px}
+  .place{padding:7px 5px;gap:0}
+  .place-icon{font-size:1.25rem}
+  .place-name{font-size:.85rem}
+  .place small{font-size:.7rem}
+  .place-stars{font-size:.75rem}
+  .wide{padding:11px 14px;margin:7px 5px}
+  .tgrid{width:min(196px,56vw)}
+  .tgrid-rect{width:min(280px,78vw)}
+  .step-btn{width:46px;height:46px}
+  .check-btn{padding:11px 16px}
+  .controls{min-height:44px;margin-top:7px}
+  .chip{min-width:48px;height:48px}
+  .cube{height:140px;margin-top:20px}
+  #msg{min-height:2.2em;padding:8px 12px}
+}
+@media(max-width:560px){.dp-brand{margin-bottom:6px}.card{margin:6px 0 7px}#msg{min-height:2em}}
+@media(min-width:561px){.cube{height:150px;margin-top:20px}.card{padding:14px 16px 12px}}
+@media(max-width:560px){main{padding-bottom:6px}.dp-howto{margin:6px 0}}
+.finish-emo{font-size:2.5rem;line-height:1.15}
+.nline-end{text-align:left}.nline-end:last-child{text-align:right}
+@media(max-width:560px){.finish-emo{font-size:2.1rem}.recap{padding:10px 12px;font-size:.95rem}}
+</style></head><body><main>
 <div class="dp-brand"><img src="images/dp-logo.svg" alt="DP MATH WORLD logo"><span><span class="dp-brand-name">DP MATH WORLD</span><br><span class="dp-brand-sub">🏘️ Maths Town · Maths Made Easy</span></span><button type="button" class="dp-theme-btn" aria-label="Switch theme">☀️</button></div>
 <div id="hud"><span><a class="back" href="./#portal">← Class 9 Chapters</a><button id="home">🏠 Town</button></span><span id="st"></span></div>
-<details class="dp-howto"><summary>▶ How to play — Number Line Duel</summary><p>Tap the number line where the number belongs. Land closer than the computer to win the point. First to 5 wins.</p><p class="dp-howto-ml">സ്ക്രീനിലെ നിർദ്ദേശം വായിച്ച്, game ചോദിക്കുന്നതുപോലെ ഉത്തരം തിരഞ്ഞെടുക്കുകയോ ഉണ്ടാക്കുകയോ ചെയ്യൂ. ഓരോ നീക്കത്തിനും ശേഷം വരുന്ന message ശ്രദ്ധിക്കൂ. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
+<details class="dp-howto"><summary>▶ How to play — Number Line Town</summary><p>Travel through 8 places in Number Line Town. First watch or build the picture, then play the guided move, then solve on your own. Correct moves earn coins; wrong moves lose a heart (💡 Hint is always free). Finish a place to collect up to ⭐⭐⭐, then try the next place. Replay any place for new numbers!</p><p class="dp-howto-ml">8 സ്ഥലങ്ങളിലൂടെ സഞ്ചരിക്കൂ. ആദ്യം ചിത്രം കണ്ടു/ഉണ്ടാക്കി പഠിക്കൂ, പിന്നെ guided ആയി കളിക്കൂ, പിന്നെ സ്വന്തമായി ചെയ്യൂ. ശരിയായാൽ coins, തെറ്റിയാൽ ഒരു heart പോകും (💡 Hint സൗജന്യമാണ്). ഓരോ സ്ഥലവും തീർത്താൽ ⭐⭐⭐ വരെ കിട്ടും. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
 </main><script>
-const $=i=>document.getElementById(i),g=$('g');
-const hud=()=>{$('st').textContent='🏘️ Number Line Duel'};
-function add(h,tag='div',cls,fn){const e=document.createElement(tag);e.innerHTML=h;if(cls)e.className=cls;if(fn)e.onclick=fn;g.append(e);return e}
-function renderGame(){hud();g.innerHTML='<div class="gamebox"><h2>Number Line Duel</h2><div class="intro">Land your rocket closer to the number than the computer does.</div><h3 id="s"></h3><div id="i"></div><div id="b"></div><div id="c"></div></div><button class="wide" onclick=\"location.href=\'class9-chapter-2.html\'\">⬅️ Chapter 2: Linear Polynomials</button><button class="wide" onclick=\"location.href=\'class9-chapter-4.html\'\">➡️ Chapter 4: Algebraic Identities</button>';$('msg').innerHTML='';window.__dpStarted=true;if(!window.__dpStart)window.__dpStart=initGame();window.__dpStart()}
-</script><script>
-function initGame(){
-
-const $=i=>document.getElementById(i),B=$('b'),say=t=>$('i').innerHTML=t;
-function btn(t,f){const b=document.createElement('button');b.textContent=t;b.onclick=f;$('c').append(b)}
-const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));const M=v=>String(v).replace('-','−');const Q=[['1/2',.5],['3/4',.75],['−2.5',-2.5],['√2',Math.SQRT2],['√5',Math.sqrt(5)],['π',Math.PI],['−7/4',-1.75],['√10',Math.sqrt(10)],['8/3',8/3],['−√3',-Math.sqrt(3)],['0.333…',1/3],['−1/4',-.25],['√8',Math.sqrt(8)],['11/5',2.2]];let me,cpu,round,cur,used,done;B.style.display='block';
-function draw(g,c){let s='<path d="M10 70H330" stroke="#fff" stroke-width="3"/>';for(let i=-4;i<=4;i++){const x=170+i*40;s+='<path d="M'+x+' 60v20" stroke="#fff"/><text x="'+x+'" y="98" fill="#fff" text-anchor="middle" font-size="13">'+String(i).replace('-','−')+'</text>'}
-const mark=(v,e,y)=>'<text x="'+(170+v*40)+'" y="'+y+'" text-anchor="middle" font-size="22">'+e+'</text>';if(g!==undefined)s+=mark(g,'🚀',55)+mark(c,'🤖',30)+mark(cur[1],'🎯',125);B.innerHTML='<svg viewBox="0 0 340 135" width="100%" style="touch-action:none">'+s+'</svg>';
-B.firstChild.onpointerdown=e=>{if(done)return;const r=B.firstChild.getBoundingClientRect();land(((e.clientX-r.left)*340/r.width-170)/40)}}
-function land(g){done=true;const spread=Math.max(.12,.45-round*.04),c=cur[1]+(Math.random()*2-1)*spread,a=Math.abs(g-cur[1]),b=Math.abs(c-cur[1]);a<=b?me++:cpu++;draw(g,c);say((a<=b?'🚀 Your point!':'🤖 Computer’s point.')+' '+cur[0]+' ≈ '+cur[1].toFixed(2));status();
-if(me===5||cpu===5){say(me===5?'🏆 You win the duel!':'Computer wins the duel.');btn('New duel',start)}else btn('Next rocket',next)}
-function status(){$('s').textContent='You '+me+' · Computer '+cpu+' · Land on '+cur[0]}
-function next(){$('c').innerHTML='';let k;do k=R(0,Q.length-1);while(used.includes(k));used.push(k);if(used.length>10)used=[k];cur=Q[k];round++;done=false;status();say('Tap the number line where it belongs. First to 5 wins.');draw()}
-function start(){me=cpu=round=0;used=[];next()}
-return start;
+/* DP MATH WORLD Maths Town game journey Class 9 Chapter 3: The World of Numbers (2026-12-28) pilot pattern */
+const $ = i => document.getElementById(i), g = $('g');
+let coins = 0, hearts = 3, stars = [0,0,0,0,0,0,0,0];
+let stageIdx = 0, stepIdx = 0, steps = [], tried = false, solved = false, replayStage = false;
+try {
+  const s = JSON.parse(localStorage.getItem('dpClass9Town3_v1') || localStorage.getItem('c9ch3'));
+  if (s) { coins = s.c || 0; if (s.v === 2 && Array.isArray(s.s)) stars = stars.map((_, i) => s.s[i] || 0); }
+} catch (e) {}
+const hud = () => $('st').textContent = '🪙 ' + coins + '  ' + '❤️'.repeat(Math.max(hearts, 0));
+const say = t => $('msg').innerHTML = t;
+function add(h, tag = 'div', cls, fn, parent) {
+  const e = document.createElement(tag); e.innerHTML = h;
+  if (cls) e.className = cls; if (fn) e.onclick = fn;
+  (parent || g).append(e); return e;
 }
-</script><script>
-const sayGate=t=>$('msg').innerHTML=t;
+function save() { try { localStorage.setItem('dpClass9Town3_v1', JSON.stringify({ c: coins, s: stars, v: 2 })); } catch (e) {} }
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function shuffle(a) { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
+function confetti(n) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i = 0; i < (n || 14); i++) {
+    const e = document.createElement('span'); e.className = 'pop';
+    e.textContent = ['🎉', '⭐', '🪙', '🌱'][i % 4];
+    e.style.left = Math.random() * 92 + 'vw'; e.style.animationDelay = Math.random() / 2 + 's';
+    document.body.append(e); setTimeout(() => e.remove(), 2600);
+  }
+}
+
+/* ---------- visual builders (the teaching pictures) ---------- */
+function tileGrid(n, mode) {
+  // mode: 'border' highlights the newest L-shaped border; 'plain' all tiles
+  let cells = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    const border = mode === 'border' && (r === n - 1 || c === n - 1);
+    cells += '<span class="tile' + (border ? ' tile-new' : '') + '"></span>';
+  }
+  return '<div class="tgrid" style="--n:' + n + '" aria-hidden="true">' + cells + '</div>';
+}
+function cubeView(edge, layers) {
+  layers = layers == null ? edge : layers;
+  let out = '<div class="cube" aria-hidden="true">';
+  for (let l = 0; l < layers; l++) {
+    let cells = '';
+    for (let i = 0; i < edge * edge; i++) cells += '<span class="ctile"></span>';
+    out += '<div class="clayer" style="--n:' + edge + ';transform:translate(' + (l * 13) + 'px,' + (-l * 13) + 'px);opacity:' + (0.45 + 0.55 * (l + 1) / Math.max(layers, 1)) + '">' + cells + '</div>';
+  }
+  return out + '</div>';
+}
+function chips(factors, paired, selected) {
+  return '<div class="chips">' + factors.map((f, i) =>
+    '<span class="chip' + (paired && paired[i] ? ' chip-paired' : '') + (selected === i ? ' chip-sel' : '') + '">' + f + '</span>').join('<span class="chip-x">×</span>') + '</div>';
+}
+function numberLine(loSq, hiSq, mark, lo, hi) {
+  const pos = Math.round((mark - loSq) / (hiSq - loSq) * 100);
+  return '<div class="nline" aria-hidden="true"><div class="nline-bar"></div>' +
+    '<span class="nline-end" style="left:0">' + lo + '<br><small>' + lo + '²=' + loSq + '</small></span>' +
+    '<span class="nline-mark" style="left:max(28px,min(calc(100% - 28px),' + pos + '%))">▼<br>√' + mark + '</span>' +
+    '<span class="nline-end" style="right:0">' + hi + '<br><small>' + hi + '²=' + hiSq + '</small></span></div>';
+}
+const eq = t => '<div class="eq">' + t + '</div>';
+
+/* ---------- step interaction helpers ---------- */
+function choiceStep(arena, api, options) {
+  const box = add('', 'div', 'opts', null, arena);
+  shuffle(options).forEach(o => {
+    const b = add(o.t, 'button', 'opt', () => {
+      if (solved) return;
+      if (o.ok) { b.classList.add('opt-ok'); box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(o.why); }
+      else { b.disabled = true; b.classList.add('opt-bad'); api.bad(o.why || 'Look at the picture again and try another one.'); }
+    }, box);
+  });
+}
+function stepperStep(arena, api, cfg) {
+  // cfg: start, min, max, target, render(v)->html, checkWhy(v)->msg, tooLow, tooHigh
+  let v = cfg.start;
+  const view = add('', 'div', 'arena-view', null, arena);
+  const row = add('', 'div', 'stepper', null, arena);
+  const minus = add('−', 'button', 'step-btn', () => { if (!solved && v > cfg.min) { v--; paint(); } }, row);
+  minus.setAttribute('aria-label', 'Decrease');
+  const val = add('', 'span', 'step-val', null, row);
+  const plus = add('+', 'button', 'step-btn', () => { if (!solved && v < cfg.max) { v++; paint(); } }, row);
+  plus.setAttribute('aria-label', 'Increase');
+  add(cfg.checkLabel || '✔ Check my build', 'button', 'check-btn', () => {
+    if (solved) return;
+    if (v === cfg.target) api.ok(cfg.checkWhy(v));
+    else api.bad(v < cfg.target ? cfg.tooLow(v) : cfg.tooHigh(v));
+  }, row);
+  function paint() { val.textContent = cfg.valLabel ? cfg.valLabel(v) : v; view.innerHTML = cfg.render(v); }
+  paint();
+}
+function multiStep(arena, api, items, correct, whyOk, whyBad) {
+  const chosen = new Set();
+  const box = add('', 'div', 'opts opts-stones', null, arena);
+  shuffle(items).forEach(v => {
+    const b = add(String(v), 'button', 'opt stone', () => {
+      if (solved) return;
+      if (chosen.has(v)) { chosen.delete(v); b.classList.remove('stone-on'); }
+      else { chosen.add(v); b.classList.add('stone-on'); }
+    }, box);
+  });
+  add('✔ Check my stones', 'button', 'check-btn', () => {
+    if (solved) return;
+    const ok = chosen.size === correct.length && correct.every(v => chosen.has(v));
+    if (ok) { box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(whyOk); }
+    else api.bad(whyBad);
+  }, arena);
+}
+function demoStep(arena, api, html, btnLabel) {
+  add(html, 'div', 'arena-view', null, arena);
+  add(btnLabel || 'I see it — my turn ▶', 'button', 'check-btn', () => { if (!solved) api.ok(''); }, arena);
+}
+
+/* ---------- the 8 places ---------- */
+
+function bars(pairs){const mx=Math.max(...pairs.map(p=>p[1]),1);return '<div class="bars">'+pairs.map(p=>'<div class="bar-row"><span class="bar-lab">'+p[0]+'</span><span class="bar-track"><span class="bar-fill" style="display:block;width:'+Math.max(4,Math.round(p[1]/mx*100))+'%"></span></span><span class="bar-val">'+p[1]+'</span></div>').join('')+'</div>'}
+function rectView(w,h,lw,lh){const dw=Math.min(w,12),dh=Math.min(h,10);let c='';for(let i=0;i<dw*dh;i++)c+='<span class="rcell"></span>';return '<div class="rgrid" style="grid-template-columns:repeat('+dw+',26px)">'+c+'</div>'+eq((lw||w)+' × '+(lh||h))}
+function shapeView(kind,labels){const P={parallelogram:'70,30 270,30 310,150 110,150',rhombus:'190,15 320,90 190,165 60,90',kite:'190,10 290,80 190,175 90,80',trapezium:'110,35 270,35 320,150 60,150',triangle:'190,20 320,160 60,160',rectangle:'70,35 310,35 310,150 70,150',square:'110,20 270,20 270,165 110,165'};const pts=P[kind]||P.rectangle;return '<div class="shapebox"><svg viewBox="0 0 380 190" role="img" aria-label="'+kind+'"><polygon points="'+pts+'" fill="rgba(124,58,237,.28)" stroke="#e91e63" stroke-width="4" stroke-linejoin="round"/></svg><div class="shape-lab">'+(labels||kind)+'</div></div>'}
+function seqView(items,hl){return '<div class="seqrow">'+items.map((x,i)=>'<span class="seqchip'+(i===hl?' hl':'')+'">'+x+'</span>').join('')+'</div>'}
+function tableView(rows){return '<table class="dp-tab">'+rows.map((r,i)=>'<tr>'+r.map(c=>i?'<td>'+c+'</td>':'<th>'+c+'</th>').join('')+'</tr>').join('')+'</table>'}
+
+/* DP MATH WORLD — Maths Town, Class 9 Chapter 3 "The World of Numbers"
+   Number Line Town: number families, rational decimals, between rationals,
+   irrationals (√2), representing on the number line (duel), closure,
+   ordering reals, Boss. */
+const STAGES = [
+{ icon: '🏘️', name: 'Number Families Street', concept: 'Natural ⊂ Whole ⊂ Integers ⊂ Rationals ⊂ Reals; irrationals complete the reals', recap: 'Naturals 1,2,3… ⊂ Whole 0,1,2… ⊂ Integers …,−1,0,1… ⊂ Rationals p/q (q≠0) ⊂ Reals. Irrationals are the reals that are not rational.',
+  steps: () => {
+    const set = pick([
+      { n: '−3', ans: 'Integer (and rational and real), but not whole or natural', w1: 'Whole number', why1: 'Whole numbers start at 0 and go up: 0, 1, 2, … Negative numbers like −3 are integers, not whole numbers.', w2: 'Irrational number', why2: '−3 = −3/1 is of the form p/q, so it is rational. Irrationals cannot be written as p/q.' },
+      { n: '0', ans: 'Whole number (and integer, rational, real), but not natural', w1: 'Natural number', why1: 'Natural numbers start at 1: 1, 2, 3, … Zero joins at the whole numbers.', w2: 'Not a rational number', why2: '0 = 0/1 is of the form p/q with q ≠ 0, so 0 is rational (and real).' },
+      { n: '3/4', ans: 'Rational (and real), but not an integer', w1: 'Integer', why1: 'Integers are …, −1, 0, 1, 2, … with no fractional part. 3/4 lies between 0 and 1.', w2: 'Irrational number', why2: '3/4 is already in p/q form, which is exactly what rational means.' }]);
+    return [
+    { title: 'Houses inside houses', hint: 'Each bigger family contains all the smaller ones.',
+      prompt: 'Number Line Town is built in rings. See who lives where!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Family', 'Members', 'Example'],
+          ['Natural (ℕ)', '1, 2, 3, …', '7'],
+          ['Whole (W)', '0, 1, 2, 3, …', '0'],
+          ['Integers (ℤ)', '…, −2, −1, 0, 1, 2, …', '−5'],
+          ['Rationals (ℚ)', 'p/q, q ≠ 0', '−3/4, 0.5, 7'],
+          ['Irrationals', 'Reals not in p/q form', '√2, π'],
+          ['Reals (ℝ)', 'Rationals + irrationals', 'every point on the line']]) +
+        eq('<b>ℕ ⊂ W ⊂ ℤ ⊂ ℚ ⊂ ℝ</b>, and irrationals fill the gaps in ℚ to make ℝ.<br><small>Every integer is rational (7 = 7/1), but not every rational is an integer.</small>')) },
+    { title: 'Which family is it?', hint: 'Find the smallest family that contains it, then remember the bigger ones too.',
+      prompt: 'Where does <b>' + set.n + '</b> belong?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: set.ans, ok: true, why: 'Correct: ' + set.n + ' sits in the nested families exactly as described — belonging to a small family means belonging to every bigger family around it.' },
+        { t: set.w1, why: set.why1 },
+        { t: set.w2, why: set.why2 } ]) },
+    { title: 'Tap the true family cards', hint: 'Use ℕ ⊂ W ⊂ ℤ ⊂ ℚ ⊂ ℝ.',
+      prompt: 'Tap <b>every true card</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['Every natural number is a whole number', 'Every integer is a rational number', '√2 is a real number', 'Every rational number is an integer', '0 is a natural number', 'π is a rational number'],
+        ['Every natural number is a whole number', 'Every integer is a rational number', '√2 is a real number'],
+        'The nesting ℕ ⊂ W ⊂ ℤ ⊂ ℚ ⊂ ℝ gives the first two, and irrationals like √2 are still real — they live on the number line.',
+        'One card breaks the nesting. Remember 0 is whole but not natural, and √2, π are irrational reals.') },
+    { title: 'Count the integers', hint: 'Integers: …, −1, 0, 1, 2, … — no fractions, no irrationals.',
+      prompt: 'List: <b>−4, 0, 2.5, 7, √3, −1/2, 3</b>. Set how many are <b>integers</b>!',
+      render: (a, api) => stepperStep(a, api, { start: pick([1, 6, 7]), min: 0, max: 7, target: 4,
+        valLabel: v => v + ' integers',
+        render: v => seqView(['−4', '0', '2.5', '7', '√3', '−1/2', '3'], -1) + eq('Your count: <b>' + v + '</b> integers in the list'),
+        checkWhy: () => 'The integers are <b>−4, 0, 7, 3</b> — four of them. 2.5 and −1/2 are rational non-integers, and √3 is irrational.',
+        tooLow: v => v + ' is too few. Negatives and zero count too: −4 and 0 are integers, along with 7 and 3.',
+        tooHigh: v => v + ' is too many. 2.5, −1/2 (fractions) and √3 (irrational) are not integers.' }) }
+    ];
+  } },
+{ icon: '🔁', name: 'Decimal Pattern Arcade', concept: 'Rational decimals terminate or repeat; denominator (in lowest terms) decides', recap: 'A rational in lowest terms terminates exactly when its denominator has only prime factors 2 and 5; otherwise its decimal repeats. Irrationals never terminate or repeat.',
+  steps: () => {
+    const set = pick([
+      { frac: '7/8', ans: 'Terminating: 0.875', why: '8 = 2³ has only the prime factor 2, so 7/8 = 0.875 terminates.', w1: 'Repeating: 0.777…', why1: 'That confuses numerator with decimal digits. Divide: 7 ÷ 8 = 0.875 exactly — it terminates because 8 = 2³.', w2: 'Non-terminating, non-repeating', why2: 'That is the mark of an irrational. 7/8 is rational, so its decimal must terminate or repeat — here it terminates.' },
+      { frac: '5/6', ans: 'Repeating: 0.8333…', why: '6 = 2 × 3 contains prime factor 3, so 5/6 = 0.8333… repeats (the 3 repeats).', w1: 'Terminating: 0.83', why1: '0.83 × 6 = 4.98 ≠ 5. Division never ends: 5/6 = 0.8333… because denominator 6 has prime factor 3.', w2: 'Non-terminating, non-repeating', why2: 'That would make 5/6 irrational, but it is in p/q form. Rational decimals always terminate or repeat.' },
+      { frac: '3/25', ans: 'Terminating: 0.12', why: '25 = 5² has only prime factor 5, so 3/25 = 12/100 = 0.12 terminates.', w1: 'Repeating: 0.121212…', why1: 'Check by multiplying: 0.12 × 25 = 3 exactly. Denominator 25 = 5² means it terminates.', w2: 'Non-terminating, non-repeating', why2: '3/25 is rational, so its decimal cannot be non-repeating — it terminates at 0.12.' }]);
+    return [
+    { title: 'Two kinds of rational decimals', hint: 'Divide and watch: does it stop, or does a digit block repeat?',
+      prompt: 'Watch two fractions become decimals!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Fraction', 'Decimal', 'Kind', 'Denominator'],
+          ['3/8', '0.375', 'Terminating', '8 = 2³'],
+          ['1/3', '0.333…', 'Repeating', '3'],
+          ['5/11', '0.454545…', 'Repeating (45 repeats)', '11'],
+          ['7/20', '0.35', 'Terminating', '20 = 2² × 5']]) +
+        eq('In lowest terms: denominator with <b>only 2s and 5s → terminates</b>; any other prime factor → <b>repeats</b>.<br><small>And the reverse: every terminating or repeating decimal is rational.</small>')) },
+    { title: 'Predict the decimal', hint: 'Factor the denominator (fraction already in lowest terms).',
+      prompt: 'What kind of decimal is <b>' + set.frac + '</b>?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: set.ans, ok: true, why: set.why },
+        { t: set.w1, why: set.why1 },
+        { t: set.w2, why: set.why2 } ]) },
+    { title: 'Set the hundredths', hint: '1/4 = 25/100.',
+      prompt: 'Write <b>1/4</b> as hundredths: 1/4 = ?/100. Set the numerator!',
+      render: (a, api) => stepperStep(a, api, { start: pick([4, 40, 75]), min: 0, max: 100, target: 25,
+        valLabel: v => v + '/100',
+        render: v => eq('1/4 = <b>' + v + '/100</b> = ' + (v / 100) + ' &nbsp;(goal: equal to 0.25)'),
+        checkWhy: () => '1/4 = 25/100 = <b>0.25</b>, terminating — denominator 4 = 2² has only prime factor 2.',
+        tooLow: v => v + '/100 = ' + (v / 100) + ' is less than 1/4 = 0.25. Multiply top and bottom of 1/4 by 25.',
+        tooHigh: v => v + '/100 = ' + (v / 100) + ' is more than 1/4 = 0.25. Multiply top and bottom of 1/4 by 25.' }) },
+    { title: 'Tap the true decimal cards', hint: 'Terminating/repeating ⟺ rational.',
+      prompt: 'Tap <b>every true card</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['0.121212… is rational', '0.5 is rational', '1/7 has a repeating decimal', '0.1010010001… (pattern of growing zeros) is rational', '√2 = 1.414213… eventually repeats', '1/7 terminates'],
+        ['0.121212… is rational', '0.5 is rational', '1/7 has a repeating decimal'],
+        'Repeating (0.121212… = 12/99) and terminating (0.5) decimals are rational; 1/7 repeats because 7 is not 2 or 5. Non-repeating decimals are irrational.',
+        'One card is wrong. Rational ⟺ terminating or repeating; √2 and 0.1010010001… never repeat.') }
+    ];
+  } },
+{ icon: '🪜', name: 'Between-Rationals Steps', concept: 'Between any two rationals there are infinitely many more; mean method', recap: 'The mean (a+b)/2 of two rationals is a rational strictly between them. Repeating gives infinitely many rationals between any two — rationals are dense.',
+  steps: () => {
+    const set = pick([
+      { a: '1/3', b: '1/2', mean: '5/12', num: 5, den: 12 },
+      { a: '2/5', b: '3/5', mean: '1/2', num: 1, den: 2 },
+      { a: '3/4', b: '5/6', mean: '19/24', num: 19, den: 24 }]);
+    return [
+    { title: 'Squeezing one in between', hint: 'Average the two numbers — the mean always lands between them.',
+      prompt: 'Find a rational between <b>1/3</b> and <b>1/2</b>. Watch the mean method!',
+      render: (a, api) => demoStep(a, api,
+        seqView(['1/3 = 4/12', 'mean = 5/12', '1/2 = 6/12'], 1) +
+        eq('Mean = (1/3 + 1/2)/2 = (5/6)/2 = <b>5/12</b>, and indeed 4/12 < 5/12 < 6/12.<br><small>Then average again between 1/3 and 5/12, and again… <b>infinitely many</b> rationals fit between any two!</small>')) },
+    { title: 'Set the mean numerator', hint: 'Add the two fractions, then divide by 2; express the result with denominator ' + set.den + '.',
+      prompt: 'The mean of <b>' + set.a + '</b> and <b>' + set.b + '</b> written with denominator <b>' + set.den + '</b> is ?/' + set.den + '. Set the numerator!',
+      render: (a, api) => stepperStep(a, api, { start: set.num + pick([-4, 6, -7]), min: -10, max: set.num + 15, target: set.num,
+        valLabel: v => v + '/' + set.den,
+        render: v => seqView([set.a, 'your mean ' + v + '/' + set.den, set.b], 1) + eq('Mean = (' + set.a + ' + ' + set.b + ')/2 &nbsp;•&nbsp; your value: <b>' + v + '/' + set.den + '</b>'),
+        checkWhy: () => '(' + set.a + ' + ' + set.b + ')/2 = ' + set.mean + ', which lies strictly between ' + set.a + ' and ' + set.b + '. The mean method always works!',
+        tooLow: v => v + '/' + set.den + ' is too small — it must lie above ' + set.a + '. Add the fractions, then halve.',
+        tooHigh: v => v + '/' + set.den + ' is too big — it must lie below ' + set.b + '. Add the fractions, then halve.' }) },
+    { title: 'Another one between', hint: 'Common denominator first: 2/7 = 20/70, 3/7 = 30/70.',
+      prompt: 'Which rational lies between <b>2/7</b> and <b>3/7</b>?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: '5/14', ok: true, why: 'Mean method: (2/7 + 3/7)/2 = (5/7)/2 = 5/14. Check: 2/7 = 4/14 < 5/14 < 6/14 = 3/7 ✓.' },
+        { t: '5/7', why: '5/7 is bigger than both 2/7 and 3/7. Adding without halving overshoots — the mean divides by 2.' },
+        { t: '1/7', why: '1/7 is smaller than 2/7, so it is not between them. The mean 5/14 sits exactly in the middle.' } ]) },
+    { title: 'Tap the numbers between 0 and 1', hint: 'Between means strictly greater than 0 and less than 1.',
+      prompt: 'Tap <b>every rational between 0 and 1</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['1/2', '0.99', '1/100', '3/2', '−1/2', '1'],
+        ['1/2', '0.99', '1/100'],
+        '1/2, 0.99 and 1/100 all lie strictly between 0 and 1 — and between any two of them there are infinitely many more rationals!',
+        'One card is not strictly between 0 and 1. Check: greater than 0 AND less than 1 (1 itself does not count).') },
+    { title: 'How many rationals between 1 and 2?', hint: 'Mean of 1 and 2 is 3/2; then mean of 1 and 3/2 is 5/4; keep going…',
+      prompt: 'How many rational numbers lie between <b>1 and 2</b>?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'Infinitely many', ok: true, why: 'The mean method never stops: 3/2, then 5/4, then 9/8, … each new mean is a fresh rational between 1 and 2. Rationals are dense!' },
+        { t: 'Exactly one: 3/2', why: '3/2 is one, but then 5/4 lies between 1 and 3/2, and 9/8 between 1 and 5/4… it never ends.' },
+        { t: 'None, because 1 and 2 are consecutive integers', why: 'Consecutive integers still have fractions between them: 3/2, 4/3, 5/4, … infinitely many rationals.' } ]) }
+    ];
+  } },
+{ icon: '📐', name: 'Root-Two Diagonal', concept: '√2 is irrational: non-terminating, non-repeating; between 1.41 and 1.42', recap: '√2 ≈ 1.41421356… never terminates or repeats, so it is irrational. It is the diagonal of a 1×1 square, and 1.41 < √2 < 1.42.',
+  steps: () => {
+    const set = pick([
+      { n: 50, lo: 7, hi: 8 }, { n: 20, lo: 4, hi: 5 }, { n: 90, lo: 9, hi: 10 }, { n: 30, lo: 5, hi: 6 }]);
+    return [
+    { title: 'The diagonal that broke fractions', hint: 'By Pythagoras, diagonal² = 1² + 1² = 2.',
+      prompt: 'A square tile is <b>1 × 1</b>. How long is its diagonal?',
+      render: (a, api) => demoStep(a, api,
+        shapeView('square', '1 × 1 square, diagonal = √2') +
+        eq('Diagonal² = 1² + 1² = 2, so diagonal = <b>√2 ≈ 1.41421356…</b><br><small>The decimal <b>never terminates and never repeats</b> — √2 cannot be written as p/q. It is <b>irrational</b>, yet it is a real length you can draw!</small>')) },
+    { title: 'Trap √2 between decimals', hint: 'Square the candidates: 1.41² = 1.9881 and 1.42² = 2.0164.',
+      prompt: 'Which is true about <b>√2</b>?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: '1.41 < √2 < 1.42', ok: true, why: '1.41² = 1.9881 < 2 and 1.42² = 2.0164 > 2, so √2 is trapped between 1.41 and 1.42. More digits trap it tighter: 1.414 < √2 < 1.415.' },
+        { t: '√2 = 1.41 exactly', why: '1.41² = 1.9881 ≠ 2, so 1.41 is only an approximation. √2 has infinitely many non-repeating digits.' },
+        { t: '√2 = 7/5 exactly', why: '7/5 = 1.4 and 1.4² = 1.96 ≠ 2. No fraction squares to exactly 2 — that is why √2 is irrational.' } ]) },
+    { title: 'Set the integer below', hint: 'Find consecutive squares around ' + set.n + ': ' + set.lo + '² = ' + (set.lo * set.lo) + ', ' + set.hi + '² = ' + (set.hi * set.hi) + '.',
+      prompt: 'Set the integer just <b>below √' + set.n + '</b> (so √' + set.n + ' is between it and the next integer)!',
+      render: (a, api) => stepperStep(a, api, { start: set.lo + pick([-3, 4, -5]), min: -5, max: 15, target: set.lo,
+        valLabel: v => 'between ' + v + ' and ' + (v + 1),
+        render: v => seqView([v + '² = ' + (v * v), '√' + set.n + ' (square = ' + set.n + ')', (v + 1) + '² = ' + ((v + 1) * (v + 1))], 1) + eq('Your trap: <b>' + v + ' < √' + set.n + ' < ' + (v + 1) + '</b>'),
+        checkWhy: () => set.lo + '² = ' + (set.lo * set.lo) + ' < ' + set.n + ' < ' + (set.hi * set.hi) + ' = ' + set.hi + '², so <b>' + set.lo + ' < √' + set.n + ' < ' + set.hi + '</b>.',
+        tooLow: v => 'Too low: ' + (v + 1) + '² = ' + ((v + 1) * (v + 1)) + ' is still below ' + set.n + ', so √' + set.n + ' is bigger than ' + (v + 1) + '.',
+        tooHigh: v => 'Too high: ' + v + '² = ' + (v * v) + ' already exceeds ' + set.n + ', so √' + set.n + ' is smaller than ' + v + '.' }) },
+    { title: 'Tap the irrational numbers', hint: 'Irrational = real but not p/q; watch for roots that simplify.',
+      prompt: 'Tap <b>every irrational number</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['√3', 'π', '√2', '√9', '22/7', '0.333…'],
+        ['√3', 'π', '√2'],
+        '√3, π and √2 never terminate or repeat. But √9 = 3, 22/7 is a fraction (only an approximation of π), and 0.333… = 1/3 — all rational!',
+        'One card is actually rational. Simplify first: √9 = 3, and repeating decimals like 0.333… are fractions.') }
+    ];
+  } },
+{ icon: '⚔️', name: 'Number Line Duel Arena', concept: 'Representing rationals and irrationals on the number line', recap: 'Every real number is one point on the number line, and every point is one real number. Fractions sit between integers; √2 sits between 1.41 and 1.42.',
+  steps: () => {
+    const set = pick([
+      { frac: '−5/2', ans: 'Between −3 and −2, halfway', w1: 'Between −2 and −1, halfway', why1: '−5/2 = −2.5, which is left of −2. On the negative side, −2.5 sits between −3 and −2.', w2: 'Exactly at −5', why2: '−5/2 means −5 divided by 2 = −2.5, not −5. The denominator shrinks it toward 0.' },
+      { frac: '7/3', ans: 'Between 2 and 3, one-third past 2', w1: 'Between 3 and 4', why1: '7/3 = 2⅓ ≈ 2.33, which is between 2 and 3 — divide 7 by 3 to see it.', w2: 'Exactly at 7', why2: '7/3 = 7 ÷ 3 ≈ 2.33. The denominator 3 splits each unit into thirds.' },
+      { frac: '−1/4', ans: 'Between −1 and 0, close to 0', w1: 'Between 0 and 1, close to 0', why1: 'The sign matters: −1/4 = −0.25 is left of 0, between −1 and 0.', w2: 'Exactly at −4', why2: '−1/4 = −0.25, a small step left of 0 — not −4. Numerator and denominator are not swapped.' }]);
+    return [
+    { title: 'Every number gets a point', hint: 'Integers mark the posts; fractions and irrationals fill between.',
+      prompt: 'The duel arena is the <b>number line</b>. See where numbers stand!',
+      render: (a, api) => demoStep(a, api,
+        seqView(['−2', '−3/2 = −1.5', '−1', '−1/2', '0', '1/2', '1', '√2 ≈ 1.41', '3/2 = 1.5', '2'], 7) +
+        eq('To place p/q: split each unit into q equal parts and count p of them. √2 is placed by trapping: 1.41 < √2 < 1.42.<br><small>In the duel, whoever taps closer to the true point wins — so good approximations matter!</small>')) },
+    { title: 'Duel: land closest to √2', hint: '√2 ≈ 1.414, so in tenths it is nearest 1.4.',
+      prompt: 'Duel! Tap position for <b>√2</b> in <b>tenths</b> (14 means 1.4). Set the closest tenth!',
+      render: (a, api) => stepperStep(a, api, { start: pick([10, 18, 20]), min: 0, max: 25, target: 14,
+        valLabel: v => 'position ' + (v / 10).toFixed(1),
+        render: v => seqView(['1.0', '1.2', 'your tap ' + (v / 10).toFixed(1), '√2 ≈ 1.414', '1.6', '2.0'], 2) + eq('Your tap: <b>' + (v / 10).toFixed(1) + '</b> &nbsp;(√2 ≈ 1.414)'),
+        checkWhy: () => '√2 ≈ 1.414 is closest to <b>1.4</b> in tenths (distance 0.014, versus 0.086 to 1.5). Duel point won! ⚔️',
+        tooLow: v => (v / 10).toFixed(1) + ' is too far left — √2 ≈ 1.414, so move right toward 1.4.',
+        tooHigh: v => (v / 10).toFixed(1) + ' is too far right — √2 ≈ 1.414, so move left toward 1.4.' }) },
+    { title: 'Place the fraction', hint: 'Convert to a mixed number or decimal first.',
+      prompt: 'Where does <b>' + set.frac + '</b> stand on the number line?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: set.ans, ok: true, why: 'Correct: ' + set.frac + ' converts to a decimal/mixed number that places it exactly there — every rational has its own point.' },
+        { t: set.w1, why: set.why1 },
+        { t: set.w2, why: set.why2 } ]) },
+    { title: 'Tap the true line cards', hint: 'Right means bigger; left means smaller — even for negatives.',
+      prompt: 'Tap <b>every true card</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['−1/2 is left of 0', '√2 is between 1 and 2', '3/2 is right of √2', '−3 is right of −2', '√2 is exactly at 1.41', '1/3 is left of 0'],
+        ['−1/2 is left of 0', '√2 is between 1 and 2', '3/2 is right of √2'],
+        'Negatives sit left of 0 (more negative = further left); 1 < √2 ≈ 1.41 < 1.5 = 3/2 < 2. Position and size say the same thing.',
+        'One card misplaces a number. Remember: −3 is left of −2, and 1.41 only approximates √2.') }
+    ];
+  } },
+{ icon: '🔒', name: 'Closure Lock Chamber', concept: 'Closure: which operations stay inside each family', recap: 'Integers and rationals are closed under +, −, ×; rationals also under ÷ (except by 0). Rational + irrational = irrational; irrational + irrational can be either.',
+  steps: () => {
+    const set = pick([
+      { q: 'A rational number + an irrational number is always…', ans: 'Irrational', why: 'If r + i were rational, then i = (rational) − r would be rational too — contradiction. So rational + irrational is always irrational, e.g. 1 + √2.', w1: 'Rational', why1: 'Try 1 + √2 ≈ 2.414… — it never repeats, so it is irrational. In fact rational + irrational is always irrational.', w2: 'Sometimes rational, sometimes irrational', why2: 'It is always irrational: if the sum were rational, subtracting the rational part would leave the irrational part rational — impossible.' },
+      { q: 'An irrational number × a non-zero rational number is always…', ans: 'Irrational', why: 'E.g. 2√2 ≈ 2.828… is irrational. If r × i were rational, dividing by r would make i rational — contradiction.', w1: 'Rational', why1: '2 × √2 ≈ 2.828… does not terminate or repeat. Non-zero rational × irrational is always irrational.', w2: 'An integer', why2: '2√2 ≈ 2.83 is not an integer, nor even rational. The product stays irrational.' },
+      { q: 'An irrational number + an irrational number is…', ans: 'Sometimes rational, sometimes irrational', why: '√2 + (−√2) = 0 (rational!), but √2 + √2 = 2√2 (irrational). Both can happen, so irrationals are not closed under addition.', w1: 'Always irrational', why1: 'Counterexample: √2 + (−√2) = 0, which is rational. So it is not always irrational.', w2: 'Always rational', why2: 'Counterexample: √2 + √3 ≈ 3.146… is irrational. Sometimes rational, sometimes not.' }]);
+    return [
+    { title: 'Do operations stay in the family?', hint: 'Closed means: start inside, operate, still inside — always.',
+      prompt: 'The chamber tests <b>closure</b>. See which families lock shut!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Family', '+', '−', '×', '÷'],
+          ['Natural', '✓ closed', '✗ 2 − 5 = −3', '✓ closed', '✗ 1 ÷ 2 = 1/2'],
+          ['Integers', '✓', '✓', '✓', '✗ 1 ÷ 2'],
+          ['Rationals', '✓', '✓', '✓', '✓ (except ÷ 0)'],
+          ['Reals', '✓', '✓', '✓', '✓ (except ÷ 0)']]) +
+        eq('Division by <b>zero is never allowed</b> — it is undefined, not a number.<br><small>Subtraction broke the naturals and forced integers to be invented; division forced rationals!</small>')) },
+    { title: 'Mixing rational and irrational', hint: 'Test with 1 + √2, or argue by contradiction.',
+      prompt: set.q,
+      render: (a, api) => choiceStep(a, api, [
+        { t: set.ans, ok: true, why: set.why },
+        { t: set.w1, why: set.why1 },
+        { t: set.w2, why: set.why2 } ]) },
+    { title: 'Count the closed operations', hint: 'Rationals: check +, −, ×, ÷ one by one (÷ by 0 excluded).',
+      prompt: 'For <b>rational numbers</b>, set how many of the four operations <b>+, −, ×, ÷</b> are closed (division by zero not allowed)!',
+      render: (a, api) => stepperStep(a, api, { start: pick([1, 2, 6]), min: 0, max: 6, target: 4,
+        valLabel: v => v + ' operations',
+        render: v => seqView(['a/b + c/d', 'a/b − c/d', 'a/b × c/d', 'a/b ÷ c/d (c ≠ 0)'], -1) + eq('Your count: <b>' + v + '</b> closed operations for rationals'),
+        checkWhy: () => 'All <b>four</b>: sums, differences, products and quotients (divisor ≠ 0) of rationals are rational. That is why ℚ is such a comfortable family!',
+        tooLow: v => v + ' is too few. Rationals survive +, −, × and even ÷ (except by 0) — unlike integers, which fail division.',
+        tooHigh: v => 'There are only four operations listed. Rationals are closed under all four (÷ 0 excluded).' }) },
+    { title: 'Tap the true closure cards', hint: 'Find a counterexample to break a false claim.',
+      prompt: 'Tap <b>every true card</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['Integers are closed under subtraction', 'Rationals are closed under division (except by 0)', '√2 × √2 = 2 is rational', 'Natural numbers are closed under subtraction', 'Irrationals are closed under addition', 'Division by zero gives 0'],
+        ['Integers are closed under subtraction', 'Rationals are closed under division (except by 0)', '√2 × √2 = 2 is rational'],
+        'Integers survive −, rationals survive ÷ (non-zero divisor), and √2 × √2 = 2 shows irrational × irrational can be rational.',
+        'One card fails: 2 − 5 leaves the naturals, √2 + (−√2) = 0 leaves the irrationals, and ÷ 0 is undefined.') }
+    ];
+  } },
+{ icon: '⚖️', name: 'Ordering Scales', concept: 'Comparing and ordering real numbers, including negatives and roots', recap: 'Compare by position on the number line: further right = bigger. For negatives, the one closer to 0 is bigger; compare roots by squaring.',
+  steps: () => {
+    const set = pick([
+      { q: 'Which is bigger: −2.5 or −2.05?', ans: '−2.05', why: '−2.05 is closer to 0 (further right on the line) than −2.5, so −2.05 > −2.5. With negatives, smaller absolute value wins.', w1: '−2.5', why1: '2.5 > 2.05, but negatives flip it: −2.5 is further left, so −2.5 < −2.05.', w2: 'They are equal', why2: '−2.5 = −2.50 ≠ −2.05. On the line, −2.05 sits to the right, so it is bigger.' },
+      { q: 'Which is bigger: √3 or 1.7?', ans: '√3', why: 'Square both: (√3)² = 3 and 1.7² = 2.89. Since 3 > 2.89, √3 > 1.7 (√3 ≈ 1.732).', w1: '1.7', why1: 'Square to compare: 1.7² = 2.89 < 3 = (√3)², so 1.7 < √3.', w2: 'They are equal', why2: '1.7² = 2.89 ≠ 3, so they cannot be equal. √3 ≈ 1.732 is bigger.' },
+      { q: 'Which is bigger: 2/3 or 3/4?', ans: '3/4', why: 'Common denominator 12: 2/3 = 8/12 and 3/4 = 9/12, so 3/4 is bigger.', w1: '2/3', why1: 'Convert: 2/3 = 8/12 while 3/4 = 9/12. Bigger numerator over 12 wins: 3/4.', w2: 'They are equal', why2: '8/12 ≠ 9/12. 3/4 = 0.75 beats 2/3 ≈ 0.667.' }]);
+    return [
+    { title: 'Right is bigger', hint: 'Picture the number line before comparing.',
+      prompt: 'The scales weigh numbers by their <b>position</b>. See the order!',
+      render: (a, api) => demoStep(a, api,
+        seqView(['−3', '−2.5', '−1', '0', '1/2', '√2 ≈ 1.41', '3/2 = 1.5', '2'], 5) +
+        eq('Left → right means <b>smaller → bigger</b>: −3 < −2.5 < −1 < 0 < 1/2 < √2 < 3/2 < 2.<br><small>Traps: −2.5 < −2 (negatives flip), and √2 < 3/2 because 2 < 2.25 when squared.</small>')) },
+    { title: 'Weigh the pair', hint: 'Use the number line, common denominators, or squaring.',
+      prompt: set.q,
+      render: (a, api) => choiceStep(a, api, [
+        { t: set.ans, ok: true, why: set.why },
+        { t: set.w1, why: set.why1 },
+        { t: set.w2, why: set.why2 } ]) },
+    { title: 'Set the integer just above', hint: '−2.7 lies between −3 and −2.',
+      prompt: 'Set the integer <b>just greater than −2.7</b> (the next integer to its right)!',
+      render: (a, api) => stepperStep(a, api, { start: pick([-6, 1, 3]), min: -6, max: 4, target: -2,
+        valLabel: v => 'integer ' + v,
+        render: v => seqView(['−4', '−3', '−2.7', 'your integer ' + v, '−1', '0'], 3) + eq('Your integer: <b>' + v + '</b> &nbsp;(must be just right of −2.7)'),
+        checkWhy: () => '−3 < −2.7 < −2, so the integer just greater than −2.7 is <b>−2</b>. Negatives: closer to zero is greater.',
+        tooLow: v => v + ' is not greater than −2.7 — it sits at or left of it. Move right: −2 is the first integer past −2.7.',
+        tooHigh: v => v + ' is greater than −2.7 but not the very next integer — −2 comes first. Do not skip integers!' }) },
+    { title: 'Order the whole set', hint: 'Convert all to decimals: −1.5, −0.5, 0.4, √2 ≈ 1.41, 1.5.',
+      prompt: 'Order from <b>smallest to largest</b>: 3/2, −3/2, √2, −1/2, 0.4',
+      render: (a, api) => choiceStep(a, api, [
+        { t: '−3/2 < −1/2 < 0.4 < √2 < 3/2', ok: true, why: 'Decimals: −1.5 < −0.5 < 0.4 < 1.41… < 1.5. Converting everything to decimals makes ordering easy.' },
+        { t: '−1/2 < −3/2 < 0.4 < 3/2 < √2', why: 'Two flips: −3/2 = −1.5 is smaller than −1/2, and √2 ≈ 1.41 is smaller than 3/2 = 1.5.' },
+        { t: '0.4 < −1/2 < −3/2 < √2 < 3/2', why: 'Negatives are smaller than positives, so −3/2 and −1/2 must come before 0.4, not after.' } ]) }
+    ];
+  } },
+{ icon: '👑', name: 'Number Line Boss', concept: 'Mixed boss gates: families, decimals, between, irrationals, closure, order', recap: 'You sorted the number families, predicted decimals, squeezed rationals between rationals, trapped √2, tested closure and ordered reals. Number Line Town complete!',
+  steps: () => {
+    const bossSet = pick([
+      { items: ['0 is a whole number but not natural', '1/6 = 0.1666… repeats', '5/12 lies between 1/3 and 1/2', '√5 is irrational', '0 is a natural number', '1/6 terminates', '√5 = 2.25 exactly'],
+        correct: ['0 is a whole number but not natural', '1/6 = 0.1666… repeats', '5/12 lies between 1/3 and 1/2', '√5 is irrational'],
+        why: '0 joins at whole numbers; 6 = 2×3 forces repetition; 4/12 < 5/12 < 6/12; √5 never repeats. Every number skill at once!' },
+      { items: ['−7 is an integer and rational', '3/20 = 0.15 terminates', 'Between 1 and 2 there are infinitely many rationals', 'π is irrational but real', '−7 is a whole number', '3/20 repeats', 'π = 22/7 exactly'],
+        correct: ['−7 is an integer and rational', '3/20 = 0.15 terminates', 'Between 1 and 2 there are infinitely many rationals', 'π is irrational but real'],
+        why: '−7 = −7/1 is integer and rational; 20 = 2²×5 terminates; the mean method gives infinitely many rationals; π is irrational (22/7 is only an approximation). Every number skill at once!' }]);
+    const set = pick([{ n: 10, lo: 3 }, { n: 60, lo: 7 }, { n: 40, lo: 6 }]);
+    return [
+    { title: 'The Boss number map', hint: 'One map for every gate: families, decimals, density, roots, closure.',
+      prompt: 'The Number Line Boss guards the far end of the line. Study the <b>map</b> first!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Skill', 'Key idea', 'Example'],
+          ['Families', 'ℕ ⊂ W ⊂ ℤ ⊂ ℚ ⊂ ℝ', '0 is whole, not natural'],
+          ['Decimals', 'Only 2s & 5s below → terminates', '3/20 = 0.15; 1/6 repeats'],
+          ['Between rationals', 'Mean (a+b)/2, infinitely many', '5/12 between 1/3, 1/2'],
+          ['Irrationals', 'Never terminate or repeat', '√2, √5, π'],
+          ['Closure', 'ℚ closed under +,−,×,÷ (≠0)', 'rational + irrational = irrational']]) +
+        eq('Five skills, one Boss. Open every gate! 👑')) },
+    { title: 'Gate 1: trap the Boss root', hint: 'Compare squares: ' + set.lo + '² = ' + (set.lo * set.lo) + ' and ' + (set.lo + 1) + '² = ' + ((set.lo + 1) * (set.lo + 1)) + '.',
+      prompt: 'Set the integer just <b>below √' + set.n + '</b>!',
+      render: (a, api) => stepperStep(a, api, { start: set.lo + pick([-3, 4, -4]), min: -5, max: 12, target: set.lo,
+        valLabel: v => 'between ' + v + ' and ' + (v + 1),
+        render: v => seqView([v + '² = ' + (v * v), '√' + set.n, (v + 1) + '² = ' + ((v + 1) * (v + 1))], 1) + eq('Your trap: <b>' + v + ' < √' + set.n + ' < ' + (v + 1) + '</b>'),
+        checkWhy: () => set.lo + '² = ' + (set.lo * set.lo) + ' < ' + set.n + ' < ' + ((set.lo + 1) * (set.lo + 1)) + ' = ' + (set.lo + 1) + '², so ' + set.lo + ' < √' + set.n + ' < ' + (set.lo + 1) + '. Gate 1 open!',
+        tooLow: v => 'Too low: ' + (v + 1) + '² = ' + ((v + 1) * (v + 1)) + ' is still below ' + set.n + '.',
+        tooHigh: v => 'Too high: ' + v + '² = ' + (v * v) + ' already exceeds ' + set.n + '.' }) },
+    { title: 'Gate 2: tap the true number stones', hint: 'Test each stone: family, decimal, between, irrational.',
+      prompt: 'Tap <b>every true stone</b>, then check.',
+      render: (a, api) => multiStep(a, api, bossSet.items, bossSet.correct, bossSet.why,
+        'One stone is false. Anchors: 0 is whole not natural, only 2s and 5s terminate, means sit between, roots like √5 never repeat.') },
+    { title: 'Gate 3: closure under fire', hint: 'Rational + irrational, and irrational + irrational, behave differently.',
+      prompt: 'Which statement is <b>always</b> true?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'Rational + irrational is irrational', ok: true, why: 'Always: if the sum were rational, subtracting the rational part would make the irrational part rational — impossible. Gate 3 open!' },
+        { t: 'Irrational + irrational is irrational', why: 'Counterexample: √2 + (−√2) = 0, which is rational. Not always true.' },
+        { t: 'Irrational × irrational is irrational', why: 'Counterexample: √2 × √2 = 2, which is rational. Not always true.' } ]) },
+    { title: 'Final gate: order the Boss line', hint: 'Decimals: −2.5, −2.05, 0, √2 ≈ 1.41, 3/2 = 1.5.',
+      prompt: 'Order from <b>smallest to largest</b>: 3/2, −2.05, √2, 0, −5/2',
+      render: (a, api) => choiceStep(a, api, [
+        { t: '−5/2 < −2.05 < 0 < √2 < 3/2', ok: true, why: '−5/2 = −2.5 < −2.05 (further left), then 0, then √2 ≈ 1.41 < 1.5 = 3/2. The Boss line is yours — Number Line Town complete! 👑' },
+        { t: '−2.05 < −5/2 < 0 < 3/2 < √2', why: 'Both ends flip: −2.5 is left of −2.05, and √2 ≈ 1.41 is left of 3/2 = 1.5.' },
+        { t: '0 < −2.05 < −5/2 < √2 < 3/2', why: 'Negatives are smaller than 0, so −5/2 and −2.05 must come before 0.' } ]) }
+    ];
+  } }
+];
+
+function totalStars() { return stars.reduce((x, y) => x + y, 0); }
+function town() {
+  hearts = 3; hud(); say('');
+  g.innerHTML = '<h2>🚀 Number Line Town</h2>' +
+    '<p class="sub">Chapter 3: The World of Numbers · Travel the number line through 8 places. ⭐ ' + totalStars() + ' of 24</p>';
+  const map = add('', 'div', 'map');
+  STAGES.forEach((s, i) => {
+    add('<span class="place-icon">' + s.icon + '</span><span class="place-name">' + (i + 1) + '. ' + s.name + '</span>' +
+        '<small>' + s.concept + '</small><span class="place-stars">' + ('⭐'.repeat(stars[i] || 0) || '☆☆☆') + '</span>',
+      'button', 'place', () => startStage(i), map);
+  });
+  add('➡️ Chapter 4: Algebraic Identities', 'button', 'wide', () => { location.href = 'class9-chapter-4.html'; });
+}
+function startStage(i) {
+  stageIdx = i; stepIdx = 0; hearts = 3; replayStage = (stars[i] || 0) > 0;
+  steps = STAGES[i].steps();
+  renderStep();
+}
+function renderStep() {
+  tried = false; solved = false; hud(); say('');
+  const s = STAGES[stageIdx], step = steps[stepIdx];
+  g.innerHTML = '';
+  add('<div class="stage-head"><span>' + s.icon + ' ' + s.name + '</span><span class="stage-count">Step ' + (stepIdx + 1) + ' of ' + steps.length + '</span></div>' +
+      '<div class="pbar"><div class="pfill" style="width:' + Math.round(stepIdx / steps.length * 100) + '%"></div></div>' +
+      '<h3 class="step-title">' + step.title + '</h3><p class="prompt">' + step.prompt + '</p>');
+  const arena = add('', 'div', 'arena');
+  const controls = add('', 'div', 'controls');
+  const api = {
+    nudge: t => { if (!solved) say('💡 ' + t); },
+    bad: t => {
+      if (solved) return;
+      tried = true; hearts--; hud(); say('❌ ' + t);
+      if (hearts <= 0) stageFail();
+    },
+    ok: t => {
+      if (solved) return;
+      solved = true;
+      if (t) { coins += (replayStage || tried) ? 5 : 10; hud(); say('✅ ' + t); confetti(12); }
+      const last = stepIdx === steps.length - 1;
+      const b = add(last ? '🏁 Finish ' + s.name : 'Next ▶', 'button', 'next-btn', () => {
+        if (!last) { stepIdx++; renderStep(); } else finishStage();
+      }, controls);
+      b.focus({ preventScroll: true });
+    }
+  };
+  step.render(arena, api);
+  add('💡 Hint', 'button', 'hint-btn', () => { if (!solved) say('💡 ' + step.hint); }, controls);
+}
+function stageFail() {
+  g.innerHTML = '<div class="emo">💪</div><h3>So close!</h3><p>The gate closed, but every builder tries again. Revisit the pictures — they hold the trick.</p>';
+  say('');
+  add('↻ Try ' + STAGES[stageIdx].name + ' again', 'button', 'wide', () => startStage(stageIdx));
+  add('🏠 Back to the town map', 'button', 'wide', town);
+}
+function finishStage() {
+  const s = STAGES[stageIdx];
+  stars[stageIdx] = Math.max(stars[stageIdx] || 0, hearts);
+  save(); hud(); confetti(26);
+  const allDone = stars.every(v => v > 0);
+  g.innerHTML = '<div class="emo finish-emo">' + s.icon + '</div><h3>' + s.name + ' complete! ' + '⭐'.repeat(hearts) + '</h3>' +
+    '<p class="recap">🧠 <b>Remember:</b> ' + s.recap + '</p>' +
+    '<p class="sub">Town stars: ⭐ ' + totalStars() + ' of 24 · 🪙 ' + coins + '</p>';
+  say(allDone ? '🏆 Congratulations! Town complete — you have ' + totalStars() + ' of 24 stars!' :
+                '✅ ' + s.name + ' complete! You have ' + totalStars() + ' of 24 stars.');
+  const next = (stageIdx + 1) % STAGES.length;
+  add('🚀 Next place: ' + STAGES[next].icon + ' ' + STAGES[next].name, 'button', 'wide', () => startStage(next));
+  add('🏠 Town map', 'button', 'wide', town);
+  add('↻ Replay ' + s.name + ' (new numbers!)', 'button', 'wide', () => startStage(stageIdx));
+  if (allDone) add('➡️ Chapter 4: Algebraic Identities', 'button', 'wide', () => { location.href = 'class9-chapter-4.html'; });
+}
+
+
 // --- No guest mode (Dibin, 2026-12-27) ---
-// Class 9 Chapter 3: Premium chapter, Class 9 Pack/PIN/Admin/Free Mode after login. Guest = login screen, never play.
+// Class 9 Chapter 3: The World of Numbers: Premium, Class 9 Pack/PIN/Admin/Free Mode after login. Guest = login screen, never play.
 function readGateAccess(){try{var school=JSON.parse(localStorage.getItem('dpMathSchoolSession_v1')||'null');if(school&&school.expiresAt&&Date.now()<Number(school.expiresAt))return 'full'}catch(e){}
 try{var rec=JSON.parse(localStorage.getItem('dp3dAccess_v1')||'null');if(rec&&rec.expiresAt&&Date.now()<Number(rec.expiresAt)){if(rec.class9===true)return 'full';return 'premium'}}catch(e){}return 'login'}
-function loginGate(){hud();g.innerHTML='';sayGate('');
-add('🔐','div','num');add('<h2>Login required</h2>🏘️ This game is for registered members. Class 9 Chapter 3 is Premium after login/register.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.');
+function loginGate(){hud();g.innerHTML='';say('');
+add('🔐','div','num');add('<h2>Login required</h2>🏘️ Number Line Town is for registered members. Class 9 Chapter 3: The World of Numbers is a Premium chapter, like the chapter quiz.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.');
 add('🔐 Login / Register Free','button','wide',()=>{try{sessionStorage.setItem('dpPendingView_v1','class9-town-3')}catch(e){}location.href='./#member-login'});
 add('← Back to DP MATH WORLD','button','wide',()=>{location.href='./'})}
-function premiumGate(){hud();g.innerHTML='';sayGate('');
-add('🔒','div','num');add('<h2>Premium chapter</h2>🏘️ Class 9 Chapter 3 game is a Premium chapter, like the Chapter 3 quiz. Chapters 1–2 are free to play.');
+function premiumGate(){hud();g.innerHTML='';say('');
+add('🔒','div','num');add('<h2>Premium chapter</h2>🏘️ Class 9 Chapter 3: The World of Numbers Number Line Town is a Premium chapter, like the chapter quiz. Chapters 1–2 are free to play.');
 add('⭐ Go Premium — Class 9 Pack ₹99/month','button','wide',()=>{window.open('https://wa.me/919747955576?text='+encodeURIComponent('Namaste, I want the DP MATH WORLD Class 9 Premium Pack (₹99/month).'),'_blank')});
-add('🆓 Play Chapter 2: Linear Polynomials (Free)','button','wide',()=>{location.href='class9-chapter-2.html'});
+add('🆓 Play Chapter 1 (Free)','button','wide',()=>{location.href='class9-chapter-1.html'});
 add('← Class 9 Chapters','button','wide',()=>{location.href='./#portal'})}
-function gateScreen(){const a=readGateAccess();if(a==='full')renderGame();else if(a==='premium')premiumGate();else loginGate()}
-$('home').onclick=gateScreen;
-
+function gateScreen(){const a=readGateAccess();if(a==='full')town();else if(a==='premium')premiumGate();else loginGate()}
 $('home').onclick=gateScreen;
 gateScreen();
 </script>
-<script src="town-shell.js?v=20261228-townshell1" defer></script><script src="town-audio.js?v=20261228-townshell1" defer></script>
+<script src="town-shell.js?v=20261228-townc9games" defer></script><script src="town-audio.js?v=20261228-townc9games" defer></script>
 </body></html>

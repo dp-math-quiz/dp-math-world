@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Class 9 Chapter 12: Quadrilaterals — Kite Workshop Game | DP MATH WORLD</title>
+<title>Class 9 Chapter 12: Quadrilaterals — Kite Town Game | DP MATH WORLD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <meta name="robots" content="noindex">
+<meta name="claude:search" content="A game journey through 8 places for CBSE Class 9 Quadrilaterals: learn the chapter concepts by playing, guided then independent, with a boss level.">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#ea580c;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#e91e63;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}}
 :root[data-theme=dark]{color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}
 *{box-sizing:border-box}
@@ -37,59 +38,620 @@ button:disabled{opacity:.45;box-shadow:none}
 @media(max-width:560px){#hud{padding:7px 7px}#home{padding:9px 10px}#st{padding:6px 8px;font-size:.92rem}main{padding:10px 10px 14px}.card{padding:18px 12px}button{padding:11px 14px}.back{font-size:.8rem;padding:9px 8px}}
 @media(prefers-reduced-motion:reduce){.emo{animation:none}button{transition:none}}
 .dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}
-.gamebox{background:linear-gradient(160deg,rgba(10,16,52,.94),rgba(24,20,72,.92));border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:16px 12px;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 16px 38px rgba(10,16,60,.28)}
-.gamebox h2{margin:.1em 0}.gamebox .intro{opacity:.88}
-#b{display:grid;gap:6px;max-width:460px;margin:12px auto;touch-action:none}
-#b>*{min-width:0;margin:0;aspect-ratio:1;border:0;border-radius:14px;font:800 20px "Plus Jakarta Sans",system-ui;background:rgba(255,255,255,.14);color:#fff;transition:.2s}
-#i{font-weight:800;min-height:3em;margin:6px 0}
-#c button{margin:4px}
-#c label{display:block;margin:8px 0;font-weight:700}
-#c input[type=range]{accent-color:#ffd43b;vertical-align:middle}
-@media(max-width:560px){.gamebox{padding:14px 8px}#b{max-width:100%}}
-</style><link rel="stylesheet" href="town-shell.css?v=20261228-townshell1"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script><body><main>
+.bars{text-align:left;margin:8px auto;max-width:520px}.bar-row{display:flex;align-items:center;gap:8px;margin:6px 0}.bar-lab{width:110px;text-align:right;font-weight:700;font-size:.9em}.bar-track{flex:1;background:var(--glass2);border:1px solid var(--line);border-radius:999px;height:22px;overflow:hidden}.bar-fill{height:100%;background:var(--grad);border-radius:999px;min-width:8px}.bar-val{width:64px;font-weight:800}
+.rgrid{display:grid;gap:3px;justify-content:center;margin:8px auto}.rcell{width:26px;height:26px;border-radius:6px;background:linear-gradient(135deg,rgba(233,30,99,.55),rgba(37,99,235,.55));border:1px solid var(--line)}
+.shapebox{margin:8px auto;max-width:420px}.shapebox svg{width:100%;height:auto;max-height:150px}.shape-lab{font-weight:700;margin-top:4px}
+.seqrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.seqchip{background:var(--glass2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800}.seqchip.hl{background:var(--grad);color:#fff}
+table.dp-tab{margin:8px auto;border-collapse:collapse;background:var(--glass2);border-radius:12px;overflow:hidden}table.dp-tab th,table.dp-tab td{padding:8px 14px;border:1px solid var(--line);font-weight:700}
+</style><link rel="stylesheet" href="town-shell.css?v=20261228-townc9games"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script><style>
+/* Pilot game journey styles (Class 8 Ch.1) — theme-aware, phone-first */
+.card{justify-content:flex-start;padding:16px 16px 14px}
+.sub{color:var(--mut);font-weight:600;margin:.2em 0 .6em}
+.map{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:6px 0 4px}
+@media(min-width:640px){.map{grid-template-columns:repeat(4,1fr)}}
+.place{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;color:var(--ink);
+  background:var(--glass2);border:1px solid var(--line);border-radius:16px;padding:12px 8px;margin:0;
+  box-shadow:0 8px 22px rgba(10,16,60,.10)}
+.place:hover{border-color:var(--acc)}
+.place-icon{font-size:1.7rem;line-height:1.1}
+.place-name{font-weight:800;font-size:.95rem;line-height:1.2}
+.place small{color:var(--mut);font-weight:600;font-size:.76rem;line-height:1.25}
+.place-stars{font-size:.85rem;letter-spacing:2px}
+.stage-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800}
+.stage-count{color:var(--mut);font-size:.85rem;white-space:nowrap}
+.pbar{height:9px;border-radius:99px;background:var(--glass2);border:1px solid var(--line);overflow:hidden;margin:8px 0 4px}
+.pfill{height:100%;background:var(--grad);border-radius:99px;transition:width .4s}
+.step-title{margin:.35em 0 .1em;font-size:1.18rem}
+.prompt{margin:.2em 0 .4em;font-size:1.02rem}
+.arena{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0 2px}
+.arena-view{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.eq{font-weight:700;font-size:1rem;line-height:1.45}
+.eq small{color:var(--mut);font-weight:600}
+.tgrid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;width:min(228px,68vw);aspect-ratio:1}
+.tgrid-rect{width:min(300px,80vw);aspect-ratio:8/6}
+.tile{border-radius:22%;background:linear-gradient(145deg,#22c55e,#15803d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);animation:tilepop .35s both}
+.tile-new{background:linear-gradient(145deg,#fb923c,#ea580c)}
+@keyframes tilepop{from{transform:scale(.4);opacity:0}}
+.cube{position:relative;width:190px;height:168px;margin:26px 0 0 -30px}
+.clayer{position:absolute;left:34px;bottom:6px;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;width:118px;aspect-ratio:1}
+.ctile{border-radius:18%;background:linear-gradient(145deg,#38bdf8,#2563eb);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.chips{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 10px;
+  border-radius:13px;font-weight:800;font-size:1.15rem;color:var(--ink);background:var(--glass2);
+  border:2px solid var(--line)}
+.chip-btn{margin:0;box-shadow:none}
+.chip-paired{background:linear-gradient(145deg,#22c55e,#15803d);color:#fff;border-color:transparent}
+.chip-lonely{background:linear-gradient(145deg,#fb923c,#ea580c);color:#fff;border-color:transparent;animation:pulse 1.1s infinite}
+.chip-sel{border-color:var(--acc);transform:scale(1.12)}
+.chip-x{color:var(--mut);font-weight:800}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.nline{position:relative;width:min(420px,88vw);height:74px;margin-top:6px}
+.nline-bar{position:absolute;left:4%;right:4%;top:34px;height:6px;border-radius:99px;background:var(--grad)}
+.nline-end{position:absolute;top:44px;font-weight:800;line-height:1.15}
+.nline-end small{color:var(--mut);font-weight:700}
+.nline-mark{position:absolute;top:0;transform:translateX(-50%);font-weight:800;color:var(--acc);line-height:1.15}
+.opts{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;width:100%}
+.opt{min-width:104px;padding:13px 16px;margin:0;font-size:1.05rem;color:var(--ink);
+  background:var(--glass2);border:2px solid var(--line);border-radius:15px;box-shadow:0 6px 16px rgba(10,16,60,.10)}
+.opt:hover{border-color:var(--acc)}
+.opt-ok{background:linear-gradient(145deg,#22c55e,#15803d)!important;color:#fff!important;border-color:transparent!important;opacity:1!important}
+.opt-bad{opacity:.4}
+.stone{min-width:58px;border-radius:46% 54% 52% 48%/54% 46% 54% 46%}
+.stone-on{background:linear-gradient(145deg,#f59e0b,#d97706)!important;color:#fff!important;border-color:transparent!important}
+.stepper{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.step-btn{width:52px;height:52px;margin:0;padding:0;font-size:1.6rem;border-radius:50%}
+.step-val{font-weight:800;font-size:1.15rem;min-width:92px}
+.check-btn{margin:0;padding:13px 20px;font-size:1.02rem}
+.controls{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;min-height:50px}
+.next-btn{margin:0;padding:13px 26px;font-size:1.05rem;background:linear-gradient(135deg,#16a34a,#2563eb)}
+.hint-btn{margin:0;color:var(--ink);background:var(--glass2);border:1px solid var(--line);box-shadow:none}
+.recap{background:var(--glass2);border:1px solid var(--line);border-left:6px solid #16a34a;border-radius:14px;padding:12px 14px;text-align:left}
+.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none;z-index:9998}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+#msg{min-height:2.4em}
+@media(max-width:560px){
+  .card{padding:13px 11px 11px}
+  .place{padding:9px 6px}.place-icon{font-size:1.45rem}.place-name{font-size:.88rem}
+  .opt{min-width:92px;padding:12px 12px}
+  .cube{width:170px;height:150px}
+  .prompt{font-size:.98rem}
+}
+@media(prefers-reduced-motion:reduce){.tile,.chip-lonely,.pop{animation:none}.pfill{transition:none}}
+/* compact phone fit: play screen without scrolling */
+.card{flex:1;justify-content:center}
+@media(max-width:560px){
+  main{padding:8px 9px 10px}
+  .dp-brand{padding:6px 9px;margin-bottom:7px}
+  #hud{flex-wrap:nowrap;padding:6px 7px}
+  #hud>span{flex-wrap:nowrap;gap:5px}
+  .back{font-size:.78rem;padding:8px 7px}
+  #home{padding:8px 9px;font-size:.9rem}
+  #st{font-size:.85rem;padding:6px 8px;white-space:nowrap}
+  .dp-howto{padding:8px 12px;margin:7px 0}
+  .dp-howto summary{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card{margin:8px 0 8px;padding:12px 11px 10px}
+  #g h2{font-size:1.32rem;line-height:1.25}
+  .sub{font-size:.9rem}
+  .map{gap:7px}
+  .place{padding:7px 5px;gap:0}
+  .place-icon{font-size:1.25rem}
+  .place-name{font-size:.85rem}
+  .place small{font-size:.7rem}
+  .place-stars{font-size:.75rem}
+  .wide{padding:11px 14px;margin:7px 5px}
+  .tgrid{width:min(196px,56vw)}
+  .tgrid-rect{width:min(280px,78vw)}
+  .step-btn{width:46px;height:46px}
+  .check-btn{padding:11px 16px}
+  .controls{min-height:44px;margin-top:7px}
+  .chip{min-width:48px;height:48px}
+  .cube{height:140px;margin-top:20px}
+  #msg{min-height:2.2em;padding:8px 12px}
+}
+@media(max-width:560px){.dp-brand{margin-bottom:6px}.card{margin:6px 0 7px}#msg{min-height:2em}}
+@media(min-width:561px){.cube{height:150px;margin-top:20px}.card{padding:14px 16px 12px}}
+@media(max-width:560px){main{padding-bottom:6px}.dp-howto{margin:6px 0}}
+.finish-emo{font-size:2.5rem;line-height:1.15}
+.nline-end{text-align:left}.nline-end:last-child{text-align:right}
+@media(max-width:560px){.finish-emo{font-size:2.1rem}.recap{padding:10px 12px;font-size:.95rem}}
+</style></head><body><main>
 <div class="dp-brand"><img src="images/dp-logo.svg" alt="DP MATH WORLD logo"><span><span class="dp-brand-name">DP MATH WORLD</span><br><span class="dp-brand-sub">🏘️ Maths Town · Maths Made Easy</span></span><button type="button" class="dp-theme-btn" aria-label="Switch theme">☀️</button></div>
 <div id="hud"><span><a class="back" href="./#portal">← Class 9 Chapters</a><button id="home">🏠 Town</button></span><span id="st"></span></div>
-<details class="dp-howto"><summary>▶ How to play — Kite Workshop</summary><p>Adjust the two diagonal rods — their lengths, where they cross, and the angle — then fly. Build the quadrilateral asked for.</p><p class="dp-howto-ml">സ്ക്രീനിലെ നിർദ്ദേശം വായിച്ച്, game ചോദിക്കുന്നതുപോലെ ഉത്തരം തിരഞ്ഞെടുക്കുകയോ ഉണ്ടാക്കുകയോ ചെയ്യൂ. ഓരോ നീക്കത്തിനും ശേഷം വരുന്ന message ശ്രദ്ധിക്കൂ. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
+<details class="dp-howto"><summary>▶ How to play — Kite Town</summary><p>Travel through 8 places in Kite Town. First watch or build the picture, then play the guided move, then solve on your own. Correct moves earn coins; wrong moves lose a heart (💡 Hint is always free). Finish a place to collect up to ⭐⭐⭐, then try the next place. Replay any place for new numbers!</p><p class="dp-howto-ml">8 സ്ഥലങ്ങളിലൂടെ സഞ്ചരിക്കൂ. ആദ്യം ചിത്രം കണ്ടു/ഉണ്ടാക്കി പഠിക്കൂ, പിന്നെ guided ആയി കളിക്കൂ, പിന്നെ സ്വന്തമായി ചെയ്യൂ. ശരിയായാൽ coins, തെറ്റിയാൽ ഒരു heart പോകും (💡 Hint സൗജന്യമാണ്). ഓരോ സ്ഥലവും തീർത്താൽ ⭐⭐⭐ വരെ കിട്ടും. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
 </main><script>
-const $=i=>document.getElementById(i),g=$('g');
-const hud=()=>{$('st').textContent='🏘️ Kite Workshop'};
-function add(h,tag='div',cls,fn){const e=document.createElement(tag);e.innerHTML=h;if(cls)e.className=cls;if(fn)e.onclick=fn;g.append(e);return e}
-function renderGame(){hud();g.innerHTML='<div class="gamebox"><h2>Kite Workshop</h2><div class="intro">A quadrilateral is decided by its diagonals.</div><h3 id="s"></h3><div id="i"></div><div id="b"></div><div id="c"></div></div><button class="wide" onclick=\"location.href=\'class9-chapter-11.html\'\">⬅️ Chapter 11: The World of Algorithms</button><button class="wide" onclick=\"location.href=\'class9-chapter-13.html\'\">➡️ Chapter 13: Two Variables, One Line</button>';$('msg').innerHTML='';window.__dpStarted=true;if(!window.__dpStart)window.__dpStart=initGame();window.__dpStart()}
-</script><script>
-function initGame(){
-
-const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));const $=i=>document.getElementById(i),B=$('b'),say=t=>$('i').innerHTML=t;
-function btn(t,f){const b=document.createElement('button');b.textContent=t;b.onclick=f;$('c').append(b)}
-const big=h=>{B.style.display='block';B.innerHTML='<div style="aspect-ratio:auto;background:none">'+h+'</div>'};const K=['rectangle','square','rhombus','kite','parallelogram'];let v,level=0,done;
-const L=[['Rod 1',2,10],['Rod 2',2,10],['Cross on rod 1 (%)',20,80],['Cross on rod 2 (%)',20,80],['Angle',30,150]];
-function kind(){const [a,b,p,q,g]=v,half=p===50&&q===50,eq=a===b,perp=g===90;if(half)return eq&&perp?'square':eq?'rectangle':perp?'rhombus':'parallelogram';if(perp&&(q===50||p===50))return 'kite';return 'other'}
-function draw(){const [a,b,p,q,g]=v,r=g*Math.PI/180,pt=(d,t)=>[150+d*14*Math.cos(t),100+d*14*Math.sin(t)],A=pt(-a*p/100,0),C=pt(a*(1-p/100),0),E=pt(-b*q/100,r),F=pt(b*(1-q/100),r);
-B.firstChild.innerHTML='';B.firstChild.innerHTML='<svg viewBox="0 0 300 200" width="100%"><polygon points="'+[A,E,C,F].join(' ')+'" fill="#ffd43b55" stroke="#ffd43b" stroke-width="3"/><path d="M'+A+'L'+C+'M'+E+'L'+F+'" stroke="#fff" stroke-width="3"/></svg>'}
-function start(){v=[8,6,30,70,60];done=false;const type=K[level%5];$('s').textContent='🪁 Level '+(level+1)+': build a '+type+' kite frame';big('');$('c').innerHTML='';say('Adjust the two diagonal rods, then fly it.');
-L.forEach(([n,lo,hi],i)=>{const d=document.createElement('label');d.style.display='block';d.textContent=n+' ';const s=document.createElement('input');s.type='range';s.min=lo;s.max=hi;s.step=i<2?1:i===4?15:10;s.value=v[i];s.oninput=()=>{v[i]=+s.value;d.lastChild.textContent=' '+v[i];draw()};d.append(s);const o=document.createElement('b');o.textContent=' '+v[i];d.append(o);$('c').append(d)});
-btn('🌬️ Fly it',()=>{if(done)return;const k=kind(),good=k===type||(type==='kite'&&(k==='rhombus'||k==='square'))||(type==='rectangle'&&k==='square')||(type==='rhombus'&&k==='square')||(type==='parallelogram'&&['square','rectangle','rhombus'].includes(k));if(good){done=true;level++;say('🏆 It flies! You built a '+k+'.');btn('Next kite',start)}else say('❌ It crashed. That is '+(k==='other'?'not the shape asked for.':'a '+k+'.'))});draw()}
-return start;
+/* DP MATH WORLD Maths Town game journey Class 9 Chapter 12: Quadrilaterals (2026-12-28) pilot pattern */
+const $ = i => document.getElementById(i), g = $('g');
+let coins = 0, hearts = 3, stars = [0,0,0,0,0,0,0,0];
+let stageIdx = 0, stepIdx = 0, steps = [], tried = false, solved = false, replayStage = false;
+try {
+  const s = JSON.parse(localStorage.getItem('dpClass9Town12_v1') || localStorage.getItem('c9ch12'));
+  if (s) { coins = s.c || 0; if (s.v === 2 && Array.isArray(s.s)) stars = stars.map((_, i) => s.s[i] || 0); }
+} catch (e) {}
+const hud = () => $('st').textContent = '🪙 ' + coins + '  ' + '❤️'.repeat(Math.max(hearts, 0));
+const say = t => $('msg').innerHTML = t;
+function add(h, tag = 'div', cls, fn, parent) {
+  const e = document.createElement(tag); e.innerHTML = h;
+  if (cls) e.className = cls; if (fn) e.onclick = fn;
+  (parent || g).append(e); return e;
 }
-</script><script>
-const sayGate=t=>$('msg').innerHTML=t;
+function save() { try { localStorage.setItem('dpClass9Town12_v1', JSON.stringify({ c: coins, s: stars, v: 2 })); } catch (e) {} }
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function shuffle(a) { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
+function confetti(n) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i = 0; i < (n || 14); i++) {
+    const e = document.createElement('span'); e.className = 'pop';
+    e.textContent = ['🎉', '⭐', '🪙', '🌱'][i % 4];
+    e.style.left = Math.random() * 92 + 'vw'; e.style.animationDelay = Math.random() / 2 + 's';
+    document.body.append(e); setTimeout(() => e.remove(), 2600);
+  }
+}
+
+/* ---------- visual builders (the teaching pictures) ---------- */
+function tileGrid(n, mode) {
+  // mode: 'border' highlights the newest L-shaped border; 'plain' all tiles
+  let cells = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    const border = mode === 'border' && (r === n - 1 || c === n - 1);
+    cells += '<span class="tile' + (border ? ' tile-new' : '') + '"></span>';
+  }
+  return '<div class="tgrid" style="--n:' + n + '" aria-hidden="true">' + cells + '</div>';
+}
+function cubeView(edge, layers) {
+  layers = layers == null ? edge : layers;
+  let out = '<div class="cube" aria-hidden="true">';
+  for (let l = 0; l < layers; l++) {
+    let cells = '';
+    for (let i = 0; i < edge * edge; i++) cells += '<span class="ctile"></span>';
+    out += '<div class="clayer" style="--n:' + edge + ';transform:translate(' + (l * 13) + 'px,' + (-l * 13) + 'px);opacity:' + (0.45 + 0.55 * (l + 1) / Math.max(layers, 1)) + '">' + cells + '</div>';
+  }
+  return out + '</div>';
+}
+function chips(factors, paired, selected) {
+  return '<div class="chips">' + factors.map((f, i) =>
+    '<span class="chip' + (paired && paired[i] ? ' chip-paired' : '') + (selected === i ? ' chip-sel' : '') + '">' + f + '</span>').join('<span class="chip-x">×</span>') + '</div>';
+}
+function numberLine(loSq, hiSq, mark, lo, hi) {
+  const pos = Math.round((mark - loSq) / (hiSq - loSq) * 100);
+  return '<div class="nline" aria-hidden="true"><div class="nline-bar"></div>' +
+    '<span class="nline-end" style="left:0">' + lo + '<br><small>' + lo + '²=' + loSq + '</small></span>' +
+    '<span class="nline-mark" style="left:max(28px,min(calc(100% - 28px),' + pos + '%))">▼<br>√' + mark + '</span>' +
+    '<span class="nline-end" style="right:0">' + hi + '<br><small>' + hi + '²=' + hiSq + '</small></span></div>';
+}
+const eq = t => '<div class="eq">' + t + '</div>';
+
+/* ---------- step interaction helpers ---------- */
+function choiceStep(arena, api, options) {
+  const box = add('', 'div', 'opts', null, arena);
+  shuffle(options).forEach(o => {
+    const b = add(o.t, 'button', 'opt', () => {
+      if (solved) return;
+      if (o.ok) { b.classList.add('opt-ok'); box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(o.why); }
+      else { b.disabled = true; b.classList.add('opt-bad'); api.bad(o.why || 'Look at the picture again and try another one.'); }
+    }, box);
+  });
+}
+function stepperStep(arena, api, cfg) {
+  // cfg: start, min, max, target, render(v)->html, checkWhy(v)->msg, tooLow, tooHigh
+  let v = cfg.start;
+  const view = add('', 'div', 'arena-view', null, arena);
+  const row = add('', 'div', 'stepper', null, arena);
+  const minus = add('−', 'button', 'step-btn', () => { if (!solved && v > cfg.min) { v--; paint(); } }, row);
+  minus.setAttribute('aria-label', 'Decrease');
+  const val = add('', 'span', 'step-val', null, row);
+  const plus = add('+', 'button', 'step-btn', () => { if (!solved && v < cfg.max) { v++; paint(); } }, row);
+  plus.setAttribute('aria-label', 'Increase');
+  add(cfg.checkLabel || '✔ Check my build', 'button', 'check-btn', () => {
+    if (solved) return;
+    if (v === cfg.target) api.ok(cfg.checkWhy(v));
+    else api.bad(v < cfg.target ? cfg.tooLow(v) : cfg.tooHigh(v));
+  }, row);
+  function paint() { val.textContent = cfg.valLabel ? cfg.valLabel(v) : v; view.innerHTML = cfg.render(v); }
+  paint();
+}
+function multiStep(arena, api, items, correct, whyOk, whyBad) {
+  const chosen = new Set();
+  const box = add('', 'div', 'opts opts-stones', null, arena);
+  shuffle(items).forEach(v => {
+    const b = add(String(v), 'button', 'opt stone', () => {
+      if (solved) return;
+      if (chosen.has(v)) { chosen.delete(v); b.classList.remove('stone-on'); }
+      else { chosen.add(v); b.classList.add('stone-on'); }
+    }, box);
+  });
+  add('✔ Check my stones', 'button', 'check-btn', () => {
+    if (solved) return;
+    const ok = chosen.size === correct.length && correct.every(v => chosen.has(v));
+    if (ok) { box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(whyOk); }
+    else api.bad(whyBad);
+  }, arena);
+}
+function demoStep(arena, api, html, btnLabel) {
+  add(html, 'div', 'arena-view', null, arena);
+  add(btnLabel || 'I see it — my turn ▶', 'button', 'check-btn', () => { if (!solved) api.ok(''); }, arena);
+}
+
+/* ---------- the 8 places ---------- */
+
+function bars(pairs){const mx=Math.max(...pairs.map(p=>p[1]),1);return '<div class="bars">'+pairs.map(p=>'<div class="bar-row"><span class="bar-lab">'+p[0]+'</span><span class="bar-track"><span class="bar-fill" style="display:block;width:'+Math.max(4,Math.round(p[1]/mx*100))+'%"></span></span><span class="bar-val">'+p[1]+'</span></div>').join('')+'</div>'}
+function rectView(w,h,lw,lh){const dw=Math.min(w,12),dh=Math.min(h,10);let c='';for(let i=0;i<dw*dh;i++)c+='<span class="rcell"></span>';return '<div class="rgrid" style="grid-template-columns:repeat('+dw+',26px)">'+c+'</div>'+eq((lw||w)+' × '+(lh||h))}
+function shapeView(kind,labels){const P={parallelogram:'70,30 270,30 310,150 110,150',rhombus:'190,15 320,90 190,165 60,90',kite:'190,10 290,80 190,175 90,80',trapezium:'110,35 270,35 320,150 60,150',triangle:'190,20 320,160 60,160',rectangle:'70,35 310,35 310,150 70,150',square:'110,20 270,20 270,165 110,165'};const pts=P[kind]||P.rectangle;return '<div class="shapebox"><svg viewBox="0 0 380 190" role="img" aria-label="'+kind+'"><polygon points="'+pts+'" fill="rgba(124,58,237,.28)" stroke="#e91e63" stroke-width="4" stroke-linejoin="round"/></svg><div class="shape-lab">'+(labels||kind)+'</div></div>'}
+function seqView(items,hl){return '<div class="seqrow">'+items.map((x,i)=>'<span class="seqchip'+(i===hl?' hl':'')+'">'+x+'</span>').join('')+'</div>'}
+function tableView(rows){return '<table class="dp-tab">'+rows.map((r,i)=>'<tr>'+r.map(c=>i?'<td>'+c+'</td>':'<th>'+c+'</th>').join('')+'</tr>').join('')+'</table>'}
+
+/* DP MATH WORLD — Maths Town, Class 9 Chapter 12 "Quadrilaterals"
+   Kite Town: angle sum, parallelogram properties, rectangle/rhombus/square,
+   trapezium & kite, diagonals, mid-point theorem idea, classifying, Boss. */
+const STAGES = [
+{ icon: '🪁', name: 'Quadrilateral Gate', concept: 'Four sides, four angles: interior angle sum 360°, diagonals', recap: 'A quadrilateral has 4 sides, 4 vertices and 2 diagonals. Its interior angles sum to 360° — split it into two triangles to see why.',
+  steps: () => {
+    const set = pick([
+      { a: 80, b: 95, c: 110 }, { a: 70, b: 120, c: 85 }, { a: 100, b: 75, c: 95 }]);
+    const d = 360 - set.a - set.b - set.c;
+    return [
+    { title: 'Two triangles in disguise', hint: 'One diagonal splits a quadrilateral into two triangles.',
+      prompt: 'Every kite in town starts as a <b>quadrilateral</b>. Why do its angles sum to 360°?',
+      render: (a, api) => demoStep(a, api,
+        seqView(['Quadrilateral ABCD', 'Draw diagonal AC', '△ABC: angles sum 180°', '△CDA: angles sum 180°', 'Total: 360°'], 4) +
+        eq('Interior angle sum = 180° + 180° = <b>360°</b><br><small>A quadrilateral has <b>4 sides, 4 vertices, 4 angles and 2 diagonals</b>. Opposite sides/angles face each other; adjacent ones share a side/vertex.</small>')) },
+    { title: 'Find the fourth angle', hint: 'The four angles must total 360°.',
+      prompt: 'Three angles of a quadrilateral are <b>' + set.a + '°, ' + set.b + '°, ' + set.c + '°</b>. Set the fourth angle!',
+      render: (a, api) => stepperStep(a, api, { start: d + pick([-25, 20, 40]), min: 0, max: 200, target: d,
+        valLabel: v => 'fourth angle ' + v + '°',
+        render: v => bars([['Known three angles', set.a + set.b + set.c], ['With your angle', set.a + set.b + set.c + v], ['Needed total', 360]]) + eq(set.a + ' + ' + set.b + ' + ' + set.c + ' + ' + v + ' = <b>' + (set.a + set.b + set.c + v) + '°</b> &nbsp;(goal: 360°)'),
+        checkWhy: () => '360 − (' + set.a + ' + ' + set.b + ' + ' + set.c + ') = 360 − ' + (set.a + set.b + set.c) + ' = <b>' + d + '°</b>. The 360° sum finds any missing angle.',
+        tooLow: v => 'Total is only ' + (set.a + set.b + set.c + v) + '° — short of 360°. The fourth angle must be bigger.',
+        tooHigh: v => 'Total overshoots to ' + (set.a + set.b + set.c + v) + '°. Subtract the known three from 360.' }) },
+    { title: 'Angles in a ratio', hint: 'Let the angles be x, 2x, 3x, 4x and use the 360° sum.',
+      prompt: 'Quadrilateral angles are in ratio <b>1 : 2 : 3 : 4</b>. What is the largest angle?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: '144°', ok: true, why: 'x + 2x + 3x + 4x = 360°, so 10x = 360° and x = 36°. Largest = 4x = 144°. Ratio plus angle sum solves it!' },
+        { t: '120°', why: 'That uses a 300° total. Quadrilateral angles sum to 360°, giving x = 36° and largest 144°.' },
+        { t: '90°', why: '90° would make all angles equal (a rectangle family). Ratio 1:2:3:4 forces unequal angles: 36°, 72°, 108°, 144°.' } ]) },
+    { title: 'Tap the true quadrilateral cards', hint: 'Four of everything, two diagonals, 360° total.',
+      prompt: 'Tap <b>every true card</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['Interior angles sum to 360°', 'A quadrilateral has 2 diagonals', 'A diagonal forms two triangles', 'Interior angles sum to 180°', 'A quadrilateral has 4 diagonals', 'Opposite sides share a vertex'],
+        ['Interior angles sum to 360°', 'A quadrilateral has 2 diagonals', 'A diagonal forms two triangles'],
+        'Four sides, four angles summing to 360°, two diagonals each splitting the shape into triangles. Adjacent sides share a vertex; opposite sides never meet at one!',
+        'One card is wrong. Anchors: angle sum 360°, exactly 2 diagonals, diagonal → two triangles.') }
+    ];
+  } },
+{ icon: '▱', name: 'Parallelogram Park', concept: 'Parallelogram: opposite sides/angles equal, adjacent supplementary, diagonals bisect', recap: 'In a parallelogram both pairs of opposite sides are parallel and equal, opposite angles are equal, adjacent angles sum to 180°, and diagonals bisect each other.',
+  steps: () => {
+    const ang = pick([65, 72, 108, 115]);
+    const adj = 180 - ang;
+    return [
+    { title: 'The leaning park', hint: 'Both pairs of opposite sides are parallel — that defines it.',
+      prompt: 'Parallelogram Park leans, but its rules are exact. Study them!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Property', 'Meaning'], ['Opposite sides', 'Parallel AND equal: AB ∥ DC, AB = DC'], ['Opposite angles', 'Equal: ∠A = ∠C, ∠B = ∠D'], ['Adjacent angles', 'Supplementary: ∠A + ∠B = 180°'], ['Diagonals', 'Bisect each other (cut each other in half)']]) +
+        eq('A <b>parallelogram</b> has <b>both pairs of opposite sides parallel</b>.<br><small>Each diagonal also splits it into two <b>congruent triangles</b> of equal area.</small>')) },
+    { title: 'Adjacent angle hunt', hint: 'Adjacent angles in a parallelogram sum to 180° (co-interior).',
+      prompt: 'One angle of a parallelogram is <b>' + ang + '°</b>. Set the <b>adjacent</b> angle!',
+      render: (a, api) => stepperStep(a, api, { start: adj + pick([-30, 25, 45]), min: 0, max: 180, target: adj,
+        valLabel: v => 'adjacent angle ' + v + '°',
+        render: v => bars([['Given angle', ang], ['Your adjacent angle', v], ['Needed sum', 180]]) + eq(ang + '° + ' + v + '° = <b>' + (ang + v) + '°</b> &nbsp;(goal: 180°)'),
+        checkWhy: () => 'Adjacent angles are co-interior between parallel sides, so they sum to 180°: 180 − ' + ang + ' = <b>' + adj + '°</b>. The opposite angle, meanwhile, equals ' + ang + '° exactly.',
+        tooLow: v => ang + ' + ' + v + ' = ' + (ang + v) + '° — short of the 180° adjacent angles need.',
+        tooHigh: v => ang + ' + ' + v + ' = ' + (ang + v) + '° — past 180°. Adjacent angles are supplementary.' }) },
+    { title: 'Sides and diagonals', hint: 'Opposite sides equal; diagonals halve each other.',
+      prompt: 'Parallelogram ABCD: <b>AB = 9 cm</b>, diagonal <b>AC = 14 cm</b>, diagonals meet at O. Which is correct?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'DC = 9 cm and AO = 7 cm', ok: true, why: 'Opposite sides are equal, so DC = AB = 9 cm. Diagonals bisect each other, so AO = 14 ÷ 2 = 7 cm. Two properties, one answer!' },
+        { t: 'DC = 9 cm and AO = 14 cm', why: 'DC is right, but O is the midpoint of AC, so AO is half of 14 = 7 cm, not the whole diagonal.' },
+        { t: 'DC = 18 cm and AO = 7 cm', why: 'Opposite sides are equal, not double: DC = AB = 9 cm. AO = 7 cm is correct.' } ]) },
+    { title: 'Tap the true parallelogram cards', hint: 'Opposites equal, adjacents supplementary, diagonals bisect.',
+      prompt: 'Tap <b>every true card</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['Opposite sides are parallel and equal', 'Opposite angles are equal', 'Adjacent angles sum to 180°', 'Diagonals are always equal', 'All angles are 90°', 'Diagonals are always perpendicular'],
+        ['Opposite sides are parallel and equal', 'Opposite angles are equal', 'Adjacent angles sum to 180°'],
+        'Opposite sides parallel and equal, opposite angles equal, adjacent supplementary, diagonals bisecting each other. Equal diagonals or right angles need special parallelograms — next stage!',
+        'One card is wrong. Anchors: opposites equal, adjacents sum to 180°, diagonals bisect (not necessarily equal or perpendicular).') }
+    ];
+  } },
+{ icon: '⬛', name: 'Rectangle–Rhombus–Square Square', concept: 'Special parallelograms: rectangle, rhombus, square and their diagonals', recap: 'Rectangle = parallelogram with all angles 90° and equal diagonals. Rhombus = parallelogram with all sides equal and perpendicular diagonals. Square is both at once.',
+  steps: () => {
+    const side = pick([6, 8, 10]);
+    const per = side * 4;
+    return [
+    { title: 'Three special cousins', hint: 'Each adds one extra condition to a parallelogram.',
+      prompt: 'Rectangle, rhombus and square are <b>special parallelograms</b>. Compare them!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Shape', 'Extra condition', 'Diagonals'], ['Rectangle', 'All angles 90°', 'Equal, bisect each other'], ['Rhombus', 'All sides equal', 'Perpendicular bisectors, bisect angles'], ['Square', 'All sides equal AND angles 90°', 'Equal AND perpendicular bisectors']]) +
+        eq('Every square is a rectangle <b>and</b> a rhombus; every rectangle and rhombus is a parallelogram.<br><small>But a rectangle need not be a square, and a rhombus need not have right angles!</small>')) },
+    { title: 'Rhombus perimeter', hint: 'All four sides of a rhombus are equal.',
+      prompt: 'A rhombus kite frame has side <b>' + side + ' cm</b>. Set its perimeter!',
+      render: (a, api) => stepperStep(a, api, { start: per + pick([-12, 10, 16]), min: 0, max: per + 40, target: per,
+        valLabel: v => 'perimeter ' + v + ' cm',
+        render: v => bars([['One side', side], ['Your perimeter', v]]) + eq('4 × ' + side + ' = ?'),
+        checkWhy: () => 'All sides equal, so perimeter = 4 × ' + side + ' = <b>' + per + ' cm</b> — the same shortcut as a square, because a rhombus is an equal-sided parallelogram.',
+        tooLow: v => v + ' cm is too short — four sides of ' + side + ' cm must all be counted.',
+        tooHigh: v => v + ' cm overshoots 4 × ' + side + ' = ' + per + ' cm.' }) },
+    { title: 'Diagonal detective', hint: 'Equal diagonals point to rectangle; perpendicular diagonals to rhombus.',
+      prompt: 'A parallelogram has <b>equal diagonals</b> that bisect each other, but adjacent sides are unequal. It must be a…',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'Rectangle (not a square)', ok: true, why: 'Equal diagonals in a parallelogram force all angles to 90° — a rectangle. Unequal adjacent sides rule out square and rhombus.' },
+        { t: 'Rhombus', why: 'A rhombus needs all sides equal, which is ruled out. Its diagonals are perpendicular, not necessarily equal.' },
+        { t: 'Square', why: 'A square needs equal sides as well as equal diagonals. Adjacent sides here are unequal, so rectangle it is.' } ]) },
+    { title: 'Tap the true family cards', hint: 'Square sits inside both rectangle and rhombus families.',
+      prompt: 'Tap <b>every true card</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['Every square is a rectangle', 'Every rhombus is a parallelogram', 'Rectangle diagonals are equal', 'Every rectangle is a square', 'Rhombus diagonals are always equal', 'A square is not a parallelogram'],
+        ['Every square is a rectangle', 'Every rhombus is a parallelogram', 'Rectangle diagonals are equal'],
+        'The family tree: parallelogram → rectangle/rhombus → square where they overlap. Properties are inherited downward — a square enjoys every property of both parents!',
+        'One card is wrong. Anchors: square ⊂ rectangle and rhombus; both ⊂ parallelogram; rectangle diagonals equal.') }
+    ];
+  } },
+{ icon: '🪁', name: 'Trapezium & Kite Terrace', concept: 'Trapezium (one pair of parallel sides) & kite (adjacent equal pairs)', recap: 'A trapezium has a pair of parallel sides; in an isosceles trapezium legs, base angles and diagonals are equal. A kite has two pairs of adjacent equal sides, perpendicular diagonals, and one pair of equal opposite angles.',
+  steps: () => {
+    const set = pick([
+      { a: 70 }, { a: 85 }, { a: 100 }]);
+    const co = 180 - set.a;
+    return [
+    { title: 'Two different silhouettes', hint: 'Trapezium: parallel pair. Kite: adjacent equal pairs.',
+      prompt: 'The terrace flies two classic shapes. Learn to tell them apart!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Shape', 'Defining property', 'Diagonal facts'], ['Trapezium', 'A pair of opposite sides parallel', 'Isosceles: diagonals equal'], ['Kite', 'Two pairs of adjacent sides equal', 'Diagonals perpendicular; one bisects the other']]) +
+        eq('In a kite, the angles <b>between the unequal sides</b> are equal, and the main diagonal bisects the vertex angles.<br><small>An <b>isosceles trapezium</b> has equal legs, equal base angles and equal diagonals.</small>')) },
+    { title: 'Co-interior angles', hint: 'Angles between the parallel sides on the same leg sum to 180°.',
+      prompt: 'Trapezium ABCD with <b>AB ∥ DC</b>. Angle at A is <b>' + set.a + '°</b>. Set the angle at D (same leg AD)!',
+      render: (a, api) => stepperStep(a, api, { start: co + pick([-35, 30, 50]), min: 0, max: 180, target: co,
+        valLabel: v => 'angle D = ' + v + '°',
+        render: v => bars([['Angle A', set.a], ['Your angle D', v], ['Needed sum', 180]]) + eq(set.a + '° + ' + v + '° = <b>' + (set.a + v) + '°</b> &nbsp;(goal: 180°)'),
+        checkWhy: () => 'AB ∥ DC with transversal AD makes ∠A and ∠D co-interior, so ∠D = 180 − ' + set.a + ' = <b>' + co + '°</b>. Parallel sides always bring supplementary co-interior angles.',
+        tooLow: v => 'Sum is ' + (set.a + v) + '° — co-interior angles between parallels must reach 180°.',
+        tooHigh: v => 'Sum overshoots to ' + (set.a + v) + '°. Co-interior angles sum to exactly 180°.' }) },
+    { title: 'Kite measurements', hint: 'Adjacent pairs equal: short pair matches, long pair matches.',
+      prompt: 'Kite PQRS has <b>PQ = PS = 5 cm</b> and <b>QR = 9 cm</b>. Find SR and the perimeter.',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'SR = 9 cm, perimeter = 28 cm', ok: true, why: 'Adjacent equal pairs: SR matches QR, so SR = 9 cm. Perimeter = 5 + 5 + 9 + 9 = 28 cm. Kite sides come in matching adjacent pairs!' },
+        { t: 'SR = 5 cm, perimeter = 24 cm', why: 'SR is adjacent to QR in the long pair, so SR = QR = 9 cm, not 5. Perimeter = 28 cm.' },
+        { t: 'SR = 9 cm, perimeter = 23 cm', why: 'SR is right, but perimeter adds all four sides: 5 + 5 + 9 + 9 = 28 cm, not 23.' } ]) },
+    { title: 'Tap the true terrace cards', hint: 'Parallel pair vs adjacent equal pairs.',
+      prompt: 'Tap <b>every true card</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['A trapezium has a pair of parallel sides', 'Kite diagonals are perpendicular', 'Isosceles trapezium diagonals are equal', 'Kite opposite sides are all equal', 'Trapezium angles never relate to 180°', 'A kite must have all angles 90°'],
+        ['A trapezium has a pair of parallel sides', 'Kite diagonals are perpendicular', 'Isosceles trapezium diagonals are equal'],
+        'Trapezium = parallel pair (isosceles adds equal legs, base angles, diagonals); kite = adjacent equal pairs with perpendicular diagonals. Two silhouettes, two rule sets!',
+        'One card is wrong. Anchors: trapezium parallel pair, kite adjacent equal pairs, kite diagonals perpendicular.') }
+    ];
+  } },
+{ icon: '✖️', name: 'Diagonal Observatory', concept: 'Reading quadrilaterals from their diagonals', recap: 'Diagonals reveal identity: bisecting each other → parallelogram; equal + bisecting → rectangle; perpendicular bisectors → rhombus; equal + perpendicular bisectors → square.',
+  steps: () => {
+    const set = pick([
+      { d1: 16, d2: 12 }, { d1: 20, d2: 14 }, { d1: 18, d2: 10 }]);
+    return [
+    { title: 'Diagonals tell all', hint: 'How diagonals treat each other identifies the shape.',
+      prompt: 'From the observatory, only the <b>diagonals</b> are visible. They still name the shape!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Diagonal behaviour', 'Quadrilateral'], ['Bisect each other', 'Parallelogram'], ['Equal + bisect each other', 'Rectangle'], ['Perpendicular bisectors of each other', 'Rhombus'], ['Equal + perpendicular bisectors', 'Square'], ['Perpendicular, only one bisects the other', 'Kite']]) +
+        eq('Diagonal tests work <b>both ways</b>: properties of a shape, and proof that a shape belongs to the family.<br><small>That is why “diagonals bisect each other” proves a quadrilateral is a parallelogram.</small>')) },
+    { title: 'Halves of diagonals', hint: 'Bisecting diagonals cut each other exactly in half.',
+      prompt: 'A parallelogram’s diagonals are <b>' + set.d1 + ' cm</b> and <b>' + set.d2 + ' cm</b>, meeting at O. Set <b>AO + BO</b> (half of each)!',
+      render: (a, api) => stepperStep(a, api, { start: (set.d1 + set.d2) / 2 + pick([-6, 5, 9]), min: 0, max: 40, target: (set.d1 + set.d2) / 2,
+        valLabel: v => 'AO + BO = ' + v + ' cm',
+        render: v => bars([['Diagonal 1', set.d1], ['Diagonal 2', set.d2], ['Your AO + BO', v]]) + eq(set.d1 + ' ÷ 2 + ' + set.d2 + ' ÷ 2 = ?'),
+        checkWhy: () => 'AO = ' + (set.d1 / 2) + ' cm and BO = ' + (set.d2 / 2) + ' cm, so AO + BO = <b>' + ((set.d1 + set.d2) / 2) + ' cm</b>. Bisecting diagonals make four segments in two equal pairs.',
+        tooLow: v => v + ' cm is too small — halve each diagonal first: ' + (set.d1 / 2) + ' + ' + (set.d2 / 2) + '.',
+        tooHigh: v => v + ' cm is too big — AO and BO are halves, not whole diagonals.' }) },
+    { title: 'Name that quadrilateral', hint: 'Perpendicular bisectors plus equal length is the square signature.',
+      prompt: 'A quadrilateral’s diagonals are <b>equal</b> and are <b>perpendicular bisectors</b> of each other. It is a…',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'Square', ok: true, why: 'Equal bisecting diagonals give a rectangle; perpendicular bisectors give a rhombus. Both together force a square — the overlap of the two families.' },
+        { t: 'Rectangle only', why: 'Rectangle diagonals bisect and are equal, but they are not generally perpendicular. The perpendicular condition upgrades it to a square.' },
+        { t: 'Kite', why: 'In a kite only one diagonal bisects the other. Here both bisect each other and are equal — far stronger: a square.' } ]) },
+    { title: 'Tap the true diagonal cards', hint: 'Bisect, equal, perpendicular — combine the clues.',
+      prompt: 'Tap <b>every true card</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['Bisecting diagonals ⇒ parallelogram', 'Equal bisecting diagonals ⇒ rectangle', 'Perpendicular bisecting diagonals ⇒ rhombus', 'Any perpendicular diagonals ⇒ square', 'Kite diagonals bisect each other fully', 'Diagonals reveal nothing about shape'],
+        ['Bisecting diagonals ⇒ parallelogram', 'Equal bisecting diagonals ⇒ rectangle', 'Perpendicular bisecting diagonals ⇒ rhombus'],
+        'Bisect → parallelogram; add equal → rectangle; add perpendicular → rhombus; add both → square. Diagonal clues classify quadrilaterals without seeing a single side!',
+        'One card is wrong. Anchors: bisect = parallelogram, +equal = rectangle, +perpendicular = rhombus, +both = square.') }
+    ];
+  } },
+{ icon: '🌉', name: 'Mid-Point Bridge', concept: 'Mid-point theorem: segment joining two midpoints is parallel & half', recap: 'The segment joining the midpoints of two sides of a triangle is parallel to the third side and half its length. Joining all four side-midpoints of a quadrilateral gives a parallelogram.',
+  steps: () => {
+    const set = pick([
+      { bc: 14 }, { bc: 18 }, { bc: 22 }]);
+    const half = set.bc / 2;
+    return [
+    { title: 'Halfway across the triangle', hint: 'Midpoints of two sides, joined: parallel and half.',
+      prompt: 'Bridge builders join <b>midpoints</b> of triangle sides. See the theorem!',
+      render: (a, api) => demoStep(a, api,
+        seqView(['△ABC', 'D = midpoint of AB', 'E = midpoint of AC', 'Join DE', 'DE ∥ BC and DE = ½ BC'], 4) +
+        eq('<b>Mid-point theorem:</b> the segment joining the midpoints of two sides of a triangle is <b>parallel to the third side</b> and <b>half</b> its length.<br><small>Converse: a line through one midpoint parallel to a side bisects the other side.</small>')) },
+    { title: 'Build the bridge segment', hint: 'The midpoint segment is exactly half the third side.',
+      prompt: 'In △ABC, D and E are midpoints of AB and AC, and <b>BC = ' + set.bc + ' cm</b>. Set the length <b>DE</b>!',
+      render: (a, api) => stepperStep(a, api, { start: half + pick([-5, 4, 8]), min: 0, max: set.bc + 10, target: half,
+        valLabel: v => 'DE = ' + v + ' cm',
+        render: v => bars([['BC', set.bc], ['Your DE', v]]) + eq('DE = ½ × ' + set.bc + ' = ? &nbsp;(and DE ∥ BC)'),
+        checkWhy: () => 'By the mid-point theorem, DE = ½ × BC = ½ × ' + set.bc + ' = <b>' + half + ' cm</b>, and DE ∥ BC. Half the length, same direction!',
+        tooLow: v => v + ' cm is less than half of BC = ' + set.bc + ' cm. DE is exactly one half.',
+        tooHigh: v => v + ' cm is more than half of ' + set.bc + ' cm. The midpoint segment never exceeds half the third side.' }) },
+    { title: 'Midpoints of a quadrilateral', hint: 'Each joined segment is parallel to a diagonal — pairs match up.',
+      prompt: 'Join the <b>midpoints of all four sides</b> of any quadrilateral, in order. What shape forms inside?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'Always a parallelogram', ok: true, why: 'Each side of the inner shape joins midpoints in a triangle cut by a diagonal, so opposite inner sides are both parallel to the same diagonal and half of it — equal and parallel: a parallelogram, whatever the outer shape!' },
+        { t: 'Always a square', why: 'Only for special outer quadrilaterals. In general the inner shape is a parallelogram; squareness needs extra conditions like equal perpendicular diagonals.' },
+        { t: 'It depends — sometimes nothing special', why: 'It is always special: the mid-point theorem applied to the four triangles formed by the diagonals guarantees a parallelogram every time.' } ]) },
+    { title: 'Tap the true bridge cards', hint: 'Parallel and half; converse bisects.',
+      prompt: 'Tap <b>every true card</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['Midpoint segment is parallel to the third side', 'Midpoint segment is half the third side', 'Line through a midpoint parallel to a side bisects the other side', 'Midpoint segment equals the third side', 'Midpoints must be joined to vertices only', 'The theorem needs a right angle'],
+        ['Midpoint segment is parallel to the third side', 'Midpoint segment is half the third side', 'Line through a midpoint parallel to a side bisects the other side'],
+        'Parallel and half — plus the converse that a parallel through a midpoint bisects the other side. No right angle needed; the theorem holds in every triangle!',
+        'One card is wrong. Anchors: midpoint segment ∥ third side, length = half, converse bisects.') }
+    ];
+  } },
+{ icon: '🎪', name: 'Classification Carnival', concept: 'Classifying quadrilaterals: always / sometimes / never, family tree', recap: 'Classify by properties, not looks: every square is a rectangle, rhombus and parallelogram; a rhombus is sometimes a square; trapezium and kite are usually drawn as separate branches in school diagrams.',
+  steps: () => {
+    return [
+    { title: 'The family tree', hint: 'Special shapes inherit all properties of their parents.',
+      prompt: 'Carnival booths sort quadrilaterals by <b>properties</b>. See the family tree!',
+      render: (a, api) => demoStep(a, api,
+        seqView(['Quadrilateral', 'Parallelogram (both pairs ∥)', 'Rectangle (angles 90°) / Rhombus (sides equal)', 'Square (both!)'], 3) +
+        eq('Trapezium (one pair ∥) and kite (adjacent equal pairs) are <b>separate branches</b>.<br><small>Moving down the tree adds conditions and <b>inherits</b> every property above: a square has equal diagonals (rectangle gift) and perpendicular diagonals (rhombus gift).</small>')) },
+    { title: 'Always, sometimes, never', hint: 'Test with extreme examples: a slanted rhombus, a long rectangle.',
+      prompt: '“A rhombus is a square.” Always, sometimes, or never?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'Sometimes — only when its angles are 90°', ok: true, why: 'A rhombus has equal sides; adding right angles makes it a square, but a slanted rhombus is not one. So: sometimes. Property tests beat appearances!' },
+        { t: 'Always — equal sides means square', why: 'A slanted rhombus has equal sides but no right angles, so it is not a square. Equal sides alone are not enough.' },
+        { t: 'Never — they are different shapes', why: 'A square itself is a rhombus with right angles, so a rhombus can be a square — sometimes.' } ]) },
+    { title: 'Classify from properties', hint: 'Use every clue: sides, angles, diagonals.',
+      prompt: 'A quadrilateral has <b>all sides equal</b>, <b>opposite angles equal</b>, but <b>no right angle</b>. Best name?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'Rhombus', ok: true, why: 'All sides equal with opposite angles equal is a rhombus (a parallelogram). No right angle rules out square and rectangle.' },
+        { t: 'Square', why: 'A square demands right angles as well as equal sides. The “no right angle” clue excludes it.' },
+        { t: 'Kite', why: 'A kite has adjacent pairs equal but not all sides equal in general, and only one pair of opposite angles equal. This shape is a rhombus.' } ]) },
+    { title: 'Tap the true classification cards', hint: 'Down the tree inherits; up the tree does not.',
+      prompt: 'Tap <b>every true card</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['Every square is a parallelogram', 'A rectangle is sometimes a square', 'Every rhombus is a quadrilateral', 'Every parallelogram is a rectangle', 'A kite is always a parallelogram', 'Every quadrilateral is a trapezium'],
+        ['Every square is a parallelogram', 'A rectangle is sometimes a square', 'Every rhombus is a quadrilateral'],
+        'Squares inherit parallelogram properties, rectangles become squares only with equal sides, and every special shape remains a quadrilateral. Classify by properties, never by looks!',
+        'One card is wrong. Anchors: square ⊂ parallelogram, rectangle sometimes square, rhombus ⊂ quadrilateral.') }
+    ];
+  } },
+{ icon: '👑', name: 'Kite Town Boss', concept: 'Mixed boss gates: angles, properties, diagonals, mid-point theorem', recap: 'You summed angles to 360°, mastered the parallelogram family, read diagonals like clues, and bridged midpoints. Kite Town complete!',
+  steps: () => {
+    const bossSet = pick([
+      { items: ['Quadrilateral angles sum to 360°', 'Parallelogram diagonals bisect each other', 'Square diagonals are equal and perpendicular', 'Midpoint segment is half the third side', 'Quadrilateral angles sum to 180°', 'Rectangle diagonals are perpendicular', 'Kite diagonals are equal'],
+        correct: ['Quadrilateral angles sum to 360°', 'Parallelogram diagonals bisect each other', 'Square diagonals are equal and perpendicular', 'Midpoint segment is half the third side'],
+        why: '360° angle sum, bisecting parallelogram diagonals, square diagonals equal and perpendicular, and the midpoint segment at half length. The Boss kite soars!' },
+      { items: ['Opposite angles of a parallelogram are equal', 'Rhombus diagonals are perpendicular bisectors', 'Every square is a rectangle', 'Kite diagonals are perpendicular', 'Adjacent parallelogram angles sum to 90°', 'Every rectangle is a rhombus', 'Trapezium has both pairs parallel'],
+        correct: ['Opposite angles of a parallelogram are equal', 'Rhombus diagonals are perpendicular bisectors', 'Every square is a rectangle', 'Kite diagonals are perpendicular'],
+        why: 'Opposite angles equal, rhombus diagonals perpendicular bisectors, square inside rectangle family, kite diagonals perpendicular. The Boss kite soars!' }]);
+    const set = pick([
+      { a: 95, b: 80, c: 105 }, { a: 88, b: 102, c: 76 }, { a: 110, b: 65, c: 95 }]);
+    const d = 360 - set.a - set.b - set.c;
+    return [
+    { title: 'The Boss kite map', hint: 'One map for every gate: angles, family, diagonals, midpoints.',
+      prompt: 'The Kite Boss guards the golden string. Study the <b>shape map</b> first!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Skill', 'Key idea', 'Example'],
+          ['Angle sum', 'Four interior angles = 360°', '80 + 95 + 110 + 75'],
+          ['Parallelogram family', 'Opposites equal; adjacents sum 180°', '∠A = ∠C, ∠A + ∠B = 180°'],
+          ['Special shapes', 'Rectangle 90°, rhombus sides equal, square both', 'Diagonals tell which'],
+          ['Trapezium & kite', 'Parallel pair / adjacent equal pairs', 'Co-interior sum 180°'],
+          ['Mid-point theorem', 'Join midpoints: parallel and half', 'DE ∥ BC, DE = ½BC']]) +
+        eq('Five skills, one Boss. Fly through every gate! 👑')) },
+    { title: 'Gate 1: the missing angle', hint: 'Subtract the known three angles from 360°.',
+      prompt: 'Quadrilateral angles: <b>' + set.a + '°, ' + set.b + '°, ' + set.c + '°</b> and one more. Set the fourth angle!',
+      render: (a, api) => stepperStep(a, api, { start: d + pick([-30, 25, 45]), min: 0, max: 200, target: d,
+        valLabel: v => 'fourth angle ' + v + '°',
+        render: v => bars([['Known three', set.a + set.b + set.c], ['With your angle', set.a + set.b + set.c + v], ['Needed', 360]]) + eq(set.a + ' + ' + set.b + ' + ' + set.c + ' + ' + v + ' = <b>' + (set.a + set.b + set.c + v) + '°</b>'),
+        checkWhy: () => '360 − ' + (set.a + set.b + set.c) + ' = <b>' + d + '°</b>. Gate 1 open!',
+        tooLow: v => 'Total ' + (set.a + set.b + set.c + v) + '° falls short of 360°.',
+        tooHigh: v => 'Total ' + (set.a + set.b + set.c + v) + '° overshoots 360°.' }) },
+    { title: 'Gate 2: tap the true kite stones', hint: 'Test each stone: angles, diagonals, family, midpoints.',
+      prompt: 'Tap <b>every true stone</b>, then check.',
+      render: (a, api) => multiStep(a, api, bossSet.items, bossSet.correct, bossSet.why,
+        'One stone is false. Anchors: 360° sum, diagonals bisect in parallelograms, square = rectangle + rhombus.') },
+    { title: 'Gate 3: parallelogram angles', hint: 'Opposite equal, adjacent supplementary — use both.',
+      prompt: 'Parallelogram ABCD has <b>∠A = 68°</b>. Find <b>∠B</b> and <b>∠C</b>.',
+      render: (a, api) => choiceStep(a, api, [
+        { t: '∠B = 112°, ∠C = 68°', ok: true, why: 'Adjacent ∠B = 180 − 68 = 112°; opposite ∠C = ∠A = 68°. Check: 68 + 112 + 68 + 112 = 360° ✓. Gate 3 open!' },
+        { t: '∠B = 68°, ∠C = 112°', why: 'Swapped: adjacent angles are supplementary (112°), opposite angles are equal (68°).' },
+        { t: '∠B = 112°, ∠C = 112°', why: '∠B is right, but ∠C is opposite ∠A so it must equal 68°, not 112°.' } ]) },
+    { title: 'Final gate: bridge and classify', hint: 'Midpoint segment halves; diagonal clues name the shape.',
+      prompt: 'In △PQR, midpoints of PQ and PR are joined; <b>QR = 16 cm</b>. Separately, a quadrilateral has <b>equal diagonals that bisect each other</b> with unequal adjacent sides. Correct pair?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'Segment = 8 cm and parallel to QR; quadrilateral is a rectangle', ok: true, why: 'Mid-point theorem: segment = ½ × 16 = 8 cm, parallel to QR. Equal bisecting diagonals with unequal adjacent sides give a rectangle. The golden string is yours — Kite Town complete! 👑' },
+        { t: 'Segment = 16 cm; quadrilateral is a rhombus', why: 'The midpoint segment is half of QR (8 cm), and equal diagonals point to rectangle, not rhombus.' },
+        { t: 'Segment = 8 cm; quadrilateral is a square', why: 'Segment is right, but unequal adjacent sides rule out a square. Equal bisecting diagonals alone give a rectangle.' } ]) }
+    ];
+  } }
+];
+
+function totalStars() { return stars.reduce((x, y) => x + y, 0); }
+function town() {
+  hearts = 3; hud(); say('');
+  g.innerHTML = '<h2>🪁 Kite Town</h2>' +
+    '<p class="sub">Chapter 12: Quadrilaterals · Build kites and quadrilaterals through 8 places. ⭐ ' + totalStars() + ' of 24</p>';
+  const map = add('', 'div', 'map');
+  STAGES.forEach((s, i) => {
+    add('<span class="place-icon">' + s.icon + '</span><span class="place-name">' + (i + 1) + '. ' + s.name + '</span>' +
+        '<small>' + s.concept + '</small><span class="place-stars">' + ('⭐'.repeat(stars[i] || 0) || '☆☆☆') + '</span>',
+      'button', 'place', () => startStage(i), map);
+  });
+  add('➡️ Chapter 13: Two Variables, One Line', 'button', 'wide', () => { location.href = 'class9-chapter-13.html'; });
+}
+function startStage(i) {
+  stageIdx = i; stepIdx = 0; hearts = 3; replayStage = (stars[i] || 0) > 0;
+  steps = STAGES[i].steps();
+  renderStep();
+}
+function renderStep() {
+  tried = false; solved = false; hud(); say('');
+  const s = STAGES[stageIdx], step = steps[stepIdx];
+  g.innerHTML = '';
+  add('<div class="stage-head"><span>' + s.icon + ' ' + s.name + '</span><span class="stage-count">Step ' + (stepIdx + 1) + ' of ' + steps.length + '</span></div>' +
+      '<div class="pbar"><div class="pfill" style="width:' + Math.round(stepIdx / steps.length * 100) + '%"></div></div>' +
+      '<h3 class="step-title">' + step.title + '</h3><p class="prompt">' + step.prompt + '</p>');
+  const arena = add('', 'div', 'arena');
+  const controls = add('', 'div', 'controls');
+  const api = {
+    nudge: t => { if (!solved) say('💡 ' + t); },
+    bad: t => {
+      if (solved) return;
+      tried = true; hearts--; hud(); say('❌ ' + t);
+      if (hearts <= 0) stageFail();
+    },
+    ok: t => {
+      if (solved) return;
+      solved = true;
+      if (t) { coins += (replayStage || tried) ? 5 : 10; hud(); say('✅ ' + t); confetti(12); }
+      const last = stepIdx === steps.length - 1;
+      const b = add(last ? '🏁 Finish ' + s.name : 'Next ▶', 'button', 'next-btn', () => {
+        if (!last) { stepIdx++; renderStep(); } else finishStage();
+      }, controls);
+      b.focus({ preventScroll: true });
+    }
+  };
+  step.render(arena, api);
+  add('💡 Hint', 'button', 'hint-btn', () => { if (!solved) say('💡 ' + step.hint); }, controls);
+}
+function stageFail() {
+  g.innerHTML = '<div class="emo">💪</div><h3>So close!</h3><p>The gate closed, but every builder tries again. Revisit the pictures — they hold the trick.</p>';
+  say('');
+  add('↻ Try ' + STAGES[stageIdx].name + ' again', 'button', 'wide', () => startStage(stageIdx));
+  add('🏠 Back to the town map', 'button', 'wide', town);
+}
+function finishStage() {
+  const s = STAGES[stageIdx];
+  stars[stageIdx] = Math.max(stars[stageIdx] || 0, hearts);
+  save(); hud(); confetti(26);
+  const allDone = stars.every(v => v > 0);
+  g.innerHTML = '<div class="emo finish-emo">' + s.icon + '</div><h3>' + s.name + ' complete! ' + '⭐'.repeat(hearts) + '</h3>' +
+    '<p class="recap">🧠 <b>Remember:</b> ' + s.recap + '</p>' +
+    '<p class="sub">Town stars: ⭐ ' + totalStars() + ' of 24 · 🪙 ' + coins + '</p>';
+  say(allDone ? '🏆 Congratulations! Town complete — you have ' + totalStars() + ' of 24 stars!' :
+                '✅ ' + s.name + ' complete! You have ' + totalStars() + ' of 24 stars.');
+  const next = (stageIdx + 1) % STAGES.length;
+  add('🚀 Next place: ' + STAGES[next].icon + ' ' + STAGES[next].name, 'button', 'wide', () => startStage(next));
+  add('🏠 Town map', 'button', 'wide', town);
+  add('↻ Replay ' + s.name + ' (new numbers!)', 'button', 'wide', () => startStage(stageIdx));
+  if (allDone) add('➡️ Chapter 13: Two Variables, One Line', 'button', 'wide', () => { location.href = 'class9-chapter-13.html'; });
+}
+
+
 // --- No guest mode (Dibin, 2026-12-27) ---
-// Class 9 Chapter 12: Premium chapter, Class 9 Pack/PIN/Admin/Free Mode after login. Guest = login screen, never play.
+// Class 9 Chapter 12: Quadrilaterals: Premium, Class 9 Pack/PIN/Admin/Free Mode after login. Guest = login screen, never play.
 function readGateAccess(){try{var school=JSON.parse(localStorage.getItem('dpMathSchoolSession_v1')||'null');if(school&&school.expiresAt&&Date.now()<Number(school.expiresAt))return 'full'}catch(e){}
 try{var rec=JSON.parse(localStorage.getItem('dp3dAccess_v1')||'null');if(rec&&rec.expiresAt&&Date.now()<Number(rec.expiresAt)){if(rec.class9===true)return 'full';return 'premium'}}catch(e){}return 'login'}
-function loginGate(){hud();g.innerHTML='';sayGate('');
-add('🔐','div','num');add('<h2>Login required</h2>🏘️ This game is for registered members. Class 9 Chapter 12 is Premium after login/register.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.');
+function loginGate(){hud();g.innerHTML='';say('');
+add('🔐','div','num');add('<h2>Login required</h2>🏘️ Kite Town is for registered members. Class 9 Chapter 12: Quadrilaterals is a Premium chapter, like the chapter quiz.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.');
 add('🔐 Login / Register Free','button','wide',()=>{try{sessionStorage.setItem('dpPendingView_v1','class9-town-12')}catch(e){}location.href='./#member-login'});
 add('← Back to DP MATH WORLD','button','wide',()=>{location.href='./'})}
-function premiumGate(){hud();g.innerHTML='';sayGate('');
-add('🔒','div','num');add('<h2>Premium chapter</h2>🏘️ Class 9 Chapter 12 game is a Premium chapter, like the Chapter 12 quiz. Chapters 1–2 are free to play.');
+function premiumGate(){hud();g.innerHTML='';say('');
+add('🔒','div','num');add('<h2>Premium chapter</h2>🏘️ Class 9 Chapter 12: Quadrilaterals Kite Town is a Premium chapter, like the chapter quiz. Chapters 1–2 are free to play.');
 add('⭐ Go Premium — Class 9 Pack ₹99/month','button','wide',()=>{window.open('https://wa.me/919747955576?text='+encodeURIComponent('Namaste, I want the DP MATH WORLD Class 9 Premium Pack (₹99/month).'),'_blank')});
-add('🆓 Play Chapter 2: Linear Polynomials (Free)','button','wide',()=>{location.href='class9-chapter-2.html'});
+add('🆓 Play Chapter 1 (Free)','button','wide',()=>{location.href='class9-chapter-1.html'});
 add('← Class 9 Chapters','button','wide',()=>{location.href='./#portal'})}
-function gateScreen(){const a=readGateAccess();if(a==='full')renderGame();else if(a==='premium')premiumGate();else loginGate()}
-$('home').onclick=gateScreen;
-
+function gateScreen(){const a=readGateAccess();if(a==='full')town();else if(a==='premium')premiumGate();else loginGate()}
 $('home').onclick=gateScreen;
 gateScreen();
 </script>
-<script src="town-shell.js?v=20261228-townshell1" defer></script><script src="town-audio.js?v=20261228-townshell1" defer></script>
+<script src="town-shell.js?v=20261228-townc9games" defer></script><script src="town-audio.js?v=20261228-townc9games" defer></script>
 </body></html>

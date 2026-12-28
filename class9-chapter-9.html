@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Class 9 Chapter 9: Propositions and their Converses — Castle Gatekeeper Game | DP MATH WORLD</title>
+<title>Class 9 Chapter 9: Propositions and their Converses — Castle Town Game | DP MATH WORLD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <meta name="robots" content="noindex">
+<meta name="claude:search" content="A game journey through 8 places for CBSE Class 9 Propositions and their Converses: learn the chapter concepts by playing, guided then independent, with a boss level.">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#dc2626;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#e91e63;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}}
 :root[data-theme=dark]{color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}
 *{box-sizing:border-box}
@@ -37,58 +38,632 @@ button:disabled{opacity:.45;box-shadow:none}
 @media(max-width:560px){#hud{padding:7px 7px}#home{padding:9px 10px}#st{padding:6px 8px;font-size:.92rem}main{padding:10px 10px 14px}.card{padding:18px 12px}button{padding:11px 14px}.back{font-size:.8rem;padding:9px 8px}}
 @media(prefers-reduced-motion:reduce){.emo{animation:none}button{transition:none}}
 .dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}
-.gamebox{background:linear-gradient(160deg,rgba(10,16,52,.94),rgba(24,20,72,.92));border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:16px 12px;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 16px 38px rgba(10,16,60,.28)}
-.gamebox h2{margin:.1em 0}.gamebox .intro{opacity:.88}
-#b{display:grid;gap:6px;max-width:460px;margin:12px auto;touch-action:none}
-#b>*{min-width:0;margin:0;aspect-ratio:1;border:0;border-radius:14px;font:800 20px "Plus Jakarta Sans",system-ui;background:rgba(255,255,255,.14);color:#fff;transition:.2s}
-#i{font-weight:800;min-height:3em;margin:6px 0}
-#c button{margin:4px}
-#c label{display:block;margin:8px 0;font-weight:700}
-#c input[type=range]{accent-color:#ffd43b;vertical-align:middle}
-@media(max-width:560px){.gamebox{padding:14px 8px}#b{max-width:100%}}
-</style><link rel="stylesheet" href="town-shell.css?v=20261228-townshell1"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script><body><main>
+.bars{text-align:left;margin:8px auto;max-width:520px}.bar-row{display:flex;align-items:center;gap:8px;margin:6px 0}.bar-lab{width:110px;text-align:right;font-weight:700;font-size:.9em}.bar-track{flex:1;background:var(--glass2);border:1px solid var(--line);border-radius:999px;height:22px;overflow:hidden}.bar-fill{height:100%;background:var(--grad);border-radius:999px;min-width:8px}.bar-val{width:64px;font-weight:800}
+.rgrid{display:grid;gap:3px;justify-content:center;margin:8px auto}.rcell{width:26px;height:26px;border-radius:6px;background:linear-gradient(135deg,rgba(233,30,99,.55),rgba(37,99,235,.55));border:1px solid var(--line)}
+.shapebox{margin:8px auto;max-width:420px}.shapebox svg{width:100%;height:auto;max-height:150px}.shape-lab{font-weight:700;margin-top:4px}
+.seqrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.seqchip{background:var(--glass2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800}.seqchip.hl{background:var(--grad);color:#fff}
+table.dp-tab{margin:8px auto;border-collapse:collapse;background:var(--glass2);border-radius:12px;overflow:hidden}table.dp-tab th,table.dp-tab td{padding:8px 14px;border:1px solid var(--line);font-weight:700}
+</style><link rel="stylesheet" href="town-shell.css?v=20261228-townc9games"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script><style>
+/* Pilot game journey styles (Class 8 Ch.1) — theme-aware, phone-first */
+.card{justify-content:flex-start;padding:16px 16px 14px}
+.sub{color:var(--mut);font-weight:600;margin:.2em 0 .6em}
+.map{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:6px 0 4px}
+@media(min-width:640px){.map{grid-template-columns:repeat(4,1fr)}}
+.place{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;color:var(--ink);
+  background:var(--glass2);border:1px solid var(--line);border-radius:16px;padding:12px 8px;margin:0;
+  box-shadow:0 8px 22px rgba(10,16,60,.10)}
+.place:hover{border-color:var(--acc)}
+.place-icon{font-size:1.7rem;line-height:1.1}
+.place-name{font-weight:800;font-size:.95rem;line-height:1.2}
+.place small{color:var(--mut);font-weight:600;font-size:.76rem;line-height:1.25}
+.place-stars{font-size:.85rem;letter-spacing:2px}
+.stage-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800}
+.stage-count{color:var(--mut);font-size:.85rem;white-space:nowrap}
+.pbar{height:9px;border-radius:99px;background:var(--glass2);border:1px solid var(--line);overflow:hidden;margin:8px 0 4px}
+.pfill{height:100%;background:var(--grad);border-radius:99px;transition:width .4s}
+.step-title{margin:.35em 0 .1em;font-size:1.18rem}
+.prompt{margin:.2em 0 .4em;font-size:1.02rem}
+.arena{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0 2px}
+.arena-view{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.eq{font-weight:700;font-size:1rem;line-height:1.45}
+.eq small{color:var(--mut);font-weight:600}
+.tgrid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;width:min(228px,68vw);aspect-ratio:1}
+.tgrid-rect{width:min(300px,80vw);aspect-ratio:8/6}
+.tile{border-radius:22%;background:linear-gradient(145deg,#22c55e,#15803d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);animation:tilepop .35s both}
+.tile-new{background:linear-gradient(145deg,#fb923c,#ea580c)}
+@keyframes tilepop{from{transform:scale(.4);opacity:0}}
+.cube{position:relative;width:190px;height:168px;margin:26px 0 0 -30px}
+.clayer{position:absolute;left:34px;bottom:6px;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;width:118px;aspect-ratio:1}
+.ctile{border-radius:18%;background:linear-gradient(145deg,#38bdf8,#2563eb);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.chips{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 10px;
+  border-radius:13px;font-weight:800;font-size:1.15rem;color:var(--ink);background:var(--glass2);
+  border:2px solid var(--line)}
+.chip-btn{margin:0;box-shadow:none}
+.chip-paired{background:linear-gradient(145deg,#22c55e,#15803d);color:#fff;border-color:transparent}
+.chip-lonely{background:linear-gradient(145deg,#fb923c,#ea580c);color:#fff;border-color:transparent;animation:pulse 1.1s infinite}
+.chip-sel{border-color:var(--acc);transform:scale(1.12)}
+.chip-x{color:var(--mut);font-weight:800}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.nline{position:relative;width:min(420px,88vw);height:74px;margin-top:6px}
+.nline-bar{position:absolute;left:4%;right:4%;top:34px;height:6px;border-radius:99px;background:var(--grad)}
+.nline-end{position:absolute;top:44px;font-weight:800;line-height:1.15}
+.nline-end small{color:var(--mut);font-weight:700}
+.nline-mark{position:absolute;top:0;transform:translateX(-50%);font-weight:800;color:var(--acc);line-height:1.15}
+.opts{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;width:100%}
+.opt{min-width:104px;padding:13px 16px;margin:0;font-size:1.05rem;color:var(--ink);
+  background:var(--glass2);border:2px solid var(--line);border-radius:15px;box-shadow:0 6px 16px rgba(10,16,60,.10)}
+.opt:hover{border-color:var(--acc)}
+.opt-ok{background:linear-gradient(145deg,#22c55e,#15803d)!important;color:#fff!important;border-color:transparent!important;opacity:1!important}
+.opt-bad{opacity:.4}
+.stone{min-width:58px;border-radius:46% 54% 52% 48%/54% 46% 54% 46%}
+.stone-on{background:linear-gradient(145deg,#f59e0b,#d97706)!important;color:#fff!important;border-color:transparent!important}
+.stepper{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.step-btn{width:52px;height:52px;margin:0;padding:0;font-size:1.6rem;border-radius:50%}
+.step-val{font-weight:800;font-size:1.15rem;min-width:92px}
+.check-btn{margin:0;padding:13px 20px;font-size:1.02rem}
+.controls{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;min-height:50px}
+.next-btn{margin:0;padding:13px 26px;font-size:1.05rem;background:linear-gradient(135deg,#16a34a,#2563eb)}
+.hint-btn{margin:0;color:var(--ink);background:var(--glass2);border:1px solid var(--line);box-shadow:none}
+.recap{background:var(--glass2);border:1px solid var(--line);border-left:6px solid #16a34a;border-radius:14px;padding:12px 14px;text-align:left}
+.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none;z-index:9998}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+#msg{min-height:2.4em}
+@media(max-width:560px){
+  .card{padding:13px 11px 11px}
+  .place{padding:9px 6px}.place-icon{font-size:1.45rem}.place-name{font-size:.88rem}
+  .opt{min-width:92px;padding:12px 12px}
+  .cube{width:170px;height:150px}
+  .prompt{font-size:.98rem}
+}
+@media(prefers-reduced-motion:reduce){.tile,.chip-lonely,.pop{animation:none}.pfill{transition:none}}
+/* compact phone fit: play screen without scrolling */
+.card{flex:1;justify-content:center}
+@media(max-width:560px){
+  main{padding:8px 9px 10px}
+  .dp-brand{padding:6px 9px;margin-bottom:7px}
+  #hud{flex-wrap:nowrap;padding:6px 7px}
+  #hud>span{flex-wrap:nowrap;gap:5px}
+  .back{font-size:.78rem;padding:8px 7px}
+  #home{padding:8px 9px;font-size:.9rem}
+  #st{font-size:.85rem;padding:6px 8px;white-space:nowrap}
+  .dp-howto{padding:8px 12px;margin:7px 0}
+  .dp-howto summary{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card{margin:8px 0 8px;padding:12px 11px 10px}
+  #g h2{font-size:1.32rem;line-height:1.25}
+  .sub{font-size:.9rem}
+  .map{gap:7px}
+  .place{padding:7px 5px;gap:0}
+  .place-icon{font-size:1.25rem}
+  .place-name{font-size:.85rem}
+  .place small{font-size:.7rem}
+  .place-stars{font-size:.75rem}
+  .wide{padding:11px 14px;margin:7px 5px}
+  .tgrid{width:min(196px,56vw)}
+  .tgrid-rect{width:min(280px,78vw)}
+  .step-btn{width:46px;height:46px}
+  .check-btn{padding:11px 16px}
+  .controls{min-height:44px;margin-top:7px}
+  .chip{min-width:48px;height:48px}
+  .cube{height:140px;margin-top:20px}
+  #msg{min-height:2.2em;padding:8px 12px}
+}
+@media(max-width:560px){.dp-brand{margin-bottom:6px}.card{margin:6px 0 7px}#msg{min-height:2em}}
+@media(min-width:561px){.cube{height:150px;margin-top:20px}.card{padding:14px 16px 12px}}
+@media(max-width:560px){main{padding-bottom:6px}.dp-howto{margin:6px 0}}
+.finish-emo{font-size:2.5rem;line-height:1.15}
+.nline-end{text-align:left}.nline-end:last-child{text-align:right}
+@media(max-width:560px){.finish-emo{font-size:2.1rem}.recap{padding:10px 12px;font-size:.95rem}}
+</style></head><body><main>
 <div class="dp-brand"><img src="images/dp-logo.svg" alt="DP MATH WORLD logo"><span><span class="dp-brand-name">DP MATH WORLD</span><br><span class="dp-brand-sub">🏘️ Maths Town · Maths Made Easy</span></span><button type="button" class="dp-theme-btn" aria-label="Switch theme">☀️</button></div>
 <div id="hud"><span><a class="back" href="./#portal">← Class 9 Chapters</a><button id="home">🏠 Town</button></span><span id="st"></span></div>
-<details class="dp-howto"><summary>▶ How to play — Castle Gatekeeper</summary><p>Read the if-then rule. Let in everyone who does not break it, stop the rest — watch out, the rule turns into its converse!</p><p class="dp-howto-ml">സ്ക്രീനിലെ നിർദ്ദേശം വായിച്ച്, game ചോദിക്കുന്നതുപോലെ ഉത്തരം തിരഞ്ഞെടുക്കുകയോ ഉണ്ടാക്കുകയോ ചെയ്യൂ. ഓരോ നീക്കത്തിനും ശേഷം വരുന്ന message ശ്രദ്ധിക്കൂ. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
+<details class="dp-howto"><summary>▶ How to play — Castle Town</summary><p>Travel through 8 places in Castle Town. First watch or build the picture, then play the guided move, then solve on your own. Correct moves earn coins; wrong moves lose a heart (💡 Hint is always free). Finish a place to collect up to ⭐⭐⭐, then try the next place. Replay any place for new numbers!</p><p class="dp-howto-ml">8 സ്ഥലങ്ങളിലൂടെ സഞ്ചരിക്കൂ. ആദ്യം ചിത്രം കണ്ടു/ഉണ്ടാക്കി പഠിക്കൂ, പിന്നെ guided ആയി കളിക്കൂ, പിന്നെ സ്വന്തമായി ചെയ്യൂ. ശരിയായാൽ coins, തെറ്റിയാൽ ഒരു heart പോകും (💡 Hint സൗജന്യമാണ്). ഓരോ സ്ഥലവും തീർത്താൽ ⭐⭐⭐ വരെ കിട്ടും. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
 </main><script>
-const $=i=>document.getElementById(i),g=$('g');
-const hud=()=>{$('st').textContent='🏘️ Castle Gatekeeper'};
-function add(h,tag='div',cls,fn){const e=document.createElement(tag);e.innerHTML=h;if(cls)e.className=cls;if(fn)e.onclick=fn;g.append(e);return e}
-function renderGame(){hud();g.innerHTML='<div class="gamebox"><h2>Castle Gatekeeper</h2><div class="intro">Guard the gate with an if-then rule.</div><h3 id="s"></h3><div id="i"></div><div id="b"></div><div id="c"></div></div><button class="wide" onclick=\"location.href=\'class9-chapter-8.html\'\">⬅️ Chapter 8: Sequences and Progressions</button><button class="wide" onclick=\"location.href=\'class9-chapter-10.html\'\">➡️ Chapter 10: Understanding Data</button>';$('msg').innerHTML='';window.__dpStarted=true;if(!window.__dpStart)window.__dpStart=initGame();window.__dpStart()}
-</script><script>
-function initGame(){
-
-const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));const $=i=>document.getElementById(i),B=$('b'),say=t=>$('i').innerHTML=t;
-function btn(t,f){const b=document.createElement('button');b.textContent=t;b.onclick=f;$('c').append(b)}
-const big=h=>{B.style.display='block';B.innerHTML='<div style="aspect-ratio:auto;background:none">'+h+'</div>'};let score,life,cur,time,served,conv;const rule=()=>conv?'If it has a 👑, then it is 🔴 red.':'If it is 🔴 red, then it has a 👑.';
-function next(){conv=served/5&1;cur={red:R(0,1),crown:R(0,1)};time=Math.max(2.5,6-served*.15);draw()}
-const ok=c=>conv?!c.crown||!!c.red:!c.red||!!c.crown;
-function draw(){$('s').innerHTML='🪙 '+score+' · '+'❤️'.repeat(life)+'<br>📜 '+rule();big(life?'<div style="font-size:40px;height:50px">'+(cur.crown?'👑':'')+'</div><div style="width:110px;height:110px;margin:auto;border-radius:30px;font-size:60px;line-height:110px;background:'+(cur.red?'#e03131':'#1c7ed6')+'">👀</div><p>⏱️ '+Math.ceil(time)+'</p>':'🏰')}
-function choose(open){if(!life)return;if(open===ok(cur)){score+=10;say('✅ Right!')}else{life--;say(open?'🚨 That one broke the rule!':'😢 That one obeyed the rule.')}served++;if(life)next();else{draw();say('Gate closed. Score '+score)}}
-function start(){score=served=0;life=3;say('Let in everyone who does not break the rule. The rule turns into its converse!');next()}
-btn('🚪 Let in',()=>choose(true));btn('🛑 Stop',()=>choose(false));btn('New game',start);setInterval(()=>{if(window.__dpStarted&&life&&!document.hidden){time-=.5;if(time<=0){life--;say('Too slow!');served++;life?next():draw()}else draw()}},500);
-return start;
+/* DP MATH WORLD Maths Town game journey Class 9 Chapter 9: Propositions and their Converses (2026-12-28) pilot pattern */
+const $ = i => document.getElementById(i), g = $('g');
+let coins = 0, hearts = 3, stars = [0,0,0,0,0,0,0,0];
+let stageIdx = 0, stepIdx = 0, steps = [], tried = false, solved = false, replayStage = false;
+try {
+  const s = JSON.parse(localStorage.getItem('dpClass9Town9_v1') || localStorage.getItem('c9ch9'));
+  if (s) { coins = s.c || 0; if (s.v === 2 && Array.isArray(s.s)) stars = stars.map((_, i) => s.s[i] || 0); }
+} catch (e) {}
+const hud = () => $('st').textContent = '🪙 ' + coins + '  ' + '❤️'.repeat(Math.max(hearts, 0));
+const say = t => $('msg').innerHTML = t;
+function add(h, tag = 'div', cls, fn, parent) {
+  const e = document.createElement(tag); e.innerHTML = h;
+  if (cls) e.className = cls; if (fn) e.onclick = fn;
+  (parent || g).append(e); return e;
 }
-</script><script>
-const sayGate=t=>$('msg').innerHTML=t;
+function save() { try { localStorage.setItem('dpClass9Town9_v1', JSON.stringify({ c: coins, s: stars, v: 2 })); } catch (e) {} }
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function shuffle(a) { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
+function confetti(n) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i = 0; i < (n || 14); i++) {
+    const e = document.createElement('span'); e.className = 'pop';
+    e.textContent = ['🎉', '⭐', '🪙', '🌱'][i % 4];
+    e.style.left = Math.random() * 92 + 'vw'; e.style.animationDelay = Math.random() / 2 + 's';
+    document.body.append(e); setTimeout(() => e.remove(), 2600);
+  }
+}
+
+/* ---------- visual builders (the teaching pictures) ---------- */
+function tileGrid(n, mode) {
+  // mode: 'border' highlights the newest L-shaped border; 'plain' all tiles
+  let cells = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    const border = mode === 'border' && (r === n - 1 || c === n - 1);
+    cells += '<span class="tile' + (border ? ' tile-new' : '') + '"></span>';
+  }
+  return '<div class="tgrid" style="--n:' + n + '" aria-hidden="true">' + cells + '</div>';
+}
+function cubeView(edge, layers) {
+  layers = layers == null ? edge : layers;
+  let out = '<div class="cube" aria-hidden="true">';
+  for (let l = 0; l < layers; l++) {
+    let cells = '';
+    for (let i = 0; i < edge * edge; i++) cells += '<span class="ctile"></span>';
+    out += '<div class="clayer" style="--n:' + edge + ';transform:translate(' + (l * 13) + 'px,' + (-l * 13) + 'px);opacity:' + (0.45 + 0.55 * (l + 1) / Math.max(layers, 1)) + '">' + cells + '</div>';
+  }
+  return out + '</div>';
+}
+function chips(factors, paired, selected) {
+  return '<div class="chips">' + factors.map((f, i) =>
+    '<span class="chip' + (paired && paired[i] ? ' chip-paired' : '') + (selected === i ? ' chip-sel' : '') + '">' + f + '</span>').join('<span class="chip-x">×</span>') + '</div>';
+}
+function numberLine(loSq, hiSq, mark, lo, hi) {
+  const pos = Math.round((mark - loSq) / (hiSq - loSq) * 100);
+  return '<div class="nline" aria-hidden="true"><div class="nline-bar"></div>' +
+    '<span class="nline-end" style="left:0">' + lo + '<br><small>' + lo + '²=' + loSq + '</small></span>' +
+    '<span class="nline-mark" style="left:max(28px,min(calc(100% - 28px),' + pos + '%))">▼<br>√' + mark + '</span>' +
+    '<span class="nline-end" style="right:0">' + hi + '<br><small>' + hi + '²=' + hiSq + '</small></span></div>';
+}
+const eq = t => '<div class="eq">' + t + '</div>';
+
+/* ---------- step interaction helpers ---------- */
+function choiceStep(arena, api, options) {
+  const box = add('', 'div', 'opts', null, arena);
+  shuffle(options).forEach(o => {
+    const b = add(o.t, 'button', 'opt', () => {
+      if (solved) return;
+      if (o.ok) { b.classList.add('opt-ok'); box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(o.why); }
+      else { b.disabled = true; b.classList.add('opt-bad'); api.bad(o.why || 'Look at the picture again and try another one.'); }
+    }, box);
+  });
+}
+function stepperStep(arena, api, cfg) {
+  // cfg: start, min, max, target, render(v)->html, checkWhy(v)->msg, tooLow, tooHigh
+  let v = cfg.start;
+  const view = add('', 'div', 'arena-view', null, arena);
+  const row = add('', 'div', 'stepper', null, arena);
+  const minus = add('−', 'button', 'step-btn', () => { if (!solved && v > cfg.min) { v--; paint(); } }, row);
+  minus.setAttribute('aria-label', 'Decrease');
+  const val = add('', 'span', 'step-val', null, row);
+  const plus = add('+', 'button', 'step-btn', () => { if (!solved && v < cfg.max) { v++; paint(); } }, row);
+  plus.setAttribute('aria-label', 'Increase');
+  add(cfg.checkLabel || '✔ Check my build', 'button', 'check-btn', () => {
+    if (solved) return;
+    if (v === cfg.target) api.ok(cfg.checkWhy(v));
+    else api.bad(v < cfg.target ? cfg.tooLow(v) : cfg.tooHigh(v));
+  }, row);
+  function paint() { val.textContent = cfg.valLabel ? cfg.valLabel(v) : v; view.innerHTML = cfg.render(v); }
+  paint();
+}
+function multiStep(arena, api, items, correct, whyOk, whyBad) {
+  const chosen = new Set();
+  const box = add('', 'div', 'opts opts-stones', null, arena);
+  shuffle(items).forEach(v => {
+    const b = add(String(v), 'button', 'opt stone', () => {
+      if (solved) return;
+      if (chosen.has(v)) { chosen.delete(v); b.classList.remove('stone-on'); }
+      else { chosen.add(v); b.classList.add('stone-on'); }
+    }, box);
+  });
+  add('✔ Check my stones', 'button', 'check-btn', () => {
+    if (solved) return;
+    const ok = chosen.size === correct.length && correct.every(v => chosen.has(v));
+    if (ok) { box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(whyOk); }
+    else api.bad(whyBad);
+  }, arena);
+}
+function demoStep(arena, api, html, btnLabel) {
+  add(html, 'div', 'arena-view', null, arena);
+  add(btnLabel || 'I see it — my turn ▶', 'button', 'check-btn', () => { if (!solved) api.ok(''); }, arena);
+}
+
+/* ---------- the 8 places ---------- */
+
+function bars(pairs){const mx=Math.max(...pairs.map(p=>p[1]),1);return '<div class="bars">'+pairs.map(p=>'<div class="bar-row"><span class="bar-lab">'+p[0]+'</span><span class="bar-track"><span class="bar-fill" style="display:block;width:'+Math.max(4,Math.round(p[1]/mx*100))+'%"></span></span><span class="bar-val">'+p[1]+'</span></div>').join('')+'</div>'}
+function rectView(w,h,lw,lh){const dw=Math.min(w,12),dh=Math.min(h,10);let c='';for(let i=0;i<dw*dh;i++)c+='<span class="rcell"></span>';return '<div class="rgrid" style="grid-template-columns:repeat('+dw+',26px)">'+c+'</div>'+eq((lw||w)+' × '+(lh||h))}
+function shapeView(kind,labels){const P={parallelogram:'70,30 270,30 310,150 110,150',rhombus:'190,15 320,90 190,165 60,90',kite:'190,10 290,80 190,175 90,80',trapezium:'110,35 270,35 320,150 60,150',triangle:'190,20 320,160 60,160',rectangle:'70,35 310,35 310,150 70,150',square:'110,20 270,20 270,165 110,165'};const pts=P[kind]||P.rectangle;return '<div class="shapebox"><svg viewBox="0 0 380 190" role="img" aria-label="'+kind+'"><polygon points="'+pts+'" fill="rgba(124,58,237,.28)" stroke="#e91e63" stroke-width="4" stroke-linejoin="round"/></svg><div class="shape-lab">'+(labels||kind)+'</div></div>'}
+function seqView(items,hl){return '<div class="seqrow">'+items.map((x,i)=>'<span class="seqchip'+(i===hl?' hl':'')+'">'+x+'</span>').join('')+'</div>'}
+function tableView(rows){return '<table class="dp-tab">'+rows.map((r,i)=>'<tr>'+r.map(c=>i?'<td>'+c+'</td>':'<th>'+c+'</th>').join('')+'</tr>').join('')+'</table>'}
+
+/* DP MATH WORLD — Maths Town, Class 9 Chapter 9 "Propositions and their Converses"
+   Castle Town: proposition true/false, hypothesis/conclusion in if–then,
+   converse, counterexample, negation, necessary/sufficient idea,
+   geometry propositions, mixed Boss. */
+const STAGES = [
+{ icon: '🚪', name: 'Proposition Gate', concept: 'A proposition is a statement that is true or false', recap: 'A proposition (statement) is a sentence that is definitely true or definitely false — not a question, command or opinion.',
+  steps: () => {
+    const set = pick([
+      { list: ['7 is a prime number', '12 is divisible by 5', 'Close the gate!', 'Is 7 prime?', 'Maths is the best subject'], count: 2 },
+      { list: ['A square has 4 sides', '9 is an even number', 'Draw a triangle', 'What is 9 + 1?', 'Blue is the prettiest colour'], count: 2 }]);
+    return [
+    { title: 'What counts as a proposition?', hint: 'It must be checkable: true or false, nothing in between.',
+      prompt: 'The Gatekeeper only accepts <b>propositions</b>. See which sentences qualify!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Sentence', 'Proposition?', 'Why'],
+          ['“7 is a prime number”', 'Yes — true', 'Definitely true'],
+          ['“10 is an odd number”', 'Yes — false', 'Definitely false still counts!'],
+          ['“Close the gate!”', 'No', 'A command'],
+          ['“Is 7 prime?”', 'No', 'A question'],
+          ['“Maths is fun”', 'No', 'An opinion']]) +
+        eq('A <b>proposition</b> is a statement that is <b>true or false</b> (not both, not neither). False statements are still propositions!')) },
+    { title: 'Count the propositions', hint: 'Questions, commands and opinions do not count.',
+      prompt: 'How many of these are <b>propositions</b>? Set the count!' +
+        seqView(set.list),
+      render: (a, api) => stepperStep(a, api, { start: pick([0, 4, 5]), min: 0, max: 5, target: set.count,
+        valLabel: v => v + ' propositions',
+        render: v => bars([['Your count', v], ['Sentences', 5]]) + eq('Propositions found: <b>' + v + '</b> of 5'),
+        checkWhy: () => 'Only the first two are statements with a definite truth value (one true, one false) — <b>' + set.count + ' propositions</b>. Command, question and opinion do not qualify.',
+        tooLow: v => v + ' is too few — remember, a false statement is still a proposition.',
+        tooHigh: v => v + ' is too many — commands, questions and opinions are not propositions.' }) },
+    { title: 'True, false, or not a proposition?', hint: 'Check whether it can be true or false at all.',
+      prompt: '“<b>Every even number is divisible by 4.</b>” What is this?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'A proposition — and it is false', ok: true, why: 'It makes a definite claim, so it is a proposition. It is false: 6 is even but not divisible by 4.' },
+        { t: 'Not a proposition, because it is false', why: 'False statements ARE propositions — a proposition just needs a definite truth value, true or false.' },
+        { t: 'A proposition — and it is true', why: 'Check 6 or 10: even, but not divisible by 4. The claim is false.' } ]) },
+    { title: 'Tap every proposition', hint: 'Statements only — true or false both count.',
+      prompt: 'Tap <b>every proposition</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['15 is divisible by 3', 'A triangle has 3 sides', '0 is a positive number', 'Please sit down', 'How old are you?', 'This is the nicest castle'],
+        ['15 is divisible by 3', 'A triangle has 3 sides', '0 is a positive number'],
+        'The first three are definite statements (true, true, false). Commands, questions and opinions have no truth value.',
+        'One card is not a proposition. Only statements that are definitely true or false count.') }
+    ];
+  } },
+{ icon: '🏹', name: 'If–Then Archery', concept: 'Hypothesis and conclusion in “if … then …”', recap: 'In “If P then Q”, P is the hypothesis (the condition) and Q is the conclusion (what follows). Many theorems hide in this form.',
+  steps: () => {
+    return [
+    { title: 'Split the arrow', hint: '“If” part = hypothesis; “then” part = conclusion.',
+      prompt: 'Shoot the proposition apart: “<b>If a number is divisible by 4, then it is even.</b>”',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Part', 'Words', 'Name'],
+          ['If …', 'a number is divisible by 4', 'Hypothesis (P)'],
+          ['then …', 'it is even', 'Conclusion (Q)']]) +
+        eq('“<b>If P then Q</b>” promises: whenever P holds, Q follows.<br><small>Even without the words if/then, hunt for the condition and what it guarantees.</small>')) },
+    { title: 'Count the hypothesis sides', hint: 'The hypothesis is about a square — count its sides.',
+      prompt: '“<b>If a quadrilateral is a square, then its diagonals are equal.</b>” Set the number of <b>sides</b> of the shape in the hypothesis!',
+      render: (a, api) => stepperStep(a, api, { start: pick([3, 6]), min: 1, max: 10, target: 4,
+        valLabel: v => v + ' sides',
+        render: v => bars([['Your sides', v], ['Quadrilateral', 4]]) + eq('Hypothesis shape: a square with <b>' + v + '</b> sides on your setting'),
+        checkWhy: () => 'A square is a quadrilateral: <b>4 sides</b>. Hypothesis = “quadrilateral is a square”; conclusion = “its diagonals are equal”.',
+        tooLow: v => v + ' sides is a triangle — a quadrilateral (and square) has 4 sides.',
+        tooHigh: v => v + ' is too many — “quadri-” means 4 sides.' }) },
+    { title: 'Find hypothesis & conclusion', hint: 'Condition first, guaranteed result second.',
+      prompt: '“<b>If two angles are vertically opposite, then they are equal.</b>” Which split is right?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'Hypothesis: angles are vertically opposite. Conclusion: they are equal', ok: true, why: 'The “if” part is the condition (hypothesis); the “then” part is what follows (conclusion).' },
+        { t: 'Hypothesis: angles are equal. Conclusion: they are vertically opposite', why: 'That swaps the parts — that swapped statement is the converse, which you will meet next!' },
+        { t: 'Both parts are conclusions', why: 'An if–then statement has one hypothesis (condition) and one conclusion (result).' } ]) },
+    { title: 'Tap the correct splits', hint: 'Rewrite hidden statements as if–then first.',
+      prompt: 'Tap <b>every correct hypothesis–conclusion card</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['“Multiples of 6 are multiples of 3”: hypothesis = multiple of 6', '“If it rains, the ground is wet”: conclusion = ground is wet', '“Equilateral triangles have all angles 60°”: conclusion = angles are 60°', '“If it rains, the ground is wet”: hypothesis = ground is wet', '“Multiples of 6 are multiples of 3”: conclusion = multiple of 6', 'Hypothesis and conclusion can be swapped freely'],
+        ['“Multiples of 6 are multiples of 3”: hypothesis = multiple of 6', '“If it rains, the ground is wet”: conclusion = ground is wet', '“Equilateral triangles have all angles 60°”: conclusion = angles are 60°'],
+        'Hidden form: “If a number is a multiple of 6, then it is a multiple of 3.” Condition = hypothesis, guaranteed result = conclusion.',
+        'One card swaps the parts. The hypothesis is the condition you start with; swapping makes a different statement.') }
+    ];
+  } },
+{ icon: '🔄', name: 'Converse Bridge', concept: 'Converse: swap hypothesis and conclusion; truth may change', recap: 'The converse of “If P then Q” is “If Q then P”. A true statement can have a false converse — each must be checked separately.',
+  steps: () => {
+    return [
+    { title: 'Cross the bridge backwards', hint: 'Converse = swap P and Q.',
+      prompt: 'Statement: “<b>If a shape is a square, then it is a rectangle.</b>” (True.) Walk it backwards!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['', 'Statement', 'True?'],
+          ['Original', 'If square, then rectangle', 'True ✓'],
+          ['Converse', 'If rectangle, then square', 'False ✗ (a long rectangle!)']]) +
+        eq('The <b>converse</b> swaps hypothesis and conclusion: “If Q then P”.<br><small>Warning: a true statement does <b>not</b> guarantee a true converse!</small>')) },
+    { title: 'Set the converse check', hint: 'Find an even number that is not divisible by 4 — the smallest one above 0.',
+      prompt: 'Original (true): “If divisible by 4, then even.” Converse: “If even, then divisible by 4.” Set the <b>smallest positive even number</b> that breaks the converse!',
+      render: (a, api) => stepperStep(a, api, { start: pick([4, 8, 10]), min: 1, max: 16, target: 2,
+        valLabel: v => 'number = ' + v,
+        render: v => bars([['Your number', v], ['Divisible by 4?', v % 4 === 0 ? 4 : 1]]) + eq('Your candidate: <b>' + v + '</b> — even? ' + (v % 2 === 0 ? 'yes' : 'no') + '; divisible by 4? ' + (v % 4 === 0 ? 'yes' : 'no')),
+        checkWhy: () => '<b>2</b> is even but not divisible by 4, so the converse is false — even though the original is true.',
+        tooLow: v => v + ' is not even, so it cannot test the converse “if even, then…”',
+        tooHigh: v => v + ' is not the smallest breaker (or is divisible by 4). Try the very first even number.' }) },
+    { title: 'Write the converse', hint: 'Swap the two parts, keep everything else.',
+      prompt: 'Statement: “<b>If a triangle is equilateral, then all its angles are 60°.</b>” Its converse is…',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'If all angles of a triangle are 60°, then it is equilateral', ok: true, why: 'Hypothesis and conclusion swapped. (This converse also happens to be true — but that needed checking, it was not automatic.)' },
+        { t: 'If a triangle is not equilateral, then its angles are not 60°', why: 'That negates both parts instead of swapping them. Converse means swap only.' },
+        { t: 'If a triangle is equilateral, then its sides are equal', why: 'That is a different true statement, not the converse. Converse: conclusion becomes hypothesis.' } ]) },
+    { title: 'Tap the true converse cards', hint: 'Judge original and converse separately.',
+      prompt: 'Tap <b>every true card</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['Converse of “If P then Q” is “If Q then P”', '“If divisible by 10 then divisible by 5” is true; its converse is false', 'Some statements and their converses are both true', 'If a statement is true, its converse is always true', 'Converse means adding “not” to both parts', '“If square then rectangle” and its converse are both true'],
+        ['Converse of “If P then Q” is “If Q then P”', '“If divisible by 10 then divisible by 5” is true; its converse is false', 'Some statements and their converses are both true'],
+        '15 is divisible by 5 but not 10, killing that converse; yet equilateral ⇔ angles 60° works both ways. Always check the converse on its own!',
+        'One card trusts the converse too much. Swapping can break truth — test it separately.') }
+    ];
+  } },
+{ icon: '💥', name: 'Counterexample Catapult', concept: 'One counterexample disproves a “for all” claim', recap: 'To disprove “all …” or “if … then …” claims, a single counterexample that satisfies the hypothesis but breaks the conclusion is enough.',
+  steps: () => {
+    const set = pick([
+      { claim: 'All prime numbers are odd', ans: 2, why: '2 is prime and even' },
+      { claim: 'All multiples of 3 are odd', ans: 6, why: '6 is a multiple of 3 and even (smallest positive one)' }]);
+    return [
+    { title: 'One stone breaks the wall', hint: 'A counterexample fits the condition but breaks the claim.',
+      prompt: 'Claim: “<b>All birds can fly.</b>” Can one example destroy it?',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Claim', 'Counterexample', 'Result'],
+          ['All birds can fly', 'Penguin (a bird, cannot fly)', 'Claim false ✗'],
+          ['All even numbers divisible by 4', '6 (even, not divisible by 4)', 'Claim false ✗']]) +
+        eq('A <b>counterexample</b> satisfies the hypothesis but not the conclusion. <b>One</b> is enough to disprove a general claim!<br><small>But examples can never <i>prove</i> a general claim — proof needs reasoning for all cases.</small>')) },
+    { title: 'Launch the smallest counterexample', hint: 'Search from the smallest numbers upward.',
+      prompt: 'Claim: “<b>' + set.claim + '.</b>” Set the <b>smallest positive counterexample</b>!',
+      render: (a, api) => stepperStep(a, api, { start: set.ans + pick([3, 7]), min: 1, max: 20, target: set.ans,
+        valLabel: v => 'counterexample = ' + v,
+        render: v => bars([['Your number', v], ['Smallest breaker', set.ans]]) + eq('Your stone: <b>' + v + '</b> against “' + set.claim + '”'),
+        checkWhy: () => '<b>' + set.ans + '</b> breaks it: ' + set.why + '. One counterexample and the claim falls.',
+        tooLow: v => v + ' does not break the claim — it must satisfy the condition yet fail the conclusion.',
+        tooHigh: v => 'That may break it, but a smaller stone exists. Search upward from 1.' }) },
+    { title: 'Pick the counterexample', hint: 'It must be a square number that is NOT even.',
+      prompt: 'Claim: “<b>All square numbers are even.</b>” Which is a counterexample?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: '9 (3², odd)', ok: true, why: '9 is a square number but odd — hypothesis satisfied, conclusion broken. Claim disproved!' },
+        { t: '16 (4², even)', why: '16 agrees with the claim, so it cannot disprove it. A counterexample must break the conclusion.' },
+        { t: '7 (odd)', why: '7 is odd but not a square number, so it never enters the claim. It must first satisfy the hypothesis.' } ]) },
+    { title: 'Tap the true counterexample cards', hint: 'Fits the condition, breaks the conclusion.',
+      prompt: 'Tap <b>every true card</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['One counterexample disproves a general claim', '2 disproves “all primes are odd”', 'Examples alone cannot prove a general claim', 'You need many counterexamples to disprove a claim', 'A counterexample must break the hypothesis', 'Checking 100 cases proves a claim for all numbers'],
+        ['One counterexample disproves a general claim', '2 disproves “all primes are odd”', 'Examples alone cannot prove a general claim'],
+        'Disproving is easy (one counterexample); proving needs general reasoning. A counterexample keeps the hypothesis true and makes the conclusion false.',
+        'One card is wrong. A single valid counterexample is enough — and no pile of examples proves “for all”.') }
+    ];
+  } },
+{ icon: '🚫', name: 'Negation Tower', concept: 'Negation: “not P” flips the truth value', recap: 'The negation of P is “not P” — true exactly when P is false. Negation of x > 5 is x ≤ 5; negation of “all” is “some … not”.',
+  steps: () => {
+    return [
+    { title: 'Flip the flag', hint: 'Negation reverses true ↔ false.',
+      prompt: 'P: “<b>7 is odd</b>” (true). Its negation “7 is <b>not</b> odd” is false. Explore!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Statement P', 'Negation (not P)', 'Truth'],
+          ['7 is odd', '7 is not odd', 'P true, not P false'],
+          ['10 is odd', '10 is not odd', 'P false, not P true'],
+          ['x > 5', 'x ≤ 5', 'Opposite side of 5, including 5']]) +
+        eq('The <b>negation</b> of P is “<b>not P</b>”: exactly one of P, not P is true.<br><small>Careful: negation of “all are …” is “<b>some are not …</b>”, not “none are …”.</small>')) },
+    { title: 'Set the boundary value', hint: 'x > 5 fails exactly when x ≤ 5 — find the largest such integer.',
+      prompt: 'Negation of “<b>x > 5</b>” is “x ≤ 5”. Set the <b>largest integer</b> satisfying the negation!',
+      render: (a, api) => stepperStep(a, api, { start: pick([2, 8, 10]), min: 0, max: 12, target: 5,
+        valLabel: v => 'x = ' + v,
+        render: v => bars([['Your x', v], ['Boundary 5', 5]]) + eq('x = ' + v + ': &nbsp;x > 5 is ' + (v > 5 ? 'true' : 'false') + ', &nbsp;x ≤ 5 is ' + (v <= 5 ? 'true' : 'false')),
+        checkWhy: () => '<b>x = 5</b> is the boundary: “x > 5” is false there and “x ≤ 5” is true. Negations must include the equal case!',
+        tooLow: v => v + ' satisfies x ≤ 5, but a larger integer also does — right up to the boundary.',
+        tooHigh: v => v + ' makes x > 5 true, so it cannot satisfy the negation x ≤ 5.' }) },
+    { title: 'Negate “all” correctly', hint: 'To break “all”, just one failure is enough.',
+      prompt: 'P: “<b>All students passed.</b>” What is its negation?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'Some student did not pass (at least one failed)', ok: true, why: '“All passed” fails as soon as one student fails. Negation of “all” is “some … not”.' },
+        { t: 'No student passed', why: 'Too strong: if half passed and half failed, both “all passed” and “none passed” are false — negations cannot both be false.' },
+        { t: 'All students failed', why: 'Also too strong. The exact opposite of “all passed” is “at least one did not pass”.' } ]) },
+    { title: 'Tap the correct negations', hint: 'Exactly one of P and not P must be true.',
+      prompt: 'Tap <b>every correct negation</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['Negation of “x = 3” is “x ≠ 3”', 'Negation of “x ≥ 10” is “x < 10”', 'Negation of “some are red” is “none are red”', 'Negation of “x > 5” is “x < 5”', 'Negation of “all are red” is “none are red”', 'Negation of “7 is odd” is “7 is prime”'],
+        ['Negation of “x = 3” is “x ≠ 3”', 'Negation of “x ≥ 10” is “x < 10”', 'Negation of “some are red” is “none are red”'],
+        'Boundaries flip with equality included on one side only: > becomes ≤, ≥ becomes <. “All” ↔ “some not”, “some” ↔ “none”.',
+        'One card drops the equal case or over-negates “all”. Check: P and not P must never both be true or both false.') }
+    ];
+  } },
+{ icon: '🔑', name: 'Necessary & Sufficient Key', concept: 'If P then Q: P is sufficient for Q, Q is necessary for P', recap: '“If P then Q”: P is sufficient (enough) to guarantee Q; Q is necessary (must hold) whenever P holds. Both true both ways = “if and only if”.',
+  steps: () => {
+    return [
+    { title: 'Enough vs must-have', hint: 'Sufficient = enough to guarantee. Necessary = must be present.',
+      prompt: '“<b>If a shape is a square, then it is a rectangle.</b>” Which condition does what?',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Idea', 'Meaning here', 'Example'],
+          ['Sufficient', 'Enough to guarantee the conclusion', 'Being a square is enough to be a rectangle'],
+          ['Necessary', 'Must hold if the hypothesis holds', 'Being a rectangle is necessary for being a square']]) +
+        eq('“<b>If P then Q</b>”: <b>P is sufficient for Q</b>, and <b>Q is necessary for P</b>.<br><small>But Q alone may not give P — a rectangle need not be a square!</small>')) },
+    { title: 'Set the sufficient sides', hint: 'A square guarantees a rectangle; count a square’s sides.',
+      prompt: 'Being a <b>square</b> is sufficient for being a rectangle. Set the number of <b>sides</b> a square has!',
+      render: (a, api) => stepperStep(a, api, { start: pick([3, 7]), min: 1, max: 10, target: 4,
+        valLabel: v => v + ' sides',
+        render: v => bars([['Your sides', v], ['Square', 4]]) + eq('Square with <b>' + v + '</b> sides on your setting'),
+        checkWhy: () => 'A square has <b>4 sides</b> with equal lengths and right angles — more than enough (sufficient) to be a rectangle, whose conditions are necessary for a square.',
+        tooLow: v => v + ' sides cannot be a quadrilateral. A square has 4 sides.',
+        tooHigh: v => v + ' is too many — square means 4 equal sides.' }) },
+    { title: 'Necessary or sufficient?', hint: 'Divisible by 4 guarantees even; even does not guarantee divisible by 4.',
+      prompt: 'For a number to be <b>divisible by 4</b>, being <b>even</b> is…',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'Necessary but not sufficient', ok: true, why: 'Every multiple of 4 is even (necessary), but 6 is even yet not divisible by 4 (not sufficient).' },
+        { t: 'Sufficient but not necessary', why: 'Backwards: evenness does not guarantee divisibility by 4, but divisibility by 4 does guarantee evenness.' },
+        { t: 'Both necessary and sufficient', why: 'That would need even ⇔ divisible by 4, but 6 breaks it. Even is necessary only.' } ]) },
+    { title: 'Tap the true key cards', hint: 'If P then Q: P sufficient, Q necessary.',
+      prompt: 'Tap <b>every true card</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['Divisible by 6 is sufficient for divisible by 3', 'Divisible by 3 is necessary for divisible by 6', '“If and only if” means both directions hold', 'Necessary means enough to guarantee', 'Being a rectangle is sufficient for being a square', 'Sufficient and necessary always come together'],
+        ['Divisible by 6 is sufficient for divisible by 3', 'Divisible by 3 is necessary for divisible by 6', '“If and only if” means both directions hold'],
+        'Multiples of 6 are automatically multiples of 3 (sufficient), and no multiple of 6 escapes being a multiple of 3 (necessary). Both ways = “if and only if”.',
+        'One card swaps the ideas. Sufficient = enough to guarantee; necessary = must hold.') }
+    ];
+  } },
+{ icon: '📐', name: 'Geometry Proposition Hall', concept: 'Geometry propositions, converses and counterexamples', recap: 'Geometry theorems are if–then propositions: test converses with examples and counterexamples (square ⇒ diagonals equal; converse fails for a rectangle).',
+  steps: () => {
+    return [
+    { title: 'Theorems are propositions', hint: 'Rewrite each theorem as if–then, then test its converse.',
+      prompt: 'Hall of geometry claims — check each direction!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Statement', 'True?', 'Converse true?'],
+          ['If square, then diagonals equal', 'Yes', 'No — rectangle!'],
+          ['If equilateral, then angles 60°', 'Yes', 'Yes'],
+          ['If vertically opposite, then equal', 'Yes', 'No — equal angles need not be opposite']]) +
+        eq('Every theorem is “<b>if hypothesis, then conclusion</b>”. Its converse is a <b>new claim</b> needing its own check or counterexample.')) },
+    { title: 'Set the angle sum', hint: 'Three angles of 60° each in an equilateral triangle.',
+      prompt: '“If a triangle is equilateral, then each angle is 60°.” Set the <b>sum of all three angles</b> in degrees!',
+      render: (a, api) => stepperStep(a, api, { start: pick([120, 240, 90]), min: 0, max: 360, target: 180,
+        valLabel: v => v + '°',
+        render: v => bars([['Your sum °', v], ['60+60+60', 180]]) + eq('Angle sum on your setting: <b>' + v + '°</b>'),
+        checkWhy: () => '60 + 60 + 60 = <b>180°</b>, matching the triangle angle-sum proposition. Hypothesis and conclusion agree!',
+        tooLow: v => v + '° is too small — three 60° angles add to more.',
+        tooHigh: v => v + '° is too big — a triangle’s angles always sum to 180°.' }) },
+    { title: 'Break the converse', hint: 'Find equal diagonals without a square.',
+      prompt: 'Converse claim: “<b>If a quadrilateral’s diagonals are equal, then it is a square.</b>” Counterexample?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'A non-square rectangle — diagonals equal, but not a square', ok: true, why: 'A long rectangle has equal diagonals yet unequal sides, so it satisfies the hypothesis and breaks the conclusion.' },
+        { t: 'A square itself', why: 'A square agrees with the claim; a counterexample must break the conclusion while keeping the hypothesis.' },
+        { t: 'A triangle', why: 'The claim is about quadrilaterals — a triangle never satisfies the hypothesis, so it cannot be a counterexample.' } ]) },
+    { title: 'Tap the true geometry cards', hint: 'Judge each statement and converse separately.',
+      prompt: 'Tap <b>every true card</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['Vertically opposite angles are equal', 'Angles of a triangle sum to 180°', 'If all angles are 60°, the triangle is equilateral', 'Equal angles are always vertically opposite', 'All rectangles are squares', 'Diagonals of every quadrilateral are equal'],
+        ['Vertically opposite angles are equal', 'Angles of a triangle sum to 180°', 'If all angles are 60°, the triangle is equilateral'],
+        'The first three are true propositions (the third is a true converse!). Equal angles can sit anywhere, rectangles need not be squares, and a kite’s diagonals differ.',
+        'One card over-generalises. Hunt for a counterexample: a long rectangle or a kite breaks several of these.') }
+    ];
+  } },
+{ icon: '👑', name: 'Castle Town Boss', concept: 'Mixed boss gates: converse, counterexample, negation, necessary/sufficient', recap: 'You judged propositions, split hypothesis from conclusion, swapped converses, broke claims with counterexamples, negated carefully and used necessary/sufficient. Castle Town complete!',
+  steps: () => {
+    const set = pick([
+      { claim: 'All multiples of 5 are odd', ans: 10, why: '10 is a multiple of 5 and even (smallest positive one)' },
+      { claim: 'All square numbers are odd', ans: 4, why: '4 = 2² is a square number and even (smallest positive one)' }]);
+    return [
+    { title: 'The Boss castle map', hint: 'One map for every gate.',
+      prompt: 'The Castle Boss guards the Logic Crown. Study the <b>map</b> first!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Skill', 'Key idea', 'Example'],
+          ['Proposition', 'True or false statement', '“7 is prime”'],
+          ['If P then Q', 'P hypothesis, Q conclusion', 'Divisible by 4 ⇒ even'],
+          ['Converse', 'Swap: if Q then P', 'Even ⇒ divisible by 4? False'],
+          ['Counterexample', 'One breaker disproves', '6 breaks the converse'],
+          ['Negation', 'Not P; all ↔ some not', 'x > 5 ↔ x ≤ 5'],
+          ['Necessary/sufficient', 'P sufficient, Q necessary', 'Square ⇒ rectangle']]) +
+        eq('Six skills, one Boss. Open every gate! 👑')) },
+    { title: 'Gate 1: smallest counterexample', hint: 'Search upward from 1 for a claim-breaker.',
+      prompt: 'Claim: “<b>' + set.claim + '.</b>” Set the <b>smallest positive counterexample</b>!',
+      render: (a, api) => stepperStep(a, api, { start: set.ans + pick([5, 9]), min: 1, max: 30, target: set.ans,
+        valLabel: v => 'counterexample = ' + v,
+        render: v => bars([['Your number', v], ['Smallest breaker', set.ans]]) + eq('Your stone: <b>' + v + '</b> against “' + set.claim + '”'),
+        checkWhy: () => '<b>' + set.ans + '</b> breaks it: ' + set.why + '. Gate 1 open!',
+        tooLow: v => v + ' does not break the claim — it must fit the condition and fail the conclusion.',
+        tooHigh: v => 'A smaller counterexample exists — search upward from the start.' }) },
+    { title: 'Gate 2: tap the true stones', hint: 'Converse, negation and necessary/sufficient stones.',
+      prompt: 'Tap <b>every true stone</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['Converse of “If P then Q” is “If Q then P”', 'Negation of “all passed” is “some did not pass”', 'Divisible by 4 is sufficient for even', 'A true statement always has a true converse', 'Negation of x > 5 is x < 5', 'Being even is sufficient for divisible by 4'],
+        ['Converse of “If P then Q” is “If Q then P”', 'Negation of “all passed” is “some did not pass”', 'Divisible by 4 is sufficient for even'],
+        'Swap for converse; “all” negates to “some not”; multiples of 4 are guaranteed even. The false stones are the classic traps!',
+        'One stone is a classic trap. Converses need checking, negations keep the boundary, sufficient ≠ necessary.') },
+    { title: 'Gate 3: necessary or sufficient?', hint: 'Every square is a rectangle; not every rectangle is a square.',
+      prompt: 'For a quadrilateral to be a <b>square</b>, being a <b>rectangle</b> is…',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'Necessary but not sufficient', ok: true, why: 'Every square must be a rectangle (necessary), but a long rectangle is not a square (not sufficient). Gate 3 open!' },
+        { t: 'Sufficient but not necessary', why: 'Backwards: rectangle does not guarantee square, but square does guarantee rectangle.' },
+        { t: 'Neither necessary nor sufficient', why: 'It is necessary — no square escapes being a rectangle. Only sufficiency fails.' } ]) },
+    { title: 'Final gate: judge the converse', hint: 'Test with a number divisible by 3 but not by 6.',
+      prompt: 'Statement (true): “<b>If a number is divisible by 6, then it is divisible by 3.</b>” Its converse is…' +
+        eq('Converse: “If divisible by 3, then divisible by 6.”'),
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'False — 9 is divisible by 3 but not by 6', ok: true, why: '9 is a counterexample to the converse. Original true, converse false — the Logic Crown is yours. Castle Town complete! 👑' },
+        { t: 'True — converses of true statements are true', why: 'That is the great trap of this chapter: 9 breaks this converse while the original stays true.' },
+        { t: 'False — because the original is false', why: 'The original is true (multiples of 6 are multiples of 3). The converse fails on its own, via 9.' } ]) }
+    ];
+  } }
+];
+
+function totalStars() { return stars.reduce((x, y) => x + y, 0); }
+function town() {
+  hearts = 3; hud(); say('');
+  g.innerHTML = '<h2>🏰 Castle Town</h2>' +
+    '<p class="sub">Chapter 9: Propositions and their Converses · Guard the castle gates of logic through 8 places. ⭐ ' + totalStars() + ' of 24</p>';
+  const map = add('', 'div', 'map');
+  STAGES.forEach((s, i) => {
+    add('<span class="place-icon">' + s.icon + '</span><span class="place-name">' + (i + 1) + '. ' + s.name + '</span>' +
+        '<small>' + s.concept + '</small><span class="place-stars">' + ('⭐'.repeat(stars[i] || 0) || '☆☆☆') + '</span>',
+      'button', 'place', () => startStage(i), map);
+  });
+  add('➡️ Chapter 10: Understanding Data', 'button', 'wide', () => { location.href = 'class9-chapter-10.html'; });
+}
+function startStage(i) {
+  stageIdx = i; stepIdx = 0; hearts = 3; replayStage = (stars[i] || 0) > 0;
+  steps = STAGES[i].steps();
+  renderStep();
+}
+function renderStep() {
+  tried = false; solved = false; hud(); say('');
+  const s = STAGES[stageIdx], step = steps[stepIdx];
+  g.innerHTML = '';
+  add('<div class="stage-head"><span>' + s.icon + ' ' + s.name + '</span><span class="stage-count">Step ' + (stepIdx + 1) + ' of ' + steps.length + '</span></div>' +
+      '<div class="pbar"><div class="pfill" style="width:' + Math.round(stepIdx / steps.length * 100) + '%"></div></div>' +
+      '<h3 class="step-title">' + step.title + '</h3><p class="prompt">' + step.prompt + '</p>');
+  const arena = add('', 'div', 'arena');
+  const controls = add('', 'div', 'controls');
+  const api = {
+    nudge: t => { if (!solved) say('💡 ' + t); },
+    bad: t => {
+      if (solved) return;
+      tried = true; hearts--; hud(); say('❌ ' + t);
+      if (hearts <= 0) stageFail();
+    },
+    ok: t => {
+      if (solved) return;
+      solved = true;
+      if (t) { coins += (replayStage || tried) ? 5 : 10; hud(); say('✅ ' + t); confetti(12); }
+      const last = stepIdx === steps.length - 1;
+      const b = add(last ? '🏁 Finish ' + s.name : 'Next ▶', 'button', 'next-btn', () => {
+        if (!last) { stepIdx++; renderStep(); } else finishStage();
+      }, controls);
+      b.focus({ preventScroll: true });
+    }
+  };
+  step.render(arena, api);
+  add('💡 Hint', 'button', 'hint-btn', () => { if (!solved) say('💡 ' + step.hint); }, controls);
+}
+function stageFail() {
+  g.innerHTML = '<div class="emo">💪</div><h3>So close!</h3><p>The gate closed, but every builder tries again. Revisit the pictures — they hold the trick.</p>';
+  say('');
+  add('↻ Try ' + STAGES[stageIdx].name + ' again', 'button', 'wide', () => startStage(stageIdx));
+  add('🏠 Back to the town map', 'button', 'wide', town);
+}
+function finishStage() {
+  const s = STAGES[stageIdx];
+  stars[stageIdx] = Math.max(stars[stageIdx] || 0, hearts);
+  save(); hud(); confetti(26);
+  const allDone = stars.every(v => v > 0);
+  g.innerHTML = '<div class="emo finish-emo">' + s.icon + '</div><h3>' + s.name + ' complete! ' + '⭐'.repeat(hearts) + '</h3>' +
+    '<p class="recap">🧠 <b>Remember:</b> ' + s.recap + '</p>' +
+    '<p class="sub">Town stars: ⭐ ' + totalStars() + ' of 24 · 🪙 ' + coins + '</p>';
+  say(allDone ? '🏆 Congratulations! Town complete — you have ' + totalStars() + ' of 24 stars!' :
+                '✅ ' + s.name + ' complete! You have ' + totalStars() + ' of 24 stars.');
+  const next = (stageIdx + 1) % STAGES.length;
+  add('🚀 Next place: ' + STAGES[next].icon + ' ' + STAGES[next].name, 'button', 'wide', () => startStage(next));
+  add('🏠 Town map', 'button', 'wide', town);
+  add('↻ Replay ' + s.name + ' (new numbers!)', 'button', 'wide', () => startStage(stageIdx));
+  if (allDone) add('➡️ Chapter 10: Understanding Data', 'button', 'wide', () => { location.href = 'class9-chapter-10.html'; });
+}
+
+
 // --- No guest mode (Dibin, 2026-12-27) ---
-// Class 9 Chapter 9: Premium chapter, Class 9 Pack/PIN/Admin/Free Mode after login. Guest = login screen, never play.
+// Class 9 Chapter 9: Propositions and their Converses: Premium, Class 9 Pack/PIN/Admin/Free Mode after login. Guest = login screen, never play.
 function readGateAccess(){try{var school=JSON.parse(localStorage.getItem('dpMathSchoolSession_v1')||'null');if(school&&school.expiresAt&&Date.now()<Number(school.expiresAt))return 'full'}catch(e){}
 try{var rec=JSON.parse(localStorage.getItem('dp3dAccess_v1')||'null');if(rec&&rec.expiresAt&&Date.now()<Number(rec.expiresAt)){if(rec.class9===true)return 'full';return 'premium'}}catch(e){}return 'login'}
-function loginGate(){hud();g.innerHTML='';sayGate('');
-add('🔐','div','num');add('<h2>Login required</h2>🏘️ This game is for registered members. Class 9 Chapter 9 is Premium after login/register.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.');
+function loginGate(){hud();g.innerHTML='';say('');
+add('🔐','div','num');add('<h2>Login required</h2>🏘️ Castle Town is for registered members. Class 9 Chapter 9: Propositions and their Converses is a Premium chapter, like the chapter quiz.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.');
 add('🔐 Login / Register Free','button','wide',()=>{try{sessionStorage.setItem('dpPendingView_v1','class9-town-9')}catch(e){}location.href='./#member-login'});
 add('← Back to DP MATH WORLD','button','wide',()=>{location.href='./'})}
-function premiumGate(){hud();g.innerHTML='';sayGate('');
-add('🔒','div','num');add('<h2>Premium chapter</h2>🏘️ Class 9 Chapter 9 game is a Premium chapter, like the Chapter 9 quiz. Chapters 1–2 are free to play.');
+function premiumGate(){hud();g.innerHTML='';say('');
+add('🔒','div','num');add('<h2>Premium chapter</h2>🏘️ Class 9 Chapter 9: Propositions and their Converses Castle Town is a Premium chapter, like the chapter quiz. Chapters 1–2 are free to play.');
 add('⭐ Go Premium — Class 9 Pack ₹99/month','button','wide',()=>{window.open('https://wa.me/919747955576?text='+encodeURIComponent('Namaste, I want the DP MATH WORLD Class 9 Premium Pack (₹99/month).'),'_blank')});
-add('🆓 Play Chapter 2: Linear Polynomials (Free)','button','wide',()=>{location.href='class9-chapter-2.html'});
+add('🆓 Play Chapter 1 (Free)','button','wide',()=>{location.href='class9-chapter-1.html'});
 add('← Class 9 Chapters','button','wide',()=>{location.href='./#portal'})}
-function gateScreen(){const a=readGateAccess();if(a==='full')renderGame();else if(a==='premium')premiumGate();else loginGate()}
-$('home').onclick=gateScreen;
-
+function gateScreen(){const a=readGateAccess();if(a==='full')town();else if(a==='premium')premiumGate();else loginGate()}
 $('home').onclick=gateScreen;
 gateScreen();
 </script>
-<script src="town-shell.js?v=20261228-townshell1" defer></script><script src="town-audio.js?v=20261228-townshell1" defer></script>
+<script src="town-shell.js?v=20261228-townc9games" defer></script><script src="town-audio.js?v=20261228-townc9games" defer></script>
 </body></html>

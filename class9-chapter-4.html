@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Class 9 Chapter 4: Algebraic Identities — Identity Slider Game | DP MATH WORLD</title>
+<title>Class 9 Chapter 4: Algebraic Identities — Identity Town Game | DP MATH WORLD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <meta name="robots" content="noindex">
+<meta name="claude:search" content="A game journey through 8 places for CBSE Class 9 Algebraic Identities: learn the chapter concepts by playing, guided then independent, with a boss level.">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#059669;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#e91e63;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}}
 :root[data-theme=dark]{color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}
 *{box-sizing:border-box}
@@ -37,59 +38,620 @@ button:disabled{opacity:.45;box-shadow:none}
 @media(max-width:560px){#hud{padding:7px 7px}#home{padding:9px 10px}#st{padding:6px 8px;font-size:.92rem}main{padding:10px 10px 14px}.card{padding:18px 12px}button{padding:11px 14px}.back{font-size:.8rem;padding:9px 8px}}
 @media(prefers-reduced-motion:reduce){.emo{animation:none}button{transition:none}}
 .dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}
-.gamebox{background:linear-gradient(160deg,rgba(10,16,52,.94),rgba(24,20,72,.92));border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:16px 12px;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 16px 38px rgba(10,16,60,.28)}
-.gamebox h2{margin:.1em 0}.gamebox .intro{opacity:.88}
-#b{display:grid;gap:6px;max-width:460px;margin:12px auto;touch-action:none}
-#b>*{min-width:0;margin:0;aspect-ratio:1;border:0;border-radius:14px;font:800 20px "Plus Jakarta Sans",system-ui;background:rgba(255,255,255,.14);color:#fff;transition:.2s}
-#i{font-weight:800;min-height:3em;margin:6px 0}
-#c button{margin:4px}
-#c label{display:block;margin:8px 0;font-weight:700}
-#c input[type=range]{accent-color:#ffd43b;vertical-align:middle}
-@media(max-width:560px){.gamebox{padding:14px 8px}#b{max-width:100%}}
-</style><link rel="stylesheet" href="town-shell.css?v=20261228-townshell1"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script><body><main>
+.bars{text-align:left;margin:8px auto;max-width:520px}.bar-row{display:flex;align-items:center;gap:8px;margin:6px 0}.bar-lab{width:110px;text-align:right;font-weight:700;font-size:.9em}.bar-track{flex:1;background:var(--glass2);border:1px solid var(--line);border-radius:999px;height:22px;overflow:hidden}.bar-fill{height:100%;background:var(--grad);border-radius:999px;min-width:8px}.bar-val{width:64px;font-weight:800}
+.rgrid{display:grid;gap:3px;justify-content:center;margin:8px auto}.rcell{width:26px;height:26px;border-radius:6px;background:linear-gradient(135deg,rgba(233,30,99,.55),rgba(37,99,235,.55));border:1px solid var(--line)}
+.shapebox{margin:8px auto;max-width:420px}.shapebox svg{width:100%;height:auto;max-height:150px}.shape-lab{font-weight:700;margin-top:4px}
+.seqrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.seqchip{background:var(--glass2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800}.seqchip.hl{background:var(--grad);color:#fff}
+table.dp-tab{margin:8px auto;border-collapse:collapse;background:var(--glass2);border-radius:12px;overflow:hidden}table.dp-tab th,table.dp-tab td{padding:8px 14px;border:1px solid var(--line);font-weight:700}
+</style><link rel="stylesheet" href="town-shell.css?v=20261228-townc9games"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script><style>
+/* Pilot game journey styles (Class 8 Ch.1) — theme-aware, phone-first */
+.card{justify-content:flex-start;padding:16px 16px 14px}
+.sub{color:var(--mut);font-weight:600;margin:.2em 0 .6em}
+.map{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:6px 0 4px}
+@media(min-width:640px){.map{grid-template-columns:repeat(4,1fr)}}
+.place{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;color:var(--ink);
+  background:var(--glass2);border:1px solid var(--line);border-radius:16px;padding:12px 8px;margin:0;
+  box-shadow:0 8px 22px rgba(10,16,60,.10)}
+.place:hover{border-color:var(--acc)}
+.place-icon{font-size:1.7rem;line-height:1.1}
+.place-name{font-weight:800;font-size:.95rem;line-height:1.2}
+.place small{color:var(--mut);font-weight:600;font-size:.76rem;line-height:1.25}
+.place-stars{font-size:.85rem;letter-spacing:2px}
+.stage-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800}
+.stage-count{color:var(--mut);font-size:.85rem;white-space:nowrap}
+.pbar{height:9px;border-radius:99px;background:var(--glass2);border:1px solid var(--line);overflow:hidden;margin:8px 0 4px}
+.pfill{height:100%;background:var(--grad);border-radius:99px;transition:width .4s}
+.step-title{margin:.35em 0 .1em;font-size:1.18rem}
+.prompt{margin:.2em 0 .4em;font-size:1.02rem}
+.arena{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0 2px}
+.arena-view{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.eq{font-weight:700;font-size:1rem;line-height:1.45}
+.eq small{color:var(--mut);font-weight:600}
+.tgrid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;width:min(228px,68vw);aspect-ratio:1}
+.tgrid-rect{width:min(300px,80vw);aspect-ratio:8/6}
+.tile{border-radius:22%;background:linear-gradient(145deg,#22c55e,#15803d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);animation:tilepop .35s both}
+.tile-new{background:linear-gradient(145deg,#fb923c,#ea580c)}
+@keyframes tilepop{from{transform:scale(.4);opacity:0}}
+.cube{position:relative;width:190px;height:168px;margin:26px 0 0 -30px}
+.clayer{position:absolute;left:34px;bottom:6px;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;width:118px;aspect-ratio:1}
+.ctile{border-radius:18%;background:linear-gradient(145deg,#38bdf8,#2563eb);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.chips{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 10px;
+  border-radius:13px;font-weight:800;font-size:1.15rem;color:var(--ink);background:var(--glass2);
+  border:2px solid var(--line)}
+.chip-btn{margin:0;box-shadow:none}
+.chip-paired{background:linear-gradient(145deg,#22c55e,#15803d);color:#fff;border-color:transparent}
+.chip-lonely{background:linear-gradient(145deg,#fb923c,#ea580c);color:#fff;border-color:transparent;animation:pulse 1.1s infinite}
+.chip-sel{border-color:var(--acc);transform:scale(1.12)}
+.chip-x{color:var(--mut);font-weight:800}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.nline{position:relative;width:min(420px,88vw);height:74px;margin-top:6px}
+.nline-bar{position:absolute;left:4%;right:4%;top:34px;height:6px;border-radius:99px;background:var(--grad)}
+.nline-end{position:absolute;top:44px;font-weight:800;line-height:1.15}
+.nline-end small{color:var(--mut);font-weight:700}
+.nline-mark{position:absolute;top:0;transform:translateX(-50%);font-weight:800;color:var(--acc);line-height:1.15}
+.opts{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;width:100%}
+.opt{min-width:104px;padding:13px 16px;margin:0;font-size:1.05rem;color:var(--ink);
+  background:var(--glass2);border:2px solid var(--line);border-radius:15px;box-shadow:0 6px 16px rgba(10,16,60,.10)}
+.opt:hover{border-color:var(--acc)}
+.opt-ok{background:linear-gradient(145deg,#22c55e,#15803d)!important;color:#fff!important;border-color:transparent!important;opacity:1!important}
+.opt-bad{opacity:.4}
+.stone{min-width:58px;border-radius:46% 54% 52% 48%/54% 46% 54% 46%}
+.stone-on{background:linear-gradient(145deg,#f59e0b,#d97706)!important;color:#fff!important;border-color:transparent!important}
+.stepper{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.step-btn{width:52px;height:52px;margin:0;padding:0;font-size:1.6rem;border-radius:50%}
+.step-val{font-weight:800;font-size:1.15rem;min-width:92px}
+.check-btn{margin:0;padding:13px 20px;font-size:1.02rem}
+.controls{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;min-height:50px}
+.next-btn{margin:0;padding:13px 26px;font-size:1.05rem;background:linear-gradient(135deg,#16a34a,#2563eb)}
+.hint-btn{margin:0;color:var(--ink);background:var(--glass2);border:1px solid var(--line);box-shadow:none}
+.recap{background:var(--glass2);border:1px solid var(--line);border-left:6px solid #16a34a;border-radius:14px;padding:12px 14px;text-align:left}
+.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none;z-index:9998}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+#msg{min-height:2.4em}
+@media(max-width:560px){
+  .card{padding:13px 11px 11px}
+  .place{padding:9px 6px}.place-icon{font-size:1.45rem}.place-name{font-size:.88rem}
+  .opt{min-width:92px;padding:12px 12px}
+  .cube{width:170px;height:150px}
+  .prompt{font-size:.98rem}
+}
+@media(prefers-reduced-motion:reduce){.tile,.chip-lonely,.pop{animation:none}.pfill{transition:none}}
+/* compact phone fit: play screen without scrolling */
+.card{flex:1;justify-content:center}
+@media(max-width:560px){
+  main{padding:8px 9px 10px}
+  .dp-brand{padding:6px 9px;margin-bottom:7px}
+  #hud{flex-wrap:nowrap;padding:6px 7px}
+  #hud>span{flex-wrap:nowrap;gap:5px}
+  .back{font-size:.78rem;padding:8px 7px}
+  #home{padding:8px 9px;font-size:.9rem}
+  #st{font-size:.85rem;padding:6px 8px;white-space:nowrap}
+  .dp-howto{padding:8px 12px;margin:7px 0}
+  .dp-howto summary{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card{margin:8px 0 8px;padding:12px 11px 10px}
+  #g h2{font-size:1.32rem;line-height:1.25}
+  .sub{font-size:.9rem}
+  .map{gap:7px}
+  .place{padding:7px 5px;gap:0}
+  .place-icon{font-size:1.25rem}
+  .place-name{font-size:.85rem}
+  .place small{font-size:.7rem}
+  .place-stars{font-size:.75rem}
+  .wide{padding:11px 14px;margin:7px 5px}
+  .tgrid{width:min(196px,56vw)}
+  .tgrid-rect{width:min(280px,78vw)}
+  .step-btn{width:46px;height:46px}
+  .check-btn{padding:11px 16px}
+  .controls{min-height:44px;margin-top:7px}
+  .chip{min-width:48px;height:48px}
+  .cube{height:140px;margin-top:20px}
+  #msg{min-height:2.2em;padding:8px 12px}
+}
+@media(max-width:560px){.dp-brand{margin-bottom:6px}.card{margin:6px 0 7px}#msg{min-height:2em}}
+@media(min-width:561px){.cube{height:150px;margin-top:20px}.card{padding:14px 16px 12px}}
+@media(max-width:560px){main{padding-bottom:6px}.dp-howto{margin:6px 0}}
+.finish-emo{font-size:2.5rem;line-height:1.15}
+.nline-end{text-align:left}.nline-end:last-child{text-align:right}
+@media(max-width:560px){.finish-emo{font-size:2.1rem}.recap{padding:10px 12px;font-size:.95rem}}
+</style></head><body><main>
 <div class="dp-brand"><img src="images/dp-logo.svg" alt="DP MATH WORLD logo"><span><span class="dp-brand-name">DP MATH WORLD</span><br><span class="dp-brand-sub">🏘️ Maths Town · Maths Made Easy</span></span><button type="button" class="dp-theme-btn" aria-label="Switch theme">☀️</button></div>
 <div id="hud"><span><a class="back" href="./#portal">← Class 9 Chapters</a><button id="home">🏠 Town</button></span><span id="st"></span></div>
-<details class="dp-howto"><summary>▶ How to play — Identity Slider</summary><p>Slide tiles into the empty space. Each row must hold two factors (x + a)(x + b) and their product.</p><p class="dp-howto-ml">സ്ക്രീനിലെ നിർദ്ദേശം വായിച്ച്, game ചോദിക്കുന്നതുപോലെ ഉത്തരം തിരഞ്ഞെടുക്കുകയോ ഉണ്ടാക്കുകയോ ചെയ്യൂ. ഓരോ നീക്കത്തിനും ശേഷം വരുന്ന message ശ്രദ്ധിക്കൂ. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
+<details class="dp-howto"><summary>▶ How to play — Identity Town</summary><p>Travel through 8 places in Identity Town. First watch or build the picture, then play the guided move, then solve on your own. Correct moves earn coins; wrong moves lose a heart (💡 Hint is always free). Finish a place to collect up to ⭐⭐⭐, then try the next place. Replay any place for new numbers!</p><p class="dp-howto-ml">8 സ്ഥലങ്ങളിലൂടെ സഞ്ചരിക്കൂ. ആദ്യം ചിത്രം കണ്ടു/ഉണ്ടാക്കി പഠിക്കൂ, പിന്നെ guided ആയി കളിക്കൂ, പിന്നെ സ്വന്തമായി ചെയ്യൂ. ശരിയായാൽ coins, തെറ്റിയാൽ ഒരു heart പോകും (💡 Hint സൗജന്യമാണ്). ഓരോ സ്ഥലവും തീർത്താൽ ⭐⭐⭐ വരെ കിട്ടും. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
 </main><script>
-const $=i=>document.getElementById(i),g=$('g');
-const hud=()=>{$('st').textContent='🏘️ Identity Slider'};
-function add(h,tag='div',cls,fn){const e=document.createElement(tag);e.innerHTML=h;if(cls)e.className=cls;if(fn)e.onclick=fn;g.append(e);return e}
-function renderGame(){hud();g.innerHTML='<div class="gamebox"><h2>Identity Slider</h2><div class="intro">A sliding puzzle: build (x + a)(x + b) rows.</div><h3 id="s"></h3><div id="i"></div><div id="b"></div><div id="c"></div></div><button class="wide" onclick=\"location.href=\'class9-chapter-3.html\'\">⬅️ Chapter 3: The World of Numbers</button><button class="wide" onclick=\"location.href=\'class9-chapter-5.html\'\">➡️ Chapter 5: Circles</button>';$('msg').innerHTML='';window.__dpStarted=true;if(!window.__dpStart)window.__dpStart=initGame();window.__dpStart()}
-</script><script>
-function initGame(){
-
-const $=i=>document.getElementById(i),B=$('b'),say=t=>$('i').innerHTML=t;
-function btn(t,f){const b=document.createElement('button');b.textContent=t;b.onclick=f;$('c').append(b)}
-const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));const M=v=>String(v).replace('-','−');const P=[[1,2],[2,3],[1,4],[3,4],[2,5],[-1,3],[-2,5],[-3,3],[-2,2],[-4,1],[-1,-2],[5,-3]];let t,rows,moves,done,level=0;B.style.gridTemplateColumns='repeat(3,1fr)';
-const f=n=>'(x '+(n<0?'− ':'+ ')+Math.abs(n)+')',term=(k,v)=>!k?'':(k<0?' − ':' + ')+(Math.abs(k)===1&&v?'':Math.abs(k))+v,prod=([p,q])=>'x²'+term(p+q,'x')+term(p*q,'');
-const solved=()=>[0,1,2].filter(r=>{const L=t.slice(r*3,r*3+3).filter(Boolean);return rows.some(([p,q])=>(L.length===2||L.includes(prod([p,q])))&&L.length>=2&&L.includes(f(p))&&L.includes(f(q)))});
-function start(){rows=[...P].sort(()=>Math.random()-.5).slice(0,3);t=rows.flatMap(([p,q])=>[f(p),f(q),prod([p,q])]);t[8]=null;moves=0;done=false;let e=8,last=-1;const n=level<1?6:level<3?14:40;do{for(let i=0;i<n;i++){const o=near(e).filter(k=>k!==last),k=o[R(0,o.length-1)];t[e]=t[k];t[k]=null;last=e;e=k}}while(solved().length===3);$('c').innerHTML='';btn('New puzzle',start);say('Slide tiles so each row has two factors and their product.');draw()}
-function near(e){return [e-3,e+3,e%3?e-1:-1,e%3<2?e+1:-1].filter(k=>k>=0&&k<9)}
-function draw(){const ok=solved();$('s').textContent='Level '+(level+1)+' · Moves '+moves+' · Rows done '+ok.length+'/3';B.innerHTML='';t.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v||'';b.style.cssText='padding:2px;font-size:15px;background:'+(!v?'transparent':ok.includes(i/3|0)?'#2f9e44':'#ffffff2e');b.onclick=()=>tap(i);B.append(b)})}
-function tap(i){if(done)return;const e=t.indexOf(null);if(!near(e).includes(i))return;t[e]=t[i];t[i]=null;moves++;draw();if(solved().length===3){done=true;level++;say('🏆 Solved in '+moves+' moves!');btn('Next puzzle',start)}}
-
-return start;
+/* DP MATH WORLD Maths Town game journey Class 9 Chapter 4: Algebraic Identities (2026-12-28) pilot pattern */
+const $ = i => document.getElementById(i), g = $('g');
+let coins = 0, hearts = 3, stars = [0,0,0,0,0,0,0,0];
+let stageIdx = 0, stepIdx = 0, steps = [], tried = false, solved = false, replayStage = false;
+try {
+  const s = JSON.parse(localStorage.getItem('dpClass9Town4_v1') || localStorage.getItem('c9ch4'));
+  if (s) { coins = s.c || 0; if (s.v === 2 && Array.isArray(s.s)) stars = stars.map((_, i) => s.s[i] || 0); }
+} catch (e) {}
+const hud = () => $('st').textContent = '🪙 ' + coins + '  ' + '❤️'.repeat(Math.max(hearts, 0));
+const say = t => $('msg').innerHTML = t;
+function add(h, tag = 'div', cls, fn, parent) {
+  const e = document.createElement(tag); e.innerHTML = h;
+  if (cls) e.className = cls; if (fn) e.onclick = fn;
+  (parent || g).append(e); return e;
 }
-</script><script>
-const sayGate=t=>$('msg').innerHTML=t;
+function save() { try { localStorage.setItem('dpClass9Town4_v1', JSON.stringify({ c: coins, s: stars, v: 2 })); } catch (e) {} }
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function shuffle(a) { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
+function confetti(n) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i = 0; i < (n || 14); i++) {
+    const e = document.createElement('span'); e.className = 'pop';
+    e.textContent = ['🎉', '⭐', '🪙', '🌱'][i % 4];
+    e.style.left = Math.random() * 92 + 'vw'; e.style.animationDelay = Math.random() / 2 + 's';
+    document.body.append(e); setTimeout(() => e.remove(), 2600);
+  }
+}
+
+/* ---------- visual builders (the teaching pictures) ---------- */
+function tileGrid(n, mode) {
+  // mode: 'border' highlights the newest L-shaped border; 'plain' all tiles
+  let cells = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    const border = mode === 'border' && (r === n - 1 || c === n - 1);
+    cells += '<span class="tile' + (border ? ' tile-new' : '') + '"></span>';
+  }
+  return '<div class="tgrid" style="--n:' + n + '" aria-hidden="true">' + cells + '</div>';
+}
+function cubeView(edge, layers) {
+  layers = layers == null ? edge : layers;
+  let out = '<div class="cube" aria-hidden="true">';
+  for (let l = 0; l < layers; l++) {
+    let cells = '';
+    for (let i = 0; i < edge * edge; i++) cells += '<span class="ctile"></span>';
+    out += '<div class="clayer" style="--n:' + edge + ';transform:translate(' + (l * 13) + 'px,' + (-l * 13) + 'px);opacity:' + (0.45 + 0.55 * (l + 1) / Math.max(layers, 1)) + '">' + cells + '</div>';
+  }
+  return out + '</div>';
+}
+function chips(factors, paired, selected) {
+  return '<div class="chips">' + factors.map((f, i) =>
+    '<span class="chip' + (paired && paired[i] ? ' chip-paired' : '') + (selected === i ? ' chip-sel' : '') + '">' + f + '</span>').join('<span class="chip-x">×</span>') + '</div>';
+}
+function numberLine(loSq, hiSq, mark, lo, hi) {
+  const pos = Math.round((mark - loSq) / (hiSq - loSq) * 100);
+  return '<div class="nline" aria-hidden="true"><div class="nline-bar"></div>' +
+    '<span class="nline-end" style="left:0">' + lo + '<br><small>' + lo + '²=' + loSq + '</small></span>' +
+    '<span class="nline-mark" style="left:max(28px,min(calc(100% - 28px),' + pos + '%))">▼<br>√' + mark + '</span>' +
+    '<span class="nline-end" style="right:0">' + hi + '<br><small>' + hi + '²=' + hiSq + '</small></span></div>';
+}
+const eq = t => '<div class="eq">' + t + '</div>';
+
+/* ---------- step interaction helpers ---------- */
+function choiceStep(arena, api, options) {
+  const box = add('', 'div', 'opts', null, arena);
+  shuffle(options).forEach(o => {
+    const b = add(o.t, 'button', 'opt', () => {
+      if (solved) return;
+      if (o.ok) { b.classList.add('opt-ok'); box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(o.why); }
+      else { b.disabled = true; b.classList.add('opt-bad'); api.bad(o.why || 'Look at the picture again and try another one.'); }
+    }, box);
+  });
+}
+function stepperStep(arena, api, cfg) {
+  // cfg: start, min, max, target, render(v)->html, checkWhy(v)->msg, tooLow, tooHigh
+  let v = cfg.start;
+  const view = add('', 'div', 'arena-view', null, arena);
+  const row = add('', 'div', 'stepper', null, arena);
+  const minus = add('−', 'button', 'step-btn', () => { if (!solved && v > cfg.min) { v--; paint(); } }, row);
+  minus.setAttribute('aria-label', 'Decrease');
+  const val = add('', 'span', 'step-val', null, row);
+  const plus = add('+', 'button', 'step-btn', () => { if (!solved && v < cfg.max) { v++; paint(); } }, row);
+  plus.setAttribute('aria-label', 'Increase');
+  add(cfg.checkLabel || '✔ Check my build', 'button', 'check-btn', () => {
+    if (solved) return;
+    if (v === cfg.target) api.ok(cfg.checkWhy(v));
+    else api.bad(v < cfg.target ? cfg.tooLow(v) : cfg.tooHigh(v));
+  }, row);
+  function paint() { val.textContent = cfg.valLabel ? cfg.valLabel(v) : v; view.innerHTML = cfg.render(v); }
+  paint();
+}
+function multiStep(arena, api, items, correct, whyOk, whyBad) {
+  const chosen = new Set();
+  const box = add('', 'div', 'opts opts-stones', null, arena);
+  shuffle(items).forEach(v => {
+    const b = add(String(v), 'button', 'opt stone', () => {
+      if (solved) return;
+      if (chosen.has(v)) { chosen.delete(v); b.classList.remove('stone-on'); }
+      else { chosen.add(v); b.classList.add('stone-on'); }
+    }, box);
+  });
+  add('✔ Check my stones', 'button', 'check-btn', () => {
+    if (solved) return;
+    const ok = chosen.size === correct.length && correct.every(v => chosen.has(v));
+    if (ok) { box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(whyOk); }
+    else api.bad(whyBad);
+  }, arena);
+}
+function demoStep(arena, api, html, btnLabel) {
+  add(html, 'div', 'arena-view', null, arena);
+  add(btnLabel || 'I see it — my turn ▶', 'button', 'check-btn', () => { if (!solved) api.ok(''); }, arena);
+}
+
+/* ---------- the 8 places ---------- */
+
+function bars(pairs){const mx=Math.max(...pairs.map(p=>p[1]),1);return '<div class="bars">'+pairs.map(p=>'<div class="bar-row"><span class="bar-lab">'+p[0]+'</span><span class="bar-track"><span class="bar-fill" style="display:block;width:'+Math.max(4,Math.round(p[1]/mx*100))+'%"></span></span><span class="bar-val">'+p[1]+'</span></div>').join('')+'</div>'}
+function rectView(w,h,lw,lh){const dw=Math.min(w,12),dh=Math.min(h,10);let c='';for(let i=0;i<dw*dh;i++)c+='<span class="rcell"></span>';return '<div class="rgrid" style="grid-template-columns:repeat('+dw+',26px)">'+c+'</div>'+eq((lw||w)+' × '+(lh||h))}
+function shapeView(kind,labels){const P={parallelogram:'70,30 270,30 310,150 110,150',rhombus:'190,15 320,90 190,165 60,90',kite:'190,10 290,80 190,175 90,80',trapezium:'110,35 270,35 320,150 60,150',triangle:'190,20 320,160 60,160',rectangle:'70,35 310,35 310,150 70,150',square:'110,20 270,20 270,165 110,165'};const pts=P[kind]||P.rectangle;return '<div class="shapebox"><svg viewBox="0 0 380 190" role="img" aria-label="'+kind+'"><polygon points="'+pts+'" fill="rgba(124,58,237,.28)" stroke="#e91e63" stroke-width="4" stroke-linejoin="round"/></svg><div class="shape-lab">'+(labels||kind)+'</div></div>'}
+function seqView(items,hl){return '<div class="seqrow">'+items.map((x,i)=>'<span class="seqchip'+(i===hl?' hl':'')+'">'+x+'</span>').join('')+'</div>'}
+function tableView(rows){return '<table class="dp-tab">'+rows.map((r,i)=>'<tr>'+r.map(c=>i?'<td>'+c+'</td>':'<th>'+c+'</th>').join('')+'</tr>').join('')+'</table>'}
+
+/* DP MATH WORLD — Maths Town, Class 9 Chapter 4 "Algebraic Identities"
+   Identity Town: (a+b)² and (a−b)² area models, a²−b², (x+a)(x+b),
+   (a+b+c)², cubes, factorising with identities, clever evaluation, Boss.
+   (Old game covered only (x+a)(x+b); this expands to the full chapter.) */
+const STAGES = [
+{ icon: '🔲', name: 'Square Forge', concept: '(a+b)² = a² + 2ab + b² — the area model', recap: '(a+b)² = a² + 2ab + b². The middle term 2ab comes from the two identical rectangles in the area model — never forget it!',
+  steps: () => {
+    const b = pick([3, 4, 5]);
+    return [
+    { title: 'A square split in four', hint: 'Cut each side into a and b; four pieces appear.',
+      prompt: 'The forge makes a square plate of side <b>(a + b)</b>. Watch its area split into pieces!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Piece', 'Shape', 'Area'], ['Top-left', 'square a × a', 'a²'], ['Top-right & bottom-left', 'two rectangles a × b', 'ab + ab = 2ab'], ['Bottom-right', 'square b × b', 'b²']]) +
+        eq('(a + b)² = <b>a² + 2ab + b²</b><br><small>It is <b>not</b> just a² + b² — the two rectangles in between add the middle term <b>2ab</b>.</small>')) },
+    { title: 'Find the middle term', hint: 'Middle term = 2 × first × second = 2 × x × ' + b + '.',
+      prompt: 'Expand <b>(x + ' + b + ')²</b>. Set the coefficient of x (the middle term is ?x)!',
+      render: (a, api) => stepperStep(a, api, { start: pick([b, 2 * b + 3, 2 * b + 6]), min: 0, max: 20, target: 2 * b,
+        valLabel: v => 'middle term ' + v + 'x',
+        render: v => eq('(x + ' + b + ')² = x² + <b>' + v + 'x</b> + ' + (b * b) + ' &nbsp;(goal: the true expansion)'),
+        checkWhy: () => 'Middle term = 2 × x × ' + b + ' = <b>' + (2 * b) + 'x</b>, so (x + ' + b + ')² = x² + ' + (2 * b) + 'x + ' + (b * b) + '.',
+        tooLow: v => v + 'x is too small — remember the factor 2: middle term is 2ab, not ab.',
+        tooHigh: v => v + 'x is too big. It is exactly 2 × x × ' + b + '.' }) },
+    { title: 'Expand it fully', hint: 'Square the first, double the product, square the second.',
+      prompt: 'Expand <b>(2x + 3)²</b>.' + eq('(2x)² + 2(2x)(3) + 3² = ?'),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '4x² + 12x + 9', ok: true, why: '(2x)² = 4x², middle term 2 × 2x × 3 = 12x, and 3² = 9. So (2x + 3)² = 4x² + 12x + 9.' },
+        { t: '4x² + 9', why: 'The classic trap! Squaring a sum is not the sum of squares — the two rectangles add the middle term 12x.' },
+        { t: '4x² + 6x + 9', why: 'Middle term is 2ab = 2 × 2x × 3 = 12x, not 6x. Do not drop the 2!' } ]) },
+    { title: 'Tap the true expansions', hint: 'Check each middle term: it must be 2ab.',
+      prompt: 'Tap <b>every true expansion</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['(x + 5)² = x² + 10x + 25', '(a + b)² = a² + 2ab + b²', '(3x + 1)² = 9x² + 6x + 1', '(x + 5)² = x² + 25', '(3x + 1)² = 9x² + 3x + 1', '(a + b)² = a² + b²'],
+        ['(x + 5)² = x² + 10x + 25', '(a + b)² = a² + 2ab + b²', '(3x + 1)² = 9x² + 6x + 1'],
+        'Each true card has the full middle term 2ab: 2·x·5 = 10x and 2·3x·1 = 6x. Dropping it is the most common identity mistake!',
+        'One card is wrong. Every (a+b)² must contain a², then 2ab, then b² — all three pieces.') }
+    ];
+  } },
+{ icon: '🪞', name: 'Mirror Forge', concept: '(a−b)² = a² − 2ab + b²', recap: '(a−b)² = a² − 2ab + b². Only the middle term changes sign — the last term (+b²) stays positive.',
+  steps: () => {
+    const set = pick([
+      { n: 98, base: 100, d: 2, ans: 9604 },
+      { n: 99, base: 100, d: 1, ans: 9801 },
+      { n: 48, base: 50, d: 2, ans: 2304 }]);
+    return [
+    { title: 'The mirror identity', hint: 'Same pieces as (a+b)², but the rectangles are removed.',
+      prompt: 'Now the plate has side <b>(a − b)</b>. See what changes!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Identity', 'Expansion'], ['(a + b)²', 'a² + 2ab + b²'], ['(a − b)²', 'a² − 2ab + b²']]) +
+        eq('(a − b)² = <b>a² − 2ab + b²</b><br><small>Only the <b>middle term flips sign</b>. The last term is (−b)² = +b², always positive.</small>')) },
+    { title: 'Expand with the minus', hint: 'First squared, minus double product, plus second squared.',
+      prompt: 'Expand <b>(x − 4)²</b>.' + eq('x² − 2(x)(4) + 4² = ?'),
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'x² − 8x + 16', ok: true, why: 'x² − 2·x·4 + 4² = x² − 8x + 16. Middle term negative, last term positive.' },
+        { t: 'x² − 16', why: 'That is x² − 4², a difference of squares — a different identity! (x − 4)² keeps its middle term −8x.' },
+        { t: 'x² − 8x − 16', why: 'The last term is (−4)² = +16, never −16. A square is always positive.' } ]) },
+    { title: 'Evaluate cleverly', hint: 'Write ' + set.n + ' as ' + set.base + ' − ' + set.d + ' and use the identity.',
+      prompt: 'Use the identity to find <b>' + set.n + '²</b> without long multiplication.' +
+        eq(set.n + '² = (' + set.base + ' − ' + set.d + ')² = ' + set.base + '² − 2(' + set.base + ')(' + set.d + ') + ' + set.d + '²'),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '' + set.ans, ok: true, why: set.base * set.base + ' − ' + (2 * set.base * set.d) + ' + ' + (set.d * set.d) + ' = ' + set.ans + '. Identities turn hard squares into easy arithmetic!' },
+        { t: '' + (set.base * set.base - set.d * set.d), why: 'That drops the middle term −2ab. (' + set.base + ' − ' + set.d + ')² needs all three pieces.' },
+        { t: '' + (set.base * set.base - 2 * set.base * set.d - set.d * set.d), why: 'The last term is +' + (set.d * set.d) + ', not −' + (set.d * set.d) + ' — a square is positive.' } ]) },
+    { title: 'Tap the true mirror cards', hint: 'Middle term sign flips; last term stays +.',
+      prompt: 'Tap <b>every true card</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['(a − b)² = a² − 2ab + b²', '(x − 7)² = x² − 14x + 49', '(2x − 1)² = 4x² − 4x + 1', '(x − 7)² = x² − 49', '(2x − 1)² = 4x² − 4x − 1', '(a − b)² = a² − b²'],
+        ['(a − b)² = a² − 2ab + b²', '(x − 7)² = x² − 14x + 49', '(2x − 1)² = 4x² − 4x + 1'],
+        'All three keep −2ab in the middle and +b² at the end. (x − 7)² is not x² − 49 — that confuses two different identities.',
+        'One card breaks the pattern: (a−b)² = a² − 2ab + b², with the last term always positive.') }
+    ];
+  } },
+{ icon: '🌉', name: 'Difference Bridge', concept: 'a² − b² = (a+b)(a−b)', recap: 'a² − b² = (a+b)(a−b): a difference of two squares splits into sum × difference. Great for factorising and for clever number work.',
+  steps: () => {
+    const set = pick([
+      { a: 51, b: 49, ans: 200 }, { a: 52, b: 48, ans: 400 }, { a: 101, b: 99, ans: 400 }]);
+    return [
+    { title: 'Sum times difference', hint: 'Multiply (a+b)(a−b) out: the middle terms cancel.',
+      prompt: 'The bridge is built from <b>(a + b)(a − b)</b>. Watch what it equals!',
+      render: (a, api) => demoStep(a, api,
+        eq('(a + b)(a − b) = a² − ab + ab − b² = <b>a² − b²</b>') +
+        tableView([['Direction', 'Use'], ['Expand: (a+b)(a−b) → a² − b²', 'quick multiplication, e.g. 51 × 49'], ['Factorise: a² − b² → (a+b)(a−b)', 'splitting expressions like x² − 25']]) +
+        eq('<small>The −ab and +ab cancel — that is why there is <b>no middle term</b> here.</small>')) },
+    { title: 'Factorise the difference', hint: '25 = 5², so x² − 5² = (x+5)(x−5).',
+      prompt: 'Factorise <b>x² − 25</b>.',
+      render: (a, api) => choiceStep(a, api, [
+        { t: '(x + 5)(x − 5)', ok: true, why: 'x² − 25 = x² − 5² = (x + 5)(x − 5). Sum times difference!' },
+        { t: '(x − 5)²', why: '(x − 5)² = x² − 10x + 25 — it has a middle term and +25. x² − 25 has neither.' },
+        { t: '(x + 25)(x − 1)', why: 'That expands to x² + 24x − 25. For a² − b² the two numbers must both be the square root of 25, namely 5.' } ]) },
+    { title: 'Clever number bridge', hint: set.a + '² − ' + set.b + '² = (' + set.a + ' + ' + set.b + ')(' + set.a + ' − ' + set.b + ').',
+      prompt: 'Set the value of <b>' + set.a + '² − ' + set.b + '²</b> using the bridge!',
+      render: (a, api) => stepperStep(a, api, { start: set.ans + pick([-150, 100, 250]), min: 0, max: set.ans + 400, target: set.ans,
+        valLabel: v => '' + v,
+        render: v => bars([['Your value', v], [set.a + '² − ' + set.b + '²', set.ans]]) + eq(set.a + '² − ' + set.b + '² = (' + set.a + ' + ' + set.b + ') × (' + set.a + ' − ' + set.b + ') = ' + (set.a + set.b) + ' × ' + (set.a - set.b)),
+        checkWhy: () => '(' + set.a + ' + ' + set.b + ')(' + set.a + ' − ' + set.b + ') = ' + (set.a + set.b) + ' × ' + (set.a - set.b) + ' = <b>' + set.ans + '</b>. No big squares needed!',
+        tooLow: v => v + ' is too small. Multiply the sum (' + (set.a + set.b) + ') by the difference (' + (set.a - set.b) + ').',
+        tooHigh: v => v + ' is too big. It is (' + set.a + ' + ' + set.b + ') × (' + set.a + ' − ' + set.b + '), a small product.' }) },
+    { title: 'Tap the true bridge cards', hint: 'Both terms must be perfect squares with a minus between.',
+      prompt: 'Tap <b>every true card</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['x² − 9 = (x + 3)(x − 3)', '4x² − 1 = (2x + 1)(2x − 1)', '103 × 97 = 100² − 3² = 9991', 'x² + 9 = (x + 3)(x − 3)', 'x² − 9 = (x − 3)²', '4x² − 1 = (4x + 1)(4x − 1)'],
+        ['x² − 9 = (x + 3)(x − 3)', '4x² − 1 = (2x + 1)(2x − 1)', '103 × 97 = 100² − 3² = 9991'],
+        'Difference of squares needs a minus: x² + 9 does not split this way. And 4x² = (2x)², so the factors use 2x, not 4x.',
+        'One card is wrong. Check: minus sign between two perfect squares, and take square roots of both terms.') }
+    ];
+  } },
+{ icon: '🛒', name: 'Product Market', concept: '(x+a)(x+b) = x² + (a+b)x + ab', recap: '(x+a)(x+b) = x² + (a+b)x + ab: middle coefficient is the sum a+b, constant term is the product ab.',
+  steps: () => {
+    const set = pick([
+      { a: 3, b: 5 }, { a: 2, b: 7 }, { a: 4, b: 6 }]);
+    return [
+    { title: 'The market rule', hint: 'Multiply every term of the first bracket by every term of the second.',
+      prompt: 'Two stalls sell <b>(x + a)</b> and <b>(x + b)</b>. Multiply them!',
+      render: (a, api) => demoStep(a, api,
+        eq('(x + a)(x + b) = x·x + x·b + a·x + a·b = <b>x² + (a + b)x + ab</b>') +
+        tableView([['Part', 'Rule', 'Example (x+3)(x+5)'], ['x² term', 'x × x', 'x²'], ['x term', '(a + b)x — add the numbers', '8x'], ['Constant', 'ab — multiply the numbers', '15']])) },
+    { title: 'Expand the product', hint: 'Add ' + set.a + ' and ' + set.b + ' for the middle; multiply them for the constant.',
+      prompt: 'Expand <b>(x + ' + set.a + ')(x + ' + set.b + ')</b>.',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'x² + ' + (set.a + set.b) + 'x + ' + (set.a * set.b), ok: true, why: 'Middle coefficient ' + set.a + ' + ' + set.b + ' = ' + (set.a + set.b) + '; constant ' + set.a + ' × ' + set.b + ' = ' + (set.a * set.b) + '.' },
+        { t: 'x² + ' + (set.a * set.b) + 'x + ' + (set.a + set.b), why: 'Sum and product are swapped! The middle uses the sum (' + (set.a + set.b) + '), the constant uses the product (' + (set.a * set.b) + ').' },
+        { t: 'x² + ' + (set.a * set.b), why: 'The middle term is missing — x·' + set.b + ' and ' + set.a + '·x both contribute, giving ' + (set.a + set.b) + 'x.' } ]) },
+    { title: 'Set the middle coefficient', hint: 'With a minus: (x − 2)(x + 9) has a = −2, b = 9.',
+      prompt: 'Expand <b>(x − 2)(x + 9)</b>. Set the coefficient of x!',
+      render: (a, api) => stepperStep(a, api, { start: pick([-7, 11, 18]), min: -15, max: 20, target: 7,
+        valLabel: v => 'middle term ' + v + 'x',
+        render: v => eq('(x − 2)(x + 9) = x² + <b>' + v + 'x</b> − 18'),
+        checkWhy: () => 'a + b = −2 + 9 = <b>7</b> and ab = −18, so (x − 2)(x + 9) = x² + 7x − 18. Signs travel with the numbers!',
+        tooLow: v => v + 'x is too low — add the signed numbers: −2 + 9.',
+        tooHigh: v => v + 'x is too high — it is −2 + 9, not 2 + 9. The minus sign counts.' }) },
+    { title: 'Tap the true products', hint: 'Middle = sum, constant = product, signs included.',
+      prompt: 'Tap <b>every true expansion</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['(x + 2)(x + 6) = x² + 8x + 12', '(x − 3)(x + 5) = x² + 2x − 15', '(x − 4)(x − 1) = x² − 5x + 4', '(x + 2)(x + 6) = x² + 12x + 8', '(x − 3)(x + 5) = x² − 2x − 15', '(x − 4)(x − 1) = x² − 5x − 4'],
+        ['(x + 2)(x + 6) = x² + 8x + 12', '(x − 3)(x + 5) = x² + 2x − 15', '(x − 4)(x − 1) = x² − 5x + 4'],
+        'Signed sums and products: −3 + 5 = 2 with product −15; −4 + (−1) = −5 with product +4. Two negatives multiply to a positive!',
+        'One card has a sign or sum/product slip. Recompute a+b and ab with signs attached.') }
+    ];
+  } },
+{ icon: '🔺', name: 'Triple Square Plaza', concept: '(a+b+c)² = a² + b² + c² + 2ab + 2bc + 2ca', recap: '(a+b+c)² = a² + b² + c² + 2ab + 2bc + 2ca: square each term, then double every pair product.',
+  steps: () => {
+    const set = pick([
+      { a: 1, b: 2, c: 3 }, { a: 2, b: 3, c: 1 }, { a: 1, b: 1, c: 4 }]);
+    const s = set.a + set.b + set.c;
+    return [
+    { title: 'Three terms, six pieces', hint: 'Group (a+b) as one term: ((a+b)+c)², then expand again.',
+      prompt: 'The plaza is a square of side <b>(a + b + c)</b>. See its six pieces!',
+      render: (a, api) => demoStep(a, api,
+        eq('(a + b + c)² = <b>a² + b² + c² + 2ab + 2bc + 2ca</b>') +
+        tableView([['Kind', 'Pieces'], ['Squares (3)', 'a², b², c²'], ['Double pair-products (3)', '2ab, 2bc, 2ca']]) +
+        eq('<small>It comes from ((a+b) + c)² = (a+b)² + 2(a+b)c + c². Every pair of terms appears doubled.</small>')) },
+    { title: 'Count the pieces', hint: '3 squares + 3 double-products.',
+      prompt: 'How many terms does <b>(x + y + z)²</b> have when fully expanded?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: '6 terms: x², y², z², 2xy, 2yz, 2zx', ok: true, why: 'Three squares plus three doubled pair-products make six terms in total.' },
+        { t: '3 terms: x², y², z²', why: 'That forgets the rectangles between pieces — each pair of terms also makes a doubled product.' },
+        { t: '9 terms', why: 'Multiplying out gives 9 products, but pairs like xy + yx combine into 2xy, leaving 6 distinct terms.' } ]) },
+    { title: 'Check with numbers', hint: 'Left side: (' + set.a + ' + ' + set.b + ' + ' + set.c + ')² = ' + s + '². Right side must match.',
+      prompt: 'Verify the identity for <b>a=' + set.a + ', b=' + set.b + ', c=' + set.c + '</b>: what is a² + b² + c² + 2ab + 2bc + 2ca?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: '' + (s * s) + ' — same as (' + set.a + '+' + set.b + '+' + set.c + ')²', ok: true, why: 'Squares: ' + (set.a * set.a + set.b * set.b + set.c * set.c) + '; double products: ' + (2 * set.a * set.b + 2 * set.b * set.c + 2 * set.c * set.a) + '; total ' + (s * s) + ' = ' + s + '² ✓. The identity holds for all numbers.' },
+        { t: '' + (set.a * set.a + set.b * set.b + set.c * set.c), why: 'That is only the three squares — the doubled pair-products are missing, so it falls short of ' + (s * s) + '.' },
+        { t: '' + (s * s + 2 * set.a * set.b), why: 'Too much — a pair-product has been counted twice. Each pair appears exactly once, doubled.' } ]) },
+    { title: 'Tap the true triple cards', hint: 'Squares first, then every pair doubled.',
+      prompt: 'Tap <b>every true card</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['(a+b+c)² = a²+b²+c²+2ab+2bc+2ca', '(x+y+1)² = x²+y²+1+2xy+2y+2x', '(1+2+3)² = 1+4+9+4+12+6 = 36', '(a+b+c)² = a²+b²+c²', '(x+y+1)² = x²+y²+1+xy+y+x', '(1+2+3)² = 1+4+9 = 14'],
+        ['(a+b+c)² = a²+b²+c²+2ab+2bc+2ca', '(x+y+1)² = x²+y²+1+2xy+2y+2x', '(1+2+3)² = 1+4+9+4+12+6 = 36'],
+        'Every pair is doubled: 2xy, 2y·1, 2·1·x. And numerically 14 (squares) + 22 (double products) = 36 = 6².',
+        'One card drops or halves the pair-products. Remember: square each, double every pair.') }
+    ];
+  } },
+{ icon: '🧊', name: 'Cube Tower', concept: '(a+b)³ and (a−b)³ expansions', recap: '(a+b)³ = a³ + 3a²b + 3ab² + b³ and (a−b)³ = a³ − 3a²b + 3ab² − b³. Coefficients 1-3-3-1; signs alternate for the minus version.',
+  steps: () => {
+    const set = pick([
+      { n: 11, base: 10, d: 1, ans: 1331 }, { n: 21, base: 20, d: 1, ans: 9261 }, { n: 12, base: 10, d: 2, ans: 1728 }]);
+    return [
+    { title: 'Cubing a sum', hint: '(a+b)³ = (a+b)²(a+b) — expand the square first, then multiply.',
+      prompt: 'The tower is a cube of side <b>(a + b)</b>. See its volume pieces!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Identity', 'Expansion'], ['(a + b)³', 'a³ + 3a²b + 3ab² + b³'], ['(a − b)³', 'a³ − 3a²b + 3ab² − b³']]) +
+        eq('Coefficients are <b>1, 3, 3, 1</b>. Powers of a fall (3,2,1,0) while powers of b rise (0,1,2,3).<br><small>For (a−b)³ the signs alternate +, −, +, −.</small>')) },
+    { title: 'Expand the cube', hint: 'Apply 1-3-3-1 with a = x, b = 2.',
+      prompt: 'Expand <b>(x + 2)³</b>.' + eq('x³ + 3x²(2) + 3x(2²) + 2³ = ?'),
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'x³ + 6x² + 12x + 8', ok: true, why: '3x²·2 = 6x², 3x·4 = 12x, 2³ = 8. So (x + 2)³ = x³ + 6x² + 12x + 8.' },
+        { t: 'x³ + 8', why: 'Cubing a sum is not the sum of cubes — the middle pieces 6x² and 12x are missing.' },
+        { t: 'x³ + 6x² + 6x + 8', why: 'The third term is 3ab² = 3·x·2² = 12x, not 6x. b is squared there!' } ]) },
+    { title: 'Cube cleverly', hint: set.n + ' = ' + set.base + ' + ' + set.d + '; use (a+b)³.',
+      prompt: 'Find <b>' + set.n + '³</b> with the identity.' +
+        eq('(' + set.base + ' + ' + set.d + ')³ = ' + set.base + '³ + 3(' + set.base + '²)(' + set.d + ') + 3(' + set.base + ')(' + set.d + '²) + ' + set.d + '³'),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '' + set.ans, ok: true, why: set.base ** 3 + ' + ' + (3 * set.base * set.base * set.d) + ' + ' + (3 * set.base * set.d * set.d) + ' + ' + (set.d ** 3) + ' = ' + set.ans + '. The identity makes cubing near-round numbers easy.' },
+        { t: '' + (set.base ** 3 + set.d ** 3), why: 'That is only a³ + b³ — the two middle pieces 3a²b and 3ab² are missing.' },
+        { t: '' + (set.n * set.n * set.base), why: 'That multiplies ' + set.n + '² by ' + set.base + ' instead of ' + set.n + '. Use all four identity pieces.' } ]) },
+    { title: 'Tap the true cube cards', hint: 'Coefficients 1-3-3-1; minus version alternates signs.',
+      prompt: 'Tap <b>every true card</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['(a+b)³ = a³+3a²b+3ab²+b³', '(a−b)³ = a³−3a²b+3ab²−b³', '(x−1)³ = x³−3x²+3x−1', '(a+b)³ = a³+b³', '(a−b)³ = a³−3a²b−3ab²−b³', '(x+1)³ = x³+3x²+3x+3'],
+        ['(a+b)³ = a³+3a²b+3ab²+b³', '(a−b)³ = a³−3a²b+3ab²−b³', '(x−1)³ = x³−3x²+3x−1'],
+        'Signs for (a−b)³ alternate +, −, +, − — the 3ab² term stays positive. And (x+1)³ ends in 1³ = 1, not 3.',
+        'One card breaks 1-3-3-1 or the alternating signs. Recheck each piece.') }
+    ];
+  } },
+{ icon: '🏭', name: 'Factor Workshop', concept: 'Factorising using identities', recap: 'Spot the identity backwards: perfect-square trinomials become (a±b)², differences of squares become (a+b)(a−b), and x²+(a+b)x+ab becomes (x+a)(x+b).',
+  steps: () => {
+    const set = pick([
+      { expr: 'x² + 10x + 25', ans: '(x + 5)²', w1: '(x + 25)²', why1: '(x + 25)² would give middle term 50x and constant 625. The constant 25 means the number is 5, since 5² = 25.', w2: '(x + 5)(x − 5)', why2: 'That is x² − 25, with no middle term. Here the middle term 10x = 2·x·5 signals a perfect square.' },
+      { expr: 'x² − 12x + 36', ans: '(x − 6)²', w1: '(x + 6)²', why1: '(x + 6)² gives +12x in the middle. The middle term here is −12x, so it is (x − 6)².', w2: '(x − 36)²', why2: 'The constant 36 = 6², so the number inside is 6, not 36.' },
+      { expr: '4x² + 12x + 9', ans: '(2x + 3)²', w1: '(4x + 3)²', why1: '4x² = (2x)², so the first term inside is 2x, not 4x. Check: 2·2x·3 = 12x ✓.', w2: '(2x + 9)²', why2: '9 = 3², so the second term inside is 3. (2x + 9)² would end in 81.' }]);
+    return [
+    { title: 'Identities in reverse', hint: 'Factorising is expanding read backwards.',
+      prompt: 'The workshop takes expressions apart. Match each shape to its identity!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['You see', 'Identity backwards', 'Example'], ['a² + 2ab + b²', '(a + b)²', 'x² + 6x + 9 = (x+3)²'], ['a² − 2ab + b²', '(a − b)²', 'x² − 6x + 9 = (x−3)²'], ['a² − b²', '(a + b)(a − b)', 'x² − 16 = (x+4)(x−4)'], ['x² + (a+b)x + ab', '(x + a)(x + b)', 'x² + 7x + 12 = (x+3)(x+4)']]) +
+        eq('<small>First ask: is it a perfect square, a difference of squares, or a sum-product trinomial?</small>')) },
+    { title: 'Spot the perfect square', hint: 'Check: first and last terms are squares, middle is twice their product.',
+      prompt: 'Factorise <b>' + set.expr + '</b>.',
+      render: (a, api) => choiceStep(a, api, [
+        { t: set.ans, ok: true, why: set.expr + ' = ' + set.ans + ' — first and last terms are perfect squares and the middle term is twice the product of their roots.' },
+        { t: set.w1, why: set.why1 },
+        { t: set.w2, why: set.why2 } ]) },
+    { title: 'Difference of squares, scaled', hint: '4x² = (2x)² and 9 = 3².',
+      prompt: 'Factorise <b>4x² − 9</b>.',
+      render: (a, api) => choiceStep(a, api, [
+        { t: '(2x + 3)(2x − 3)', ok: true, why: '4x² − 9 = (2x)² − 3² = (2x + 3)(2x − 3). Take square roots of both terms first.' },
+        { t: '(4x + 3)(4x − 3)', why: 'That expands to 16x² − 9. The square root of 4x² is 2x, not 4x.' },
+        { t: '(2x − 3)²', why: '(2x − 3)² = 4x² − 12x + 9 — it has a middle term. 4x² − 9 has none, so it is a difference of squares.' } ]) },
+    { title: 'Tap the correct factorisations', hint: 'Expand each right side mentally to verify.',
+      prompt: 'Tap <b>every correct factorisation</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['x² + 7x + 12 = (x + 3)(x + 4)', 'x² − 49 = (x + 7)(x − 7)', 'x² + 4x + 4 = (x + 2)²', 'x² + 7x + 12 = (x + 2)(x + 6)', 'x² − 49 = (x − 7)²', 'x² + 4x + 4 = (x + 4)²'],
+        ['x² + 7x + 12 = (x + 3)(x + 4)', 'x² − 49 = (x + 7)(x − 7)', 'x² + 4x + 4 = (x + 2)²'],
+        'For x² + 7x + 12 the pair must add to 7 and multiply to 12: 3 and 4. (2 and 6 multiply to 12 but add to 8.) Always verify by expanding!',
+        'One factorisation fails the expand-back test. Check sums, products and square roots.') }
+    ];
+  } },
+{ icon: '👑', name: 'Identity Town Boss', concept: 'Mixed boss gates: all identities, factorising, clever evaluation', recap: 'You expanded, factorised and evaluated with every identity in the town. Identity Town complete!',
+  steps: () => {
+    const bossSet = pick([
+      { items: ['(x+6)² = x²+12x+36', 'x²−64 = (x+8)(x−8)', '(x−3)(x+7) = x²+4x−21', '(a−b)³ = a³−3a²b+3ab²−b³', '(x+6)² = x²+36', 'x²−64 = (x−8)²', '(x−3)(x+7) = x²−4x−21'],
+        correct: ['(x+6)² = x²+12x+36', 'x²−64 = (x+8)(x−8)', '(x−3)(x+7) = x²+4x−21', '(a−b)³ = a³−3a²b+3ab²−b³'],
+        why: 'Middle terms, difference of squares, signed sum −3+7 = 4, and alternating cube signs — every identity used correctly!' },
+      { items: ['(2x+1)² = 4x²+4x+1', '9x²−25 = (3x+5)(3x−5)', '(x+2)(x−9) = x²−7x−18', '(a+b+c)² = a²+b²+c²+2ab+2bc+2ca', '(2x+1)² = 4x²+1', '9x²−25 = (9x+5)(9x−5)', '(x+2)(x−9) = x²+7x−18'],
+        correct: ['(2x+1)² = 4x²+4x+1', '9x²−25 = (3x+5)(3x−5)', '(x+2)(x−9) = x²−7x−18', '(a+b+c)² = a²+b²+c²+2ab+2bc+2ca'],
+        why: 'Perfect square, scaled difference of squares (√9x² = 3x), signed sum 2−9 = −7, and the triple square — every identity used correctly!' }]);
+    const set = pick([
+      { sum: 10, diffSq: 60, ans: 6 }, { sum: 12, diffSq: 72, ans: 6 }, { sum: 9, diffSq: 45, ans: 5 }]);
+    return [
+    { title: 'The Boss identity map', hint: 'One map for every gate in Identity Town.',
+      prompt: 'The Identity Boss guards the town gate. Study the <b>full map</b> first!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Identity', 'Expansion'],
+          ['(a + b)²', 'a² + 2ab + b²'], ['(a − b)²', 'a² − 2ab + b²'],
+          ['a² − b²', '(a + b)(a − b)'], ['(x + a)(x + b)', 'x² + (a+b)x + ab'],
+          ['(a + b + c)²', 'a² + b² + c² + 2ab + 2bc + 2ca'],
+          ['(a ± b)³', 'a³ ± 3a²b + 3ab² ± b³']]) +
+        eq('Six identities, one Boss. Open every gate! 👑')) },
+    { title: 'Gate 1: square cleverly', hint: '102 = 100 + 2; use (a+b)².',
+      prompt: 'Find <b>102²</b> using an identity.' + eq('(100 + 2)² = 100² + 2(100)(2) + 2²'),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '10404', ok: true, why: '10000 + 400 + 4 = 10404. Gate 1 open!' },
+        { t: '10004', why: 'The middle term 2·100·2 = 400 is missing. (a+b)² always has its 2ab piece.' },
+        { t: '10400', why: 'Close — but the last piece 2² = 4 must be added: 10404.' } ]) },
+    { title: 'Gate 2: tap the true stones', hint: 'Test each stone against the identity map.',
+      prompt: 'Tap <b>every true stone</b>, then check.',
+      render: (a, api) => multiStep(a, api, bossSet.items, bossSet.correct, bossSet.why,
+        'One stone is false. Anchors: never drop the middle term, √ of both terms for a²−b², and keep signs attached.') },
+    { title: 'Gate 3: the hidden difference', hint: 'a² − b² = (a+b)(a−b), so a − b = (a² − b²) ÷ (a + b).',
+      prompt: 'If <b>a + b = ' + set.sum + '</b> and <b>a² − b² = ' + set.diffSq + '</b>, set the value of <b>a − b</b>!',
+      render: (a, api) => stepperStep(a, api, { start: set.ans + pick([-3, 4, 7]), min: 0, max: 20, target: set.ans,
+        valLabel: v => 'a − b = ' + v,
+        render: v => eq('(a + b)(a − b) = ' + set.sum + ' × ' + v + ' = <b>' + (set.sum * v) + '</b> &nbsp;(goal: a² − b² = ' + set.diffSq + ')'),
+        checkWhy: () => 'a² − b² = (a+b)(a−b) gives ' + set.diffSq + ' = ' + set.sum + ' × (a−b), so a − b = <b>' + set.ans + '</b>. Gate 3 open!',
+        tooLow: v => set.sum + ' × ' + v + ' = ' + (set.sum * v) + ', short of ' + set.diffSq + '. Divide ' + set.diffSq + ' by ' + set.sum + '.',
+        tooHigh: v => set.sum + ' × ' + v + ' = ' + (set.sum * v) + ', past ' + set.diffSq + '. a − b = ' + set.diffSq + ' ÷ ' + set.sum + '.' }) },
+    { title: 'Final gate: factorise completely', hint: 'First take out the common factor, then spot the difference of squares.',
+      prompt: 'Factorise <b>2x² − 50</b> completely.',
+      render: (a, api) => choiceStep(a, api, [
+        { t: '2(x + 5)(x − 5)', ok: true, why: '2x² − 50 = 2(x² − 25) = 2(x + 5)(x − 5). Common factor first, then the identity. The Boss gate is open — Identity Town complete! 👑' },
+        { t: '(2x + 10)(x − 5)', why: 'That expands to 2x² − 50, but it is not complete — (2x + 10) still has a common factor 2. Fully factorised: 2(x + 5)(x − 5).' },
+        { t: '2(x − 5)²', why: '2(x − 5)² = 2x² − 20x + 50 — wrong sign and a middle term appears. x² − 25 is a difference of squares.' } ]) }
+    ];
+  } }
+];
+
+function totalStars() { return stars.reduce((x, y) => x + y, 0); }
+function town() {
+  hearts = 3; hud(); say('');
+  g.innerHTML = '<h2>🧩 Identity Town</h2>' +
+    '<p class="sub">Chapter 4: Algebraic Identities · Unlock identity shortcuts through 8 places. ⭐ ' + totalStars() + ' of 24</p>';
+  const map = add('', 'div', 'map');
+  STAGES.forEach((s, i) => {
+    add('<span class="place-icon">' + s.icon + '</span><span class="place-name">' + (i + 1) + '. ' + s.name + '</span>' +
+        '<small>' + s.concept + '</small><span class="place-stars">' + ('⭐'.repeat(stars[i] || 0) || '☆☆☆') + '</span>',
+      'button', 'place', () => startStage(i), map);
+  });
+  add('➡️ Chapter 5: Circles', 'button', 'wide', () => { location.href = 'class9-chapter-5.html'; });
+}
+function startStage(i) {
+  stageIdx = i; stepIdx = 0; hearts = 3; replayStage = (stars[i] || 0) > 0;
+  steps = STAGES[i].steps();
+  renderStep();
+}
+function renderStep() {
+  tried = false; solved = false; hud(); say('');
+  const s = STAGES[stageIdx], step = steps[stepIdx];
+  g.innerHTML = '';
+  add('<div class="stage-head"><span>' + s.icon + ' ' + s.name + '</span><span class="stage-count">Step ' + (stepIdx + 1) + ' of ' + steps.length + '</span></div>' +
+      '<div class="pbar"><div class="pfill" style="width:' + Math.round(stepIdx / steps.length * 100) + '%"></div></div>' +
+      '<h3 class="step-title">' + step.title + '</h3><p class="prompt">' + step.prompt + '</p>');
+  const arena = add('', 'div', 'arena');
+  const controls = add('', 'div', 'controls');
+  const api = {
+    nudge: t => { if (!solved) say('💡 ' + t); },
+    bad: t => {
+      if (solved) return;
+      tried = true; hearts--; hud(); say('❌ ' + t);
+      if (hearts <= 0) stageFail();
+    },
+    ok: t => {
+      if (solved) return;
+      solved = true;
+      if (t) { coins += (replayStage || tried) ? 5 : 10; hud(); say('✅ ' + t); confetti(12); }
+      const last = stepIdx === steps.length - 1;
+      const b = add(last ? '🏁 Finish ' + s.name : 'Next ▶', 'button', 'next-btn', () => {
+        if (!last) { stepIdx++; renderStep(); } else finishStage();
+      }, controls);
+      b.focus({ preventScroll: true });
+    }
+  };
+  step.render(arena, api);
+  add('💡 Hint', 'button', 'hint-btn', () => { if (!solved) say('💡 ' + step.hint); }, controls);
+}
+function stageFail() {
+  g.innerHTML = '<div class="emo">💪</div><h3>So close!</h3><p>The gate closed, but every builder tries again. Revisit the pictures — they hold the trick.</p>';
+  say('');
+  add('↻ Try ' + STAGES[stageIdx].name + ' again', 'button', 'wide', () => startStage(stageIdx));
+  add('🏠 Back to the town map', 'button', 'wide', town);
+}
+function finishStage() {
+  const s = STAGES[stageIdx];
+  stars[stageIdx] = Math.max(stars[stageIdx] || 0, hearts);
+  save(); hud(); confetti(26);
+  const allDone = stars.every(v => v > 0);
+  g.innerHTML = '<div class="emo finish-emo">' + s.icon + '</div><h3>' + s.name + ' complete! ' + '⭐'.repeat(hearts) + '</h3>' +
+    '<p class="recap">🧠 <b>Remember:</b> ' + s.recap + '</p>' +
+    '<p class="sub">Town stars: ⭐ ' + totalStars() + ' of 24 · 🪙 ' + coins + '</p>';
+  say(allDone ? '🏆 Congratulations! Town complete — you have ' + totalStars() + ' of 24 stars!' :
+                '✅ ' + s.name + ' complete! You have ' + totalStars() + ' of 24 stars.');
+  const next = (stageIdx + 1) % STAGES.length;
+  add('🚀 Next place: ' + STAGES[next].icon + ' ' + STAGES[next].name, 'button', 'wide', () => startStage(next));
+  add('🏠 Town map', 'button', 'wide', town);
+  add('↻ Replay ' + s.name + ' (new numbers!)', 'button', 'wide', () => startStage(stageIdx));
+  if (allDone) add('➡️ Chapter 5: Circles', 'button', 'wide', () => { location.href = 'class9-chapter-5.html'; });
+}
+
+
 // --- No guest mode (Dibin, 2026-12-27) ---
-// Class 9 Chapter 4: Premium chapter, Class 9 Pack/PIN/Admin/Free Mode after login. Guest = login screen, never play.
+// Class 9 Chapter 4: Algebraic Identities: Premium, Class 9 Pack/PIN/Admin/Free Mode after login. Guest = login screen, never play.
 function readGateAccess(){try{var school=JSON.parse(localStorage.getItem('dpMathSchoolSession_v1')||'null');if(school&&school.expiresAt&&Date.now()<Number(school.expiresAt))return 'full'}catch(e){}
 try{var rec=JSON.parse(localStorage.getItem('dp3dAccess_v1')||'null');if(rec&&rec.expiresAt&&Date.now()<Number(rec.expiresAt)){if(rec.class9===true)return 'full';return 'premium'}}catch(e){}return 'login'}
-function loginGate(){hud();g.innerHTML='';sayGate('');
-add('🔐','div','num');add('<h2>Login required</h2>🏘️ This game is for registered members. Class 9 Chapter 4 is Premium after login/register.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.');
+function loginGate(){hud();g.innerHTML='';say('');
+add('🔐','div','num');add('<h2>Login required</h2>🏘️ Identity Town is for registered members. Class 9 Chapter 4: Algebraic Identities is a Premium chapter, like the chapter quiz.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.');
 add('🔐 Login / Register Free','button','wide',()=>{try{sessionStorage.setItem('dpPendingView_v1','class9-town-4')}catch(e){}location.href='./#member-login'});
 add('← Back to DP MATH WORLD','button','wide',()=>{location.href='./'})}
-function premiumGate(){hud();g.innerHTML='';sayGate('');
-add('🔒','div','num');add('<h2>Premium chapter</h2>🏘️ Class 9 Chapter 4 game is a Premium chapter, like the Chapter 4 quiz. Chapters 1–2 are free to play.');
+function premiumGate(){hud();g.innerHTML='';say('');
+add('🔒','div','num');add('<h2>Premium chapter</h2>🏘️ Class 9 Chapter 4: Algebraic Identities Identity Town is a Premium chapter, like the chapter quiz. Chapters 1–2 are free to play.');
 add('⭐ Go Premium — Class 9 Pack ₹99/month','button','wide',()=>{window.open('https://wa.me/919747955576?text='+encodeURIComponent('Namaste, I want the DP MATH WORLD Class 9 Premium Pack (₹99/month).'),'_blank')});
-add('🆓 Play Chapter 2: Linear Polynomials (Free)','button','wide',()=>{location.href='class9-chapter-2.html'});
+add('🆓 Play Chapter 1 (Free)','button','wide',()=>{location.href='class9-chapter-1.html'});
 add('← Class 9 Chapters','button','wide',()=>{location.href='./#portal'})}
-function gateScreen(){const a=readGateAccess();if(a==='full')renderGame();else if(a==='premium')premiumGate();else loginGate()}
-$('home').onclick=gateScreen;
-
+function gateScreen(){const a=readGateAccess();if(a==='full')town();else if(a==='premium')premiumGate();else loginGate()}
 $('home').onclick=gateScreen;
 gateScreen();
 </script>
-<script src="town-shell.js?v=20261228-townshell1" defer></script><script src="town-audio.js?v=20261228-townshell1" defer></script>
+<script src="town-shell.js?v=20261228-townc9games" defer></script><script src="town-audio.js?v=20261228-townc9games" defer></script>
 </body></html>

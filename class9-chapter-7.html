@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Class 9 Chapter 7: Probability — Risky Dice Game | DP MATH WORLD</title>
+<title>Class 9 Chapter 7: Probability — Dice Town Game | DP MATH WORLD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <meta name="robots" content="noindex">
+<meta name="claude:search" content="A game journey through 8 places for CBSE Class 9 Probability: learn the chapter concepts by playing, guided then independent, with a boss level.">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#4f46e5;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#e91e63;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}}
 :root[data-theme=dark]{color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}
 *{box-sizing:border-box}
@@ -37,60 +38,653 @@ button:disabled{opacity:.45;box-shadow:none}
 @media(max-width:560px){#hud{padding:7px 7px}#home{padding:9px 10px}#st{padding:6px 8px;font-size:.92rem}main{padding:10px 10px 14px}.card{padding:18px 12px}button{padding:11px 14px}.back{font-size:.8rem;padding:9px 8px}}
 @media(prefers-reduced-motion:reduce){.emo{animation:none}button{transition:none}}
 .dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}
-.gamebox{background:linear-gradient(160deg,rgba(10,16,52,.94),rgba(24,20,72,.92));border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:16px 12px;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 16px 38px rgba(10,16,60,.28)}
-.gamebox h2{margin:.1em 0}.gamebox .intro{opacity:.88}
-#b{display:grid;gap:6px;max-width:460px;margin:12px auto;touch-action:none}
-#b>*{min-width:0;margin:0;aspect-ratio:1;border:0;border-radius:14px;font:800 20px "Plus Jakarta Sans",system-ui;background:rgba(255,255,255,.14);color:#fff;transition:.2s}
-#i{font-weight:800;min-height:3em;margin:6px 0}
-#c button{margin:4px}
-#c label{display:block;margin:8px 0;font-weight:700}
-#c input[type=range]{accent-color:#ffd43b;vertical-align:middle}
-@media(max-width:560px){.gamebox{padding:14px 8px}#b{max-width:100%}}
-</style><link rel="stylesheet" href="town-shell.css?v=20261228-townshell1"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script><body><main>
+.bars{text-align:left;margin:8px auto;max-width:520px}.bar-row{display:flex;align-items:center;gap:8px;margin:6px 0}.bar-lab{width:110px;text-align:right;font-weight:700;font-size:.9em}.bar-track{flex:1;background:var(--glass2);border:1px solid var(--line);border-radius:999px;height:22px;overflow:hidden}.bar-fill{height:100%;background:var(--grad);border-radius:999px;min-width:8px}.bar-val{width:64px;font-weight:800}
+.rgrid{display:grid;gap:3px;justify-content:center;margin:8px auto}.rcell{width:26px;height:26px;border-radius:6px;background:linear-gradient(135deg,rgba(233,30,99,.55),rgba(37,99,235,.55));border:1px solid var(--line)}
+.shapebox{margin:8px auto;max-width:420px}.shapebox svg{width:100%;height:auto;max-height:150px}.shape-lab{font-weight:700;margin-top:4px}
+.seqrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.seqchip{background:var(--glass2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800}.seqchip.hl{background:var(--grad);color:#fff}
+table.dp-tab{margin:8px auto;border-collapse:collapse;background:var(--glass2);border-radius:12px;overflow:hidden}table.dp-tab th,table.dp-tab td{padding:8px 14px;border:1px solid var(--line);font-weight:700}
+</style><link rel="stylesheet" href="town-shell.css?v=20261228-townc9games"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script><style>
+/* Pilot game journey styles (Class 8 Ch.1) — theme-aware, phone-first */
+.card{justify-content:flex-start;padding:16px 16px 14px}
+.sub{color:var(--mut);font-weight:600;margin:.2em 0 .6em}
+.map{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:6px 0 4px}
+@media(min-width:640px){.map{grid-template-columns:repeat(4,1fr)}}
+.place{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;color:var(--ink);
+  background:var(--glass2);border:1px solid var(--line);border-radius:16px;padding:12px 8px;margin:0;
+  box-shadow:0 8px 22px rgba(10,16,60,.10)}
+.place:hover{border-color:var(--acc)}
+.place-icon{font-size:1.7rem;line-height:1.1}
+.place-name{font-weight:800;font-size:.95rem;line-height:1.2}
+.place small{color:var(--mut);font-weight:600;font-size:.76rem;line-height:1.25}
+.place-stars{font-size:.85rem;letter-spacing:2px}
+.stage-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800}
+.stage-count{color:var(--mut);font-size:.85rem;white-space:nowrap}
+.pbar{height:9px;border-radius:99px;background:var(--glass2);border:1px solid var(--line);overflow:hidden;margin:8px 0 4px}
+.pfill{height:100%;background:var(--grad);border-radius:99px;transition:width .4s}
+.step-title{margin:.35em 0 .1em;font-size:1.18rem}
+.prompt{margin:.2em 0 .4em;font-size:1.02rem}
+.arena{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0 2px}
+.arena-view{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.eq{font-weight:700;font-size:1rem;line-height:1.45}
+.eq small{color:var(--mut);font-weight:600}
+.tgrid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;width:min(228px,68vw);aspect-ratio:1}
+.tgrid-rect{width:min(300px,80vw);aspect-ratio:8/6}
+.tile{border-radius:22%;background:linear-gradient(145deg,#22c55e,#15803d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);animation:tilepop .35s both}
+.tile-new{background:linear-gradient(145deg,#fb923c,#ea580c)}
+@keyframes tilepop{from{transform:scale(.4);opacity:0}}
+.cube{position:relative;width:190px;height:168px;margin:26px 0 0 -30px}
+.clayer{position:absolute;left:34px;bottom:6px;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;width:118px;aspect-ratio:1}
+.ctile{border-radius:18%;background:linear-gradient(145deg,#38bdf8,#2563eb);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.chips{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 10px;
+  border-radius:13px;font-weight:800;font-size:1.15rem;color:var(--ink);background:var(--glass2);
+  border:2px solid var(--line)}
+.chip-btn{margin:0;box-shadow:none}
+.chip-paired{background:linear-gradient(145deg,#22c55e,#15803d);color:#fff;border-color:transparent}
+.chip-lonely{background:linear-gradient(145deg,#fb923c,#ea580c);color:#fff;border-color:transparent;animation:pulse 1.1s infinite}
+.chip-sel{border-color:var(--acc);transform:scale(1.12)}
+.chip-x{color:var(--mut);font-weight:800}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.nline{position:relative;width:min(420px,88vw);height:74px;margin-top:6px}
+.nline-bar{position:absolute;left:4%;right:4%;top:34px;height:6px;border-radius:99px;background:var(--grad)}
+.nline-end{position:absolute;top:44px;font-weight:800;line-height:1.15}
+.nline-end small{color:var(--mut);font-weight:700}
+.nline-mark{position:absolute;top:0;transform:translateX(-50%);font-weight:800;color:var(--acc);line-height:1.15}
+.opts{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;width:100%}
+.opt{min-width:104px;padding:13px 16px;margin:0;font-size:1.05rem;color:var(--ink);
+  background:var(--glass2);border:2px solid var(--line);border-radius:15px;box-shadow:0 6px 16px rgba(10,16,60,.10)}
+.opt:hover{border-color:var(--acc)}
+.opt-ok{background:linear-gradient(145deg,#22c55e,#15803d)!important;color:#fff!important;border-color:transparent!important;opacity:1!important}
+.opt-bad{opacity:.4}
+.stone{min-width:58px;border-radius:46% 54% 52% 48%/54% 46% 54% 46%}
+.stone-on{background:linear-gradient(145deg,#f59e0b,#d97706)!important;color:#fff!important;border-color:transparent!important}
+.stepper{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.step-btn{width:52px;height:52px;margin:0;padding:0;font-size:1.6rem;border-radius:50%}
+.step-val{font-weight:800;font-size:1.15rem;min-width:92px}
+.check-btn{margin:0;padding:13px 20px;font-size:1.02rem}
+.controls{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;min-height:50px}
+.next-btn{margin:0;padding:13px 26px;font-size:1.05rem;background:linear-gradient(135deg,#16a34a,#2563eb)}
+.hint-btn{margin:0;color:var(--ink);background:var(--glass2);border:1px solid var(--line);box-shadow:none}
+.recap{background:var(--glass2);border:1px solid var(--line);border-left:6px solid #16a34a;border-radius:14px;padding:12px 14px;text-align:left}
+.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none;z-index:9998}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+#msg{min-height:2.4em}
+@media(max-width:560px){
+  .card{padding:13px 11px 11px}
+  .place{padding:9px 6px}.place-icon{font-size:1.45rem}.place-name{font-size:.88rem}
+  .opt{min-width:92px;padding:12px 12px}
+  .cube{width:170px;height:150px}
+  .prompt{font-size:.98rem}
+}
+@media(prefers-reduced-motion:reduce){.tile,.chip-lonely,.pop{animation:none}.pfill{transition:none}}
+/* compact phone fit: play screen without scrolling */
+.card{flex:1;justify-content:center}
+@media(max-width:560px){
+  main{padding:8px 9px 10px}
+  .dp-brand{padding:6px 9px;margin-bottom:7px}
+  #hud{flex-wrap:nowrap;padding:6px 7px}
+  #hud>span{flex-wrap:nowrap;gap:5px}
+  .back{font-size:.78rem;padding:8px 7px}
+  #home{padding:8px 9px;font-size:.9rem}
+  #st{font-size:.85rem;padding:6px 8px;white-space:nowrap}
+  .dp-howto{padding:8px 12px;margin:7px 0}
+  .dp-howto summary{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card{margin:8px 0 8px;padding:12px 11px 10px}
+  #g h2{font-size:1.32rem;line-height:1.25}
+  .sub{font-size:.9rem}
+  .map{gap:7px}
+  .place{padding:7px 5px;gap:0}
+  .place-icon{font-size:1.25rem}
+  .place-name{font-size:.85rem}
+  .place small{font-size:.7rem}
+  .place-stars{font-size:.75rem}
+  .wide{padding:11px 14px;margin:7px 5px}
+  .tgrid{width:min(196px,56vw)}
+  .tgrid-rect{width:min(280px,78vw)}
+  .step-btn{width:46px;height:46px}
+  .check-btn{padding:11px 16px}
+  .controls{min-height:44px;margin-top:7px}
+  .chip{min-width:48px;height:48px}
+  .cube{height:140px;margin-top:20px}
+  #msg{min-height:2.2em;padding:8px 12px}
+}
+@media(max-width:560px){.dp-brand{margin-bottom:6px}.card{margin:6px 0 7px}#msg{min-height:2em}}
+@media(min-width:561px){.cube{height:150px;margin-top:20px}.card{padding:14px 16px 12px}}
+@media(max-width:560px){main{padding-bottom:6px}.dp-howto{margin:6px 0}}
+.finish-emo{font-size:2.5rem;line-height:1.15}
+.nline-end{text-align:left}.nline-end:last-child{text-align:right}
+@media(max-width:560px){.finish-emo{font-size:2.1rem}.recap{padding:10px 12px;font-size:.95rem}}
+</style></head><body><main>
 <div class="dp-brand"><img src="images/dp-logo.svg" alt="DP MATH WORLD logo"><span><span class="dp-brand-name">DP MATH WORLD</span><br><span class="dp-brand-sub">🏘️ Maths Town · Maths Made Easy</span></span><button type="button" class="dp-theme-btn" aria-label="Switch theme">☀️</button></div>
 <div id="hud"><span><a class="back" href="./#portal">← Class 9 Chapters</a><button id="home">🏠 Town</button></span><span id="st"></span></div>
-<details class="dp-howto"><summary>▶ How to play — Risky Dice</summary><p>Roll to fill the pot, hold to keep it. Rolling a 1 empties the pot. The chance of a 1 is 1/6 — first to 60 wins.</p><p class="dp-howto-ml">സ്ക്രീനിലെ നിർദ്ദേശം വായിച്ച്, game ചോദിക്കുന്നതുപോലെ ഉത്തരം തിരഞ്ഞെടുക്കുകയോ ഉണ്ടാക്കുകയോ ചെയ്യൂ. ഓരോ നീക്കത്തിനും ശേഷം വരുന്ന message ശ്രദ്ധിക്കൂ. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
+<details class="dp-howto"><summary>▶ How to play — Dice Town</summary><p>Travel through 8 places in Dice Town. First watch or build the picture, then play the guided move, then solve on your own. Correct moves earn coins; wrong moves lose a heart (💡 Hint is always free). Finish a place to collect up to ⭐⭐⭐, then try the next place. Replay any place for new numbers!</p><p class="dp-howto-ml">8 സ്ഥലങ്ങളിലൂടെ സഞ്ചരിക്കൂ. ആദ്യം ചിത്രം കണ്ടു/ഉണ്ടാക്കി പഠിക്കൂ, പിന്നെ guided ആയി കളിക്കൂ, പിന്നെ സ്വന്തമായി ചെയ്യൂ. ശരിയായാൽ coins, തെറ്റിയാൽ ഒരു heart പോകും (💡 Hint സൗജന്യമാണ്). ഓരോ സ്ഥലവും തീർത്താൽ ⭐⭐⭐ വരെ കിട്ടും. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
 </main><script>
-const $=i=>document.getElementById(i),g=$('g');
-const hud=()=>{$('st').textContent='🏘️ Risky Dice'};
-function add(h,tag='div',cls,fn){const e=document.createElement(tag);e.innerHTML=h;if(cls)e.className=cls;if(fn)e.onclick=fn;g.append(e);return e}
-function renderGame(){hud();g.innerHTML='<div class="gamebox"><h2>Risky Dice</h2><div class="intro">Roll again or play safe? A one empties your pot.</div><h3 id="s"></h3><div id="i"></div><div id="b"></div><div id="c"></div></div><button class="wide" onclick=\"location.href=\'class9-chapter-6.html\'\">⬅️ Chapter 6: Perimeter and Area</button><button class="wide" onclick=\"location.href=\'class9-chapter-8.html\'\">➡️ Chapter 8: Sequences and Progressions</button>';$('msg').innerHTML='';window.__dpStarted=true;if(!window.__dpStart)window.__dpStart=initGame();window.__dpStart()}
-</script><script>
-function initGame(){
-
-const $=i=>document.getElementById(i),B=$('b'),say=t=>$('i').innerHTML=t;
-function btn(t,f){const b=document.createElement('button');b.textContent=t;b.onclick=f;$('c').append(b)}
-const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));let me,cpu,pot,turn,rolls,face='🎲';B.style.display='block';const F=['⚀','⚁','⚂','⚃','⚄','⚅'];
-function draw(){$('s').textContent='🧑 You '+me+' · 🤖 Computer '+cpu+' · first to 60';B.innerHTML='<div style="aspect-ratio:auto;background:none;font-size:110px;line-height:1.2">'+face+'</div><div style="aspect-ratio:auto;background:none;font-weight:800">Pot: '+pot+' ('+(turn?'computer':'your')+' turn)<br><small>Chance of a 1 on each roll: 1/6. Your ones so far: '+rolls[1]+' in '+rolls[0]+' rolls.</small></div>'}
-const over=()=>me>=60||cpu>=60;
-function roll(){const v=R(1,6);face=F[v-1];if(!turn){rolls[0]++;if(v===1)rolls[1]++}if(v===1){pot=0;say('❌ A one! The pot is lost.');pass()}else{pot+=v;draw()}}
-function hold(){turn?cpu+=pot:me+=pot;pot=0;if(over()){say(me>=60?'🏆 You win!':'Computer wins. Try again!');turn=0;draw()}else pass()}
-function pass(){turn^=1;draw();if(turn)setTimeout(think,900)}
-function think(){if(!turn||over())return;const limit=me-cpu>15?22:15;if(pot>=limit||cpu+pot>=60)return hold();roll();if(turn&&!over())setTimeout(think,900)}
-function start(){me=cpu=pot=turn=0;rolls=[0,0];say('Roll to fill the pot. Hold to keep it.');draw()}
-btn('🎲 Roll',()=>{if(!turn&&!over())roll()});btn('✋ Hold',()=>{if(!turn&&!over()&&pot)hold()});btn('New game',()=>{if(!turn)start()});
-return start;
+/* DP MATH WORLD Maths Town game journey Class 9 Chapter 7: Probability (2026-12-28) pilot pattern */
+const $ = i => document.getElementById(i), g = $('g');
+let coins = 0, hearts = 3, stars = [0,0,0,0,0,0,0,0];
+let stageIdx = 0, stepIdx = 0, steps = [], tried = false, solved = false, replayStage = false;
+try {
+  const s = JSON.parse(localStorage.getItem('dpClass9Town7_v1') || localStorage.getItem('c9ch7'));
+  if (s) { coins = s.c || 0; if (s.v === 2 && Array.isArray(s.s)) stars = stars.map((_, i) => s.s[i] || 0); }
+} catch (e) {}
+const hud = () => $('st').textContent = '🪙 ' + coins + '  ' + '❤️'.repeat(Math.max(hearts, 0));
+const say = t => $('msg').innerHTML = t;
+function add(h, tag = 'div', cls, fn, parent) {
+  const e = document.createElement(tag); e.innerHTML = h;
+  if (cls) e.className = cls; if (fn) e.onclick = fn;
+  (parent || g).append(e); return e;
 }
-</script><script>
-const sayGate=t=>$('msg').innerHTML=t;
+function save() { try { localStorage.setItem('dpClass9Town7_v1', JSON.stringify({ c: coins, s: stars, v: 2 })); } catch (e) {} }
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function shuffle(a) { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
+function confetti(n) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i = 0; i < (n || 14); i++) {
+    const e = document.createElement('span'); e.className = 'pop';
+    e.textContent = ['🎉', '⭐', '🪙', '🌱'][i % 4];
+    e.style.left = Math.random() * 92 + 'vw'; e.style.animationDelay = Math.random() / 2 + 's';
+    document.body.append(e); setTimeout(() => e.remove(), 2600);
+  }
+}
+
+/* ---------- visual builders (the teaching pictures) ---------- */
+function tileGrid(n, mode) {
+  // mode: 'border' highlights the newest L-shaped border; 'plain' all tiles
+  let cells = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    const border = mode === 'border' && (r === n - 1 || c === n - 1);
+    cells += '<span class="tile' + (border ? ' tile-new' : '') + '"></span>';
+  }
+  return '<div class="tgrid" style="--n:' + n + '" aria-hidden="true">' + cells + '</div>';
+}
+function cubeView(edge, layers) {
+  layers = layers == null ? edge : layers;
+  let out = '<div class="cube" aria-hidden="true">';
+  for (let l = 0; l < layers; l++) {
+    let cells = '';
+    for (let i = 0; i < edge * edge; i++) cells += '<span class="ctile"></span>';
+    out += '<div class="clayer" style="--n:' + edge + ';transform:translate(' + (l * 13) + 'px,' + (-l * 13) + 'px);opacity:' + (0.45 + 0.55 * (l + 1) / Math.max(layers, 1)) + '">' + cells + '</div>';
+  }
+  return out + '</div>';
+}
+function chips(factors, paired, selected) {
+  return '<div class="chips">' + factors.map((f, i) =>
+    '<span class="chip' + (paired && paired[i] ? ' chip-paired' : '') + (selected === i ? ' chip-sel' : '') + '">' + f + '</span>').join('<span class="chip-x">×</span>') + '</div>';
+}
+function numberLine(loSq, hiSq, mark, lo, hi) {
+  const pos = Math.round((mark - loSq) / (hiSq - loSq) * 100);
+  return '<div class="nline" aria-hidden="true"><div class="nline-bar"></div>' +
+    '<span class="nline-end" style="left:0">' + lo + '<br><small>' + lo + '²=' + loSq + '</small></span>' +
+    '<span class="nline-mark" style="left:max(28px,min(calc(100% - 28px),' + pos + '%))">▼<br>√' + mark + '</span>' +
+    '<span class="nline-end" style="right:0">' + hi + '<br><small>' + hi + '²=' + hiSq + '</small></span></div>';
+}
+const eq = t => '<div class="eq">' + t + '</div>';
+
+/* ---------- step interaction helpers ---------- */
+function choiceStep(arena, api, options) {
+  const box = add('', 'div', 'opts', null, arena);
+  shuffle(options).forEach(o => {
+    const b = add(o.t, 'button', 'opt', () => {
+      if (solved) return;
+      if (o.ok) { b.classList.add('opt-ok'); box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(o.why); }
+      else { b.disabled = true; b.classList.add('opt-bad'); api.bad(o.why || 'Look at the picture again and try another one.'); }
+    }, box);
+  });
+}
+function stepperStep(arena, api, cfg) {
+  // cfg: start, min, max, target, render(v)->html, checkWhy(v)->msg, tooLow, tooHigh
+  let v = cfg.start;
+  const view = add('', 'div', 'arena-view', null, arena);
+  const row = add('', 'div', 'stepper', null, arena);
+  const minus = add('−', 'button', 'step-btn', () => { if (!solved && v > cfg.min) { v--; paint(); } }, row);
+  minus.setAttribute('aria-label', 'Decrease');
+  const val = add('', 'span', 'step-val', null, row);
+  const plus = add('+', 'button', 'step-btn', () => { if (!solved && v < cfg.max) { v++; paint(); } }, row);
+  plus.setAttribute('aria-label', 'Increase');
+  add(cfg.checkLabel || '✔ Check my build', 'button', 'check-btn', () => {
+    if (solved) return;
+    if (v === cfg.target) api.ok(cfg.checkWhy(v));
+    else api.bad(v < cfg.target ? cfg.tooLow(v) : cfg.tooHigh(v));
+  }, row);
+  function paint() { val.textContent = cfg.valLabel ? cfg.valLabel(v) : v; view.innerHTML = cfg.render(v); }
+  paint();
+}
+function multiStep(arena, api, items, correct, whyOk, whyBad) {
+  const chosen = new Set();
+  const box = add('', 'div', 'opts opts-stones', null, arena);
+  shuffle(items).forEach(v => {
+    const b = add(String(v), 'button', 'opt stone', () => {
+      if (solved) return;
+      if (chosen.has(v)) { chosen.delete(v); b.classList.remove('stone-on'); }
+      else { chosen.add(v); b.classList.add('stone-on'); }
+    }, box);
+  });
+  add('✔ Check my stones', 'button', 'check-btn', () => {
+    if (solved) return;
+    const ok = chosen.size === correct.length && correct.every(v => chosen.has(v));
+    if (ok) { box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(whyOk); }
+    else api.bad(whyBad);
+  }, arena);
+}
+function demoStep(arena, api, html, btnLabel) {
+  add(html, 'div', 'arena-view', null, arena);
+  add(btnLabel || 'I see it — my turn ▶', 'button', 'check-btn', () => { if (!solved) api.ok(''); }, arena);
+}
+
+/* ---------- the 8 places ---------- */
+
+function bars(pairs){const mx=Math.max(...pairs.map(p=>p[1]),1);return '<div class="bars">'+pairs.map(p=>'<div class="bar-row"><span class="bar-lab">'+p[0]+'</span><span class="bar-track"><span class="bar-fill" style="display:block;width:'+Math.max(4,Math.round(p[1]/mx*100))+'%"></span></span><span class="bar-val">'+p[1]+'</span></div>').join('')+'</div>'}
+function rectView(w,h,lw,lh){const dw=Math.min(w,12),dh=Math.min(h,10);let c='';for(let i=0;i<dw*dh;i++)c+='<span class="rcell"></span>';return '<div class="rgrid" style="grid-template-columns:repeat('+dw+',26px)">'+c+'</div>'+eq((lw||w)+' × '+(lh||h))}
+function shapeView(kind,labels){const P={parallelogram:'70,30 270,30 310,150 110,150',rhombus:'190,15 320,90 190,165 60,90',kite:'190,10 290,80 190,175 90,80',trapezium:'110,35 270,35 320,150 60,150',triangle:'190,20 320,160 60,160',rectangle:'70,35 310,35 310,150 70,150',square:'110,20 270,20 270,165 110,165'};const pts=P[kind]||P.rectangle;return '<div class="shapebox"><svg viewBox="0 0 380 190" role="img" aria-label="'+kind+'"><polygon points="'+pts+'" fill="rgba(124,58,237,.28)" stroke="#e91e63" stroke-width="4" stroke-linejoin="round"/></svg><div class="shape-lab">'+(labels||kind)+'</div></div>'}
+function seqView(items,hl){return '<div class="seqrow">'+items.map((x,i)=>'<span class="seqchip'+(i===hl?' hl':'')+'">'+x+'</span>').join('')+'</div>'}
+function tableView(rows){return '<table class="dp-tab">'+rows.map((r,i)=>'<tr>'+r.map(c=>i?'<td>'+c+'</td>':'<th>'+c+'</th>').join('')+'</tr>').join('')+'</table>'}
+
+/* DP MATH WORLD — Maths Town, Class 9 Chapter 7 "Probability"
+   Dice Town: experiment/outcomes/sample space, P = favourable/total,
+   coin/dice/cards/bag, equally likely, impossible/certain, complement,
+   expected frequency idea, mixed Boss. Expands old game (only P = 1/6). */
+const STAGES = [
+{ icon: '🎲', name: 'Experiment Arena', concept: 'Experiment, outcomes and sample space', recap: 'An experiment is an action with uncertain result (toss a coin, roll a die). Each possible result is an outcome; all outcomes together form the sample space.',
+  steps: () => {
+    const set = pick([
+      { exp: 'a spinner with 8 equal sections', total: 8 },
+      { exp: 'a bag of 10 identical numbered tokens, one drawn', total: 10 },
+      { exp: 'a die with faces numbered 1 to 6', total: 6 }]);
+    return [
+    { title: 'What is an experiment?', hint: 'If you cannot predict the result for sure, it is a random experiment.',
+      prompt: 'Welcome to Dice Town! Tossing a coin and rolling a die are <b>experiments</b> — watch their outcomes.',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Experiment', 'Possible outcomes (sample space)', 'How many?'],
+          ['Toss a coin', 'Head, Tail', '2'],
+          ['Roll a die', '1, 2, 3, 4, 5, 6', '6'],
+          ['Pick a card suit', 'Hearts, Diamonds, Clubs, Spades', '4']]) +
+        eq('Each possible result = an <b>outcome</b>. The list of <b>all</b> outcomes = the <b>sample space</b>.<br><small>Counting the sample space is always step 1 of probability!</small>')) },
+    { title: 'Count the sample space', hint: 'Count every possible result, favourable or not.',
+      prompt: 'Experiment: <b>' + set.exp + '</b>. Set the <b>total number of outcomes</b>!',
+      render: (a, api) => stepperStep(a, api, { start: set.total + pick([-3, 4]), min: 1, max: 16, target: set.total,
+        valLabel: v => v + ' outcomes',
+        render: v => bars([['Your count', v], ['True total', set.total]]) + eq('Sample space size = <b>' + v + '</b> outcomes'),
+        checkWhy: () => 'There are exactly <b>' + set.total + ' possible outcomes</b>, so the sample space has ' + set.total + ' outcomes. This total goes at the bottom of every probability fraction.',
+        tooLow: v => v + ' is too few — you have missed some possible outcomes. List them all first.',
+        tooHigh: v => v + ' is too many — some of those results can never happen in this experiment.' }) },
+    { title: 'Spot the sample space', hint: 'The sample space lists every outcome exactly once.',
+      prompt: 'A coin is tossed <b>twice</b>. Which is the correct sample space?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'HH, HT, TH, TT — 4 outcomes', ok: true, why: 'First toss H or T, second toss H or T: 2 × 2 = 4 outcomes. HT and TH are different because the order matters.' },
+        { t: 'HH, HT, TT — 3 outcomes', why: 'HT and TH are separate outcomes (head first vs tail first). Missing one makes every probability wrong.' },
+        { t: 'H, T — 2 outcomes', why: 'That is one toss. Two tosses give 2 × 2 = 4 combined outcomes.' } ]) },
+    { title: 'Tap the true outcome cards', hint: 'Outcomes are results that can actually happen.',
+      prompt: 'Tap <b>every true card</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['Rolling a die has 6 outcomes', '7 is an outcome when rolling a normal die', 'Tossing a coin: sample space is {H, T}', 'An outcome is one possible result', 'Sample space lists only favourable outcomes', 'Drawing from 52 cards has 52 outcomes'],
+        ['Rolling a die has 6 outcomes', 'Tossing a coin: sample space is {H, T}', 'An outcome is one possible result', 'Drawing from 52 cards has 52 outcomes'],
+        'Sample space = ALL possible outcomes: 6 for a die, {H, T} for a coin, 52 for a card draw. 7 can never appear on a normal die!',
+        'One card is wrong. The sample space contains every possible outcome — not only the ones you want.') }
+    ];
+  } },
+{ icon: '🎯', name: 'Favourable Fountain', concept: 'P(event) = favourable outcomes ÷ total outcomes', recap: 'P(event) = number of favourable outcomes / total number of outcomes. Simplify the fraction when you can.',
+  steps: () => {
+    const set = pick([
+      { total: 12, fav: 5, colour: 'blue' },
+      { total: 10, fav: 4, colour: 'green' },
+      { total: 15, fav: 6, colour: 'yellow' }]);
+    return [
+    { title: 'The probability formula', hint: 'Favourable on top, total at the bottom.',
+      prompt: 'A bag has <b>3 red</b> and <b>7 white</b> balls. What is P(red)?',
+      render: (a, api) => demoStep(a, api,
+        bars([['Red balls', 3], ['White balls', 7], ['Total balls', 10]]) +
+        eq('P(red) = favourable ÷ total = 3 ÷ 10 = <b>3/10</b><br><small>“Favourable” means the outcomes you <b>want</b>. Always count the total first!</small>')) },
+    { title: 'Count the favourable outcomes', hint: 'Only the ' + set.colour + ' balls are favourable here.',
+      prompt: 'A bag has <b>' + set.total + ' balls</b>, of which <b>' + set.fav + ' are ' + set.colour + '</b>. Set the number of <b>favourable outcomes</b> for drawing a ' + set.colour + ' ball!',
+      render: (a, api) => stepperStep(a, api, { start: set.fav + pick([-3, 4]), min: 0, max: set.total, target: set.fav,
+        valLabel: v => v + ' favourable',
+        render: v => bars([['Your favourable', v], ['Total balls', set.total]]) + eq('P(' + set.colour + ') would be <b>' + v + '/' + set.total + '</b>'),
+        checkWhy: () => 'Exactly the ' + set.fav + ' ' + set.colour + ' balls are favourable, so P(' + set.colour + ') = <b>' + set.fav + '/' + set.total + '</b>.',
+        tooLow: v => v + ' misses some ' + set.colour + ' balls — every ' + set.colour + ' ball is a favourable outcome.',
+        tooHigh: v => v + ' counts balls that are not ' + set.colour + '. Favourable means only the outcomes you want.' }) },
+    { title: 'Simplify the probability', hint: 'Divide top and bottom by their common factor.',
+      prompt: 'A spinner has <b>18 equal sections</b>; <b>6 are red</b>. P(red) in simplest form?' +
+        eq('P(red) = 6/18 = ?'),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '1/3', ok: true, why: '6/18 simplifies by dividing top and bottom by 6: 1/3. Same probability, neater fraction.' },
+        { t: '6/18, it cannot be simplified', why: '6 and 18 share the factor 6: 6/18 = 1/3. Always simplify probability fractions.' },
+        { t: '3/1', why: 'That is upside down — favourable (6) goes on top, total (18) at the bottom: 6/18 = 1/3. A probability can never exceed 1!' } ]) },
+    { title: 'Tap the correct probabilities', hint: 'Check favourable and total in each card.',
+      prompt: 'Tap <b>every correct probability</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['Bag 4 red, 6 blue: P(red) = 4/10', 'Numbers 1–20: P(even) = 10/20 = 1/2', 'Bag 4 red, 6 blue: P(red) = 4/6', 'Numbers 1–20: P(even) = 10/19', 'Spinner 5 equal parts, 1 gold: P(gold) = 1/5', 'P(event) can be 7/5'],
+        ['Bag 4 red, 6 blue: P(red) = 4/10', 'Numbers 1–20: P(even) = 10/20 = 1/2', 'Spinner 5 equal parts, 1 gold: P(gold) = 1/5'],
+        'Total goes at the bottom: 4 red out of 10 balls; 10 evens out of 20 numbers; 1 gold out of 5 parts. And P is never more than 1!',
+        'One card is wrong. The denominator is always the TOTAL outcomes, and P can never exceed 1.') }
+    ];
+  } },
+{ icon: '🪙', name: 'Coin & Dice Lane', concept: 'Probabilities for coins and dice', recap: 'Coin: P(H) = P(T) = 1/2. Die: each face has P = 1/6; count favourable faces for events like even (3/6 = 1/2) or greater than 4 (2/6 = 1/3).',
+  steps: () => {
+    const set = pick([
+      { event: 'an even number', fav: 3, faces: '2, 4, 6', p: '3/6 = 1/2' },
+      { event: 'an odd number', fav: 3, faces: '1, 3, 5', p: '3/6 = 1/2' },
+      { event: 'a number greater than 4', fav: 2, faces: '5, 6', p: '2/6 = 1/3' },
+      { event: 'a multiple of 3', fav: 2, faces: '3, 6', p: '2/6 = 1/3' }]);
+    return [
+    { title: 'Coin and die basics', hint: 'One favourable outcome out of the whole sample space.',
+      prompt: 'The old Dice Town game asked only P(6) = 1/6. Now go further!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Event', 'Favourable', 'Total', 'Probability'],
+          ['Head on a coin', '1 (H)', '2', '1/2'],
+          ['Six on a die', '1 (6)', '6', '1/6'],
+          ['Even on a die', '3 (2, 4, 6)', '6', '3/6 = 1/2']]) +
+        eq('Events can have <b>several</b> favourable outcomes — count them all, then divide by the total.')) },
+    { title: 'Count the favourable faces', hint: 'List the faces first: ' + set.faces + '.',
+      prompt: 'A fair die is rolled. Set the number of <b>favourable faces</b> for rolling <b>' + set.event + '</b>!',
+      render: (a, api) => stepperStep(a, api, { start: set.fav + pick([-2, 3]), min: 0, max: 6, target: set.fav,
+        valLabel: v => v + ' faces',
+        render: v => seqView(['1', '2', '3', '4', '5', '6']) + eq('Your count gives P = <b>' + v + '/6</b>'),
+        checkWhy: () => 'Favourable faces are ' + set.faces + ' — that is ' + set.fav + ' faces, so P = <b>' + set.p + '</b>.',
+        tooLow: v => v + ' faces is too few — check each face 1 to 6 against “' + set.event + '”.',
+        tooHigh: v => v + ' faces is too many — only ' + set.faces + ' satisfy “' + set.event + '”.' }) },
+    { title: 'Two coins together', hint: 'Sample space HH, HT, TH, TT — count the favourable ones.',
+      prompt: 'Two fair coins are tossed. What is <b>P(exactly one head)</b>?' +
+        seqView(['HH', 'HT', 'TH', 'TT']),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '2/4 = 1/2', ok: true, why: 'HT and TH each have exactly one head: 2 favourable out of 4 outcomes, so P = 2/4 = 1/2.' },
+        { t: '1/4', why: 'That counts only HT. TH also has exactly one head — order matters, so there are 2 favourable outcomes.' },
+        { t: '3/4', why: 'That counts HH too, but HH has two heads, not exactly one. Favourable: HT and TH only.' } ]) },
+    { title: 'Tap the true coin & dice cards', hint: 'Favourable ÷ total, every time.',
+      prompt: 'Tap <b>every true card</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['P(tail) = 1/2', 'P(prime on a die) = 3/6 = 1/2', 'P(1 on a die) = 1/6', 'P(even on a die) = 1/6', 'P(head) = 1/1', 'P(number < 3 on a die) = 3/6'],
+        ['P(tail) = 1/2', 'P(prime on a die) = 3/6 = 1/2', 'P(1 on a die) = 1/6'],
+        'Primes on a die are 2, 3, 5 — three faces, so 3/6 = 1/2. Each single face is 1/6 and each coin side is 1/2.',
+        'One card miscounts. Numbers less than 3 are only 1 and 2 (2/6), and evens are 3 faces, not 1.') }
+    ];
+  } },
+{ icon: '🃏', name: 'Cards & Bag Bazaar', concept: 'Probabilities with a 52-card pack and bags of balls', recap: 'A pack has 52 cards: 4 suits of 13, 26 red and 26 black, 4 of each rank. For bags, favourable = balls of the wanted type, total = all balls.',
+  steps: () => {
+    const set = pick([
+      { rank: 'kings', fav: 4 },
+      { rank: 'aces', fav: 4 },
+      { rank: 'queens', fav: 4 }]);
+    return [
+    { title: 'Inside a card pack', hint: '4 suits × 13 ranks = 52 cards.',
+      prompt: 'One card is drawn from a shuffled pack of <b>52 cards</b>. Explore!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Event', 'Favourable', 'Probability'],
+          ['A heart', '13', '13/52 = 1/4'],
+          ['A red card', '26 (hearts + diamonds)', '26/52 = 1/2'],
+          ['A king', '4 (one per suit)', '4/52 = 1/13'],
+          ['The ace of spades', '1', '1/52']]) +
+        eq('Know the pack: <b>52 cards, 4 suits, 13 per suit, 26 red / 26 black, 4 of each rank</b>.')) },
+    { title: 'Count the ' + set.rank, hint: 'One in each suit: hearts, diamonds, clubs, spades.',
+      prompt: 'Set the number of <b>' + set.rank + '</b> in a full pack of 52 cards!',
+      render: (a, api) => stepperStep(a, api, { start: pick([1, 8, 13]), min: 0, max: 20, target: set.fav,
+        valLabel: v => v + ' ' + set.rank,
+        render: v => bars([['Your count', v], ['Whole pack', 52]]) + eq('P(' + set.rank.slice(0, -1) + ') would be <b>' + v + '/52</b>'),
+        checkWhy: () => 'There is one in each of the 4 suits, so ' + set.fav + ' in total: P = 4/52 = <b>1/13</b>.',
+        tooLow: v => v + ' is too few — every suit (♥ ♦ ♣ ♠) contains one.',
+        tooHigh: v => v + ' is too many — 13 is the size of a whole suit, not of one rank. There are 4 suits, so 4 of each rank.' }) },
+    { title: 'Bag of marbles', hint: 'Total marbles first, then the favourable colour.',
+      prompt: 'A bag has <b>5 red, 3 blue and 2 green</b> marbles. One is drawn. P(blue)?' +
+        bars([['Red', 5], ['Blue', 3], ['Green', 2]]),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '3/10', ok: true, why: 'Total = 5 + 3 + 2 = 10 marbles, favourable blue = 3, so P(blue) = 3/10.' },
+        { t: '3/5', why: 'The denominator must be ALL marbles (10), not just red ones. P(blue) = 3/10.' },
+        { t: '3/7', why: '7 counts only blue + red and forgets the green marbles. Total is 10, so P = 3/10.' } ]) },
+    { title: 'Tap the true bazaar cards', hint: 'Cards: 52 total. Bags: count every ball.',
+      prompt: 'Tap <b>every true card</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['P(black card) = 26/52 = 1/2', 'P(face card J/Q/K) = 12/52 = 3/13', 'P(diamond) = 13/52 = 1/4', 'P(king) = 1/52', 'P(red card) = 13/52', 'Bag 2 red 8 white: P(red) = 2/8'],
+        ['P(black card) = 26/52 = 1/2', 'P(face card J/Q/K) = 12/52 = 3/13', 'P(diamond) = 13/52 = 1/4'],
+        'Black = clubs + spades = 26; face cards = 3 ranks × 4 suits = 12; one suit = 13. Denominators are always the full total!',
+        'One card is wrong. A king has 4 copies (4/52), red cards number 26, and the bag total is 10, not 8.') }
+    ];
+  } },
+{ icon: '⚖️', name: 'Equally Likely Scales', concept: 'Equally likely outcomes; impossible (0) and certain (1) events', recap: 'The formula P = favourable/total needs equally likely outcomes (fair coin/die). P = 0 means impossible, P = 1 means certain, and every probability lies between 0 and 1.',
+  steps: () => {
+    return [
+    { title: 'Fair means equally likely', hint: 'Each outcome must have the same chance for the formula to work.',
+      prompt: 'Why can we say P(6) = 1/6 for a fair die? Compare with a biased one!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Situation', 'Outcomes equally likely?', 'Formula works?'],
+          ['Fair die', 'Yes — each face same chance', 'Yes: P(face) = 1/6'],
+          ['Loaded die (heavy side)', 'No — one face favoured', 'No'],
+          ['Spinner, unequal sections', 'No — bigger section wins more', 'No — use section sizes']]) +
+        eq('<b>Equally likely</b> = every outcome has the same chance. Only then P = favourable ÷ total.<br><small>Scale: <b>0 = impossible … 1/2 = even chance … 1 = certain</b>.</small>')) },
+    { title: 'Set the certain probability', hint: 'Certain means it always happens: favourable = total.',
+      prompt: 'A die is rolled. P(getting a number from 1 to 6) is <b>certain</b>. Set this probability as a <b>percentage</b>!',
+      render: (a, api) => stepperStep(a, api, { start: pick([50, 80, 120]), min: 0, max: 150, target: 100,
+        valLabel: v => v + '%',
+        render: v => bars([['Your probability %', v], ['Certain = 100%', 100]]) + eq('P = 6/6 = 1 = <b>' + v + '%</b> on your scale'),
+        checkWhy: () => 'All 6 faces are favourable: P = 6/6 = <b>1 = 100%</b>. Certain events have probability 1 — the maximum possible.',
+        tooLow: v => v + '% is not certain — a certain event happens every time, so P = 1 = 100%.',
+        tooHigh: v => v + '% is impossible as a probability — nothing can be more than 100% (P ≤ 1).' }) },
+    { title: 'Which is equally likely?', hint: 'Look for identical chances for every outcome.',
+      prompt: 'In which experiment are the outcomes <b>equally likely</b>?',
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'Drawing one of 10 identical numbered tokens from a bag', ok: true, why: 'Identical tokens, well mixed: each has the same chance, so P = favourable/total works.' },
+        { t: 'A spinner where red covers half and blue, green share the rest', why: 'Red has a bigger section, so red is more likely — outcomes are not equally likely.' },
+        { t: 'Choosing a student’s favourite subject from a class survey', why: 'Subjects are not equally popular, so outcomes do not have equal chances.' } ]) },
+    { title: 'Tap impossible & certain correctly', hint: 'P = 0 impossible, P = 1 certain, between = possible.',
+      prompt: 'Tap <b>every true card</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['P(rolling 7 on a normal die) = 0', 'P(head or tail on a coin) = 1', 'Every probability is between 0 and 1', 'P(rolling 7) = 1/7', 'A probability of 1.5 means very likely', 'P(certain event) = 0'],
+        ['P(rolling 7 on a normal die) = 0', 'P(head or tail on a coin) = 1', 'Every probability is between 0 and 1'],
+        'Impossible = 0 (no 7 on a die), certain = 1 (head or tail must happen), and 0 ≤ P ≤ 1 always.',
+        'One card breaks the scale. Probabilities never go below 0 or above 1, and certain means P = 1, not 0.') }
+    ];
+  } },
+{ icon: '🔄', name: 'Complement Gate', concept: 'Complement: P(not E) = 1 − P(E)', recap: 'An event and its complement cover everything: P(E) + P(not E) = 1, so P(not E) = 1 − P(E). Often the complement is easier to count.',
+  steps: () => {
+    const set = pick([
+      { total: 10, red: 4 },
+      { total: 12, red: 5 },
+      { total: 9, red: 4 }]);
+    const notRed = set.total - set.red;
+    return [
+    { title: 'The “not” trick', hint: 'P(E) and P(not E) always add to 1.',
+      prompt: 'P(rolling a 6) = 1/6. What is P(<b>not</b> rolling a 6)?',
+      render: (a, api) => demoStep(a, api,
+        seqView(['1', '2', '3', '4', '5', '6'], 5) +
+        eq('Not-6 faces: 1, 2, 3, 4, 5 → P(not 6) = 5/6<br><b>P(not E) = 1 − P(E)</b> = 1 − 1/6 = <b>5/6</b> ✓<br><small>E and “not E” together cover the whole sample space, so their probabilities add to 1.</small>')) },
+    { title: 'Count the complement', hint: 'Not red = total − red.',
+      prompt: 'A bag has <b>' + set.total + ' balls, ' + set.red + ' of them red</b>. Set the number of <b>not-red</b> balls!',
+      render: (a, api) => stepperStep(a, api, { start: notRed + pick([-3, 3]), min: 0, max: set.total, target: notRed,
+        valLabel: v => v + ' not-red',
+        render: v => bars([['Red', set.red], ['Your not-red', v], ['Total', set.total]]) + eq('P(not red) would be <b>' + v + '/' + set.total + '</b>'),
+        checkWhy: () => 'Not-red = ' + set.total + ' − ' + set.red + ' = <b>' + notRed + '</b>, so P(not red) = ' + notRed + '/' + set.total + ' = 1 − ' + set.red + '/' + set.total + '.',
+        tooLow: v => 'Red + your not-red is less than the total ' + set.total + '. Complement = total − red.',
+        tooHigh: v => 'Red + your not-red exceeds the total ' + set.total + '. Complement = total − red.' }) },
+    { title: 'Rain or no rain', hint: 'Use 1 − P(rain).',
+      prompt: 'The weather office says <b>P(rain tomorrow) = 0.3</b>. What is P(no rain)?' +
+        eq('P(no rain) = 1 − 0.3 = ?'),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '0.7', ok: true, why: 'Rain and no-rain are complements: 1 − 0.3 = 0.7. Their probabilities must add to 1.' },
+        { t: '0.3', why: 'That repeats P(rain). The complement is 1 − 0.3 = 0.7.' },
+        { t: '1.3', why: 'A probability cannot exceed 1. Subtract from 1: 1 − 0.3 = 0.7.' } ]) },
+    { title: 'Tap the true complement cards', hint: 'Each pair must add to 1.',
+      prompt: 'Tap <b>every true card</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['P(not head) = 1/2', 'If P(win) = 2/5 then P(not win) = 3/5', 'P(E) + P(not E) = 1', 'If P(win) = 2/5 then P(not win) = 2/5', 'P(not 6 on a die) = 1/6', 'P(not E) = P(E) − 1'],
+        ['P(not head) = 1/2', 'If P(win) = 2/5 then P(not win) = 3/5', 'P(E) + P(not E) = 1'],
+        'Complements add to 1: not-head is tail (1/2), and 1 − 2/5 = 3/5. P(not 6) is 5/6, not 1/6!',
+        'One card is wrong. Always compute the complement as 1 − P(E).') }
+    ];
+  } },
+{ icon: '📊', name: 'Expected Frequency Fair', concept: 'Expected frequency = probability × number of trials (an idea, not a guarantee)', recap: 'Expected frequency ≈ P(event) × number of trials. It predicts about how often, never exactly — more trials usually land closer to the prediction.',
+  steps: () => {
+    const set = pick([
+      { trials: 120, ans: 20 },
+      { trials: 60, ans: 10 },
+      { trials: 180, ans: 30 }]);
+    return [
+    { title: 'Predicting many trials', hint: 'Multiply the probability by the number of trials.',
+      prompt: 'Toss a fair coin <b>100 times</b>. About how many heads do you expect?',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Experiment', 'P(event)', 'Trials', 'Expected frequency'],
+          ['Coin, heads', '1/2', '100', '1/2 × 100 = 50'],
+          ['Die, sixes', '1/6', '60', '1/6 × 60 = 10'],
+          ['Spinner red (1/4)', '1/4', '200', '1/4 × 200 = 50']]) +
+        eq('<b>Expected frequency = P × number of trials</b><br><small>“About 50 heads” — not exactly 50 every time! It is a prediction, not a promise.</small>')) },
+    { title: 'Expect the sixes', hint: 'P(6) = 1/6, so divide the trials by 6.',
+      prompt: 'A fair die is rolled <b>' + set.trials + ' times</b>. Set the <b>expected number of sixes</b>!',
+      render: (a, api) => stepperStep(a, api, { start: set.ans + pick([-8, 10]), min: 0, max: set.trials, target: set.ans,
+        valLabel: v => v + ' sixes expected',
+        render: v => bars([['Your expectation', v], ['Total rolls', set.trials]]) + eq('Expected sixes = 1/6 × ' + set.trials + ' = <b>' + v + '</b> on your setting'),
+        checkWhy: () => 'Expected frequency = P(6) × trials = 1/6 × ' + set.trials + ' = <b>' + set.ans + '</b> sixes, approximately.',
+        tooLow: v => v + ' is too few — one roll in six should be a six, so expect about ' + set.trials + ' ÷ 6.',
+        tooHigh: v => v + ' is too many — only about one roll in six is a six: ' + set.trials + ' ÷ 6.' }) },
+    { title: 'Fairground spinner', hint: 'Expected = 1/4 of 200.',
+      prompt: 'A spinner lands on gold with <b>P = 1/4</b>. It is spun <b>200 times</b>. Expected golds?' +
+        eq('Expected = 1/4 × 200 = ?'),
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'About 50', ok: true, why: '1/4 × 200 = 50. In practice you might get 44 or 57 — expectation is the long-run average idea.' },
+        { t: 'Exactly 50, guaranteed', why: 'Probability never guarantees an exact count in finitely many spins. About 50 is right; exactly 50 is not promised.' },
+        { t: 'About 25', why: 'That is 1/4 of 100. Here trials = 200, so 1/4 × 200 = 50.' } ]) },
+    { title: 'Tap the true expectation cards', hint: 'Expectation predicts “about”, never “exactly”.',
+      prompt: 'Tap <b>every true card</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['Expected frequency = P × trials', 'More trials usually give results closer to expectation', 'P(H) = 1/2 means heads and tails must alternate', '10 coin tosses must give exactly 5 heads', 'After 5 heads, tails is “due” next', 'Expectation is an approximate prediction'],
+        ['Expected frequency = P × trials', 'More trials usually give results closer to expectation', 'Expectation is an approximate prediction'],
+        'Coins have no memory — tails is never “due”, and 10 tosses need not split 5–5. Expectation only sharpens over many trials.',
+        'One card treats probability as a guarantee. It predicts about how often — past results do not force the next one.') }
+    ];
+  } },
+{ icon: '👑', name: 'Dice Town Boss', concept: 'Mixed boss gates: sample space, formula, complement, expectation', recap: 'You counted sample spaces, used P = favourable/total for coins, dice, cards and bags, used complements and expected frequency. Dice Town complete!',
+  steps: () => {
+    const set = pick([
+      { trials: 300, ans: 50 },
+      { trials: 240, ans: 40 }]);
+    return [
+    { title: 'The Boss dice table', hint: 'One map for every gate.',
+      prompt: 'The Dice Boss guards the golden die. Study the <b>map</b> first!',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Skill', 'Key idea', 'Example'],
+          ['Sample space', 'All possible outcomes', 'Die: {1,2,3,4,5,6}'],
+          ['Formula', 'P = favourable ÷ total', 'P(even) = 3/6 = 1/2'],
+          ['Equally likely', 'Fair coin/die needed', 'Loaded die breaks it'],
+          ['Complement', 'P(not E) = 1 − P(E)', 'P(not 6) = 5/6'],
+          ['Expectation', 'P × trials, approximately', '1/6 × 60 ≈ 10 sixes']]) +
+        eq('Five skills, one Boss. Open every gate! 👑')) },
+    { title: 'Gate 1: expected sixes', hint: 'Divide the rolls by 6.',
+      prompt: 'The Boss rolls a fair die <b>' + set.trials + ' times</b>. Set the <b>expected number of sixes</b>!',
+      render: (a, api) => stepperStep(a, api, { start: set.ans + pick([-15, 20]), min: 0, max: set.trials, target: set.ans,
+        valLabel: v => v + ' sixes expected',
+        render: v => bars([['Your expectation', v], ['Total rolls', set.trials]]) + eq('Expected = 1/6 × ' + set.trials + ' (your setting: <b>' + v + '</b>)'),
+        checkWhy: () => '1/6 × ' + set.trials + ' = <b>' + set.ans + '</b> expected sixes. Gate 1 open!',
+        tooLow: v => v + ' is too few — expect about one six in every six rolls: ' + set.trials + ' ÷ 6.',
+        tooHigh: v => v + ' is too many — P(6) is only 1/6, so expect ' + set.trials + ' ÷ 6.' }) },
+    { title: 'Gate 2: tap the true stones', hint: 'Test each stone with favourable ÷ total.',
+      prompt: 'Tap <b>every true stone</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['P(queen from 52 cards) = 4/52 = 1/13', 'P(not even on a die) = 1/2', 'P(rolling 0 on a normal die) = 0', 'P(red card) = 13/52', 'P(two heads, two coins) = 1/2', 'If P(pass) = 0.8, P(fail) = 0.8'],
+        ['P(queen from 52 cards) = 4/52 = 1/13', 'P(not even on a die) = 1/2', 'P(rolling 0 on a normal die) = 0'],
+        'Queens: 4 of 52. Not-even means odd: 3/6 = 1/2. Rolling 0 is impossible. Red cards are 26, HH is 1/4, and P(fail) = 0.2.',
+        'One stone is false. Recheck totals: 52 cards (26 red), 4 outcomes for two coins, complements add to 1.') },
+    { title: 'Gate 3: complement with cards', hint: 'P(not king) = 1 − 4/52.',
+      prompt: 'One card is drawn from 52. What is <b>P(not a king)</b>?' +
+        eq('P(king) = 4/52 = 1/13'),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '48/52 = 12/13', ok: true, why: 'Non-kings = 52 − 4 = 48, so P = 48/52 = 12/13. Check: 1 − 1/13 = 12/13 ✓. Gate 3 open!' },
+        { t: '4/52 = 1/13', why: 'That is P(king) itself. The complement uses the other 48 cards: 48/52 = 12/13.' },
+        { t: '48/48 = 1', why: 'The denominator stays the full pack, 52 — not only the non-kings. P = 48/52.' } ]) },
+    { title: 'Final gate: the golden bag', hint: 'Count total, favourable, then simplify.',
+      prompt: 'A bag has <b>6 gold, 9 silver and 5 copper</b> coins. One is drawn. P(gold)?' +
+        bars([['Gold', 6], ['Silver', 9], ['Copper', 5]]),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '6/20 = 3/10', ok: true, why: 'Total = 6 + 9 + 5 = 20, favourable gold = 6, so P = 6/20 = 3/10. The golden die is yours — Dice Town complete! 👑' },
+        { t: '6/14 = 3/7', why: '14 forgets the copper coins. The total is all 20 coins, so P(gold) = 6/20 = 3/10.' },
+        { t: '14/20 = 7/10', why: 'That is P(not gold) — the complement. Favourable gold coins are only 6 of 20.' } ]) }
+    ];
+  } }
+];
+
+function totalStars() { return stars.reduce((x, y) => x + y, 0); }
+function town() {
+  hearts = 3; hud(); say('');
+  g.innerHTML = '<h2>🎲 Dice Town</h2>' +
+    '<p class="sub">Chapter 7: Probability · Beat the odds through 8 places. ⭐ ' + totalStars() + ' of 24</p>';
+  const map = add('', 'div', 'map');
+  STAGES.forEach((s, i) => {
+    add('<span class="place-icon">' + s.icon + '</span><span class="place-name">' + (i + 1) + '. ' + s.name + '</span>' +
+        '<small>' + s.concept + '</small><span class="place-stars">' + ('⭐'.repeat(stars[i] || 0) || '☆☆☆') + '</span>',
+      'button', 'place', () => startStage(i), map);
+  });
+  add('➡️ Chapter 8: Sequences and Progressions', 'button', 'wide', () => { location.href = 'class9-chapter-8.html'; });
+}
+function startStage(i) {
+  stageIdx = i; stepIdx = 0; hearts = 3; replayStage = (stars[i] || 0) > 0;
+  steps = STAGES[i].steps();
+  renderStep();
+}
+function renderStep() {
+  tried = false; solved = false; hud(); say('');
+  const s = STAGES[stageIdx], step = steps[stepIdx];
+  g.innerHTML = '';
+  add('<div class="stage-head"><span>' + s.icon + ' ' + s.name + '</span><span class="stage-count">Step ' + (stepIdx + 1) + ' of ' + steps.length + '</span></div>' +
+      '<div class="pbar"><div class="pfill" style="width:' + Math.round(stepIdx / steps.length * 100) + '%"></div></div>' +
+      '<h3 class="step-title">' + step.title + '</h3><p class="prompt">' + step.prompt + '</p>');
+  const arena = add('', 'div', 'arena');
+  const controls = add('', 'div', 'controls');
+  const api = {
+    nudge: t => { if (!solved) say('💡 ' + t); },
+    bad: t => {
+      if (solved) return;
+      tried = true; hearts--; hud(); say('❌ ' + t);
+      if (hearts <= 0) stageFail();
+    },
+    ok: t => {
+      if (solved) return;
+      solved = true;
+      if (t) { coins += (replayStage || tried) ? 5 : 10; hud(); say('✅ ' + t); confetti(12); }
+      const last = stepIdx === steps.length - 1;
+      const b = add(last ? '🏁 Finish ' + s.name : 'Next ▶', 'button', 'next-btn', () => {
+        if (!last) { stepIdx++; renderStep(); } else finishStage();
+      }, controls);
+      b.focus({ preventScroll: true });
+    }
+  };
+  step.render(arena, api);
+  add('💡 Hint', 'button', 'hint-btn', () => { if (!solved) say('💡 ' + step.hint); }, controls);
+}
+function stageFail() {
+  g.innerHTML = '<div class="emo">💪</div><h3>So close!</h3><p>The gate closed, but every builder tries again. Revisit the pictures — they hold the trick.</p>';
+  say('');
+  add('↻ Try ' + STAGES[stageIdx].name + ' again', 'button', 'wide', () => startStage(stageIdx));
+  add('🏠 Back to the town map', 'button', 'wide', town);
+}
+function finishStage() {
+  const s = STAGES[stageIdx];
+  stars[stageIdx] = Math.max(stars[stageIdx] || 0, hearts);
+  save(); hud(); confetti(26);
+  const allDone = stars.every(v => v > 0);
+  g.innerHTML = '<div class="emo finish-emo">' + s.icon + '</div><h3>' + s.name + ' complete! ' + '⭐'.repeat(hearts) + '</h3>' +
+    '<p class="recap">🧠 <b>Remember:</b> ' + s.recap + '</p>' +
+    '<p class="sub">Town stars: ⭐ ' + totalStars() + ' of 24 · 🪙 ' + coins + '</p>';
+  say(allDone ? '🏆 Congratulations! Town complete — you have ' + totalStars() + ' of 24 stars!' :
+                '✅ ' + s.name + ' complete! You have ' + totalStars() + ' of 24 stars.');
+  const next = (stageIdx + 1) % STAGES.length;
+  add('🚀 Next place: ' + STAGES[next].icon + ' ' + STAGES[next].name, 'button', 'wide', () => startStage(next));
+  add('🏠 Town map', 'button', 'wide', town);
+  add('↻ Replay ' + s.name + ' (new numbers!)', 'button', 'wide', () => startStage(stageIdx));
+  if (allDone) add('➡️ Chapter 8: Sequences and Progressions', 'button', 'wide', () => { location.href = 'class9-chapter-8.html'; });
+}
+
+
 // --- No guest mode (Dibin, 2026-12-27) ---
-// Class 9 Chapter 7: Premium chapter, Class 9 Pack/PIN/Admin/Free Mode after login. Guest = login screen, never play.
+// Class 9 Chapter 7: Probability: Premium, Class 9 Pack/PIN/Admin/Free Mode after login. Guest = login screen, never play.
 function readGateAccess(){try{var school=JSON.parse(localStorage.getItem('dpMathSchoolSession_v1')||'null');if(school&&school.expiresAt&&Date.now()<Number(school.expiresAt))return 'full'}catch(e){}
 try{var rec=JSON.parse(localStorage.getItem('dp3dAccess_v1')||'null');if(rec&&rec.expiresAt&&Date.now()<Number(rec.expiresAt)){if(rec.class9===true)return 'full';return 'premium'}}catch(e){}return 'login'}
-function loginGate(){hud();g.innerHTML='';sayGate('');
-add('🔐','div','num');add('<h2>Login required</h2>🏘️ This game is for registered members. Class 9 Chapter 7 is Premium after login/register.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.');
+function loginGate(){hud();g.innerHTML='';say('');
+add('🔐','div','num');add('<h2>Login required</h2>🏘️ Dice Town is for registered members. Class 9 Chapter 7: Probability is a Premium chapter, like the chapter quiz.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.');
 add('🔐 Login / Register Free','button','wide',()=>{try{sessionStorage.setItem('dpPendingView_v1','class9-town-7')}catch(e){}location.href='./#member-login'});
 add('← Back to DP MATH WORLD','button','wide',()=>{location.href='./'})}
-function premiumGate(){hud();g.innerHTML='';sayGate('');
-add('🔒','div','num');add('<h2>Premium chapter</h2>🏘️ Class 9 Chapter 7 game is a Premium chapter, like the Chapter 7 quiz. Chapters 1–2 are free to play.');
+function premiumGate(){hud();g.innerHTML='';say('');
+add('🔒','div','num');add('<h2>Premium chapter</h2>🏘️ Class 9 Chapter 7: Probability Dice Town is a Premium chapter, like the chapter quiz. Chapters 1–2 are free to play.');
 add('⭐ Go Premium — Class 9 Pack ₹99/month','button','wide',()=>{window.open('https://wa.me/919747955576?text='+encodeURIComponent('Namaste, I want the DP MATH WORLD Class 9 Premium Pack (₹99/month).'),'_blank')});
-add('🆓 Play Chapter 2: Linear Polynomials (Free)','button','wide',()=>{location.href='class9-chapter-2.html'});
+add('🆓 Play Chapter 1 (Free)','button','wide',()=>{location.href='class9-chapter-1.html'});
 add('← Class 9 Chapters','button','wide',()=>{location.href='./#portal'})}
-function gateScreen(){const a=readGateAccess();if(a==='full')renderGame();else if(a==='premium')premiumGate();else loginGate()}
-$('home').onclick=gateScreen;
-
+function gateScreen(){const a=readGateAccess();if(a==='full')town();else if(a==='premium')premiumGate();else loginGate()}
 $('home').onclick=gateScreen;
 gateScreen();
 </script>
-<script src="town-shell.js?v=20261228-townshell1" defer></script><script src="town-audio.js?v=20261228-townshell1" defer></script>
+<script src="town-shell.js?v=20261228-townc9games" defer></script><script src="town-audio.js?v=20261228-townc9games" defer></script>
 </body></html>
