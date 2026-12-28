@@ -2034,17 +2034,19 @@
       padding:1.05rem 1.3rem; font-size:1.08rem; line-height:1.7; margin:1rem 0; color:#e2e8f0;
       box-shadow:inset 0 1px 0 rgba(255,255,255,.1); }
     .rq-rules strong { color:#f5c542; }
-    .rq-layout { display:grid; grid-template-columns:320px 1fr; gap:1.6rem; align-items:start; }
+    .rq-layout { display:grid; grid-template-columns:minmax(380px,420px) 1fr; gap:1.6rem; align-items:start; }
     .rq-score { border:1px solid rgba(255,255,255,.22); border-radius:20px; overflow:hidden;
       background:rgba(255,255,255,.07); color:#f8fafc; box-shadow:0 18px 44px rgba(2,6,23,.5);
       backdrop-filter:blur(8px); }
+    .rq-score-wrap { width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
     .rq-score h3 { margin:0; padding:.85rem 1.1rem; font-size:1.1rem; letter-spacing:.02em;
       background:linear-gradient(92deg,rgba(255,153,19,.9),rgba(245,197,66,.9)); color:#1a1000; }
-    .rq-score table { width:100%; border-collapse:collapse; font-size:1.05rem; }
-    .rq-score th, .rq-score td { padding:.75rem .6rem; text-align:center; border-top:1px solid rgba(255,255,255,.14); }
-    .rq-score th { color:#a5b4fc; font-size:.78rem; text-transform:uppercase; letter-spacing:.06em; }
-    .rq-score td.rq-house-name { text-align:left; font-weight:800; }
-    .rq-score td:last-child { font-weight:900; font-size:1.2rem; color:#f5c542; }
+    .rq-score table { width:100%; border-collapse:collapse; font-size:.98rem; }
+    .rq-score th, .rq-score td { padding:.72rem .5rem; text-align:center; border-top:1px solid rgba(255,255,255,.14); white-space:nowrap; }
+    .rq-score th { color:#a5b4fc; font-size:.76rem; text-transform:uppercase; letter-spacing:.04em; }
+    .rq-score td.rq-house-name { text-align:left; font-weight:800; padding-left:.75rem; }
+    .rq-score td:last-child { font-weight:900; font-size:1.16rem; color:#f5c542; padding-right:.75rem; }
+    .rq-lbl-short { display:none; }
     .rq-score tr.rq-turn { outline:3px solid #f5c542; outline-offset:-3px; background:rgba(245,197,66,.18);
       box-shadow:inset 0 0 24px rgba(245,197,66,.25); }
     .rq-dot { display:inline-block; width:15px; height:15px; border-radius:50%; margin-right:.5rem;
@@ -2102,10 +2104,21 @@
       .rq-celebrate, .rq-encourage, .rq-points-pop, .rq-trophy { animation:none; }
       .rq-option:hover:not(:disabled), .rq-big-btn:hover { transform:none; }
     }
-    @media (max-width:860px) {
+    @media (max-width:960px) {
       .rq-layout { grid-template-columns:1fr; }
+    }
+    @media (max-width:860px) {
       .rq-options { grid-template-columns:1fr; }
       .rq-card { padding:1.4rem 1.05rem 1.6rem; border-radius:20px; }
+    }
+    @media (max-width:480px) {
+      .rq-score table { font-size:.88rem; }
+      .rq-score th, .rq-score td { padding:.6rem .35rem; }
+      .rq-score td.rq-house-name { padding-left:.55rem; }
+      .rq-score td:last-child { padding-right:.55rem; font-size:1.05rem; }
+      .rq-dot { width:11px; height:11px; margin-right:.35rem; }
+      .rq-lbl-full { display:none; }
+      .rq-lbl-short { display:inline; }
     }
   </style>
 <style>/*dpAdminPhone*/@media(max-width:640px){#adminRankingsCard{padding:.8rem}.grade-tab-nav{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:.35rem}.grade-tab-nav::-webkit-scrollbar{display:none}.grade-tab-btn{flex:0 0 auto;white-space:nowrap}#paymentModeCard,#adminPreviewCard{padding:.8rem!important}#adminRankingsCard h3{font-size:1.05rem!important}}</style></head>
@@ -12503,9 +12516,12 @@ if (typeof module !== "undefined" && module.exports) {
           rqEsc(h.name) + crown + "</td><td>" + r.correct + "</td><td>" + r.wrong +
           "</td><td><strong" + (h.id === popHouseId ? ' class="rq-points-pop"' : "") + ">" + r.points + "</strong></td></tr>";
       }).join("");
-      return '<div class="rq-score"><h3>🏆 Score Table</h3><table>' +
-        "<tr><th style=\"text-align:left\">House</th><th>✓ Correct</th><th>✗ Wrong</th><th>Points</th></tr>" +
-        rows + "</table></div>";
+      return '<div class="rq-score"><h3>🏆 Score Table</h3><div class="rq-score-wrap"><table>' +
+        '<tr><th style="text-align:left;padding-left:.75rem">House</th>' +
+        '<th><span class="rq-lbl-full">✓ Correct</span><span class="rq-lbl-short">✓</span></th>' +
+        '<th><span class="rq-lbl-full">✗ Wrong</span><span class="rq-lbl-short">✗</span></th>' +
+        '<th style="padding-right:.75rem"><span class="rq-lbl-full">Points</span><span class="rq-lbl-short">Pts</span></th></tr>' +
+        rows + "</table></div></div>";
     }
     function rqRenderStart() {
       rqStopTimer(); rqSetPlaying(false); rqState = null;
