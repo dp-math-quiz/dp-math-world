@@ -2293,7 +2293,7 @@
         <div class="lp-tile"><span class="lp-status lp-status-live">AVAILABLE</span><h4>Class 9</h4><p>Ganita Manjari Part 1 and Part 2 — all 14 chapters live (2,100 questions: 50 Easy + 50 Moderate + 50 Difficult per chapter).</p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpGoPortalLogin('external', false, 'class9')">Login to Practice</button></div></div>
         <div class="lp-tile"><span class="lp-status lp-status-live">BOARD SPECIAL</span><h4>Class 10</h4><p>All 14 chapters live — <strong>200 questions per chapter</strong> (50 Easy + 75 Moderate + 75 Difficult = 2,800), case-based &amp; assertion-reason board pattern, Board Focus weightage, full-syllabus mock and formula revision cards.</p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpGoPortalLogin('external', false, 'class10')">Login to Practice</button></div></div>
         <div class="lp-tile" id="class-11"><span class="lp-status lp-status-live">AVAILABLE</span><h4>Class 11</h4><p>Senior Secondary NCERT Maths — all 14 chapters live (<strong>1,400 questions</strong>: 33 Easy + 34 Moderate + 33 Difficult per chapter), covering Sets, Trigonometry, Complex Numbers, P&amp;C, Binomial Theorem, Conic Sections, Limits &amp; Derivatives, Statistics &amp; Probability, with formula guides.</p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpGoPortalLogin('external', false, 'class11')">Login to Practice</button></div></div>
-        <div class="lp-tile lp-tile-featured" id="class-12"><span class="lp-status lp-status-live">BOARD SPECIAL</span><h4>Class 12</h4><p>Board Special NCERT Maths — all 13 chapters live (<strong>1,300 questions</strong>: 33 Easy + 34 Moderate + 33 Difficult per chapter), covering Relations &amp; Functions, ITF, Matrices, Determinants, Calculus, Vectors, 3D Geometry, Linear Programming &amp; Probability, with formula guides.</p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpGoPortalLogin('external', false, 'class12')">Login to Practice</button></div></div>
+        <div class="lp-tile lp-tile-featured" id="class-12"><span class="lp-status lp-status-live">BOARD SPECIAL</span><h4>Class 12</h4><p>Board Special NCERT Maths — all 13 chapters live (<strong>1,300 questions</strong>: 33 Easy + 34 Moderate + 33 Difficult per chapter), plus a <strong>40-Q Full-Syllabus Board Mock</strong> weighted to the official CBSE 80-mark blueprint (Calculus 35 • Vectors &amp; 3D 14 • Algebra 10 • Relations &amp; ITF 8 • Probability 8 • LPP 5) and SVG infographic formula guides.</p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="lpGoPortalLogin('external', false, 'class12')">Login to Practice</button></div></div>
         <div class="lp-tile" id="kerala-scert-9-card"><span class="lp-status lp-status-live">LIVE · EN &amp; മലയാളം മീഡിയം</span><h4>Kerala SCERT — Class 9</h4><p>Latest SCERT Kerala textbook-aligned Maths practice in <strong>English Medium &amp; മലയാളം മീഡിയം</strong> with step-by-step explanations.</p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="dpOpenScert('class9')">▶ Open Class 9</button></div></div>
         <div class="lp-tile lp-tile-featured" id="kerala-sslc-card"><span class="lp-status lp-status-live">BOARD SPECIAL · EN &amp; മലയാളം മീഡിയം</span><h4>Kerala SSLC</h4><p>Dedicated <strong>SSLC</strong> Maths practice aligned to the latest SCERT Kerala textbook in <strong>English Medium &amp; മലയാളം മീഡിയം</strong>.</p><div class="lp-tile-actions"><button type="button" class="lp-btn lp-btn-primary lp-btn-small" onclick="dpOpenScert('sslc')">▶ Open SSLC</button></div></div>
       </div>
@@ -6725,6 +6725,19 @@
         container.appendChild(banner);
       }
       const schoolControlsApply = isSchoolPinStudent();
+      const class12MockCard = {
+        id: "BOARD_MOCK_12",
+        part: 1,
+        board: true,
+        boardMock: true,
+        grade: 12,
+        name: "🏆 Full-Syllabus Board Mock (40 Qs, CBSE Weightage)",
+        active: true,
+        totalInBank: 1300,
+        testCount: 40,
+        blueprint: { 1: 2, 2: 2, 3: 2, 4: 3, 5: 4, 6: 3, 7: 4, 8: 2, 9: 4, 10: 3, 11: 4, 12: 3, 13: 4 },
+        revision: "CBSE Class 12 (041) 80-Mark Blueprint — Relations & ITF: 8 marks (4 Qs) • Algebra: 10 marks (5 Qs) • Calculus: 35 marks (17 Qs) • Vectors & 3D: 14 marks (7 Qs) • Linear Programming: 5 marks (3 Qs) • Probability: 8 marks (4 Qs). Freshly drawn from all 1,300 NCERT MCQs every attempt!"
+      };
       let groups = [];
       if (isMember) {
         groups = [
@@ -6738,7 +6751,7 @@
           { title: "📗 Class 9 — Ganita Manjari Part 2", grade: 9, chapters: (typeof GRADE_9_PART2_CHAPTERS !== "undefined" ? GRADE_9_PART2_CHAPTERS : []) },
           { title: "🎓 Class 10 — Board Special (200/chapter)", grade: 10, chapters: (typeof GRADE_10_CHAPTERS !== "undefined" ? GRADE_10_CHAPTERS.concat([{ id: "BOARD_MOCK", part: 1, board: true, boardMock: true, name: "🏆 Full-Syllabus Board Mock (40 Qs, Mixed Chapters)", active: true, totalInBank: 2800, testCount: 40, revision: "Mixed chapters in CBSE unit proportion. Timed like the board Section A + case-based practice." }]) : []) },
           { title: "📐 Class 11 — Senior Secondary NCERT (100/chapter)", grade: 11, chapters: (typeof GRADE_11_CHAPTERS !== "undefined" ? GRADE_11_CHAPTERS : []) },
-          { title: "🎓 Class 12 — Senior Secondary Board Special (100/chapter)", grade: 12, chapters: (typeof GRADE_12_CHAPTERS !== "undefined" ? GRADE_12_CHAPTERS : []) }
+          { title: "🎓 Class 12 — Senior Secondary Board Special (100/chapter)", grade: 12, chapters: (typeof GRADE_12_CHAPTERS !== "undefined" ? GRADE_12_CHAPTERS.concat([class12MockCard]) : []) }
         ].filter(group => visiblePacks.has("class" + group.grade));
       } else if (activeStudent && String(activeStudent.grade) === "5" && typeof GRADE_5_CHAPTERS !== "undefined") {
         groups = [{ title: "🌼 Maths Mela — All 15 Chapters", grade: 5, chapters: GRADE_5_CHAPTERS }];
@@ -6747,7 +6760,7 @@
       } else if (activeStudent && String(activeStudent.grade) === "11" && typeof GRADE_11_CHAPTERS !== "undefined") {
         groups = [{ title: "📐 NCERT Class 11 — All 14 Chapters", grade: 11, chapters: GRADE_11_CHAPTERS }];
       } else if (activeStudent && String(activeStudent.grade) === "12" && typeof GRADE_12_CHAPTERS !== "undefined") {
-        groups = [{ title: "🎓 NCERT Class 12 — All 13 Chapters", grade: 12, chapters: GRADE_12_CHAPTERS }];
+        groups = [{ title: "🎓 NCERT Class 12 — All 13 Chapters + Board Mock", grade: 12, chapters: GRADE_12_CHAPTERS.concat([class12MockCard]) }];
       } else if (activeStudent && String(activeStudent.grade) === "10" && typeof GRADE_10_CHAPTERS !== "undefined") {
         groups = [{ title: "🎓 Board Special — 200 Questions per Chapter", grade: 10, chapters: GRADE_10_CHAPTERS.concat([{ id: "BOARD_MOCK", part: 1, board: true, boardMock: true, name: "🏆 Full-Syllabus Board Mock (40 Qs, Mixed Chapters)", active: true, totalInBank: 2800, testCount: 40, revision: "Mixed chapters in CBSE unit proportion." }]) }];
       } else if (activeStudent && String(activeStudent.grade) === "9" && typeof GRADE_9_CHAPTERS !== "undefined") {
@@ -7404,6 +7417,24 @@
       const filtered = fullBank.filter(q => q.difficulty === level);
       return filtered.length >= count ? filtered : fullBank;
     }
+    function pickBoardMockBank(gradeBank, chapterDef, count) {
+      const flat = Object.keys(gradeBank).reduce((acc, k) => acc.concat(gradeBank[k] || []), []);
+      const bp = chapterDef && chapterDef.blueprint;
+      if (!bp) return levelFilteredBank(flat, count);
+      const bpTotal = Object.keys(bp).reduce((s, k) => s + bp[k], 0);
+      if (count < bpTotal) return levelFilteredBank(flat, count);
+      const level = getSelectedQuizLevel();
+      selectedQuizLevel = level;
+      const picked = [];
+      Object.keys(bp).forEach(function (cid) {
+        const quota = bp[cid];
+        const chPool = (gradeBank[cid] || []).slice();
+        const leveled = level === "mixed" ? chPool : chPool.filter(q => q.difficulty === level);
+        const usable = leveled.length >= quota ? leveled : chPool;
+        shuffleArrayGeneric(usable).slice(0, quota).forEach(q => picked.push(q));
+      });
+      return picked.length >= count ? shuffleArrayGeneric(picked) : levelFilteredBank(flat, count);
+    }
     function levelLabel() {
       return { easy: "Easy", moderate: "Moderate", difficult: "Difficult", mixed: "Mixed" }[selectedQuizLevel] || "Mixed";
     }
@@ -7528,7 +7559,9 @@
         ? ctetSourceBank()
         : (gradeBank[selectedChapter.id] || []);
       if (!(await claimDailyFreeQuizIfNeeded(selectedChapter))) return;
-      const fullBank = levelFilteredBank(sourceBank, 3);
+      const fullBank = selectedChapter.boardMock && selectedChapter.blueprint
+        ? pickBoardMockBank(gradeBank, selectedChapter, 3)
+        : levelFilteredBank(sourceBank, 3);
       launchQuizWithBank(fullBank, 3, "🧪 PRACTICE DEMO ROUND (Scores are not recorded)", "#fef3c7", "#fde68a", "#92400e", "🧪 DEMO");
     }
 
@@ -7566,7 +7599,9 @@
         : (gradeBank[selectedChapter.id] || []);
       if (!(await claimDailyFreeQuizIfNeeded(selectedChapter))) return;
       const qCount = freeTierQuestionCap(selectedChapter, selectedChapter.testCount || 20);
-      const fullBank = levelFilteredBank(sourceBank, qCount);
+      const fullBank = selectedChapter.boardMock && selectedChapter.blueprint
+        ? pickBoardMockBank(gradeBank, selectedChapter, qCount)
+        : levelFilteredBank(sourceBank, qCount);
       launchQuizWithBank(fullBank, qCount, "🔒 OFFICIAL ASSESSMENT LOCKED (No going back)", "#fee2e2", "#fca5a5", "#991b1b", "🔒 LOCKED");
     }
 
