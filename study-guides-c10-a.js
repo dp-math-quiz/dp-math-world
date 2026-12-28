@@ -18,6 +18,60 @@
       topics: ['Terms & Degree', 'Graph Zeroes', 'α+β & αβ', 'Forming Quadratic', 'Self-Checks'],
       html: function () {
         return '' +
+        '<div class="sr-svg-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 278" style="width:100%;max-width:640px;height:auto;display:block;margin:.6rem auto;border-radius:14px;" role="img" aria-label="Class 10 Chapter 2 Polynomials 1-Page Board Exam Revision Poster">' +
+          '<rect x="1" y="1" width="638" height="276" rx="13" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>' +
+          '<rect x="14" y="12" width="612" height="40" rx="9" fill="#0f234c"/>' +
+          '<text x="320" y="27" text-anchor="middle" fill="#fde68a" font-size="9.5" font-weight="800" letter-spacing="1">CLASS 10 BOARD • 1-PAGE REVISION POSTER</text>' +
+          '<text x="320" y="45" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="800">Ch 2 · Polynomials — Zeroes, Vieta Formulas &amp; Graphs</text>' +
+          /* Row 1 Left: Key Formulas */
+          '<rect x="16" y="62" width="298" height="96" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>' +
+          '<rect x="16" y="62" width="298" height="22" rx="9" fill="#dbeafe"/>' +
+          '<text x="165" y="77" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="800">KEY FORMULAS  (ax² + bx + c,  a ≠ 0)</text>' +
+          '<text x="28" y="100" fill="#0f172a" font-size="11.5" font-weight="800">Sum of zeroes:   α + β = −b / a</text>' +
+          '<text x="28" y="118" fill="#0f172a" font-size="11.5" font-weight="800">Product:   α · β = c / a</text>' +
+          '<text x="28" y="135" fill="#1e3a8a" font-size="11" font-weight="800">Form p(x):   k[x² − (α+β)x + αβ]</text>' +
+          '<text x="28" y="151" fill="#334155" font-size="10.5" font-weight="700">Identity:  α² + β² = (α+β)² − 2αβ</text>' +
+          /* Row 1 Right: 3 Graph Cases */
+          '<rect x="326" y="62" width="298" height="96" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>' +
+          '<rect x="326" y="62" width="298" height="22" rx="9" fill="#fde68a"/>' +
+          '<text x="475" y="77" text-anchor="middle" fill="#92400e" font-size="10.5" font-weight="800">GRAPH ZEROES = x-AXIS HITS</text>' +
+          /* mini parabola 1: 2 hits */
+          '<line x1="340" y1="120" x2="418" y2="120" stroke="#475569" stroke-width="1.3"/>' +
+          '<path d="M349 93 Q379 144 409 93" fill="none" stroke="#2563eb" stroke-width="2.2"/>' +
+          '<circle cx="364" cy="120" r="3" fill="#dc2626"/><circle cx="394" cy="120" r="3" fill="#dc2626"/>' +
+          '<text x="379" y="136" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">2 zeroes</text>' +
+          /* mini parabola 2: 1 hit */
+          '<line x1="436" y1="120" x2="514" y2="120" stroke="#475569" stroke-width="1.3"/>' +
+          '<path d="M445 91 Q475 149 505 91" fill="none" stroke="#b45309" stroke-width="2.2"/>' +
+          '<circle cx="475" cy="120" r="3" fill="#dc2626"/>' +
+          '<text x="475" y="136" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">1 zero</text>' +
+          /* mini parabola 3: 0 hits */
+          '<line x1="532" y1="120" x2="610" y2="120" stroke="#475569" stroke-width="1.3"/>' +
+          '<path d="M541 90 Q571 130 601 90" fill="none" stroke="#dc2626" stroke-width="2.2"/>' +
+          '<text x="571" y="136" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">0 zeroes</text>' +
+          '<text x="475" y="151" text-anchor="middle" fill="#0f172a" font-size="9.8" font-weight="800">a &gt; 0 ⇒ opens UP (∪)   |   a &lt; 0 ⇒ opens DOWN (∩)</text>' +
+          /* Row 2: 4-step flow */
+          '<rect x="16" y="168" width="608" height="58" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>' +
+          '<text x="320" y="183" text-anchor="middle" fill="#166534" font-size="10" font-weight="800">FASTEST 4-STEP BOARD SOLVING FLOW</text>' +
+          '<rect x="28" y="189" width="126" height="30" rx="7" fill="#ffffff" stroke="#16a34a" stroke-width="1.4"/>' +
+          '<text x="91" y="202" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="800">1. Reorder</text>' +
+          '<text x="91" y="214" text-anchor="middle" fill="#334155" font-size="9" font-weight="700">ax² + bx + c</text>' +
+          '<text x="165" y="209" text-anchor="middle" fill="#166534" font-size="14" font-weight="900">→</text>' +
+          '<rect x="176" y="189" width="132" height="30" rx="7" fill="#ffffff" stroke="#16a34a" stroke-width="1.4"/>' +
+          '<text x="242" y="202" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="800">2. Split Middle</text>' +
+          '<text x="242" y="214" text-anchor="middle" fill="#334155" font-size="9" font-weight="700">p·q = ac,  p+q = b</text>' +
+          '<text x="319" y="209" text-anchor="middle" fill="#166534" font-size="14" font-weight="900">→</text>' +
+          '<rect x="330" y="189" width="132" height="30" rx="7" fill="#ffffff" stroke="#16a34a" stroke-width="1.4"/>' +
+          '<text x="396" y="202" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="800">3. Find α &amp; β</text>' +
+          '<text x="396" y="214" text-anchor="middle" fill="#334155" font-size="9" font-weight="700">Each factor = 0</text>' +
+          '<text x="473" y="209" text-anchor="middle" fill="#166534" font-size="14" font-weight="900">→</text>' +
+          '<rect x="484" y="189" width="128" height="30" rx="7" fill="#ffffff" stroke="#16a34a" stroke-width="1.4"/>' +
+          '<text x="548" y="202" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="800">4. Verify</text>' +
+          '<text x="548" y="214" text-anchor="middle" fill="#334155" font-size="9" font-weight="700">−b/a &amp; c/a check</text>' +
+          /* Row 3: Conditions bar */
+          '<rect x="16" y="236" width="608" height="30" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>' +
+          '<text x="320" y="255" text-anchor="middle" fill="#0f172a" font-size="10.2" font-weight="800">VALIDITY: Variable powers = whole numbers (0, 1, 2…)  |  NO √x, 1/x, x⁻¹  |  Max zeroes = degree n</text>' +
+        '</svg></div>' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">1</span><div><h4>What is a Polynomial? (Term &amp; Degree Anatomy)</h4><p>A polynomial combines constants and variables using <strong>+, −, ×</strong> where every variable exponent is a <strong>whole number (0, 1, 2, 3…)</strong>.</p></div></div>' +
           '<div class="sr-two-col">' +
             '<div class="sr-mini-card is-blue"><h5>✅ Valid Polynomials</h5><p><code>5x² − 3x + 7</code> (degree 2)<br><code>√3·x + 2</code> (constant √3 is fine!)<br><code>8</code> (constant polynomial, degree 0)</p></div>' +
@@ -63,6 +117,7 @@
             '<li>Verify: <code>3/2 − 1/3 = 7/6 = −(−7)/6</code> ✓ &nbsp;|&nbsp; <code>(3/2)(−1/3) = −1/2 = −3/6</code> ✓.</li>' +
           '</ol></div>' +
           '<div class="sr-callout is-red"><strong>⚠️ Common Board Trap:</strong> Questions often shuffle the order (like <code>6x² − 3 − 7x</code>)! Always rearrange to <strong>ax² + bx + c</strong> before picking a, b, c. Also remember useful identity: <strong>α² + β² = (α+β)² − 2αβ</strong>.</div>' +
+          '<div class="sr-callout is-red"><strong>⚠️ Board Exam Trap / Memory Trick:</strong> In <code>k[x² − Sx + P]</code>, students often forget the <strong>minus sign</strong> before <code>S</code> (sum). Also, a non-zero constant like <code>8</code> has degree <strong>0</strong>, while the zero polynomial <code>0</code> has <strong>undefined</strong> degree!<br><strong style="color:#92400e;">💡 Memory Trick:</strong> Chant <em>“Minus-B over A for Sum, Plus-C over A for Product”</em> (<code>α+β = −b/a</code>, <code>αβ = c/a</code>).</div>' +
         '</section>' +
 
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">4</span><div><h4>Self-Check (Tap to Reveal Answer!)</h4></div></div>' +
@@ -84,6 +139,55 @@
       topics: ['3 Graph Cases', 'Ratio Table', 'Substitution', 'Elimination', 'Word Problems'],
       html: function () {
         return '' +
+        '<div class="sr-svg-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 278" style="width:100%;max-width:640px;height:auto;display:block;margin:.6rem auto;border-radius:14px;" role="img" aria-label="Class 10 Chapter 3 Pair of Linear Equations 1-Page Board Exam Revision Poster">' +
+          '<rect x="1" y="1" width="638" height="276" rx="13" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>' +
+          '<rect x="14" y="12" width="612" height="40" rx="9" fill="#0f234c"/>' +
+          '<text x="320" y="27" text-anchor="middle" fill="#fde68a" font-size="9.5" font-weight="800" letter-spacing="1">CLASS 10 BOARD • 1-PAGE REVISION POSTER</text>' +
+          '<text x="320" y="45" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="800">Ch 3 · Pair of Linear Equations — Ratios, Graphs &amp; Methods</text>' +
+          /* Row 1: 3 Graph/Ratio Cases */
+          '<rect x="16" y="62" width="196" height="102" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>' +
+          '<text x="114" y="79" text-anchor="middle" fill="#14532d" font-size="10.5" font-weight="800">INTERSECTING · 1 Sol</text>' +
+          '<line x1="60" y1="122" x2="168" y2="87" stroke="#15803d" stroke-width="2.4"/>' +
+          '<line x1="60" y1="90" x2="168" y2="122" stroke="#2563eb" stroke-width="2.4"/>' +
+          '<circle cx="114" cy="105" r="4" fill="#dc2626"/>' +
+          '<text x="114" y="140" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">a₁/a₂ ≠ b₁/b₂</text>' +
+          '<text x="114" y="156" text-anchor="middle" fill="#166534" font-size="9.5" font-weight="700">Consistent (Independent)</text>' +
+
+          '<rect x="222" y="62" width="196" height="102" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>' +
+          '<text x="320" y="79" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="800">COINCIDENT · ∞ Sol</text>' +
+          '<line x1="266" y1="121" x2="374" y2="89" stroke="#1e3a8a" stroke-width="4.5"/>' +
+          '<line x1="266" y1="121" x2="374" y2="89" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6,5"/>' +
+          '<text x="320" y="140" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="800">a₁/a₂ = b₁/b₂ = c₁/c₂</text>' +
+          '<text x="320" y="156" text-anchor="middle" fill="#1e40af" font-size="9.5" font-weight="700">Consistent (Dependent)</text>' +
+
+          '<rect x="428" y="62" width="196" height="102" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>' +
+          '<text x="526" y="79" text-anchor="middle" fill="#991b1b" font-size="10.5" font-weight="800">PARALLEL · NO Sol</text>' +
+          '<line x1="472" y1="112" x2="580" y2="86" stroke="#991b1b" stroke-width="2.4"/>' +
+          '<line x1="472" y1="126" x2="580" y2="100" stroke="#2563eb" stroke-width="2.4"/>' +
+          '<text x="526" y="140" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="800">a₁/a₂ = b₁/b₂ ≠ c₁/c₂</text>' +
+          '<text x="526" y="156" text-anchor="middle" fill="#b91c1c" font-size="9.5" font-weight="700">Inconsistent (No common pt)</text>' +
+          /* Row 2: Elimination Flow */
+          '<rect x="16" y="174" width="608" height="54" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>' +
+          '<text x="320" y="188" text-anchor="middle" fill="#92400e" font-size="10" font-weight="800">ELIMINATION STEP FLOW  (FASTEST METHOD FOR BOARDS)</text>' +
+          '<rect x="28" y="193" width="128" height="28" rx="7" fill="#ffffff" stroke="#d97706" stroke-width="1.3"/>' +
+          '<text x="92" y="206" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">1. Align Terms</text>' +
+          '<text x="92" y="217" text-anchor="middle" fill="#334155" font-size="8.6" font-weight="700">ax + by + c = 0</text>' +
+          '<text x="166" y="211" text-anchor="middle" fill="#b45309" font-size="13" font-weight="900">→</text>' +
+          '<rect x="176" y="193" width="130" height="28" rx="7" fill="#ffffff" stroke="#d97706" stroke-width="1.3"/>' +
+          '<text x="241" y="206" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">2. Match Coeff.</text>' +
+          '<text x="241" y="217" text-anchor="middle" fill="#334155" font-size="8.6" font-weight="700">LCM of x or y</text>' +
+          '<text x="317" y="211" text-anchor="middle" fill="#b45309" font-size="13" font-weight="900">→</text>' +
+          '<rect x="328" y="193" width="132" height="28" rx="7" fill="#ffffff" stroke="#d97706" stroke-width="1.3"/>' +
+          '<text x="394" y="206" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">3. S-S / O-A Rule</text>' +
+          '<text x="394" y="217" text-anchor="middle" fill="#334155" font-size="8.6" font-weight="700">Same: −  |  Opp: +</text>' +
+          '<text x="471" y="211" text-anchor="middle" fill="#b45309" font-size="13" font-weight="900">→</text>' +
+          '<rect x="482" y="193" width="130" height="28" rx="7" fill="#ffffff" stroke="#d97706" stroke-width="1.3"/>' +
+          '<text x="547" y="206" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">4. Plug &amp; Verify</text>' +
+          '<text x="547" y="217" text-anchor="middle" fill="#334155" font-size="8.6" font-weight="700">Check both eqns!</text>' +
+          /* Row 3: Word Problem Setups */
+          '<rect x="16" y="237" width="608" height="29" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>' +
+          '<text x="320" y="255" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="800">SETUPS:  2-digit = 10x+y (rev: 10y+x)  |  Fixed+Rate = x + k·y  |  Fraction = x/y  |  Ages = x±n, y±n</text>' +
+        '</svg></div>' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">1</span><div><h4>Three Possible Pictures of Two Lines (SVG!)</h4><p>Each equation <code>a₁x + b₁y + c₁ = 0</code> draws a <strong>straight line</strong>. Two lines in a plane behave in only 3 ways:</p></div></div>' +
           '<div class="sr-svg-box"><svg viewBox="0 0 680 155" width="100%" role="img" aria-label="Intersecting, Coincident and Parallel lines">' +
             '<rect x="10" y="10" width="206" height="135" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>' +
@@ -127,6 +231,7 @@
             '<tr><td><strong>Fractions</strong></td><td>Let fraction = <strong>x / y</strong>; update numerator/denominator separately</td></tr>' +
           '</tbody></table>' +
           '<div class="sr-callout is-red"><strong>⚠️ Common Trap:</strong> Move constants to the <strong>same side</strong> in both equations before comparing <code>c₁/c₂</code>!</div>' +
+          '<div class="sr-callout is-red"><strong>⚠️ Board Exam Trap / Memory Trick:</strong> When subtracting equations in elimination, flip the sign of <strong>EVERY</strong> term in Eq 2 (including the constant!). And <code>a₁/a₂ = b₁/b₂ ≠ c₁/c₂</code> means <strong>NO solution</strong> even though the first two ratios match.<br><strong style="color:#92400e;">💡 Memory Trick:</strong> <strong>“S-S, O-A”</strong> — <strong>S</strong>ame sign → <strong>S</strong>ubtract; <strong>O</strong>pposite signs → <strong>A</strong>dd!</div>' +
         '</section>' +
 
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">4</span><div><h4>Self-Check (Tap to Reveal Answer!)</h4></div></div>' +
@@ -147,6 +252,49 @@
       topics: ['ax²+bx+c=0', 'Factorisation', 'Quadratic Formula', 'Discriminant D', 'Word Problems'],
       html: function () {
         return '' +
+        '<div class="sr-svg-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 278" style="width:100%;max-width:640px;height:auto;display:block;margin:.6rem auto;border-radius:14px;" role="img" aria-label="Class 10 Chapter 4 Quadratic Equations 1-Page Board Exam Revision Poster">' +
+          '<rect x="1" y="1" width="638" height="276" rx="13" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>' +
+          '<rect x="14" y="12" width="612" height="40" rx="9" fill="#0f234c"/>' +
+          '<text x="320" y="27" text-anchor="middle" fill="#fde68a" font-size="9.5" font-weight="800" letter-spacing="1">CLASS 10 BOARD • 1-PAGE REVISION POSTER</text>' +
+          '<text x="320" y="45" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="800">Ch 4 · Quadratic Equations — Formula, Discriminant &amp; Roots</text>' +
+          /* Row 1: Formula Card */
+          '<rect x="16" y="62" width="608" height="58" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>' +
+          '<text x="320" y="81" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="800">STANDARD FORM:   ax² + bx + c = 0   (a ≠ 0)   ·   SRIDHARACHARYA FORMULA</text>' +
+          '<text x="320" y="106" text-anchor="middle" fill="#0f172a" font-size="14.5" font-weight="900">x = [ −b ± √(b² − 4ac) ] / 2a     |     D = b² − 4ac</text>' +
+          /* Row 2: 3 Discriminant Cases */
+          '<rect x="16" y="130" width="196" height="68" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>' +
+          '<text x="114" y="152" text-anchor="middle" fill="#14532d" font-size="15" font-weight="900">D &gt; 0</text>' +
+          '<text x="114" y="170" text-anchor="middle" fill="#0f172a" font-size="10.8" font-weight="800">2 Distinct Real Roots</text>' +
+          '<text x="114" y="186" text-anchor="middle" fill="#166534" font-size="9.5" font-weight="700">Perfect □ D ⇒ Rational</text>' +
+
+          '<rect x="222" y="130" width="196" height="68" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>' +
+          '<text x="320" y="152" text-anchor="middle" fill="#92400e" font-size="15" font-weight="900">D = 0</text>' +
+          '<text x="320" y="170" text-anchor="middle" fill="#0f172a" font-size="10.8" font-weight="800">2 Equal Real Roots</text>' +
+          '<text x="320" y="186" text-anchor="middle" fill="#b45309" font-size="9.5" font-weight="700">Both roots = −b / 2a</text>' +
+
+          '<rect x="428" y="130" width="196" height="68" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>' +
+          '<text x="526" y="152" text-anchor="middle" fill="#991b1b" font-size="15" font-weight="900">D &lt; 0</text>' +
+          '<text x="526" y="170" text-anchor="middle" fill="#0f172a" font-size="10.8" font-weight="800">No Real Roots</text>' +
+          '<text x="526" y="186" text-anchor="middle" fill="#b91c1c" font-size="9.5" font-weight="700">√(negative) is not real</text>' +
+          /* Row 3: Solving Flow */
+          '<rect x="16" y="208" width="608" height="58" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/>' +
+          '<text x="320" y="223" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="800">BOARD SOLVING &amp; WORD-PROBLEM FLOW</text>' +
+          '<rect x="28" y="229" width="128" height="29" rx="7" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.3"/>' +
+          '<text x="92" y="242" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">1. Standard Form</text>' +
+          '<text x="92" y="253" text-anchor="middle" fill="#334155" font-size="8.6" font-weight="700">Set RHS = 0</text>' +
+          '<text x="166" y="248" text-anchor="middle" fill="#334155" font-size="13" font-weight="900">→</text>' +
+          '<rect x="176" y="229" width="130" height="29" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>' +
+          '<text x="241" y="242" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">2. Compute D</text>' +
+          '<text x="241" y="253" text-anchor="middle" fill="#334155" font-size="8.6" font-weight="700">Bracket (−b)²!</text>' +
+          '<text x="317" y="248" text-anchor="middle" fill="#334155" font-size="13" font-weight="900">→</text>' +
+          '<rect x="328" y="229" width="132" height="29" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.3"/>' +
+          '<text x="394" y="242" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">3. Factor / Formula</text>' +
+          '<text x="394" y="253" text-anchor="middle" fill="#334155" font-size="8.6" font-weight="700">Split or Sridharacharya</text>' +
+          '<text x="471" y="248" text-anchor="middle" fill="#334155" font-size="13" font-weight="900">→</text>' +
+          '<rect x="482" y="229" width="130" height="29" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3"/>' +
+          '<text x="547" y="242" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">4. Check Validity</text>' +
+          '<text x="547" y="253" text-anchor="middle" fill="#334155" font-size="8.6" font-weight="700">Reject −ve age/speed</text>' +
+        '</svg></div>' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">1</span><div><h4>Standard Form &amp; Sridharacharya Quadratic Formula</h4><p>Any equation of degree 2 written as <strong>ax² + bx + c = 0</strong> (<em>a ≠ 0</em>) has roots:</p></div></div>' +
           '<div class="sr-formula-banner">x = [ −b ± √(b² − 4ac) ] / 2a &nbsp;&nbsp;|&nbsp;&nbsp; Discriminant D = b² − 4ac</div>' +
           '<div class="sr-callout is-gold"><strong>🇮🇳 Indian Heritage:</strong> Ancient Indian mathematician <strong>Sridharacharya</strong> derived this exact formula centuries before Europe!</div>' +
@@ -175,6 +323,7 @@
             '<li><code>x = [7 ± √25] / 4 = [7 ± 5] / 4</code> → <strong>x = 12/4 = 3</strong> or <strong>x = 2/4 = 1/2</strong> ✓.</li>' +
           '</ol></div>' +
           '<div class="sr-callout is-red"><strong>⚠️ Common Trap:</strong> In word problems (age, length, speed), ALWAYS <strong>reject negative values</strong> if length/age/speed cannot be negative! And never cancel <code>x</code> from both sides (you lose the root <code>x = 0</code>!).</div>' +
+          '<div class="sr-callout is-red"><strong>⚠️ Board Exam Trap / Memory Trick:</strong> Always wrap negative <code>b</code> in brackets: for <code>b = −7</code>, write <code>(−7)² = +49</code> (NOT <code>−7² = −49</code>)! Also, if a candidate value of <code>k</code> makes the <code>x²</code> coefficient <code>a = 0</code>, <strong>reject it</strong> (it stops being quadratic!).<br><strong style="color:#92400e;">💡 Memory Trick:</strong> <strong>“D Decides Destiny”</strong> — <code>D &gt; 0</code> (2 distinct), <code>D = 0</code> (2 equal = <code>−b/2a</code>), <code>D &lt; 0</code> (0 real).</div>' +
         '</section>' +
 
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">3</span><div><h4>Self-Check (Tap to Reveal Answer!)</h4></div></div>' +
@@ -195,6 +344,56 @@
       topics: ['First Term & d', 'nth Term aₙ', 'From the End', 'Gauss Sum Sₙ', 'Shortcuts'],
       html: function () {
         return '' +
+        '<div class="sr-svg-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 278" style="width:100%;max-width:640px;height:auto;display:block;margin:.6rem auto;border-radius:14px;" role="img" aria-label="Class 10 Chapter 5 Arithmetic Progressions 1-Page Board Exam Revision Poster">' +
+          '<rect x="1" y="1" width="638" height="276" rx="13" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>' +
+          '<rect x="14" y="12" width="612" height="40" rx="9" fill="#0f234c"/>' +
+          '<text x="320" y="27" text-anchor="middle" fill="#fde68a" font-size="9.5" font-weight="800" letter-spacing="1">CLASS 10 BOARD • 1-PAGE REVISION POSTER</text>' +
+          '<text x="320" y="45" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="800">Ch 5 · Arithmetic Progressions (AP) — Terms, Jumps &amp; Sums</text>' +
+          /* Row 1 Left: Core Formulas */
+          '<rect x="16" y="62" width="304" height="96" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>' +
+          '<rect x="16" y="62" width="304" height="22" rx="9" fill="#dbeafe"/>' +
+          '<text x="168" y="77" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="800">CORE AP FORMULAS</text>' +
+          '<text x="28" y="100" fill="#0f172a" font-size="11.2" font-weight="800">Common diff:   d = aₙ − aₙ₋₁</text>' +
+          '<text x="28" y="117" fill="#0f172a" font-size="11.2" font-weight="800">nth Term:   aₙ = a + (n − 1)d</text>' +
+          '<text x="28" y="134" fill="#1e3a8a" font-size="11" font-weight="800">From END:   l − (n − 1)d</text>' +
+          '<text x="28" y="151" fill="#0f172a" font-size="10.5" font-weight="800">Sum:  Sₙ = n/2[2a+(n−1)d] = n/2(a+l)</text>' +
+          /* Row 1 Right: Visual Jump Diagram */
+          '<rect x="330" y="62" width="294" height="96" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>' +
+          '<rect x="330" y="62" width="294" height="22" rx="9" fill="#bbf7d0"/>' +
+          '<text x="477" y="77" text-anchor="middle" fill="#166534" font-size="10.5" font-weight="800">JUMP MODEL  (n − 1 jumps of d)</text>' +
+          '<circle cx="364" cy="117" r="16" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>' +
+          '<text x="364" y="121" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="800">a</text>' +
+          '<circle cx="428" cy="117" r="16" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>' +
+          '<text x="428" y="121" text-anchor="middle" fill="#0f172a" font-size="9" font-weight="800">a+d</text>' +
+          '<circle cx="492" cy="117" r="16" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>' +
+          '<text x="492" y="121" text-anchor="middle" fill="#0f172a" font-size="8.6" font-weight="800">a+2d</text>' +
+          '<text x="539" y="121" text-anchor="middle" fill="#334155" font-size="13" font-weight="800">…</text>' +
+          '<circle cx="585" cy="117" r="16" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>' +
+          '<text x="585" y="121" text-anchor="middle" fill="#92400e" font-size="10" font-weight="800">aₙ</text>' +
+          '<path d="M377 104 Q396 86 415 104" fill="none" stroke="#15803d" stroke-width="1.8"/>' +
+          '<text x="396" y="94" text-anchor="middle" fill="#166534" font-size="8.5" font-weight="800">+d</text>' +
+          '<path d="M441 104 Q460 86 479 104" fill="none" stroke="#15803d" stroke-width="1.8"/>' +
+          '<text x="460" y="94" text-anchor="middle" fill="#166534" font-size="8.5" font-weight="800">+d</text>' +
+          '<text x="477" y="149" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="800">From Sₙ formula:   aₙ = Sₙ − Sₙ₋₁</text>' +
+          /* Row 2: Gauss & Smart Tricks */
+          '<rect x="16" y="168" width="608" height="58" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>' +
+          '<text x="320" y="183" text-anchor="middle" fill="#92400e" font-size="10" font-weight="800">FAST BOARD SHORTCUTS &amp; GAUSS SUMS</text>' +
+          '<rect x="28" y="189" width="138" height="30" rx="7" fill="#ffffff" stroke="#d97706" stroke-width="1.3"/>' +
+          '<text x="97" y="202" text-anchor="middle" fill="#0f172a" font-size="9.2" font-weight="800">1+2+…+n</text>' +
+          '<text x="97" y="214" text-anchor="middle" fill="#92400e" font-size="9.5" font-weight="800">n(n + 1) / 2</text>' +
+          '<rect x="176" y="189" width="136" height="30" rx="7" fill="#ffffff" stroke="#d97706" stroke-width="1.3"/>' +
+          '<text x="244" y="202" text-anchor="middle" fill="#0f172a" font-size="9.2" font-weight="800">First n odds</text>' +
+          '<text x="244" y="214" text-anchor="middle" fill="#92400e" font-size="9.5" font-weight="800">1+3+5+… = n²</text>' +
+          '<rect x="322" y="189" width="138" height="30" rx="7" fill="#ffffff" stroke="#d97706" stroke-width="1.3"/>' +
+          '<text x="391" y="202" text-anchor="middle" fill="#0f172a" font-size="9.2" font-weight="800">First n evens</text>' +
+          '<text x="391" y="214" text-anchor="middle" fill="#92400e" font-size="9.5" font-weight="800">n(n + 1)</text>' +
+          '<rect x="470" y="189" width="142" height="30" rx="7" fill="#ffffff" stroke="#d97706" stroke-width="1.3"/>' +
+          '<text x="541" y="202" text-anchor="middle" fill="#0f172a" font-size="9.2" font-weight="800">3 AP Terms</text>' +
+          '<text x="541" y="214" text-anchor="middle" fill="#92400e" font-size="9.5" font-weight="800">a−d,  a,  a+d</text>' +
+          /* Row 3: Conditions Bar */
+          '<rect x="16" y="236" width="608" height="30" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>' +
+          '<text x="320" y="255" text-anchor="middle" fill="#0f172a" font-size="10.2" font-weight="800">CHECK: n MUST be a positive integer (1, 2, 3…)  |  d can be +, −, 0, or fraction  |  AP test: a₂−a₁ = a₃−a₂</text>' +
+        '</svg></div>' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">1</span><div><h4>What is an AP? (Visual Jump Diagram)</h4><p>A sequence where the difference <strong>d = aₙ − aₙ₋₁</strong> between every two consecutive terms stays constant!</p></div></div>' +
           '<div class="sr-svg-box"><svg viewBox="0 0 660 110" width="100%" role="img" aria-label="AP jump diagram a, a+d, a+2d, a+3d">' +
             '<circle cx="80" cy="68" r="26" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/><text x="80" y="73" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="800">a</text>' +
@@ -218,6 +417,7 @@
             '<li><code>99 = 12 + (n−1)×3 ⇒ 87 = 3(n−1) ⇒ n−1 = 29 ⇒ n = 30</code> numbers ✓.</li>' +
           '</ol></div>' +
           '<div class="sr-callout is-gold"><strong>Smart Term Choice:</strong> If a question says “3 terms of an AP have sum 21”, write them as <strong>(a − d), a, (a + d)</strong> — the <em>d</em> cancels immediately (3a = 21 ⇒ a = 7)!</div>' +
+          '<div class="sr-callout is-red"><strong>⚠️ Board Exam Trap / Memory Trick:</strong> Common difference <code>d = a₂ − a₁</code> can be <strong>negative, zero, or fractional</strong> — NEVER take <code>|a₂ − a₁|</code>! Also, term position <code>n</code> must ALWAYS be a <strong>positive integer</strong> (if solving gives <code>n = 12.5</code> or negative, that value is NOT a term of the AP!).<br><strong style="color:#92400e;">💡 Memory Trick:</strong> Think <strong>“(n − 1) gaps”</strong> — 10th term is <code>a + 9d</code>, 25th is <code>a + 24d</code>; from the <em>end</em>, flip <code>+</code> to <code>−</code>: <code>l − (n − 1)d</code>!</div>' +
         '</section>' +
 
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">2</span><div><h4>Self-Check (Tap to Reveal Answer!)</h4></div></div>' +
@@ -238,6 +438,42 @@
       topics: ['BPT / Thales SVG', 'Converse of BPT', 'Similarity Criteria', 'Perimeter & Area Ratios'],
       html: function () {
         return '' +
+        '<div class="sr-svg-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 278" style="width:100%;max-width:640px;height:auto;display:block;margin:.6rem auto;border-radius:14px;" role="img" aria-label="Class 10 Chapter 6 Triangles and Similarity 1-Page Board Exam Revision Poster">' +
+          '<rect x="1" y="1" width="638" height="276" rx="13" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>' +
+          '<rect x="14" y="12" width="612" height="40" rx="9" fill="#0f234c"/>' +
+          '<text x="320" y="27" text-anchor="middle" fill="#fde68a" font-size="9.5" font-weight="800" letter-spacing="1">CLASS 10 BOARD • 1-PAGE REVISION POSTER</text>' +
+          '<text x="320" y="45" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="800">Ch 6 · Triangles &amp; Similarity — BPT (Thales) &amp; Criteria</text>' +
+          /* Row 1 Left: BPT Triangle Diagram */
+          '<rect x="16" y="62" width="236" height="104" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>' +
+          '<polygon points="134,76 58,153 210,153" fill="#ffffff" stroke="#1e3a8a" stroke-width="2"/>' +
+          '<line x1="96" y1="115" x2="172" y2="115" stroke="#dc2626" stroke-width="2.4"/>' +
+          '<text x="134" y="72" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="800">A</text>' +
+          '<text x="48" y="158" fill="#1e3a8a" font-size="10.5" font-weight="800">B</text>' +
+          '<text x="215" y="158" fill="#1e3a8a" font-size="10.5" font-weight="800">C</text>' +
+          '<text x="82" y="117" fill="#dc2626" font-size="10.5" font-weight="800">D</text>' +
+          '<text x="178" y="117" fill="#dc2626" font-size="10.5" font-weight="800">E</text>' +
+          '<text x="134" y="147" text-anchor="middle" fill="#dc2626" font-size="9.5" font-weight="800">DE ∥ BC</text>' +
+          /* Row 1 Right: BPT Ratios */
+          '<rect x="262" y="62" width="362" height="104" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>' +
+          '<rect x="262" y="62" width="362" height="22" rx="9" fill="#fde68a"/>' +
+          '<text x="443" y="77" text-anchor="middle" fill="#92400e" font-size="10.5" font-weight="800">BPT (THALES THEOREM) &amp; CONVERSE</text>' +
+          '<text x="278" y="102" fill="#0f172a" font-size="11.5" font-weight="800">✓   AD / DB  =  AE / EC</text>' +
+          '<text x="278" y="121" fill="#0f172a" font-size="11.5" font-weight="800">✓   AD / AB  =  AE / AC  =  DE / BC</text>' +
+          '<text x="278" y="139" fill="#166534" font-size="10.8" font-weight="800">✓   △ADE ∼ △ABC   (by AA similarity)</text>' +
+          '<text x="278" y="156" fill="#991b1b" font-size="10.5" font-weight="800">✗   TRAP:  AD / DB  ≠  DE / BC</text>' +
+          /* Row 2: 3 Similarity Criteria */
+          '<rect x="16" y="176" width="608" height="50" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>' +
+          '<text x="320" y="191" text-anchor="middle" fill="#166534" font-size="10" font-weight="800">3 SIMILARITY CRITERIA  (VERTEX ORDER MATTERS!)</text>' +
+          '<rect x="28" y="197" width="184" height="22" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.3"/>' +
+          '<text x="120" y="212" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="800">AA / AAA:  2 ∠s equal</text>' +
+          '<rect x="226" y="197" width="188" height="22" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.3"/>' +
+          '<text x="320" y="212" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="800">SSS:  3 sides proportional</text>' +
+          '<rect x="428" y="197" width="184" height="22" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.3"/>' +
+          '<text x="520" y="212" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="800">SAS:  2 sides + INCLUDED ∠</text>' +
+          /* Row 3: Ratio Banner */
+          '<rect x="16" y="236" width="608" height="30" rx="8" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5"/>' +
+          '<text x="320" y="255" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="800">If △ABC ∼ △DEF &amp; Side = a : b   ⇒   Perimeter = a : b   |   Area = a² : b²</text>' +
+        '</svg></div>' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">1</span><div><h4>Basic Proportionality Theorem (Thales Theorem / BPT)</h4><p>If a line is drawn <strong>parallel to one side</strong> of a triangle intersecting the other two sides, it divides them in the <strong>same ratio!</strong></p></div></div>' +
           '<div class="sr-svg-box"><svg viewBox="0 0 640 165" width="100%" role="img" aria-label="Triangle ABC with parallel line DE showing BPT">' +
             '<polygon points="180,20 80,145 280,145" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2.5"/>' +
@@ -260,6 +496,7 @@
           '</tbody></table>' +
           '<div class="sr-formula-banner">Side Ratio = a : b &nbsp;⇒&nbsp; Perimeter Ratio = a : b &nbsp;|&nbsp; Area Ratio = a² : b²</div>' +
           '<div class="sr-solved"><h5>✅ BPT Example</h5><p>In △ABC, DE ∥ BC, AD = 1.5 cm, DB = 3 cm, AE = 1 cm. Find EC.<br><code>1.5 / 3 = 1 / EC ⇒ 1/2 = 1/EC ⇒ EC = 2 cm</code> ✓</p></div>' +
+          '<div class="sr-callout is-red"><strong>⚠️ Board Exam Trap / Memory Trick:</strong> In BPT, <code>AD/DB = AE/EC</code> and <code>AD/AB = DE/BC</code> are both TRUE — but <strong><code>AD/DB = DE/BC</code> is FALSE</strong> (classic 1-mark trap!). For <strong>SAS</strong>, the equal angle MUST sit <em>between</em> the two proportional sides.<br><strong style="color:#92400e;">💡 Memory Trick:</strong> Match <strong>vertex order</strong> letter-for-letter (<code>△ABC ∼ △DEF</code> ⇒ <code>∠A=∠D, ∠B=∠E, ∠C=∠F</code>), and jump from <strong>Side (<code>a:b</code>) → Area (<code>a²:b²</code>)</strong> by squaring!</div>' +
         '</section>' +
 
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">2</span><div><h4>Self-Check (Tap to Reveal Answer!)</h4></div></div>' +
@@ -280,6 +517,46 @@
       topics: ['4 Quadrants SVG', 'Distance Formula', 'Section Formula', 'Midpoint & Centroid'],
       html: function () {
         return '' +
+        '<div class="sr-svg-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 278" style="width:100%;max-width:640px;height:auto;display:block;margin:.6rem auto;border-radius:14px;" role="img" aria-label="Class 10 Chapter 7 Coordinate Geometry 1-Page Board Exam Revision Poster">' +
+          '<rect x="1" y="1" width="638" height="276" rx="13" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>' +
+          '<rect x="14" y="12" width="612" height="40" rx="9" fill="#0f234c"/>' +
+          '<text x="320" y="27" text-anchor="middle" fill="#fde68a" font-size="9.5" font-weight="800" letter-spacing="1">CLASS 10 BOARD • 1-PAGE REVISION POSTER</text>' +
+          '<text x="320" y="45" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="800">Ch 7 · Coordinate Geometry — Distance, Section &amp; Midpoint</text>' +
+          /* Row 1 Left: 4 Quadrants */
+          '<rect x="16" y="62" width="206" height="104" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>' +
+          '<line x1="36" y1="110" x2="202" y2="110" stroke="#334155" stroke-width="1.6"/>' +
+          '<line x1="119" y1="72" x2="119" y2="146" stroke="#334155" stroke-width="1.6"/>' +
+          '<text x="160" y="94" text-anchor="middle" fill="#15803d" font-size="10.5" font-weight="800">Q I (+, +)</text>' +
+          '<text x="78" y="94" text-anchor="middle" fill="#1d4ed8" font-size="10.5" font-weight="800">Q II (−, +)</text>' +
+          '<text x="78" y="131" text-anchor="middle" fill="#991b1b" font-size="10.5" font-weight="800">Q III (−, −)</text>' +
+          '<text x="160" y="131" text-anchor="middle" fill="#b45309" font-size="10.5" font-weight="800">Q IV (+, −)</text>' +
+          '<text x="119" y="158" text-anchor="middle" fill="#0f172a" font-size="9.2" font-weight="800">x-axis: (x, 0)  |  y-axis: (0, y)</text>' +
+          /* Row 1 Right: 4 Must-Know Formulas */
+          '<rect x="232" y="62" width="392" height="104" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>' +
+          '<rect x="232" y="62" width="392" height="22" rx="9" fill="#fde68a"/>' +
+          '<text x="428" y="77" text-anchor="middle" fill="#92400e" font-size="10.5" font-weight="800">4 MUST-KNOW COORDINATE FORMULAS</text>' +
+          '<text x="246" y="100" fill="#0f172a" font-size="10.8" font-weight="800">Distance:  d = √[(x₂ − x₁)² + (y₂ − y₁)²]</text>' +
+          '<text x="246" y="117" fill="#1e3a8a" font-size="10.5" font-weight="800">Origin (0,0) → (x,y):  d = √(x² + y²)</text>' +
+          '<text x="246" y="134" fill="#0f172a" font-size="10.2" font-weight="800">Section (m₁:m₂):  ((m₁x₂+m₂x₁)/(m₁+m₂), (m₁y₂+m₂y₁)/(m₁+m₂))</text>' +
+          '<text x="246" y="152" fill="#334155" font-size="10.2" font-weight="800">Midpoint: ((x₁+x₂)/2, (y₁+y₂)/2)  |  Centroid: (Σx/3, Σy/3)</text>' +
+          /* Row 2: Step Flow */
+          '<rect x="16" y="176" width="608" height="50" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>' +
+          '<text x="320" y="191" text-anchor="middle" fill="#166534" font-size="10" font-weight="800">FASTEST BOARD RATIO &amp; GEOMETRY FLOW</text>' +
+          '<rect x="28" y="196" width="132" height="23" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.3"/>' +
+          '<text x="94" y="211" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">1. Label (x₁,y₁),(x₂,y₂)</text>' +
+          '<text x="170" y="212" text-anchor="middle" fill="#166534" font-size="13" font-weight="900">→</text>' +
+          '<rect x="180" y="196" width="124" height="23" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.3"/>' +
+          '<text x="242" y="211" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">2. Unknown? Use k : 1</text>' +
+          '<text x="314" y="212" text-anchor="middle" fill="#166534" font-size="13" font-weight="900">→</text>' +
+          '<rect x="324" y="196" width="136" height="23" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.3"/>' +
+          '<text x="392" y="211" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">3. Cross-Mul m₁→x₂</text>' +
+          '<text x="470" y="212" text-anchor="middle" fill="#166534" font-size="13" font-weight="900">→</text>' +
+          '<rect x="480" y="196" width="132" height="23" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.3"/>' +
+          '<text x="546" y="211" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">4. Collinear: AB+BC=AC</text>' +
+          /* Row 3: Conditions Bar */
+          '<rect x="16" y="236" width="608" height="30" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>' +
+          '<text x="320" y="255" text-anchor="middle" fill="#0f172a" font-size="10.2" font-weight="800">DISTANCE TO AXES:  from x-axis = |y|   |   from y-axis = |x|   |   Parallelogram: same diagonal midpoint</text>' +
+        '</svg></div>' +
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">1</span><div><h4>The Cartesian Plane &amp; Distance Formula (Visual!)</h4><p>The distance formula is just <strong>Pythagoras Theorem</strong> drawn between two points <strong>A(x₁, y₁)</strong> and <strong>B(x₂, y₂)</strong>!</p></div></div>' +
           '<div class="sr-svg-box"><svg viewBox="0 0 660 170" width="100%" role="img" aria-label="4 quadrants and right triangle distance formula">' +
             /* Left: Quadrants */
@@ -307,6 +584,7 @@
           '<div class="sr-explain-box"><strong>Section Formula:</strong> <code>x = (m₁x₂ + m₂x₁) / (m₁ + m₂)</code> &nbsp;|&nbsp; <code>y = (m₁y₂ + m₂y₁) / (m₁ + m₂)</code><br><strong>Midpoint (1 : 1):</strong> <code>M = ((x₁ + x₂)/2, (y₁ + y₂)/2)</code><br><strong>Centroid of △:</strong> <code>G = ((x₁+x₂+x₃)/3, (y₁+y₂+y₃)/3)</code></div>' +
           '<div class="sr-callout is-gold"><strong>💡 Smart Tip:</strong> Always assume unknown ratio as <strong>k : 1</strong>! Then you solve for only <u>one</u> letter <em>k</em> instead of two (m₁, m₂).</div>' +
           '<div class="sr-callout is-red"><strong>⚠️ Common Trap:</strong> Distance of point (3, 4) from the <strong>x-axis</strong> is <strong>|y| = 4</strong> (NOT 3!), and from the <strong>y-axis</strong> is <strong>|x| = 3</strong>!</div>' +
+          '<div class="sr-callout is-red"><strong>⚠️ Board Exam Trap / Memory Trick:</strong> A point on the <strong>x-axis</strong> is <code>(x, 0)</code> (NOT <code>(0, x)</code>), and on the <strong>y-axis</strong> is <code>(0, y)</code>! Also, in distance problems, always drop negative distances — lengths are non-negative.<br><strong style="color:#92400e;">💡 Memory Trick:</strong> Section formula uses <strong>cross-multiplication</strong> (<code>m₁</code> hugs <code>x₂</code>, <code>m₂</code> hugs <code>x₁</code>); quadrants go <strong>anti-clockwise</strong>: <code>(+,+), (−,+), (−,−), (+,−)</code>!</div>' +
         '</section>' +
 
         '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">3</span><div><h4>Self-Check (Tap to Reveal Answer!)</h4></div></div>' +
