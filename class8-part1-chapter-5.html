@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Class 8 Part 1 Chapter 5: Number Play — Number Play Park Game | DP MATH WORLD</title>
+<title>Class 8 Part 1 Chapter 5: Number Play — Number Play Town Game | DP MATH WORLD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <meta name="robots" content="noindex">
-<meta name="claude:search" content="A four-level town game (32 questions) for CBSE Class 8 Number Play.">
+<meta name="claude:search" content="A game journey through 8 places for CBSE Class 8 Number Play: divisibility, digital roots, palindromes and consecutive numbers.">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#f59e0b;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#e91e63;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}}
 :root[data-theme=dark]{color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}
 *{box-sizing:border-box}
@@ -37,23 +37,630 @@ button:disabled{opacity:.45;box-shadow:none}
 #msg{font-weight:700;min-height:2.6em;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:10px 14px;backdrop-filter:blur(10px)}
 @media(max-width:560px){#hud{padding:7px 7px}#home{padding:9px 10px}#st{padding:6px 8px;font-size:.92rem}main{padding:10px 10px 14px}.card{padding:18px 12px}button{padding:11px 14px}.back{font-size:.8rem;padding:9px 8px}}
 @media(prefers-reduced-motion:reduce){.emo{animation:none}button{transition:none}}
-.dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}</style><link rel="stylesheet" href="town-shell.css?v=20261228-townbatch2"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script></head><body><main>
+.dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}
+.bars{text-align:left;margin:8px auto;max-width:520px}.bar-row{display:flex;align-items:center;gap:8px;margin:6px 0}.bar-lab{width:110px;text-align:right;font-weight:700;font-size:.9em}.bar-track{flex:1;background:var(--glass2);border:1px solid var(--line);border-radius:999px;height:22px;overflow:hidden}.bar-fill{height:100%;background:var(--grad);border-radius:999px;min-width:8px}.bar-val{width:64px;font-weight:800}
+.rgrid{display:grid;gap:3px;justify-content:center;margin:8px auto}.rcell{width:26px;height:26px;border-radius:6px;background:linear-gradient(135deg,rgba(233,30,99,.55),rgba(37,99,235,.55));border:1px solid var(--line)}
+.shapebox{margin:8px auto;max-width:420px}.shapebox svg{width:100%;height:auto;max-height:150px}.shape-lab{font-weight:700;margin-top:4px}
+.seqrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.seqchip{background:var(--glass2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800}.seqchip.hl{background:var(--grad);color:#fff}
+table.dp-tab{margin:8px auto;border-collapse:collapse;background:var(--glass2);border-radius:12px;overflow:hidden}table.dp-tab th,table.dp-tab td{padding:8px 14px;border:1px solid var(--line);font-weight:700}
+</style><link rel="stylesheet" href="town-shell.css?v=20261228-townc8games"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script><style>
+/* Pilot game journey styles (Class 8 Ch.1) — theme-aware, phone-first */
+.card{justify-content:flex-start;padding:16px 16px 14px}
+.sub{color:var(--mut);font-weight:600;margin:.2em 0 .6em}
+.map{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:6px 0 4px}
+@media(min-width:640px){.map{grid-template-columns:repeat(4,1fr)}}
+.place{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;color:var(--ink);
+  background:var(--glass2);border:1px solid var(--line);border-radius:16px;padding:12px 8px;margin:0;
+  box-shadow:0 8px 22px rgba(10,16,60,.10)}
+.place:hover{border-color:var(--acc)}
+.place-icon{font-size:1.7rem;line-height:1.1}
+.place-name{font-weight:800;font-size:.95rem;line-height:1.2}
+.place small{color:var(--mut);font-weight:600;font-size:.76rem;line-height:1.25}
+.place-stars{font-size:.85rem;letter-spacing:2px}
+.stage-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800}
+.stage-count{color:var(--mut);font-size:.85rem;white-space:nowrap}
+.pbar{height:9px;border-radius:99px;background:var(--glass2);border:1px solid var(--line);overflow:hidden;margin:8px 0 4px}
+.pfill{height:100%;background:var(--grad);border-radius:99px;transition:width .4s}
+.step-title{margin:.35em 0 .1em;font-size:1.18rem}
+.prompt{margin:.2em 0 .4em;font-size:1.02rem}
+.arena{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0 2px}
+.arena-view{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.eq{font-weight:700;font-size:1rem;line-height:1.45}
+.eq small{color:var(--mut);font-weight:600}
+.tgrid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;width:min(228px,68vw);aspect-ratio:1}
+.tgrid-rect{width:min(300px,80vw);aspect-ratio:8/6}
+.tile{border-radius:22%;background:linear-gradient(145deg,#22c55e,#15803d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);animation:tilepop .35s both}
+.tile-new{background:linear-gradient(145deg,#fb923c,#ea580c)}
+@keyframes tilepop{from{transform:scale(.4);opacity:0}}
+.cube{position:relative;width:190px;height:168px;margin:26px 0 0 -30px}
+.clayer{position:absolute;left:34px;bottom:6px;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;width:118px;aspect-ratio:1}
+.ctile{border-radius:18%;background:linear-gradient(145deg,#38bdf8,#2563eb);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.chips{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 10px;
+  border-radius:13px;font-weight:800;font-size:1.15rem;color:var(--ink);background:var(--glass2);
+  border:2px solid var(--line)}
+.chip-btn{margin:0;box-shadow:none}
+.chip-paired{background:linear-gradient(145deg,#22c55e,#15803d);color:#fff;border-color:transparent}
+.chip-lonely{background:linear-gradient(145deg,#fb923c,#ea580c);color:#fff;border-color:transparent;animation:pulse 1.1s infinite}
+.chip-sel{border-color:var(--acc);transform:scale(1.12)}
+.chip-x{color:var(--mut);font-weight:800}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.nline{position:relative;width:min(420px,88vw);height:74px;margin-top:6px}
+.nline-bar{position:absolute;left:4%;right:4%;top:34px;height:6px;border-radius:99px;background:var(--grad)}
+.nline-end{position:absolute;top:44px;font-weight:800;line-height:1.15}
+.nline-end small{color:var(--mut);font-weight:700}
+.nline-mark{position:absolute;top:0;transform:translateX(-50%);font-weight:800;color:var(--acc);line-height:1.15}
+.opts{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;width:100%}
+.opt{min-width:104px;padding:13px 16px;margin:0;font-size:1.05rem;color:var(--ink);
+  background:var(--glass2);border:2px solid var(--line);border-radius:15px;box-shadow:0 6px 16px rgba(10,16,60,.10)}
+.opt:hover{border-color:var(--acc)}
+.opt-ok{background:linear-gradient(145deg,#22c55e,#15803d)!important;color:#fff!important;border-color:transparent!important;opacity:1!important}
+.opt-bad{opacity:.4}
+.stone{min-width:58px;border-radius:46% 54% 52% 48%/54% 46% 54% 46%}
+.stone-on{background:linear-gradient(145deg,#f59e0b,#d97706)!important;color:#fff!important;border-color:transparent!important}
+.stepper{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.step-btn{width:52px;height:52px;margin:0;padding:0;font-size:1.6rem;border-radius:50%}
+.step-val{font-weight:800;font-size:1.15rem;min-width:92px}
+.check-btn{margin:0;padding:13px 20px;font-size:1.02rem}
+.controls{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;min-height:50px}
+.next-btn{margin:0;padding:13px 26px;font-size:1.05rem;background:linear-gradient(135deg,#16a34a,#2563eb)}
+.hint-btn{margin:0;color:var(--ink);background:var(--glass2);border:1px solid var(--line);box-shadow:none}
+.recap{background:var(--glass2);border:1px solid var(--line);border-left:6px solid #16a34a;border-radius:14px;padding:12px 14px;text-align:left}
+.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none;z-index:9998}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+#msg{min-height:2.4em}
+@media(max-width:560px){
+  .card{padding:13px 11px 11px}
+  .place{padding:9px 6px}.place-icon{font-size:1.45rem}.place-name{font-size:.88rem}
+  .opt{min-width:92px;padding:12px 12px}
+  .cube{width:170px;height:150px}
+  .prompt{font-size:.98rem}
+}
+@media(prefers-reduced-motion:reduce){.tile,.chip-lonely,.pop{animation:none}.pfill{transition:none}}
+/* compact phone fit: play screen without scrolling */
+.card{flex:1;justify-content:center}
+@media(max-width:560px){
+  main{padding:8px 9px 10px}
+  .dp-brand{padding:6px 9px;margin-bottom:7px}
+  #hud{flex-wrap:nowrap;padding:6px 7px}
+  #hud>span{flex-wrap:nowrap;gap:5px}
+  .back{font-size:.78rem;padding:8px 7px}
+  #home{padding:8px 9px;font-size:.9rem}
+  #st{font-size:.85rem;padding:6px 8px;white-space:nowrap}
+  .dp-howto{padding:8px 12px;margin:7px 0}
+  .dp-howto summary{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card{margin:8px 0 8px;padding:12px 11px 10px}
+  #g h2{font-size:1.32rem;line-height:1.25}
+  .sub{font-size:.9rem}
+  .map{gap:7px}
+  .place{padding:7px 5px;gap:0}
+  .place-icon{font-size:1.25rem}
+  .place-name{font-size:.85rem}
+  .place small{font-size:.7rem}
+  .place-stars{font-size:.75rem}
+  .wide{padding:11px 14px;margin:7px 5px}
+  .tgrid{width:min(196px,56vw)}
+  .tgrid-rect{width:min(280px,78vw)}
+  .step-btn{width:46px;height:46px}
+  .check-btn{padding:11px 16px}
+  .controls{min-height:44px;margin-top:7px}
+  .chip{min-width:48px;height:48px}
+  .cube{height:140px;margin-top:20px}
+  #msg{min-height:2.2em;padding:8px 12px}
+}
+@media(max-width:560px){.dp-brand{margin-bottom:6px}.card{margin:6px 0 7px}#msg{min-height:2em}}
+@media(min-width:561px){.cube{height:150px;margin-top:20px}.card{padding:14px 16px 12px}}
+@media(max-width:560px){main{padding-bottom:6px}.dp-howto{margin:6px 0}}
+.finish-emo{font-size:2.5rem;line-height:1.15}
+.nline-end{text-align:left}.nline-end:last-child{text-align:right}
+@media(max-width:560px){.finish-emo{font-size:2.1rem}.recap{padding:10px 12px;font-size:.95rem}}
+</style></head><body><main>
 <div class="dp-brand"><img src="images/dp-logo.svg" alt="DP MATH WORLD logo"><span><span class="dp-brand-name">DP MATH WORLD</span><br><span class="dp-brand-sub">🏘️ Maths Town · Maths Made Easy</span></span><button type="button" class="dp-theme-btn" aria-label="Switch theme">☀️</button></div>
 <div id="hud"><span><a class="back" href="./#portal">← Class 8 Chapters</a><button id="home">🏠 Town</button></span><span id="st"></span></div>
-<details class="dp-howto"><summary>▶ How to play — Number Play Park</summary><p>4 levels, 8 questions each — 32 questions in all. Tap a level to start. Follow the picture and the question, then tap your answer. Correct answers earn coins and stars; wrong answers lose a heart. Finish the level to collect your stars, then try the next place!</p><p class="dp-howto-ml">സ്ക്രീനിലെ നിർദ്ദേശം വായിച്ച്, game ചോദിക്കുന്നതുപോലെ ഉത്തരം തിരഞ്ഞെടുക്കുകയോ ഉണ്ടാക്കുകയോ ചെയ്യൂ. ഓരോ നീക്കത്തിനും ശേഷം വരുന്ന message ശ്രദ്ധിക്കൂ. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
+<details class="dp-howto"><summary>▶ How to play — Number Play Town</summary><p>Travel through 8 places in Number Play Town. First watch or build the picture, then play the guided move, then solve on your own. Correct moves earn coins; wrong moves lose a heart (💡 Hint is always free). Finish a place to collect up to ⭐⭐⭐, then try the next place. Replay any place for new numbers!</p><p class="dp-howto-ml">8 സ്ഥലങ്ങളിലൂടെ സഞ്ചരിക്കൂ. ആദ്യം ചിത്രം കണ്ടു/ഉണ്ടാക്കി പഠിക്കൂ, പിന്നെ guided ആയി കളിക്കൂ, പിന്നെ സ്വന്തമായി ചെയ്യൂ. ശരിയായാൽ coins, തെറ്റിയാൽ ഒരു heart പോകും (💡 Hint സൗജന്യമാണ്). ഓരോ സ്ഥലവും തീർത്താൽ ⭐⭐⭐ വരെ കിട്ടും. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
 </main><script>
-const $=i=>document.getElementById(i),g=$('g');
-let coins=0,hearts=3,at=0,n=0,stars=[0,0,0,0],ord=[],tried=false,replay=false;
-try{const s=JSON.parse(localStorage.getItem('dpClass8Part1Town5_v1')||localStorage.getItem('c8p1ch5'));if(s){coins=s.c;stars=s.s}}catch(e){}
-const hud=()=>$('st').textContent='🪙 '+coins+'  '+'❤️'.repeat(hearts),say=t=>$('msg').innerHTML=t;
-function add(h,tag='div',cls,fn){const e=document.createElement(tag);e.innerHTML=h;if(cls)e.className=cls;if(fn)e.onclick=fn;g.append(e);return e}
-const C=[["🔢 Level 1", "Warm up", [["Which is divisible by 9?", "729", "725", "719", "7 + 2 + 9 = 18, which is divisible by 9."], ["Which is divisible by 3?", "411", "412", "413", "4 + 1 + 1 = 6, which is divisible by 3."], ["A number divisible by 2 and 3 is divisible by…", "6", "5", "9", "A number divisible by both 2 and 3 is divisible by 2 × 3 = 6."], ["Sum of two consecutive numbers is always…", "Odd", "Even", "Prime", "One of two consecutive numbers is even and the other is odd, so their sum is odd."], ["Which is divisible by 5?", "345", "342", "348", "A number ending in 5 is divisible by 5."], ["Which is divisible by 10?", "470", "475", "471", "A number ending in 0 is divisible by 10."], ["An even number + an odd number is always…", "Odd", "Even", "Prime", "Even + odd always gives an odd number."], ["Which is a palindrome?", "121", "123", "112", "121 reads the same forwards and backwards."]]], ["🔥 Level 2", "Challenge", [["Digital root of 58?", "4", "13", "8", "5 + 8 = 13, then 1 + 3 = 4."], ["Which is divisible by 4?", "316", "314", "318", "The last two digits, 16, are divisible by 4."], ["Which is divisible by 11?", "121", "123", "111", "121 = 11 × 11."], ["Remainder when 100 is divided by 9?", "1", "0", "9", "99 is divisible by 9, so 100 leaves remainder 1."], ["Which is divisible by 8?", "1512", "1514", "1518", "The last three digits, 512, are divisible by 8."], ["What digit can replace ? in 4?2 so that it is divisible by 3?", "3", "1", "4", "4 + 3 + 2 = 9, which is divisible by 3."], ["1 + 2 + 3 + … + 10 = ?", "55", "50", "45", "The sum is 10 × 11 ÷ 2 = 55."], ["An odd number × an odd number is always…", "Odd", "Even", "Prime", "The product of two odd numbers is always odd."]]], ["⭐ Level 3", "Concept Master", [["Which is divisible by 6?", "738", "734", "735", "738 is even and 7 + 3 + 8 = 18 is divisible by 3."], ["Digital root of 999?", "9", "0", "27", "9 + 9 + 9 = 27, then 2 + 7 = 9."], ["The sum of three consecutive numbers is always divisible by…", "3", "2", "5", "Three consecutive numbers add up to 3 times the middle number."], ["63 − 36 = ?", "27", "36", "18", "Reversing a two-digit number and subtracting gives a multiple of 9; here it is 27."], ["Remainder when 12345 is divided by 9?", "6", "3", "0", "The digit sum is 15, and 15 leaves remainder 6 on division by 9."], ["Which of these is divisible by 11?", "2728", "2729", "2738", "8 − 2 + 7 − 2 = 11, so 2728 is divisible by 11."], ["1 + 2 + 3 + … + 20 = ?", "210", "200", "190", "The sum is 20 × 21 ÷ 2 = 210."], ["If n is odd, then n² + 1 is always…", "Even", "Odd", "Divisible by 4", "The square of an odd number is odd, and odd + 1 is even."]]], ["🏆 Level 4", "Boss Level", [["Start with 352. Subtract its reverse, then add the reverse of the difference (written as 099). What do you get?", "1089", "999", "1189", "352 − 253 = 099, and 099 + 990 = 1089."], ["What digit can replace ? in 7?4 so that it is divisible by 9?", "7", "2", "5", "7 + 7 + 4 = 18, which is divisible by 9."], ["1 + 2 + 3 + … + 50 = ?", "1275", "1250", "1225", "The sum is 50 × 51 ÷ 2 = 1275."], ["The product of three consecutive numbers is always divisible by…", "6", "5", "7", "Among three consecutive numbers one is even and one is a multiple of 3, so the product is divisible by 6."], ["What is the units digit of 7⁴?", "1", "7", "9", "The units digits of powers of 7 cycle 7, 9, 3, 1, so 7⁴ ends in 1."], ["Digital root of 48 × 25?", "3", "6", "9", "48 × 25 = 1200, and 1 + 2 + 0 + 0 = 3."], ["What is the largest three-digit number divisible by 11?", "990", "999", "979", "990 = 11 × 90, and the next multiple, 1001, has four digits."], ["Every four-digit palindrome is divisible by…", "11", "3", "9", "Its alternating digit sum is 0, so it is divisible by 11."]]]];
-const places=C.map(c=>[c[0],c[1]]);
-function town(){hearts=3;hud();say('');g.innerHTML='<h2>🔢 Code Room</h2>Chapter 5: Number Play';C.forEach(([p,c],i)=>add(p+'<br><small>'+c+' · 8 questions '+'⭐'.repeat(stars[i]||0)+'</small>','button','wide',()=>{at=i;n=0;hearts=3;replay=(stars[i]||0)>0;ord=C[i][2].map((_,k)=>k);for(let k=ord.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[ord[k],ord[j]]=[ord[j],ord[k]]}next()}));add('⬅️ Part 1 Chapter 4: Quadrilaterals','button','wide',()=>{location.href='class8-part1-chapter-4.html'});add('➡️ Part 1 Chapter 6: We Distribute, Yet Things Multiply','button','wide',()=>{location.href='class8-part1-chapter-6.html'})}
-function miss(t,btn){if(btn)btn.disabled=true;tried=true;hearts--;hud();say('❌ '+t);if(!hearts){g.innerHTML='💪 So close! You can do it.<br>';add('Try again','button','',()=>{n=0;hearts=3;next()})}}
-function done(t){coins+=(replay||tried)?5:20;hud();say('✅ '+t);g.querySelectorAll('button').forEach(b=>b.disabled=true);n++;
-add(n<C[at][2].length?'Next':'Finish','button','wide',()=>{if(n<C[at][2].length)return next();stars[at]=Math.max(stars[at]||0,hearts);try{localStorage.setItem('dpClass8Part1Town5_v1',JSON.stringify({c:coins,s:stars}))}catch(e){}town()})}
-function next(){g.innerHTML='';say('');hud();tried=false;const [q,ans,w1,w2,why]=C[at][2][ord[n]??n];add('<h3>'+C[at][0]+'</h3><p><small>Question '+(n+1)+' of '+C[at][2].length+'</small></p><p>'+q+'</p>');const o=[ans,w1,w2];for(let k=o.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[o[k],o[j]]=[o[j],o[k]]}o.forEach(v=>{const b=add(v,'button','wide',()=>v===ans?done('Answer: '+ans+(why?' — '+why:'')):miss('Think again.',b))})}
+/* DP MATH WORLD Maths Town game journey Chapter 5: Number Play (2026-12-28) pilot pattern */
+const $ = i => document.getElementById(i), g = $('g');
+let coins = 0, hearts = 3, stars = [0,0,0,0,0,0,0,0];
+let stageIdx = 0, stepIdx = 0, steps = [], tried = false, solved = false, replayStage = false;
+try {
+  const s = JSON.parse(localStorage.getItem('dpClass8Part1Town5_v1') || localStorage.getItem('c8p1ch5'));
+  if (s) { coins = s.c || 0; if (s.v === 2 && Array.isArray(s.s)) stars = stars.map((_, i) => s.s[i] || 0); }
+} catch (e) {}
+const hud = () => $('st').textContent = '🪙 ' + coins + '  ' + '❤️'.repeat(Math.max(hearts, 0));
+const say = t => $('msg').innerHTML = t;
+function add(h, tag = 'div', cls, fn, parent) {
+  const e = document.createElement(tag); e.innerHTML = h;
+  if (cls) e.className = cls; if (fn) e.onclick = fn;
+  (parent || g).append(e); return e;
+}
+function save() { try { localStorage.setItem('dpClass8Part1Town5_v1', JSON.stringify({ c: coins, s: stars, v: 2 })); } catch (e) {} }
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function shuffle(a) { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
+function confetti(n) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i = 0; i < (n || 14); i++) {
+    const e = document.createElement('span'); e.className = 'pop';
+    e.textContent = ['🎉', '⭐', '🪙', '🌱'][i % 4];
+    e.style.left = Math.random() * 92 + 'vw'; e.style.animationDelay = Math.random() / 2 + 's';
+    document.body.append(e); setTimeout(() => e.remove(), 2600);
+  }
+}
+
+/* ---------- visual builders (the teaching pictures) ---------- */
+function tileGrid(n, mode) {
+  // mode: 'border' highlights the newest L-shaped border; 'plain' all tiles
+  let cells = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    const border = mode === 'border' && (r === n - 1 || c === n - 1);
+    cells += '<span class="tile' + (border ? ' tile-new' : '') + '"></span>';
+  }
+  return '<div class="tgrid" style="--n:' + n + '" aria-hidden="true">' + cells + '</div>';
+}
+function cubeView(edge, layers) {
+  layers = layers == null ? edge : layers;
+  let out = '<div class="cube" aria-hidden="true">';
+  for (let l = 0; l < layers; l++) {
+    let cells = '';
+    for (let i = 0; i < edge * edge; i++) cells += '<span class="ctile"></span>';
+    out += '<div class="clayer" style="--n:' + edge + ';transform:translate(' + (l * 13) + 'px,' + (-l * 13) + 'px);opacity:' + (0.45 + 0.55 * (l + 1) / Math.max(layers, 1)) + '">' + cells + '</div>';
+  }
+  return out + '</div>';
+}
+function chips(factors, paired, selected) {
+  return '<div class="chips">' + factors.map((f, i) =>
+    '<span class="chip' + (paired && paired[i] ? ' chip-paired' : '') + (selected === i ? ' chip-sel' : '') + '">' + f + '</span>').join('<span class="chip-x">×</span>') + '</div>';
+}
+function numberLine(loSq, hiSq, mark, lo, hi) {
+  const pos = Math.round((mark - loSq) / (hiSq - loSq) * 100);
+  return '<div class="nline" aria-hidden="true"><div class="nline-bar"></div>' +
+    '<span class="nline-end" style="left:0">' + lo + '<br><small>' + lo + '²=' + loSq + '</small></span>' +
+    '<span class="nline-mark" style="left:max(28px,min(calc(100% - 28px),' + pos + '%))">▼<br>√' + mark + '</span>' +
+    '<span class="nline-end" style="right:0">' + hi + '<br><small>' + hi + '²=' + hiSq + '</small></span></div>';
+}
+const eq = t => '<div class="eq">' + t + '</div>';
+
+/* ---------- step interaction helpers ---------- */
+function choiceStep(arena, api, options) {
+  const box = add('', 'div', 'opts', null, arena);
+  shuffle(options).forEach(o => {
+    const b = add(o.t, 'button', 'opt', () => {
+      if (solved) return;
+      if (o.ok) { b.classList.add('opt-ok'); box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(o.why); }
+      else { b.disabled = true; b.classList.add('opt-bad'); api.bad(o.why || 'Look at the picture again and try another one.'); }
+    }, box);
+  });
+}
+function stepperStep(arena, api, cfg) {
+  // cfg: start, min, max, target, render(v)->html, checkWhy(v)->msg, tooLow, tooHigh
+  let v = cfg.start;
+  const view = add('', 'div', 'arena-view', null, arena);
+  const row = add('', 'div', 'stepper', null, arena);
+  const minus = add('−', 'button', 'step-btn', () => { if (!solved && v > cfg.min) { v--; paint(); } }, row);
+  minus.setAttribute('aria-label', 'Decrease');
+  const val = add('', 'span', 'step-val', null, row);
+  const plus = add('+', 'button', 'step-btn', () => { if (!solved && v < cfg.max) { v++; paint(); } }, row);
+  plus.setAttribute('aria-label', 'Increase');
+  add(cfg.checkLabel || '✔ Check my build', 'button', 'check-btn', () => {
+    if (solved) return;
+    if (v === cfg.target) api.ok(cfg.checkWhy(v));
+    else api.bad(v < cfg.target ? cfg.tooLow(v) : cfg.tooHigh(v));
+  }, row);
+  function paint() { val.textContent = cfg.valLabel ? cfg.valLabel(v) : v; view.innerHTML = cfg.render(v); }
+  paint();
+}
+function multiStep(arena, api, items, correct, whyOk, whyBad) {
+  const chosen = new Set();
+  const box = add('', 'div', 'opts opts-stones', null, arena);
+  shuffle(items).forEach(v => {
+    const b = add(String(v), 'button', 'opt stone', () => {
+      if (solved) return;
+      if (chosen.has(v)) { chosen.delete(v); b.classList.remove('stone-on'); }
+      else { chosen.add(v); b.classList.add('stone-on'); }
+    }, box);
+  });
+  add('✔ Check my stones', 'button', 'check-btn', () => {
+    if (solved) return;
+    const ok = chosen.size === correct.length && correct.every(v => chosen.has(v));
+    if (ok) { box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(whyOk); }
+    else api.bad(whyBad);
+  }, arena);
+}
+function demoStep(arena, api, html, btnLabel) {
+  add(html, 'div', 'arena-view', null, arena);
+  add(btnLabel || 'I see it — my turn ▶', 'button', 'check-btn', () => { if (!solved) api.ok(''); }, arena);
+}
+
+/* ---------- the 8 places ---------- */
+
+function bars(pairs){const mx=Math.max(...pairs.map(p=>p[1]),1);return '<div class="bars">'+pairs.map(p=>'<div class="bar-row"><span class="bar-lab">'+p[0]+'</span><span class="bar-track"><span class="bar-fill" style="display:block;width:'+Math.max(4,Math.round(p[1]/mx*100))+'%"></span></span><span class="bar-val">'+p[1]+'</span></div>').join('')+'</div>'}
+function rectView(w,h,lw,lh){const dw=Math.min(w,12),dh=Math.min(h,10);let c='';for(let i=0;i<dw*dh;i++)c+='<span class="rcell"></span>';return '<div class="rgrid" style="grid-template-columns:repeat('+dw+',26px)">'+c+'</div>'+eq((lw||w)+' × '+(lh||h))}
+function shapeView(kind,labels){const P={parallelogram:'70,30 270,30 310,150 110,150',rhombus:'190,15 320,90 190,165 60,90',kite:'190,10 290,80 190,175 90,80',trapezium:'110,35 270,35 320,150 60,150',triangle:'190,20 320,160 60,160',rectangle:'70,35 310,35 310,150 70,150',square:'110,20 270,20 270,165 110,165'};const pts=P[kind]||P.rectangle;return '<div class="shapebox"><svg viewBox="0 0 380 190" role="img" aria-label="'+kind+'"><polygon points="'+pts+'" fill="rgba(124,58,237,.28)" stroke="#e91e63" stroke-width="4" stroke-linejoin="round"/></svg><div class="shape-lab">'+(labels||kind)+'</div></div>'}
+function seqView(items,hl){return '<div class="seqrow">'+items.map((x,i)=>'<span class="seqchip'+(i===hl?' hl':'')+'">'+x+'</span>').join('')+'</div>'}
+function tableView(rows){return '<table class="dp-tab">'+rows.map((r,i)=>'<tr>'+r.map(c=>i?'<td>'+c+'</td>':'<th>'+c+'</th>').join('')+'</tr>').join('')+'</table>'}
+
+/* DP MATH WORLD — Maths Town, Class 8 Part 1 Chapter 5 "Number Play".
+   8 places, 35 steps: teach-by-picture first, then guided, then independent.
+   Coverage: divisibility by 2, 3, 4, 5, 6, 8, 9, 10, 11 (incl. 2 and 3 => 6,
+   missing digits for 3 and 9, largest 3-digit multiple of 11, 4-digit
+   palindrome divisible by 11); even/odd sums and products, n odd => n²+1
+   even, units digit of 7⁴; palindromes, 63−36, 352 => 1089 / 99 trick;
+   digital roots (58, 999, 48×25), 100 mod 9, 12345 mod 9; consecutive
+   numbers (sum of two is odd, one of three divisible by 3, product of three
+   divisible by 6) and sums 1..10, 1..20, 1..50. */
+const STAGES = [
+{ icon: '🚪', name: 'Divisibility Gates 2 · 3 · 5 · 9 · 10', concept: 'Last digit and digit-sum tests',
+  recap: 'Ends in 0,2,4,6,8 → divisible by 2. Ends in 0 or 5 → by 5; ends in 0 → by 10. Digit sum divisible by 3 → by 3; digit sum divisible by 9 → by 9.',
+  steps: () => {
+    const num = pick([738, 459, 864]);
+    const d = String(num).split('').map(Number);
+    return [
+    { title: 'Five gates, two keys', hint: 'One key looks only at the last digit. The other key adds all the digits.',
+      prompt: 'A number <b>4,725</b> arrives at the gates. Which gates open for it?',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Gate', 'Test', '4,725'],
+          ['2', 'last digit 0, 2, 4, 6 or 8', 'ends in 5 ✗'],
+          ['5', 'last digit 0 or 5', 'ends in 5 ✓'],
+          ['10', 'last digit 0', 'ends in 5 ✗'],
+          ['3', 'digit sum divisible by 3', '4+7+2+5 = 18 ✓'],
+          ['9', 'digit sum divisible by 9', '18 = 9 × 2 ✓']]) +
+        eq('So 4,725 passes the <b>5, 3 and 9</b> gates — and 4,725 ÷ 9 = 525 exactly.<br><small>Divisible by 9 always means divisible by 3 too, because 9 = 3 × 3.</small>')) },
+    { title: 'Add the digits yourself', hint: 'Add ' + d.join(' + ') + ' step by step, then set the stepper to that digit sum.',
+      prompt: 'Set the <b>digit sum</b> of <b>' + num + '</b>. If it is a multiple of 9, the 9-gate (and the 3-gate) open!',
+      render: (a, api) => stepperStep(a, api, { start: 10, min: 0, max: 27, target: 18,
+        valLabel: v => 'digit sum ' + v,
+        render: v => seqView(d, 2) + eq(d.join(' + ') + ' = ? &nbsp;·&nbsp; multiples of 9: 9, <b>18</b>, 27'),
+        checkWhy: () => d.join(' + ') + ' = 18 = 9 × 2, so <b>' + num + ' is divisible by 9</b> (' + num + ' ÷ 9 = ' + (num / 9) + ') — and therefore by 3 as well.',
+        tooLow: v => 'Your digit sum ' + v + ' is too small — add all three digits: ' + d.join(' + ') + '.',
+        tooHigh: v => 'Your digit sum ' + v + ' is too big — add carefully: ' + d.join(' + ') + '.' }) },
+    { title: 'The 5-gate, but not the 10-gate', hint: 'Divisible by 5 means ending in 0 or 5. To fail the 10-gate, the last digit must not be 0.',
+      prompt: 'Tap <b>every</b> number that is divisible by <b>5 but not by 10</b>, then check.',
+      render: (a, api) => multiStep(a, api, [240, 315, 500, 123, 405], [315, 405],
+        '315 and 405 end in 5, so 5 divides them but 10 does not. 240 and 500 end in 0, so they pass both gates; 123 ends in 3 and passes neither.',
+        'Look only at the last digit: you want numbers ending in 5 (not 0, not anything else).') },
+    { title: 'The missing digit', hint: '4 + □ + 7 = 11 + □. Which values of □ make that a multiple of 3?',
+      prompt: 'For <b>4□7</b> to be divisible by 3, which digits can □ be?' +
+        tableView([['□', 'Digit sum 11 + □', 'Multiple of 3?'],
+          ['1', '12', '✓'], ['2', '13', '✗'], ['4', '15', '✓'], ['7', '18', '✓'], ['8', '19', '✗']]),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '□ = 1, 4 or 7', ok: true, why: 'Digit sums 12, 15 and 18 are multiples of 3, so 417, 447 and 477 are all divisible by 3. Missing-digit answers often come in a family spaced 3 apart!' },
+        { t: '□ = 2, 5 or 8', why: 'Those give digit sums 13, 16 and 19 — none is a multiple of 3. Start from 11 + □ and hunt for 12, 15, 18.' },
+        { t: '□ = 3 only', why: '□ = 3 gives digit sum 14, which fails. And there is more than one working digit: 1, 4 and 7.' } ]) }
+    ];
+  } },
+{ icon: '🧱', name: 'Gate 4 · 6 · 8', concept: 'Last two digits, last three digits, and 2-and-3',
+  recap: 'By 4: last two digits divisible by 4. By 8: last three digits divisible by 8. By 6: divisible by 2 AND by 3.',
+  steps: () => [
+    { title: 'Look at the tail of the number', hint: 'For 4 and 8 you never divide the whole number — only its tail.',
+      prompt: 'Watch <b>1,736</b> try the 4, 8 and 6 gates.',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Gate', 'Test', '1,736'],
+          ['4', 'last two digits ÷ 4', '36 ÷ 4 = 9 ✓'],
+          ['8', 'last three digits ÷ 8', '736 ÷ 8 = 92 ✓'],
+          ['6', 'divisible by 2 AND by 3', 'even ✓ but 1+7+3+6 = 17 ✗']]) +
+        eq('1,736 passes 4 and 8 (1,736 ÷ 8 = 217) but <b>not 6</b> — the 6-gate needs <b>both</b> the 2-test and the 3-test.')) },
+    { title: 'Both keys for the 6-gate', hint: 'Check two things for each stone: is it even, and is its digit sum a multiple of 3?',
+      prompt: 'Tap <b>every</b> number divisible by <b>6</b> (divisible by 2 <b>and</b> by 3), then check.',
+      render: (a, api) => multiStep(a, api, [114, 123, 208, 342, 501], [114, 342],
+        '114 (even, digit sum 6) and 342 (even, digit sum 9) pass both tests, so 6 divides them: 114 ÷ 6 = 19 and 342 ÷ 6 = 57.',
+        '123 and 501 pass the 3-test but are odd; 208 is even but its digit sum 10 fails the 3-test. The 6-gate needs both!') },
+    { title: 'The 4-gate tail', hint: 'Ignore the 3,2 — only the last two digits decide.',
+      prompt: 'Which number passes the <b>4-gate</b>?' +
+        tableView([['Number', 'Last two digits'], ['3,214', '14'], ['3,216', '16'], ['3,218', '18']]),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '3,216', ok: true, why: 'Last two digits 16 = 4 × 4, so 3,216 is divisible by 4 (3,216 ÷ 4 = 804). The thousands part never matters for the 4-test.' },
+        { t: '3,214', why: 'Last two digits 14 is not a multiple of 4 (4 × 3 = 12, 4 × 4 = 16), so 3,214 fails — being even is only enough for the 2-gate.' },
+        { t: '3,218', why: 'Last two digits 18 sits between 16 and 20, so it is not a multiple of 4 and 3,218 fails the 4-gate.' } ]) },
+    { title: 'The 8-gate tail', hint: 'Only the last three digits matter. 8 × 90 = 720, so 736 = 720 + 16.',
+      prompt: 'Which number passes the <b>8-gate</b>?' +
+        tableView([['Number', 'Last three digits'], ['12,732', '732'], ['12,736', '736'], ['12,738', '738']]),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '12,736', ok: true, why: '736 = 8 × 92, so 12,736 is divisible by 8 (12,736 ÷ 8 = 1,592). Passing 8 also means passing 4 and 2 automatically.' },
+        { t: '12,732', why: '732 ÷ 8 = 91.5 — not whole. It passes the 4-gate (32 ÷ 4 = 8) but not the stricter 8-gate.' },
+        { t: '12,738', why: '738 is even but 738 ÷ 8 is not whole (8 × 92 = 736, 8 × 93 = 744), so 12,738 fails the 8-gate.' } ]) }
+  ] },
+{ icon: '🌉', name: 'Eleven Bridge', concept: 'Alternating digit sum for 11',
+  recap: 'For 11: (digits in odd places from the right) − (digits in even places) must be 0, 11, 22, … or −11, −22, …',
+  steps: () => {
+    const num = pick([5841, 3850, 4950]);
+    const d = String(num).split('').map(Number);
+    return [
+    { title: 'Crossing by alternating sums', hint: 'Start from the units digit and take +, −, +, − …',
+      prompt: 'Watch <b>2,739</b> cross the Eleven Bridge.',
+      render: (a, api) => demoStep(a, api,
+        seqView([2, 7, 3, 9], 3) +
+        eq('From the right: (9 + 7) − (3 + 2) = 16 − 5 = <b>11</b> ✓<br>Difference 11 (or 0, 22, −11 …) means divisible by 11: 2,739 ÷ 11 = 249.') ) },
+    { title: 'Your turn on the bridge', hint: 'Add the units and hundreds digits, subtract the tens and thousands digits.',
+      prompt: 'Set the <b>alternating difference</b> for <b>' + num.toLocaleString('en-IN') + '</b>: (' + d[3] + ' + ' + d[1] + ') − (' + d[2] + ' + ' + d[0] + ').',
+      render: (a, api) => stepperStep(a, api, { start: 5, min: 0, max: 22, target: 0,
+        valLabel: v => 'difference ' + v,
+        render: v => seqView(d, 3) + eq('(' + d[3] + ' + ' + d[1] + ') − (' + d[2] + ' + ' + d[0] + ') = ? &nbsp;·&nbsp; bridge opens at 0, 11, 22 …'),
+        checkWhy: () => '(' + d[3] + ' + ' + d[1] + ') − (' + d[2] + ' + ' + d[0] + ') = 0, so <b>' + num.toLocaleString('en-IN') + ' is divisible by 11</b> (' + num.toLocaleString('en-IN') + ' ÷ 11 = ' + (num / 11) + '). Difference 0 is the smoothest crossing!',
+        tooLow: v => 'The difference cannot go below 0 here — recompute (' + d[3] + ' + ' + d[1] + ') and (' + d[2] + ' + ' + d[0] + '); the two sums are equal.',
+        tooHigh: v => 'Difference ' + v + ' is too big. The two alternating sums are actually equal, so they cancel completely.' }) },
+    { title: 'Which one crosses?', hint: 'Compute (units + hundreds) − (tens + thousands) for each. You want 0, 11 or −11.',
+      prompt: 'Which number is divisible by <b>11</b>?' +
+        tableView([['Number', 'Alternating sums'], ['9,162', '(2 + 1) − (6 + 9)'], ['9,163', '(3 + 1) − (6 + 9)'], ['9,165', '(5 + 1) − (6 + 9)']]),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '9,163', ok: true, why: '(3 + 1) − (6 + 9) = 4 − 15 = −11, and −11 counts just like 11. So 9,163 ÷ 11 = 833 exactly.' },
+        { t: '9,162', why: '(2 + 1) − (6 + 9) = −12 — close to −11 but not a multiple of 11, so 9,162 cannot cross.' },
+        { t: '9,165', why: '(5 + 1) − (6 + 9) = −9, which is not 0 or a multiple of 11, so 9,165 fails the bridge test.' } ]) },
+    { title: 'The biggest three-digit crosser', hint: '11 × 89 = 979 and 11 × 91 = 1,001 — already four digits. So try 11 × 90.',
+      prompt: 'Build the <b>largest 3-digit number divisible by 11</b>. Start at 979 (= 11 × 89) and step up!',
+      render: (a, api) => stepperStep(a, api, { start: 979, min: 970, max: 999, target: 990,
+        valLabel: v => v,
+        render: v => seqView(String(v).split(''), 2) + eq('11 × 89 = 979 &nbsp;·&nbsp; your number <b>' + v + '</b> &nbsp;·&nbsp; 11 × 91 = 1,001 (too many digits!)'),
+        checkWhy: () => '<b>990 = 11 × 90</b> is the largest 3-digit multiple of 11 — the next one, 1,001, has four digits.',
+        tooLow: v => v + ' is not the largest yet — one more multiple of 11 still fits in three digits, above 979.',
+        tooHigh: v => v + ' is past the last multiple: after 990 the next multiple of 11 is 1,001, so nothing from 991 to 999 works.' }) }
+    ];
+  } },
+{ icon: '🏟️', name: 'Even-Odd Arena', concept: 'Parity: what even and odd make together',
+  recap: 'Even + odd = odd. Odd × odd = odd. If n is odd, n² is odd, so n² + 1 is even.',
+  steps: () => {
+    const n = pick([5, 7, 9]);
+    return [
+    { title: 'The parity scoreboard', hint: 'Pair up counters: even numbers pair completely, odd numbers leave one left over.',
+      prompt: 'Watch what happens when even and odd numbers meet.',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Match', 'Example', 'Result'],
+          ['even + odd', '6 + 5 = 11', 'odd'],
+          ['odd + odd', '5 + 7 = 12', 'even'],
+          ['odd × odd', '5 × 7 = 35', 'odd'],
+          ['even × anything', '6 × 7 = 42', 'even']]) +
+        eq('The leftover single counter decides: <b>one leftover → odd, none or two → even</b>.')) },
+    { title: 'Pick the odd results', hint: 'Think of the leftover counter in each match — do not pick actual numbers, use the rule.',
+      prompt: 'Tap <b>every</b> match whose result is always <b>odd</b>, then check.',
+      render: (a, api) => multiStep(a, api,
+        ['even + odd', 'odd × odd', 'even + even', 'odd + odd'], ['even + odd', 'odd × odd'],
+        'Even + odd keeps the one leftover counter, and odd × odd also ends odd (like 5 × 7 = 35). Even + even and odd + odd both pair up completely and give even.',
+        'Count leftovers: odd + odd has two leftovers that pair up into even, and even + even has none. You want exactly the matches with one leftover.') },
+    { title: 'Odd squared, plus one', hint: 'First decide the parity of n² when n is odd. Then add 1.',
+      prompt: 'If <b>n is odd</b> (say n = ' + n + '), what kind of number is <b>n² + 1</b>?' +
+        tableView([['n', 'n²', 'n² + 1'], [String(n), String(n * n), String(n * n + 1)], ['9', '81', '82'], ['11', '121', '122']]),
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'Always even', ok: true, why: 'Odd × odd = odd, so n² is odd; odd + 1 flips it to even. That is why ' + n + '² + 1 = ' + (n * n + 1) + ', 9² + 1 = 82 and 11² + 1 = 122 are all even — for every odd n.' },
+        { t: 'Always odd', why: 'n² is odd (odd × odd), but the + 1 flips the parity. Odd + 1 is even, as the table shows.' },
+        { t: 'Sometimes even, sometimes odd', why: 'The table never changes its pattern: odd² is always odd, so odd² + 1 is always even. No exceptions!' } ]) },
+    { title: 'The units-digit cycle', hint: 'Only the units digit matters for the next units digit: 7 → 9 (49) → 3 (63) → 1 (21) → 7 …',
+      prompt: 'Build powers of 7 up to <b>7⁴</b> and read its <b>units digit</b>.',
+      render: (a, api) => stepperStep(a, api, { start: 1, min: 1, max: 6, target: 4,
+        valLabel: v => '7' + '¹²³⁴⁵⁶'[v - 1],
+        render: v => eq('7' + '¹²³⁴⁵⁶'[v - 1] + ' = <b>' + Math.pow(7, v).toLocaleString('en-IN') + '</b> &nbsp;·&nbsp; units digit <b>' + (Math.pow(7, v) % 10) + '</b><br><small>cycle of units digits: 7, 9, 3, 1, then it repeats</small>'),
+        checkWhy: () => '7⁴ = 2,401, so the units digit is <b>1</b>. The cycle 7, 9, 3, 1 repeats every 4 powers — that is how you find units digits of huge powers without multiplying them out.',
+        tooLow: v => 'You are only at 7' + '¹²³⁴⁵⁶'[v - 1] + ' — keep stepping up the cycle 7, 9, 3, 1 until the fourth power.',
+        tooHigh: v => 'You overshot 7⁴ — the cycle has started again. Step back to the fourth power, where the units digit is 1.' }) }
+    ];
+  } },
+{ icon: '⛲', name: 'Digital Root Fountain', concept: 'Add digits again and again until one digit remains',
+  recap: 'Digital root: keep adding digits until one digit is left. It tells you the remainder on dividing by 9 (root 9 means remainder 0).',
+  steps: () => [
+    { title: 'Splashing down to one digit', hint: 'Add the digits; if the answer still has two digits, add again.',
+      prompt: 'Watch <b>47</b> splash down the fountain.',
+      render: (a, api) => demoStep(a, api,
+        seqView([4, 7], 1) + eq('47 → 4 + 7 = 11 → 1 + 1 = <b>2</b><br>The <b>digital root</b> of 47 is 2 — and indeed 47 = 9 × 5 + 2, remainder 2 on dividing by 9.') ) },
+    { title: 'Root of 58', hint: '5 + 8 = 13, and 13 is still two digits — splash once more.',
+      prompt: 'Set the <b>digital root of 58</b>.',
+      render: (a, api) => stepperStep(a, api, { start: 0, min: 0, max: 9, target: 4,
+        valLabel: v => 'root ' + v,
+        render: v => seqView([5, 8], 1) + eq('58 → 5 + 8 = 13 → 1 + 3 = ?'),
+        checkWhy: () => '58 → 13 → <b>4</b>. Check: 58 = 9 × 6 + 4, so the digital root 4 is exactly the remainder when 58 is divided by 9.',
+        tooLow: v => 'Root ' + v + ' is too small — finish the second splash: 1 + 3.',
+        tooHigh: v => 'Root ' + v + ' is too big — 5 + 8 = 13, then 1 + 3 gives a single small digit.' }) },
+    { title: 'The root that is not zero', hint: '9 + 9 + 9 = 27, then 2 + 7 = …',
+      prompt: 'What is the <b>digital root of 999</b>?' +
+        tableView([['Number', 'Digit sum', 'Again'], ['999', '9 + 9 + 9 = 27', '2 + 7 = ?']]),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '9', ok: true, why: '999 → 27 → 9. A digital root of 9 means the number is exactly divisible by 9 (999 = 9 × 111), remainder 0 — the root itself is written 9, never 0.' },
+        { t: '0', why: 'The remainder on dividing by 9 is 0, but the digital root is written as 9. Adding digits of a positive number never reaches 0.' },
+        { t: '27', why: '27 still has two digits — the fountain keeps splashing: 2 + 7 = 9.' } ]) },
+    { title: 'Remainder without dividing', hint: 'Add the digits of 12,345: 1 + 2 + 3 + 4 + 5 = 15, then 1 + 5.',
+      prompt: 'What is the <b>remainder when 12,345 is divided by 9</b>?' +
+        tableView([['Number', 'Digit sum', 'Digital root'], ['12,345', '1+2+3+4+5 = 15', '1 + 5 = ?']]),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '6', ok: true, why: '12,345 → 15 → 6, so the remainder on dividing by 9 is 6. Check: 9 × 1,371 = 12,339 and 12,345 − 12,339 = 6 ✓. The digital root does the division for you!' },
+        { t: '15', why: '15 is only the first digit sum — a remainder on dividing by 9 must be smaller than 9. Splash again: 1 + 5.' },
+        { t: '3', why: 'Add again: 1 + 2 + 3 + 4 + 5 = 15 and 1 + 5 = 6, not 3.' } ]) }
+  ] },
+{ icon: '🪞', name: 'Palindrome Mirror', concept: 'Numbers that read the same backwards, and the 1089 trick',
+  recap: 'A palindrome reads the same both ways. Reverse-and-subtract always gives a multiple of 9; the 3-digit trick (pad to 099, reverse, add) always lands on 1089.',
+  steps: () => [
+    { title: 'The mirror numbers', hint: 'Read each number forwards, then backwards — a palindrome does not change.',
+      prompt: 'Meet the mirror numbers and their famous trick.',
+      render: (a, api) => demoStep(a, api,
+        seqView([1, 2, 3, 2, 1], 2) +
+        eq('<b>12,321</b> reads the same backwards — a <b>palindrome</b>.<br>Reverse-and-subtract: 63 − 36 = 27, 81 − 18 = 63 — always a <b>multiple of 9</b>!<br>The 99 trick: subtract, pad to 3 digits (099), reverse (990), add → always <b>1089</b>.') ) },
+    { title: 'Reverse and subtract', hint: '63 − 36: subtract the units first (13 − 6 = 7), then the tens (5 − 3 = 2).',
+      prompt: 'Set the value of <b>63 − 36</b> (a number minus its mirror image).',
+      render: (a, api) => stepperStep(a, api, { start: 20, min: 0, max: 60, target: 27,
+        valLabel: v => 'difference ' + v,
+        render: v => bars([['63', 63], ['36 (mirror)', 36]]) + eq('63 − 36 = ? &nbsp;·&nbsp; multiples of 9: 9, 18, <b>27</b>, 36 …'),
+        checkWhy: () => '63 − 36 = <b>27 = 9 × 3</b>. A 2-digit number minus its reverse is always a multiple of 9 — try 74 − 47 = 27 and 92 − 29 = 63!',
+        tooLow: v => 'Difference ' + v + ' is too small — the bars show 63 is much longer than 36. Subtract again: 63 − 36.',
+        tooHigh: v => 'Difference ' + v + ' is too big — 36 is more than half of 63, so the gap is under 30.' }) },
+    { title: 'The 352 trick', hint: '352 − 253 = 99. Write it as 099, reverse it to 990, then add.',
+      prompt: 'Start with <b>352</b>: reverse and subtract, pad to 3 digits, reverse again, and add. Where do you land?' +
+        tableView([['Step', 'Working'], ['Reverse & subtract', '352 − 253 = 99'], ['Pad & reverse', '099 → 990'], ['Add', '099 + 990 = ?']]),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '1089', ok: true, why: '099 + 990 = 1089 — and it works for every 3-digit number with different first and last digits! That is the famous 1089 trick (the middle step is always a multiple of 99).' },
+        { t: '999', why: '099 + 990 is more than 999: 990 + 99 = 1,089. The padding to 099 is the secret step — do not skip it.' },
+        { t: '1098', why: 'Add carefully: 990 + 99 = 1,089. The digits 1, 0, 8, 9 appear every single time.' } ]) },
+    { title: 'Spot the palindromes', hint: 'Read each stone backwards in your head. Does it stay the same?',
+      prompt: 'Tap <b>every palindrome</b>, then check.',
+      render: (a, api) => multiStep(a, api, [121, 123, 1001, 202, 210], [121, 1001, 202],
+        '121, 1001 and 202 read identically backwards. 123 reverses to 321 and 210 reverses to 012, so they are not palindromes.',
+        'One stone is wrong. Reverse each number digit by digit — a palindrome must match itself exactly, including any zeros inside.') }
+  ] },
+{ icon: '🪜', name: 'Consecutive Stairs', concept: 'Pairing 1 + 2 + … + n, and neighbours in a row',
+  recap: '1 + 2 + … + n = n × (n + 1) ÷ 2, by pairing first with last. Two consecutive numbers sum to odd; among any three consecutive numbers one is divisible by 3 and their product is divisible by 6.',
+  steps: () => [
+    { title: 'Pair the ends of the staircase', hint: 'First + last, second + second-last — every pair makes the same total.',
+      prompt: 'Watch the staircase <b>1 + 2 + 3 + 4 + 5 + 6</b> fold in half.',
+      render: (a, api) => demoStep(a, api,
+        seqView([1, 2, 3, 4, 5, 6], 0) +
+        eq('(1 + 6) + (2 + 5) + (3 + 4) = 7 + 7 + 7 = <b>21</b><br>3 pairs, each making 7: sum = 6 × 7 ÷ 2. In general <b>1 + … + n = n × (n + 1) ÷ 2</b>.') ) },
+    { title: 'Build ten stairs', hint: 'Step up to 10 stairs and watch the pairs: 1 + 10, 2 + 9, … each pair makes 11.',
+      prompt: 'Build the staircase up to <b>10</b> to find <b>1 + 2 + … + 10</b>.',
+      render: (a, api) => stepperStep(a, api, { start: 6, min: 2, max: 14, target: 10,
+        valLabel: v => v + ' stairs',
+        render: v => seqView(Array.from({ length: v }, (_, i) => i + 1), 0) +
+          eq('pairs each make ' + (v + 1) + ' &nbsp;·&nbsp; sum 1 + … + ' + v + ' = ' + v + ' × ' + (v + 1) + ' ÷ 2 = <b>' + (v * (v + 1) / 2) + '</b>'),
+        checkWhy: () => 'Five pairs each making 11: 1 + 2 + … + 10 = 10 × 11 ÷ 2 = <b>55</b>. Pairing the ends turns a long addition into one multiplication!',
+        tooLow: v => 'Only ' + v + ' stairs so far — the staircase must reach 10 before the pairs each make 11.',
+        tooHigh: v => 'You built past 10 stairs — step back down to exactly 10, where each pair makes 11.' }) },
+    { title: 'Twenty stairs', hint: 'Use the formula: 20 × 21 ÷ 2. Halve first to keep it easy: 10 × 21.',
+      prompt: 'What is <b>1 + 2 + … + 20</b>?' +
+        tableView([['Stairs n', 'Pairs', 'Each pair makes'], ['20', '10 pairs', '1 + 20 = 21']]),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '210', ok: true, why: '10 pairs × 21 = 210, or by formula 20 × 21 ÷ 2 = 210. No need to add twenty numbers one by one!' },
+        { t: '200', why: 'That is 10 pairs × 20 — but each pair makes 1 + 20 = 21, not 20.' },
+        { t: '420', why: '20 × 21 = 420 counts every pair twice. The ÷ 2 in the formula fixes that: 420 ÷ 2 = 210.' } ]) },
+    { title: 'Fifty stairs', hint: '25 pairs, each making 1 + 50 = 51. Compute 25 × 51.',
+      prompt: 'What is <b>1 + 2 + … + 50</b>?' +
+        tableView([['Stairs n', 'Pairs', 'Each pair makes'], ['50', '25 pairs', '1 + 50 = 51']]),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '1275', ok: true, why: '25 × 51 = 1,275 (formula: 50 × 51 ÷ 2 = 1,275). Gauss is said to have done exactly this trick as a schoolboy!' },
+        { t: '1250', why: '25 × 50 = 1,250 uses the wrong pair total — pairs make 1 + 50 = 51.' },
+        { t: '2550', why: '50 × 51 = 2,550 forgets the ÷ 2. Halve it: 1,275.' } ]) },
+    { title: 'Neighbours always behave', hint: 'Test with small neighbours: 4 + 5, then 4, 5, 6 — check each claim on them.',
+      prompt: 'Tap <b>every true claim</b> about consecutive numbers, then check. ' +
+        seqView([4, 5, 6], 1),
+      render: (a, api) => multiStep(a, api,
+        ['Sum of 2 consecutive numbers is odd',
+         'One of any 3 consecutive numbers is divisible by 3',
+         'Product of 3 consecutive numbers is divisible by 6',
+         'Sum of 2 consecutive numbers is even'],
+        ['Sum of 2 consecutive numbers is odd',
+         'One of any 3 consecutive numbers is divisible by 3',
+         'Product of 3 consecutive numbers is divisible by 6'],
+        'All three are always true: neighbours are one even + one odd, so their sum is odd; in any 3 in a row one hits a multiple of 3; and among 3 in a row there is a multiple of 2 and a multiple of 3, so the product is divisible by 6 (4 × 5 × 6 = 120).',
+        'Test on 4, 5, 6: 4 + 5 = 9 (odd, not even), 6 is divisible by 3, and 4 × 5 × 6 = 120 is divisible by 6. Exactly three claims survive.') }
+  ] },
+{ icon: '👑', name: 'Boss Code Room', concept: 'Mixed gates: every trick at once',
+  recap: 'You cracked the code room: digit sums for 3 and 9, alternating sums for 11, digital roots for remainders, palindromes, parity and pairing — Number Play mastered!',
+  steps: () => {
+    const v = pick([[7, 5], [6, 2], [5, 7]]);
+    const target = (9 - ((v[0] + v[1]) % 9)) % 9;
+    return [
+    { title: 'The code room map', hint: 'Every lock in this room is one you have already opened. Read the map, then begin.',
+      prompt: 'The Boss has locked the code room with <b>five mixed locks</b>. Here is your map.',
+      render: (a, api) => demoStep(a, api,
+        tableView([['Lock', 'Key you learned'],
+          ['Remainder lock', 'digital root = remainder on ÷ 9'],
+          ['Missing-digit lock', 'digit sum must be a multiple of 9'],
+          ['Palindrome lock', 'alternating sum for 11'],
+          ['Product lock', 'multiply the digital roots'],
+          ['Double-gate lock', 'palindrome AND divisible by 6']]) +
+        eq('Five locks, five keys from the journey. Open them all!'), 'Open the first lock ▶') },
+    { title: 'Lock 1: remainder of 100', hint: '99 is a multiple of 9. What is left over from 100?',
+      prompt: 'What is the <b>remainder when 100 is divided by 9</b>?' +
+        tableView([['Number', 'Split it'], ['100', '99 + 1']]),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '1', ok: true, why: '100 = 99 + 1 and 99 = 9 × 11, so the remainder is 1. The digital root agrees: 1 + 0 + 0 = 1. This is why digit sums work — every 10, 100, 1000 leaves remainder 1 on dividing by 9!' },
+        { t: '10', why: 'A remainder on dividing by 9 must be less than 9. Split 100 as 99 + 1 instead.' },
+        { t: '0', why: '99 is the multiple of 9 just below 100, so 100 overshoots it by 1 — remainder 1, not 0.' } ]) },
+    { title: 'Lock 2: the missing digit', hint: 'The digit sum ' + v[0] + ' + □ + ' + v[1] + ' must reach a multiple of 9.',
+      prompt: 'Set □ so that <b>' + v[0] + '□' + v[1] + '</b> is divisible by <b>9</b>.',
+      render: (a, api) => stepperStep(a, api, { start: 0, min: 0, max: 9, target: target,
+        valLabel: x => '□ = ' + x,
+        render: x => seqView([v[0], x, v[1]], 1) + eq('digit sum = ' + v[0] + ' + ' + x + ' + ' + v[1] + ' = <b>' + (v[0] + x + v[1]) + '</b> &nbsp;·&nbsp; multiples of 9: 9, 18, 27'),
+        checkWhy: () => '□ = ' + target + ' makes the digit sum ' + (v[0] + target + v[1]) + ', a multiple of 9, so <b>' + v[0] + target + v[1] + ' is divisible by 9</b> (' + v[0] + target + v[1] + ' ÷ 9 = ' + ((v[0] * 100 + target * 10 + v[1]) / 9) + '). Unlike the 3-gate, the 9-gate allows only one missing digit!',
+        tooLow: x => 'Digit sum ' + (v[0] + x + v[1]) + ' has not reached a multiple of 9 yet — increase □.',
+        tooHigh: x => 'Digit sum ' + (v[0] + x + v[1]) + ' has jumped past the multiple of 9 — decrease □.' }) },
+    { title: 'Lock 3: the palindrome promise', hint: 'Try 1221 on the Eleven Bridge: (1 + 2) − (2 + 1). Then think of abba in general.',
+      prompt: 'A <b>4-digit palindrome</b> like 1221 or 3443 — what is always true?' +
+        tableView([['Palindrome', 'Alternating difference'], ['1221', '(1 + 2) − (2 + 1) = 0'], ['3443', '(3 + 4) − (4 + 3) = 0']]),
+      render: (a, api) => choiceStep(a, api, [
+        { t: 'It is always divisible by 11', ok: true, why: 'For abba the alternating difference is (a + b) − (b + a) = 0, so every 4-digit palindrome is divisible by 11: 1221 = 11 × 111 and 3443 = 11 × 313. The mirror shape guarantees it!' },
+        { t: 'It is always divisible by 9', why: '1221 has digit sum 6, not a multiple of 9. The mirror shape controls the alternating sum (the 11-test), not the digit sum.' },
+        { t: 'It is always even', why: '1221 and 3443 are both odd. Palindromes can start and end with any digit — parity is not forced.' } ]) },
+    { title: 'Lock 4: roots multiply', hint: 'Digital root of 48 is 3; of 25 is 7. Multiply the roots, then splash again.',
+      prompt: 'What is the <b>digital root of 48 × 25</b>?' +
+        tableView([['Number', 'Digital root'], ['48', '4 + 8 = 12 → 3'], ['25', '2 + 5 = 7'], ['48 × 25', '3 × 7 = 21 → ?']]),
+      render: (a, api) => choiceStep(a, api, [
+        { t: '3', ok: true, why: 'Roots multiply: 3 × 7 = 21 → 2 + 1 = 3. Check directly: 48 × 25 = 1,200 and 1 + 2 + 0 + 0 = 3 ✓. You never needed the full product!' },
+        { t: '21', why: '21 still has two digits — splash once more: 2 + 1 = 3.' },
+        { t: '10', why: 'Roots multiply, they do not add: 3 × 7 = 21 → 3, not 3 + 7 = 10.' } ]) },
+    { title: 'Lock 5: the double gate', hint: 'Two tests per stone: does it read the same backwards, and is it even with digit sum a multiple of 3?',
+      prompt: 'Tap <b>every</b> number that is <b>both a palindrome and divisible by 6</b>, then check.',
+      render: (a, api) => multiStep(a, api, [252, 114, 330, 606, 123], [252, 606],
+        '252 (palindrome, even, digit sum 9) and 606 (palindrome, even, digit sum 12) pass both gates: 252 ÷ 6 = 42 and 606 ÷ 6 = 101. Code room cracked! 👑',
+        '114 is divisible by 6 but not a palindrome; 330 is neither a palindrome nor digit-sum multiple of 3; 123 fails both. You need mirror shape AND even with digit sum a multiple of 3.') }
+    ];
+  } }
+];
+
+function totalStars() { return stars.reduce((x, y) => x + y, 0); }
+function town() {
+  hearts = 3; hud(); say('');
+  g.innerHTML = '<h2>🔢 Number Play Town</h2>' +
+    '<p class="sub">Chapter 5: Number Play · Crack divisibility gates and number tricks through 8 places. ⭐ ' + totalStars() + ' of 24</p>';
+  const map = add('', 'div', 'map');
+  STAGES.forEach((s, i) => {
+    add('<span class="place-icon">' + s.icon + '</span><span class="place-name">' + (i + 1) + '. ' + s.name + '</span>' +
+        '<small>' + s.concept + '</small><span class="place-stars">' + ('⭐'.repeat(stars[i] || 0) || '☆☆☆') + '</span>',
+      'button', 'place', () => startStage(i), map);
+  });
+  add('➡️ Part 1 Chapter 6: We Distribute, Yet Things Multiply', 'button', 'wide', () => { location.href = 'class8-part1-chapter-6.html'; });
+}
+function startStage(i) {
+  stageIdx = i; stepIdx = 0; hearts = 3; replayStage = (stars[i] || 0) > 0;
+  steps = STAGES[i].steps();
+  renderStep();
+}
+function renderStep() {
+  tried = false; solved = false; hud(); say('');
+  const s = STAGES[stageIdx], step = steps[stepIdx];
+  g.innerHTML = '';
+  add('<div class="stage-head"><span>' + s.icon + ' ' + s.name + '</span><span class="stage-count">Step ' + (stepIdx + 1) + ' of ' + steps.length + '</span></div>' +
+      '<div class="pbar"><div class="pfill" style="width:' + Math.round(stepIdx / steps.length * 100) + '%"></div></div>' +
+      '<h3 class="step-title">' + step.title + '</h3><p class="prompt">' + step.prompt + '</p>');
+  const arena = add('', 'div', 'arena');
+  const controls = add('', 'div', 'controls');
+  const api = {
+    nudge: t => { if (!solved) say('💡 ' + t); },
+    bad: t => {
+      if (solved) return;
+      tried = true; hearts--; hud(); say('❌ ' + t);
+      if (hearts <= 0) stageFail();
+    },
+    ok: t => {
+      if (solved) return;
+      solved = true;
+      if (t) { coins += (replayStage || tried) ? 5 : 10; hud(); say('✅ ' + t); confetti(12); }
+      const last = stepIdx === steps.length - 1;
+      const b = add(last ? '🏁 Finish ' + s.name : 'Next ▶', 'button', 'next-btn', () => {
+        if (!last) { stepIdx++; renderStep(); } else finishStage();
+      }, controls);
+      b.focus({ preventScroll: true });
+    }
+  };
+  step.render(arena, api);
+  add('💡 Hint', 'button', 'hint-btn', () => { if (!solved) say('💡 ' + step.hint); }, controls);
+}
+function stageFail() {
+  g.innerHTML = '<div class="emo">💪</div><h3>So close!</h3><p>The gate closed, but every builder tries again. Revisit the pictures — they hold the trick.</p>';
+  say('');
+  add('↻ Try ' + STAGES[stageIdx].name + ' again', 'button', 'wide', () => startStage(stageIdx));
+  add('🏠 Back to the town map', 'button', 'wide', town);
+}
+function finishStage() {
+  const s = STAGES[stageIdx];
+  stars[stageIdx] = Math.max(stars[stageIdx] || 0, hearts);
+  save(); hud(); confetti(26);
+  const allDone = stars.every(v => v > 0);
+  g.innerHTML = '<div class="emo finish-emo">' + s.icon + '</div><h3>' + s.name + ' complete! ' + '⭐'.repeat(hearts) + '</h3>' +
+    '<p class="recap">🧠 <b>Remember:</b> ' + s.recap + '</p>' +
+    '<p class="sub">Town stars: ⭐ ' + totalStars() + ' of 24 · 🪙 ' + coins + '</p>';
+  say(allDone ? '🏆 Congratulations! Town complete — you have ' + totalStars() + ' of 24 stars!' :
+                '✅ ' + s.name + ' complete! You have ' + totalStars() + ' of 24 stars.');
+  const next = (stageIdx + 1) % STAGES.length;
+  add('🚀 Next place: ' + STAGES[next].icon + ' ' + STAGES[next].name, 'button', 'wide', () => startStage(next));
+  add('🏠 Town map', 'button', 'wide', town);
+  add('↻ Replay ' + s.name + ' (new numbers!)', 'button', 'wide', () => startStage(stageIdx));
+  if (allDone) add('➡️ Part 1 Chapter 6: We Distribute, Yet Things Multiply', 'button', 'wide', () => { location.href = 'class8-part1-chapter-6.html'; });
+}
+
 
 // --- No guest mode (Dibin, 2026-12-27) ---
 // Class 8 Part 1 Chapter 5: Premium chapter, Class 8 Pack/PIN/Admin/Free Mode after login. Guest = login screen, never play.
@@ -71,15 +678,6 @@ add('← Class 8 Chapters','button','wide',()=>{location.href='./#portal'})}
 function gateScreen(){const a=readGateAccess();if(a==='full')town();else if(a==='premium')premiumGate();else loginGate()}
 $('home').onclick=gateScreen;
 gateScreen();
-</script><style>.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none}@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}@media(prefers-reduced-motion:reduce){.pop{display:none}}</style>
-<script>
-const done0=done;done=t=>{done0(t);
-const cheer=['Brilliant!','You’re on a roll!','Super solving!','Your town is proud of you!'][Math.floor(Math.random()*4)];
-$('msg').insertAdjacentHTML('afterbegin','🌟 '+cheer+'<br>');
-for(let i=0;i<14;i++){const e=document.createElement('span');e.className='pop';e.textContent=['🎉','⭐','🪙'][i%3];e.style.left=Math.random()*90+'vw';e.style.animationDelay=Math.random()/2+'s';document.body.append(e);setTimeout(()=>e.remove(),2500)}
-const b=g.lastElementChild,f=b.onclick;
-if(/Finish|Close/.test(b.textContent))b.onclick=()=>{const j=(at+1)%places.length;f();const total=stars.reduce((x,y)=>x+y,0);
-const nb=add('🚀 Well done! You have '+total+' of 12 stars.<br>Play next: '+places[j][0],'button','wide',()=>{at=j;n=0;hearts=3;replay=(stars[j]||0)>0;ord=C[j][2].map((_,k)=>k);for(let k=ord.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[ord[k],ord[r]]=[ord[r],ord[k]]}next()});g.prepend(nb)}};
 </script>
-<script src="town-shell.js?v=20261228-townbatch2" defer></script><script src="town-audio.js?v=20261228-townbatch2" defer></script>
+<script src="town-shell.js?v=20261228-townc8games" defer></script><script src="town-audio.js?v=20261228-townc8games" defer></script>
 </body></html>
