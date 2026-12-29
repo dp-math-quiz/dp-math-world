@@ -8,7 +8,7 @@
   'use strict';
   var LANG_KEY = 'dpSiteLang';
   var SBG_KEY = 'dpStrongBaseGameLang';
-  var VALID = { en: 1, hi: 1, ml: 1, ta: 1, te: 1 };
+  var VALID = { en: 1, hi: 1, ml: 1, ta: 1, te: 1, kn: 1, mr: 1, bn: 1 };
 
   var STRINGS = {
     en: {
@@ -255,6 +255,153 @@
       footerTag: 'గణితం ఇక సులభం · గణిత ప్రపంచానికి అంకితం',
       sscTabs: ['📐 క్వాంట్ (15)', '🧠 రీజనింగ్ (10)', '📚 ఇంగ్లీష్ (10)', '🌏 జనరల్ అవేర్‌నెస్ (10)'],
       ctetTabs: ['📘 పేపర్ I · తరగతి 1–5', '📗 పేపర్ II · తరగతి 6–8']
+    },
+    kn: {
+      tagline: 'ಗಣಿತ ಈಗ ಸುಲಭ',
+      btnRamanujan: '🏆 ಸಂಜೀವನಿ ರಾಮಾನುಜನ್ ಕ್ವಿಜ್',
+      btnGk: '🌿 ಮಾಸಿಕ GK ಕ್ವಿಜ್',
+      btnContinue: 'ಮುಂದುವರಿಸಿ',
+      btnProfile: '👤 ನನ್ನ ಪ್ರೊಫೈಲ್',
+      btnSignOut: 'ಸೈನ್ ಔಟ್',
+      heroH2: 'LKG–ತರಗತಿ 12 ಮತ್ತು ಸ್ಪರ್ಧಾತ್ಮಕ ಪರೀಕ್ಷೆಗಳಿಗಾಗಿ<br/>ಗಣಿತ ಅಭ್ಯಾಸ',
+      heroSub: 'ಅಧ್ಯಾಯವಾರು ಪರೀಕ್ಷೆಗಳು • ತಕ್ಷಣ ಸ್ಕೋರ್ • ವಿವರಣೆಗಳು • ದುರ್ಬಲ ವಿಷಯ ವರದಿ',
+      heroLead: 'ಟ್ಯೂಷನ್ ಸಮಯವಿಲ್ಲದೆ ಮನೆಯಲ್ಲೇ ಗಣಿತ ಅಭ್ಯಾಸ ಮಾಡಿ. ಉಚಿತವಾಗಿ ಲಾಗಿನ್ ಮಾಡಿ, ನಿಮ್ಮ ತರಗತಿ ಅಥವಾ ಪರೀಕ್ಷೆಯ ಮೊದಲ 2 ಅಧ್ಯಾಯಗಳನ್ನು ನೋಡಿ ಮತ್ತು ತಕ್ಷಣ ನಿಮ್ಮ ಸ್ಕೋರ್ ತಿಳಿಯಿರಿ.',
+      futureAdEyebrow: '🚀 ಭವಿಷ್ಯ ಈಗಾಗಲೇ ಇಲ್ಲಿದೆ',
+      futureAdHead: '20–50 ವರ್ಷ ಮುಂದಿನ ಶಿಕ್ಷಣ,<br/>ಇಂದೇ ನಡೆಯುತ್ತಿದೆ.',
+      futureAdSub: '<strong style="color:#fff;">ದಿನಕ್ಕೆ ₹1 ಕ್ಕಿಂತ ಕಡಿಮೆ</strong> (School Premium ₹29/ತಿಂಗಳು) ನಿಮ್ಮ ಮಗ / ಮಗಳ ಭವಿಷ್ಯವನ್ನು ಇಂದೇ ನಿರ್ಧರಿಸಿ — ಅಧ್ಯಾಯ ಆಟಗಳು, ತಕ್ಷಣ ಸ್ಕೋರ್ ಮತ್ತು ದುರ್ಬಲ ವಿಷಯ ವರದಿ, ಟ್ಯೂಷನ್ ಸಮಯವಿಲ್ಲದೆ.',
+      futureAdCta: '⭐ Premium ಪ್ರಾರಂಭಿಸಿ — ₹29/ತಿಂಗಳು',
+      heroTrust: 'ಶಿಕ್ಷಕರಿಂದ ರಚಿಸಲಾಗಿದೆ · <strong>ಗಣಿತದ ಜಗತ್ತಿಗೆ ಸಮರ್ಪಿತ</strong>',
+      entry3dTitle: '🎮 3D Maths Game',
+      entry3dDesc: 'Beta · Vallam Kali + Patangbaazi',
+      entry3dVallam: '🚤 Vallam Kali',
+      entry3dPatang: '🪁 Patangbaazi',
+      entry3dBtn: 'ಆಡಿ — ಉಚಿತ ಲಾಗಿನ್',
+      entryMemberTitle: '👤 ಸದಸ್ಯ ಲಾಗಿನ್',
+      entryMemberDesc: 'ಹೊರಗಿನ ವಿದ್ಯಾರ್ಥಿಗಳು ಮತ್ತು ಅಭ್ಯರ್ಥಿಗಳಿಗಾಗಿ. Google ಮೂಲಕ ಮುಂದುವರಿಸಿ.',
+      entryMemberBtn: 'ಸದಸ್ಯ ಲಾಗಿನ್',
+      entrySchoolTitle: '🏫 DP ವಿದ್ಯಾರ್ಥಿಗಳು',
+      entrySchoolDesc: 'PIN ಲಾಗಿನ್',
+      entrySchoolBtn: 'PIN ಲಾಗಿನ್',
+      examStripH3: '🏆 ಸ್ಪರ್ಧಾತ್ಮಕ ಪರೀಕ್ಷೆಗಳು',
+      sbCaption: 'ಆಡುತ್ತಾ ಕಲಿಯಿರಿ. ಬಲವಾದ ಅಡಿಪಾಯ ಹಾಕಿ. ಗಣಿತದಲ್ಲಿ ಗೆಲ್ಲಿರಿ!',
+      sbFreeBtn: '▶ ಉಚಿತ ಪೂರ್ವವೀಕ್ಷಣೆ',
+      schoolHeading: '📚 ಶಾಲಾ ಗಣಿತ — ತರಗತಿ 5 ರಿಂದ 12',
+      schoolNote: 'ತಕ್ಷಣ ಸ್ಕೋರ್ ಮತ್ತು ವಿವರಣೆಗಳೊಂದಿಗೆ ಅಧ್ಯಾಯವಾರು ಅಭ್ಯಾಸ ಪರೀಕ್ಷೆಗಳು. “Available” ಎಂದು ಗುರುತಿಸಿದ ತರಗತಿಗಳಲ್ಲಿ ಮಾತ್ರ ಈಗ ಲೈವ್ ಪರೀಕ್ಷೆಗಳಿವೆ.',
+      compHeading: '🏆 ಸ್ಪರ್ಧಾತ್ಮಕ ಪರೀಕ್ಷೆಗಳು',
+      compNote: 'ತಕ್ಷಣ ಸ್ಕೋರ್, ವಿವರಣೆ ಮತ್ತು ದುರ್ಬಲ ವಿಷಯ ವರದಿಯೊಂದಿಗೆ ವಿಷಯವಾರು ಪರೀಕ್ಷೆಗಳು. ಲಾಗಿನ್ ಮಾಡಿ ಉಚಿತವಾಗಿ ನೋಡಿ — ಮೊದಲ 2 ವಿಷಯಗಳು ಉಚಿತ.',
+      pricingHeading: '🆓 ಉಚಿತವಾಗಿ ಪ್ರಾರಂಭಿಸಿ — ಲಾಗಿನ್ ಮಾಡಿ',
+      legendsEyebrow: 'ಭಾರತದ ಗಣಿತ ಪರಂಪರೆ',
+      legendsTitle: 'ಭಾರತೀಯ ಗಣಿತ ದಿಗ್ಗಜರು',
+      backHome: '← ಮನೆಗೆ ಹಿಂತಿರುಗಿ',
+      loginPractice: 'ಅಭ್ಯಾಸಕ್ಕೆ ಲಾಗಿನ್',
+      goPremium: '⭐ ಲಾಗಿನ್ ಮಾಡಿ ನೋಡಿ',
+      loginFreeShort: 'ಉಚಿತ ಲಾಗಿನ್',
+      exploreSsc: 'SSC ವಿಷಯಗಳು',
+      exploreCtet: 'CTET ವಿಭಾಗಗಳು',
+      exploreRrb: 'RRB ವಿಷಯಗಳು',
+      joinWaitlist: 'ವೇಟ್‌ಲಿಸ್ಟ್ ಸೇರಿ',
+      startTopicTest: 'ಪರೀಕ್ಷೆ ಪ್ರಾರಂಭಿಸಿ',
+      footerTag: 'ಗಣಿತ ಈಗ ಸುಲಭ · ಗಣಿತದ ಜಗತ್ತಿಗೆ ಸಮರ್ಪಿತ',
+      sscTabs: ['📐 ಕ್ವಾಂಟ್ (15)', '🧠 ರೀಸನಿಂಗ್ (10)', '📚 ಇಂಗ್ಲಿಷ್ (10)', '🌏 ಸಾಮಾನ್ಯ ಜ್ಞಾನ (10)'],
+      ctetTabs: ['📘 ಪೇಪರ್ I · ತರಗತಿ 1–5', '📗 ಪೇಪರ್ II · ತರಗತಿ 6–8']
+    },
+    mr: {
+      tagline: 'गणित आता सोपे',
+      btnRamanujan: '🏆 संजीवनी रामानुजन क्विझ',
+      btnGk: '🌿 मासिक GK क्विझ',
+      btnContinue: 'पुढे जा',
+      btnProfile: '👤 माझे प्रोफाइल',
+      btnSignOut: 'साइन आउट',
+      heroH2: 'LKG–इयत्ता 12 आणि स्पर्धा परीक्षांसाठी<br/>गणित सराव',
+      heroSub: 'अध्यायनिहाय चाचण्या • त्वरित स्कोअर • स्पष्टीकरणे • कमकुवत विषय अहवाल',
+      heroLead: 'ट्युशनच्या वेळेशिवाय घरीच गणिताचा सराव करा. मोफत लॉगिन करा, तुमच्या इयत्तेचे किंवा परीक्षेचे पहिले 2 अध्याय पहा आणि त्वरित तुमचा स्कोअर जाणून घ्या.',
+      futureAdEyebrow: '🚀 भविष्य आधीच इथे आहे',
+      futureAdHead: '20–50 वर्षे पुढचे शिक्षण,<br/>आजच सुरू आहे.',
+      futureAdSub: '<strong style="color:#fff;">रोज ₹1 पेक्षाही कमी</strong> (School Premium ₹29/महिना) तुमच्या मुलाचे / मुलीचे भविष्य आजच ठरवा — अध्याय गेम, त्वरित स्कोअर आणि कमकुवत विषय अहवाल, ट्युशनच्या वेळेशिवाय.',
+      futureAdCta: '⭐ Premium सुरू करा — ₹29/महिना',
+      heroTrust: 'शिक्षकांनी तयार केले · <strong>गणिताच्या जगाला समर्पित</strong>',
+      entry3dTitle: '🎮 3D Maths Game',
+      entry3dDesc: 'Beta · Vallam Kali + Patangbaazi',
+      entry3dVallam: '🚤 Vallam Kali',
+      entry3dPatang: '🪁 Patangbaazi',
+      entry3dBtn: 'खेळा — मोफत लॉगिन',
+      entryMemberTitle: '👤 सदस्य लॉगिन',
+      entryMemberDesc: 'बाहेरील विद्यार्थी आणि उमेदवारांसाठी. Google ने पुढे जा.',
+      entryMemberBtn: 'सदस्य लॉगिन',
+      entrySchoolTitle: '🏫 DP विद्यार्थी',
+      entrySchoolDesc: 'PIN लॉगिन',
+      entrySchoolBtn: 'PIN लॉगिन',
+      examStripH3: '🏆 स्पर्धा परीक्षा',
+      sbCaption: 'खेळत खेळत शिका. मजबूत पाया घाला. गणितात जिंका!',
+      sbFreeBtn: '▶ मोफत झलक',
+      schoolHeading: '📚 शालेय गणित — इयत्ता 5 ते 12',
+      schoolNote: 'त्वरित स्कोअर आणि स्पष्टीकरणांसह अध्यायनिहाय सराव चाचण्या. फक्त “Available” असलेल्या इयत्तांमध्ये सध्या लाइव्ह चाचण्या आहेत.',
+      compHeading: '🏆 स्पर्धा परीक्षा',
+      compNote: 'त्वरित स्कोअर, स्पष्टीकरण आणि कमकुवत विषय अहवालासह विषयानिहाय चाचण्या. लॉगिन करून मोफत पहा — पहिले 2 विषय मोफत.',
+      pricingHeading: '🆓 मोफत सुरू करा — लॉगिन करा',
+      legendsEyebrow: 'भारताचा गणित वारसा',
+      legendsTitle: 'भारतीय गणिताचे दिग्गज',
+      backHome: '← मुख्यपृष्ठावर परत',
+      loginPractice: 'सरावासाठी लॉगिन',
+      goPremium: '⭐ लॉगिन करून पहा',
+      loginFreeShort: 'मोफत लॉगिन',
+      exploreSsc: 'SSC विषय पहा',
+      exploreCtet: 'CTET विभाग पहा',
+      exploreRrb: 'RRB विषय पहा',
+      joinWaitlist: 'वेटलिस्टमध्ये सामील व्हा',
+      startTopicTest: 'चाचणी सुरू करा',
+      footerTag: 'गणित आता सोपे · गणिताच्या जगाला समर्पित',
+      sscTabs: ['📐 क्वांट (15)', '🧠 रीझनिंग (10)', '📚 इंग्रजी (10)', '🌏 सामान्य ज्ञान (10)'],
+      ctetTabs: ['📘 पेपर I · इयत्ता 1–5', '📗 पेपर II · इयत्ता 6–8']
+    },
+    bn: {
+      tagline: 'গণিত এখন সহজ',
+      btnRamanujan: '🏆 সঞ্জীবনী রামানুজন কুইজ',
+      btnGk: '🌿 মাসিক GK কুইজ',
+      btnContinue: 'এগিয়ে যান',
+      btnProfile: '👤 আমার প্রোফাইল',
+      btnSignOut: 'সাইন আউট',
+      heroH2: 'LKG–দ্বাদশ শ্রেণি ও প্রতিযোগিতামূলক পরীক্ষার জন্য<br/>গণিত অনুশীলন',
+      heroSub: 'অধ্যায়ভিত্তিক পরীক্ষা • তাৎক্ষণিক স্কোর • ব্যাখ্যা • দুর্বল বিষয়ের রিপোর্ট',
+      heroLead: 'টিউশনের সময় ছাড়াই বাড়িতে গণিত অনুশীলন করুন। বিনামূল্যে লগইন করুন, আপনার শ্রেণি বা পরীক্ষার প্রথম 2টি অধ্যায় দেখুন এবং তাৎক্ষণিক স্কোর জানুন।',
+      futureAdEyebrow: '🚀 ভবিষ্যৎ ইতিমধ্যে এখানে',
+      futureAdHead: '20–50 বছর এগিয়ে থাকা শিক্ষা,<br/>আজই চলছে।',
+      futureAdSub: '<strong style="color:#fff;">প্রতিদিন ₹1-এরও কম</strong> (School Premium ₹29/মাস) আপনার ছেলে / মেয়ের ভবিষ্যৎ আজই ঠিক করুন — অধ্যায় গেম, তাৎক্ষণিক স্কোর ও দুর্বল বিষয়ের রিপোর্ট, টিউশনের সময় ছাড়াই।',
+      futureAdCta: '⭐ Premium শুরু করুন — ₹29/মাস',
+      heroTrust: 'শিক্ষকদের তৈরি · <strong>গণিতের জগৎকে উৎসর্গীকৃত</strong>',
+      entry3dTitle: '🎮 3D Maths Game',
+      entry3dDesc: 'Beta · Vallam Kali + Patangbaazi',
+      entry3dVallam: '🚤 Vallam Kali',
+      entry3dPatang: '🪁 Patangbaazi',
+      entry3dBtn: 'খেলুন — বিনামূল্যে লগইন',
+      entryMemberTitle: '👤 সদস্য লগইন',
+      entryMemberDesc: 'বাইরের ছাত্রছাত্রী ও পরীক্ষার্থীদের জন্য। Google দিয়ে এগিয়ে যান।',
+      entryMemberBtn: 'সদস্য লগইন',
+      entrySchoolTitle: '🏫 DP ছাত্রছাত্রী',
+      entrySchoolDesc: 'PIN লগইন',
+      entrySchoolBtn: 'PIN লগইন',
+      examStripH3: '🏆 প্রতিযোগিতামূলক পরীক্ষা',
+      sbCaption: 'খেলতে খেলতে শিখুন। শক্ত ভিত গড়ুন। গণিতে জিতুন!',
+      sbFreeBtn: '▶ বিনামূল্যে ঝলক',
+      schoolHeading: '📚 স্কুল গণিত — পঞ্চম থেকে দ্বাদশ শ্রেণি',
+      schoolNote: 'তাৎক্ষণিক স্কোর ও ব্যাখ্যাসহ অধ্যায়ভিত্তিক অনুশীলন পরীক্ষা। শুধু “Available” চিহ্নিত শ্রেণিগুলোতেই এখন লাইভ পরীক্ষা আছে।',
+      compHeading: '🏆 প্রতিযোগিতামূলক পরীক্ষা',
+      compNote: 'তাৎক্ষণিক স্কোর, ব্যাখ্যা ও দুর্বল বিষয়ের রিপোর্টসহ বিষয়ভিত্তিক পরীক্ষা। লগইন করে বিনামূল্যে দেখুন — প্রথম 2টি বিষয় বিনামূল্যে।',
+      pricingHeading: '🆓 বিনামূল্যে শুরু করুন — লগইন করুন',
+      legendsEyebrow: 'ভারতের গণিত ঐতিহ্য',
+      legendsTitle: 'ভারতীয় গণিতের কিংবদন্তি',
+      backHome: '← হোমে ফিরুন',
+      loginPractice: 'অনুশীলনের জন্য লগইন',
+      goPremium: '⭐ লগইন করে দেখুন',
+      loginFreeShort: 'বিনামূল্যে লগইন',
+      exploreSsc: 'SSC বিষয় দেখুন',
+      exploreCtet: 'CTET বিভাগ দেখুন',
+      exploreRrb: 'RRB বিষয় দেখুন',
+      joinWaitlist: 'ওয়েটলিস্টে যোগ দিন',
+      startTopicTest: 'পরীক্ষা শুরু করুন',
+      footerTag: 'গণিত এখন সহজ · গণিতের জগৎকে উৎসর্গীকৃত',
+      sscTabs: ['📐 কোয়ান্ট (15)', '🧠 রিজনিং (10)', '📚 ইংরেজি (10)', '🌏 সাধারণ জ্ঞান (10)'],
+      ctetTabs: ['📘 পেপার I · শ্রেণি 1–5', '📗 পেপার II · শ্রেণি 6–8']
     }
   };
 
@@ -297,6 +444,10 @@
     setText('#headerRamanujanBtn', t.btnRamanujan);
     setText('#headerGkBtn', t.btnGk);
     setText('#continueSessionBtn', t.btnContinue);
+    document.querySelectorAll('#sessionBar button').forEach(function (b) {
+      if ((b.getAttribute('onclick') || '').indexOf('openProfile') >= 0) b.textContent = t.btnProfile;
+      if ((b.getAttribute('onclick') || '').indexOf('returnToLogin') >= 0) b.textContent = t.btnSignOut;
+    });
 
     // Switcher active state
     document.querySelectorAll('.dp-lang-switch button').forEach(function (b) {
@@ -331,8 +482,8 @@
     }
     setText('#heroExamStrip > h3', t.examStripH3);
     // Own future ad (Payment Mode only; visibility in index.html).
-    // Extensible: add futureAd* strings for kn/mr/bn when those
-    // languages launch; missing keys fall back to English below.
+    // futureAd* strings exist for all 8 languages; missing keys
+    // would fall back to English below.
     var adT = t.futureAdHead ? t : STRINGS.en;
     setText('#dpFutureAdEyebrow', adT.futureAdEyebrow);
     setHtml('#dpFutureAdHead', adT.futureAdHead);
@@ -394,7 +545,7 @@
     wrap.className = 'dp-lang-switch';
     wrap.setAttribute('role', 'group');
     wrap.setAttribute('aria-label', 'Language selector');
-    [['en', 'EN', 'English'], ['hi', 'हि', 'हिन्दी'], ['ml', 'മ', 'മലയാളം'], ['ta', 'த', 'தமிழ்'], ['te', 'తె', 'తెలుగు']].forEach(function (p) {
+    [['en', 'EN', 'English'], ['hi', 'हि', 'हिन्दी'], ['ml', 'മ', 'മലയാളം'], ['ta', 'த', 'தமிழ்'], ['te', 'తె', 'తెలుగు'], ['kn', 'ಕ', 'ಕನ್ನಡ'], ['mr', 'म', 'मराठी'], ['bn', 'বা', 'বাংলা']].forEach(function (p) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.setAttribute('data-lang', p[0]);

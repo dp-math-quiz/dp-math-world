@@ -258,7 +258,7 @@
         u.pitch = pitch || profile.pitch;
         u.volume = 0.94;
         var lang = typeof global.sbgLang === 'function' ? global.sbgLang() : 'en';
-        var preferred = lang === 'ml' ? 'ml-IN' : lang === 'hi' ? 'hi-IN' : lang === 'ta' ? 'ta-IN' : lang === 'te' ? 'te-IN' : 'en-IN';
+        var preferred = lang === 'ml' ? 'ml-IN' : lang === 'hi' ? 'hi-IN' : lang === 'ta' ? 'ta-IN' : lang === 'te' ? 'te-IN' : lang === 'kn' ? 'kn-IN' : lang === 'mr' ? 'mr-IN' : lang === 'bn' ? 'bn-IN' : 'en-IN';
         var voices = global.speechSynthesis.getVoices ? global.speechSynthesis.getVoices() : [];
         var code = preferred.slice(0, 2);
         var match = null, femaleMatch = null;

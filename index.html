@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="style.css?v=20261227-layouttext1" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@500;700;800&amp;family=Baloo+2:wght@600;800&amp;family=Cinzel:wght@600;700;800&amp;family=Manjari:wght@400;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700;800&amp;family=Noto+Sans+Malayalam:wght@400;600;700;800&amp;family=Noto+Sans+Tamil:wght@400;600;700;800&amp;family=Noto+Sans+Telugu:wght@400;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@500;700;800&amp;family=Baloo+2:wght@600;800&amp;family=Cinzel:wght@600;700;800&amp;family=Manjari:wght@400;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700;800&amp;family=Noto+Sans+Malayalam:wght@400;600;700;800&amp;family=Noto+Sans+Tamil:wght@400;600;700;800&amp;family=Noto+Sans+Telugu:wght@400;600;700;800&amp;family=Noto+Sans+Kannada:wght@400;600;700;800&amp;family=Noto+Sans+Bengali:wght@400;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" />
   <style>
     :root {
       --india-saffron: #FF9933;
@@ -2630,6 +2630,9 @@
           <button type="button" lang="hi" data-sbg-lang="hi" onclick="sbgSetLang('hi')">हिन्दी</button>
           <button type="button" lang="ta" data-sbg-lang="ta" onclick="sbgSetLang('ta')">தமிழ்</button>
           <button type="button" lang="te" data-sbg-lang="te" onclick="sbgSetLang('te')">తెలుగు</button>
+          <button type="button" lang="kn" data-sbg-lang="kn" onclick="sbgSetLang('kn')">ಕನ್ನಡ</button>
+          <button type="button" lang="mr" data-sbg-lang="mr" onclick="sbgSetLang('mr')">मराठी</button>
+          <button type="button" lang="bn" data-sbg-lang="bn" onclick="sbgSetLang('bn')">বাংলা</button>
         </span>
         <button type="button" id="sbgTopSoundBtn" aria-label="Sound on or off" aria-pressed="true" onclick="sbgToggleSound()">🔊</button>
         <button type="button" id="sbgEndGameBtn" onclick="sbgEndGame()" hidden>✕ End Game</button>
@@ -5524,22 +5527,35 @@
       const badge = document.getElementById("appreciationBadge");
       badge.className = "appreciation-popup";
 
+      var dpAppr = {
+        en: ["⚡ LIGHTNING FAST! Superhuman Speed!", "🎯 SHARP SHOOTER! High Precision!", "🧠 SCHOLAR BRAIN! Brilliant Focus!", "⭐ WELL DONE! Accurate Answer!"],
+        ml: ["⚡ മിന്നൽ വേഗം! അത്ഭുത വേഗത!", "🎯 കൃത്യമായ ലക്ഷ്യം! മികച്ച കൃത്യത!", "🧠 പണ്ഡിത മനസ്സ്! ഗംഭീര ശ്രദ്ധ!", "⭐ നന്നായി ചെയ്തു! കൃത്യമായ ഉത്തരം!"],
+        hi: ["⚡ बिजली जैसी तेज़ी! अद्भुत गति!", "🎯 सटीक निशाना! बेहतरीन सटीकता!", "🧠 विद्वान दिमाग! शानदार ध्यान!", "⭐ शाबाश! सही जवाब!"],
+        ta: ["⚡ மின்னல் வேகம்! அற்புத வேகம்!", "🎯 துல்லியமான இலக்கு! சிறந்த துல்லியம்!", "🧠 அறிஞர் மூளை! அருமையான கவனம்!", "⭐ நன்றாகச் செய்தாய்! சரியான விடை!"],
+        te: ["⚡ మెరుపు వేగం! అద్భుత వేగం!", "🎯 ఖచ్చితమైన గురి! అద్భుత ఖచ్చితత్వం!", "🧠 పండిత మెదడు! అద్భుత దృష్టి!", "⭐ బాగా చేశావు! సరైన జవాబు!"],
+        kn: ["⚡ ಮಿಂಚಿನ ವೇಗ! ಅದ್ಭುತ ವೇಗ!", "🎯 ಖಚಿತ ಗುರಿ! ಅತ್ಯುತ್ತಮ ಖಚಿತತೆ!", "🧠 ಪಂಡಿತ ಮೆದುಳು! ಅದ್ಭುತ ಗಮನ!", "⭐ ಚೆನ್ನಾಗಿ ಮಾಡಿದೆ! ಸರಿಯಾದ ಉತ್ತರ!"],
+        mr: ["⚡ विजेचा वेग! अप्रतिम गती!", "🎯 अचूक नेम! उत्कृष्ट अचूकता!", "🧠 विद्वान मेंदू! अप्रतिम लक्ष!", "⭐ छान केलेस! बरोबर उत्तर!"],
+        bn: ["⚡ বিদ্যুতের গতি! অসাধারণ গতি!", "🎯 নির্ভুল লক্ষ্য! চমৎকার নির্ভুলতা!", "🧠 পণ্ডিত মস্তিষ্ক! অসাধারণ মনোযোগ!", "⭐ খুব ভালো করেছ! সঠিক উত্তর!"]
+      };
+      var dpApprLang = "en";
+      try { dpApprLang = localStorage.getItem("dpSiteLang") || "en"; } catch (e) {}
+      var dpApprLines = dpAppr[dpApprLang] || dpAppr.en;
       let message = "";
       if (elapsedSeconds <= 10) {
         trophies.lightning++;
-        message = "⚡ LIGHTNING FAST! Superhuman Speed!";
+        message = dpApprLines[0];
         badge.classList.add("popup-lightning");
       } else if (elapsedSeconds <= 20) {
         trophies.bullseye++;
-        message = "🎯 SHARP SHOOTER! High Precision!";
+        message = dpApprLines[1];
         badge.classList.add("popup-bullseye");
       } else if (elapsedSeconds <= 30) {
         trophies.brain++;
-        message = "🧠 SCHOLAR BRAIN! Brilliant Focus!";
+        message = dpApprLines[2];
         badge.classList.add("popup-brain");
       } else {
         trophies.star++;
-        message = "⭐ WELL DONE! Accurate Answer!";
+        message = dpApprLines[3];
         badge.classList.add("popup-star");
       }
 
@@ -11178,6 +11194,132 @@ if (typeof module !== "undefined" && module.exports) {
         games: { tap: "Tap & Win", balloon: "బెలూన్ పాప్", treasure: "బంగారు నాణెం",
                  catch: "మామిడి పట్టుకో", shoot: "Shoot చేయి", frog: "కప్ప గంతు",
                  rocket: "రాకెట్ లాంచ్", shop: "దుకాణం ఆట" }
+      },
+      kn: {
+        welcome: ["ಹಲೋ ಗೆಳೆಯಾ! ಇಂದು ಸಂಖ್ಯೆಗಳೊಂದಿಗೆ ಆಡಲು ಬಂದಿದ್ದಕ್ಕೆ ತುಂಬಾ ಸಂತೋಷ!",
+          "Strong Base ಗೆ ಸ್ವಾಗತ! ಒಂದು ಜಗತ್ತನ್ನು ಆರಿಸಿ ನಮ್ಮ ಗಣಿತ ಸಾಹಸ ಪ್ರಾರಂಭಿಸೋಣ!",
+          "ಹಾಯ್! ನಾನೂ ನನ್ನ ಸಂಖ್ಯೆ ಗೆಳೆಯರೂ ನಿನಗಾಗಿ ಕಾಯುತ್ತಿದ್ದೆವು!"],
+        idle: ["ನಡೆಯುತ್ತಾ ಸಂಖ್ಯೆಗಳ ಬಗ್ಗೆ ಯೋಚಿಸಲು ನನಗೆ ತುಂಬಾ ಇಷ್ಟ!",
+          "ಪ್ರತಿದಿನ ಸ್ವಲ್ಪ ಅಭ್ಯಾಸ ಮಾಡಿದರೆ ದೊಡ್ಡ ಗಣಿತವೂ ಸುಲಭವಾಗುತ್ತದೆ!",
+          "ಪ್ರತಿದಿನ ಆಡಿದರೆ ಸಂಖ್ಯೆಗಳು ನಿನ್ನ ಒಳ್ಳೆಯ ಗೆಳೆಯರಾಗುತ್ತಾರೆ!"],
+        start: ["ಪ್ರಾರಂಭಿಸೋಣ! ಪ್ರಶ್ನೆಯನ್ನು ನಿಧಾನವಾಗಿ ಓದಿ ನಂಬಿಕೆಯಿಂದ ಉತ್ತರ ಆರಿಸು!",
+          "ಆಟದ ಸಮಯ! ಚೆನ್ನಾಗಿ ಯೋಚಿಸಿ ಸರಿಯಾದ ಉತ್ತರ ಕೊಡು!"],
+        praise: ["ವಾವ್! ಸರಿಯಾದ ಉತ್ತರ ಹಿಡಿದೆ! ಅದ್ಭುತ!",
+          "ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ! ಇಂದು ನಿನ್ನ ಮೆದುಳು ತುಂಬಾ ವೇಗವಾಗಿ ಕೆಲಸ ಮಾಡುತ್ತಿದೆ!",
+          "ಹುರ್ರೇ! ನಿನಗೆ ಇನ್ನೊಂದು ನಕ್ಷತ್ರ ಸಿಕ್ಕಿತು!"],
+        streak: ["ಸತತ ಮೂರು ಸರಿ! ಇಂದು ನೀನು ಸೂಪರ್ ಸ್ಟಾರ್!",
+          "ಅದ್ಭುತ ಸರಣಿ! ಸಂಖ್ಯೆ ಕುಟುಂಬವೆಲ್ಲ ನಿನಗಾಗಿ ಚಪ್ಪಾಳೆ ತಟ್ಟುತ್ತಿದೆ!"],
+        encourage: ["ಅಯ್ಯೋ, ಎಚ್ಚರಿಕೆಯಿಂದ ನೋಡಿ ಮತ್ತೊಮ್ಮೆ ಪ್ರಯತ್ನಿಸು. ನಿನ್ನಿಂದ ಸಾಧ್ಯ!",
+          "ಒಳ್ಳೆಯ ಪ್ರಯತ್ನ! ತಪ್ಪುಗಳಿಂದ ನಾವು ಇನ್ನಷ್ಟು ಬಲವಾಗುತ್ತೇವೆ."],
+        missed: ["ಅಯ್ಯೋ, ಸರಿಯಾದ ಉತ್ತರ ಜಾರಿಹೋಯಿತು! ಈ ಬಾರಿ ಇನ್ನಷ್ಟು ವೇಗವಾಗಿ ಹಿಡಿ.",
+          "ಸಮಯ ಮುಗಿಯಿತು, ಪರವಾಗಿಲ್ಲ. ಅಭ್ಯಾಸದಿಂದ ವೇಗ ಹೆಚ್ಚುತ್ತದೆ!"],
+        finishPerfect: ["ಪರಿಪೂರ್ಣ ಸ್ಕೋರ್! ಎಲ್ಲಾ ಪ್ರಶ್ನೆಗಳಿಗೂ ಸರಿಯಾದ ಉತ್ತರ ಕೊಟ್ಟೆ!"],
+        finishGreat: ["ಅದ್ಭುತ ಆಟ, ಚಾಂಪಿಯನ್! ನಿನ್ನ ನಕ್ಷತ್ರಗಳು ಮಿನುಗುತ್ತಿವೆ!"],
+        finishEffort: ["ಒಳ್ಳೆಯ ಪ್ರಯತ್ನ! ಮತ್ತೆ ಆಡಿ ನಿನ್ನ ನಕ್ಷತ್ರಗಳನ್ನು ಹೆಚ್ಚಿಸಿಕೋ!"],
+        hints: { tap: "ಸರಿಯಾದ ಉತ್ತರವನ್ನು ಟ್ಯಾಪ್ ಮಾಡು, ಸೂಪರ್ ಸ್ಟಾರ್!",
+          balloon: "ಸರಿಯಾದ ಉತ್ತರವಿರುವ ಬಲೂನ್ ಒಡೆ!",
+          treasure: "ಸರಿಯಾದ ಉತ್ತರ ಅಡಗಿರುವ ಚಿನ್ನದ ನಾಣ್ಯ ಆರಿಸು!",
+          catch: "ಬುಟ್ಟಿ ಚಲಿಸುತ್ತಾ ಸರಿಯಾದ ಮಾವಿನಹಣ್ಣು ಹಿಡಿ!",
+          catchTap: "ಸರಿಯಾದ ಉತ್ತರವಿರುವ ಮಾವಿನಹಣ್ಣನ್ನು ಎಚ್ಚರಿಕೆಯಿಂದ ಟ್ಯಾಪ್ ಮಾಡು!",
+          shoot: "ಬೇಗ! ಸರಿಯಾದ ಉತ್ತರವಿರುವ ಗುರಿಗೆ ಶೂಟ್ ಮಾಡು!",
+          frog: "ಕಪ್ಪೆ ಜಿಗಿಯಲು ಸರಿಯಾದ ಉತ್ತರವಿರುವ ತಾವರೆ ಎಲೆ ಟ್ಯಾಪ್ ಮಾಡು!",
+          rocket: "ರಾಕೆಟ್ ಬಾಹ್ಯಾಕಾಶಕ್ಕೆ ಕಳಿಸಲು ಸರಿಯಾದ ಉತ್ತರ ಆರಿಸು!",
+          shop: "ಸರಿಯಾದ ಮೊತ್ತ ಮಾಡಲು ನೋಟು & ನಾಣ್ಯ ಟ್ಯಾಪ್ ಮಾಡಿ Pay ಒತ್ತು!" },
+        chooseWorld: "ನಿನ್ನ ಜಗತ್ತು ಆರಿಸು", levelMap: "ಹಂತ ನಕ್ಷೆ — ಒಂದು ಹಂತ ಆರಿಸು",
+        pickGame: "ಒಂದು ಸಣ್ಣ ಆಟ ಆರಿಸು", play: "ಆಡು", myStars: "ನನ್ನ ನಕ್ಷತ್ರಗಳು",
+        perGame: "ಒಂದು ಆಟದಲ್ಲಿ 10 ಪ್ರಶ್ನೆಗಳು", starsDevice: "ನಕ್ಷತ್ರಗಳು ಈ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ ಇರುತ್ತವೆ.",
+        question: "ಪ್ರಶ್ನೆ {i} / 10", stop: "ನಿಲ್ಲಿಸು", next: "ಮುಂದೆ →",
+        seeStars: "ನನ್ನ ನಕ್ಷತ್ರಗಳು ⭐", freePreview: "ಉಚಿತ ಪೂರ್ವವೀಕ್ಷಣೆ", openForYou: "ನಿನಗಾಗಿ ತೆರೆದಿದೆ 🌟",
+        answerIs: "ಉತ್ತರ {a}.", bestStreak: "ಅತ್ಯುತ್ತಮ ಸರಣಿ: ಸತತ {n}!",
+        myStarsDevice: "ಈ ಸಾಧನದಲ್ಲಿ ನನ್ನ ನಕ್ಷತ್ರಗಳು: {n}", playAgain: "ಮತ್ತೆ ಆಡು",
+        chooseAnother: "ಬೇರೆ ಆಟ ಆರಿಸು", backHome: "ಮನೆಗೆ ಹೋಗು",
+        games: { tap: "ಟ್ಯಾಪ್ & ಗೆಲ್ಲು", balloon: "ಬಲೂನ್ ಒಡೆ", treasure: "ಚಿನ್ನದ ನಾಣ್ಯ",
+                 catch: "ಮಾವು ಹಿಡಿ", shoot: "ಶೂಟ್ ಮಾಡು", frog: "ಕಪ್ಪೆ ಜಿಗಿತ",
+                 rocket: "ರಾಕೆಟ್ ಉಡಾವಣೆ", shop: "ಅಂಗಡಿ ಆಟ" }
+      },
+      mr: {
+        welcome: ["नमस्कार मित्रा! आज अंकांसोबत खेळायला आलास, खूप आनंद झाला!",
+          "Strong Base मध्ये स्वागत आहे! एक जग निवड आणि आपला गणित प्रवास सुरू करूया!",
+          "हाय! मी आणि माझे अंक मित्र तुझीच वाट पाहत होतो!"],
+        idle: ["चालत चालत अंकांबद्दल विचार करायला मला खूप आवडते!",
+          "रोज थोडा सराव केला तर मोठे गणितही सोपे होते!",
+          "रोज खेळलास तर अंक तुझे चांगले मित्र बनतील!"],
+        start: ["सुरू करूया! प्रश्न हळू वाच आणि आत्मविश्वासाने उत्तर निवड!",
+          "खेळाची वेळ! नीट विचार करून बरोबर उत्तर दे!"],
+        praise: ["व्वा! बरोबर उत्तर पकडलेस! अप्रतिम!",
+          "खूप छान! आज तुझा मेंदू खूप वेगाने काम करतोय!",
+          "हुर्रे! तुला आणखी एक तारा मिळाला!"],
+        streak: ["सलग तीन बरोबर! आज तू सुपर स्टार आहेस!",
+          "अप्रतिम मालिका! अंक कुटुंब सगळे तुझ्यासाठी टाळ्या वाजवत आहे!"],
+        encourage: ["अरे, काळजीपूर्वक पाहून पुन्हा प्रयत्न कर. तू करू शकतोस!",
+          "चांगला प्रयत्न! चुकांमुळे आपण आणखी मजबूत होतो."],
+        missed: ["अरेरे, बरोबर उत्तर निसटले! या वेळी आणखी वेगाने पकड.",
+          "वेळ संपली, हरकत नाही. सरावाने वेग वाढतो!"],
+        finishPerfect: ["परिपूर्ण स्कोअर! सर्व प्रश्नांची बरोबर उत्तरे दिलीस!"],
+        finishGreat: ["अप्रतिम खेळ, चॅम्पियन! तुझे तारे चमकत आहेत!"],
+        finishEffort: ["चांगला प्रयत्न! पुन्हा खेळून तुझे तारे वाढव!"],
+        hints: { tap: "बरोबर उत्तरावर टॅप कर, सुपर स्टार!",
+          balloon: "बरोबर उत्तर असलेला फुगा फोड!",
+          treasure: "बरोबर उत्तर लपलेले सोन्याचे नाणे निवड!",
+          catch: "टोपली हलवत बरोबर आंबा पकड!",
+          catchTap: "बरोबर उत्तर असलेल्या आंब्यावर काळजीपूर्वक टॅप कर!",
+          shoot: "लवकर! बरोबर उत्तर असलेल्या लक्ष्यावर शूट कर!",
+          frog: "बेडकाच्या उडीसाठी बरोबर उत्तर असलेल्या कमळपानावर टॅप कर!",
+          rocket: "रॉकेट अंतराळात पाठवण्यासाठी बरोबर उत्तर निवड!",
+          shop: "बरोबर रक्कम करण्यासाठी नोटा & नाणी टॅप करून Pay दाब!"},
+        chooseWorld: "तुझे जग निवड", levelMap: "पातळी नकाशा — एक पातळी निवड",
+        pickGame: "एक छोटा खेळ निवड", play: "खेळ", myStars: "माझे तारे",
+        perGame: "एका खेळात 10 प्रश्न", starsDevice: "तारे फक्त या उपकरणावर राहतात.",
+        question: "प्रश्न {i} / 10", stop: "थांबव", next: "पुढे →",
+        seeStars: "माझे तारे ⭐", freePreview: "मोफत झलक", openForYou: "तुझ्यासाठी खुले आहे 🌟",
+        answerIs: "उत्तर {a} आहे.", bestStreak: "सर्वोत्तम मालिका: सलग {n}!",
+        myStarsDevice: "या उपकरणावर माझे तारे: {n}", playAgain: "पुन्हा खेळ",
+        chooseAnother: "दुसरा खेळ निवड", backHome: "मुख्यपृष्ठावर जा",
+        games: { tap: "टॅप & जिंक", balloon: "फुगा फोड", treasure: "सोन्याचे नाणे",
+                 catch: "आंबा पकड", shoot: "शूट कर", frog: "बेडूक उडी",
+                 rocket: "रॉकेट प्रक्षेपण", shop: "दुकान खेळ" }
+      },
+      bn: {
+        welcome: ["হ্যালো বন্ধু! আজ সংখ্যা নিয়ে খেলতে এসেছ, খুব খুশি হলাম!",
+          "Strong Base-এ স্বাগতম! একটা জগৎ বেছে নাও আর আমাদের গণিত অভিযান শুরু করি!",
+          "হাই! আমি আর আমার সংখ্যা বন্ধুরা তোমারই অপেক্ষায় ছিলাম!"],
+        idle: ["হাঁটতে হাঁটতে সংখ্যা নিয়ে ভাবতে আমার খুব ভালো লাগে!",
+          "রোজ একটু অনুশীলন করলে বড় গণিতও সহজ হয়ে যায়!",
+          "রোজ খেললে সংখ্যারা তোমার ভালো বন্ধু হয়ে যাবে!"],
+        start: ["শুরু করি! প্রশ্নটা ধীরে পড়ো আর আত্মবিশ্বাসে উত্তর বেছে নাও!",
+          "খেলার সময়! ভালো করে ভেবে সঠিক উত্তর দাও!"],
+        praise: ["বাহ! সঠিক উত্তরটা ধরেছ! অসাধারণ!",
+          "খুব ভালো! আজ তোমার মস্তিষ্ক খুব দ্রুত কাজ করছে!",
+          "হুররে! তুমি আরেকটা তারা পেলে!"],
+        streak: ["পরপর তিনটে সঠিক! আজ তুমি সুপার স্টার!",
+          "অসাধারণ ধারা! সংখ্যা পরিবারের সবাই তোমার জন্য হাততালি দিচ্ছে!"],
+        encourage: ["আরে, সাবধানে দেখে আবার চেষ্টা করো। তুমি পারবে!",
+          "ভালো চেষ্টা! ভুল থেকে আমরা আরও শক্তিশালী হই।"],
+        missed: ["আরে, সঠিক উত্তরটা ফসকে গেল! এবার আরও দ্রুত ধরো।",
+          "সময় শেষ, ঠিক আছে। অনুশীলনে গতি বাড়ে!"],
+        finishPerfect: ["নিখুঁত স্কোর! সব প্রশ্নের সঠিক উত্তর দিয়েছ!"],
+        finishGreat: ["অসাধারণ খেলা, চ্যাম্পিয়ন! তোমার তারাগুলো ঝলমল করছে!"],
+        finishEffort: ["ভালো চেষ্টা! আবার খেলে তোমার তারা বাড়াও!"],
+        hints: { tap: "সঠিক উত্তরে ট্যাপ করো, সুপার স্টার!",
+          balloon: "সঠিক উত্তর থাকা বেলুনটা ফাটাও!",
+          treasure: "সঠিক উত্তর লুকানো সোনার মুদ্রাটা বেছে নাও!",
+          catch: "ঝুড়ি নাড়িয়ে সঠিক আমটা ধরো!",
+          catchTap: "সঠিক উত্তর থাকা আমটায় সাবধানে ট্যাপ করো!",
+          shoot: "তাড়াতাড়ি! সঠিক উত্তর থাকা লক্ষ্যে শুট করো!",
+          frog: "ব্যাঙের লাফের জন্য সঠিক উত্তর থাকা পদ্মপাতায় ট্যাপ করো!",
+          rocket: "রকেট মহাকাশে পাঠাতে সঠিক উত্তর বেছে নাও!",
+          shop: "সঠিক পরিমাণ করতে নোট ও মুদ্রায় ট্যাপ করে Pay চাপো!"},
+        chooseWorld: "তোমার জগৎ বেছে নাও", levelMap: "স্তরের মানচিত্র — একটা স্তর বেছে নাও",
+        pickGame: "একটা ছোট খেলা বেছে নাও", play: "খেলো", myStars: "আমার তারা",
+        perGame: "এক খেলায় 10টি প্রশ্ন", starsDevice: "তারাগুলো শুধু এই ডিভাইসেই থাকে।",
+        question: "প্রশ্ন {i} / 10", stop: "থামাও", next: "পরের →",
+        seeStars: "আমার তারা ⭐", freePreview: "বিনামূল্যে ঝলক", openForYou: "তোমার জন্য খোলা 🌟",
+        answerIs: "উত্তর {a}।", bestStreak: "সেরা ধারা: পরপর {n}!",
+        myStarsDevice: "এই ডিভাইসে আমার তারা: {n}", playAgain: "আবার খেলো",
+        chooseAnother: "অন্য খেলা বেছে নাও", backHome: "হোমে যাও",
+        games: { tap: "ট্যাপ ও জেতো", balloon: "বেলুন ফাটাও", treasure: "সোনার মুদ্রা",
+                 catch: "আম ধরো", shoot: "শুট করো", frog: "ব্যাঙের লাফ",
+                 rocket: "রকেট উৎক্ষেপণ", shop: "দোকান খেলা" }
       }
     };
     var sbgLastLine = {};
@@ -11185,7 +11327,7 @@ if (typeof module !== "undefined" && module.exports) {
     function sbgLang() {
       try {
         var l = localStorage.getItem("dpStrongBaseGameLang");
-        return (l === "ml" || l === "hi" || l === "ta" || l === "te" || l === "en") ? l : "en";
+        return (l === "ml" || l === "hi" || l === "ta" || l === "te" || l === "kn" || l === "mr" || l === "bn" || l === "en") ? l : "en";
       } catch (e) { return "en"; }
     }
     function sbgT() { return SBG_TEXT[sbgLang()] || SBG_TEXT.en; }
@@ -11273,7 +11415,7 @@ if (typeof module !== "undefined" && module.exports) {
     function sbgLangHtml() {
       var cur = sbgLang();
       return '<div class="sbg-lang" role="group" aria-label="Character language">' +
-        [["en", "English"], ["ml", "മലയാളം"], ["hi", "हिन्दी"], ["ta", "தமிழ்"], ["te", "తెలుగు"]].map(function (p) {
+        [["en", "English"], ["ml", "മലയാളം"], ["hi", "हिन्दी"], ["ta", "தமிழ்"], ["te", "తెలుగు"], ["kn", "ಕನ್ನಡ"], ["mr", "मराठी"], ["bn", "বাংলা"]].map(function (p) {
           return '<button type="button" lang="' + p[0] + '" class="' + (cur === p[0] ? "sbg-sel" : "") +
             '" aria-pressed="' + (cur === p[0]) + '" onclick="sbgSetLang(\'' + p[0] + '\')">' +
             p[1] + "</button>";
@@ -12841,7 +12983,7 @@ if (typeof module !== "undefined" && module.exports) {
     rqRenderStart();
   </script>
   <script src="polish.js?v=20261227-layouttext1" defer></script>
-  <script src="i18n.js?v=20261227-layouttext1" defer></script>
+  <script src="i18n.js?v=20261229-languages8" defer></script>
   <!-- Section scripts (Kerala PSC/SCERT, Strong Base games, study guides,
        quiz language banks) are NOT loaded here: dpLoadSection() loads each
        bundle on first entry to that section only (PR 2 lazy loading). -->
