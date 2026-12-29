@@ -21,6 +21,10 @@
       heroH2: 'Maths Practice for LKG–Class 12<br/>and Competitive Exams',
       heroSub: 'Chapter-wise tests • Instant scores • Explanations • Weak-area reports',
       heroLead: 'Practice maths at home, without tuition timings. Login free, explore the first 2 chapters of your class or exam, and see your score and weak areas instantly.',
+      futureAdEyebrow: '🚀 The future is already here',
+      futureAdHead: 'Education from 20–50 years ahead,<br/>running today.',
+      futureAdSub: 'For <strong style="color:#fff;">less than ₹1 per day</strong> (School Premium ₹29/month), decide your son’s / daughter’s future today — chapter games, instant scores and weak-area reports, without tuition timings.',
+      futureAdCta: '⭐ Start Premium — ₹29/month',
       heroTrust: 'Crafted by Educators · <strong>Dedicated to the World of Mathematics</strong>',
       entry3dTitle: '🎮 3D Maths Game',
       entry3dDesc: 'Beta · Vallam Kali + Patangbaazi',
@@ -66,6 +70,10 @@
       heroH2: 'LKG–कक्षा 12 और प्रतियोगी परीक्षाओं के लिए<br/>गणित अभ्यास',
       heroSub: 'अध्यायवार टेस्ट • तुरंत स्कोर • व्याख्या • कमज़ोर विषयों की रिपोर्ट',
       heroLead: 'बिना ट्यूशन समय के घर पर ही गणित का अभ्यास करें। मुफ़्त लॉगिन करें, अपनी कक्षा या परीक्षा के पहले 2 अध्याय देखें और तुरंत अपना स्कोर जानें।',
+      futureAdEyebrow: '🚀 भविष्य पहले ही आ चुका है',
+      futureAdHead: '20–50 साल आगे की शिक्षा,<br/>आज ही चल रही है।',
+      futureAdSub: '<strong style="color:#fff;">रोज़ ₹1 से भी कम</strong> में (School Premium ₹29/महीना) अपने बेटे / बेटी का भविष्य आज ही तय करें — अध्याय गेम, तुरंत स्कोर और कमज़ोर विषयों की रिपोर्ट, बिना ट्यूशन समय के।',
+      futureAdCta: '⭐ Premium शुरू करें — ₹29/महीना',
       heroTrust: 'शिक्षकों द्वारा निर्मित · <strong>गणित की दुनिया को समर्पित</strong>',
       entry3dTitle: '🎮 3D Maths Game',
       entry3dDesc: 'Beta · Vallam Kali + Patangbaazi',
@@ -111,6 +119,10 @@
       heroH2: 'LKG–ക്ലാസ് 12 & മത്സരപരീക്ഷകൾക്കായുള്ള<br/>ഗണിത പരിശീലനം',
       heroSub: 'ചാപ്റ്റർ തിരിച്ചുള്ള ടെസ്റ്റുകൾ • ഉടനടി സ്കോർ • വിശദീകരണങ്ങൾ • പുരോഗതി റിപ്പോർട്ട്',
       heroLead: 'ട്യൂഷൻ സമയമില്ലാതെ വീട്ടിലിരുന്ന് ഗണിതം പരിശീലിക്കാം. സൗജന്യമായി ലോഗിൻ ചെയ്ത് നിങ്ങളുടെ ക്ലാസിന്റെയോ പരീക്ഷയുടെയോ ആദ്യ 2 അധ്യായങ്ങൾ explore ചെയ്ത് സ്കോർ ഉടൻ അറിയൂ.',
+      futureAdEyebrow: '🚀 ഭാവി ഇതിനകം ഇവിടെയുണ്ട്',
+      futureAdHead: '20–50 വർഷം മുന്നിലുള്ള വിദ്യാഭ്യാസം,<br/>ഇന്ന് തന്നെ നടക്കുന്നു.',
+      futureAdSub: '<strong style="color:#fff;">ദിവസം ₹1-ൽ താഴെ</strong> (School Premium ₹29/മാസം) നിങ്ങളുടെ മകന്റെ / മകളുടെ ഭാവി ഇന്ന് തന്നെ തീരുമാനിക്കൂ — chapter games, ഉടനടി സ്കോർ, weak-area report, ട്യൂഷൻ സമയമില്ലാതെ.',
+      futureAdCta: '⭐ Premium തുടങ്ങൂ — ₹29/മാസം',
       heroTrust: 'അധ്യാപകർ തയ്യാറാക്കിയത് · <strong>ഗണിതലോകത്തിനായി സമർപ്പിച്ചത്</strong>',
       entry3dTitle: '🎮 3D Maths Game',
       entry3dDesc: 'Beta · Vallam Kali + Patangbaazi',
@@ -156,6 +168,10 @@
       heroH2: 'LKG–வகுப்பு 12 மற்றும் போட்டித் தேர்வுகளுக்கான<br/>கணிதப் பயிற்சி',
       heroSub: 'அத்தியாய வாரியான தேர்வுகள் • உடனடி மதிப்பெண் • விளக்கங்கள் • முன்னேற்ற அறிக்கை',
       heroLead: 'டியூஷன் நேரமின்றி வீட்டிலிருந்தே கணிதம் பழகுங்கள். இலவசமாக உள்நுழைந்து உங்கள் வகுப்பு அல்லது தேர்வின் முதல் 2 அத்தியாயங்களைப் பார்த்து உடனடியாக மதிப்பெண்ணை அறியுங்கள்.',
+      futureAdEyebrow: '🚀 எதிர்காலம் ஏற்கனவே இங்கே உள்ளது',
+      futureAdHead: '20–50 ஆண்டுகள் முன்னேறிய கல்வி,<br/>இன்றே இயங்குகிறது.',
+      futureAdSub: '<strong style="color:#fff;">நாளொன்றுக்கு ₹1-க்கும் குறைவாக</strong> (School Premium ₹29/மாதம்) உங்கள் மகன் / மகளின் எதிர்காலத்தை இன்றே தீர்மானியுங்கள் — அத்தியாய விளையாட்டுகள், உடனடி மதிப்பெண்கள், பலவீனப் பகுதி அறிக்கைகள், டியூஷன் நேரமின்றி.',
+      futureAdCta: '⭐ Premium தொடங்குங்கள் — ₹29/மாதம்',
       heroTrust: 'ஆசிரியர்களால் உருவாக்கப்பட்டது · <strong>கணித உலகிற்கு சமர்ப்பிக்கப்பட்டது</strong>',
       entry3dTitle: '🎮 3D Maths Game',
       entry3dDesc: 'Beta · Vallam Kali + Patangbaazi',
@@ -201,6 +217,10 @@
       heroH2: 'LKG–తరగతి 12 మరియు పోటీ పరీక్షల కోసం<br/>గణిత సాధన',
       heroSub: 'అధ్యాయాల వారీగా పరీక్షలు • తక్షణ స్కోరు • వివరణలు • పురోగతి నివేదిక',
       heroLead: 'ట్యూషన్ సమయం లేకుండా ఇంటి నుంచే గణితం సాధన చేయండి. ఉచితంగా లాగిన్ అయి మీ తరగతి లేదా పరీక్ష మొదటి 2 అధ్యాయాలు చూసి తక్షణమే మీ స్కోరు తెలుసుకోండి.',
+      futureAdEyebrow: '🚀 భవిష్యత్తు ఇప్పటికే ఇక్కడ ఉంది',
+      futureAdHead: '20–50 ఏళ్లు ముందున్న విద్య,<br/>ఈరోజే నడుస్తోంది.',
+      futureAdSub: '<strong style="color:#fff;">రోజుకు ₹1 కంటే తక్కువకు</strong> (School Premium ₹29/నెల) మీ కొడుకు / కూతురి భవిష్యత్తును ఈరోజే నిర్ణయించండి — అధ్యాయ గేమ్‌లు, తక్షణ స్కోర్లు, బలహీన అంశాల నివేదికలు, ట్యూషన్ సమయాలు లేకుండా.',
+      futureAdCta: '⭐ Premium ప్రారంభించండి — ₹29/నెల',
       heroTrust: 'ఉపాధ్యాయులచే రూపొందించబడింది · <strong>గణిత ప్రపంచానికి అంకితం</strong>',
       entry3dTitle: '🎮 3D Maths Game',
       entry3dDesc: 'Beta · Vallam Kali + Patangbaazi',
@@ -310,6 +330,14 @@
       var b2 = entries[2].querySelector('button'); if (b2) b2.textContent = t.entrySchoolBtn;
     }
     setText('#heroExamStrip > h3', t.examStripH3);
+    // Own future ad (Payment Mode only; visibility in index.html).
+    // Extensible: add futureAd* strings for kn/mr/bn when those
+    // languages launch; missing keys fall back to English below.
+    var adT = t.futureAdHead ? t : STRINGS.en;
+    setText('#dpFutureAdEyebrow', adT.futureAdEyebrow);
+    setHtml('#dpFutureAdHead', adT.futureAdHead);
+    setHtml('#dpFutureAdSub', adT.futureAdSub);
+    setText('#dpFutureAdCta', adT.futureAdCta);
 
     // Strong Base banner
     setText('#foundationMaths .sb-caption', t.sbCaption);
