@@ -52,7 +52,42 @@
     var kind = classify(text);
     if (kind) play(kind);
   }
+
+  /* Maths Town how-to in selected site language (Dibin 2026-12-29):
+     chapter content stays English; instructions follow dpSiteLang.
+     Generic town instructions for kn/mr/bn appended to the existing
+     English + Malayalam how-to box on every town page. */
+  var HOWTO = {
+    kn: "8 ಸ್ಥಳಗಳ ಮೂಲಕ ಪ್ರಯಾಣಿಸಿ. ಮೊದಲು ಚಿತ್ರವನ್ನು ನೋಡಿ/ಕಟ್ಟಿ ಕಲಿಯಿರಿ, ನಂತರ ಮಾರ್ಗದರ್ಶನದೊಂದಿಗೆ ಆಡಿ, ನಂತರ ನೀವೇ ಮಾಡಿ. ಸರಿಯಾದರೆ ನಾಣ್ಯಗಳು, ತಪ್ಪಾದರೆ ಒಂದು ಹೃದಯ ಹೋಗುತ್ತದೆ (💡 ಸುಳಿವು ಉಚಿತ). ಪ್ರತಿ ಸ್ಥಳ ಮುಗಿಸಿದರೆ ⭐⭐⭐ ವರೆಗೆ ಸಿಗುತ್ತದೆ. ಧ್ವನಿ ON ಇದೆ; ಆಫ್ ಮಾಡಲು 🔊 ಒತ್ತಿ.",
+    mr: "8 ठिकाणांमधून प्रवास करा. आधी चित्र पहा/बनवा आणि शिका, मग मार्गदर्शनासह खेळा, मग स्वतः करा. बरोबर असल्यास नाणी, चूक असल्यास एक हृदय जाते (💡 हिंट मोफत आहे). प्रत्येक ठिकाण पूर्ण केल्यास ⭐⭐⭐ पर्यंत मिळतात. आवाज ON आहे; बंद करण्यासाठी 🔊 दाबा.",
+    bn: "8টি জায়গা ঘুরে যান। প্রথমে ছবি দেখে/বানিয়ে শিখুন, তারপর নির্দেশনায় খেলুন, তারপর নিজে করুন। সঠিক হলে মুদ্রা, ভুল হলে একটি হৃদয় যাবে (💡 হিন্ট বিনামূল্যে)। প্রতিটি জায়গা শেষ করলে ⭐⭐⭐ পর্যন্ত পাবেন। শব্দ ON আছে; বন্ধ করতে 🔊 চাপুন।"
+  };
+  function localizeHowto() {
+    try {
+      var lang = localStorage.getItem("dpSiteLang") || "";
+      if (!HOWTO[lang]) return;
+      document.documentElement.setAttribute("lang", lang);
+      var box = document.querySelector(".dp-howto");
+      if (box && !box.querySelector(".dp-howto-native")) {
+        var para = document.createElement("p");
+        para.className = "dp-howto-native";
+        para.setAttribute("lang", lang);
+        para.textContent = HOWTO[lang];
+        box.appendChild(para);
+      }
+      // Script fonts for Kannada/Bengali (Marathi uses Devanagari)
+      if (lang === "kn" || lang === "bn") {
+        var fam = lang === "kn" ? "Noto+Sans+Kannada" : "Noto+Sans+Bengali";
+        var link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = "https://fonts.googleapis.com/css2?family=" + fam + ":wght@400;600;700&display=swap";
+        document.head.appendChild(link);
+        document.body.style.fontFamily = "'" + fam.replace(/\+/g, " ") + "',system-ui,sans-serif";
+      }
+    } catch (e) {}
+  }
   function init() {
+    localizeHowto();
     // Unified mute button (default ON, tap to OFF — saved on device)
     var btn = document.createElement("button");
     btn.type = "button";
