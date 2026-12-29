@@ -16,7 +16,7 @@
    *   Active paid pack -> all open
    *   Registered free tier -> first 2 subjects/chapters open,
    *   1 quiz/day, max 10 questions (same daily_free_quiz server
-   *   claim as classes), rest locked behind Premium ₹99/month.
+   *   claim as classes), rest locked behind Premium (Kerala PSC ₹99/month, Kerala SCERT ₹29/month).
    *   SCERT has its own pack (kerala-scert); Class 9/10 Premium
    *   also unlocks SCERT as a bonus. No guest mode: guests get
    *   the login screen, never questions.) */
@@ -66,7 +66,7 @@
         activeStudent.studentType === 'EXTERNAL';
     } catch (e) { return false; }
   }
-  async function khClaimDailyFreeQuiz(isMl) {
+  async function khClaimDailyFreeQuiz(isMl, packId) {
     // Same server-enforced daily_free_quiz claim as class quizzes.
     if (!khIsFreeTierMember()) return true;
     var uid = '';
@@ -80,8 +80,8 @@
     try {
       var result = await window.firebaseClaimDailyFreeQuiz(uid, istDateString());
       if (result && result.allowed) return true;
-      alert(isMl ? '🌙 ഇന്നത്തെ free quiz കഴിഞ്ഞു. Free members-ന് ദിവസം 1 quiz (10 ചോദ്യങ്ങൾ) — നാളെ വരൂ, അല്ലെങ്കിൽ Premium (₹99/മാസം) എടുക്കൂ.'
-                 : "🌙 Today's free quiz is done. Free members get 1 quiz (10 questions) per day — come back tomorrow, or Go Premium (₹99/month) for unlimited quizzes.");
+      alert(isMl ? '🌙 ഇന്നത്തെ free quiz കഴിഞ്ഞു. Free members-ന് ദിവസം 1 quiz (10 ചോദ്യങ്ങൾ) — നാളെ വരൂ, അല്ലെങ്കിൽ Premium (' + (packId === 'kerala-scert' ? '₹29' : '₹99') + '/മാസം) എടുക്കൂ.'
+                 : "🌙 Today's free quiz is done. Free members get 1 quiz (10 questions) per day — come back tomorrow, or Go Premium (" + (packId === 'kerala-scert' ? "₹29" : "₹99") + "/month) for unlimited quizzes.");
       return false;
     } catch (err) {
       console.warn('Kerala hub daily free quiz claim failed.', err);
@@ -103,15 +103,16 @@
     return 999;
   }
   function khPromptUnlock(isMl, packId) {
+    var price = packId === 'kerala-scert' ? '₹29' : '₹99';
     var msg = isKhFreeMode()
       ? (isMl ? 'ഈ ഭാഗം തുറക്കാൻ ദയവായി സൗജന്യമായി ലോഗിൻ ചെയ്യൂ!' : 'Please login free (Launch Offer) to unlock all chapters & unlimited practice!')
-      : (isMl ? 'ഈ ഭാഗം Premium (₹99/മാസം) ആണ്! ആദ്യ 2 വിഷയങ്ങൾ registered members-ന് free ആണ്.' : 'First 2 chapters are free for registered members. Go Premium (₹99/month) to unlock all chapters.');
+      : (isMl ? 'ഈ ഭാഗം Premium (' + price + '/മാസം) ആണ്! ആദ്യ 2 വിഷയങ്ങൾ registered members-ന് free ആണ്.' : 'First 2 chapters are free for registered members. Go Premium (' + price + '/month) to unlock all chapters.');
     var old = document.getElementById('khLockToast');
     if (old && old.parentNode) old.parentNode.removeChild(old);
     var div = document.createElement('div');
     div.id = 'khLockToast';
     div.className = 'kh-lock-modal';
-    var waHref = 'https://wa.me/919747955576?text=' + encodeURIComponent('Namaste, I want to unlock DP MATH WORLD ' + (packId === 'kerala-psc' ? 'Kerala PSC LDC' : 'Kerala SCERT (Class 9 / SSLC)') + ' pack at Rs 99/month.');
+    var waHref = 'https://wa.me/919747955576?text=' + encodeURIComponent('Namaste, I want to unlock DP MATH WORLD ' + (packId === 'kerala-psc' ? 'Kerala PSC LDC' : 'Kerala SCERT (Class 9 / SSLC)') + ' pack at Rs ' + (packId === 'kerala-scert' ? '29' : '99') + '/month.');
     div.innerHTML =
       '<div class="kh-lock-box" lang="' + (isMl ? 'ml' : 'en') + '">' +
         '<div style="font-size:2rem;margin-bottom:.35rem">🔒</div>' +
@@ -119,7 +120,7 @@
         '<p>' + esc(msg) + '</p>' +
         '<div class="kh-lock-btns">' +
           (!isKhLoggedIn() ? '<button type="button" class="lp-btn lp-btn-primary" onclick="document.getElementById(\'khLockToast\').remove(); if(typeof lpGoPortalLogin===\'function\') lpGoPortalLogin(\'external\');">' + (isMl ? '🔐 ഇപ്പോൾ ലോഗിൻ ചെയ്യൂ' : '🔐 Login Free') + '</button>' : '') +
-          (!isKhFreeMode() ? '<a class="lp-btn lp-btn-wa" target="_blank" rel="noopener" href="' + waHref + '">' + (isMl ? '⭐ ₹99/മാസം — WhatsApp' : '⭐ Go Premium — ₹99/month') + '</a>' : '') +
+          (!isKhFreeMode() ? '<a class="lp-btn lp-btn-wa" target="_blank" rel="noopener" href="' + waHref + '">' + (isMl ? '⭐ ' + price + '/മാസം — WhatsApp' : '⭐ Go Premium — ' + price + '/month') + '</a>' : '') +
           '<button type="button" class="lp-btn lp-btn-navy" onclick="document.getElementById(\'khLockToast\').remove()">' + (isMl ? 'അടയ്ക്കുക' : 'Close') + '</button>' +
         '</div>' +
       '</div>';
@@ -517,7 +518,7 @@
       return;
     }
     var pscFreeTier = !isKhPackUnlocked('kerala-psc');
-    if (pscFreeTier && !(await khClaimDailyFreeQuiz(true))) return;
+    if (pscFreeTier && !(await khClaimDailyFreeQuiz(true, 'kerala-psc'))) return;
     stopPscTimer();
     var sub = getPscSubject(id);
     var rawList = (sub ? sub.qs : []);
@@ -622,7 +623,7 @@
           '</div>' +
           (window.KERALA_GEN
             ? '<div class="kh-gen-row"><button type="button" class="kh-gen-btn" onclick="window.khScertStartGen()">' +
-                (scertUnlocked ? (isMl ? '♾️ അനന്തമായ പ്രാക്ടീസ് (പുതിയ ചോദ്യങ്ങൾ!)' : '♾️ Unlimited Practice (New Questions!)') : (isMl ? '🔒 അനന്തമായ പ്രാക്ടീസ് (' + (isKhFreeMode() ? 'ലോഗിൻ ചെയ്യൂ' : '₹99/മാസം') + ')' : '🔒 Unlimited Practice (' + (isKhFreeMode() ? 'Login Free' : '₹99/month') + ')')) +
+                (scertUnlocked ? (isMl ? '♾️ അനന്തമായ പ്രാക്ടീസ് (പുതിയ ചോദ്യങ്ങൾ!)' : '♾️ Unlimited Practice (New Questions!)') : (isMl ? '🔒 അനന്തമായ പ്രാക്ടീസ് (' + (isKhFreeMode() ? 'ലോഗിൻ ചെയ്യൂ' : '₹29/മാസം') + ')' : '🔒 Unlimited Practice (' + (isKhFreeMode() ? 'Login Free' : '₹29/month') + ')')) +
               '</button></div>'
             : '') +
         '</div>' +
@@ -630,7 +631,7 @@
           g.chapters.map(function (c, cIdx) {
             var locked = !scertUnlocked && cIdx >= 2;
             return '<div class="kh-card' + (locked ? ' is-locked' : '') + '">' +
-              '<span class="kh-card-top"><span class="kh-ico">📐</span>' + (locked ? '<span class="kh-lock-pill">🔒 ' + (isKhFreeMode() ? (isMl ? 'ലോഗിൻ' : 'Login') : '₹99/mo') + '</span>' : '<span class="kh-badge">' + (cIdx < 2 && !scertUnlocked ? '🆓 Free' : esc(gName) + ' · ' + (isMl ? 'മലയാളം' : 'EN')) + '</span>') + '</span>' +
+              '<span class="kh-card-top"><span class="kh-ico">📐</span>' + (locked ? '<span class="kh-lock-pill">🔒 ' + (isKhFreeMode() ? (isMl ? 'ലോഗിൻ' : 'Login') : '₹29/mo') + '</span>' : '<span class="kh-badge">' + (cIdx < 2 && !scertUnlocked ? '🆓 Free' : esc(gName) + ' · ' + (isMl ? 'മലയാളം' : 'EN')) + '</span>') + '</span>' +
               '<strong>' + esc(chLabel(c)) + '</strong>' +
               '<span class="kh-desc" lang="' + (isMl ? 'en' : 'ml') + '">' + esc(chSub(c)) + '</span>' +
               '<div class="kh-card-btns">' +
@@ -800,7 +801,7 @@
       return;
     }
     var scertFreeTier = !khScertUnlocked(state.scert.grade);
-    if (scertFreeTier && !(await khClaimDailyFreeQuiz(state.scert.medium === 'ml'))) return;
+    if (scertFreeTier && !(await khClaimDailyFreeQuiz(state.scert.medium === 'ml', 'kerala-scert'))) return;
     var ch = getScertChapter(state.scert.grade, id);
     state.scert.sessionQs = ch ? (scertFreeTier ? ch.qs.slice(0, 10) : ch.qs.slice()) : null;
     state.scert.sessionPerms = state.scert.sessionQs ? state.scert.sessionQs.map(function (q) { return makePerm(q.o.length); }) : null;

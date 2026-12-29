@@ -2227,6 +2227,13 @@
       <p class="lp-lead">Practice maths at home, without tuition timings. Login free, explore the first 2 chapters of your class or exam, and see your score and weak areas instantly.</p>
       <p class="lp-trust">Crafted by Educators · <strong>Dedicated to the World of Mathematics</strong></p>
       <p id="freeModeBanner" style="display:none; background:#dcfce7; border:1.5px solid #86efac; color:#14532d; border-radius:12px; padding:0.7rem 1rem; font-weight:800; text-align:center;">🎉 Launch Offer: Everything is FREE for registered members right now — login and practice!</p>
+      <div id="dpFutureAd" role="region" aria-label="DP MATH WORLD Premium offer" style="display:none; position:relative; overflow:hidden; margin:0.9rem auto; max-width:880px; border-radius:18px; padding:1.15rem 2.6rem 1.15rem 1.15rem; text-align:center; color:#fff; background:linear-gradient(120deg,#07133d 0%,#1d2a8f 38%,#7c2d92 68%,#0e7490 100%); box-shadow:0 14px 34px rgba(7,19,61,.35); border:1px solid rgba(255,255,255,.35);">
+        <button type="button" aria-label="Close offer" onclick="try{sessionStorage.setItem('dpFutureAdClosed','1')}catch(e){} document.getElementById('dpFutureAd').style.display='none';" style="position:absolute; top:.45rem; right:.55rem; width:2rem; height:2rem; border-radius:999px; border:1px solid rgba(255,255,255,.5); background:rgba(255,255,255,.14); color:#fff; font-weight:900; cursor:pointer;">×</button>
+        <div style="font-size:.78rem; font-weight:900; letter-spacing:.14em; text-transform:uppercase; color:#fde68a;">🚀 The future is already here</div>
+        <div style="font-size:clamp(1.25rem,4.5vw,2rem); line-height:1.15; font-weight:950; margin:.35rem 0;">Education from 20–50 years ahead,<br/>running today.</div>
+        <p style="margin:.35rem auto .8rem; max-width:640px; line-height:1.55; color:#e0e7ff;">For <strong style="color:#fff;">less than ₹1 per day</strong> (School Premium ₹29/month), decide your son’s / daughter’s future today — chapter games, instant scores and weak-area reports, without tuition timings.</p>
+        <button type="button" class="lp-btn lp-btn-primary" onclick="lpGoPortalLogin('external')">⭐ Start Premium — ₹29/month</button>
+      </div>
       <div id="landingContinueRow" style="display:none; margin:0.4rem 0 0.8rem;">
         <button type="button" class="lp-btn lp-btn-primary" id="landingContinueBtn" onclick="continuePersistentSession()">Continue</button>
         <button type="button" class="lp-btn lp-btn-ghost" onclick="openProfileFromSession()">👤 My Profile</button>
@@ -2449,7 +2456,7 @@
         <h3 class="lp-h">Terms of Use — DP MATH WORLD</h3>
         <p class="lp-note">Last updated: 21 December 2026. DP MATH WORLD (dpmathworld.in) is a maths practice platform run by Dibin P, Mathematics Teacher. By creating an account or buying a pack you agree to these terms.</p>
         <p class="lp-note"><strong>Service.</strong> Chapter-wise maths practice tests with instant scores and explanations for Classes 5–10, Strong Base Maths (LKG–Class 8), and competitive exams (SSC, CTET, and others as they launch). Content is added in phases; only sections marked Available have a live question bank.</p>
-        <p class="lp-note"><strong>Packs and price.</strong> Every class/exam pack is ₹99/month (30 days). Strong Base Maths Bundle is ₹299/year (365 days). Prices are shown before you pay and may change for future purchases; a change never shortens a pack you already paid for.</p>
+        <p class="lp-note"><strong>Packs and price.</strong> School packs (Classes 5–12 and Kerala SCERT/SSLC) are ₹29/month (30 days) — less than ₹1 per day. Competitive exam packs (Kerala PSC, SSC, RRB, CTET, Banking, UPSC CSAT) are ₹99/month (30 days). Strong Base Maths Bundle is ₹299/year (365 days), and it is included free with any Premium pack. Prices are shown before you pay and may change for future purchases; a change never shortens a pack you already paid for.</p>
         <p class="lp-note"><strong>Free-access / launch offer.</strong> From time to time we may open packs free for registered members for a limited period. Free access can end at any time; after it ends, the paid pricing above applies, and a pack you already paid for keeps working until its expiry. No refund is due for a free period.</p>
         <p class="lp-note"><strong>Payment and activation.</strong> Payment is manual: you pay by UPI after contacting us on WhatsApp, and we activate your pack after verifying that the payment was actually received. Activation is normally done the same day. A payment screenshot alone is not proof of payment.</p>
         <p class="lp-note"><strong>Expiry and renewal.</strong> A pack stops working when its period ends. Renewal is a fresh payment for a fresh period; there is no automatic charge or auto-renewal.</p>
@@ -3284,7 +3291,7 @@
         <!-- SUB-PANEL 2: External Registered Students (1 Mobile = 1 Account) -->
         <div id="adminExternalSection" style="display: none;">
           <p style="font-size:0.86rem; color:#475569; margin-bottom:0.6rem;">
-            <strong>💳 Pack activation:</strong> class/exam packs ₹99/month (30 days); Strong Base Maths Bundle ₹299/year (365 days). Activate only after verifying the UPI payment was actually received in your account — a payment screenshot alone is not proof. Choose the pack under the member, then Activate / Extend / Deactivate.
+            <strong>💳 Pack activation:</strong> school packs (Classes 5–12, Kerala SCERT/SSLC) ₹29/month (30 days); competitive exam packs (Kerala PSC, SSC, RRB, CTET, Banking, UPSC) ₹99/month (30 days); Strong Base Maths Bundle ₹299/year (365 days), free with any Premium pack. Activate only after verifying the UPI payment was actually received in your account — a payment screenshot alone is not proof. Choose the pack under the member, then Activate / Extend / Deactivate.
           </p>
           <p id="adminPackStatus" style="display:none; font-size:0.86rem; margin-bottom:0.85rem;"></p>
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; margin-bottom: 0.85rem; flex-wrap: wrap;">
@@ -5842,28 +5849,28 @@
 
 
     // --- Paid Lock / Entitlement (2026-12-20) ---
-    // External/member packs are gated behind Rs 99 admin activation
+    // External/member packs are gated behind admin activation (School Rs 29/month, Competitive Rs 99/month)
     // with 30-day expiry (Firestore entitlements/{uid}). Fail-closed
     // for members: no doc / read denied / expired = locked. School
     // PIN concession, General Knowledge and free samples are unaffected.
     // NOTE: questions.js is public, so this is access gating, not
     // DRM; server-side paid questions are a later phase.
     const PACK_CATALOG = [
-      { id: "class5", label: "Class 5 Pack" },
-      { id: "class6", label: "Class 6 Pack" },
-      { id: "class7", label: "Class 7 Pack" },
-      { id: "class8", label: "Class 8 Pack" },
-      { id: "class9", label: "Class 9 Pack" },
-      { id: "class10", label: "Class 10 Pack" },
-      { id: "class11", label: "Class 11 Pack" },
-      { id: "class12", label: "Class 12 Pack" },
-      { id: "ssc", label: "SSC Pack" },
-      { id: "ctet", label: "CTET Pack" },
-      { id: "rrb", label: "RRB Pack" },
-      { id: "banking", label: "Banking Pack" },
-      { id: "upsc", label: "UPSC CSAT Pack" },
-      { id: "kerala-psc", label: "Kerala PSC Pack" },
-      { id: "kerala-scert", label: "Kerala SCERT Pack" },
+      { id: "class5", label: "Class 5 Pack", price: "₹29/month" },
+      { id: "class6", label: "Class 6 Pack", price: "₹29/month" },
+      { id: "class7", label: "Class 7 Pack", price: "₹29/month" },
+      { id: "class8", label: "Class 8 Pack", price: "₹29/month" },
+      { id: "class9", label: "Class 9 Pack", price: "₹29/month" },
+      { id: "class10", label: "Class 10 Pack", price: "₹29/month" },
+      { id: "class11", label: "Class 11 Pack", price: "₹29/month" },
+      { id: "class12", label: "Class 12 Pack", price: "₹29/month" },
+      { id: "ssc", label: "SSC Pack", price: "₹99/month" },
+      { id: "ctet", label: "CTET Pack", price: "₹99/month" },
+      { id: "rrb", label: "RRB Pack", price: "₹99/month" },
+      { id: "banking", label: "Banking Pack", price: "₹99/month" },
+      { id: "upsc", label: "UPSC CSAT Pack", price: "₹99/month" },
+      { id: "kerala-psc", label: "Kerala PSC Pack", price: "₹99/month" },
+      { id: "kerala-scert", label: "Kerala SCERT Pack", price: "₹29/month" },
       { id: "foundation", label: "Strong Base Maths Bundle", price: "₹299/year", days: 365 }
     ];
     let memberEntitlement = null;
@@ -5931,6 +5938,13 @@
       renderAdminPaymentMode();
       const banner = document.getElementById("freeModeBanner");
       if (banner) banner.style.display = isFreeMode() ? "block" : "none";
+      const futureAd = document.getElementById("dpFutureAd");
+      if (futureAd) {
+        let adClosed = false;
+        try { adClosed = sessionStorage.getItem("dpFutureAdClosed") === "1"; } catch (e) {}
+        // Own Premium ad: Payment Mode only, after mode is known.
+        futureAd.style.display = (paymentModeLoaded && !isFreeMode() && !adClosed) ? "block" : "none";
+      }
       const fmNote = document.getElementById("fmBundleNote");
       if (fmNote) {
         if (!fmNote.dataset.pmOriginal) fmNote.dataset.pmOriginal = fmNote.innerHTML;
@@ -5961,14 +5975,19 @@
         ["Free for registered members (1 quiz of 10 questions/day); unlimited with Premium ₹99/month.", "Free for registered members — login to practice."],
         ["🆓 Start Free — Login & Explore", "🎉 Launch Offer — Everything FREE"],
         ["One simple price for now: ", "Launch offer: "],
+        ["school packs are ₹29/month (less than ₹1 per day) and competitive exam packs are ₹99/month", "every class/exam pack is FREE for registered members"],
         ["every class/exam pack is ₹99/month", "every class/exam pack is FREE for registered members"],
         ["The Strong Base Maths Bundle for LKG–Class 8 is ₹299 for one year (free Level 1 preview).",
          "Strong Base Maths (LKG–Class 8) is also FREE for registered members (Level 1 preview needs no login)."],
+        ["Coming Soon competitive packs will also launch at ₹99/month", "Coming Soon packs are free for members when they launch during the offer"],
         ["Coming Soon packs will also launch at ₹99/month", "Coming Soon packs are free for members when they launch during the offer"],
         ["Joining is through WhatsApp: message us with the pack name, pay by UPI, and your access is activated manually — it is not instant/automatic yet.",
          "Just login/register — your pack opens free. No payment, no activation wait."],
+        ["Each competitive pack will launch at ₹99/month", "Each is free for members at launch during the offer"],
         ["Each will launch at ₹99/month", "Each is free for members at launch during the offer"],
+        ["School packs are ₹29/month and competitive packs are ₹99/month", "Every pack is FREE for registered members right now"],
         ["Every pack is ₹99/month", "Every pack is FREE for registered members right now"],
+        ["school packs are ₹29/month and competitive packs are ₹99/month", "every pack is FREE right now"],
         ["every pack is ₹99/month", "every pack is FREE right now"],
         ["The SSC pack is ₹99/month and covers", "The SSC pack is FREE for registered members right now and covers"],
         ["The RRB pack is ₹99/month", "The RRB pack is FREE for registered members right now"],
@@ -5982,6 +6001,8 @@
         ["₹99/month at launch", "FREE at launch"],
         ["Premium ₹99/month.", "FREE for members 🎉."],
         ["₹99/MONTH", "FREE 🎉"],
+        ["₹29/month", "FREE"],
+        ["₹29", "FREE"],
         ["₹99/month", "FREE"],
         ["₹299/year", "FREE 🎉"],
         ["₹299 for one year", "FREE for members"],
@@ -6002,7 +6023,7 @@
         root.querySelectorAll("a[href*='wa.me']").forEach(function (a) {
           const href = a.getAttribute("href") || "";
           const text = a.textContent || "";
-          if (/Rs%20(99|299)|₹(99|299)/.test(href + text)) {
+          if (/Rs%20(29|99|299)|₹(29|99|299)/.test(href + text)) {
             pmLabelAnchors.push({ el: a, href: href, target: a.getAttribute("target"), text: text });
           }
         });
@@ -6014,7 +6035,7 @@
           if (parent.id === "fmBundleNote" || parent.id === "faqPackPriceAnswer") continue;
           if (parent.closest("a[href*='wa.me']") &&
               pmLabelAnchors.some(function (r) { return r.el === parent.closest("a"); })) continue;
-          if (/₹(99|299)|First 2 topics free|Free for registered members \(1 quiz/.test(node.nodeValue)) {
+          if (/₹(29|99|299)|First 2 topics free|Free for registered members \(1 quiz/.test(node.nodeValue)) {
             pmLabelNodes.push({ node: node, original: node.nodeValue });
           }
         }
@@ -6061,8 +6082,8 @@
           try {
             const u = new URL(r.href);
             const msg = (u.searchParams.get("text") || "")
-              .replace(/ at Rs 99\/month( at launch)?/g, "")
-              .replace(/ for the pack at Rs 99\/month/g, " for the pack");
+              .replace(/ at Rs (29|99)\/month( at launch)?/g, "")
+              .replace(/ for the pack at Rs (29|99)\/month/g, " for the pack");
             r.el.setAttribute("href", "https://wa.me/919747955576?text=" + encodeURIComponent(msg));
           } catch (e) { /* keep original href */ }
         } else if (r.el.classList.contains("sb-price")) {
@@ -6078,7 +6099,7 @@
       const faq = document.getElementById("faqPackPriceAnswer");
       if (faq && faq.dataset.pmOriginal) {
         faq.innerHTML = free
-          ? "Right now every pack is <strong>FREE for registered members</strong> (launch offer) — Classes 5–12, SSC, CTET, RRB, Kerala PSC, SCERT and Strong Base Maths including 3D Beta. Login/register first (no guest mode), then practice free; no payment or activation wait. When the free period ends, packs return to ₹99/month (Strong Base ₹299/year). Coming Soon packs are free for members when they launch during the offer; the waitlist only reserves your intimation."
+          ? "Right now every pack is <strong>FREE for registered members</strong> (launch offer) — Classes 5–12, SSC, CTET, RRB, Kerala PSC, SCERT and Strong Base Maths including 3D Beta. Login/register first (no guest mode), then practice free; no payment or activation wait. When the free period ends, school packs return to ₹29/month (less than ₹1 per day), competitive exam packs to ₹99/month, and Strong Base to ₹299/year (free with any Premium pack). Coming Soon packs are free for members when they launch during the offer; the waitlist only reserves your intimation."
           : faq.dataset.pmOriginal;
       }
       const meta = document.getElementById("metaDescription");
@@ -6131,7 +6152,7 @@
         status.style.color = "#15803d";
         status.textContent = nextFree
           ? "✅ FREE Mode is ON. Registered members can now open all their pack tests free. Landing prices show FREE."
-          : "✅ PAYMENT Mode is ON. Paid lock is back; active packs keep working till expiry, others show ₹99/month again.";
+          : "✅ PAYMENT Mode is ON. Paid lock is back; active packs keep working till expiry, others show pack prices again (School ₹29/month, Competitive ₹99/month).";
       } catch (err) {
         console.error("Payment mode toggle error:", err);
         status.style.color = "#b91c1c";
@@ -6150,7 +6171,7 @@
     }
     function packPrice(packId) {
       const found = PACK_CATALOG.find(p => p.id === packId);
-      return found && found.price ? found.price : "₹99/month";
+      return found && found.price ? found.price : "₹29/month";
     }
     function packDays(packId) {
       const found = PACK_CATALOG.find(p => p.id === packId);
@@ -6328,7 +6349,7 @@
     }
     function packWaitlistWaLink(packId) {
       const msg = "Namaste, I want to join the DP MATH WORLD " + trackLabel(packId, 0) +
-        (isFreeMode() ? " waitlist." : " waitlist for the pack at Rs 99/month at launch.");
+        (isFreeMode() ? " waitlist." : " waitlist for the pack at " + packPrice(packId).replace("₹", "Rs ") + " at launch.");
       return "https://wa.me/919747955576?text=" + encodeURIComponent(msg);
     }
     function memberOwnPackWaLink() {
@@ -6814,7 +6835,7 @@
           <div>
             <div style="font-weight: 700; color: #0a194e; font-size: 1rem;">${examFocus ? '⭐ ' : ''}${ch.name}</div>
             <div style="font-size: 0.8rem; color: #64748b; margin-top: 0.2rem;">
-              ${lockedByTeacher ? 'Locked by your teacher for now' : paidLocked ? (packExpired ? 'Premium expired — renew ₹99/month to continue' : '🔒 Premium chapter — Go Premium ₹99/month') : freeOpen ? '🆓 Free — 10 Questions • 1 quiz per day' : ch.active ? '20 Randomized Questions (from ' + (ch.totalInBank || 50) + ' MCQ Bank' + ((ch.part === 1 || ch.part === 2) ? ' • Easy / Moderate / Difficult' : '') + ')' : 'Question bank under preparation'}
+              ${lockedByTeacher ? 'Locked by your teacher for now' : paidLocked ? (packExpired ? 'Premium expired — renew ₹29/month to continue' : '🔒 Premium chapter — Go Premium ₹29/month (less than ₹1/day)') : freeOpen ? '🆓 Free — 10 Questions • 1 quiz per day' : ch.active ? '20 Randomized Questions (from ' + (ch.totalInBank || 50) + ' MCQ Bank' + ((ch.part === 1 || ch.part === 2) ? ' • Easy / Moderate / Difficult' : '') + ')' : 'Question bank under preparation'}
             </div>
             ${paidLocked ? '<a href="' + packWaLink(packId, packExpired) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="display:inline-block; margin-top:0.45rem; background:#16a34a; color:#fff; font-weight:700; font-size:0.8rem; padding:0.4rem 0.85rem; border-radius:999px; text-decoration:none;">' + (packExpired ? 'Renew Premium on WhatsApp — ₹99/month' : '⭐ Go Premium on WhatsApp — ₹99/month') + '</a>' : ''}
           </div>
@@ -7167,8 +7188,8 @@
           csCard.innerHTML = `
           <div>
             <div style="font-weight: 700; color: #0a194e; font-size: 1rem;">${trackLabel(packId, 0)} — Question Bank</div>
-            <div style="font-size: 0.8rem; color: #64748b; margin-top: 0.2rem;">${isFreeMode() ? 'Question bank under preparation. Free for registered members when it launches during the offer — join the waitlist and we will inform you on WhatsApp.' : 'Question bank under preparation. Pack ₹99/month at launch — join the waitlist and we will inform you on WhatsApp.'}</div>
-            <a href="${packWaitlistWaLink(packId)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="display:inline-block; margin-top:0.45rem; background:#16a34a; color:#fff; font-weight:700; font-size:0.8rem; padding:0.4rem 0.85rem; border-radius:999px; text-decoration:none;">${isFreeMode() ? 'Join Waitlist — FREE at Launch' : 'Join Waitlist — Premium ₹99/month'}</a>
+            <div style="font-size: 0.8rem; color: #64748b; margin-top: 0.2rem;">${isFreeMode() ? 'Question bank under preparation. Free for registered members when it launches during the offer — join the waitlist and we will inform you on WhatsApp.' : 'Question bank under preparation. Pack ₹29/month at launch — join the waitlist and we will inform you on WhatsApp.'}</div>
+            <a href="${packWaitlistWaLink(packId)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="display:inline-block; margin-top:0.45rem; background:#16a34a; color:#fff; font-weight:700; font-size:0.8rem; padding:0.4rem 0.85rem; border-radius:999px; text-decoration:none;">${isFreeMode() ? 'Join Waitlist — FREE at Launch' : 'Join Waitlist — Premium ' + packPrice(packId)}</a>
           </div>
           <div><span style="font-size: 0.75rem; font-weight: 700; padding: 0.35rem 0.8rem; border-radius: 999px; white-space: nowrap; background:#f1f5f9; color:#94a3b8; border:1px solid #e2e8f0;">Coming Soon</span></div>`;
           container.appendChild(csCard);
@@ -7956,7 +7977,7 @@
         inner = active.map(p => "✅ <strong>" + profileEsc(p.label) + "</strong> — active till " +
           profileEsc(formatPackExpiry(memberEntitlement.packs[p.id]))).join("<br>");
       } else {
-        inner = "🆓 You are on the Free plan: first 2 chapters/topics of your class/exam, 1 quiz of 10 questions per day. ⭐ Premium is ₹99/month per pack (all chapters, unlimited quizzes); Strong Base Maths Premium Bundle is ₹299/year.";
+        inner = "🆓 You are on the Free plan: first 2 chapters/topics of your class/exam, 1 quiz of 10 questions per day. ⭐ Premium is ₹29/month for school packs (less than ₹1 per day) and ₹99/month for competitive exam packs (all chapters, unlimited quizzes); Strong Base Maths Premium Bundle is ₹299/year and is included free with any Premium pack.";
       }
       if (!isFreeMode() && expired.length) {
         inner += "<br>⏰ Expired: " + expired.map(p => profileEsc(p.label)).join(", ") +
@@ -10383,7 +10404,7 @@ if (typeof module !== "undefined" && module.exports) {
         if (st.answers[i] !== q.correct && weak.indexOf(q.topic) === -1) weak.push(q.topic);
       });
       var packId = st.track || "class7";
-      var price = packId === "foundation" ? "₹299/year" : "₹99/month";
+      var price = (typeof packPrice === "function") ? packPrice(packId) : (packId === "foundation" ? "₹299/year" : "₹29/month");
       var cta = (typeof isFreeMode === "function" && isFreeMode())
         ? '<button type="button" class="lp-btn lp-btn-primary" onclick="continuePersistentSession()">🎉 Continue Practising Free — ' + lpEsc(st.label) + '</button>'
         : '<a class="lp-btn lp-btn-wa" target="_blank" rel="noopener" href="' +
