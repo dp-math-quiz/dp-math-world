@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Maths Town 11: Class 10 Areas Related to Circles — Circle Area Town Game | DP MATH WORLD</title>
+<title>Class 10 Chapter 11: Areas Related to Circles — Sector Town Game | DP MATH WORLD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<meta name="description" content="A town game for CBSE Class 10 areas related to circles. Players slice pizza, run a track, read a clock and cut glass.">
 <meta name="robots" content="noindex">
+<meta name="claude:search" content="A game journey through 8 places for CBSE Class 10 Areas Related to Circles: learn the chapter concepts by playing, guided then independent, with a boss level.">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#9333ea;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#e91e63;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}}
 :root[data-theme=dark]{color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}
 *{box-sizing:border-box}
@@ -37,28 +37,332 @@ button:disabled{opacity:.45;box-shadow:none}
 #msg{font-weight:700;min-height:2.6em;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:10px 14px;backdrop-filter:blur(10px)}
 @media(max-width:560px){#hud{padding:7px 7px}#home{padding:9px 10px}#st{padding:6px 8px;font-size:.92rem}main{padding:10px 10px 14px}.card{padding:18px 12px}button{padding:11px 14px}.back{font-size:.8rem;padding:9px 8px}}
 @media(prefers-reduced-motion:reduce){.emo{animation:none}button{transition:none}}
-.dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}</style><link rel="stylesheet" href="town-shell.css?v=20261228-townshell1"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script></head><body><main>
+.dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}
+.bars{text-align:left;margin:8px auto;max-width:520px}.bar-row{display:flex;align-items:center;gap:8px;margin:6px 0}.bar-lab{width:110px;text-align:right;font-weight:700;font-size:.9em}.bar-track{flex:1;background:var(--glass2);border:1px solid var(--line);border-radius:999px;height:22px;overflow:hidden}.bar-fill{height:100%;background:var(--grad);border-radius:999px;min-width:8px}.bar-val{width:64px;font-weight:800}
+.rgrid{display:grid;gap:3px;justify-content:center;margin:8px auto}.rcell{width:26px;height:26px;border-radius:6px;background:linear-gradient(135deg,rgba(233,30,99,.55),rgba(37,99,235,.55));border:1px solid var(--line)}
+.shapebox{margin:8px auto;max-width:420px}.shapebox svg{width:100%;height:auto;max-height:150px}.shape-lab{font-weight:700;margin-top:4px}
+.seqrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.seqchip{background:var(--glass2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800}.seqchip.hl{background:var(--grad);color:#fff}
+table.dp-tab{margin:8px auto;border-collapse:collapse;background:var(--glass2);border-radius:12px;overflow:hidden}table.dp-tab th,table.dp-tab td{padding:8px 14px;border:1px solid var(--line);font-weight:700}
+</style><link rel="stylesheet" href="town-shell.css?v=20261229-townc10games"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script><style>
+/* Pilot game journey styles (Class 8 Ch.1) — theme-aware, phone-first */
+.card{justify-content:flex-start;padding:16px 16px 14px}
+.sub{color:var(--mut);font-weight:600;margin:.2em 0 .6em}
+.map{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:6px 0 4px}
+@media(min-width:640px){.map{grid-template-columns:repeat(4,1fr)}}
+.place{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;color:var(--ink);
+  background:var(--glass2);border:1px solid var(--line);border-radius:16px;padding:12px 8px;margin:0;
+  box-shadow:0 8px 22px rgba(10,16,60,.10)}
+.place:hover{border-color:var(--acc)}
+.place-icon{font-size:1.7rem;line-height:1.1}
+.place-name{font-weight:800;font-size:.95rem;line-height:1.2}
+.place small{color:var(--mut);font-weight:600;font-size:.76rem;line-height:1.25}
+.place-stars{font-size:.85rem;letter-spacing:2px}
+.stage-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800}
+.stage-count{color:var(--mut);font-size:.85rem;white-space:nowrap}
+.pbar{height:9px;border-radius:99px;background:var(--glass2);border:1px solid var(--line);overflow:hidden;margin:8px 0 4px}
+.pfill{height:100%;background:var(--grad);border-radius:99px;transition:width .4s}
+.step-title{margin:.35em 0 .1em;font-size:1.18rem}
+.prompt{margin:.2em 0 .4em;font-size:1.02rem}
+.arena{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0 2px}
+.arena-view{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.eq{font-weight:700;font-size:1rem;line-height:1.45}
+.eq small{color:var(--mut);font-weight:600}
+.tgrid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;width:min(228px,68vw);aspect-ratio:1}
+.tgrid-rect{width:min(300px,80vw);aspect-ratio:8/6}
+.tile{border-radius:22%;background:linear-gradient(145deg,#22c55e,#15803d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);animation:tilepop .35s both}
+.tile-new{background:linear-gradient(145deg,#fb923c,#ea580c)}
+@keyframes tilepop{from{transform:scale(.4);opacity:0}}
+.cube{position:relative;width:190px;height:168px;margin:26px 0 0 -30px}
+.clayer{position:absolute;left:34px;bottom:6px;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;width:118px;aspect-ratio:1}
+.ctile{border-radius:18%;background:linear-gradient(145deg,#38bdf8,#2563eb);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.chips{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 10px;
+  border-radius:13px;font-weight:800;font-size:1.15rem;color:var(--ink);background:var(--glass2);
+  border:2px solid var(--line)}
+.chip-btn{margin:0;box-shadow:none}
+.chip-paired{background:linear-gradient(145deg,#22c55e,#15803d);color:#fff;border-color:transparent}
+.chip-lonely{background:linear-gradient(145deg,#fb923c,#ea580c);color:#fff;border-color:transparent;animation:pulse 1.1s infinite}
+.chip-sel{border-color:var(--acc);transform:scale(1.12)}
+.chip-x{color:var(--mut);font-weight:800}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.nline{position:relative;width:min(420px,88vw);height:74px;margin-top:6px}
+.nline-bar{position:absolute;left:4%;right:4%;top:34px;height:6px;border-radius:99px;background:var(--grad)}
+.nline-end{position:absolute;top:44px;font-weight:800;line-height:1.15}
+.nline-end small{color:var(--mut);font-weight:700}
+.nline-mark{position:absolute;top:0;transform:translateX(-50%);font-weight:800;color:var(--acc);line-height:1.15}
+.opts{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;width:100%}
+.opt{min-width:104px;padding:13px 16px;margin:0;font-size:1.05rem;color:var(--ink);
+  background:var(--glass2);border:2px solid var(--line);border-radius:15px;box-shadow:0 6px 16px rgba(10,16,60,.10)}
+.opt:hover{border-color:var(--acc)}
+.opt-ok{background:linear-gradient(145deg,#22c55e,#15803d)!important;color:#fff!important;border-color:transparent!important;opacity:1!important}
+.opt-bad{opacity:.4}
+.stone{min-width:58px;border-radius:46% 54% 52% 48%/54% 46% 54% 46%}
+.stone-on{background:linear-gradient(145deg,#f59e0b,#d97706)!important;color:#fff!important;border-color:transparent!important}
+.stepper{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.step-btn{width:52px;height:52px;margin:0;padding:0;font-size:1.6rem;border-radius:50%}
+.step-val{font-weight:800;font-size:1.15rem;min-width:92px}
+.check-btn{margin:0;padding:13px 20px;font-size:1.02rem}
+.controls{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;min-height:50px}
+.next-btn{margin:0;padding:13px 26px;font-size:1.05rem;background:linear-gradient(135deg,#16a34a,#2563eb)}
+.hint-btn{margin:0;color:var(--ink);background:var(--glass2);border:1px solid var(--line);box-shadow:none}
+.recap{background:var(--glass2);border:1px solid var(--line);border-left:6px solid #16a34a;border-radius:14px;padding:12px 14px;text-align:left}
+.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none;z-index:9998}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+#msg{min-height:2.4em}
+@media(max-width:560px){
+  .card{padding:13px 11px 11px}
+  .place{padding:9px 6px}.place-icon{font-size:1.45rem}.place-name{font-size:.88rem}
+  .opt{min-width:92px;padding:12px 12px}
+  .cube{width:170px;height:150px}
+  .prompt{font-size:.98rem}
+}
+@media(prefers-reduced-motion:reduce){.tile,.chip-lonely,.pop{animation:none}.pfill{transition:none}}
+/* compact phone fit: play screen without scrolling */
+.card{flex:1;justify-content:center}
+@media(max-width:560px){
+  main{padding:8px 9px 10px}
+  .dp-brand{padding:6px 9px;margin-bottom:7px}
+  #hud{flex-wrap:nowrap;padding:6px 7px}
+  #hud>span{flex-wrap:nowrap;gap:5px}
+  .back{font-size:.78rem;padding:8px 7px}
+  #home{padding:8px 9px;font-size:.9rem}
+  #st{font-size:.85rem;padding:6px 8px;white-space:nowrap}
+  .dp-howto{padding:8px 12px;margin:7px 0}
+  .dp-howto summary{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card{margin:8px 0 8px;padding:12px 11px 10px}
+  #g h2{font-size:1.32rem;line-height:1.25}
+  .sub{font-size:.9rem}
+  .map{gap:7px}
+  .place{padding:7px 5px;gap:0}
+  .place-icon{font-size:1.25rem}
+  .place-name{font-size:.85rem}
+  .place small{font-size:.7rem}
+  .place-stars{font-size:.75rem}
+  .wide{padding:11px 14px;margin:7px 5px}
+  .tgrid{width:min(196px,56vw)}
+  .tgrid-rect{width:min(280px,78vw)}
+  .step-btn{width:46px;height:46px}
+  .check-btn{padding:11px 16px}
+  .controls{min-height:44px;margin-top:7px}
+  .chip{min-width:48px;height:48px}
+  .cube{height:140px;margin-top:20px}
+  #msg{min-height:2.2em;padding:8px 12px}
+}
+@media(max-width:560px){.dp-brand{margin-bottom:6px}.card{margin:6px 0 7px}#msg{min-height:2em}}
+@media(min-width:561px){.cube{height:150px;margin-top:20px}.card{padding:14px 16px 12px}}
+@media(max-width:560px){main{padding-bottom:6px}.dp-howto{margin:6px 0}}
+.finish-emo{font-size:2.5rem;line-height:1.15}
+.nline-end{text-align:left}.nline-end:last-child{text-align:right}
+@media(max-width:560px){.finish-emo{font-size:2.1rem}.recap{padding:10px 12px;font-size:.95rem}}
+</style></head><body><main>
 <div class="dp-brand"><img src="images/dp-logo.svg" alt="DP MATH WORLD logo"><span><span class="dp-brand-name">DP MATH WORLD</span><br><span class="dp-brand-sub">🏘️ Maths Town · Maths Made Easy</span></span><button type="button" class="dp-theme-btn" aria-label="Switch theme">☀️</button></div>
 <div id="hud"><span><a class="back" href="./#portal">← Class 10 Chapters</a><button id="home">🏠 Town</button></span><span id="st"></span></div>
-<details class="dp-howto"><summary>▶ How to play — Circle Area Town</summary><p>Tap a place or level to start. Follow the picture and the question, then tap your answer. Correct answers earn coins and stars; wrong answers lose a heart. Finish the level to collect your stars, then try the next place!</p><p class="dp-howto-ml">സ്ക്രീനിലെ നിർദ്ദേശം വായിച്ച്, game ചോദിക്കുന്നതുപോലെ ഉത്തരം തിരഞ്ഞെടുക്കുകയോ ഉണ്ടാക്കുകയോ ചെയ്യൂ. ഓരോ നീക്കത്തിനും ശേഷം വരുന്ന message ശ്രദ്ധിക്കൂ. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
+<details class="dp-howto"><summary>▶ How to play — Sector Town</summary><p>Travel through 8 places in Sector Town. First watch or build the picture, then play the guided move, then solve on your own. Correct moves earn coins; wrong moves lose a heart (💡 Hint is always free). Finish a place to collect up to ⭐⭐⭐, then try the next place. Replay any place for new numbers!</p><p class="dp-howto-ml">8 സ്ഥലങ്ങളിലൂടെ സഞ്ചരിക്കൂ. ആദ്യം ചിത്രം കണ്ടു/ഉണ്ടാക്കി പഠിക്കൂ, പിന്നെ guided ആയി കളിക്കൂ, പിന്നെ സ്വന്തമായി ചെയ്യൂ. ശരിയായാൽ coins, തെറ്റിയാൽ ഒരു heart പോകും (💡 Hint സൗജന്യമാണ്). ഓരോ സ്ഥലവും തീർത്താൽ ⭐⭐⭐ വരെ കിട്ടും. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
 </main><script>
-const $=i=>document.getElementById(i),g=$('g');
-let coins=0,hearts=3,at=0,n=0,stars=[0,0,0,0];
-try{const s=JSON.parse(localStorage.getItem('dpMathsTown11_v1')||localStorage.getItem('town11'));if(s){coins=s.c;stars=s.s}}catch(e){}
-const hud=()=>$('st').textContent='🪙 '+coins+'  '+'❤️'.repeat(hearts),say=t=>$('msg').innerHTML=t;
-function add(h,tag='div',cls,fn){const e=document.createElement(tag);e.innerHTML=h;if(cls)e.className=cls;if(fn)e.onclick=fn;g.append(e);return e}
-const places=[['🍕 Pizza Corner','Area of a sector'],['🏃 Running Track','Length of an arc'],['🕰️ Clock Tower','Sweep of the minute hand'],['🪟 Glass Studio','Area of a segment']];
-function town(){hearts=3;hud();say('');g.innerHTML='<h2>Maths Town 11</h2>Areas Related to Circles';places.forEach(([a,c],i)=>add(a+'<br><small>'+c+' '+'⭐'.repeat(stars[i])+'</small>','button','wide',()=>{at=i;n=0;hearts=3;next()}));add('➡️ Chapter 12: Surface Areas and Volumes','button','wide',()=>{location.href='maths-town-chapter-12.html'});add('⬅️ Chapter 10: Circles','button','wide',()=>{location.href='maths-town-chapter-10.html'})}
-function miss(t){hearts--;hud();say('❌ '+t);if(!hearts){g.innerHTML='💪 So close! You can do it.<br>';add('Try again','button','',()=>{n=0;hearts=3;next()})}}
-function done(t){coins+=20;hud();say('✅ '+t);g.querySelectorAll('button').forEach(b=>b.disabled=true);n++;
-add(n<3?'Next':'Finish','button','wide',()=>{if(n<3)return next();stars[at]=Math.max(stars[at],hearts);try{localStorage.setItem('dpMathsTown11_v1',JSON.stringify({c:coins,s:stars}))}catch(e){}town()})}
-function next(){g.innerHTML='';say('');hud();[pizza,track,clock,glass][at]()}
-function pick(q,opts,ans,ok,tip){add(q);opts.forEach(o=>add(o,'button','',()=>o===ans?done(ok):miss(tip)))}
-const ask=(Q,tip)=>{const [q,o,x,w]=Q[n];pick(q,o,x,w,tip)};
-function pizza(){ask([['🍕 Pizza radius 7 cm. Your slice has a 90° angle. Find its area.',['38.5 cm²','77 cm²','11 cm²'],'38.5 cm²','90/360 × 22/7 × 7² = 38.5'],['🍕 Radius 14 cm, slice angle 45°. Find its area.',['154 cm²','77 cm²','11 cm²'],'77 cm²','45/360 × 22/7 × 14² = 77'],['🍕 Radius 21 cm, slice angle 60°. Find its area.',['231 cm²','462 cm²','22 cm²'],'231 cm²','60/360 × 22/7 × 21² = 231']],'Sector area = θ/360 × πr². Use π = 22/7.')}
-function track(){ask([['🏃 A curve of radius 21 m turns through 60°. How far do you run?',['11 m','22 m','44 m'],'22 m','60/360 × 2 × 22/7 × 21 = 22'],['🏃 Radius 35 m, angle 90°. Find the distance.',['55 m','110 m','220 m'],'55 m','90/360 × 2 × 22/7 × 35 = 55'],['🏃 Radius 14 m, a half circle. Find the distance.',['22 m','44 m','88 m'],'44 m','180/360 × 2 × 22/7 × 14 = 44']],'Arc length = θ/360 × 2πr.')}
-function clock(){ask([['🕰️ What angle does the minute hand sweep in 5 minutes?',['5°','30°','60°'],'30°','It turns 6° every minute.'],['🕰️ The minute hand is 14 cm long. What area does it sweep in 15 minutes?',['154 cm²','22 cm²','616 cm²'],'154 cm²','15 minutes is a quarter circle.'],['🕰️ The minute hand is 7 cm long. What area does it sweep in 30 minutes?',['154 cm²','22 cm²','77 cm²'],'77 cm²','30 minutes is half a circle.']],'The full circle takes 60 minutes.')}
-function glass(){ask([['🪟 A chord makes 90° at the centre of a circle of radius 14 cm. Find the minor segment’s area.',['56 cm²','154 cm²','98 cm²'],'56 cm²','154 − 98 = 56'],['🪟 Radius 7 cm, chord angle 90°. Find the minor segment’s area.',['38.5 cm²','14 cm²','24.5 cm²'],'14 cm²','38.5 − 24.5 = 14'],['🪟 Radius 28 cm, chord angle 90°. Find the minor segment’s area.',['616 cm²','392 cm²','224 cm²'],'224 cm²','616 − 392 = 224']],'Segment = sector − triangle.')}
+/* DP MATH WORLD Maths Town game journey Class 10 Chapter 11: Areas Related to Circles (2026-12-29) pilot pattern */
+const $ = i => document.getElementById(i), g = $('g');
+let coins = 0, hearts = 3, stars = [0,0,0,0,0,0,0,0];
+let stageIdx = 0, stepIdx = 0, steps = [], tried = false, solved = false, replayStage = false;
+try {
+  const s = JSON.parse(localStorage.getItem('dpClass10Town11_v1') || localStorage.getItem('dpClass10Town11_v1'));
+  if (s) { coins = s.c || 0; if (s.v === 2 && Array.isArray(s.s)) stars = stars.map((_, i) => s.s[i] || 0); }
+} catch (e) {}
+const hud = () => $('st').textContent = '🪙 ' + coins + '  ' + '❤️'.repeat(Math.max(hearts, 0));
+const say = t => $('msg').innerHTML = t;
+function add(h, tag = 'div', cls, fn, parent) {
+  const e = document.createElement(tag); e.innerHTML = h;
+  if (cls) e.className = cls; if (fn) e.onclick = fn;
+  (parent || g).append(e); return e;
+}
+function save() { try { localStorage.setItem('dpClass10Town11_v1', JSON.stringify({ c: coins, s: stars, v: 2 })); } catch (e) {} }
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function shuffle(a) { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
+function confetti(n) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i = 0; i < (n || 14); i++) {
+    const e = document.createElement('span'); e.className = 'pop';
+    e.textContent = ['🎉', '⭐', '🪙', '🌱'][i % 4];
+    e.style.left = Math.random() * 92 + 'vw'; e.style.animationDelay = Math.random() / 2 + 's';
+    document.body.append(e); setTimeout(() => e.remove(), 2600);
+  }
+}
+
+/* ---------- visual builders (the teaching pictures) ---------- */
+function tileGrid(n, mode) {
+  // mode: 'border' highlights the newest L-shaped border; 'plain' all tiles
+  let cells = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    const border = mode === 'border' && (r === n - 1 || c === n - 1);
+    cells += '<span class="tile' + (border ? ' tile-new' : '') + '"></span>';
+  }
+  return '<div class="tgrid" style="--n:' + n + '" aria-hidden="true">' + cells + '</div>';
+}
+function cubeView(edge, layers) {
+  layers = layers == null ? edge : layers;
+  let out = '<div class="cube" aria-hidden="true">';
+  for (let l = 0; l < layers; l++) {
+    let cells = '';
+    for (let i = 0; i < edge * edge; i++) cells += '<span class="ctile"></span>';
+    out += '<div class="clayer" style="--n:' + edge + ';transform:translate(' + (l * 13) + 'px,' + (-l * 13) + 'px);opacity:' + (0.45 + 0.55 * (l + 1) / Math.max(layers, 1)) + '">' + cells + '</div>';
+  }
+  return out + '</div>';
+}
+function chips(factors, paired, selected) {
+  return '<div class="chips">' + factors.map((f, i) =>
+    '<span class="chip' + (paired && paired[i] ? ' chip-paired' : '') + (selected === i ? ' chip-sel' : '') + '">' + f + '</span>').join('<span class="chip-x">×</span>') + '</div>';
+}
+function numberLine(loSq, hiSq, mark, lo, hi) {
+  const pos = Math.round((mark - loSq) / (hiSq - loSq) * 100);
+  return '<div class="nline" aria-hidden="true"><div class="nline-bar"></div>' +
+    '<span class="nline-end" style="left:0">' + lo + '<br><small>' + lo + '²=' + loSq + '</small></span>' +
+    '<span class="nline-mark" style="left:max(28px,min(calc(100% - 28px),' + pos + '%))">▼<br>√' + mark + '</span>' +
+    '<span class="nline-end" style="right:0">' + hi + '<br><small>' + hi + '²=' + hiSq + '</small></span></div>';
+}
+const eq = t => '<div class="eq">' + t + '</div>';
+
+/* ---------- step interaction helpers ---------- */
+function choiceStep(arena, api, options) {
+  const box = add('', 'div', 'opts', null, arena);
+  shuffle(options).forEach(o => {
+    const b = add(o.t, 'button', 'opt', () => {
+      if (solved) return;
+      if (o.ok) { b.classList.add('opt-ok'); box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(o.why); }
+      else { b.disabled = true; b.classList.add('opt-bad'); api.bad(o.why || 'Look at the picture again and try another one.'); }
+    }, box);
+  });
+}
+function stepperStep(arena, api, cfg) {
+  // cfg: start, min, max, target, render(v)->html, checkWhy(v)->msg, tooLow, tooHigh
+  let v = cfg.start;
+  const view = add('', 'div', 'arena-view', null, arena);
+  const row = add('', 'div', 'stepper', null, arena);
+  const minus = add('−', 'button', 'step-btn', () => { if (!solved && v > cfg.min) { v--; paint(); } }, row);
+  minus.setAttribute('aria-label', 'Decrease');
+  const val = add('', 'span', 'step-val', null, row);
+  const plus = add('+', 'button', 'step-btn', () => { if (!solved && v < cfg.max) { v++; paint(); } }, row);
+  plus.setAttribute('aria-label', 'Increase');
+  add(cfg.checkLabel || '✔ Check my build', 'button', 'check-btn', () => {
+    if (solved) return;
+    if (v === cfg.target) api.ok(cfg.checkWhy(v));
+    else api.bad(v < cfg.target ? cfg.tooLow(v) : cfg.tooHigh(v));
+  }, row);
+  function paint() { val.textContent = cfg.valLabel ? cfg.valLabel(v) : v; view.innerHTML = cfg.render(v); }
+  paint();
+}
+function multiStep(arena, api, items, correct, whyOk, whyBad) {
+  const chosen = new Set();
+  const box = add('', 'div', 'opts opts-stones', null, arena);
+  shuffle(items).forEach(v => {
+    const b = add(String(v), 'button', 'opt stone', () => {
+      if (solved) return;
+      if (chosen.has(v)) { chosen.delete(v); b.classList.remove('stone-on'); }
+      else { chosen.add(v); b.classList.add('stone-on'); }
+    }, box);
+  });
+  add('✔ Check my stones', 'button', 'check-btn', () => {
+    if (solved) return;
+    const ok = chosen.size === correct.length && correct.every(v => chosen.has(v));
+    if (ok) { box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(whyOk); }
+    else api.bad(whyBad);
+  }, arena);
+}
+function demoStep(arena, api, html, btnLabel) {
+  add(html, 'div', 'arena-view', null, arena);
+  add(btnLabel || 'I see it — my turn ▶', 'button', 'check-btn', () => { if (!solved) api.ok(''); }, arena);
+}
+
+/* ---------- the 8 places ---------- */
+
+function bars(pairs){const mx=Math.max(...pairs.map(p=>p[1]),1);return '<div class="bars">'+pairs.map(p=>'<div class="bar-row"><span class="bar-lab">'+p[0]+'</span><span class="bar-track"><span class="bar-fill" style="display:block;width:'+Math.max(4,Math.round(p[1]/mx*100))+'%"></span></span><span class="bar-val">'+p[1]+'</span></div>').join('')+'</div>'}
+function rectView(w,h,lw,lh){const dw=Math.min(w,12),dh=Math.min(h,10);let c='';for(let i=0;i<dw*dh;i++)c+='<span class="rcell"></span>';return '<div class="rgrid" style="grid-template-columns:repeat('+dw+',26px)">'+c+'</div>'+eq((lw||w)+' × '+(lh||h))}
+function shapeView(kind,labels){const P={parallelogram:'70,30 270,30 310,150 110,150',rhombus:'190,15 320,90 190,165 60,90',kite:'190,10 290,80 190,175 90,80',trapezium:'110,35 270,35 320,150 60,150',triangle:'190,20 320,160 60,160',rectangle:'70,35 310,35 310,150 70,150',square:'110,20 270,20 270,165 110,165'};const pts=P[kind]||P.rectangle;return '<div class="shapebox"><svg viewBox="0 0 380 190" role="img" aria-label="'+kind+'"><polygon points="'+pts+'" fill="rgba(124,58,237,.28)" stroke="#e91e63" stroke-width="4" stroke-linejoin="round"/></svg><div class="shape-lab">'+(labels||kind)+'</div></div>'}
+function seqView(items,hl){return '<div class="seqrow">'+items.map((x,i)=>'<span class="seqchip'+(i===hl?' hl':'')+'">'+x+'</span>').join('')+'</div>'}
+function tableView(rows){return '<table class="dp-tab">'+rows.map((r,i)=>'<tr>'+r.map(c=>i?'<td>'+c+'</td>':'<th>'+c+'</th>').join('')+'</tr>').join('')+'</table>'}
+
+
+const STAGES = [
+{icon:"\ud83c\udf55",name:"Sector Slice Shop",concept:"sector area = \u03b8/360 \u00d7 \u03c0r\u00b2",recap:"Sector is pizza slice: fraction \u03b8/360 of full circle area.",steps:()=>[{title:"Slice of the pizza",hint:"Angle fraction of whole circle.",prompt:"r=7, \u03b8=90\u00b0: area = 90/360 \u00d7 \u03c0\u00d749 = 38.5 cm\u00b2 (\u03c0=22/7).",render:(a,api)=>{demoStep(a,api,seqView(['θ/360 = 90/360 = 1/4','¼ × π × 49','38.5 cm²'],2)+eq('<b>Sector area = (θ/360) πr²</b>'))}},{title:"Guided slice",hint:"Half circle \u03b8=180.",prompt:"r=7, \u03b8=180\u00b0. Sector area (\u03c0=22/7)?",render:(a,api)=>{choiceStep(a,api,[{t:"77 cm\u00b2",ok:true,why:"\u00bd\u00d722/7\u00d749 \u2714"},{t:"154 cm\u00b2",ok:false,why:"Full circle."},{t:"38.5 cm\u00b2",ok:false,why:"Quarter."}])}},{title:"Build sector area",hint:"\u03b8=60, r=21: (1/6)(22/7)(441).",prompt:"r=21, \u03b8=60\u00b0. Set sector area (\u03c0=22/7)!",render:(a,api)=>{stepperStep(a,api,{start:pick([100, 200, 301]),min:100,max:400,target:231,valLabel:v=>v+" cm\u00b2",render:v=>seqView(['(60/360)×(22/7)×441','22×441/42'],0)+eq('Your build: <b>'+v+" cm\u00b2"+'</b>'),checkWhy:()=>"231 cm\u00b2 \u2714",tooLow:v=>"One-sixth of circle area 1386.",tooHigh:v=>"231 exactly."})}},{title:"Slice challenge",hint:"Fraction of circle.",prompt:"Sectors!",render:(a,api)=>{const q=pick([{q:"\u03b8=360\u00b0 sector is\u2026",opts:[{t:"Whole circle",ok:true,why:"Full angle \u2714"},{t:"Half",ok:false,why:"360 full."},{t:"Quarter",ok:false,why:"90 quarter."}]},{q:"r=7 full circle area \u03c0=22/7?",opts:[{t:"154 cm\u00b2",ok:true,why:"22/7\u00d749 \u2714"},{t:"44 cm\u00b2",ok:false,why:"Circumference."},{t:"77 cm\u00b2",ok:false,why:"Half."}]},{q:"\u03b8=90 r=14 area?",opts:[{t:"154 cm\u00b2",ok:true,why:"\u00bc\u00d722/7\u00d7196 \u2714"},{t:"616 cm\u00b2",ok:false,why:"Full."},{t:"308 cm\u00b2",ok:false,why:"Half."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}}]},
+{icon:"\ud83c\udfa1",name:"Arc Length Ferris Wheel",concept:"arc length = \u03b8/360 \u00d7 2\u03c0r",recap:"Arc is fraction of circumference.",steps:()=>[{title:"Part of the rim",hint:"Angle fraction of circumference.",prompt:"r=7, \u03b8=90\u00b0: arc=\u00bc\u00d744=11 cm.",render:(a,api)=>{demoStep(a,api,seqView(['circumference 2πr = 44','quarter arc = 11 cm'],1)+eq('<b>Arc length = (θ/360) × 2πr</b>'))}},{title:"Guided wheel",hint:"Half circumference.",prompt:"r=14, \u03b8=180\u00b0. Arc length?",render:(a,api)=>{choiceStep(a,api,[{t:"44 cm",ok:true,why:"\u00bd\u00d788 \u2714"},{t:"88 cm",ok:false,why:"Full circumference."},{t:"22 cm",ok:false,why:"Quarter."}])}},{title:"Build arc length",hint:"\u03b8=60 r=21: (1/6)(132).",prompt:"r=21, \u03b8=60\u00b0. Set arc length (\u03c0=22/7)!",render:(a,api)=>{stepperStep(a,api,{start:pick([10, 21, 33]),min:10,max:44,target:22,valLabel:v=>v+" cm",render:v=>seqView(['2πr = 132','60/360 = 1/6'],1)+eq('Your build: <b>'+v+" cm"+'</b>'),checkWhy:()=>"22 cm \u2714",tooLow:v=>"132/6.",tooHigh:v=>"22 exactly."})}},{title:"Wheel challenge",hint:"Fraction of 2\u03c0r.",prompt:"Arcs!",render:(a,api)=>{const q=pick([{q:"r=7 circumference?",opts:[{t:"44 cm",ok:true,why:"2\u00d722/7\u00d77 \u2714"},{t:"154 cm",ok:false,why:"Area."},{t:"22 cm",ok:false,why:"\u03c0r."}]},{q:"Arc \u03b8=90 r=28?",opts:[{t:"44 cm",ok:true,why:"\u00bc\u00d7176 \u2714"},{t:"176 cm",ok:false,why:"Full."},{t:"88 cm",ok:false,why:"Half."}]},{q:"Minute hand length 14, 60 min tip distance?",opts:[{t:"88 cm",ok:true,why:"Full circle \u2714"},{t:"44 cm",ok:false,why:"Full revolution."},{t:"154 cm",ok:false,why:"Area-ish."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}}]},
+{icon:"\ud83c\udf19",name:"Segment Moon Bay",concept:"segment = sector \u2212 triangle",recap:"Minor segment area = sector area \u2212 triangular part.",steps:()=>[{title:"Slice minus triangle",hint:"Segment is curved cap.",prompt:"\u03b8=90\u00b0, r=7: sector 38.5 \u2212 triangle \u00bd\u00d77\u00d77=24.5 \u2192 segment 14 cm\u00b2.",render:(a,api)=>{demoStep(a,api,seqView(['sector 38.5','− triangle 24.5','segment 14 cm²'],2)+eq('<b>Segment = sector − triangle</b> (minor segment)'))}},{title:"Guided bay",hint:"Subtract triangle.",prompt:"Sector 77, triangle 49. Segment?",render:(a,api)=>{choiceStep(a,api,[{t:"28",ok:true,why:"77\u221249 \u2714"},{t:"126",ok:false,why:"Subtract."},{t:"49",ok:false,why:"Difference."}])}},{title:"Build segment",hint:"Sector 154, triangle 98.",prompt:"Sector 154 cm\u00b2, triangle 98 cm\u00b2. Set segment!",render:(a,api)=>{stepperStep(a,api,{start:pick([20, 46, 73]),min:20,max:100,target:56,valLabel:v=>v+" cm\u00b2",render:v=>seqView(['154 − 98 = ?'],0)+eq('Your build: <b>'+v+" cm\u00b2"+'</b>'),checkWhy:()=>"56 cm\u00b2 \u2714",tooLow:v=>"Subtract.",tooHigh:v=>"56 exactly."})}},{title:"Bay challenge",hint:"Sector minus triangle.",prompt:"Segments!",render:(a,api)=>{const q=pick([{q:"Major segment = ?",opts:[{t:"Circle \u2212 minor segment",ok:true,why:"Rest of circle \u2714"},{t:"Sector + triangle",ok:false,why:"Major is remainder."},{t:"Half circle always",ok:false,why:"Depends \u03b8."}]},{q:"\u03b8=180 segment is\u2026",opts:[{t:"Semicircle",ok:true,why:"Half circle \u2714"},{t:"Quarter",ok:false,why:"180 half."},{t:"Full",ok:false,why:"Half."}]},{q:"Sector 100 triangle 30 segment?",opts:[{t:"70",ok:true,why:"Subtract \u2714"},{t:"130",ok:false,why:"Minus."},{t:"30",ok:false,why:"Difference."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}}]},
+{icon:"\ud83c\udfaf",name:"Ring Target Range",concept:"annulus area = \u03c0(R\u00b2\u2212r\u00b2)",recap:"Ring between two circles: big minus small.",steps:()=>[{title:"Donut area",hint:"Outer minus inner.",prompt:"R=7,r=3: \u03c0(49\u22129)=40\u03c0 cm\u00b2.",render:(a,api)=>{demoStep(a,api,seqView(['πR² − πr²','π(49−9) = 40π'],1)+eq('<b>Ring area = π(R² − r²)</b>'))}},{title:"Guided target",hint:"R\u00b2\u2212r\u00b2 first.",prompt:"R=10,r=6. Ring area?",render:(a,api)=>{choiceStep(a,api,[{t:"64\u03c0",ok:true,why:"\u03c0(100\u221236) \u2714"},{t:"16\u03c0",ok:false,why:"Squares differ."},{t:"4\u03c0",ok:false,why:"R\u2212r not squared diff."}])}},{title:"Build ring coefficient",hint:"\u03c0(25\u22129)=16\u03c0.",prompt:"R=5,r=3. Set coefficient of \u03c0!",render:(a,api)=>{stepperStep(a,api,{start:pick([4, 12, 21]),min:4,max:30,target:16,valLabel:v=>v+"\u03c0 cm\u00b2",render:v=>seqView(['25 − 9 = ?'],0)+eq('Your build: <b>'+v+"\u03c0 cm\u00b2"+'</b>'),checkWhy:()=>"16\u03c0 cm\u00b2 \u2714",tooLow:v=>"Difference of squares.",tooHigh:v=>"16 exactly."})}},{title:"Range challenge",hint:"Big minus small.",prompt:"Rings!",render:(a,api)=>{const q=pick([{q:"R=14,r=7, \u03c0=22/7 ring?",opts:[{t:"462 cm\u00b2",ok:true,why:"22/7\u00d7(196\u221249)=22\u00d721 \u2714"},{t:"154 cm\u00b2",ok:false,why:"Compute diff."},{t:"616 cm\u00b2",ok:false,why:"Outer only."}]},{q:"Path width around circle r=7 to R=9. Ring coeff \u03c0?",opts:[{t:"32\u03c0",ok:true,why:"81\u221249 \u2714"},{t:"2\u03c0",ok:false,why:"Squares."},{t:"16\u03c0",ok:false,why:"81\u221249=32."}]},{q:"Annulus R=r area?",opts:[{t:"0",ok:true,why:"No ring \u2714"},{t:"\u03c0r\u00b2",ok:false,why:"Equal circles."},{t:"2\u03c0r",ok:false,why:"Zero."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}}]},
+{icon:"\ud83e\ude9f",name:"Combined Shapes Studio",concept:"add/subtract circle parts + polygons",recap:"Shaded area = sum/difference of known shapes.",steps:()=>[{title:"Shade by pieces",hint:"Break into known shapes.",prompt:"Square 14\u00d714 minus circle r=7: 196\u2212154=42 cm\u00b2 shaded corners.",render:(a,api)=>{demoStep(a,api,seqView(['square 196','− circle 154','shaded 42 cm²'],2)+eq('Identify <b>add</b> pieces and <b>subtract</b> pieces.'))}},{title:"Guided studio",hint:"Rectangle minus semicircle.",prompt:"Rectangle 100, semicircle 38.5. Shaded?",render:(a,api)=>{choiceStep(a,api,[{t:"61.5",ok:true,why:"Subtract \u2714"},{t:"138.5",ok:false,why:"Minus."},{t:"38.5",ok:false,why:"Difference."}])}},{title:"Build shaded area",hint:"Square 10\u00d710 \u2212 circle coeff? use numbers: 100\u221278.5.",prompt:"Square 100 cm\u00b2 minus circle 78.5 cm\u00b2. Set shaded \u00d72 helper!",render:(a,api)=>{stepperStep(a,api,{start:pick([20, 40, 61]),min:20,max:80,target:43,valLabel:v=>v+"",render:v=>seqView(['100 − 78.5 = 21.5','×2 = 43'],1)+eq('Your build: <b>'+v+""+'</b>'),checkWhy:()=>"Shaded 21.5 cm\u00b2 \u2714",tooLow:v=>"Subtract.",tooHigh:v=>"43 helper exactly."})}},{title:"Studio challenge",hint:"Add/subtract pieces.",prompt:"Combined!",render:(a,api)=>{const q=pick([{q:"Two semicircles r=7 make\u2026",opts:[{t:"Full circle area 154",ok:true,why:"Combine \u2714"},{t:"77",ok:false,why:"Two halves."},{t:"308",ok:false,why:"One circle."}]},{q:"Square side 7, quarter circle r=7 shaded rest?",opts:[{t:"49\u221238.5=10.5",ok:true,why:"Subtract quarter \u2714"},{t:"87.5",ok:false,why:"Minus."},{t:"38.5",ok:false,why:"Rest."}]},{q:"Circle in square touching all sides: r = ?",opts:[{t:"Half side",ok:true,why:"Diameter=side \u2714"},{t:"Side",ok:false,why:"Radius half."},{t:"Quarter side",ok:false,why:"Half."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}}]},
+{icon:"\u23f0",name:"Clock Hands Corner",concept:"minute hand sweeps sector/arc",recap:"In t minutes minute hand turns 6t degrees.",steps:()=>[{title:"Sweeping hand",hint:"60 min = 360\u00b0, so 6\u00b0 per minute.",prompt:"15 min \u2192 90\u00b0 sector. Hand 14 cm: arc=\u00bc\u00d788=22 cm.",render:(a,api)=>{demoStep(a,api,seqView(['1 min = 6°','15 min = 90°','arc quarter circle'],2)+eq('Minute hand: <b>6° per minute</b>. Hour hand: 0.5° per minute.'))}},{title:"Guided clock",hint:"10 min \u00d7 6\u00b0.",prompt:"Minute hand angle in 10 minutes?",render:(a,api)=>{choiceStep(a,api,[{t:"60\u00b0",ok:true,why:"10\u00d76 \u2714"},{t:"30\u00b0",ok:false,why:"6 per min."},{t:"360\u00b0",ok:false,why:"60 min full."}])}},{title:"Build swept angle",hint:"25\u00d76.",prompt:"Minute hand in 25 min. Set angle!",render:(a,api)=>{stepperStep(a,api,{start:pick([60, 110, 161]),min:60,max:210,target:150,valLabel:v=>v+"\u00b0",render:v=>seqView(['25 × 6 = ?'],0)+eq('Your build: <b>'+v+"\u00b0"+'</b>'),checkWhy:()=>"150\u00b0 \u2714",tooLow:v=>"6\u00b0/min.",tooHigh:v=>"150 exactly."})}},{title:"Corner challenge",hint:"6\u00b0 per minute.",prompt:"Clocks!",render:(a,api)=>{const q=pick([{q:"30 min minute hand angle?",opts:[{t:"180\u00b0",ok:true,why:"Half circle \u2714"},{t:"90\u00b0",ok:false,why:"15 min."},{t:"360\u00b0",ok:false,why:"60 min."}]},{q:"Hour hand in 1 hour?",opts:[{t:"30\u00b0",ok:true,why:"360/12 \u2714"},{t:"6\u00b0",ok:false,why:"Minute hand per min."},{t:"360\u00b0",ok:false,why:"12 hours."}]},{q:"Minute hand 7 cm, 30 min arc?",opts:[{t:"22 cm",ok:true,why:"Half circumference 44/2 \u2714"},{t:"44 cm",ok:false,why:"Half."},{t:"11 cm",ok:false,why:"Quarter."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}}]},
+{icon:"\ud83d\udede",name:"Wheel Revolution Road",concept:"distance = revolutions \u00d7 circumference",recap:"Rolling wheel: one revolution = circumference distance.",steps:()=>[{title:"Rolling distance",hint:"Each turn lays out 2\u03c0r.",prompt:"Wheel r=35 cm: circumference 220 cm=2.2 m. 100 rev \u2192 220 m.",render:(a,api)=>{demoStep(a,api,seqView(['circumference = 2.2 m','100 rev × 2.2 = 220 m'],1)+eq('<b>Distance = revolutions × 2πr</b>'))}},{title:"Guided road",hint:"Rev \u00d7 circumference.",prompt:"Circumference 2 m, 50 revolutions. Distance?",render:(a,api)=>{choiceStep(a,api,[{t:"100 m",ok:true,why:"50\u00d72 \u2714"},{t:"25 m",ok:false,why:"Multiply."},{t:"52 m",ok:false,why:"Product."}])}},{title:"Build revolutions",hint:"Distance 440, circ 2.2 \u2192 200.",prompt:"Distance 440 m, circumference 2.2 m. Set revolutions!",render:(a,api)=>{stepperStep(a,api,{start:pick([100, 166, 233]),min:100,max:300,target:200,valLabel:v=>v+" rev",render:v=>seqView(['440 / 2.2 = ?'],0)+eq('Your build: <b>'+v+" rev"+'</b>'),checkWhy:()=>"200 rev \u2714",tooLow:v=>"Divide.",tooHigh:v=>"200 exactly."})}},{title:"Road challenge",hint:"Rev \u00d7 2\u03c0r.",prompt:"Wheels!",render:(a,api)=>{const q=pick([{q:"r=7 cm circumference cm?",opts:[{t:"44",ok:true,why:"2\u03c0r \u2714"},{t:"154",ok:false,why:"Area."},{t:"22",ok:false,why:"\u03c0r."}]},{q:"Distance 88 m circ 4.4 m rev?",opts:[{t:"20",ok:true,why:"88/4.4 \u2714"},{t:"40",ok:false,why:"Divide."},{t:"10",ok:false,why:"20."}]},{q:"Bigger wheel same distance: revolutions\u2026",opts:[{t:"Fewer",ok:true,why:"Bigger circumference \u2714"},{t:"More",ok:false,why:"Each rev farther."},{t:"Same",ok:false,why:"Changes."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}}]},
+{icon:"\ud83d\udc51",name:"Boss: Sector Fort",concept:"sector, arc, segment, combined",recap:"Boss recap: sector \u03b8/360\u03c0r\u00b2; arc \u03b8/360\u00b72\u03c0r; segment sector\u2212triangle.",steps:()=>[{title:"Boss gate 1",hint:"Quarter circle r=14.",prompt:"Sector r=14 \u03b8=90 area?",render:(a,api)=>{choiceStep(a,api,[{t:"154 cm\u00b2",ok:true,why:"\u00bc\u00d7616 \u2714"},{t:"308 cm\u00b2",ok:false,why:"Half."},{t:"44 cm\u00b2",ok:false,why:"Arc-ish."}])}},{title:"Boss gate 2",hint:"Arc \u03b8=120 r=21: third of 132.",prompt:"r=21 \u03b8=120\u00b0. Set arc length!",render:(a,api)=>{stepperStep(a,api,{start:pick([20, 40, 61]),min:20,max:80,target:44,valLabel:v=>v+" cm",render:v=>seqView(['120/360=1/3','132/3'],1)+eq('Your build: <b>'+v+" cm"+'</b>'),checkWhy:()=>"44 cm \u2714",tooLow:v=>"Third circumference.",tooHigh:v=>"44 exactly."})}},{title:"Boss gate 3",hint:"Segment subtraction.",prompt:"Sector 200 triangle 120 segment?",render:(a,api)=>{choiceStep(a,api,[{t:"80",ok:true,why:"Subtract \u2714"},{t:"320",ok:false,why:"Minus."},{t:"120",ok:false,why:"Difference."}])}},{title:"Boss final strike",hint:"Whole circle areas.",prompt:"Final problem!",render:(a,api)=>{const q=pick([{q:"Ring R=7 r=0 area \u03c0=22/7?",opts:[{t:"154",ok:true,why:"Full circle \u2714"},{t:"44",ok:false,why:"Circumference."},{t:"77",ok:false,why:"Half."}]},{q:"Minute hand 20 min angle?",opts:[{t:"120\u00b0",ok:true,why:"20\u00d76 \u2714"},{t:"60\u00b0",ok:false,why:"10 min."},{t:"200\u00b0",ok:false,why:"6/min."}]},{q:"Sector \u03b8=60 r=7 area?",opts:[{t:"77/3 cm\u00b2",ok:true,why:"1/6\u00d7154 \u2714"},{t:"154/3",ok:false,why:"Sixth."},{t:"77",ok:false,why:"Half."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}},{title:"Fort conquered",hint:"Slices mastered.",prompt:"\ud83c\udfc6 Sector, arc, segment, rings \u2014 Sector Town is yours!",render:(a,api)=>{demoStep(a,api,seqView(['Sector','Arc','Segment','Ring'],3))}}]},
+];
+function totalStars() { return stars.reduce((x, y) => x + y, 0); }
+function town() {
+  hearts = 3; hud(); say('');
+  g.innerHTML = '<h2>🍕 Sector Town</h2>' +
+    '<p class="sub">Chapter 11: Areas Related to Circles · Arcs, sectors and segments through 8 places. ⭐ ' + totalStars() + ' of 24</p>';
+  const map = add('', 'div', 'map');
+  STAGES.forEach((s, i) => {
+    add('<span class="place-icon">' + s.icon + '</span><span class="place-name">' + (i + 1) + '. ' + s.name + '</span>' +
+        '<small>' + s.concept + '</small><span class="place-stars">' + ('⭐'.repeat(stars[i] || 0) || '☆☆☆') + '</span>',
+      'button', 'place', () => startStage(i), map);
+  });
+  add('⬅️ Chapter 10: Circles ⭐', 'button', 'wide', () => { location.href = 'maths-town-chapter-10.html'; });
+  add('➡️ Chapter 12: Surface Areas and Volumes', 'button', 'wide', () => { location.href = 'maths-town-chapter-12.html'; });
+}
+function startStage(i) {
+  stageIdx = i; stepIdx = 0; hearts = 3; replayStage = (stars[i] || 0) > 0;
+  steps = STAGES[i].steps();
+  renderStep();
+}
+function renderStep() {
+  tried = false; solved = false; hud(); say('');
+  const s = STAGES[stageIdx], step = steps[stepIdx];
+  g.innerHTML = '';
+  add('<div class="stage-head"><span>' + s.icon + ' ' + s.name + '</span><span class="stage-count">Step ' + (stepIdx + 1) + ' of ' + steps.length + '</span></div>' +
+      '<div class="pbar"><div class="pfill" style="width:' + Math.round(stepIdx / steps.length * 100) + '%"></div></div>' +
+      '<h3 class="step-title">' + step.title + '</h3><p class="prompt">' + step.prompt + '</p>');
+  const arena = add('', 'div', 'arena');
+  const controls = add('', 'div', 'controls');
+  const api = {
+    nudge: t => { if (!solved) say('💡 ' + t); },
+    bad: t => {
+      if (solved) return;
+      tried = true; hearts--; hud(); say('❌ ' + t);
+      if (hearts <= 0) stageFail();
+    },
+    ok: t => {
+      if (solved) return;
+      solved = true;
+      if (t) { coins += (replayStage || tried) ? 5 : 10; hud(); say('✅ ' + t); confetti(12); }
+      const last = stepIdx === steps.length - 1;
+      const b = add(last ? '🏁 Finish ' + s.name : 'Next ▶', 'button', 'next-btn', () => {
+        if (!last) { stepIdx++; renderStep(); } else finishStage();
+      }, controls);
+      b.focus({ preventScroll: true });
+    }
+  };
+  step.render(arena, api);
+  add('💡 Hint', 'button', 'hint-btn', () => { if (!solved) say('💡 ' + step.hint); }, controls);
+}
+function stageFail() {
+  g.innerHTML = '<div class="emo">💪</div><h3>So close!</h3><p>The gate closed, but every builder tries again. Revisit the pictures — they hold the trick.</p>';
+  say('');
+  add('↻ Try ' + STAGES[stageIdx].name + ' again', 'button', 'wide', () => startStage(stageIdx));
+  add('🏠 Back to the town map', 'button', 'wide', town);
+}
+function finishStage() {
+  const s = STAGES[stageIdx];
+  stars[stageIdx] = Math.max(stars[stageIdx] || 0, hearts);
+  save(); hud(); confetti(26);
+  const allDone = stars.every(v => v > 0);
+  g.innerHTML = '<div class="emo finish-emo">' + s.icon + '</div><h3>' + s.name + ' complete! ' + '⭐'.repeat(hearts) + '</h3>' +
+    '<p class="recap">🧠 <b>Remember:</b> ' + s.recap + '</p>' +
+    '<p class="sub">Town stars: ⭐ ' + totalStars() + ' of 24 · 🪙 ' + coins + '</p>';
+  say(allDone ? '🏆 Congratulations! Town complete — you have ' + totalStars() + ' of 24 stars!' :
+                '✅ ' + s.name + ' complete! You have ' + totalStars() + ' of 24 stars.');
+  const next = (stageIdx + 1) % STAGES.length;
+  add('🚀 Next place: ' + STAGES[next].icon + ' ' + STAGES[next].name, 'button', 'wide', () => startStage(next));
+  add('🏠 Town map', 'button', 'wide', town);
+  add('↻ Replay ' + s.name + ' (new numbers!)', 'button', 'wide', () => startStage(stageIdx));
+  if (allDone) add('➡️ Chapter 12: Surface Areas and Volumes', 'button', 'wide', () => { location.href = 'maths-town-chapter-12.html'; });
+}
+
+
 
 // --- No guest mode + Premium chapter gate (Dibin, 2026-12-26/27) ---
 // Chapter 11 is beyond the free first-2 chapters: Payment Mode free
@@ -81,15 +385,6 @@ add('← Class 10 Chapters','button','wide',()=>{location.href='./#portal'})}
 function gateScreen(){const a=readGateAccess();if(a==='full')town();else if(a==='premium')premiumGate();else loginGate()}
 $('home').onclick=gateScreen;
 gateScreen();
-</script><style>.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none}@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}@media(prefers-reduced-motion:reduce){.pop{display:none}}</style>
-<script>
-const done0=done;done=t=>{done0(t);
-const cheer=['Brilliant!','You’re on a roll!','Super solving!','Your town is proud of you!'][Math.floor(Math.random()*4)];
-$('msg').insertAdjacentHTML('afterbegin','🌟 '+cheer+'<br>');
-for(let i=0;i<14;i++){const e=document.createElement('span');e.className='pop';e.textContent=['🎉','⭐','🪙'][i%3];e.style.left=Math.random()*90+'vw';e.style.animationDelay=Math.random()/2+'s';document.body.append(e);setTimeout(()=>e.remove(),2500)}
-const b=g.lastElementChild,f=b.onclick;
-if(/Finish|Close/.test(b.textContent))b.onclick=()=>{const j=(at+1)%places.length;f();const total=stars.reduce((x,y)=>x+y,0);
-const nb=add('🚀 Well done! You have '+total+' of 12 stars.<br>Play next: '+places[j][0],'button','wide',()=>{at=j;n=0;hearts=3;next()});g.prepend(nb)}};
 </script>
-<script src="town-shell.js?v=20261228-townshell1" defer></script><script src="town-audio.js?v=20261229-languages8" defer></script>
+<script src="town-shell.js?v=20261229-townc10games" defer></script><script src="town-audio.js?v=20261229-townc10games" defer></script>
 </body></html>
