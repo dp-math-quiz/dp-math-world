@@ -656,7 +656,7 @@
     if (state.scert.showNotes && !isGen) {
       var nAll = (window.KERALA_NOTES && window.KERALA_NOTES.scert && window.KERALA_NOTES.scert[ch.id]) || null;
       var noteObj = nAll ? (isMl ? nAll.ml : nAll.en) : null;
-      if (typeof window.dpOpenRawGuide === 'function' && noteObj) {
+      if (typeof window.dpOpenRawGuide === 'function' && (noteObj || typeof window.getKeralaScertGuideHtml === 'function')) {
         var kBodyHtml = (typeof window.getKeralaScertGuideHtml === 'function')
           ? window.getKeralaScertGuideHtml(ch.id, isMl, noteObj)
           : '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">1</span><div><h4>' + (isMl ? 'പ്രധാന സൂത്രവാക്യങ്ങളും ആശയങ്ങളും' : 'Key Formulas &amp; Concepts') + '</h4></div></div>' +
