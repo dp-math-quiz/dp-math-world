@@ -6763,6 +6763,19 @@
         container.appendChild(banner);
       }
       const schoolControlsApply = isSchoolPinStudent();
+      const class10MockCard = {
+        id: "BOARD_MOCK",
+        part: 1,
+        board: true,
+        boardMock: true,
+        grade: 10,
+        name: "🏆 Full-Syllabus Board Mock (40 Qs, CBSE Weightage)",
+        active: true,
+        totalInBank: 2800,
+        testCount: 40,
+        blueprint: { 1: 3, 2: 2, 3: 3, 4: 3, 5: 2, 6: 4, 7: 3, 8: 3, 9: 3, 10: 3, 11: 2, 12: 3, 13: 3, 14: 3 },
+        revision: "CBSE Class 10 (041/241) 80-Mark Blueprint — Number Systems: 6 marks (3 Qs) • Algebra: 20 marks (10 Qs) • Coordinate Geometry: 6 marks (3 Qs) • Geometry: 15 marks (7 Qs) • Trigonometry: 12 marks (6 Qs) • Mensuration: 10 marks (5 Qs) • Statistics & Probability: 11 marks (6 Qs). Freshly drawn from all 2,800 NCERT/Board MCQs every attempt!"
+      };
       const class12MockCard = {
         id: "BOARD_MOCK_12",
         part: 1,
@@ -6787,7 +6800,7 @@
           { title: "📗 Class 8 — Ganita Prakash Part 2", grade: 8, chapters: (typeof GRADE_8_PART2_CHAPTERS !== "undefined" ? GRADE_8_PART2_CHAPTERS : []) },
           { title: "📙 Class 9 — Ganita Manjari Part 1", grade: 9, chapters: (typeof GRADE_9_CHAPTERS !== "undefined" ? GRADE_9_CHAPTERS : []) },
           { title: "📗 Class 9 — Ganita Manjari Part 2", grade: 9, chapters: (typeof GRADE_9_PART2_CHAPTERS !== "undefined" ? GRADE_9_PART2_CHAPTERS : []) },
-          { title: "🎓 Class 10 — Board Special (200/chapter)", grade: 10, chapters: (typeof GRADE_10_CHAPTERS !== "undefined" ? GRADE_10_CHAPTERS.concat([{ id: "BOARD_MOCK", part: 1, board: true, boardMock: true, name: "🏆 Full-Syllabus Board Mock (40 Qs, Mixed Chapters)", active: true, totalInBank: 2800, testCount: 40, revision: "Mixed chapters in CBSE unit proportion. Timed like the board Section A + case-based practice." }]) : []) },
+          { title: "🎓 Class 10 — Board Special (200/chapter)", grade: 10, chapters: (typeof GRADE_10_CHAPTERS !== "undefined" ? GRADE_10_CHAPTERS.concat([class10MockCard]) : []) },
           { title: "📐 Class 11 — Senior Secondary NCERT (100/chapter)", grade: 11, chapters: (typeof GRADE_11_CHAPTERS !== "undefined" ? GRADE_11_CHAPTERS : []) },
           { title: "🎓 Class 12 — Senior Secondary Board Special (100/chapter)", grade: 12, chapters: (typeof GRADE_12_CHAPTERS !== "undefined" ? GRADE_12_CHAPTERS.concat([class12MockCard]) : []) }
         ].filter(group => visiblePacks.has("class" + group.grade));
@@ -6800,7 +6813,7 @@
       } else if (activeStudent && String(activeStudent.grade) === "12" && typeof GRADE_12_CHAPTERS !== "undefined") {
         groups = [{ title: "🎓 NCERT Class 12 — All 13 Chapters + Board Mock", grade: 12, chapters: GRADE_12_CHAPTERS.concat([class12MockCard]) }];
       } else if (activeStudent && String(activeStudent.grade) === "10" && typeof GRADE_10_CHAPTERS !== "undefined") {
-        groups = [{ title: "🎓 Board Special — 200 Questions per Chapter", grade: 10, chapters: GRADE_10_CHAPTERS.concat([{ id: "BOARD_MOCK", part: 1, board: true, boardMock: true, name: "🏆 Full-Syllabus Board Mock (40 Qs, Mixed Chapters)", active: true, totalInBank: 2800, testCount: 40, revision: "Mixed chapters in CBSE unit proportion." }]) }];
+        groups = [{ title: "🎓 Board Special — 200 Questions per Chapter + Board Mock", grade: 10, chapters: GRADE_10_CHAPTERS.concat([class10MockCard]) }];
       } else if (activeStudent && String(activeStudent.grade) === "9" && typeof GRADE_9_CHAPTERS !== "undefined") {
         groups = [{ title: "📙 Ganita Manjari Part 1", grade: 9, chapters: GRADE_9_CHAPTERS },
                   { title: "📗 Ganita Manjari Part 2", grade: 9, chapters: (typeof GRADE_9_PART2_CHAPTERS !== "undefined" ? GRADE_9_PART2_CHAPTERS : []) }];
