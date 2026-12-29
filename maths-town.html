@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Maths Town: Class 10 Real Numbers — Real Number Town Game | DP MATH WORLD</title>
+<title>Class 10 Chapter 1: Real Numbers — Real Numbers Town Game | DP MATH WORLD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<meta name="description" content="Maths Town — a town game for CBSE Class 10 Real Numbers on DP MATH WORLD. Pack mangoes (prime factors), make gift baskets (HCF), watch a bus stop (LCM) and solve a tile puzzle (why √2 is irrational) to earn coins and stars.">
 <meta name="robots" content="noindex">
+<meta name="claude:search" content="A game journey through 8 places for CBSE Class 10 Real Numbers: learn the chapter concepts by playing, guided then independent, with a boss level.">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#e91e63;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}}
@@ -37,38 +37,331 @@ button:disabled{opacity:.45;box-shadow:none}
 #msg{font-weight:700;min-height:2.6em;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:10px 14px;backdrop-filter:blur(10px)}
 @media(max-width:560px){#hud{padding:7px 7px}#home{padding:9px 10px}#st{padding:6px 8px;font-size:.92rem}main{padding:10px 10px 14px}.card{padding:18px 12px}button{padding:11px 14px}.back{font-size:.8rem;padding:9px 8px}}
 @media(prefers-reduced-motion:reduce){.emo{animation:none}button{transition:none}}
-.dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}</style><link rel="stylesheet" href="town-shell.css?v=20261228-townshell1"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script></head><body><main>
+.dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}
+.bars{text-align:left;margin:8px auto;max-width:520px}.bar-row{display:flex;align-items:center;gap:8px;margin:6px 0}.bar-lab{width:110px;text-align:right;font-weight:700;font-size:.9em}.bar-track{flex:1;background:var(--glass2);border:1px solid var(--line);border-radius:999px;height:22px;overflow:hidden}.bar-fill{height:100%;background:var(--grad);border-radius:999px;min-width:8px}.bar-val{width:64px;font-weight:800}
+.rgrid{display:grid;gap:3px;justify-content:center;margin:8px auto}.rcell{width:26px;height:26px;border-radius:6px;background:linear-gradient(135deg,rgba(233,30,99,.55),rgba(37,99,235,.55));border:1px solid var(--line)}
+.shapebox{margin:8px auto;max-width:420px}.shapebox svg{width:100%;height:auto;max-height:150px}.shape-lab{font-weight:700;margin-top:4px}
+.seqrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.seqchip{background:var(--glass2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800}.seqchip.hl{background:var(--grad);color:#fff}
+table.dp-tab{margin:8px auto;border-collapse:collapse;background:var(--glass2);border-radius:12px;overflow:hidden}table.dp-tab th,table.dp-tab td{padding:8px 14px;border:1px solid var(--line);font-weight:700}
+</style><link rel="stylesheet" href="town-shell.css?v=20261229-townc10games"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script><style>
+/* Pilot game journey styles (Class 8 Ch.1) — theme-aware, phone-first */
+.card{justify-content:flex-start;padding:16px 16px 14px}
+.sub{color:var(--mut);font-weight:600;margin:.2em 0 .6em}
+.map{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:6px 0 4px}
+@media(min-width:640px){.map{grid-template-columns:repeat(4,1fr)}}
+.place{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;color:var(--ink);
+  background:var(--glass2);border:1px solid var(--line);border-radius:16px;padding:12px 8px;margin:0;
+  box-shadow:0 8px 22px rgba(10,16,60,.10)}
+.place:hover{border-color:var(--acc)}
+.place-icon{font-size:1.7rem;line-height:1.1}
+.place-name{font-weight:800;font-size:.95rem;line-height:1.2}
+.place small{color:var(--mut);font-weight:600;font-size:.76rem;line-height:1.25}
+.place-stars{font-size:.85rem;letter-spacing:2px}
+.stage-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800}
+.stage-count{color:var(--mut);font-size:.85rem;white-space:nowrap}
+.pbar{height:9px;border-radius:99px;background:var(--glass2);border:1px solid var(--line);overflow:hidden;margin:8px 0 4px}
+.pfill{height:100%;background:var(--grad);border-radius:99px;transition:width .4s}
+.step-title{margin:.35em 0 .1em;font-size:1.18rem}
+.prompt{margin:.2em 0 .4em;font-size:1.02rem}
+.arena{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0 2px}
+.arena-view{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.eq{font-weight:700;font-size:1rem;line-height:1.45}
+.eq small{color:var(--mut);font-weight:600}
+.tgrid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;width:min(228px,68vw);aspect-ratio:1}
+.tgrid-rect{width:min(300px,80vw);aspect-ratio:8/6}
+.tile{border-radius:22%;background:linear-gradient(145deg,#22c55e,#15803d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);animation:tilepop .35s both}
+.tile-new{background:linear-gradient(145deg,#fb923c,#ea580c)}
+@keyframes tilepop{from{transform:scale(.4);opacity:0}}
+.cube{position:relative;width:190px;height:168px;margin:26px 0 0 -30px}
+.clayer{position:absolute;left:34px;bottom:6px;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;width:118px;aspect-ratio:1}
+.ctile{border-radius:18%;background:linear-gradient(145deg,#38bdf8,#2563eb);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.chips{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 10px;
+  border-radius:13px;font-weight:800;font-size:1.15rem;color:var(--ink);background:var(--glass2);
+  border:2px solid var(--line)}
+.chip-btn{margin:0;box-shadow:none}
+.chip-paired{background:linear-gradient(145deg,#22c55e,#15803d);color:#fff;border-color:transparent}
+.chip-lonely{background:linear-gradient(145deg,#fb923c,#ea580c);color:#fff;border-color:transparent;animation:pulse 1.1s infinite}
+.chip-sel{border-color:var(--acc);transform:scale(1.12)}
+.chip-x{color:var(--mut);font-weight:800}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.nline{position:relative;width:min(420px,88vw);height:74px;margin-top:6px}
+.nline-bar{position:absolute;left:4%;right:4%;top:34px;height:6px;border-radius:99px;background:var(--grad)}
+.nline-end{position:absolute;top:44px;font-weight:800;line-height:1.15}
+.nline-end small{color:var(--mut);font-weight:700}
+.nline-mark{position:absolute;top:0;transform:translateX(-50%);font-weight:800;color:var(--acc);line-height:1.15}
+.opts{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;width:100%}
+.opt{min-width:104px;padding:13px 16px;margin:0;font-size:1.05rem;color:var(--ink);
+  background:var(--glass2);border:2px solid var(--line);border-radius:15px;box-shadow:0 6px 16px rgba(10,16,60,.10)}
+.opt:hover{border-color:var(--acc)}
+.opt-ok{background:linear-gradient(145deg,#22c55e,#15803d)!important;color:#fff!important;border-color:transparent!important;opacity:1!important}
+.opt-bad{opacity:.4}
+.stone{min-width:58px;border-radius:46% 54% 52% 48%/54% 46% 54% 46%}
+.stone-on{background:linear-gradient(145deg,#f59e0b,#d97706)!important;color:#fff!important;border-color:transparent!important}
+.stepper{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.step-btn{width:52px;height:52px;margin:0;padding:0;font-size:1.6rem;border-radius:50%}
+.step-val{font-weight:800;font-size:1.15rem;min-width:92px}
+.check-btn{margin:0;padding:13px 20px;font-size:1.02rem}
+.controls{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;min-height:50px}
+.next-btn{margin:0;padding:13px 26px;font-size:1.05rem;background:linear-gradient(135deg,#16a34a,#2563eb)}
+.hint-btn{margin:0;color:var(--ink);background:var(--glass2);border:1px solid var(--line);box-shadow:none}
+.recap{background:var(--glass2);border:1px solid var(--line);border-left:6px solid #16a34a;border-radius:14px;padding:12px 14px;text-align:left}
+.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none;z-index:9998}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+#msg{min-height:2.4em}
+@media(max-width:560px){
+  .card{padding:13px 11px 11px}
+  .place{padding:9px 6px}.place-icon{font-size:1.45rem}.place-name{font-size:.88rem}
+  .opt{min-width:92px;padding:12px 12px}
+  .cube{width:170px;height:150px}
+  .prompt{font-size:.98rem}
+}
+@media(prefers-reduced-motion:reduce){.tile,.chip-lonely,.pop{animation:none}.pfill{transition:none}}
+/* compact phone fit: play screen without scrolling */
+.card{flex:1;justify-content:center}
+@media(max-width:560px){
+  main{padding:8px 9px 10px}
+  .dp-brand{padding:6px 9px;margin-bottom:7px}
+  #hud{flex-wrap:nowrap;padding:6px 7px}
+  #hud>span{flex-wrap:nowrap;gap:5px}
+  .back{font-size:.78rem;padding:8px 7px}
+  #home{padding:8px 9px;font-size:.9rem}
+  #st{font-size:.85rem;padding:6px 8px;white-space:nowrap}
+  .dp-howto{padding:8px 12px;margin:7px 0}
+  .dp-howto summary{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card{margin:8px 0 8px;padding:12px 11px 10px}
+  #g h2{font-size:1.32rem;line-height:1.25}
+  .sub{font-size:.9rem}
+  .map{gap:7px}
+  .place{padding:7px 5px;gap:0}
+  .place-icon{font-size:1.25rem}
+  .place-name{font-size:.85rem}
+  .place small{font-size:.7rem}
+  .place-stars{font-size:.75rem}
+  .wide{padding:11px 14px;margin:7px 5px}
+  .tgrid{width:min(196px,56vw)}
+  .tgrid-rect{width:min(280px,78vw)}
+  .step-btn{width:46px;height:46px}
+  .check-btn{padding:11px 16px}
+  .controls{min-height:44px;margin-top:7px}
+  .chip{min-width:48px;height:48px}
+  .cube{height:140px;margin-top:20px}
+  #msg{min-height:2.2em;padding:8px 12px}
+}
+@media(max-width:560px){.dp-brand{margin-bottom:6px}.card{margin:6px 0 7px}#msg{min-height:2em}}
+@media(min-width:561px){.cube{height:150px;margin-top:20px}.card{padding:14px 16px 12px}}
+@media(max-width:560px){main{padding-bottom:6px}.dp-howto{margin:6px 0}}
+.finish-emo{font-size:2.5rem;line-height:1.15}
+.nline-end{text-align:left}.nline-end:last-child{text-align:right}
+@media(max-width:560px){.finish-emo{font-size:2.1rem}.recap{padding:10px 12px;font-size:.95rem}}
+</style></head><body><main>
 <div class="dp-brand"><img src="images/dp-logo.svg" alt="DP MATH WORLD logo"><span><span class="dp-brand-name">DP MATH WORLD</span><br><span class="dp-brand-sub">🏘️ Maths Town · Maths Made Easy</span></span><button type="button" class="dp-theme-btn" aria-label="Switch theme">☀️</button></div>
 <div id="hud"><span><a class="back" href="./#portal">← Class 10 Chapters</a><button id="home">🏠 Town</button></span><span id="st"></span></div>
-<div class="card"><div class="awn"></div><div id="g"></div></div><div id="msg" role="status"></div>
-<details class="dp-howto"><summary>▶ How to play — Real Number Town</summary><p>Tap a place or level to start. Follow the picture and the question, then tap your answer. Correct answers earn coins and stars; wrong answers lose a heart. Finish the level to collect your stars, then try the next place!</p><p class="dp-howto-ml">സ്ക്രീനിലെ നിർദ്ദേശം വായിച്ച്, game ചോദിക്കുന്നതുപോലെ ഉത്തരം തിരഞ്ഞെടുക്കുകയോ ഉണ്ടാക്കുകയോ ചെയ്യൂ. ഓരോ നീക്കത്തിനും ശേഷം വരുന്ന message ശ്രദ്ധിക്കൂ. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details></main><script>
-const $=i=>document.getElementById(i),g=$('g');
-let coins=0,hearts=3,stars=[0,0,0,0],timer;
-try{const s=JSON.parse(localStorage.getItem('dpMathsTown_v1')||localStorage.getItem('town'));if(s){coins=s.c;stars=s.s}}catch(e){}
-function hud(){$('st').textContent='🪙 '+coins+'  '+'❤️'.repeat(hearts)}
-function add(h,tag='div',cls,fn){const e=document.createElement(tag);e.innerHTML=h;if(cls)e.className=cls;if(fn)e.onclick=fn;g.append(e);return e}
-const say=t=>$('msg').innerHTML=t;
-const fac=n=>{const o={};for(let p=2;n>1;p++)while(n%p==0){o[p]=(o[p]||0)+1;n/=p}return Object.entries(o).map(([p,e])=>p+(e>1?'<sup>'+e+'</sup>':'')).join(' × ')};
-const places=[['🥭 Mango Packing','Prime factors'],['🎁 Gift Baskets','HCF'],['🚌 Bus Stop','LCM'],['🧱 Tile Workshop','Why √2 is irrational']];
-let at=0,n=0;
-function town(){clearInterval(timer);hearts=3;hud();g.innerHTML='';say('');add('<h2>Maths Town</h2>Serve customers, earn coins and stars.');
-places.forEach(([a,c],i)=>add(a+'<br><small>'+c+' '+'⭐'.repeat(stars[i])+'</small>','button','wide',()=>{at=i;n=0;hearts=3;next()}));add('➡️ Chapter 2: Polynomials','button','wide',()=>{location.href='maths-town-chapter-2.html'})}
-function miss(t){hearts--;hud();say('❌ '+t);if(!hearts){clearInterval(timer);g.innerHTML='';add('😢','div','emo');add('Out of hearts. The shop is closed for today.');add('Try again','button','',()=>{n=0;hearts=3;next()})}}
-function done(t){clearInterval(timer);coins+=20;hud();say('✅ '+t);g.querySelectorAll('button').forEach(b=>b.disabled=true);
-add(++n<(at==3?1:3)?'Next customer':'Close shop','button','wide',()=>{if(n<(at==3?1:3))return next();stars[at]=Math.max(stars[at],hearts);try{localStorage.setItem('dpMathsTown_v1',JSON.stringify({c:coins,s:stars}))}catch(e){}town()})}
-function next(){g.innerHTML='';say('');hud();add(['👩🏽','👴🏾','👦🏻'][n],'div','emo');[mango,gift,bus,tile][at]()}
-function mango(){const N=[84,72,180][n];let left=N,got=[];add('“Pack my '+N+' mangoes! Keep splitting them into <b>prime</b> groups.”');const v=add('🥭 × '+N,'div','num'),r=add('','div','row');
-[2,3,5,7,11].forEach(p=>add('📦 '+p,'button','',()=>{if(left%p)return miss(left+' cannot be split into '+p+' equal groups.');left/=p;got.push(p);v.innerHTML='🥭 × '+left;r.innerHTML='📦'.repeat(got.length)+'<br>'+got.join(' × ');say('');if(left==1)done(N+' = '+fac(N))}))}
-function gift(){const [a,b]=[[12,18],[24,36],[45,60]][n];let k=1;add('“I have '+a+' 🍎 and '+b+' 🍌. Make the <b>most</b> identical baskets with nothing left over.”');const v=add('','div','num'),r=add('','div','row');
-const draw=()=>{v.textContent='🧺 × '+k;r.innerHTML='Each basket: '+Math.floor(a/k)+' 🍎, '+Math.floor(b/k)+' 🍌<br><small>Left over: '+a%k+' 🍎, '+b%k+' 🍌</small>'};draw();
-add('➖','button','',()=>{k=Math.max(1,k-1);draw()});add('➕','button','',()=>{k++;draw()});
-add('Deliver baskets','button','wide',()=>{let x=a,y=b;while(y)[x,y]=[y,x%y];if(a%k||b%k)return miss('Some fruit is left over.');if(k<x)return miss('No leftovers, but you can make even more baskets.');done(a+' = '+fac(a)+'<br>'+b+' = '+fac(b)+'<br>HCF = '+fac(x)+' = '+x)})}
-function bus(){const [a,b]=[[4,6],[6,8],[9,12]][n],L=[12,24,36][n];let t=0;add('“The red bus comes every '+a+' minutes, the blue bus every '+b+' minutes. Both just left. Tap when they <b>first</b> arrive together!”');const v=add('⏱️ 0','div','num'),r=add('🛣️','div','row');
-const s=add('Start the clock','button','wide',()=>{s.disabled=true;go.disabled=false;say('');t=0;timer=setInterval(()=>{t++;v.textContent='⏱️ '+t+' min';r.textContent=(t%a?'':'🚌 Red ')+(t%b?'':'🚎 Blue')||'🛣️';if(t>L){clearInterval(timer);s.disabled=false;go.disabled=true;miss('You missed both buses.')}},900)});
-const go=add('🙋 Both are here!','button','wide',()=>{if(t==L)done(a+' = '+fac(a)+'<br>'+b+' = '+fac(b)+'<br>LCM = '+fac(L)+' = '+L+' minutes');else miss('They are not both here for the first time.')});go.disabled=true}
-function tile(){const s=['Suppose √2 = a/b, with a and b coprime.','Then 2b² = a².','So 2 divides a.','Put a = 2c. Then b² = 2c².','So 2 divides b too.','a and b cannot both be even if coprime. So √2 is irrational.'];
-add('“My square tile has 1 m sides, so its diagonal is √2 m. Can it be written as an exact fraction? Tap the proof in order.”');let k=0;const o=add('','ol');o.style.textAlign='left';
-[3,1,5,0,4,2].forEach(i=>{const b=add(s[i],'button','wide',()=>{if(i!=k)return miss('That step does not follow yet.');o.insertAdjacentHTML('beforeend','<li>'+s[i]+'</li>');b.remove();say('');if(++k==6)done('No fraction can equal √2!')})})}
+<details class="dp-howto"><summary>▶ How to play — Real Numbers Town</summary><p>Travel through 8 places in Real Numbers Town. First watch or build the picture, then play the guided move, then solve on your own. Correct moves earn coins; wrong moves lose a heart (💡 Hint is always free). Finish a place to collect up to ⭐⭐⭐, then try the next place. Replay any place for new numbers!</p><p class="dp-howto-ml">8 സ്ഥലങ്ങളിലൂടെ സഞ്ചരിക്കൂ. ആദ്യം ചിത്രം കണ്ടു/ഉണ്ടാക്കി പഠിക്കൂ, പിന്നെ guided ആയി കളിക്കൂ, പിന്നെ സ്വന്തമായി ചെയ്യൂ. ശരിയായാൽ coins, തെറ്റിയാൽ ഒരു heart പോകും (💡 Hint സൗജന്യമാണ്). ഓരോ സ്ഥലവും തീർത്താൽ ⭐⭐⭐ വരെ കിട്ടും. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
+</main><script>
+/* DP MATH WORLD Maths Town game journey Class 10 Chapter 1: Real Numbers (2026-12-29) pilot pattern */
+const $ = i => document.getElementById(i), g = $('g');
+let coins = 0, hearts = 3, stars = [0,0,0,0,0,0,0,0];
+let stageIdx = 0, stepIdx = 0, steps = [], tried = false, solved = false, replayStage = false;
+try {
+  const s = JSON.parse(localStorage.getItem('dpClass10Town1_v1') || localStorage.getItem('dpMathsTown_v1'));
+  if (s) { coins = s.c || 0; if (s.v === 2 && Array.isArray(s.s)) stars = stars.map((_, i) => s.s[i] || 0); }
+} catch (e) {}
+const hud = () => $('st').textContent = '🪙 ' + coins + '  ' + '❤️'.repeat(Math.max(hearts, 0));
+const say = t => $('msg').innerHTML = t;
+function add(h, tag = 'div', cls, fn, parent) {
+  const e = document.createElement(tag); e.innerHTML = h;
+  if (cls) e.className = cls; if (fn) e.onclick = fn;
+  (parent || g).append(e); return e;
+}
+function save() { try { localStorage.setItem('dpClass10Town1_v1', JSON.stringify({ c: coins, s: stars, v: 2 })); } catch (e) {} }
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function shuffle(a) { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
+function confetti(n) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i = 0; i < (n || 14); i++) {
+    const e = document.createElement('span'); e.className = 'pop';
+    e.textContent = ['🎉', '⭐', '🪙', '🌱'][i % 4];
+    e.style.left = Math.random() * 92 + 'vw'; e.style.animationDelay = Math.random() / 2 + 's';
+    document.body.append(e); setTimeout(() => e.remove(), 2600);
+  }
+}
+
+/* ---------- visual builders (the teaching pictures) ---------- */
+function tileGrid(n, mode) {
+  // mode: 'border' highlights the newest L-shaped border; 'plain' all tiles
+  let cells = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    const border = mode === 'border' && (r === n - 1 || c === n - 1);
+    cells += '<span class="tile' + (border ? ' tile-new' : '') + '"></span>';
+  }
+  return '<div class="tgrid" style="--n:' + n + '" aria-hidden="true">' + cells + '</div>';
+}
+function cubeView(edge, layers) {
+  layers = layers == null ? edge : layers;
+  let out = '<div class="cube" aria-hidden="true">';
+  for (let l = 0; l < layers; l++) {
+    let cells = '';
+    for (let i = 0; i < edge * edge; i++) cells += '<span class="ctile"></span>';
+    out += '<div class="clayer" style="--n:' + edge + ';transform:translate(' + (l * 13) + 'px,' + (-l * 13) + 'px);opacity:' + (0.45 + 0.55 * (l + 1) / Math.max(layers, 1)) + '">' + cells + '</div>';
+  }
+  return out + '</div>';
+}
+function chips(factors, paired, selected) {
+  return '<div class="chips">' + factors.map((f, i) =>
+    '<span class="chip' + (paired && paired[i] ? ' chip-paired' : '') + (selected === i ? ' chip-sel' : '') + '">' + f + '</span>').join('<span class="chip-x">×</span>') + '</div>';
+}
+function numberLine(loSq, hiSq, mark, lo, hi) {
+  const pos = Math.round((mark - loSq) / (hiSq - loSq) * 100);
+  return '<div class="nline" aria-hidden="true"><div class="nline-bar"></div>' +
+    '<span class="nline-end" style="left:0">' + lo + '<br><small>' + lo + '²=' + loSq + '</small></span>' +
+    '<span class="nline-mark" style="left:max(28px,min(calc(100% - 28px),' + pos + '%))">▼<br>√' + mark + '</span>' +
+    '<span class="nline-end" style="right:0">' + hi + '<br><small>' + hi + '²=' + hiSq + '</small></span></div>';
+}
+const eq = t => '<div class="eq">' + t + '</div>';
+
+/* ---------- step interaction helpers ---------- */
+function choiceStep(arena, api, options) {
+  const box = add('', 'div', 'opts', null, arena);
+  shuffle(options).forEach(o => {
+    const b = add(o.t, 'button', 'opt', () => {
+      if (solved) return;
+      if (o.ok) { b.classList.add('opt-ok'); box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(o.why); }
+      else { b.disabled = true; b.classList.add('opt-bad'); api.bad(o.why || 'Look at the picture again and try another one.'); }
+    }, box);
+  });
+}
+function stepperStep(arena, api, cfg) {
+  // cfg: start, min, max, target, render(v)->html, checkWhy(v)->msg, tooLow, tooHigh
+  let v = cfg.start;
+  const view = add('', 'div', 'arena-view', null, arena);
+  const row = add('', 'div', 'stepper', null, arena);
+  const minus = add('−', 'button', 'step-btn', () => { if (!solved && v > cfg.min) { v--; paint(); } }, row);
+  minus.setAttribute('aria-label', 'Decrease');
+  const val = add('', 'span', 'step-val', null, row);
+  const plus = add('+', 'button', 'step-btn', () => { if (!solved && v < cfg.max) { v++; paint(); } }, row);
+  plus.setAttribute('aria-label', 'Increase');
+  add(cfg.checkLabel || '✔ Check my build', 'button', 'check-btn', () => {
+    if (solved) return;
+    if (v === cfg.target) api.ok(cfg.checkWhy(v));
+    else api.bad(v < cfg.target ? cfg.tooLow(v) : cfg.tooHigh(v));
+  }, row);
+  function paint() { val.textContent = cfg.valLabel ? cfg.valLabel(v) : v; view.innerHTML = cfg.render(v); }
+  paint();
+}
+function multiStep(arena, api, items, correct, whyOk, whyBad) {
+  const chosen = new Set();
+  const box = add('', 'div', 'opts opts-stones', null, arena);
+  shuffle(items).forEach(v => {
+    const b = add(String(v), 'button', 'opt stone', () => {
+      if (solved) return;
+      if (chosen.has(v)) { chosen.delete(v); b.classList.remove('stone-on'); }
+      else { chosen.add(v); b.classList.add('stone-on'); }
+    }, box);
+  });
+  add('✔ Check my stones', 'button', 'check-btn', () => {
+    if (solved) return;
+    const ok = chosen.size === correct.length && correct.every(v => chosen.has(v));
+    if (ok) { box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(whyOk); }
+    else api.bad(whyBad);
+  }, arena);
+}
+function demoStep(arena, api, html, btnLabel) {
+  add(html, 'div', 'arena-view', null, arena);
+  add(btnLabel || 'I see it — my turn ▶', 'button', 'check-btn', () => { if (!solved) api.ok(''); }, arena);
+}
+
+/* ---------- the 8 places ---------- */
+
+function bars(pairs){const mx=Math.max(...pairs.map(p=>p[1]),1);return '<div class="bars">'+pairs.map(p=>'<div class="bar-row"><span class="bar-lab">'+p[0]+'</span><span class="bar-track"><span class="bar-fill" style="display:block;width:'+Math.max(4,Math.round(p[1]/mx*100))+'%"></span></span><span class="bar-val">'+p[1]+'</span></div>').join('')+'</div>'}
+function rectView(w,h,lw,lh){const dw=Math.min(w,12),dh=Math.min(h,10);let c='';for(let i=0;i<dw*dh;i++)c+='<span class="rcell"></span>';return '<div class="rgrid" style="grid-template-columns:repeat('+dw+',26px)">'+c+'</div>'+eq((lw||w)+' × '+(lh||h))}
+function shapeView(kind,labels){const P={parallelogram:'70,30 270,30 310,150 110,150',rhombus:'190,15 320,90 190,165 60,90',kite:'190,10 290,80 190,175 90,80',trapezium:'110,35 270,35 320,150 60,150',triangle:'190,20 320,160 60,160',rectangle:'70,35 310,35 310,150 70,150',square:'110,20 270,20 270,165 110,165'};const pts=P[kind]||P.rectangle;return '<div class="shapebox"><svg viewBox="0 0 380 190" role="img" aria-label="'+kind+'"><polygon points="'+pts+'" fill="rgba(124,58,237,.28)" stroke="#e91e63" stroke-width="4" stroke-linejoin="round"/></svg><div class="shape-lab">'+(labels||kind)+'</div></div>'}
+function seqView(items,hl){return '<div class="seqrow">'+items.map((x,i)=>'<span class="seqchip'+(i===hl?' hl':'')+'">'+x+'</span>').join('')+'</div>'}
+function tableView(rows){return '<table class="dp-tab">'+rows.map((r,i)=>'<tr>'+r.map(c=>i?'<td>'+c+'</td>':'<th>'+c+'</th>').join('')+'</tr>').join('')+'</table>'}
+
+
+const STAGES = [
+{icon:"\ud83e\udd6d",name:"Prime Factor Market",concept:"prime factorisation is unique",recap:"Every composite number breaks into primes in exactly one way (Fundamental Theorem of Arithmetic).",steps:()=>[{title:"Break the mangoes",hint:"Keep dividing by the smallest prime.",prompt:"84 mangoes are packed by splitting again and again until only <b>prime</b> groups remain. Study the tree!",render:(a,api)=>{demoStep(a,api,seqView(['84','42 × 2','21 × 2 × 2','7 × 3 × 2 × 2','84 = 2² × 3 × 7'],4)+eq('However you split it, the prime pieces are always <b>2, 2, 3, 7</b> — the factorisation is <b>unique</b>.'))}},{title:"Your first pack",hint:"Divide 60 by 2, then keep going.",prompt:"What is the prime factorisation of <b>60</b>?",render:(a,api)=>{choiceStep(a,api,[{t:"2\u00b2 \u00d7 3 \u00d7 5",ok:true,why:"60 = 4 \u00d7 15 = 2\u00b2 \u00d7 3 \u00d7 5. \u2714"},{t:"2 \u00d7 3 \u00d7 10",ok:false,why:"10 is not prime \u2014 split it further into 2 \u00d7 5."},{t:"2\u00b3 \u00d7 3 \u00d7 5",ok:false,why:"2\u00b3 \u00d7 3 \u00d7 5 = 120, double of 60. Count the 2s again."}])}},{title:"Build 72",hint:"72 = 8 \u00d7 9.",prompt:"Build <b>72</b> as 2<sup>?</sup> \u00d7 3\u00b2. Set the power of 2!",render:(a,api)=>{stepperStep(a,api,{start:pick([0, 2, 5]),min:0,max:6,target:3,valLabel:v=>v+" (power of 2)",render:v=>chips(['2','2','2','3','3'])+eq('Your build: <b>'+v+" (power of 2)"+'</b>'),checkWhy:()=>"72 = 2\u00b3 \u00d7 3\u00b2 = 8 \u00d7 9. \u2714",tooLow:v=>"Too few 2s: 2\u00b2 \u00d7 3\u00b2 = 36, only half of 72.",tooHigh:v=>"Too many 2s: 2\u2074 \u00d7 3\u00b2 = 144, double of 72."})}},{title:"Market challenge",hint:"Split until every factor is prime.",prompt:"Factorise the number!",render:(a,api)=>{const q=pick([{q:"Prime factorisation of <b>90</b>?",opts:[{t:"2 \u00d7 3\u00b2 \u00d7 5",ok:true,why:"90 = 2 \u00d7 45 = 2 \u00d7 3\u00b2 \u00d7 5 \u2714"},{t:"2 \u00d7 3 \u00d7 15",ok:false,why:"15 is not prime."},{t:"3\u00b2 \u00d7 10",ok:false,why:"10 is not prime."}]},{q:"Prime factorisation of <b>140</b>?",opts:[{t:"2\u00b2 \u00d7 5 \u00d7 7",ok:true,why:"140 = 4 \u00d7 35 = 2\u00b2 \u00d7 5 \u00d7 7 \u2714"},{t:"2 \u00d7 5 \u00d7 14",ok:false,why:"14 is not prime."},{t:"2\u00b3 \u00d7 5 \u00d7 7",ok:false,why:"That equals 280."}]},{q:"Prime factorisation of <b>126</b>?",opts:[{t:"2 \u00d7 3\u00b2 \u00d7 7",ok:true,why:"126 = 2 \u00d7 63 = 2 \u00d7 3\u00b2 \u00d7 7 \u2714"},{t:"2 \u00d7 3 \u00d7 21",ok:false,why:"21 is not prime."},{t:"2\u00b2 \u00d7 3\u00b2 \u00d7 7",ok:false,why:"That equals 252."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}}]},
+{icon:"\ud83c\udf81",name:"HCF Gift Shop",concept:"HCF = smallest powers of common primes",recap:"HCF takes every common prime with its smallest power.",steps:()=>[{title:"Same gifts for everyone",hint:"Common primes, smallest power.",prompt:"48 sweets and 60 chocolates go into identical gift boxes, nothing left over. The biggest box size is the <b>HCF</b>.",render:(a,api)=>{demoStep(a,api,tableView([['Number','Prime factors'],['48','2⁴ × 3'],['60','2² × 3 × 5'],['HCF','2² × 3 = 12']])+eq('Common primes: 2 and 3. Take the <b>smaller</b> power of each: 2² × 3 = <b>12</b>.'))}},{title:"Guided gift box",hint:"Write both factorisations first.",prompt:"HCF of <b>36</b> (2\u00b2\u00d73\u00b2) and <b>48</b> (2\u2074\u00d73)?",render:(a,api)=>{choiceStep(a,api,[{t:"12",ok:true,why:"Common: 2\u00b2 \u00d7 3 = 12 \u2714"},{t:"6",ok:false,why:"You can take 2\u00b2, not just 2 \u2014 12 divides both."},{t:"144",ok:false,why:"That is bigger than both numbers; HCF can never exceed the smaller number."}])}},{title:"Build the HCF",hint:"18 = 2\u00d73\u00b2, 30 = 2\u00d73\u00d75.",prompt:"Set the HCF of <b>18 and 30</b>!",render:(a,api)=>{stepperStep(a,api,{start:pick([1, 5, 10]),min:1,max:15,target:6,valLabel:v=>v+"",render:v=>seqView(['18 = 2 × 3²','30 = 2 × 3 × 5','common: 2 × 3'],2)+eq('Your build: <b>'+v+""+'</b>'),checkWhy:()=>"HCF = 2 \u00d7 3 = 6 \u2714",tooLow:v=>"Too small \u2014 a bigger number still divides both 18 and 30.",tooHigh:v=>"Too big \u2014 it must divide 18 exactly."})}},{title:"Gift shop challenge",hint:"Common primes, smallest powers.",prompt:"Find the HCF!",render:(a,api)=>{const q=pick([{q:"HCF of <b>56 and 98</b>?",opts:[{t:"14",ok:true,why:"56=2\u00b3\u00d77, 98=2\u00d77\u00b2 \u2192 2\u00d77=14 \u2714"},{t:"7",ok:false,why:"2 is also common."},{t:"28",ok:false,why:"28 does not divide 98."}]},{q:"HCF of <b>45 and 75</b>?",opts:[{t:"15",ok:true,why:"45=3\u00b2\u00d75, 75=3\u00d75\u00b2 \u2192 3\u00d75=15 \u2714"},{t:"5",ok:false,why:"3 is also common."},{t:"25",ok:false,why:"25 does not divide 45."}]},{q:"HCF of <b>64 and 96</b>?",opts:[{t:"32",ok:true,why:"64=2\u2076, 96=2\u2075\u00d73 \u2192 2\u2075=32 \u2714"},{t:"16",ok:false,why:"32 still divides both."},{t:"64",ok:false,why:"64 does not divide 96."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}}]},
+{icon:"\ud83d\ude8c",name:"LCM Bus Stop",concept:"LCM = largest powers of all primes",recap:"LCM takes every prime that appears, with its largest power.",steps:()=>[{title:"Buses meet again",hint:"All primes, largest power.",prompt:"One bus every 12 min, another every 18 min. They leave together now \u2014 when together again? That is the <b>LCM</b>.",render:(a,api)=>{demoStep(a,api,tableView([['Bus','Prime factors'],['12 min','2² × 3'],['18 min','2 × 3²'],['LCM','2² × 3² = 36']])+eq('Take <b>every</b> prime with its <b>largest</b> power: 2² × 3² = <b>36 minutes</b>.'))}},{title:"Guided meeting",hint:"LCM must be a multiple of both.",prompt:"LCM of <b>8</b> (2\u00b3) and <b>12</b> (2\u00b2\u00d73)?",render:(a,api)=>{choiceStep(a,api,[{t:"24",ok:true,why:"2\u00b3 \u00d7 3 = 24 \u2714"},{t:"4",ok:false,why:"That is the HCF \u2014 LCM is a multiple, not a divisor."},{t:"96",ok:false,why:"96 is a common multiple but not the least."}])}},{title:"Build the LCM",hint:"15 = 3\u00d75, 20 = 2\u00b2\u00d75.",prompt:"Set the LCM of <b>15 and 20</b>!",render:(a,api)=>{stepperStep(a,api,{start:pick([10, 36, 63]),min:10,max:90,target:60,valLabel:v=>v+"",render:v=>seqView(['15 = 3 × 5','20 = 2² × 5','LCM = 2² × 3 × 5'],2)+eq('Your build: <b>'+v+""+'</b>'),checkWhy:()=>"LCM = 4 \u00d7 3 \u00d7 5 = 60 \u2714",tooLow:v=>"Too small \u2014 the LCM must be a multiple of 20.",tooHigh:v=>"Too big \u2014 a smaller common multiple exists."})}},{title:"Bus stop challenge",hint:"Every prime, largest power.",prompt:"Find the LCM!",render:(a,api)=>{const q=pick([{q:"LCM of <b>9 and 15</b>?",opts:[{t:"45",ok:true,why:"3\u00b2 \u00d7 5 = 45 \u2714"},{t:"3",ok:false,why:"That is the HCF."},{t:"135",ok:false,why:"Common multiple, not least."}]},{q:"LCM of <b>14 and 21</b>?",opts:[{t:"42",ok:true,why:"2 \u00d7 3 \u00d7 7 = 42 \u2714"},{t:"7",ok:false,why:"That is the HCF."},{t:"294",ok:false,why:"That is 14 \u00d7 21, not least."}]},{q:"LCM of <b>16 and 24</b>?",opts:[{t:"48",ok:true,why:"2\u2074 \u00d7 3 = 48 \u2714"},{t:"8",ok:false,why:"That is the HCF."},{t:"96",ok:false,why:"Common multiple, not least."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}}]},
+{icon:"\u2696\ufe0f",name:"HCF \u00d7 LCM Bridge",concept:"HCF \u00d7 LCM = product of the two numbers",recap:"For two numbers: HCF \u00d7 LCM = a \u00d7 b.",steps:()=>[{title:"The bridge balance",hint:"Smallest powers \u00d7 largest powers = everything.",prompt:"For 12 and 18: HCF = 6, LCM = 36. Watch the balance!",render:(a,api)=>{demoStep(a,api,seqView(['HCF × LCM','6 × 36 = 216','12 × 18 = 216'],1)+eq('<b>HCF × LCM = product of the two numbers</b>, always.'))}},{title:"Use the bridge",hint:"Divide the product by the HCF.",prompt:"Two numbers multiply to <b>180</b>. Their HCF is <b>6</b>. Their LCM?",render:(a,api)=>{choiceStep(a,api,[{t:"30",ok:true,why:"LCM = 180 \u00f7 6 = 30 \u2714"},{t:"1080",ok:false,why:"You multiplied instead of dividing."},{t:"24",ok:false,why:"6 \u00d7 24 = 144, not 180."}])}},{title:"Build the missing number",hint:"LCM = product \u00f7 HCF.",prompt:"Numbers <b>26 and 91</b>, HCF = 13. Set their LCM!",render:(a,api)=>{stepperStep(a,api,{start:pick([50, 133, 217]),min:50,max:300,target:182,valLabel:v=>v+"",render:v=>seqView(['26 × 91 = 2366','2366 ÷ 13 = ?'],1)+eq('Your build: <b>'+v+""+'</b>'),checkWhy:()=>"LCM = 2366 \u00f7 13 = 182 \u2714",tooLow:v=>"Too small: HCF \u00d7 your LCM must equal 26 \u00d7 91 = 2366.",tooHigh:v=>"Too big: HCF \u00d7 your LCM overshoots 2366."})}},{title:"Bridge challenge",hint:"HCF \u00d7 LCM = a \u00d7 b.",prompt:"Cross the bridge!",render:(a,api)=>{const q=pick([{q:"HCF of 24 and 36 is 12. Their LCM?",opts:[{t:"72",ok:true,why:"24\u00d736\u00f712 = 72 \u2714"},{t:"36",ok:false,why:"36 is not a multiple of 24."},{t:"864",ok:false,why:"That is the product itself."}]},{q:"Two numbers: product 320, LCM 80. HCF?",opts:[{t:"4",ok:true,why:"320 \u00f7 80 = 4 \u2714"},{t:"40",ok:false,why:"40 \u00d7 80 = 3200."},{t:"8",ok:false,why:"8 \u00d7 80 = 640."}]},{q:"HCF of 35 and 49 is 7. Their LCM?",opts:[{t:"245",ok:true,why:"35\u00d749\u00f77 = 245 \u2714"},{t:"49",ok:false,why:"49 is not a multiple of 35."},{t:"1715",ok:false,why:"That is the product."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}}]},
+{icon:"\ud83d\udd01",name:"Decimal River",concept:"terminating vs non-terminating decimals",recap:"A fraction in lowest terms terminates only if its denominator has no prime factors except 2 and 5.",steps:()=>[{title:"Two kinds of river",hint:"Only 2s and 5s below the line \u2192 the decimal ends.",prompt:"1/8 = 0.125 stops. 1/3 = 0.333\u2026 flows forever. The secret is in the <b>denominator</b>.",render:(a,api)=>{demoStep(a,api,tableView([['Fraction','Denominator','Decimal'],['1/8','8 = 2³','0.125 ✔ ends'],['3/25','25 = 5²','0.12 ✔ ends'],['1/6','6 = 2 × 3','0.1666… repeats'],['5/7','7','0.714285… repeats']])+eq('After simplifying, denominator = <b>2<sup>m</sup> × 5<sup>n</sup> only</b> → terminating. Any other prime → repeating.'))}},{title:"Guided river test",hint:"Simplify first, then check the denominator primes.",prompt:"Does <b>7/80</b> terminate? (80 = 2\u2074 \u00d7 5)",render:(a,api)=>{choiceStep(a,api,[{t:"Yes, terminating",ok:true,why:"Only 2s and a 5 below \u2014 it ends: 0.0875 \u2714"},{t:"No, repeating",ok:false,why:"No prime other than 2 and 5 is present."},{t:"Cannot say",ok:false,why:"The denominator test always decides it."}])}},{title:"Pick the terminating stones",hint:"Check each denominator for primes other than 2 and 5.",prompt:"Tap every fraction whose decimal <b>terminates</b>, then check!",render:(a,api)=>{multiStep(a,api,["3/8", "5/12", "7/20", "4/15", "9/40"],["3/8", "7/20", "9/40"],"8=2\u00b3, 20=2\u00b2\u00d75, 40=2\u00b3\u00d75 \u2014 only 2s and 5s \u2714","12 has a 3 and 15 has a 3 \u2014 those repeat forever.")}},{title:"River challenge",hint:"Simplify first! 6/15 = 2/5.",prompt:"Terminating or repeating?",render:(a,api)=>{const q=pick([{q:"<b>13/3125</b> \u2014 decimal type?",opts:[{t:"Terminating",ok:true,why:"3125 = 5\u2075, only 5s \u2714"},{t:"Repeating",ok:false,why:"No prime except 5 below."},{t:"Irrational",ok:false,why:"A fraction is always rational."}]},{q:"<b>6/15</b> \u2014 decimal type?",opts:[{t:"Terminating (0.4)",ok:true,why:"Simplify: 6/15 = 2/5, denominator 5 \u2714"},{t:"Repeating",ok:false,why:"Simplify first \u2014 the 3 cancels!"},{t:"Irrational",ok:false,why:"Fractions are rational."}]},{q:"<b>17/8</b> \u2014 decimal type?",opts:[{t:"Terminating (2.125)",ok:true,why:"8 = 2\u00b3 only \u2714"},{t:"Repeating",ok:false,why:"Only prime 2 below."},{t:"Irrational",ok:false,why:"Fractions are rational."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}}]},
+{icon:"\ud83e\uddf1",name:"Irrational Tile Workshop",concept:"\u221a2 is irrational \u2014 proof by contradiction",recap:"Assume \u221a2 = p/q in lowest terms; both p and q turn out even \u2014 contradiction, so \u221a2 is irrational.",steps:()=>[{title:"The tile that never fits",hint:"Assume it is a fraction\u2026 and watch it break.",prompt:"A square tile of area 2 has side \u221a2. Suppose \u221a2 = p/q with p, q having <b>no common factor</b>.",render:(a,api)=>{demoStep(a,api,seqView(['√2 = p/q','p² = 2q²','p is even: p = 2m','q² = 2m²','q is even too!'],4)+eq('Both p and q even contradicts “no common factor”. So √2 is <b>irrational</b>.'))}},{title:"Guided contradiction",hint:"If p\u00b2 is even, p itself is even.",prompt:"In the proof, p\u00b2 = 2q\u00b2. Why must <b>p be even</b>?",render:(a,api)=>{choiceStep(a,api,[{t:"p\u00b2 is even, and only even numbers square to even",ok:true,why:"Odd\u00b2 is odd, so p cannot be odd \u2714"},{t:"Because q is even",ok:false,why:"We do not know q yet \u2014 that comes later."},{t:"Because 2 is prime",ok:false,why:"The reason is about even squares, not primality."}])}},{title:"Finish the proof",hint:"Now q is even too.",prompt:"p and q both even contradicts what?",render:(a,api)=>{choiceStep(a,api,[{t:"p/q was in lowest terms (no common factor)",ok:true,why:"2 is a common factor \u2014 contradiction \u2714"},{t:"\u221a2 is positive",ok:false,why:"Sign was never assumed away."},{t:"p\u00b2 = 2q\u00b2",ok:false,why:"That equation came from the assumption itself."}])}},{title:"Workshop challenge",hint:"Same proof works for \u221a3, \u221a5\u2026",prompt:"Which are irrational?",render:(a,api)=>{const q=pick([{q:"Which number is <b>irrational</b>?",opts:[{t:"\u221a3",ok:true,why:"Same contradiction proof as \u221a2 \u2714"},{t:"\u221a9",ok:false,why:"\u221a9 = 3, rational."},{t:"0.333\u2026",ok:false,why:"That is 1/3, rational."}]},{q:"Which number is <b>rational</b>?",opts:[{t:"\u221a16",ok:true,why:"\u221a16 = 4 \u2714"},{t:"\u221a5",ok:false,why:"\u221a5 is irrational."},{t:"\u03c0",ok:false,why:"\u03c0 is irrational."}]},{q:"\u221a2 + \u221a2 equals?",opts:[{t:"2\u221a2, irrational",ok:true,why:"A rational multiple of an irrational stays irrational \u2714"},{t:"2, rational",ok:false,why:"\u221a2 + \u221a2 = 2\u221a2 \u2248 2.83, not 2."},{t:"\u221a4 = 2",ok:false,why:"Roots do not add like that."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}}]},
+{icon:"\ud83c\udfdb\ufe0f",name:"Theorem Hall",concept:"Fundamental Theorem + coprime numbers",recap:"Coprime numbers have HCF 1; prime factorisation is unique.",steps:()=>[{title:"Coprime neighbours",hint:"HCF 1 means no shared prime.",prompt:"8 and 15 share no prime factor \u2014 they are <b>co-prime</b>, even though neither is prime.",render:(a,api)=>{demoStep(a,api,seqView(['8 = 2³','15 = 3 × 5','no common prime','HCF = 1 → co-prime'],3)+eq('Co-prime is about the <b>pair</b>, not about each number alone.'))}},{title:"Guided pair",hint:"Check for a shared prime.",prompt:"Which pair is <b>co-prime</b>?",render:(a,api)=>{choiceStep(a,api,[{t:"14 and 25",ok:true,why:"14=2\u00d77, 25=5\u00b2 \u2014 nothing shared \u2714"},{t:"14 and 21",ok:false,why:"Both share 7."},{t:"15 and 25",ok:false,why:"Both share 5."}])}},{title:"Pick co-prime stones with 12",hint:"12 = 2\u00b2 \u00d7 3, so avoid 2 and 3.",prompt:"Tap every number <b>co-prime with 12</b>, then check!",render:(a,api)=>{multiStep(a,api,["25", "18", "35", "49", "21"],["25", "35", "49"],"25, 35, 49 share no 2 or 3 with 12 \u2714","18 and 21 share factors 2/3 with 12.")}},{title:"Hall challenge",hint:"Use uniqueness of factorisation.",prompt:"Think like the theorem!",render:(a,api)=>{const q=pick([{q:"If a number ends in 0, it must have prime factors\u2026",opts:[{t:"2 and 5 both",ok:true,why:"Ending in 0 means divisible by 10 = 2 \u00d7 5 \u2714"},{t:"Only 2",ok:false,why:"Divisible by 10 needs 5 too."},{t:"Only 5",ok:false,why:"Divisible by 10 needs 2 too."}]},{q:"HCF of two co-prime numbers is\u2026",opts:[{t:"1",ok:true,why:"That is the definition \u2714"},{t:"Their product",ok:false,why:"That is their LCM."},{t:"0",ok:false,why:"HCF is at least 1."}]},{q:"LCM of two co-prime numbers 8 and 15?",opts:[{t:"120",ok:true,why:"Co-prime \u2192 LCM = product = 120 \u2714"},{t:"1",ok:false,why:"That is the HCF."},{t:"60",ok:false,why:"60 is not a multiple of 8."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}}]},
+{icon:"\ud83d\udc51",name:"Boss: Real Number Fort",concept:"HCF, LCM, decimals and irrationals together",recap:"Boss recap: factorise first \u2014 HCF smallest powers, LCM largest powers, decimals check 2s and 5s, \u221a2 irrational by contradiction.",steps:()=>[{title:"Boss gate 1",hint:"Factorise 96 and 404 first.",prompt:"HCF of <b>96 and 404</b>? (96=2\u2075\u00d73, 404=2\u00b2\u00d7101)",render:(a,api)=>{choiceStep(a,api,[{t:"4",ok:true,why:"Common: 2\u00b2 = 4 \u2714"},{t:"2",ok:false,why:"2\u00b2 is also common."},{t:"12",ok:false,why:"101 does not divide 96; 3 does not divide 404."}])}},{title:"Boss gate 2",hint:"LCM = product \u00f7 HCF.",prompt:"Numbers <b>12 and 15</b>, HCF 3. Set the LCM!",render:(a,api)=>{stepperStep(a,api,{start:pick([20, 53, 87]),min:20,max:120,target:60,valLabel:v=>v+"",render:v=>seqView(['12 × 15 = 180','180 ÷ 3 = ?'],1)+eq('Your build: <b>'+v+""+'</b>'),checkWhy:()=>"LCM = 60 \u2714",tooLow:v=>"Too small \u2014 must be a multiple of 15 and 12.",tooHigh:v=>"Too big \u2014 60 already works."})}},{title:"Boss gate 3",hint:"Check the denominator 2\u00b3 \u00d7 5\u00b2.",prompt:"Decimal of <b>23/200</b> is\u2026",render:(a,api)=>{choiceStep(a,api,[{t:"Terminating",ok:true,why:"200 = 2\u00b3 \u00d7 5\u00b2, only 2s and 5s \u2192 0.115 \u2714"},{t:"Repeating",ok:false,why:"No other prime below."},{t:"Irrational",ok:false,why:"It is a fraction."}])}},{title:"Boss gate 4",hint:"Rational \u00d7 irrational (non-zero) stays irrational.",prompt:"<b>3 \u00d7 \u221a2</b> is\u2026",render:(a,api)=>{choiceStep(a,api,[{t:"Irrational",ok:true,why:"If 3\u221a2 were rational, \u221a2 would be too \u2714"},{t:"Rational",ok:false,why:"That would make \u221a2 = (rational)/3 rational \u2014 false."},{t:"An integer",ok:false,why:"3\u221a2 \u2248 4.24."}])}},{title:"Boss final strike",hint:"Two buses: LCM of the gaps.",prompt:"Final problem!",render:(a,api)=>{const q=pick([{q:"Buses every <b>15</b> and <b>25</b> min meet again after?",opts:[{t:"75 min",ok:true,why:"LCM(15,25) = 75 \u2714"},{t:"5 min",ok:false,why:"That is the HCF."},{t:"375 min",ok:false,why:"Common multiple, not least."}]},{q:"Ropes 45 m and 60 m, longest equal pieces?",opts:[{t:"15 m",ok:true,why:"HCF(45,60) = 15 \u2714"},{t:"180 m",ok:false,why:"That is the LCM \u2014 longer than the ropes!"},{t:"5 m",ok:false,why:"15 m pieces also work and are longer."}]},{q:"HCF(18,27)=9. LCM?",opts:[{t:"54",ok:true,why:"18\u00d727\u00f79 = 54 \u2714"},{t:"27",ok:false,why:"27 is not a multiple of 18."},{t:"486",ok:false,why:"That is the product."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}},{title:"Fort conquered",hint:"You used the whole chapter.",prompt:"\ud83c\udfc6 Factorisation \u2192 HCF \u2192 LCM \u2192 decimals \u2192 irrational proof. Real Numbers Town is yours!",render:(a,api)=>{demoStep(a,api,seqView(['Factorise','HCF: smallest powers','LCM: largest powers','2s & 5s → ends','√2 irrational'],4))}}]},
+];
+function totalStars() { return stars.reduce((x, y) => x + y, 0); }
+function town() {
+  hearts = 3; hud(); say('');
+  g.innerHTML = '<h2>🔢 Real Numbers Town</h2>' +
+    '<p class="sub">Chapter 1: Real Numbers · Factor, share and chase decimals through 8 places. ⭐ ' + totalStars() + ' of 24</p>';
+  const map = add('', 'div', 'map');
+  STAGES.forEach((s, i) => {
+    add('<span class="place-icon">' + s.icon + '</span><span class="place-name">' + (i + 1) + '. ' + s.name + '</span>' +
+        '<small>' + s.concept + '</small><span class="place-stars">' + ('⭐'.repeat(stars[i] || 0) || '☆☆☆') + '</span>',
+      'button', 'place', () => startStage(i), map);
+  });
+  add('➡️ Chapter 2: Polynomials ⭐', 'button', 'wide', () => { location.href = 'maths-town-chapter-2.html'; });
+}
+function startStage(i) {
+  stageIdx = i; stepIdx = 0; hearts = 3; replayStage = (stars[i] || 0) > 0;
+  steps = STAGES[i].steps();
+  renderStep();
+}
+function renderStep() {
+  tried = false; solved = false; hud(); say('');
+  const s = STAGES[stageIdx], step = steps[stepIdx];
+  g.innerHTML = '';
+  add('<div class="stage-head"><span>' + s.icon + ' ' + s.name + '</span><span class="stage-count">Step ' + (stepIdx + 1) + ' of ' + steps.length + '</span></div>' +
+      '<div class="pbar"><div class="pfill" style="width:' + Math.round(stepIdx / steps.length * 100) + '%"></div></div>' +
+      '<h3 class="step-title">' + step.title + '</h3><p class="prompt">' + step.prompt + '</p>');
+  const arena = add('', 'div', 'arena');
+  const controls = add('', 'div', 'controls');
+  const api = {
+    nudge: t => { if (!solved) say('💡 ' + t); },
+    bad: t => {
+      if (solved) return;
+      tried = true; hearts--; hud(); say('❌ ' + t);
+      if (hearts <= 0) stageFail();
+    },
+    ok: t => {
+      if (solved) return;
+      solved = true;
+      if (t) { coins += (replayStage || tried) ? 5 : 10; hud(); say('✅ ' + t); confetti(12); }
+      const last = stepIdx === steps.length - 1;
+      const b = add(last ? '🏁 Finish ' + s.name : 'Next ▶', 'button', 'next-btn', () => {
+        if (!last) { stepIdx++; renderStep(); } else finishStage();
+      }, controls);
+      b.focus({ preventScroll: true });
+    }
+  };
+  step.render(arena, api);
+  add('💡 Hint', 'button', 'hint-btn', () => { if (!solved) say('💡 ' + step.hint); }, controls);
+}
+function stageFail() {
+  g.innerHTML = '<div class="emo">💪</div><h3>So close!</h3><p>The gate closed, but every builder tries again. Revisit the pictures — they hold the trick.</p>';
+  say('');
+  add('↻ Try ' + STAGES[stageIdx].name + ' again', 'button', 'wide', () => startStage(stageIdx));
+  add('🏠 Back to the town map', 'button', 'wide', town);
+}
+function finishStage() {
+  const s = STAGES[stageIdx];
+  stars[stageIdx] = Math.max(stars[stageIdx] || 0, hearts);
+  save(); hud(); confetti(26);
+  const allDone = stars.every(v => v > 0);
+  g.innerHTML = '<div class="emo finish-emo">' + s.icon + '</div><h3>' + s.name + ' complete! ' + '⭐'.repeat(hearts) + '</h3>' +
+    '<p class="recap">🧠 <b>Remember:</b> ' + s.recap + '</p>' +
+    '<p class="sub">Town stars: ⭐ ' + totalStars() + ' of 24 · 🪙 ' + coins + '</p>';
+  say(allDone ? '🏆 Congratulations! Town complete — you have ' + totalStars() + ' of 24 stars!' :
+                '✅ ' + s.name + ' complete! You have ' + totalStars() + ' of 24 stars.');
+  const next = (stageIdx + 1) % STAGES.length;
+  add('🚀 Next place: ' + STAGES[next].icon + ' ' + STAGES[next].name, 'button', 'wide', () => startStage(next));
+  add('🏠 Town map', 'button', 'wide', town);
+  add('↻ Replay ' + s.name + ' (new numbers!)', 'button', 'wide', () => startStage(stageIdx));
+  if (allDone) add('➡️ Chapter 2: Polynomials ⭐', 'button', 'wide', () => { location.href = 'maths-town-chapter-2.html'; });
+}
+
+
 
 // --- No guest mode gate (Dibin, 2026-12-26) ---
 // Returning member/PIN sessions are recognised via the same
@@ -76,21 +369,12 @@ add('“My square tile has 1 m sides, so its diagonal is √2 m. Can it be writt
 // screen, never play. Client-side access control, not DRM.
 function readGateAccess(){try{var school=JSON.parse(localStorage.getItem('dpMathSchoolSession_v1')||'null');if(school&&school.expiresAt&&Date.now()<Number(school.expiresAt))return true}catch(e){}
 try{var rec=JSON.parse(localStorage.getItem('dp3dAccess_v1')||'null');if(rec&&rec.expiresAt&&Date.now()<Number(rec.expiresAt)&&(rec.level==='full'||rec.level==='teaser'))return true}catch(e){}return false}
-function loginGate(){clearInterval(timer);hud();g.innerHTML='';say('');
+function loginGate(){hud();g.innerHTML='';say('');
 add('🔐','div','emo');add('<h2>Login required</h2>🏘️ Maths Town is for registered members. Login/register free — during the trial Free Mode everything is free after login.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.');
 const a=add('🔐 Login / Register Free','button','wide',()=>{try{sessionStorage.setItem('dpPendingView_v1','maths-town')}catch(e){}location.href='./#member-login'});
 add('← Back to DP MATH WORLD','button','wide',()=>{location.href='./'})}
 $('home').onclick=()=>{if(readGateAccess())town();else loginGate()};
 if(readGateAccess())town();else loginGate();
-</script><style>.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none}@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}@media(prefers-reduced-motion:reduce){.pop{display:none}}</style>
-<script>
-const done0=done;done=t=>{done0(t);
-const cheer=['Brilliant!','You’re on a roll!','Super solving!','Your town is proud of you!'][Math.floor(Math.random()*4)];
-$('msg').insertAdjacentHTML('afterbegin','🌟 '+cheer+'<br>');
-for(let i=0;i<14;i++){const e=document.createElement('span');e.className='pop';e.textContent=['🎉','⭐','🪙'][i%3];e.style.left=Math.random()*90+'vw';e.style.animationDelay=Math.random()/2+'s';document.body.append(e);setTimeout(()=>e.remove(),2500)}
-const b=g.lastElementChild,f=b.onclick;
-if(/Finish|Close/.test(b.textContent))b.onclick=()=>{const j=(at+1)%places.length;f();const total=stars.reduce((x,y)=>x+y,0);
-const nb=add('🚀 Well done! You have '+total+' of 12 stars.<br>Play next: '+places[j][0],'button','wide',()=>{at=j;n=0;hearts=3;next()});g.prepend(nb)}};
 </script>
-<script src="town-shell.js?v=20261228-townshell1" defer></script><script src="town-audio.js?v=20261229-languages8" defer></script>
+<script src="town-shell.js?v=20261229-townc10games" defer></script><script src="town-audio.js?v=20261229-townc10games" defer></script>
 </body></html>

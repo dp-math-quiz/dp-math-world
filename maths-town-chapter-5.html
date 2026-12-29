@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Maths Town 5: Class 10 Arithmetic Progressions — Progression Town Game | DP MATH WORLD</title>
+<title>Class 10 Chapter 5: Arithmetic Progressions — Staircase Town Game | DP MATH WORLD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<meta name="description" content="A town game for CBSE Class 10 arithmetic progressions. Players count stadium seats, fill a piggy bank, ride an auto and stack logs.">
 <meta name="robots" content="noindex">
+<meta name="claude:search" content="A game journey through 8 places for CBSE Class 10 Arithmetic Progressions: learn the chapter concepts by playing, guided then independent, with a boss level.">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#f59e0b;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#e91e63;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}}
 :root[data-theme=dark]{color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}
 *{box-sizing:border-box}
@@ -37,27 +37,332 @@ button:disabled{opacity:.45;box-shadow:none}
 #msg{font-weight:700;min-height:2.6em;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:10px 14px;backdrop-filter:blur(10px)}
 @media(max-width:560px){#hud{padding:7px 7px}#home{padding:9px 10px}#st{padding:6px 8px;font-size:.92rem}main{padding:10px 10px 14px}.card{padding:18px 12px}button{padding:11px 14px}.back{font-size:.8rem;padding:9px 8px}}
 @media(prefers-reduced-motion:reduce){.emo{animation:none}button{transition:none}}
-.dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}</style><link rel="stylesheet" href="town-shell.css?v=20261228-townshell1"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script></head><body><main>
+.dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}
+.bars{text-align:left;margin:8px auto;max-width:520px}.bar-row{display:flex;align-items:center;gap:8px;margin:6px 0}.bar-lab{width:110px;text-align:right;font-weight:700;font-size:.9em}.bar-track{flex:1;background:var(--glass2);border:1px solid var(--line);border-radius:999px;height:22px;overflow:hidden}.bar-fill{height:100%;background:var(--grad);border-radius:999px;min-width:8px}.bar-val{width:64px;font-weight:800}
+.rgrid{display:grid;gap:3px;justify-content:center;margin:8px auto}.rcell{width:26px;height:26px;border-radius:6px;background:linear-gradient(135deg,rgba(233,30,99,.55),rgba(37,99,235,.55));border:1px solid var(--line)}
+.shapebox{margin:8px auto;max-width:420px}.shapebox svg{width:100%;height:auto;max-height:150px}.shape-lab{font-weight:700;margin-top:4px}
+.seqrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.seqchip{background:var(--glass2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800}.seqchip.hl{background:var(--grad);color:#fff}
+table.dp-tab{margin:8px auto;border-collapse:collapse;background:var(--glass2);border-radius:12px;overflow:hidden}table.dp-tab th,table.dp-tab td{padding:8px 14px;border:1px solid var(--line);font-weight:700}
+</style><link rel="stylesheet" href="town-shell.css?v=20261229-townc10games"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script><style>
+/* Pilot game journey styles (Class 8 Ch.1) — theme-aware, phone-first */
+.card{justify-content:flex-start;padding:16px 16px 14px}
+.sub{color:var(--mut);font-weight:600;margin:.2em 0 .6em}
+.map{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:6px 0 4px}
+@media(min-width:640px){.map{grid-template-columns:repeat(4,1fr)}}
+.place{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;color:var(--ink);
+  background:var(--glass2);border:1px solid var(--line);border-radius:16px;padding:12px 8px;margin:0;
+  box-shadow:0 8px 22px rgba(10,16,60,.10)}
+.place:hover{border-color:var(--acc)}
+.place-icon{font-size:1.7rem;line-height:1.1}
+.place-name{font-weight:800;font-size:.95rem;line-height:1.2}
+.place small{color:var(--mut);font-weight:600;font-size:.76rem;line-height:1.25}
+.place-stars{font-size:.85rem;letter-spacing:2px}
+.stage-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800}
+.stage-count{color:var(--mut);font-size:.85rem;white-space:nowrap}
+.pbar{height:9px;border-radius:99px;background:var(--glass2);border:1px solid var(--line);overflow:hidden;margin:8px 0 4px}
+.pfill{height:100%;background:var(--grad);border-radius:99px;transition:width .4s}
+.step-title{margin:.35em 0 .1em;font-size:1.18rem}
+.prompt{margin:.2em 0 .4em;font-size:1.02rem}
+.arena{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0 2px}
+.arena-view{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.eq{font-weight:700;font-size:1rem;line-height:1.45}
+.eq small{color:var(--mut);font-weight:600}
+.tgrid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;width:min(228px,68vw);aspect-ratio:1}
+.tgrid-rect{width:min(300px,80vw);aspect-ratio:8/6}
+.tile{border-radius:22%;background:linear-gradient(145deg,#22c55e,#15803d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);animation:tilepop .35s both}
+.tile-new{background:linear-gradient(145deg,#fb923c,#ea580c)}
+@keyframes tilepop{from{transform:scale(.4);opacity:0}}
+.cube{position:relative;width:190px;height:168px;margin:26px 0 0 -30px}
+.clayer{position:absolute;left:34px;bottom:6px;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;width:118px;aspect-ratio:1}
+.ctile{border-radius:18%;background:linear-gradient(145deg,#38bdf8,#2563eb);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.chips{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 10px;
+  border-radius:13px;font-weight:800;font-size:1.15rem;color:var(--ink);background:var(--glass2);
+  border:2px solid var(--line)}
+.chip-btn{margin:0;box-shadow:none}
+.chip-paired{background:linear-gradient(145deg,#22c55e,#15803d);color:#fff;border-color:transparent}
+.chip-lonely{background:linear-gradient(145deg,#fb923c,#ea580c);color:#fff;border-color:transparent;animation:pulse 1.1s infinite}
+.chip-sel{border-color:var(--acc);transform:scale(1.12)}
+.chip-x{color:var(--mut);font-weight:800}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.nline{position:relative;width:min(420px,88vw);height:74px;margin-top:6px}
+.nline-bar{position:absolute;left:4%;right:4%;top:34px;height:6px;border-radius:99px;background:var(--grad)}
+.nline-end{position:absolute;top:44px;font-weight:800;line-height:1.15}
+.nline-end small{color:var(--mut);font-weight:700}
+.nline-mark{position:absolute;top:0;transform:translateX(-50%);font-weight:800;color:var(--acc);line-height:1.15}
+.opts{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;width:100%}
+.opt{min-width:104px;padding:13px 16px;margin:0;font-size:1.05rem;color:var(--ink);
+  background:var(--glass2);border:2px solid var(--line);border-radius:15px;box-shadow:0 6px 16px rgba(10,16,60,.10)}
+.opt:hover{border-color:var(--acc)}
+.opt-ok{background:linear-gradient(145deg,#22c55e,#15803d)!important;color:#fff!important;border-color:transparent!important;opacity:1!important}
+.opt-bad{opacity:.4}
+.stone{min-width:58px;border-radius:46% 54% 52% 48%/54% 46% 54% 46%}
+.stone-on{background:linear-gradient(145deg,#f59e0b,#d97706)!important;color:#fff!important;border-color:transparent!important}
+.stepper{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.step-btn{width:52px;height:52px;margin:0;padding:0;font-size:1.6rem;border-radius:50%}
+.step-val{font-weight:800;font-size:1.15rem;min-width:92px}
+.check-btn{margin:0;padding:13px 20px;font-size:1.02rem}
+.controls{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;min-height:50px}
+.next-btn{margin:0;padding:13px 26px;font-size:1.05rem;background:linear-gradient(135deg,#16a34a,#2563eb)}
+.hint-btn{margin:0;color:var(--ink);background:var(--glass2);border:1px solid var(--line);box-shadow:none}
+.recap{background:var(--glass2);border:1px solid var(--line);border-left:6px solid #16a34a;border-radius:14px;padding:12px 14px;text-align:left}
+.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none;z-index:9998}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+#msg{min-height:2.4em}
+@media(max-width:560px){
+  .card{padding:13px 11px 11px}
+  .place{padding:9px 6px}.place-icon{font-size:1.45rem}.place-name{font-size:.88rem}
+  .opt{min-width:92px;padding:12px 12px}
+  .cube{width:170px;height:150px}
+  .prompt{font-size:.98rem}
+}
+@media(prefers-reduced-motion:reduce){.tile,.chip-lonely,.pop{animation:none}.pfill{transition:none}}
+/* compact phone fit: play screen without scrolling */
+.card{flex:1;justify-content:center}
+@media(max-width:560px){
+  main{padding:8px 9px 10px}
+  .dp-brand{padding:6px 9px;margin-bottom:7px}
+  #hud{flex-wrap:nowrap;padding:6px 7px}
+  #hud>span{flex-wrap:nowrap;gap:5px}
+  .back{font-size:.78rem;padding:8px 7px}
+  #home{padding:8px 9px;font-size:.9rem}
+  #st{font-size:.85rem;padding:6px 8px;white-space:nowrap}
+  .dp-howto{padding:8px 12px;margin:7px 0}
+  .dp-howto summary{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card{margin:8px 0 8px;padding:12px 11px 10px}
+  #g h2{font-size:1.32rem;line-height:1.25}
+  .sub{font-size:.9rem}
+  .map{gap:7px}
+  .place{padding:7px 5px;gap:0}
+  .place-icon{font-size:1.25rem}
+  .place-name{font-size:.85rem}
+  .place small{font-size:.7rem}
+  .place-stars{font-size:.75rem}
+  .wide{padding:11px 14px;margin:7px 5px}
+  .tgrid{width:min(196px,56vw)}
+  .tgrid-rect{width:min(280px,78vw)}
+  .step-btn{width:46px;height:46px}
+  .check-btn{padding:11px 16px}
+  .controls{min-height:44px;margin-top:7px}
+  .chip{min-width:48px;height:48px}
+  .cube{height:140px;margin-top:20px}
+  #msg{min-height:2.2em;padding:8px 12px}
+}
+@media(max-width:560px){.dp-brand{margin-bottom:6px}.card{margin:6px 0 7px}#msg{min-height:2em}}
+@media(min-width:561px){.cube{height:150px;margin-top:20px}.card{padding:14px 16px 12px}}
+@media(max-width:560px){main{padding-bottom:6px}.dp-howto{margin:6px 0}}
+.finish-emo{font-size:2.5rem;line-height:1.15}
+.nline-end{text-align:left}.nline-end:last-child{text-align:right}
+@media(max-width:560px){.finish-emo{font-size:2.1rem}.recap{padding:10px 12px;font-size:.95rem}}
+</style></head><body><main>
 <div class="dp-brand"><img src="images/dp-logo.svg" alt="DP MATH WORLD logo"><span><span class="dp-brand-name">DP MATH WORLD</span><br><span class="dp-brand-sub">🏘️ Maths Town · Maths Made Easy</span></span><button type="button" class="dp-theme-btn" aria-label="Switch theme">☀️</button></div>
 <div id="hud"><span><a class="back" href="./#portal">← Class 10 Chapters</a><button id="home">🏠 Town</button></span><span id="st"></span></div>
-<details class="dp-howto"><summary>▶ How to play — Progression Town</summary><p>Tap a place or level to start. Follow the picture and the question, then tap your answer. Correct answers earn coins and stars; wrong answers lose a heart. Finish the level to collect your stars, then try the next place!</p><p class="dp-howto-ml">സ്ക്രീനിലെ നിർദ്ദേശം വായിച്ച്, game ചോദിക്കുന്നതുപോലെ ഉത്തരം തിരഞ്ഞെടുക്കുകയോ ഉണ്ടാക്കുകയോ ചെയ്യൂ. ഓരോ നീക്കത്തിനും ശേഷം വരുന്ന message ശ്രദ്ധിക്കൂ. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
+<details class="dp-howto"><summary>▶ How to play — Staircase Town</summary><p>Travel through 8 places in Staircase Town. First watch or build the picture, then play the guided move, then solve on your own. Correct moves earn coins; wrong moves lose a heart (💡 Hint is always free). Finish a place to collect up to ⭐⭐⭐, then try the next place. Replay any place for new numbers!</p><p class="dp-howto-ml">8 സ്ഥലങ്ങളിലൂടെ സഞ്ചരിക്കൂ. ആദ്യം ചിത്രം കണ്ടു/ഉണ്ടാക്കി പഠിക്കൂ, പിന്നെ guided ആയി കളിക്കൂ, പിന്നെ സ്വന്തമായി ചെയ്യൂ. ശരിയായാൽ coins, തെറ്റിയാൽ ഒരു heart പോകും (💡 Hint സൗജന്യമാണ്). ഓരോ സ്ഥലവും തീർത്താൽ ⭐⭐⭐ വരെ കിട്ടും. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
 </main><script>
-const $=i=>document.getElementById(i),g=$('g');
-let coins=0,hearts=3,at=0,n=0,stars=[0,0,0,0];
-try{const s=JSON.parse(localStorage.getItem('dpMathsTown5_v1')||localStorage.getItem('town5'));if(s){coins=s.c;stars=s.s}}catch(e){}
-const hud=()=>$('st').textContent='🪙 '+coins+'  '+'❤️'.repeat(hearts),say=t=>$('msg').innerHTML=t;
-function add(h,tag='div',cls,fn){const e=document.createElement(tag);e.innerHTML=h;if(cls)e.className=cls;if(fn)e.onclick=fn;g.append(e);return e}
-const places=[['🏟️ Stadium Seats','Common difference'],['🐷 Piggy Bank','nth term'],['🛺 Auto Ride','Which term?'],['🪵 Log Yard','Sum of n terms']];
-function town(){hearts=3;hud();say('');g.innerHTML='<h2>Maths Town 5</h2>Arithmetic Progressions';places.forEach(([a,c],i)=>add(a+'<br><small>'+c+' '+'⭐'.repeat(stars[i])+'</small>','button','wide',()=>{at=i;n=0;hearts=3;next()}));add('➡️ Chapter 6: Triangles','button','wide',()=>{location.href='maths-town-chapter-6.html'});add('⬅️ Chapter 4: Quadratic Equations','button','wide',()=>{location.href='maths-town-chapter-4.html'})}
-function miss(t){hearts--;hud();say('❌ '+t);if(!hearts){g.innerHTML='💪 So close! You can do it.<br>';add('Try again','button','',()=>{n=0;hearts=3;next()})}}
-function done(t){coins+=20;hud();say('✅ '+t);g.querySelectorAll('button').forEach(b=>b.disabled=true);n++;
-add(n<3?'Next':'Finish','button','wide',()=>{if(n<3)return next();stars[at]=Math.max(stars[at],hearts);try{localStorage.setItem('dpMathsTown5_v1',JSON.stringify({c:coins,s:stars}))}catch(e){}town()})}
-function next(){g.innerHTML='';say('');hud();[seats,piggy,auto,logs][at]()}
-function pick(q,opts,ans,ok,tip){add(q);opts.forEach(o=>add(o,'button','',()=>o===ans?done(ok):miss(tip)))}
-function seats(){const [a,o,x,d]=[['12, 15, 18, 21',[23,24,25],24,3],['40, 36, 32, 28',[22,24,26],24,-4],['7, 13, 19, 25',[30,31,32],31,6]][n];pick('Seats in each row:<div class="num">'+a+', …</div>How many seats in the next row?',o,x,'Common difference d = '+d,'Subtract one row from the next.')}
-function piggy(){const [a,d,k,o,x]=[[50,20,10,[210,230,250],230],[100,50,12,[650,700,600],650],[25,15,20,[325,295,310],310]][n];pick('🐷 You save ₹'+a+' in month 1, then ₹'+d+' more each month than the month before. How much do you save in month '+k+'?',o,x,'aₙ = '+a+' + ('+k+' − 1) × '+d+' = ₹'+x,'Use aₙ = a + (n − 1)d.')}
-function auto(){const [a,d,T,o,x]=[[30,12,150,[10,11,12],11],[40,15,190,[11,12,10],11],[25,10,175,[15,17,16],16]][n];pick('🛺 The first km costs ₹'+a+'. Each extra km costs ₹'+d+'. You paid ₹'+T+'. How many km did you ride?',o,x,T+' = '+a+' + (n − 1) × '+d+', so n = '+x,'Put the fare in aₙ and solve for n.')}
-function logs(){const [q,o,x,w]=[['Logs are stacked with 20 at the bottom, then 19, 18 and so on for 5 rows. How many logs?',[90,95,100],90,'S = 5/2 × (20 + 16) = 90'],['Cups are stacked 1, 2, 3 … up to 10 in a row. How many cups?',[45,55,65],55,'S = 10/2 × (1 + 10) = 55'],['A hall has 10 seats in row 1, 12 in row 2 and so on for 15 rows. How many seats?',[340,380,360],360,'S = 15/2 × (20 + 14 × 2) = 360']][n];pick('🪵 '+q,o,x,w,'Use Sₙ = n/2 × (first + last).')}
+/* DP MATH WORLD Maths Town game journey Class 10 Chapter 5: Arithmetic Progressions (2026-12-29) pilot pattern */
+const $ = i => document.getElementById(i), g = $('g');
+let coins = 0, hearts = 3, stars = [0,0,0,0,0,0,0,0];
+let stageIdx = 0, stepIdx = 0, steps = [], tried = false, solved = false, replayStage = false;
+try {
+  const s = JSON.parse(localStorage.getItem('dpClass10Town5_v1') || localStorage.getItem('dpClass10Town5_v1'));
+  if (s) { coins = s.c || 0; if (s.v === 2 && Array.isArray(s.s)) stars = stars.map((_, i) => s.s[i] || 0); }
+} catch (e) {}
+const hud = () => $('st').textContent = '🪙 ' + coins + '  ' + '❤️'.repeat(Math.max(hearts, 0));
+const say = t => $('msg').innerHTML = t;
+function add(h, tag = 'div', cls, fn, parent) {
+  const e = document.createElement(tag); e.innerHTML = h;
+  if (cls) e.className = cls; if (fn) e.onclick = fn;
+  (parent || g).append(e); return e;
+}
+function save() { try { localStorage.setItem('dpClass10Town5_v1', JSON.stringify({ c: coins, s: stars, v: 2 })); } catch (e) {} }
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function shuffle(a) { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
+function confetti(n) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i = 0; i < (n || 14); i++) {
+    const e = document.createElement('span'); e.className = 'pop';
+    e.textContent = ['🎉', '⭐', '🪙', '🌱'][i % 4];
+    e.style.left = Math.random() * 92 + 'vw'; e.style.animationDelay = Math.random() / 2 + 's';
+    document.body.append(e); setTimeout(() => e.remove(), 2600);
+  }
+}
+
+/* ---------- visual builders (the teaching pictures) ---------- */
+function tileGrid(n, mode) {
+  // mode: 'border' highlights the newest L-shaped border; 'plain' all tiles
+  let cells = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    const border = mode === 'border' && (r === n - 1 || c === n - 1);
+    cells += '<span class="tile' + (border ? ' tile-new' : '') + '"></span>';
+  }
+  return '<div class="tgrid" style="--n:' + n + '" aria-hidden="true">' + cells + '</div>';
+}
+function cubeView(edge, layers) {
+  layers = layers == null ? edge : layers;
+  let out = '<div class="cube" aria-hidden="true">';
+  for (let l = 0; l < layers; l++) {
+    let cells = '';
+    for (let i = 0; i < edge * edge; i++) cells += '<span class="ctile"></span>';
+    out += '<div class="clayer" style="--n:' + edge + ';transform:translate(' + (l * 13) + 'px,' + (-l * 13) + 'px);opacity:' + (0.45 + 0.55 * (l + 1) / Math.max(layers, 1)) + '">' + cells + '</div>';
+  }
+  return out + '</div>';
+}
+function chips(factors, paired, selected) {
+  return '<div class="chips">' + factors.map((f, i) =>
+    '<span class="chip' + (paired && paired[i] ? ' chip-paired' : '') + (selected === i ? ' chip-sel' : '') + '">' + f + '</span>').join('<span class="chip-x">×</span>') + '</div>';
+}
+function numberLine(loSq, hiSq, mark, lo, hi) {
+  const pos = Math.round((mark - loSq) / (hiSq - loSq) * 100);
+  return '<div class="nline" aria-hidden="true"><div class="nline-bar"></div>' +
+    '<span class="nline-end" style="left:0">' + lo + '<br><small>' + lo + '²=' + loSq + '</small></span>' +
+    '<span class="nline-mark" style="left:max(28px,min(calc(100% - 28px),' + pos + '%))">▼<br>√' + mark + '</span>' +
+    '<span class="nline-end" style="right:0">' + hi + '<br><small>' + hi + '²=' + hiSq + '</small></span></div>';
+}
+const eq = t => '<div class="eq">' + t + '</div>';
+
+/* ---------- step interaction helpers ---------- */
+function choiceStep(arena, api, options) {
+  const box = add('', 'div', 'opts', null, arena);
+  shuffle(options).forEach(o => {
+    const b = add(o.t, 'button', 'opt', () => {
+      if (solved) return;
+      if (o.ok) { b.classList.add('opt-ok'); box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(o.why); }
+      else { b.disabled = true; b.classList.add('opt-bad'); api.bad(o.why || 'Look at the picture again and try another one.'); }
+    }, box);
+  });
+}
+function stepperStep(arena, api, cfg) {
+  // cfg: start, min, max, target, render(v)->html, checkWhy(v)->msg, tooLow, tooHigh
+  let v = cfg.start;
+  const view = add('', 'div', 'arena-view', null, arena);
+  const row = add('', 'div', 'stepper', null, arena);
+  const minus = add('−', 'button', 'step-btn', () => { if (!solved && v > cfg.min) { v--; paint(); } }, row);
+  minus.setAttribute('aria-label', 'Decrease');
+  const val = add('', 'span', 'step-val', null, row);
+  const plus = add('+', 'button', 'step-btn', () => { if (!solved && v < cfg.max) { v++; paint(); } }, row);
+  plus.setAttribute('aria-label', 'Increase');
+  add(cfg.checkLabel || '✔ Check my build', 'button', 'check-btn', () => {
+    if (solved) return;
+    if (v === cfg.target) api.ok(cfg.checkWhy(v));
+    else api.bad(v < cfg.target ? cfg.tooLow(v) : cfg.tooHigh(v));
+  }, row);
+  function paint() { val.textContent = cfg.valLabel ? cfg.valLabel(v) : v; view.innerHTML = cfg.render(v); }
+  paint();
+}
+function multiStep(arena, api, items, correct, whyOk, whyBad) {
+  const chosen = new Set();
+  const box = add('', 'div', 'opts opts-stones', null, arena);
+  shuffle(items).forEach(v => {
+    const b = add(String(v), 'button', 'opt stone', () => {
+      if (solved) return;
+      if (chosen.has(v)) { chosen.delete(v); b.classList.remove('stone-on'); }
+      else { chosen.add(v); b.classList.add('stone-on'); }
+    }, box);
+  });
+  add('✔ Check my stones', 'button', 'check-btn', () => {
+    if (solved) return;
+    const ok = chosen.size === correct.length && correct.every(v => chosen.has(v));
+    if (ok) { box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(whyOk); }
+    else api.bad(whyBad);
+  }, arena);
+}
+function demoStep(arena, api, html, btnLabel) {
+  add(html, 'div', 'arena-view', null, arena);
+  add(btnLabel || 'I see it — my turn ▶', 'button', 'check-btn', () => { if (!solved) api.ok(''); }, arena);
+}
+
+/* ---------- the 8 places ---------- */
+
+function bars(pairs){const mx=Math.max(...pairs.map(p=>p[1]),1);return '<div class="bars">'+pairs.map(p=>'<div class="bar-row"><span class="bar-lab">'+p[0]+'</span><span class="bar-track"><span class="bar-fill" style="display:block;width:'+Math.max(4,Math.round(p[1]/mx*100))+'%"></span></span><span class="bar-val">'+p[1]+'</span></div>').join('')+'</div>'}
+function rectView(w,h,lw,lh){const dw=Math.min(w,12),dh=Math.min(h,10);let c='';for(let i=0;i<dw*dh;i++)c+='<span class="rcell"></span>';return '<div class="rgrid" style="grid-template-columns:repeat('+dw+',26px)">'+c+'</div>'+eq((lw||w)+' × '+(lh||h))}
+function shapeView(kind,labels){const P={parallelogram:'70,30 270,30 310,150 110,150',rhombus:'190,15 320,90 190,165 60,90',kite:'190,10 290,80 190,175 90,80',trapezium:'110,35 270,35 320,150 60,150',triangle:'190,20 320,160 60,160',rectangle:'70,35 310,35 310,150 70,150',square:'110,20 270,20 270,165 110,165'};const pts=P[kind]||P.rectangle;return '<div class="shapebox"><svg viewBox="0 0 380 190" role="img" aria-label="'+kind+'"><polygon points="'+pts+'" fill="rgba(124,58,237,.28)" stroke="#e91e63" stroke-width="4" stroke-linejoin="round"/></svg><div class="shape-lab">'+(labels||kind)+'</div></div>'}
+function seqView(items,hl){return '<div class="seqrow">'+items.map((x,i)=>'<span class="seqchip'+(i===hl?' hl':'')+'">'+x+'</span>').join('')+'</div>'}
+function tableView(rows){return '<table class="dp-tab">'+rows.map((r,i)=>'<tr>'+r.map(c=>i?'<td>'+c+'</td>':'<th>'+c+'</th>').join('')+'</tr>').join('')+'</table>'}
+
+
+const STAGES = [
+{icon:"\ud83e\ude9c",name:"First Steps Landing",concept:"AP: equal difference d between terms",recap:"In an AP each term adds the same common difference d.",steps:()=>[{title:"Equal steps",hint:"Same jump every time.",prompt:"3, 7, 11, 15, \u2026 each step +4. That fixed jump is the <b>common difference d</b>.",render:(a,api)=>{demoStep(a,api,seqView(['3','+4 → 7','+4 → 11','+4 → 15','d = 4'],4)+eq('AP = list where <b>difference between consecutive terms is constant</b>.'))}},{title:"Guided steps",hint:"Subtract neighbours.",prompt:"AP 5, 9, 13, 17\u2026 d = ?",render:(a,api)=>{choiceStep(a,api,[{t:"4",ok:true,why:"9\u22125=4, 13\u22129=4 \u2714"},{t:"5",ok:false,why:"d is the jump, not first term."},{t:"9",ok:false,why:"Subtract consecutive terms."}])}},{title:"Build the next term",hint:"Add d = 6.",prompt:"AP 2, 8, 14, \u2026 set the next term!",render:(a,api)=>{stepperStep(a,api,{start:pick([10, 16, 23]),min:10,max:30,target:20,valLabel:v=>v+"",render:v=>seqView(['2','8','14','?'],3)+eq('Your build: <b>'+v+""+'</b>'),checkWhy:()=>"14+6=20 \u2714",tooLow:v=>"Add 6 to 14.",tooHigh:v=>"14+6=20 exactly."})}},{title:"Landing challenge",hint:"Constant difference?",prompt:"AP or not?",render:(a,api)=>{const q=pick([{q:"Which is an <b>AP</b>?",opts:[{t:"4, 7, 10, 13",ok:true,why:"d=3 constant \u2714"},{t:"4, 7, 11, 16",ok:false,why:"Differences 3,4,5."},{t:"2, 4, 8, 16",ok:false,why:"Doubling, not adding."}]},{q:"d of <b>10, 7, 4, 1</b>?",opts:[{t:"\u22123",ok:true,why:"Decreasing by 3 \u2714"},{t:"3",ok:false,why:"Sign: later \u2212 earlier."},{t:"7",ok:false,why:"Subtract neighbours."}]},{q:"Next term of <b>1, 4, 7, 10</b>?",opts:[{t:"13",ok:true,why:"d=3 \u2714"},{t:"12",ok:false,why:"10+3."},{t:"14",ok:false,why:"10+3=13."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}}]},
+{icon:"\ud83d\udd22",name:"nth Term Tower",concept:"a\u2099 = a + (n\u22121)d",recap:"nth term: start a, add d exactly (n\u22121) times.",steps:()=>[{title:"Jump to any floor",hint:"(n\u22121) jumps from the first term.",prompt:"AP 3,7,11,\u2026 10th term: 3 + 9\u00d74 = 39. Nine jumps, not ten!",render:(a,api)=>{demoStep(a,api,seqView(['a = 3','d = 4','a₁₀ = 3 + 9×4','a₁₀ = 39'],3)+eq('<b>aₙ = a + (n − 1)d</b>'))}},{title:"Guided tower climb",hint:"a=5,d=3,n=6: 5+5\u00d73.",prompt:"6th term of 5, 8, 11, \u2026?",render:(a,api)=>{choiceStep(a,api,[{t:"20",ok:true,why:"5+15=20 \u2714"},{t:"23",ok:false,why:"That is 7th term \u2014 (n\u22121) jumps."},{t:"18",ok:false,why:"5+5\u00d73=20."}])}},{title:"Build the 15th term",hint:"2 + 14\u00d75.",prompt:"AP 2,7,12,\u2026 set 15th term!",render:(a,api)=>{stepperStep(a,api,{start:pick([40, 56, 73]),min:40,max:90,target:72,valLabel:v=>v+"",render:v=>seqView(['a=2, d=5','a₁₅ = 2 + 14×5'],1)+eq('Your build: <b>'+v+""+'</b>'),checkWhy:()=>"2+70=72 \u2714",tooLow:v=>"14 jumps of 5.",tooHigh:v=>"2+70=72 exactly."})}},{title:"Tower challenge",hint:"(n\u22121) jumps!",prompt:"nth terms!",render:(a,api)=>{const q=pick([{q:"10th term of <b>1,4,7,\u2026</b>?",opts:[{t:"28",ok:true,why:"1+9\u00d73 \u2714"},{t:"31",ok:false,why:"9 jumps, not 10."},{t:"25",ok:false,why:"1+27."}]},{q:"a=10,d=\u22122. 5th term?",opts:[{t:"2",ok:true,why:"10+4\u00d7(\u22122) \u2714"},{t:"0",ok:false,why:"4 jumps."},{t:"18",ok:false,why:"d negative."}]},{q:"Which term of 3,8,13\u2026 is 78?",opts:[{t:"16th",ok:true,why:"3+(n\u22121)5=78 \u2192 n=16 \u2714"},{t:"15th",ok:false,why:"15th is 73."},{t:"17th",ok:false,why:"17th is 83."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}}]},
+{icon:"\ud83e\uddee",name:"Sum Staircase Hall",concept:"S\u2099 = n/2 [2a + (n\u22121)d] = n/2 (first+last)",recap:"Pair first+last: every pair sums the same; S\u2099 = n/2 \u00d7 (first+last).",steps:()=>[{title:"Pairing the steps",hint:"First+last = second+second-last = \u2026",prompt:"1+2+\u2026+10: pairs (1,10),(2,9)\u2026 five pairs of 11 \u2192 55.",render:(a,api)=>{demoStep(a,api,seqView(['1+10=11','2+9=11','5 pairs','S = 5×11 = 55'],3)+eq('<b>Sₙ = n/2 × (first + last)</b>'))}},{title:"Guided pairing",hint:"10 terms, first 2 last 29.",prompt:"Sum of AP with 10 terms, first 2, last 29?",render:(a,api)=>{choiceStep(a,api,[{t:"155",ok:true,why:"10/2 \u00d7 31 = 155 \u2714"},{t:"310",ok:false,why:"Halve: pairs count n/2."},{t:"31",ok:false,why:"Multiply by number of pairs."}])}},{title:"Build the sum 1 to 20",hint:"20/2 \u00d7 21.",prompt:"Set 1+2+\u2026+20!",render:(a,api)=>{stepperStep(a,api,{start:pick([100, 166, 233]),min:100,max:300,target:210,valLabel:v=>v+"",render:v=>seqView(['pairs: 10','each pair 21'],1)+eq('Your build: <b>'+v+""+'</b>'),checkWhy:()=>"10\u00d721=210 \u2714",tooLow:v=>"10 pairs of 21.",tooHigh:v=>"210 exactly."})}},{title:"Hall challenge",hint:"n/2 \u00d7 (first+last).",prompt:"Sums!",render:(a,api)=>{const q=pick([{q:"Sum of first 10 even numbers 2..20?",opts:[{t:"110",ok:true,why:"5\u00d722 \u2714"},{t:"100",ok:false,why:"5 pairs of 22."},{t:"220",ok:false,why:"Halve."}]},{q:"AP 3,6,9\u2026 sum of 5 terms?",opts:[{t:"45",ok:true,why:"5/2\u00d7(3+15)=45 \u2714"},{t:"30",ok:false,why:"Last term 15."},{t:"75",ok:false,why:"n/2 factor."}]},{q:"Sum 1+2+\u2026+100?",opts:[{t:"5050",ok:true,why:"50\u00d7101 \u2714"},{t:"5000",ok:false,why:"50\u00d7101."},{t:"10100",ok:false,why:"Halve."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}}]},
+{icon:"\ud83d\udd0d",name:"Missing Term Workshop",concept:"find a and d from given terms",recap:"Two term equations \u2192 solve for a and d.",steps:()=>[{title:"Working backwards",hint:"Subtract term equations to get d.",prompt:"a\u2083=16, a\u2087=28: difference 12 over 4 steps \u2192 d=3, then a=10.",render:(a,api)=>{demoStep(a,api,seqView(['a+2d=16','a+6d=28','4d=12 → d=3','a=10'],3)+eq('Gap between terms ÷ gap in positions = <b>d</b>.'))}},{title:"Guided backwards",hint:"a\u2085\u2212a\u2082 = 3d.",prompt:"AP: 2nd term 8, 5th term 17. d?",render:(a,api)=>{choiceStep(a,api,[{t:"3",ok:true,why:"9 over 3 steps \u2714"},{t:"9",ok:false,why:"Divide by 3 steps."},{t:"5",ok:false,why:"17\u22128=9, /3."}])}},{title:"Build d",hint:"(40\u221210) over 5 steps.",prompt:"a\u2082=10, a\u2087=40. Set d!",render:(a,api)=>{stepperStep(a,api,{start:pick([0, 4, 9]),min:0,max:12,target:6,valLabel:v=>v+"",render:v=>seqView(['5 steps','rise 30'],1)+eq('Your build: <b>'+v+""+'</b>'),checkWhy:()=>"d=6 \u2714",tooLow:v=>"30/5.",tooHigh:v=>"6 exactly."})}},{title:"Workshop challenge",hint:"Rise \u00f7 steps.",prompt:"Find d!",render:(a,api)=>{const q=pick([{q:"a\u2081=5, a\u2084=20. d?",opts:[{t:"5",ok:true,why:"15/3 \u2714"},{t:"15",ok:false,why:"Divide by 3."},{t:"4",ok:false,why:"15/3=5."}]},{q:"a\u2083=12, a\u2083 is a+2d, a=4. d?",opts:[{t:"4",ok:true,why:"2d=8 \u2714"},{t:"8",ok:false,why:"Halve."},{t:"3",ok:false,why:"2d=8."}]},{q:"Terms 7, ?, 19 (AP). Middle?",opts:[{t:"13",ok:true,why:"Average of neighbours \u2714"},{t:"12",ok:false,why:"(7+19)/2=13."},{t:"14",ok:false,why:"Average."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}}]},
+{icon:"\ud83c\udfe6",name:"Daily Life Bank",concept:"savings, instalments as AP",recap:"Equal monthly savings/instalments form an AP.",steps:()=>[{title:"Saving every month",hint:"Same increase each month.",prompt:"Save \u20b9100, then \u20b9150, \u20b9200\u2026 d=50. 12th month: 100+11\u00d750=\u20b9650.",render:(a,api)=>{demoStep(a,api,bars([['M1',100],['M2',150],['M3',200],['M4',250]])+eq('Equal increase → AP. Use aₙ for a month, Sₙ for total saved.'))}},{title:"Guided savings",hint:"a=200,d=50,n=6.",prompt:"Save \u20b9200 first month, +\u20b950 monthly. 6th month?",render:(a,api)=>{choiceStep(a,api,[{t:"\u20b9450",ok:true,why:"200+5\u00d750 \u2714"},{t:"\u20b9500",ok:false,why:"5 jumps."},{t:"\u20b9300",ok:false,why:"200+250."}])}},{title:"Build total saved",hint:"S\u2085 = 5/2\u00d7(100+300).",prompt:"Save 100,150,200,250,300. Set total!",render:(a,api)=>{stepperStep(a,api,{start:pick([500, 833, 1167]),min:500,max:1500,target:1000,valLabel:v=>v+" \u20b9",render:v=>seqView(['5 terms','first 100, last 300'],1)+eq('Your build: <b>'+v+" \u20b9"+'</b>'),checkWhy:()=>"5/2\u00d7400=\u20b91000 \u2714",tooLow:v=>"Pairs sum 400.",tooHigh:v=>"\u20b91000 exactly."})}},{title:"Bank challenge",hint:"AP in daily life.",prompt:"Money APs!",render:(a,api)=>{const q=pick([{q:"Instalments 1000, 1100, 1200\u2026 10th?",opts:[{t:"\u20b91900",ok:true,why:"1000+9\u00d7100 \u2714"},{t:"\u20b92000",ok:false,why:"9 jumps."},{t:"\u20b911000",ok:false,why:"That is nearer total."}]},{q:"Rows of seats 10,12,14\u2026 8th row?",opts:[{t:"24",ok:true,why:"10+7\u00d72 \u2714"},{t:"26",ok:false,why:"7 jumps."},{t:"18",ok:false,why:"10+14."}]},{q:"Penalty \u20b9200, +\u20b950/day. Day 5?",opts:[{t:"\u20b9400",ok:true,why:"200+4\u00d750 \u2714"},{t:"\u20b9450",ok:false,why:"4 jumps."},{t:"\u20b9250",ok:false,why:"200+200."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}}]},
+{icon:"\ud83c\udfaf",name:"Last Term Lookout",concept:"last term l = a+(n\u22121)d; S\u2099=n/2(a+l)",recap:"Know last term? Sum needs only first, last, count.",steps:()=>[{title:"From both ends",hint:"First and last fix the sum.",prompt:"AP 5,9,\u2026,45: d=4, terms n: 45=5+(n\u22121)4 \u2192 n=11. Sum=11/2\u00d750=275.",render:(a,api)=>{demoStep(a,api,seqView(['5, 9, …, 45','n = 11 terms','S = 11/2 × 50 = 275'],2)+eq('<b>Sₙ = n/2 (a + l)</b> where l = last term.'))}},{title:"Guided lookout",hint:"Count terms first.",prompt:"AP 2,5,\u2026,29: number of terms?",render:(a,api)=>{choiceStep(a,api,[{t:"10",ok:true,why:"29=2+(n\u22121)3 \u2192 n=10 \u2714"},{t:"9",ok:false,why:"(29\u22122)/3=9 jumps +1."},{t:"27",ok:false,why:"Divide by d."}])}},{title:"Build the term count",hint:"(50\u22125)/5 + 1.",prompt:"AP 5,10,\u2026,50. Set number of terms!",render:(a,api)=>{stepperStep(a,api,{start:pick([5, 8, 12]),min:5,max:15,target:10,valLabel:v=>v+" terms",render:v=>seqView(['jumps = 9','terms = jumps + 1'],1)+eq('Your build: <b>'+v+" terms"+'</b>'),checkWhy:()=>"10 terms \u2714",tooLow:v=>"Terms = jumps + 1.",tooHigh:v=>"10 exactly."})}},{title:"Lookout challenge",hint:"Jumps + 1 = terms.",prompt:"Count and sum!",render:(a,api)=>{const q=pick([{q:"Terms in 3,6,\u2026,30?",opts:[{t:"10",ok:true,why:"9 jumps +1 \u2714"},{t:"9",ok:false,why:"Add 1."},{t:"27",ok:false,why:"Divide by d=3."}]},{q:"Sum 5+10+\u2026+50?",opts:[{t:"275",ok:true,why:"10/2\u00d755 \u2714"},{t:"550",ok:false,why:"Halve."},{t:"55",ok:false,why:"\u00d75 pairs."}]},{q:"Last term: a=7,d=3,n=9?",opts:[{t:"31",ok:true,why:"7+8\u00d73 \u2714"},{t:"34",ok:false,why:"8 jumps."},{t:"27",ok:false,why:"7+24."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}}]},
+{icon:"\u2696\ufe0f",name:"Middle Term Bridge",concept:"arithmetic mean: b = (a+c)/2",recap:"Middle term of three in AP is average of the other two.",steps:()=>[{title:"The middle balances",hint:"Equal gaps both sides.",prompt:"7, 13, 19: 13\u22127=6 and 19\u221213=6. Middle = (7+19)/2 = 13.",render:(a,api)=>{demoStep(a,api,seqView(['7','13','19','gaps 6 and 6'],3)+eq('Three in AP: <b>middle = average of ends</b>.'))}},{title:"Guided bridge",hint:"Average 4 and 20.",prompt:"4, x, 20 in AP. x?",render:(a,api)=>{choiceStep(a,api,[{t:"12",ok:true,why:"(4+20)/2 \u2714"},{t:"10",ok:false,why:"Average is 12."},{t:"16",ok:false,why:"Gaps must match: 8 and 8."}])}},{title:"Build the middle",hint:"(9+25)/2.",prompt:"9, ?, 25 in AP. Set middle!",render:(a,api)=>{stepperStep(a,api,{start:pick([10, 14, 19]),min:10,max:24,target:17,valLabel:v=>v+"",render:v=>seqView(['average of 9 and 25'],0)+eq('Your build: <b>'+v+""+'</b>'),checkWhy:()=>"17, gaps of 8 \u2714",tooLow:v=>"(9+25)/2.",tooHigh:v=>"17 exactly."})}},{title:"Bridge challenge",hint:"Average of ends.",prompt:"Middles!",render:(a,api)=>{const q=pick([{q:"2, x, 14 AP. x?",opts:[{t:"8",ok:true,why:"Average \u2714"},{t:"6",ok:false,why:"(2+14)/2=8."},{t:"10",ok:false,why:"Gaps 6,6."}]},{q:"x, 10, 16 AP. x?",opts:[{t:"4",ok:true,why:"10 is average: (x+16)/2=10 \u2714"},{t:"6",ok:false,why:"Gap is 6, so x=4."},{t:"2",ok:false,why:"10\u22126."}]},{q:"\u22125, x, 5 AP. x?",opts:[{t:"0",ok:true,why:"Average 0 \u2714"},{t:"5",ok:false,why:"Gaps 5,5."},{t:"\u22125",ok:false,why:"Middle is 0."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}}]},
+{icon:"\ud83d\udc51",name:"Boss: Staircase Summit",concept:"a\u2099, S\u2099, d, daily life together",recap:"Boss recap: a\u2099=a+(n\u22121)d; S\u2099=n/2(first+last).",steps:()=>[{title:"Boss gate 1",hint:"a=3,d=7,n=12.",prompt:"12th term of 3,10,17,\u2026?",render:(a,api)=>{choiceStep(a,api,[{t:"80",ok:true,why:"3+11\u00d77 \u2714"},{t:"87",ok:false,why:"11 jumps."},{t:"73",ok:false,why:"3+77."}])}},{title:"Boss gate 2",hint:"20/2\u00d7(5+62)? compute: a=5,d=3,last=62.",prompt:"Sum of 20 terms of 5,8,11,\u2026 Set S\u2082\u2080!",render:(a,api)=>{stepperStep(a,api,{start:pick([400, 566, 733]),min:400,max:900,target:670,valLabel:v=>v+"",render:v=>seqView(['last = 5+19×3 = 62','S = 10 × (5+62)'],1)+eq('Your build: <b>'+v+""+'</b>'),checkWhy:()=>"10\u00d767=670 \u2714",tooLow:v=>"10 pairs \u00d7 67.",tooHigh:v=>"670 exactly."})}},{title:"Boss gate 3",hint:"Which term equals 100?",prompt:"AP 1,6,11,\u2026 term equal to 101?",render:(a,api)=>{choiceStep(a,api,[{t:"21st",ok:true,why:"1+(n\u22121)5=101 \u2192 n=21 \u2714"},{t:"20th",ok:false,why:"20th is 96."},{t:"22nd",ok:false,why:"22nd is 106."}])}},{title:"Boss final strike",hint:"Whole staircase.",prompt:"Final problem!",render:(a,api)=>{const q=pick([{q:"Sum first 15 odd numbers?",opts:[{t:"225",ok:true,why:"15\u00b2 \u2014 sum of first n odds = n\u00b2 \u2714"},{t:"150",ok:false,why:"15/2\u00d730=225."},{t:"240",ok:false,why:"Last odd 29: 15/2\u00d730."}]},{q:"a\u2099=4n+1. d?",opts:[{t:"4",ok:true,why:"Coefficient of n is d \u2714"},{t:"1",ok:false,why:"d=4, a=5."},{t:"5",ok:false,why:"That is a\u2081."}]},{q:"AP sum 10 terms 155, first 2. Last?",opts:[{t:"29",ok:true,why:"5\u00d7(2+l)=155 \u2192 l=29 \u2714"},{t:"31",ok:false,why:"2+l=31."},{t:"15.5",ok:false,why:"Average, not last."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}},{title:"Summit reached",hint:"Equal steps, climbed fully.",prompt:"\ud83c\udfc6 nth term, sum by pairing, AP in daily life \u2014 Staircase Town is yours!",render:(a,api)=>{demoStep(a,api,seqView(['aₙ = a+(n−1)d','Sₙ = n/2(first+last)','d constant'],2))}}]},
+];
+function totalStars() { return stars.reduce((x, y) => x + y, 0); }
+function town() {
+  hearts = 3; hud(); say('');
+  g.innerHTML = '<h2>🪜 Staircase Town</h2>' +
+    '<p class="sub">Chapter 5: Arithmetic Progressions · Climb equal steps through 8 places. ⭐ Board Focus ⭐ ' + totalStars() + ' of 24</p>';
+  const map = add('', 'div', 'map');
+  STAGES.forEach((s, i) => {
+    add('<span class="place-icon">' + s.icon + '</span><span class="place-name">' + (i + 1) + '. ' + s.name + '</span>' +
+        '<small>' + s.concept + '</small><span class="place-stars">' + ('⭐'.repeat(stars[i] || 0) || '☆☆☆') + '</span>',
+      'button', 'place', () => startStage(i), map);
+  });
+  add('⬅️ Chapter 4: Quadratic Equations', 'button', 'wide', () => { location.href = 'maths-town-chapter-4.html'; });
+  add('➡️ Chapter 6: Triangles ⭐', 'button', 'wide', () => { location.href = 'maths-town-chapter-6.html'; });
+}
+function startStage(i) {
+  stageIdx = i; stepIdx = 0; hearts = 3; replayStage = (stars[i] || 0) > 0;
+  steps = STAGES[i].steps();
+  renderStep();
+}
+function renderStep() {
+  tried = false; solved = false; hud(); say('');
+  const s = STAGES[stageIdx], step = steps[stepIdx];
+  g.innerHTML = '';
+  add('<div class="stage-head"><span>' + s.icon + ' ' + s.name + '</span><span class="stage-count">Step ' + (stepIdx + 1) + ' of ' + steps.length + '</span></div>' +
+      '<div class="pbar"><div class="pfill" style="width:' + Math.round(stepIdx / steps.length * 100) + '%"></div></div>' +
+      '<h3 class="step-title">' + step.title + '</h3><p class="prompt">' + step.prompt + '</p>');
+  const arena = add('', 'div', 'arena');
+  const controls = add('', 'div', 'controls');
+  const api = {
+    nudge: t => { if (!solved) say('💡 ' + t); },
+    bad: t => {
+      if (solved) return;
+      tried = true; hearts--; hud(); say('❌ ' + t);
+      if (hearts <= 0) stageFail();
+    },
+    ok: t => {
+      if (solved) return;
+      solved = true;
+      if (t) { coins += (replayStage || tried) ? 5 : 10; hud(); say('✅ ' + t); confetti(12); }
+      const last = stepIdx === steps.length - 1;
+      const b = add(last ? '🏁 Finish ' + s.name : 'Next ▶', 'button', 'next-btn', () => {
+        if (!last) { stepIdx++; renderStep(); } else finishStage();
+      }, controls);
+      b.focus({ preventScroll: true });
+    }
+  };
+  step.render(arena, api);
+  add('💡 Hint', 'button', 'hint-btn', () => { if (!solved) say('💡 ' + step.hint); }, controls);
+}
+function stageFail() {
+  g.innerHTML = '<div class="emo">💪</div><h3>So close!</h3><p>The gate closed, but every builder tries again. Revisit the pictures — they hold the trick.</p>';
+  say('');
+  add('↻ Try ' + STAGES[stageIdx].name + ' again', 'button', 'wide', () => startStage(stageIdx));
+  add('🏠 Back to the town map', 'button', 'wide', town);
+}
+function finishStage() {
+  const s = STAGES[stageIdx];
+  stars[stageIdx] = Math.max(stars[stageIdx] || 0, hearts);
+  save(); hud(); confetti(26);
+  const allDone = stars.every(v => v > 0);
+  g.innerHTML = '<div class="emo finish-emo">' + s.icon + '</div><h3>' + s.name + ' complete! ' + '⭐'.repeat(hearts) + '</h3>' +
+    '<p class="recap">🧠 <b>Remember:</b> ' + s.recap + '</p>' +
+    '<p class="sub">Town stars: ⭐ ' + totalStars() + ' of 24 · 🪙 ' + coins + '</p>';
+  say(allDone ? '🏆 Congratulations! Town complete — you have ' + totalStars() + ' of 24 stars!' :
+                '✅ ' + s.name + ' complete! You have ' + totalStars() + ' of 24 stars.');
+  const next = (stageIdx + 1) % STAGES.length;
+  add('🚀 Next place: ' + STAGES[next].icon + ' ' + STAGES[next].name, 'button', 'wide', () => startStage(next));
+  add('🏠 Town map', 'button', 'wide', town);
+  add('↻ Replay ' + s.name + ' (new numbers!)', 'button', 'wide', () => startStage(stageIdx));
+  if (allDone) add('➡️ Chapter 6: Triangles ⭐', 'button', 'wide', () => { location.href = 'maths-town-chapter-6.html'; });
+}
+
+
 
 // --- No guest mode + Premium chapter gate (Dibin, 2026-12-26/27) ---
 // Chapter 5 is beyond the free first-2 chapters: Payment Mode free
@@ -80,15 +385,6 @@ add('← Class 10 Chapters','button','wide',()=>{location.href='./#portal'})}
 function gateScreen(){const a=readGateAccess();if(a==='full')town();else if(a==='premium')premiumGate();else loginGate()}
 $('home').onclick=gateScreen;
 gateScreen();
-</script><style>.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none}@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}@media(prefers-reduced-motion:reduce){.pop{display:none}}</style>
-<script>
-const done0=done;done=t=>{done0(t);
-const cheer=['Brilliant!','You’re on a roll!','Super solving!','Your town is proud of you!'][Math.floor(Math.random()*4)];
-$('msg').insertAdjacentHTML('afterbegin','🌟 '+cheer+'<br>');
-for(let i=0;i<14;i++){const e=document.createElement('span');e.className='pop';e.textContent=['🎉','⭐','🪙'][i%3];e.style.left=Math.random()*90+'vw';e.style.animationDelay=Math.random()/2+'s';document.body.append(e);setTimeout(()=>e.remove(),2500)}
-const b=g.lastElementChild,f=b.onclick;
-if(/Finish|Close/.test(b.textContent))b.onclick=()=>{const j=(at+1)%places.length;f();const total=stars.reduce((x,y)=>x+y,0);
-const nb=add('🚀 Well done! You have '+total+' of 12 stars.<br>Play next: '+places[j][0],'button','wide',()=>{at=j;n=0;hearts=3;next()});g.prepend(nb)}};
 </script>
-<script src="town-shell.js?v=20261228-townshell1" defer></script><script src="town-audio.js?v=20261229-languages8" defer></script>
+<script src="town-shell.js?v=20261229-townc10games" defer></script><script src="town-audio.js?v=20261229-townc10games" defer></script>
 </body></html>

@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Maths Town 12: Class 10 Surface Areas and Volumes — Surface and Volume Town Game | DP MATH WORLD</title>
+<title>Class 10 Chapter 12: Surface Areas and Volumes — Workshop Town Game | DP MATH WORLD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<meta name="description" content="A town game for CBSE Class 10 surface areas and volumes. Players fill cones, paint toys, pitch tents and measure tanks.">
 <meta name="robots" content="noindex">
+<meta name="claude:search" content="A game journey through 8 places for CBSE Class 10 Surface Areas and Volumes: learn the chapter concepts by playing, guided then independent, with a boss level.">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#0d9488;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#e91e63;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}}
 :root[data-theme=dark]{color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}
 *{box-sizing:border-box}
@@ -37,28 +37,332 @@ button:disabled{opacity:.45;box-shadow:none}
 #msg{font-weight:700;min-height:2.6em;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:10px 14px;backdrop-filter:blur(10px)}
 @media(max-width:560px){#hud{padding:7px 7px}#home{padding:9px 10px}#st{padding:6px 8px;font-size:.92rem}main{padding:10px 10px 14px}.card{padding:18px 12px}button{padding:11px 14px}.back{font-size:.8rem;padding:9px 8px}}
 @media(prefers-reduced-motion:reduce){.emo{animation:none}button{transition:none}}
-.dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}</style><link rel="stylesheet" href="town-shell.css?v=20261228-townshell1"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script></head><body><main>
+.dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}
+.bars{text-align:left;margin:8px auto;max-width:520px}.bar-row{display:flex;align-items:center;gap:8px;margin:6px 0}.bar-lab{width:110px;text-align:right;font-weight:700;font-size:.9em}.bar-track{flex:1;background:var(--glass2);border:1px solid var(--line);border-radius:999px;height:22px;overflow:hidden}.bar-fill{height:100%;background:var(--grad);border-radius:999px;min-width:8px}.bar-val{width:64px;font-weight:800}
+.rgrid{display:grid;gap:3px;justify-content:center;margin:8px auto}.rcell{width:26px;height:26px;border-radius:6px;background:linear-gradient(135deg,rgba(233,30,99,.55),rgba(37,99,235,.55));border:1px solid var(--line)}
+.shapebox{margin:8px auto;max-width:420px}.shapebox svg{width:100%;height:auto;max-height:150px}.shape-lab{font-weight:700;margin-top:4px}
+.seqrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.seqchip{background:var(--glass2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800}.seqchip.hl{background:var(--grad);color:#fff}
+table.dp-tab{margin:8px auto;border-collapse:collapse;background:var(--glass2);border-radius:12px;overflow:hidden}table.dp-tab th,table.dp-tab td{padding:8px 14px;border:1px solid var(--line);font-weight:700}
+</style><link rel="stylesheet" href="town-shell.css?v=20261229-townc10games"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script><style>
+/* Pilot game journey styles (Class 8 Ch.1) — theme-aware, phone-first */
+.card{justify-content:flex-start;padding:16px 16px 14px}
+.sub{color:var(--mut);font-weight:600;margin:.2em 0 .6em}
+.map{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:6px 0 4px}
+@media(min-width:640px){.map{grid-template-columns:repeat(4,1fr)}}
+.place{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;color:var(--ink);
+  background:var(--glass2);border:1px solid var(--line);border-radius:16px;padding:12px 8px;margin:0;
+  box-shadow:0 8px 22px rgba(10,16,60,.10)}
+.place:hover{border-color:var(--acc)}
+.place-icon{font-size:1.7rem;line-height:1.1}
+.place-name{font-weight:800;font-size:.95rem;line-height:1.2}
+.place small{color:var(--mut);font-weight:600;font-size:.76rem;line-height:1.25}
+.place-stars{font-size:.85rem;letter-spacing:2px}
+.stage-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800}
+.stage-count{color:var(--mut);font-size:.85rem;white-space:nowrap}
+.pbar{height:9px;border-radius:99px;background:var(--glass2);border:1px solid var(--line);overflow:hidden;margin:8px 0 4px}
+.pfill{height:100%;background:var(--grad);border-radius:99px;transition:width .4s}
+.step-title{margin:.35em 0 .1em;font-size:1.18rem}
+.prompt{margin:.2em 0 .4em;font-size:1.02rem}
+.arena{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0 2px}
+.arena-view{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.eq{font-weight:700;font-size:1rem;line-height:1.45}
+.eq small{color:var(--mut);font-weight:600}
+.tgrid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;width:min(228px,68vw);aspect-ratio:1}
+.tgrid-rect{width:min(300px,80vw);aspect-ratio:8/6}
+.tile{border-radius:22%;background:linear-gradient(145deg,#22c55e,#15803d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);animation:tilepop .35s both}
+.tile-new{background:linear-gradient(145deg,#fb923c,#ea580c)}
+@keyframes tilepop{from{transform:scale(.4);opacity:0}}
+.cube{position:relative;width:190px;height:168px;margin:26px 0 0 -30px}
+.clayer{position:absolute;left:34px;bottom:6px;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;width:118px;aspect-ratio:1}
+.ctile{border-radius:18%;background:linear-gradient(145deg,#38bdf8,#2563eb);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.chips{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 10px;
+  border-radius:13px;font-weight:800;font-size:1.15rem;color:var(--ink);background:var(--glass2);
+  border:2px solid var(--line)}
+.chip-btn{margin:0;box-shadow:none}
+.chip-paired{background:linear-gradient(145deg,#22c55e,#15803d);color:#fff;border-color:transparent}
+.chip-lonely{background:linear-gradient(145deg,#fb923c,#ea580c);color:#fff;border-color:transparent;animation:pulse 1.1s infinite}
+.chip-sel{border-color:var(--acc);transform:scale(1.12)}
+.chip-x{color:var(--mut);font-weight:800}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.nline{position:relative;width:min(420px,88vw);height:74px;margin-top:6px}
+.nline-bar{position:absolute;left:4%;right:4%;top:34px;height:6px;border-radius:99px;background:var(--grad)}
+.nline-end{position:absolute;top:44px;font-weight:800;line-height:1.15}
+.nline-end small{color:var(--mut);font-weight:700}
+.nline-mark{position:absolute;top:0;transform:translateX(-50%);font-weight:800;color:var(--acc);line-height:1.15}
+.opts{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;width:100%}
+.opt{min-width:104px;padding:13px 16px;margin:0;font-size:1.05rem;color:var(--ink);
+  background:var(--glass2);border:2px solid var(--line);border-radius:15px;box-shadow:0 6px 16px rgba(10,16,60,.10)}
+.opt:hover{border-color:var(--acc)}
+.opt-ok{background:linear-gradient(145deg,#22c55e,#15803d)!important;color:#fff!important;border-color:transparent!important;opacity:1!important}
+.opt-bad{opacity:.4}
+.stone{min-width:58px;border-radius:46% 54% 52% 48%/54% 46% 54% 46%}
+.stone-on{background:linear-gradient(145deg,#f59e0b,#d97706)!important;color:#fff!important;border-color:transparent!important}
+.stepper{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.step-btn{width:52px;height:52px;margin:0;padding:0;font-size:1.6rem;border-radius:50%}
+.step-val{font-weight:800;font-size:1.15rem;min-width:92px}
+.check-btn{margin:0;padding:13px 20px;font-size:1.02rem}
+.controls{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;min-height:50px}
+.next-btn{margin:0;padding:13px 26px;font-size:1.05rem;background:linear-gradient(135deg,#16a34a,#2563eb)}
+.hint-btn{margin:0;color:var(--ink);background:var(--glass2);border:1px solid var(--line);box-shadow:none}
+.recap{background:var(--glass2);border:1px solid var(--line);border-left:6px solid #16a34a;border-radius:14px;padding:12px 14px;text-align:left}
+.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none;z-index:9998}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+#msg{min-height:2.4em}
+@media(max-width:560px){
+  .card{padding:13px 11px 11px}
+  .place{padding:9px 6px}.place-icon{font-size:1.45rem}.place-name{font-size:.88rem}
+  .opt{min-width:92px;padding:12px 12px}
+  .cube{width:170px;height:150px}
+  .prompt{font-size:.98rem}
+}
+@media(prefers-reduced-motion:reduce){.tile,.chip-lonely,.pop{animation:none}.pfill{transition:none}}
+/* compact phone fit: play screen without scrolling */
+.card{flex:1;justify-content:center}
+@media(max-width:560px){
+  main{padding:8px 9px 10px}
+  .dp-brand{padding:6px 9px;margin-bottom:7px}
+  #hud{flex-wrap:nowrap;padding:6px 7px}
+  #hud>span{flex-wrap:nowrap;gap:5px}
+  .back{font-size:.78rem;padding:8px 7px}
+  #home{padding:8px 9px;font-size:.9rem}
+  #st{font-size:.85rem;padding:6px 8px;white-space:nowrap}
+  .dp-howto{padding:8px 12px;margin:7px 0}
+  .dp-howto summary{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card{margin:8px 0 8px;padding:12px 11px 10px}
+  #g h2{font-size:1.32rem;line-height:1.25}
+  .sub{font-size:.9rem}
+  .map{gap:7px}
+  .place{padding:7px 5px;gap:0}
+  .place-icon{font-size:1.25rem}
+  .place-name{font-size:.85rem}
+  .place small{font-size:.7rem}
+  .place-stars{font-size:.75rem}
+  .wide{padding:11px 14px;margin:7px 5px}
+  .tgrid{width:min(196px,56vw)}
+  .tgrid-rect{width:min(280px,78vw)}
+  .step-btn{width:46px;height:46px}
+  .check-btn{padding:11px 16px}
+  .controls{min-height:44px;margin-top:7px}
+  .chip{min-width:48px;height:48px}
+  .cube{height:140px;margin-top:20px}
+  #msg{min-height:2.2em;padding:8px 12px}
+}
+@media(max-width:560px){.dp-brand{margin-bottom:6px}.card{margin:6px 0 7px}#msg{min-height:2em}}
+@media(min-width:561px){.cube{height:150px;margin-top:20px}.card{padding:14px 16px 12px}}
+@media(max-width:560px){main{padding-bottom:6px}.dp-howto{margin:6px 0}}
+.finish-emo{font-size:2.5rem;line-height:1.15}
+.nline-end{text-align:left}.nline-end:last-child{text-align:right}
+@media(max-width:560px){.finish-emo{font-size:2.1rem}.recap{padding:10px 12px;font-size:.95rem}}
+</style></head><body><main>
 <div class="dp-brand"><img src="images/dp-logo.svg" alt="DP MATH WORLD logo"><span><span class="dp-brand-name">DP MATH WORLD</span><br><span class="dp-brand-sub">🏘️ Maths Town · Maths Made Easy</span></span><button type="button" class="dp-theme-btn" aria-label="Switch theme">☀️</button></div>
 <div id="hud"><span><a class="back" href="./#portal">← Class 10 Chapters</a><button id="home">🏠 Town</button></span><span id="st"></span></div>
-<details class="dp-howto"><summary>▶ How to play — Surface and Volume Town</summary><p>Tap a place or level to start. Follow the picture and the question, then tap your answer. Correct answers earn coins and stars; wrong answers lose a heart. Finish the level to collect your stars, then try the next place!</p><p class="dp-howto-ml">സ്ക്രീനിലെ നിർദ്ദേശം വായിച്ച്, game ചോദിക്കുന്നതുപോലെ ഉത്തരം തിരഞ്ഞെടുക്കുകയോ ഉണ്ടാക്കുകയോ ചെയ്യൂ. ഓരോ നീക്കത്തിനും ശേഷം വരുന്ന message ശ്രദ്ധിക്കൂ. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
+<details class="dp-howto"><summary>▶ How to play — Workshop Town</summary><p>Travel through 8 places in Workshop Town. First watch or build the picture, then play the guided move, then solve on your own. Correct moves earn coins; wrong moves lose a heart (💡 Hint is always free). Finish a place to collect up to ⭐⭐⭐, then try the next place. Replay any place for new numbers!</p><p class="dp-howto-ml">8 സ്ഥലങ്ങളിലൂടെ സഞ്ചരിക്കൂ. ആദ്യം ചിത്രം കണ്ടു/ഉണ്ടാക്കി പഠിക്കൂ, പിന്നെ guided ആയി കളിക്കൂ, പിന്നെ സ്വന്തമായി ചെയ്യൂ. ശരിയായാൽ coins, തെറ്റിയാൽ ഒരു heart പോകും (💡 Hint സൗജന്യമാണ്). ഓരോ സ്ഥലവും തീർത്താൽ ⭐⭐⭐ വരെ കിട്ടും. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
 </main><script>
-const $=i=>document.getElementById(i),g=$('g');
-let coins=0,hearts=3,at=0,n=0,stars=[0,0,0,0];
-try{const s=JSON.parse(localStorage.getItem('dpMathsTown12_v1')||localStorage.getItem('town12'));if(s){coins=s.c;stars=s.s}}catch(e){}
-const hud=()=>$('st').textContent='🪙 '+coins+'  '+'❤️'.repeat(hearts),say=t=>$('msg').innerHTML=t;
-function add(h,tag='div',cls,fn){const e=document.createElement(tag);e.innerHTML=h;if(cls)e.className=cls;if(fn)e.onclick=fn;g.append(e);return e}
-const places=[['🍦 Ice Cream Parlour','Volumes of solids'],['🧸 Toy Workshop','Surface area of joined solids'],['⛺ Tent Camp','Canvas needed'],['🛢️ Tank Yard','Combined solids']];
-function town(){hearts=3;hud();say('');g.innerHTML='<h2>Maths Town 12</h2>Surface Areas and Volumes';places.forEach(([a,c],i)=>add(a+'<br><small>'+c+' '+'⭐'.repeat(stars[i])+'</small>','button','wide',()=>{at=i;n=0;hearts=3;next()}));add('➡️ Chapter 13: Statistics','button','wide',()=>{location.href='maths-town-chapter-13.html'});add('⬅️ Chapter 11: Areas Related to Circles','button','wide',()=>{location.href='maths-town-chapter-11.html'})}
-function miss(t){hearts--;hud();say('❌ '+t);if(!hearts){g.innerHTML='💪 So close! You can do it.<br>';add('Try again','button','',()=>{n=0;hearts=3;next()})}}
-function done(t){coins+=20;hud();say('✅ '+t);g.querySelectorAll('button').forEach(b=>b.disabled=true);n++;
-add(n<3?'Next':'Finish','button','wide',()=>{if(n<3)return next();stars[at]=Math.max(stars[at],hearts);try{localStorage.setItem('dpMathsTown12_v1',JSON.stringify({c:coins,s:stars}))}catch(e){}town()})}
-function next(){g.innerHTML='';say('');hud();[ice,toy,tent,tank][at]()}
-function pick(q,opts,ans,ok,tip){add(q);opts.forEach(o=>add(o,'button','',()=>o===ans?done(ok):miss(tip)))}
-const ask=(Q,tip)=>{const [q,o,x,w]=Q[n];pick(q,o,x,w,tip)};
-function ice(){ask([['🍦 A cone has radius 7 cm and height 12 cm. How much ice cream fills it?',['616 cm³','1848 cm³','308 cm³'],'616 cm³','⅓ × 22/7 × 7² × 12 = 616'],['🍨 A cylinder tub has radius 7 cm and height 10 cm. Find its volume.',['440 cm³','1540 cm³','154 cm³'],'1540 cm³','22/7 × 7² × 10 = 1540'],['🥣 A hemisphere bowl has radius 21 cm. Find its volume.',['19404 cm³','38808 cm³','2772 cm³'],'19404 cm³','⅔ × 22/7 × 21³ = 19404']],'Cone ⅓πr²h, cylinder πr²h, hemisphere ⅔πr³.')}
-function toy(){ask([['🧸 A top is a cone on a hemisphere. Radius 7 cm, slant height 25 cm. Find the area to paint.',['858 cm²','1012 cm²','550 cm²'],'858 cm²','πrl + 2πr² = 550 + 308'],['💊 A capsule-shaped toy is a cylinder (r = 7, h = 10 cm) with a hemisphere at each end. Find its surface area.',['748 cm²','1056 cm²','1364 cm²'],'1056 cm²','2πrh + 4πr² = 440 + 616'],['🎲 A hemisphere of diameter 7 cm sits on a cube of side 7 cm. Find the total surface area.',['371 cm²','294 cm²','332.5 cm²'],'332.5 cm²','6a² − πr² + 2πr² = 294 + 38.5']],'Add only the surfaces you can touch.')}
-function tent(){ask([['⛺ A conical tent has radius 7 m and slant height 25 m. How much canvas?',['550 m²','704 m²','175 m²'],'550 m²','πrl = 550'],['⛺ A tent is a cylinder (r = 7, h = 4 m) with a cone on top (slant 10 m). How much canvas?',['550 m²','396 m²','220 m²'],'396 m²','2πrh + πrl = 176 + 220'],['🎪 A circus tent: cylinder r = 14 m, h = 5 m, cone slant 15 m. How much canvas?',['1100 m²','1716 m²','660 m²'],'1100 m²','440 + 660 = 1100']],'No canvas on the floor or where the parts join.')}
-function tank(){ask([['🛢️ A tank is a cylinder (r = 7, h = 6 m) with a cone below (same radius, h = 6 m). Find its volume.',['1848 m³','1232 m³','924 m³'],'1232 m³','924 + 308 = 1232'],['📦 Two cubes of volume 64 cm³ are joined end to end. Find the surface area.',['192 cm²','160 cm²','128 cm²'],'160 cm²','Cuboid 8 × 4 × 4 has area 160'],['🧊 A metal cube of side 6 cm is melted into cubes of side 2 cm. How many cubes?',['3','9','27'],'27','216 ÷ 8 = 27']],'Volumes add up. Joined faces are hidden.')}
+/* DP MATH WORLD Maths Town game journey Class 10 Chapter 12: Surface Areas and Volumes (2026-12-29) pilot pattern */
+const $ = i => document.getElementById(i), g = $('g');
+let coins = 0, hearts = 3, stars = [0,0,0,0,0,0,0,0];
+let stageIdx = 0, stepIdx = 0, steps = [], tried = false, solved = false, replayStage = false;
+try {
+  const s = JSON.parse(localStorage.getItem('dpClass10Town12_v1') || localStorage.getItem('dpClass10Town12_v1'));
+  if (s) { coins = s.c || 0; if (s.v === 2 && Array.isArray(s.s)) stars = stars.map((_, i) => s.s[i] || 0); }
+} catch (e) {}
+const hud = () => $('st').textContent = '🪙 ' + coins + '  ' + '❤️'.repeat(Math.max(hearts, 0));
+const say = t => $('msg').innerHTML = t;
+function add(h, tag = 'div', cls, fn, parent) {
+  const e = document.createElement(tag); e.innerHTML = h;
+  if (cls) e.className = cls; if (fn) e.onclick = fn;
+  (parent || g).append(e); return e;
+}
+function save() { try { localStorage.setItem('dpClass10Town12_v1', JSON.stringify({ c: coins, s: stars, v: 2 })); } catch (e) {} }
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function shuffle(a) { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
+function confetti(n) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i = 0; i < (n || 14); i++) {
+    const e = document.createElement('span'); e.className = 'pop';
+    e.textContent = ['🎉', '⭐', '🪙', '🌱'][i % 4];
+    e.style.left = Math.random() * 92 + 'vw'; e.style.animationDelay = Math.random() / 2 + 's';
+    document.body.append(e); setTimeout(() => e.remove(), 2600);
+  }
+}
+
+/* ---------- visual builders (the teaching pictures) ---------- */
+function tileGrid(n, mode) {
+  // mode: 'border' highlights the newest L-shaped border; 'plain' all tiles
+  let cells = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    const border = mode === 'border' && (r === n - 1 || c === n - 1);
+    cells += '<span class="tile' + (border ? ' tile-new' : '') + '"></span>';
+  }
+  return '<div class="tgrid" style="--n:' + n + '" aria-hidden="true">' + cells + '</div>';
+}
+function cubeView(edge, layers) {
+  layers = layers == null ? edge : layers;
+  let out = '<div class="cube" aria-hidden="true">';
+  for (let l = 0; l < layers; l++) {
+    let cells = '';
+    for (let i = 0; i < edge * edge; i++) cells += '<span class="ctile"></span>';
+    out += '<div class="clayer" style="--n:' + edge + ';transform:translate(' + (l * 13) + 'px,' + (-l * 13) + 'px);opacity:' + (0.45 + 0.55 * (l + 1) / Math.max(layers, 1)) + '">' + cells + '</div>';
+  }
+  return out + '</div>';
+}
+function chips(factors, paired, selected) {
+  return '<div class="chips">' + factors.map((f, i) =>
+    '<span class="chip' + (paired && paired[i] ? ' chip-paired' : '') + (selected === i ? ' chip-sel' : '') + '">' + f + '</span>').join('<span class="chip-x">×</span>') + '</div>';
+}
+function numberLine(loSq, hiSq, mark, lo, hi) {
+  const pos = Math.round((mark - loSq) / (hiSq - loSq) * 100);
+  return '<div class="nline" aria-hidden="true"><div class="nline-bar"></div>' +
+    '<span class="nline-end" style="left:0">' + lo + '<br><small>' + lo + '²=' + loSq + '</small></span>' +
+    '<span class="nline-mark" style="left:max(28px,min(calc(100% - 28px),' + pos + '%))">▼<br>√' + mark + '</span>' +
+    '<span class="nline-end" style="right:0">' + hi + '<br><small>' + hi + '²=' + hiSq + '</small></span></div>';
+}
+const eq = t => '<div class="eq">' + t + '</div>';
+
+/* ---------- step interaction helpers ---------- */
+function choiceStep(arena, api, options) {
+  const box = add('', 'div', 'opts', null, arena);
+  shuffle(options).forEach(o => {
+    const b = add(o.t, 'button', 'opt', () => {
+      if (solved) return;
+      if (o.ok) { b.classList.add('opt-ok'); box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(o.why); }
+      else { b.disabled = true; b.classList.add('opt-bad'); api.bad(o.why || 'Look at the picture again and try another one.'); }
+    }, box);
+  });
+}
+function stepperStep(arena, api, cfg) {
+  // cfg: start, min, max, target, render(v)->html, checkWhy(v)->msg, tooLow, tooHigh
+  let v = cfg.start;
+  const view = add('', 'div', 'arena-view', null, arena);
+  const row = add('', 'div', 'stepper', null, arena);
+  const minus = add('−', 'button', 'step-btn', () => { if (!solved && v > cfg.min) { v--; paint(); } }, row);
+  minus.setAttribute('aria-label', 'Decrease');
+  const val = add('', 'span', 'step-val', null, row);
+  const plus = add('+', 'button', 'step-btn', () => { if (!solved && v < cfg.max) { v++; paint(); } }, row);
+  plus.setAttribute('aria-label', 'Increase');
+  add(cfg.checkLabel || '✔ Check my build', 'button', 'check-btn', () => {
+    if (solved) return;
+    if (v === cfg.target) api.ok(cfg.checkWhy(v));
+    else api.bad(v < cfg.target ? cfg.tooLow(v) : cfg.tooHigh(v));
+  }, row);
+  function paint() { val.textContent = cfg.valLabel ? cfg.valLabel(v) : v; view.innerHTML = cfg.render(v); }
+  paint();
+}
+function multiStep(arena, api, items, correct, whyOk, whyBad) {
+  const chosen = new Set();
+  const box = add('', 'div', 'opts opts-stones', null, arena);
+  shuffle(items).forEach(v => {
+    const b = add(String(v), 'button', 'opt stone', () => {
+      if (solved) return;
+      if (chosen.has(v)) { chosen.delete(v); b.classList.remove('stone-on'); }
+      else { chosen.add(v); b.classList.add('stone-on'); }
+    }, box);
+  });
+  add('✔ Check my stones', 'button', 'check-btn', () => {
+    if (solved) return;
+    const ok = chosen.size === correct.length && correct.every(v => chosen.has(v));
+    if (ok) { box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(whyOk); }
+    else api.bad(whyBad);
+  }, arena);
+}
+function demoStep(arena, api, html, btnLabel) {
+  add(html, 'div', 'arena-view', null, arena);
+  add(btnLabel || 'I see it — my turn ▶', 'button', 'check-btn', () => { if (!solved) api.ok(''); }, arena);
+}
+
+/* ---------- the 8 places ---------- */
+
+function bars(pairs){const mx=Math.max(...pairs.map(p=>p[1]),1);return '<div class="bars">'+pairs.map(p=>'<div class="bar-row"><span class="bar-lab">'+p[0]+'</span><span class="bar-track"><span class="bar-fill" style="display:block;width:'+Math.max(4,Math.round(p[1]/mx*100))+'%"></span></span><span class="bar-val">'+p[1]+'</span></div>').join('')+'</div>'}
+function rectView(w,h,lw,lh){const dw=Math.min(w,12),dh=Math.min(h,10);let c='';for(let i=0;i<dw*dh;i++)c+='<span class="rcell"></span>';return '<div class="rgrid" style="grid-template-columns:repeat('+dw+',26px)">'+c+'</div>'+eq((lw||w)+' × '+(lh||h))}
+function shapeView(kind,labels){const P={parallelogram:'70,30 270,30 310,150 110,150',rhombus:'190,15 320,90 190,165 60,90',kite:'190,10 290,80 190,175 90,80',trapezium:'110,35 270,35 320,150 60,150',triangle:'190,20 320,160 60,160',rectangle:'70,35 310,35 310,150 70,150',square:'110,20 270,20 270,165 110,165'};const pts=P[kind]||P.rectangle;return '<div class="shapebox"><svg viewBox="0 0 380 190" role="img" aria-label="'+kind+'"><polygon points="'+pts+'" fill="rgba(124,58,237,.28)" stroke="#e91e63" stroke-width="4" stroke-linejoin="round"/></svg><div class="shape-lab">'+(labels||kind)+'</div></div>'}
+function seqView(items,hl){return '<div class="seqrow">'+items.map((x,i)=>'<span class="seqchip'+(i===hl?' hl':'')+'">'+x+'</span>').join('')+'</div>'}
+function tableView(rows){return '<table class="dp-tab">'+rows.map((r,i)=>'<tr>'+r.map(c=>i?'<td>'+c+'</td>':'<th>'+c+'</th>').join('')+'</tr>').join('')+'</table>'}
+
+
+const STAGES = [
+{icon:"\ud83e\uddca",name:"Basic Solids Bench",concept:"cube, cuboid, cylinder, cone, sphere formulas",recap:"Volume: cube a\u00b3, cuboid lbh, cylinder \u03c0r\u00b2h, cone \u2153\u03c0r\u00b2h, sphere 4/3\u03c0r\u00b3.",steps:()=>[{title:"Formula bench",hint:"Base area \u00d7 height for prisms/cylinder.",prompt:"Cylinder r=7,h=10: V=\u03c0\u00d749\u00d710=1540 cm\u00b3 (\u03c0=22/7).",render:(a,api)=>{demoStep(a,api,tableView([['Solid','Volume'],['Cube','a³'],['Cuboid','l×b×h'],['Cylinder','πr²h'],['Cone','⅓πr²h'],['Sphere','4/3 πr³']])+eq('Cone is <b>one-third</b> of cylinder same base/height.'))}},{title:"Guided bench",hint:"Cube a\u00b3.",prompt:"Cube side 5 cm volume?",render:(a,api)=>{choiceStep(a,api,[{t:"125 cm\u00b3",ok:true,why:"5\u00b3 \u2714"},{t:"25 cm\u00b3",ok:false,why:"Cube it."},{t:"150 cm\u00b3",ok:false,why:"Surface area."}])}},{title:"Build cuboid volume",hint:"4\u00d73\u00d75.",prompt:"Cuboid 4\u00d73\u00d75 cm. Set volume!",render:(a,api)=>{stepperStep(a,api,{start:pick([30, 50, 71]),min:30,max:90,target:60,valLabel:v=>v+" cm\u00b3",render:v=>seqView(['4 × 3 × 5 = ?'],0)+eq('Your build: <b>'+v+" cm\u00b3"+'</b>'),checkWhy:()=>"60 cm\u00b3 \u2714",tooLow:v=>"Multiply all.",tooHigh:v=>"60 exactly."})}},{title:"Bench challenge",hint:"Right formula.",prompt:"Volumes!",render:(a,api)=>{const q=pick([{q:"Sphere r=3 volume coeff \u03c0?",opts:[{t:"36\u03c0",ok:true,why:"4/3\u00d727 \u2714"},{t:"27\u03c0",ok:false,why:"4/3 factor."},{t:"12\u03c0",ok:false,why:"r\u00b3=27."}]},{q:"Cone r=7 h=12 \u03c0=22/7 volume?",opts:[{t:"616 cm\u00b3",ok:true,why:"\u2153\u00d722/7\u00d749\u00d712 \u2714"},{t:"1848 cm\u00b3",ok:false,why:"Cylinder value."},{t:"154 cm\u00b3",ok:false,why:"Compute."}]},{q:"Cylinder r=7 h=5 volume?",opts:[{t:"770 cm\u00b3",ok:true,why:"22/7\u00d749\u00d75 \u2714"},{t:"154 cm\u00b3",ok:false,why:"\u00d7height."},{t:"220 cm\u00b3",ok:false,why:"\u03c0r\u00b2h."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}}]},
+{icon:"\ud83c\udfa8",name:"Surface Painting Studio",concept:"surface areas: cube 6a\u00b2, cuboid 2(lb+bh+hl), cylinder 2\u03c0r(r+h)",recap:"Paint only exposed surface; total vs curved surface.",steps:()=>[{title:"Paint the outside",hint:"Count every exposed face.",prompt:"Cube side 5: TSA=6\u00d725=150 cm\u00b2. Cylinder TSA=2\u03c0r(r+h), CSA=2\u03c0rh.",render:(a,api)=>{demoStep(a,api,tableView([['Solid','Total SA'],['Cube','6a²'],['Cuboid','2(lb+bh+hl)'],['Cylinder','2πr(r+h)'],['Cone','πr(r+l)'],['Sphere','4πr²']])+eq('Curved SA excludes flat ends.'))}},{title:"Guided painting",hint:"6a\u00b2.",prompt:"Cube side 4 TSA?",render:(a,api)=>{choiceStep(a,api,[{t:"96 cm\u00b2",ok:true,why:"6\u00d716 \u2714"},{t:"64 cm\u00b3",ok:false,why:"Volume units/value."},{t:"16 cm\u00b2",ok:false,why:"Six faces."}])}},{title:"Build cuboid TSA",hint:"2(12+15+20)=94.",prompt:"Cuboid 4\u00d73\u00d75. Set TSA!",render:(a,api)=>{stepperStep(a,api,{start:pick([50, 80, 111]),min:50,max:140,target:94,valLabel:v=>v+" cm\u00b2",render:v=>seqView(['lb=12 bh=15 hl=20','2×47'],1)+eq('Your build: <b>'+v+" cm\u00b2"+'</b>'),checkWhy:()=>"94 cm\u00b2 \u2714",tooLow:v=>"2\u00d7sum pairs.",tooHigh:v=>"94 exactly."})}},{title:"Studio challenge",hint:"Exposed faces.",prompt:"Surface areas!",render:(a,api)=>{const q=pick([{q:"Sphere r=7 SA \u03c0=22/7?",opts:[{t:"616 cm\u00b2",ok:true,why:"4\u00d722/7\u00d749 \u2714"},{t:"154 cm\u00b2",ok:false,why:"\u03c0r\u00b2."},{t:"308 cm\u00b2",ok:false,why:"2\u03c0r\u00b2."}]},{q:"Cylinder CSA r=7 h=10?",opts:[{t:"440 cm\u00b2",ok:true,why:"2\u03c0rh=44\u00d710 \u2714"},{t:"748 cm\u00b2",ok:false,why:"TSA."},{t:"1540 cm\u00b2",ok:false,why:"Volume."}]},{q:"Open-top box: faces painted inside+out approx\u2026",opts:[{t:"Less than closed TSA",ok:true,why:"No top face \u2714"},{t:"More",ok:false,why:"Missing lid."},{t:"Same",ok:false,why:"Top absent."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}}]},
+{icon:"\ud83c\udfd7\ufe0f",name:"Combination Solids Yard",concept:"add volumes; surface = exposed only",recap:"Combined solid volume adds; joined faces hide from surface area.",steps:()=>[{title:"Toy = cone + hemisphere",hint:"Volumes add, hidden circle not painted.",prompt:"Toy: hemisphere r=7 + cone r=7 h=24. Volume = sum of both.",render:(a,api)=>{demoStep(a,api,seqView(['V = V cone + V hemisphere','joined circle hidden inside','surface: cone CSA + hemisphere CSA'],1)+eq('<b>Volumes add. Joined faces disappear from surface.</b>'))}},{title:"Guided yard",hint:"Add volumes.",prompt:"Cone volume 100, hemisphere 50, joined. Total volume?",render:(a,api)=>{choiceStep(a,api,[{t:"150",ok:true,why:"Add \u2714"},{t:"50",ok:false,why:"Sum."},{t:"5000",ok:false,why:"Add."}])}},{title:"Build combined volume",hint:"Cube 125 + cuboid 60.",prompt:"Cube vol 125, cuboid vol 60 joined. Set total!",render:(a,api)=>{stepperStep(a,api,{start:pick([125, 166, 208]),min:125,max:250,target:185,valLabel:v=>v+" cm\u00b3",render:v=>seqView(['125 + 60 = ?'],0)+eq('Your build: <b>'+v+" cm\u00b3"+'</b>'),checkWhy:()=>"185 cm\u00b3 \u2714",tooLow:v=>"Add.",tooHigh:v=>"185 exactly."})}},{title:"Yard challenge",hint:"Hidden faces.",prompt:"Combinations!",render:(a,api)=>{const q=pick([{q:"Cylinder + hemisphere capsule surface includes\u2026",opts:[{t:"Cylinder CSA + hemisphere CSA + one circle base",ok:true,why:"Exposed only \u2714"},{t:"Both full TSAs",ok:false,why:"Joined circle hidden."},{t:"Volume formula",ok:false,why:"Surface asked."}]},{q:"Two cubes joined face to face TSA vs separate?",opts:[{t:"Less (2 faces hidden)",ok:true,why:"Joined faces internal \u2714"},{t:"Same",ok:false,why:"Faces hidden."},{t:"More",ok:false,why:"Less exposed."}]},{q:"Ice-cream cone+hemisphere volume?",opts:[{t:"Add both volumes",ok:true,why:"Combination \u2714"},{t:"Subtract",ok:false,why:"Both solid parts."},{t:"Multiply",ok:false,why:"Add."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}}]},
+{icon:"\ud83e\udea3",name:"Frustum Bucket Shop",concept:"frustum volume \u2153\u03c0h(R\u00b2+Rr+r\u00b2)",recap:"Bucket frustum: V=\u2153\u03c0h(R\u00b2+Rr+r\u00b2), slant l=\u221a[h\u00b2+(R\u2212r)\u00b2].",steps:()=>[{title:"Cut cone bucket",hint:"Two radii R and r.",prompt:"Frustum h, radii R>r: V=\u2153\u03c0h(R\u00b2+Rr+r\u00b2).",render:(a,api)=>{demoStep(a,api,seqView(['V = ⅓πh(R² + Rr + r²)','l = √[h² + (R−r)²]'],0)+eq('CSA frustum = <b>πl(R+r)</b>.'))}},{title:"Guided bucket",hint:"Plug R=6,r=3,h=... coeff.",prompt:"Frustum R=2,r=1,h=3. Volume coeff of \u03c0?",render:(a,api)=>{choiceStep(a,api,[{t:"7\u03c0",ok:true,why:"\u2153\u00d73\u00d7(4+2+1)=7 \u2714"},{t:"21\u03c0",ok:false,why:"\u2153 factor."},{t:"3\u03c0",ok:false,why:"Sum squares."}])}},{title:"Build slant height",hint:"h=4, R\u2212r=3 \u2192 l=5.",prompt:"Frustum h=4, R\u2212r=3. Set slant l!",render:(a,api)=>{stepperStep(a,api,{start:pick([3, 6, 8]),min:3,max:9,target:5,valLabel:v=>v+" cm",render:v=>seqView(['l = √(16+9)'],0)+eq('Your build: <b>'+v+" cm"+'</b>'),checkWhy:()=>"5 cm \u2714",tooLow:v=>"3-4-5.",tooHigh:v=>"5 exactly."})}},{title:"Shop challenge",hint:"Frustum formulas.",prompt:"Buckets!",render:(a,api)=>{const q=pick([{q:"Frustum R=r becomes\u2026",opts:[{t:"Cylinder",ok:true,why:"Equal radii \u2714"},{t:"Cone",ok:false,why:"r=R cylinder."},{t:"Sphere",ok:false,why:"Cylinder."}]},{q:"CSA frustum formula?",opts:[{t:"\u03c0l(R+r)",ok:true,why:"Standard \u2714"},{t:"2\u03c0rh",ok:false,why:"Cylinder CSA."},{t:"\u03c0r(r+l)",ok:false,why:"Cone TSA."}]},{q:"R=5,r=2,h=3 V coeff \u03c0?",opts:[{t:"39\u03c0",ok:true,why:"\u2153\u00d73\u00d7(25+10+4) \u2714"},{t:"117\u03c0",ok:false,why:"\u2153."},{t:"13\u03c0",ok:false,why:"Sum 39."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}}]},
+{icon:"\ud83d\udd04",name:"Conversion Foundry",concept:"melting/recasting: volume conserved",recap:"Recast solid: volume stays same, shape changes.",steps:()=>[{title:"Melt and recast",hint:"Volume conserved.",prompt:"Sphere melted into small spheres: count = big volume \u00f7 small volume.",render:(a,api)=>{demoStep(a,api,seqView(['V big = n × V small','n = (R/r)³ for spheres'],1)+eq('Surface area changes, <b>volume stays</b>.'))}},{title:"Guided foundry",hint:"Ratio cubed.",prompt:"Sphere R=6 melted to spheres r=2. Count?",render:(a,api)=>{choiceStep(a,api,[{t:"27",ok:true,why:"(6/2)\u00b3 \u2714"},{t:"3",ok:false,why:"Cube ratio."},{t:"9",ok:false,why:"Volume ratio."}])}},{title:"Build small sphere count",hint:"(10/5)\u00b3=8.",prompt:"R=10 to r=5 spheres. Set count!",render:(a,api)=>{stepperStep(a,api,{start:pick([2, 9, 15]),min:2,max:20,target:8,valLabel:v=>v+" spheres",render:v=>seqView(['(10/5)³ = 2³'],0)+eq('Your build: <b>'+v+" spheres"+'</b>'),checkWhy:()=>"8 spheres \u2714",tooLow:v=>"Cube ratio.",tooHigh:v=>"8 exactly."})}},{title:"Foundry challenge",hint:"Volume conserved.",prompt:"Recasting!",render:(a,api)=>{const q=pick([{q:"Cube 8 melted to cubes side 2 count?",opts:[{t:"64",ok:true,why:"(8/2)\u00b3 \u2714"},{t:"4",ok:false,why:"Volume ratio."},{t:"16",ok:false,why:"Cube."}]},{q:"Cylinder recast to cone same base: cone height vs cylinder?",opts:[{t:"3\u00d7 cylinder height",ok:true,why:"Cone \u2153 factor \u2714"},{t:"Same",ok:false,why:"Volume equal \u2192 h triple."},{t:"\u2153",ok:false,why:"Inverse."}]},{q:"Melting changes\u2026",opts:[{t:"Surface area, not volume",ok:true,why:"Conservation \u2714"},{t:"Volume only",ok:false,why:"Volume same."},{t:"Both volume and mass",ok:false,why:"Mass/volume conserved."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}}]},
+{icon:"\ud83d\udce6",name:"Hollow & Shell Corner",concept:"hollow solid volume = outer \u2212 inner",recap:"Pipe/shell volume = outer volume \u2212 inner volume.",steps:()=>[{title:"Pipe volume",hint:"Outer cylinder minus inner hollow.",prompt:"Pipe R=5,r=3,h=10: V=\u03c0(25\u22129)\u00d710=160\u03c0.",render:(a,api)=>{demoStep(a,api,seqView(['V = π(R²−r²)h','π(25−9)×10 = 160π'],1)+eq('<b>Outer − inner</b> for hollow solids.'))}},{title:"Guided corner",hint:"Subtract volumes.",prompt:"Outer vol 500, inner hollow 300. Material volume?",render:(a,api)=>{choiceStep(a,api,[{t:"200",ok:true,why:"Subtract \u2714"},{t:"800",ok:false,why:"Hollow removed."},{t:"150000",ok:false,why:"Subtract."}])}},{title:"Build shell coeff",hint:"\u03c0(49\u221225)=24\u03c0 for hemisphere shell? coeff.",prompt:"Spherical shell R=7,r=5: V=4/3\u03c0(343\u2212125). Set (343\u2212125)!",render:(a,api)=>{stepperStep(a,api,{start:pick([100, 166, 233]),min:100,max:300,target:218,valLabel:v=>v+"",render:v=>seqView(['343 − 125 = ?'],0)+eq('Your build: <b>'+v+""+'</b>'),checkWhy:()=>"218, V=4/3\u03c0\u00d7218 \u2714",tooLow:v=>"Subtract cubes.",tooHigh:v=>"218 exactly."})}},{title:"Corner challenge",hint:"Outer minus inner.",prompt:"Hollow!",render:(a,api)=>{const q=pick([{q:"Pipe R=4 r=2 h=5 V coeff \u03c0?",opts:[{t:"60\u03c0",ok:true,why:"(16\u22124)\u00d75 \u2714"},{t:"80\u03c0",ok:false,why:"Subtract inner."},{t:"20\u03c0",ok:false,why:"12\u00d75."}]},{q:"Hollow sphere thickness = ?",opts:[{t:"R \u2212 r",ok:true,why:"Outer minus inner radius \u2714"},{t:"R + r",ok:false,why:"Difference."},{t:"R\u00d7r",ok:false,why:"Subtract."}]},{q:"Solid sphere r=3 V coeff \u03c0?",opts:[{t:"36\u03c0",ok:true,why:"4/3\u00d727 \u2714"},{t:"27\u03c0",ok:false,why:"4/3."},{t:"9\u03c0",ok:false,why:"Cube."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}}]},
+{icon:"\ud83d\udca7",name:"Water Tank Town",concept:"capacity, flow, units",recap:"1 litre = 1000 cm\u00b3; 1 m\u00b3 = 1000 litres.",steps:()=>[{title:"Tank capacity",hint:"Volume \u2192 litres.",prompt:"Tank 2m\u00d71m\u00d71m=2 m\u00b3=2000 litres.",render:(a,api)=>{demoStep(a,api,seqView(['1 m³ = 1000 litres','1 litre = 1000 cm³'],0)+eq('Convert units before final answer.'))}},{title:"Guided tank",hint:"m\u00b3 to litres \u00d71000.",prompt:"Tank volume 3 m\u00b3 capacity litres?",render:(a,api)=>{choiceStep(a,api,[{t:"3000 L",ok:true,why:"\u00d71000 \u2714"},{t:"300 L",ok:false,why:"1000 per m\u00b3."},{t:"3 L",ok:false,why:"Convert."}])}},{title:"Build litres",hint:"5000 cm\u00b3 /1000.",prompt:"Volume 5000 cm\u00b3. Set litres!",render:(a,api)=>{stepperStep(a,api,{start:pick([1, 4, 8]),min:1,max:12,target:5,valLabel:v=>v+" L",render:v=>seqView(['5000/1000 = ?'],0)+eq('Your build: <b>'+v+" L"+'</b>'),checkWhy:()=>"5 L \u2714",tooLow:v=>"Divide 1000.",tooHigh:v=>"5 exactly."})}},{title:"Tank challenge",hint:"Unit conversion.",prompt:"Capacity!",render:(a,api)=>{const q=pick([{q:"Cuboid 100\u00d750\u00d740 cm volume litres?",opts:[{t:"200 L",ok:true,why:"200000 cm\u00b3/1000 \u2714"},{t:"2000 L",ok:false,why:"Divide 1000."},{t:"20 L",ok:false,why:"200k cm\u00b3."}]},{q:"Flow 2 L/min for 30 min volume?",opts:[{t:"60 L",ok:true,why:"Multiply \u2714"},{t:"15 L",ok:false,why:"Rate\u00d7time."},{t:"32 L",ok:false,why:"Product."}]},{q:"1 m\u00b3 in cm\u00b3?",opts:[{t:"1,000,000",ok:true,why:"100\u00b3 \u2714"},{t:"1000",ok:false,why:"Cube conversion."},{t:"100",ok:false,why:"100\u00b3."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}}]},
+{icon:"\ud83d\udc51",name:"Boss: Workshop Fort",concept:"combination, frustum, conversion",recap:"Boss recap: volumes add; exposed surface only; recasting conserves volume.",steps:()=>[{title:"Boss gate 1",hint:"Cone third of cylinder.",prompt:"Cylinder vol 300, cone same base/height vol?",render:(a,api)=>{choiceStep(a,api,[{t:"100",ok:true,why:"One-third \u2714"},{t:"300",ok:false,why:"Cone \u2153."},{t:"900",ok:false,why:"Divide 3."}])}},{title:"Boss gate 2",hint:"(12/3)\u00b3=64.",prompt:"Sphere R=12 to r=3 count. Set it!",render:(a,api)=>{stepperStep(a,api,{start:pick([16, 44, 73]),min:16,max:100,target:64,valLabel:v=>v+" spheres",render:v=>seqView(['(12/3)³ = 4³'],0)+eq('Your build: <b>'+v+" spheres"+'</b>'),checkWhy:()=>"64 \u2714",tooLow:v=>"Cube ratio.",tooHigh:v=>"64 exactly."})}},{title:"Boss gate 3",hint:"Frustum slant Pythagoras.",prompt:"h=12,R\u2212r=5 slant?",render:(a,api)=>{choiceStep(a,api,[{t:"13",ok:true,why:"5-12-13 \u2714"},{t:"17",ok:false,why:"Pythagoras."},{t:"7",ok:false,why:"Squares add."}])}},{title:"Boss final strike",hint:"Whole workshop.",prompt:"Final problem!",render:(a,api)=>{const q=pick([{q:"Cube side 6 TSA?",opts:[{t:"216 cm\u00b2",ok:true,why:"6\u00d736 \u2714"},{t:"1296 cm\u00b2",ok:false,why:"6\u00d736, not 36\u00b2."}]},{q:"Capsule volume = cylinder + ?",opts:[{t:"Sphere (2 hemispheres)",ok:true,why:"Combine \u2714"},{t:"Cone",ok:false,why:"Hemispheres make sphere."},{t:"Cube",ok:false,why:"Sphere."}]},{q:"Tank 1.5 m\u00b3 litres?",opts:[{t:"1500 L",ok:true,why:"\u00d71000 \u2714"},{t:"150 L",ok:false,why:"Convert."},{t:"15 L",ok:false,why:"1500."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}},{title:"Fort conquered",hint:"Solids built and converted.",prompt:"\ud83c\udfc6 Combination, frustum, recasting \u2014 Workshop Town is yours!",render:(a,api)=>{demoStep(a,api,seqView(['Volumes add','Exposed surface','Volume conserved'],2))}}]},
+];
+function totalStars() { return stars.reduce((x, y) => x + y, 0); }
+function town() {
+  hearts = 3; hud(); say('');
+  g.innerHTML = '<h2>🔧 Workshop Town</h2>' +
+    '<p class="sub">Chapter 12: Surface Areas and Volumes · Build, combine and convert solids through 8 places. ⭐ ' + totalStars() + ' of 24</p>';
+  const map = add('', 'div', 'map');
+  STAGES.forEach((s, i) => {
+    add('<span class="place-icon">' + s.icon + '</span><span class="place-name">' + (i + 1) + '. ' + s.name + '</span>' +
+        '<small>' + s.concept + '</small><span class="place-stars">' + ('⭐'.repeat(stars[i] || 0) || '☆☆☆') + '</span>',
+      'button', 'place', () => startStage(i), map);
+  });
+  add('⬅️ Chapter 11: Areas Related to Circles', 'button', 'wide', () => { location.href = 'maths-town-chapter-11.html'; });
+  add('➡️ Chapter 13: Statistics', 'button', 'wide', () => { location.href = 'maths-town-chapter-13.html'; });
+}
+function startStage(i) {
+  stageIdx = i; stepIdx = 0; hearts = 3; replayStage = (stars[i] || 0) > 0;
+  steps = STAGES[i].steps();
+  renderStep();
+}
+function renderStep() {
+  tried = false; solved = false; hud(); say('');
+  const s = STAGES[stageIdx], step = steps[stepIdx];
+  g.innerHTML = '';
+  add('<div class="stage-head"><span>' + s.icon + ' ' + s.name + '</span><span class="stage-count">Step ' + (stepIdx + 1) + ' of ' + steps.length + '</span></div>' +
+      '<div class="pbar"><div class="pfill" style="width:' + Math.round(stepIdx / steps.length * 100) + '%"></div></div>' +
+      '<h3 class="step-title">' + step.title + '</h3><p class="prompt">' + step.prompt + '</p>');
+  const arena = add('', 'div', 'arena');
+  const controls = add('', 'div', 'controls');
+  const api = {
+    nudge: t => { if (!solved) say('💡 ' + t); },
+    bad: t => {
+      if (solved) return;
+      tried = true; hearts--; hud(); say('❌ ' + t);
+      if (hearts <= 0) stageFail();
+    },
+    ok: t => {
+      if (solved) return;
+      solved = true;
+      if (t) { coins += (replayStage || tried) ? 5 : 10; hud(); say('✅ ' + t); confetti(12); }
+      const last = stepIdx === steps.length - 1;
+      const b = add(last ? '🏁 Finish ' + s.name : 'Next ▶', 'button', 'next-btn', () => {
+        if (!last) { stepIdx++; renderStep(); } else finishStage();
+      }, controls);
+      b.focus({ preventScroll: true });
+    }
+  };
+  step.render(arena, api);
+  add('💡 Hint', 'button', 'hint-btn', () => { if (!solved) say('💡 ' + step.hint); }, controls);
+}
+function stageFail() {
+  g.innerHTML = '<div class="emo">💪</div><h3>So close!</h3><p>The gate closed, but every builder tries again. Revisit the pictures — they hold the trick.</p>';
+  say('');
+  add('↻ Try ' + STAGES[stageIdx].name + ' again', 'button', 'wide', () => startStage(stageIdx));
+  add('🏠 Back to the town map', 'button', 'wide', town);
+}
+function finishStage() {
+  const s = STAGES[stageIdx];
+  stars[stageIdx] = Math.max(stars[stageIdx] || 0, hearts);
+  save(); hud(); confetti(26);
+  const allDone = stars.every(v => v > 0);
+  g.innerHTML = '<div class="emo finish-emo">' + s.icon + '</div><h3>' + s.name + ' complete! ' + '⭐'.repeat(hearts) + '</h3>' +
+    '<p class="recap">🧠 <b>Remember:</b> ' + s.recap + '</p>' +
+    '<p class="sub">Town stars: ⭐ ' + totalStars() + ' of 24 · 🪙 ' + coins + '</p>';
+  say(allDone ? '🏆 Congratulations! Town complete — you have ' + totalStars() + ' of 24 stars!' :
+                '✅ ' + s.name + ' complete! You have ' + totalStars() + ' of 24 stars.');
+  const next = (stageIdx + 1) % STAGES.length;
+  add('🚀 Next place: ' + STAGES[next].icon + ' ' + STAGES[next].name, 'button', 'wide', () => startStage(next));
+  add('🏠 Town map', 'button', 'wide', town);
+  add('↻ Replay ' + s.name + ' (new numbers!)', 'button', 'wide', () => startStage(stageIdx));
+  if (allDone) add('➡️ Chapter 13: Statistics', 'button', 'wide', () => { location.href = 'maths-town-chapter-13.html'; });
+}
+
+
 
 // --- No guest mode + Premium chapter gate (Dibin, 2026-12-26/27) ---
 // Chapter 12 is beyond the free first-2 chapters: Payment Mode free
@@ -81,15 +385,6 @@ add('← Class 10 Chapters','button','wide',()=>{location.href='./#portal'})}
 function gateScreen(){const a=readGateAccess();if(a==='full')town();else if(a==='premium')premiumGate();else loginGate()}
 $('home').onclick=gateScreen;
 gateScreen();
-</script><style>.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none}@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}@media(prefers-reduced-motion:reduce){.pop{display:none}}</style>
-<script>
-const done0=done;done=t=>{done0(t);
-const cheer=['Brilliant!','You’re on a roll!','Super solving!','Your town is proud of you!'][Math.floor(Math.random()*4)];
-$('msg').insertAdjacentHTML('afterbegin','🌟 '+cheer+'<br>');
-for(let i=0;i<14;i++){const e=document.createElement('span');e.className='pop';e.textContent=['🎉','⭐','🪙'][i%3];e.style.left=Math.random()*90+'vw';e.style.animationDelay=Math.random()/2+'s';document.body.append(e);setTimeout(()=>e.remove(),2500)}
-const b=g.lastElementChild,f=b.onclick;
-if(/Finish|Close/.test(b.textContent))b.onclick=()=>{const j=(at+1)%places.length;f();const total=stars.reduce((x,y)=>x+y,0);
-const nb=add('🚀 Well done! You have '+total+' of 12 stars.<br>Play next: '+places[j][0],'button','wide',()=>{at=j;n=0;hearts=3;next()});g.prepend(nb)}};
 </script>
-<script src="town-shell.js?v=20261228-townshell1" defer></script><script src="town-audio.js?v=20261229-languages8" defer></script>
+<script src="town-shell.js?v=20261229-townc10games" defer></script><script src="town-audio.js?v=20261229-townc10games" defer></script>
 </body></html>

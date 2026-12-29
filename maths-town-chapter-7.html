@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Maths Town 7: Class 10 Coordinate Geometry — Coordinate Town Game | DP MATH WORLD</title>
+<title>Class 10 Chapter 7: Coordinate Geometry — Map Town Game | DP MATH WORLD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<meta name="description" content="A town game for CBSE Class 10 coordinate geometry. Players read a treasure map, plan deliveries, find a halfway café and lay a water pipe.">
 <meta name="robots" content="noindex">
+<meta name="claude:search" content="A game journey through 8 places for CBSE Class 10 Coordinate Geometry: learn the chapter concepts by playing, guided then independent, with a boss level.">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#4f46e5;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light;--acc:#e91e63;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.62);--line:rgba(19,26,58,.12);--bar:#ffffff;--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}}
 :root[data-theme=dark]{color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--glass2:rgba(28,36,86,.6);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85)}
 *{box-sizing:border-box}
@@ -37,28 +37,332 @@ button:disabled{opacity:.45;box-shadow:none}
 #msg{font-weight:700;min-height:2.6em;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:10px 14px;backdrop-filter:blur(10px)}
 @media(max-width:560px){#hud{padding:7px 7px}#home{padding:9px 10px}#st{padding:6px 8px;font-size:.92rem}main{padding:10px 10px 14px}.card{padding:18px 12px}button{padding:11px 14px}.back{font-size:.8rem;padding:9px 8px}}
 @media(prefers-reduced-motion:reduce){.emo{animation:none}button{transition:none}}
-.dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}</style><link rel="stylesheet" href="town-shell.css?v=20261228-townshell1"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script></head><body><main>
+.dp-howto{background:var(--glass,rgba(255,255,255,.85));border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left;box-shadow:0 8px 22px rgba(10,16,60,.08)}.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{opacity:.85}
+.bars{text-align:left;margin:8px auto;max-width:520px}.bar-row{display:flex;align-items:center;gap:8px;margin:6px 0}.bar-lab{width:110px;text-align:right;font-weight:700;font-size:.9em}.bar-track{flex:1;background:var(--glass2);border:1px solid var(--line);border-radius:999px;height:22px;overflow:hidden}.bar-fill{height:100%;background:var(--grad);border-radius:999px;min-width:8px}.bar-val{width:64px;font-weight:800}
+.rgrid{display:grid;gap:3px;justify-content:center;margin:8px auto}.rcell{width:26px;height:26px;border-radius:6px;background:linear-gradient(135deg,rgba(233,30,99,.55),rgba(37,99,235,.55));border:1px solid var(--line)}
+.shapebox{margin:8px auto;max-width:420px}.shapebox svg{width:100%;height:auto;max-height:150px}.shape-lab{font-weight:700;margin-top:4px}
+.seqrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.seqchip{background:var(--glass2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800}.seqchip.hl{background:var(--grad);color:#fff}
+table.dp-tab{margin:8px auto;border-collapse:collapse;background:var(--glass2);border-radius:12px;overflow:hidden}table.dp-tab th,table.dp-tab td{padding:8px 14px;border:1px solid var(--line);font-weight:700}
+</style><link rel="stylesheet" href="town-shell.css?v=20261229-townc10games"><script>try{var t=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}/*dpTownTheme*/</script><style>
+/* Pilot game journey styles (Class 8 Ch.1) — theme-aware, phone-first */
+.card{justify-content:flex-start;padding:16px 16px 14px}
+.sub{color:var(--mut);font-weight:600;margin:.2em 0 .6em}
+.map{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:6px 0 4px}
+@media(min-width:640px){.map{grid-template-columns:repeat(4,1fr)}}
+.place{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;color:var(--ink);
+  background:var(--glass2);border:1px solid var(--line);border-radius:16px;padding:12px 8px;margin:0;
+  box-shadow:0 8px 22px rgba(10,16,60,.10)}
+.place:hover{border-color:var(--acc)}
+.place-icon{font-size:1.7rem;line-height:1.1}
+.place-name{font-weight:800;font-size:.95rem;line-height:1.2}
+.place small{color:var(--mut);font-weight:600;font-size:.76rem;line-height:1.25}
+.place-stars{font-size:.85rem;letter-spacing:2px}
+.stage-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800}
+.stage-count{color:var(--mut);font-size:.85rem;white-space:nowrap}
+.pbar{height:9px;border-radius:99px;background:var(--glass2);border:1px solid var(--line);overflow:hidden;margin:8px 0 4px}
+.pfill{height:100%;background:var(--grad);border-radius:99px;transition:width .4s}
+.step-title{margin:.35em 0 .1em;font-size:1.18rem}
+.prompt{margin:.2em 0 .4em;font-size:1.02rem}
+.arena{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0 2px}
+.arena-view{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.eq{font-weight:700;font-size:1rem;line-height:1.45}
+.eq small{color:var(--mut);font-weight:600}
+.tgrid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;width:min(228px,68vw);aspect-ratio:1}
+.tgrid-rect{width:min(300px,80vw);aspect-ratio:8/6}
+.tile{border-radius:22%;background:linear-gradient(145deg,#22c55e,#15803d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);animation:tilepop .35s both}
+.tile-new{background:linear-gradient(145deg,#fb923c,#ea580c)}
+@keyframes tilepop{from{transform:scale(.4);opacity:0}}
+.cube{position:relative;width:190px;height:168px;margin:26px 0 0 -30px}
+.clayer{position:absolute;left:34px;bottom:6px;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;width:118px;aspect-ratio:1}
+.ctile{border-radius:18%;background:linear-gradient(145deg,#38bdf8,#2563eb);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.chips{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 10px;
+  border-radius:13px;font-weight:800;font-size:1.15rem;color:var(--ink);background:var(--glass2);
+  border:2px solid var(--line)}
+.chip-btn{margin:0;box-shadow:none}
+.chip-paired{background:linear-gradient(145deg,#22c55e,#15803d);color:#fff;border-color:transparent}
+.chip-lonely{background:linear-gradient(145deg,#fb923c,#ea580c);color:#fff;border-color:transparent;animation:pulse 1.1s infinite}
+.chip-sel{border-color:var(--acc);transform:scale(1.12)}
+.chip-x{color:var(--mut);font-weight:800}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.nline{position:relative;width:min(420px,88vw);height:74px;margin-top:6px}
+.nline-bar{position:absolute;left:4%;right:4%;top:34px;height:6px;border-radius:99px;background:var(--grad)}
+.nline-end{position:absolute;top:44px;font-weight:800;line-height:1.15}
+.nline-end small{color:var(--mut);font-weight:700}
+.nline-mark{position:absolute;top:0;transform:translateX(-50%);font-weight:800;color:var(--acc);line-height:1.15}
+.opts{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;width:100%}
+.opt{min-width:104px;padding:13px 16px;margin:0;font-size:1.05rem;color:var(--ink);
+  background:var(--glass2);border:2px solid var(--line);border-radius:15px;box-shadow:0 6px 16px rgba(10,16,60,.10)}
+.opt:hover{border-color:var(--acc)}
+.opt-ok{background:linear-gradient(145deg,#22c55e,#15803d)!important;color:#fff!important;border-color:transparent!important;opacity:1!important}
+.opt-bad{opacity:.4}
+.stone{min-width:58px;border-radius:46% 54% 52% 48%/54% 46% 54% 46%}
+.stone-on{background:linear-gradient(145deg,#f59e0b,#d97706)!important;color:#fff!important;border-color:transparent!important}
+.stepper{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.step-btn{width:52px;height:52px;margin:0;padding:0;font-size:1.6rem;border-radius:50%}
+.step-val{font-weight:800;font-size:1.15rem;min-width:92px}
+.check-btn{margin:0;padding:13px 20px;font-size:1.02rem}
+.controls{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;min-height:50px}
+.next-btn{margin:0;padding:13px 26px;font-size:1.05rem;background:linear-gradient(135deg,#16a34a,#2563eb)}
+.hint-btn{margin:0;color:var(--ink);background:var(--glass2);border:1px solid var(--line);box-shadow:none}
+.recap{background:var(--glass2);border:1px solid var(--line);border-left:6px solid #16a34a;border-radius:14px;padding:12px 14px;text-align:left}
+.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none;z-index:9998}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+#msg{min-height:2.4em}
+@media(max-width:560px){
+  .card{padding:13px 11px 11px}
+  .place{padding:9px 6px}.place-icon{font-size:1.45rem}.place-name{font-size:.88rem}
+  .opt{min-width:92px;padding:12px 12px}
+  .cube{width:170px;height:150px}
+  .prompt{font-size:.98rem}
+}
+@media(prefers-reduced-motion:reduce){.tile,.chip-lonely,.pop{animation:none}.pfill{transition:none}}
+/* compact phone fit: play screen without scrolling */
+.card{flex:1;justify-content:center}
+@media(max-width:560px){
+  main{padding:8px 9px 10px}
+  .dp-brand{padding:6px 9px;margin-bottom:7px}
+  #hud{flex-wrap:nowrap;padding:6px 7px}
+  #hud>span{flex-wrap:nowrap;gap:5px}
+  .back{font-size:.78rem;padding:8px 7px}
+  #home{padding:8px 9px;font-size:.9rem}
+  #st{font-size:.85rem;padding:6px 8px;white-space:nowrap}
+  .dp-howto{padding:8px 12px;margin:7px 0}
+  .dp-howto summary{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card{margin:8px 0 8px;padding:12px 11px 10px}
+  #g h2{font-size:1.32rem;line-height:1.25}
+  .sub{font-size:.9rem}
+  .map{gap:7px}
+  .place{padding:7px 5px;gap:0}
+  .place-icon{font-size:1.25rem}
+  .place-name{font-size:.85rem}
+  .place small{font-size:.7rem}
+  .place-stars{font-size:.75rem}
+  .wide{padding:11px 14px;margin:7px 5px}
+  .tgrid{width:min(196px,56vw)}
+  .tgrid-rect{width:min(280px,78vw)}
+  .step-btn{width:46px;height:46px}
+  .check-btn{padding:11px 16px}
+  .controls{min-height:44px;margin-top:7px}
+  .chip{min-width:48px;height:48px}
+  .cube{height:140px;margin-top:20px}
+  #msg{min-height:2.2em;padding:8px 12px}
+}
+@media(max-width:560px){.dp-brand{margin-bottom:6px}.card{margin:6px 0 7px}#msg{min-height:2em}}
+@media(min-width:561px){.cube{height:150px;margin-top:20px}.card{padding:14px 16px 12px}}
+@media(max-width:560px){main{padding-bottom:6px}.dp-howto{margin:6px 0}}
+.finish-emo{font-size:2.5rem;line-height:1.15}
+.nline-end{text-align:left}.nline-end:last-child{text-align:right}
+@media(max-width:560px){.finish-emo{font-size:2.1rem}.recap{padding:10px 12px;font-size:.95rem}}
+</style></head><body><main>
 <div class="dp-brand"><img src="images/dp-logo.svg" alt="DP MATH WORLD logo"><span><span class="dp-brand-name">DP MATH WORLD</span><br><span class="dp-brand-sub">🏘️ Maths Town · Maths Made Easy</span></span><button type="button" class="dp-theme-btn" aria-label="Switch theme">☀️</button></div>
 <div id="hud"><span><a class="back" href="./#portal">← Class 10 Chapters</a><button id="home">🏠 Town</button></span><span id="st"></span></div>
-<details class="dp-howto"><summary>▶ How to play — Coordinate Town</summary><p>Tap a place or level to start. Follow the picture and the question, then tap your answer. Correct answers earn coins and stars; wrong answers lose a heart. Finish the level to collect your stars, then try the next place!</p><p class="dp-howto-ml">സ്ക്രീനിലെ നിർദ്ദേശം വായിച്ച്, game ചോദിക്കുന്നതുപോലെ ഉത്തരം തിരഞ്ഞെടുക്കുകയോ ഉണ്ടാക്കുകയോ ചെയ്യൂ. ഓരോ നീക്കത്തിനും ശേഷം വരുന്ന message ശ്രദ്ധിക്കൂ. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
+<details class="dp-howto"><summary>▶ How to play — Map Town</summary><p>Travel through 8 places in Map Town. First watch or build the picture, then play the guided move, then solve on your own. Correct moves earn coins; wrong moves lose a heart (💡 Hint is always free). Finish a place to collect up to ⭐⭐⭐, then try the next place. Replay any place for new numbers!</p><p class="dp-howto-ml">8 സ്ഥലങ്ങളിലൂടെ സഞ്ചരിക്കൂ. ആദ്യം ചിത്രം കണ്ടു/ഉണ്ടാക്കി പഠിക്കൂ, പിന്നെ guided ആയി കളിക്കൂ, പിന്നെ സ്വന്തമായി ചെയ്യൂ. ശരിയായാൽ coins, തെറ്റിയാൽ ഒരു heart പോകും (💡 Hint സൗജന്യമാണ്). ഓരോ സ്ഥലവും തീർത്താൽ ⭐⭐⭐ വരെ കിട്ടും. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details><div class="card" id="g"></div><div id="msg" role="status"></div>
 </main><script>
-const $=i=>document.getElementById(i),g=$('g');
-let coins=0,hearts=3,at=0,n=0,stars=[0,0,0,0];
-try{const s=JSON.parse(localStorage.getItem('dpMathsTown7_v1')||localStorage.getItem('town7'));if(s){coins=s.c;stars=s.s}}catch(e){}
-const hud=()=>$('st').textContent='🪙 '+coins+'  '+'❤️'.repeat(hearts),say=t=>$('msg').innerHTML=t;
-function add(h,tag='div',cls,fn){const e=document.createElement(tag);e.innerHTML=h;if(cls)e.className=cls;if(fn)e.onclick=fn;g.append(e);return e}
-const places=[['🗺️ Treasure Map','Reading coordinates'],['📦 Delivery Run','Distance formula'],['☕ Midway Café','Midpoint formula'],['🚰 Water Pipeline','Section formula']];
-function town(){hearts=3;hud();say('');g.innerHTML='<h2>Maths Town 7</h2>Coordinate Geometry';places.forEach(([a,c],i)=>add(a+'<br><small>'+c+' '+'⭐'.repeat(stars[i])+'</small>','button','wide',()=>{at=i;n=0;hearts=3;next()}));add('➡️ Chapter 8: Introduction to Trigonometry','button','wide',()=>{location.href='maths-town-chapter-8.html'});add('⬅️ Chapter 6: Triangles','button','wide',()=>{location.href='maths-town-chapter-6.html'})}
-function miss(t){hearts--;hud();say('❌ '+t);if(!hearts){g.innerHTML='💪 So close! You can do it.<br>';add('Try again','button','',()=>{n=0;hearts=3;next()})}}
-function done(t){coins+=20;hud();say('✅ '+t);g.querySelectorAll('button').forEach(b=>b.disabled=true);n++;
-add(n<3?'Next':'Finish','button','wide',()=>{if(n<3)return next();stars[at]=Math.max(stars[at],hearts);try{localStorage.setItem('dpMathsTown7_v1',JSON.stringify({c:coins,s:stars}))}catch(e){}town()})}
-function next(){g.innerHTML='';say('');hud();[map,run,cafe,pipeline][at]()}
-function pick(q,opts,ans,ok,tip){add(q);opts.forEach(o=>add(o,'button','',()=>o===ans?done(ok):miss(tip)))}
-function map(){const [x,y,o]=[[3,2,['(2, 3)','(3, 2)','(3, −2)']],[-4,1,['(1, −4)','(4, 1)','(−4, 1)']],[-2,-3,['(−2, −3)','(−3, −2)','(2, −3)']]][n],f=v=>String(v).replace('-','−');let h='';for(let i=-5;i<=5;i++)h+='<path d="M'+i*20+' -100V100M-100 '+i*20+'H100" stroke="currentColor" opacity="'+(i?.2:1)+'"/>'+(i?'<text x="'+i*20+'" y="11" font-size="9">'+i+'</text><text x="-11" y="'+(3-i*20)+'" font-size="9">'+i+'</text>':'');
-pick('Where is the treasure?<br><svg viewBox="-110 -110 220 220" style="max-width:250px" fill="currentColor" text-anchor="middle">'+h+'<text x="'+x*20+'" y="'+(7-y*20)+'" font-size="20">💎</text></svg>',o,'('+f(x)+', '+f(y)+')','Found it! Go across first, then up or down.','Read x first, then y.')}
-function run(){const [p,q,o,d,w]=[['(1, 1)','(4, 5)',[5,6,7],5,'√(3² + 4²) = 5'],['(−2, −1)','(4, 7)',[8,10,14],10,'√(6² + 8²) = 10'],['(0, 0)','(5, 12)',[11,13,17],13,'√(5² + 12²) = 13']][n];pick('📦 The shop is at '+p+' and the house is at '+q+'. How many km is the straight-line distance?',o,d,w,'Use √((x₂ − x₁)² + (y₂ − y₁)²).')}
-function cafe(){const [p,q,o,m]=[['(2, 4)','(6, 8)',['(4, 6)','(8, 12)','(2, 2)'],'(4, 6)'],['(−3, 1)','(5, 3)',['(4, 1)','(1, 2)','(2, 4)'],'(1, 2)'],['(−4, −2)','(2, 6)',['(3, 4)','(−2, 4)','(−1, 2)'],'(−1, 2)']][n];pick('☕ Two friends live at '+p+' and '+q+'. Where is the café exactly halfway?',o,m,'Midpoint = '+m,'Find the average of the x values and of the y values.')}
-function pipeline(){const [p,q,r,o,x]=[['(1, 2)','(7, 8)','1 : 2',['(3, 4)','(5, 6)','(4, 5)'],'(3, 4)'],['(−2, 1)','(8, 6)','2 : 3',['(4, 4)','(2, 3)','(3, 2)'],'(2, 3)'],['(0, −3)','(8, 5)','3 : 1',['(2, −1)','(4, 1)','(6, 3)'],'(6, 3)']][n];pick('🚰 A pipe runs from A'+p+' to B'+q+'. Fix a tap dividing AB in the ratio '+r+'.',o,x,'Tap fixed at '+x,'Use ((mx₂ + nx₁)/(m + n), (my₂ + ny₁)/(m + n)).')}
+/* DP MATH WORLD Maths Town game journey Class 10 Chapter 7: Coordinate Geometry (2026-12-29) pilot pattern */
+const $ = i => document.getElementById(i), g = $('g');
+let coins = 0, hearts = 3, stars = [0,0,0,0,0,0,0,0];
+let stageIdx = 0, stepIdx = 0, steps = [], tried = false, solved = false, replayStage = false;
+try {
+  const s = JSON.parse(localStorage.getItem('dpClass10Town7_v1') || localStorage.getItem('dpClass10Town7_v1'));
+  if (s) { coins = s.c || 0; if (s.v === 2 && Array.isArray(s.s)) stars = stars.map((_, i) => s.s[i] || 0); }
+} catch (e) {}
+const hud = () => $('st').textContent = '🪙 ' + coins + '  ' + '❤️'.repeat(Math.max(hearts, 0));
+const say = t => $('msg').innerHTML = t;
+function add(h, tag = 'div', cls, fn, parent) {
+  const e = document.createElement(tag); e.innerHTML = h;
+  if (cls) e.className = cls; if (fn) e.onclick = fn;
+  (parent || g).append(e); return e;
+}
+function save() { try { localStorage.setItem('dpClass10Town7_v1', JSON.stringify({ c: coins, s: stars, v: 2 })); } catch (e) {} }
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function shuffle(a) { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
+function confetti(n) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i = 0; i < (n || 14); i++) {
+    const e = document.createElement('span'); e.className = 'pop';
+    e.textContent = ['🎉', '⭐', '🪙', '🌱'][i % 4];
+    e.style.left = Math.random() * 92 + 'vw'; e.style.animationDelay = Math.random() / 2 + 's';
+    document.body.append(e); setTimeout(() => e.remove(), 2600);
+  }
+}
+
+/* ---------- visual builders (the teaching pictures) ---------- */
+function tileGrid(n, mode) {
+  // mode: 'border' highlights the newest L-shaped border; 'plain' all tiles
+  let cells = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    const border = mode === 'border' && (r === n - 1 || c === n - 1);
+    cells += '<span class="tile' + (border ? ' tile-new' : '') + '"></span>';
+  }
+  return '<div class="tgrid" style="--n:' + n + '" aria-hidden="true">' + cells + '</div>';
+}
+function cubeView(edge, layers) {
+  layers = layers == null ? edge : layers;
+  let out = '<div class="cube" aria-hidden="true">';
+  for (let l = 0; l < layers; l++) {
+    let cells = '';
+    for (let i = 0; i < edge * edge; i++) cells += '<span class="ctile"></span>';
+    out += '<div class="clayer" style="--n:' + edge + ';transform:translate(' + (l * 13) + 'px,' + (-l * 13) + 'px);opacity:' + (0.45 + 0.55 * (l + 1) / Math.max(layers, 1)) + '">' + cells + '</div>';
+  }
+  return out + '</div>';
+}
+function chips(factors, paired, selected) {
+  return '<div class="chips">' + factors.map((f, i) =>
+    '<span class="chip' + (paired && paired[i] ? ' chip-paired' : '') + (selected === i ? ' chip-sel' : '') + '">' + f + '</span>').join('<span class="chip-x">×</span>') + '</div>';
+}
+function numberLine(loSq, hiSq, mark, lo, hi) {
+  const pos = Math.round((mark - loSq) / (hiSq - loSq) * 100);
+  return '<div class="nline" aria-hidden="true"><div class="nline-bar"></div>' +
+    '<span class="nline-end" style="left:0">' + lo + '<br><small>' + lo + '²=' + loSq + '</small></span>' +
+    '<span class="nline-mark" style="left:max(28px,min(calc(100% - 28px),' + pos + '%))">▼<br>√' + mark + '</span>' +
+    '<span class="nline-end" style="right:0">' + hi + '<br><small>' + hi + '²=' + hiSq + '</small></span></div>';
+}
+const eq = t => '<div class="eq">' + t + '</div>';
+
+/* ---------- step interaction helpers ---------- */
+function choiceStep(arena, api, options) {
+  const box = add('', 'div', 'opts', null, arena);
+  shuffle(options).forEach(o => {
+    const b = add(o.t, 'button', 'opt', () => {
+      if (solved) return;
+      if (o.ok) { b.classList.add('opt-ok'); box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(o.why); }
+      else { b.disabled = true; b.classList.add('opt-bad'); api.bad(o.why || 'Look at the picture again and try another one.'); }
+    }, box);
+  });
+}
+function stepperStep(arena, api, cfg) {
+  // cfg: start, min, max, target, render(v)->html, checkWhy(v)->msg, tooLow, tooHigh
+  let v = cfg.start;
+  const view = add('', 'div', 'arena-view', null, arena);
+  const row = add('', 'div', 'stepper', null, arena);
+  const minus = add('−', 'button', 'step-btn', () => { if (!solved && v > cfg.min) { v--; paint(); } }, row);
+  minus.setAttribute('aria-label', 'Decrease');
+  const val = add('', 'span', 'step-val', null, row);
+  const plus = add('+', 'button', 'step-btn', () => { if (!solved && v < cfg.max) { v++; paint(); } }, row);
+  plus.setAttribute('aria-label', 'Increase');
+  add(cfg.checkLabel || '✔ Check my build', 'button', 'check-btn', () => {
+    if (solved) return;
+    if (v === cfg.target) api.ok(cfg.checkWhy(v));
+    else api.bad(v < cfg.target ? cfg.tooLow(v) : cfg.tooHigh(v));
+  }, row);
+  function paint() { val.textContent = cfg.valLabel ? cfg.valLabel(v) : v; view.innerHTML = cfg.render(v); }
+  paint();
+}
+function multiStep(arena, api, items, correct, whyOk, whyBad) {
+  const chosen = new Set();
+  const box = add('', 'div', 'opts opts-stones', null, arena);
+  shuffle(items).forEach(v => {
+    const b = add(String(v), 'button', 'opt stone', () => {
+      if (solved) return;
+      if (chosen.has(v)) { chosen.delete(v); b.classList.remove('stone-on'); }
+      else { chosen.add(v); b.classList.add('stone-on'); }
+    }, box);
+  });
+  add('✔ Check my stones', 'button', 'check-btn', () => {
+    if (solved) return;
+    const ok = chosen.size === correct.length && correct.every(v => chosen.has(v));
+    if (ok) { box.querySelectorAll('button').forEach(x => x.disabled = true); api.ok(whyOk); }
+    else api.bad(whyBad);
+  }, arena);
+}
+function demoStep(arena, api, html, btnLabel) {
+  add(html, 'div', 'arena-view', null, arena);
+  add(btnLabel || 'I see it — my turn ▶', 'button', 'check-btn', () => { if (!solved) api.ok(''); }, arena);
+}
+
+/* ---------- the 8 places ---------- */
+
+function bars(pairs){const mx=Math.max(...pairs.map(p=>p[1]),1);return '<div class="bars">'+pairs.map(p=>'<div class="bar-row"><span class="bar-lab">'+p[0]+'</span><span class="bar-track"><span class="bar-fill" style="display:block;width:'+Math.max(4,Math.round(p[1]/mx*100))+'%"></span></span><span class="bar-val">'+p[1]+'</span></div>').join('')+'</div>'}
+function rectView(w,h,lw,lh){const dw=Math.min(w,12),dh=Math.min(h,10);let c='';for(let i=0;i<dw*dh;i++)c+='<span class="rcell"></span>';return '<div class="rgrid" style="grid-template-columns:repeat('+dw+',26px)">'+c+'</div>'+eq((lw||w)+' × '+(lh||h))}
+function shapeView(kind,labels){const P={parallelogram:'70,30 270,30 310,150 110,150',rhombus:'190,15 320,90 190,165 60,90',kite:'190,10 290,80 190,175 90,80',trapezium:'110,35 270,35 320,150 60,150',triangle:'190,20 320,160 60,160',rectangle:'70,35 310,35 310,150 70,150',square:'110,20 270,20 270,165 110,165'};const pts=P[kind]||P.rectangle;return '<div class="shapebox"><svg viewBox="0 0 380 190" role="img" aria-label="'+kind+'"><polygon points="'+pts+'" fill="rgba(124,58,237,.28)" stroke="#e91e63" stroke-width="4" stroke-linejoin="round"/></svg><div class="shape-lab">'+(labels||kind)+'</div></div>'}
+function seqView(items,hl){return '<div class="seqrow">'+items.map((x,i)=>'<span class="seqchip'+(i===hl?' hl':'')+'">'+x+'</span>').join('')+'</div>'}
+function tableView(rows){return '<table class="dp-tab">'+rows.map((r,i)=>'<tr>'+r.map(c=>i?'<td>'+c+'</td>':'<th>'+c+'</th>').join('')+'</tr>').join('')+'</table>'}
+
+
+const STAGES = [
+{icon:"\ud83d\udccd",name:"Origin Plaza",concept:"points (x,y), quadrants, axes",recap:"(x,y): x right/left, y up/down from origin (0,0).",steps:()=>[{title:"Reading the map",hint:"First number horizontal, second vertical.",prompt:"(3,2): 3 right, 2 up. (\u22123,2): 3 left, 2 up \u2014 Quadrant II.",render:(a,api)=>{demoStep(a,api,tableView([['Point','Quadrant'],['(+,+)','I'],['(−,+)','II'],['(−,−)','III'],['(+,−)','IV']])+eq('Order matters: <b>(x, y)</b> — x first!'))}},{title:"Guided plaza",hint:"Signs (\u2212,\u2212).",prompt:"Point (\u22124,\u22125) lies in\u2026",render:(a,api)=>{choiceStep(a,api,[{t:"Quadrant III",ok:true,why:"Both negative \u2714"},{t:"Quadrant II",ok:false,why:"y negative \u2192 below axis."},{t:"Quadrant IV",ok:false,why:"x negative \u2192 left."}])}},{title:"On the axis",hint:"y=0 means on x-axis.",prompt:"Point (7,0) lies on\u2026",render:(a,api)=>{choiceStep(a,api,[{t:"x-axis",ok:true,why:"y-coordinate zero \u2714"},{t:"y-axis",ok:false,why:"x\u22600."},{t:"Quadrant I",ok:false,why:"Axis points are in no quadrant."}])}},{title:"Plaza challenge",hint:"Signs decide quadrant.",prompt:"Locate!",render:(a,api)=>{const q=pick([{q:"(0,\u22123) lies on\u2026",opts:[{t:"y-axis",ok:true,why:"x=0 \u2714"},{t:"x-axis",ok:false,why:"y\u22600."},{t:"Quadrant IV",ok:false,why:"On axis."}]},{q:"Quadrant of (5,\u22121)?",opts:[{t:"IV",ok:true,why:"(+,-) \u2714"},{t:"I",ok:false,why:"y negative."},{t:"II",ok:false,why:"x positive."}]},{q:"Abscissa of (\u22122,7)?",opts:[{t:"\u22122",ok:true,why:"x-coordinate \u2714"},{t:"7",ok:false,why:"That is ordinate."},{t:"2",ok:false,why:"Keep sign."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}}]},
+{icon:"\ud83d\udccf",name:"Distance Road",concept:"distance = \u221a[(x\u2082\u2212x\u2081)\u00b2+(y\u2082\u2212y\u2081)\u00b2]",recap:"Distance formula is Pythagoras on coordinate differences.",steps:()=>[{title:"Straight-line distance",hint:"Horizontal gap, vertical gap, hypotenuse.",prompt:"(0,0) to (3,4): \u221a(9+16)=5.",render:(a,api)=>{demoStep(a,api,seqView(['Δx = 3','Δy = 4','distance = √(9+16) = 5'],2)+eq('<b>d = √[(x₂−x₁)² + (y₂−y₁)²]</b>'))}},{title:"Guided road",hint:"\u0394x=6, \u0394y=8.",prompt:"Distance (0,0) to (6,8)?",render:(a,api)=>{choiceStep(a,api,[{t:"10",ok:true,why:"\u221a(36+64)=10 \u2714"},{t:"14",ok:false,why:"Pythagoras, not addition."},{t:"48",ok:false,why:"Product."}])}},{title:"Build the distance",hint:"\u0394x=5, \u0394y=12.",prompt:"Distance (1,2) to (6,14). Set it!",render:(a,api)=>{stepperStep(a,api,{start:pick([5, 10, 16]),min:5,max:20,target:13,valLabel:v=>v+" units",render:v=>seqView(['Δx=5, Δy=12','√(25+144)=√169'],1)+eq('Your build: <b>'+v+" units"+'</b>'),checkWhy:()=>"13 units \u2714",tooLow:v=>"5-12-13 triple.",tooHigh:v=>"13 exactly."})}},{title:"Road challenge",hint:"Differences, squares, root.",prompt:"Distances!",render:(a,api)=>{const q=pick([{q:"(2,3) to (2,9)?",opts:[{t:"6",ok:true,why:"Vertical gap 6 \u2714"},{t:"12",ok:false,why:"9\u22123."},{t:"\u221a85",ok:false,why:"\u0394x=0."}]},{q:"(\u22121,0) to (2,4)?",opts:[{t:"5",ok:true,why:"\u0394x=3,\u0394y=4 \u2714"},{t:"7",ok:false,why:"3-4-5."},{t:"\u221a7",ok:false,why:"Squares: 9+16."}]},{q:"Distance from origin to (\u22126,8)?",opts:[{t:"10",ok:true,why:"\u221a(36+64) \u2714"},{t:"14",ok:false,why:"Pythagoras."},{t:"2",ok:false,why:"Squares add."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}}]},
+{icon:"\ud83c\udfaf",name:"Midpoint Market",concept:"midpoint = average of coordinates",recap:"Midpoint ((x\u2081+x\u2082)/2, (y\u2081+y\u2082)/2).",steps:()=>[{title:"Halfway point",hint:"Average each coordinate.",prompt:"(2,4) and (6,10): midpoint (4,7).",render:(a,api)=>{demoStep(a,api,seqView(['x: (2+6)/2 = 4','y: (4+10)/2 = 7','midpoint (4, 7)'],2)+eq('<b>Midpoint = average of x values, average of y values.</b>'))}},{title:"Guided market",hint:"Average both.",prompt:"Midpoint of (1,3) and (5,7)?",render:(a,api)=>{choiceStep(a,api,[{t:"(3,5)",ok:true,why:"(6/2,10/2) \u2714"},{t:"(6,10)",ok:false,why:"Halve the sums."},{t:"(2,2)",ok:false,why:"That is half differences."}])}},{title:"Build midpoint x",hint:"(4+10)/2.",prompt:"Midpoint x of (4,1) and (10,5). Set it!",render:(a,api)=>{stepperStep(a,api,{start:pick([4, 6, 9]),min:4,max:12,target:7,valLabel:v=>v+"",render:v=>seqView(['(4+10)/2 = ?'],0)+eq('Your build: <b>'+v+""+'</b>'),checkWhy:()=>"x=7 (midpoint (7,3)) \u2714",tooLow:v=>"Average.",tooHigh:v=>"7 exactly."})}},{title:"Market challenge",hint:"Average coordinates.",prompt:"Midpoints!",render:(a,api)=>{const q=pick([{q:"Midpoint (\u22122,4),(4,\u22122)?",opts:[{t:"(1,1)",ok:true,why:"(2/2,2/2) \u2714"},{t:"(\u22121,\u22121)",ok:false,why:"Sums are 2,2."},{t:"(3,3)",ok:false,why:"Halve sums."}]},{q:"Diameter ends (1,2),(7,10). Centre?",opts:[{t:"(4,6)",ok:true,why:"Midpoint = centre \u2714"},{t:"(8,12)",ok:false,why:"Halve."},{t:"(3,4)",ok:false,why:"Averages 4,6."}]},{q:"Midpoint (0,0),(8,6)?",opts:[{t:"(4,3)",ok:true,why:"Halve \u2714"},{t:"(8,6)",ok:false,why:"Midpoint halves."},{t:"(2,3)",ok:false,why:"x average 4."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}}]},
+{icon:"\u2702\ufe0f",name:"Section Formula Street",concept:"divide segment in ratio m:n",recap:"Point dividing AB in m:n: ((mx\u2082+nx\u2081)/(m+n), (my\u2082+ny\u2081)/(m+n)) \u2014 cross weights!",steps:()=>[{title:"Cutting in ratio",hint:"Closer to B when m is bigger \u2014 weight flips.",prompt:"A(0,0), B(6,3), ratio 2:1 from A: ((2\u00d76+1\u00d70)/3, (2\u00d73+0)/3) = (4,2).",render:(a,api)=>{demoStep(a,api,seqView(['ratio m : n = 2 : 1','x = (2×6 + 1×0)/3 = 4','y = (2×3 + 1×0)/3 = 2'],2)+eq('<b>Cross-weight:</b> m multiplies B, n multiplies A.'))}},{title:"Guided street",hint:"m=1,n=1 is midpoint check.",prompt:"A(2,2), B(8,8), ratio 1:2. Point?",render:(a,api)=>{choiceStep(a,api,[{t:"(4,4)",ok:true,why:"((8+4)/3,(8+4)/3) \u2714"},{t:"(6,6)",ok:false,why:"That is ratio 2:1."},{t:"(5,5)",ok:false,why:"Midpoint."}])}},{title:"Build the x",hint:"(3\u00d710+1\u00d72)/4.",prompt:"A(2,0), B(10,0), ratio 3:1. Set x!",render:(a,api)=>{stepperStep(a,api,{start:pick([2, 5, 9]),min:2,max:12,target:8,valLabel:v=>v+"",render:v=>seqView(['(30+2)/4 = ?'],0)+eq('Your build: <b>'+v+""+'</b>'),checkWhy:()=>"x=8 \u2714",tooLow:v=>"Cross-weight then divide by 4.",tooHigh:v=>"32/4=8 exactly."})}},{title:"Street challenge",hint:"Cross weights!",prompt:"Section formula!",render:(a,api)=>{const q=pick([{q:"A(0,0) B(9,6) ratio 2:1. Point?",opts:[{t:"(6,4)",ok:true,why:"(18/3,12/3) \u2714"},{t:"(3,2)",ok:false,why:"Ratio flipped."},{t:"(4.5,3)",ok:false,why:"Midpoint."}]},{q:"Ratio 1:3 from A(4,4) to B(8,8). x?",opts:[{t:"5",ok:true,why:"(8+12)/4 \u2714"},{t:"7",ok:false,why:"Closer to A."},{t:"6",ok:false,why:"Midpoint."}]},{q:"Midpoint is section ratio\u2026",opts:[{t:"1:1",ok:true,why:"Equal parts \u2714"},{t:"2:1",ok:false,why:"Unequal."},{t:"1:2",ok:false,why:"Unequal."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}}]},
+{icon:"\ud83d\udd3a",name:"Triangle Area Ground",concept:"area = \u00bd|x\u2081(y\u2082\u2212y\u2083)+x\u2082(y\u2083\u2212y\u2081)+x\u2083(y\u2081\u2212y\u2082)|",recap:"Coordinate area formula; zero area = collinear points.",steps:()=>[{title:"Area from coordinates",hint:"Shoelace pattern.",prompt:"(0,0),(4,0),(0,3): area = \u00bd|0+4\u00d73+0| = 6. Base\u00d7height/2 agrees!",render:(a,api)=>{demoStep(a,api,shapeView('triangle','(0,0) (4,0) (0,3): area 6')+eq('<b>Area = ½|x₁(y₂−y₃) + x₂(y₃−y₁) + x₃(y₁−y₂)|</b>'))}},{title:"Guided ground",hint:"Base 6 height 4.",prompt:"Triangle (0,0),(6,0),(0,4) area?",render:(a,api)=>{choiceStep(a,api,[{t:"12",ok:true,why:"\u00bd\u00d76\u00d74 \u2714"},{t:"24",ok:false,why:"Half it."},{t:"10",ok:false,why:"Base\u00d7height/2."}])}},{title:"Build the area",hint:"\u00bd\u00d78\u00d75.",prompt:"Triangle (0,0),(8,0),(3,5). Set area!",render:(a,api)=>{stepperStep(a,api,{start:pick([8, 18, 29]),min:8,max:40,target:20,valLabel:v=>v+" units\u00b2",render:v=>seqView(['base 8, height 5','area = ½×8×5'],1)+eq('Your build: <b>'+v+" units\u00b2"+'</b>'),checkWhy:()=>"20 units\u00b2 \u2714",tooLow:v=>"Half base\u00d7height.",tooHigh:v=>"20 exactly."})}},{title:"Ground challenge",hint:"Zero area = collinear.",prompt:"Areas!",render:(a,api)=>{const q=pick([{q:"Points (1,1),(2,2),(3,3) area?",opts:[{t:"0 \u2014 collinear",ok:true,why:"On line y=x \u2714"},{t:"1",ok:false,why:"Collinear \u2192 0."},{t:"3",ok:false,why:"Formula gives 0."}]},{q:"(0,0),(5,0),(5,4) area?",opts:[{t:"10",ok:true,why:"\u00bd\u00d75\u00d74 \u2714"},{t:"20",ok:false,why:"Half."},{t:"9",ok:false,why:"Base\u00d7height/2."}]},{q:"Collinear test uses area =",opts:[{t:"0",ok:true,why:"No triangle formed \u2714"},{t:"1",ok:false,why:"Zero."},{t:"Maximum",ok:false,why:"Zero."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}}]},
+{icon:"\u2b55",name:"Circle Centre Corner",concept:"centre = midpoint of diameter; radius = half",recap:"Diameter endpoints give centre (midpoint) and radius (half distance).",steps:()=>[{title:"Centre from diameter",hint:"Midpoint is centre.",prompt:"Diameter ends (2,3),(8,11): centre (5,7), diameter \u221a(36+64)=10, radius 5.",render:(a,api)=>{demoStep(a,api,seqView(['centre = midpoint (5,7)','diameter = 10','radius = 5'],2)+eq('Centre = <b>midpoint</b>, radius = <b>half diameter length</b>.'))}},{title:"Guided corner",hint:"Midpoint of (0,0),(6,8).",prompt:"Diameter ends (0,0),(6,8). Centre and radius?",render:(a,api)=>{choiceStep(a,api,[{t:"Centre (3,4), radius 5",ok:true,why:"Diameter 10 \u2714"},{t:"Centre (3,4), radius 10",ok:false,why:"Radius is half."},{t:"Centre (6,8), radius 5",ok:false,why:"Centre is midpoint."}])}},{title:"Build the radius",hint:"Diameter \u221a(36+64)=10.",prompt:"Diameter ends (1,1),(7,9). Set radius!",render:(a,api)=>{stepperStep(a,api,{start:pick([2, 4, 7]),min:2,max:10,target:5,valLabel:v=>v+" units",render:v=>seqView(['Δx=6, Δy=8','diameter=10'],1)+eq('Your build: <b>'+v+" units"+'</b>'),checkWhy:()=>"Radius 5 \u2714",tooLow:v=>"Half of 10.",tooHigh:v=>"5 exactly."})}},{title:"Corner challenge",hint:"Midpoint + half distance.",prompt:"Circles!",render:(a,api)=>{const q=pick([{q:"Point (3,4) distance from origin = radius. Radius?",opts:[{t:"5",ok:true,why:"3-4-5 \u2714"},{t:"7",ok:false,why:"Pythagoras."},{t:"12",ok:false,why:"Product."}]},{q:"Centre (2,2), point on circle (2,7). Radius?",opts:[{t:"5",ok:true,why:"Vertical gap \u2714"},{t:"9",ok:false,why:"7\u22122."},{t:"\u221a53",ok:false,why:"\u0394x=0."}]},{q:"Diameter 26. Radius?",opts:[{t:"13",ok:true,why:"Half \u2714"},{t:"52",ok:false,why:"Half, not double."},{t:"26",ok:false,why:"Radius half."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}}]},
+{icon:"\ud83e\udded",name:"Collinear Checkpoint",concept:"collinear: area zero / distances add",recap:"Three points collinear if area=0, or largest distance = sum of other two.",steps:()=>[{title:"On one line?",hint:"Check area or distances.",prompt:"(0,0),(2,2),(5,5) all on y=x \u2014 collinear, area 0.",render:(a,api)=>{demoStep(a,api,seqView(['(0,0)','(2,2)','(5,5)','same line y = x'],3)+eq('Collinear ⇔ <b>area = 0</b>.'))}},{title:"Guided checkpoint",hint:"Slope/pattern check.",prompt:"Are (1,2),(3,6),(4,8) collinear?",render:(a,api)=>{choiceStep(a,api,[{t:"Yes \u2014 all on y=2x",ok:true,why:"Each y=2x \u2714"},{t:"No",ok:false,why:"Check: 2,6,8 are doubles."},{t:"Only two",ok:false,why:"All three fit."}])}},{title:"Distance check",hint:"Largest = sum of others.",prompt:"AB=3, BC=4, AC=7. Points A,B,C\u2026",render:(a,api)=>{choiceStep(a,api,[{t:"Collinear, B between A and C",ok:true,why:"3+4=7 \u2714"},{t:"Form triangle",ok:false,why:"Degenerate."},{t:"Right triangle",ok:false,why:"3\u00b2+4\u00b2\u22607\u00b2."}])}},{title:"Checkpoint challenge",hint:"Area zero test.",prompt:"Collinear?",render:(a,api)=>{const q=pick([{q:"(0,1),(1,3),(2,5)?",opts:[{t:"Collinear (y=2x+1)",ok:true,why:"Pattern holds \u2714"},{t:"Not collinear",ok:false,why:"Check line."},{t:"Right triangle",ok:false,why:"Area 0."}]},{q:"(0,0),(1,0),(0,1) area?",opts:[{t:"0.5 \u2014 not collinear",ok:true,why:"\u00bd\u00d71\u00d71 \u2714"},{t:"0",ok:false,why:"Forms triangle."},{t:"1",ok:false,why:"Half."}]},{q:"AB=5,BC=5,AC=10 \u2192",opts:[{t:"Collinear",ok:true,why:"5+5=10 \u2714"},{t:"Isosceles triangle",ok:false,why:"Degenerate."},{t:"Equilateral",ok:false,why:"Sides unequal."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}}]},
+{icon:"\ud83d\udc51",name:"Boss: Map Fort",concept:"distance, midpoint, section, area together",recap:"Boss recap: distance Pythagoras; midpoint average; section cross-weight; area shoelace.",steps:()=>[{title:"Boss gate 1",hint:"\u0394x=9,\u0394y=12.",prompt:"Distance (2,3) to (11,15)?",render:(a,api)=>{choiceStep(a,api,[{t:"15",ok:true,why:"9-12-15 \u2714"},{t:"21",ok:false,why:"Pythagoras."},{t:"\u221a21",ok:false,why:"Squares 81+144."}])}},{title:"Boss gate 2",hint:"(2\u00d712+1\u00d73)/3.",prompt:"A(3,0) B(12,0) ratio 2:1. Set x!",render:(a,api)=>{stepperStep(a,api,{start:pick([3, 6, 10]),min:3,max:14,target:9,valLabel:v=>v+"",render:v=>seqView(['(24+3)/3 = ?'],0)+eq('Your build: <b>'+v+""+'</b>'),checkWhy:()=>"x=9 \u2714",tooLow:v=>"Cross-weight.",tooHigh:v=>"27/3=9 exactly."})}},{title:"Boss gate 3",hint:"Midpoint then radius.",prompt:"Diameter (4,2),(10,10): radius?",render:(a,api)=>{choiceStep(a,api,[{t:"5",ok:true,why:"Diameter \u221a(36+64)=10 \u2714"},{t:"10",ok:false,why:"Half."},{t:"7",ok:false,why:"6-8-10."}])}},{title:"Boss final strike",hint:"Whole map.",prompt:"Final problem!",render:(a,api)=>{const q=pick([{q:"Midpoint of (\u22124,6),(8,\u22122)?",opts:[{t:"(2,2)",ok:true,why:"(4/2,4/2) \u2714"},{t:"(\u22122,2)",ok:false,why:"x sum 4."},{t:"(6,4)",ok:false,why:"Halve sums."}]},{q:"Area (0,0),(10,0),(0,6)?",opts:[{t:"30",ok:true,why:"\u00bd\u00d710\u00d76 \u2714"},{t:"60",ok:false,why:"Half."},{t:"16",ok:false,why:"Base\u00d7height/2."}]},{q:"Point dividing (0,0)-(6,9) in 1:2?",opts:[{t:"(2,3)",ok:true,why:"((6+0)/3,(9+0)/3) \u2714"},{t:"(4,6)",ok:false,why:"Ratio flipped."},{t:"(3,4.5)",ok:false,why:"Midpoint."}]}]);add(eq(q.q),'div','arena-view',null,a);choiceStep(a,api,q.opts)}},{title:"Fort conquered",hint:"Map fully read.",prompt:"\ud83c\udfc6 Distance, midpoint, section, area \u2014 Map Town is yours!",render:(a,api)=>{demoStep(a,api,seqView(['Distance','Midpoint','Section','Area'],3))}}]},
+];
+function totalStars() { return stars.reduce((x, y) => x + y, 0); }
+function town() {
+  hearts = 3; hud(); say('');
+  g.innerHTML = '<h2>🗺️ Map Town</h2>' +
+    '<p class="sub">Chapter 7: Coordinate Geometry · Distance, midpoint and area on the map through 8 places. ⭐ ' + totalStars() + ' of 24</p>';
+  const map = add('', 'div', 'map');
+  STAGES.forEach((s, i) => {
+    add('<span class="place-icon">' + s.icon + '</span><span class="place-name">' + (i + 1) + '. ' + s.name + '</span>' +
+        '<small>' + s.concept + '</small><span class="place-stars">' + ('⭐'.repeat(stars[i] || 0) || '☆☆☆') + '</span>',
+      'button', 'place', () => startStage(i), map);
+  });
+  add('⬅️ Chapter 6: Triangles', 'button', 'wide', () => { location.href = 'maths-town-chapter-6.html'; });
+  add('➡️ Chapter 8: Introduction to Trigonometry ⭐', 'button', 'wide', () => { location.href = 'maths-town-chapter-8.html'; });
+}
+function startStage(i) {
+  stageIdx = i; stepIdx = 0; hearts = 3; replayStage = (stars[i] || 0) > 0;
+  steps = STAGES[i].steps();
+  renderStep();
+}
+function renderStep() {
+  tried = false; solved = false; hud(); say('');
+  const s = STAGES[stageIdx], step = steps[stepIdx];
+  g.innerHTML = '';
+  add('<div class="stage-head"><span>' + s.icon + ' ' + s.name + '</span><span class="stage-count">Step ' + (stepIdx + 1) + ' of ' + steps.length + '</span></div>' +
+      '<div class="pbar"><div class="pfill" style="width:' + Math.round(stepIdx / steps.length * 100) + '%"></div></div>' +
+      '<h3 class="step-title">' + step.title + '</h3><p class="prompt">' + step.prompt + '</p>');
+  const arena = add('', 'div', 'arena');
+  const controls = add('', 'div', 'controls');
+  const api = {
+    nudge: t => { if (!solved) say('💡 ' + t); },
+    bad: t => {
+      if (solved) return;
+      tried = true; hearts--; hud(); say('❌ ' + t);
+      if (hearts <= 0) stageFail();
+    },
+    ok: t => {
+      if (solved) return;
+      solved = true;
+      if (t) { coins += (replayStage || tried) ? 5 : 10; hud(); say('✅ ' + t); confetti(12); }
+      const last = stepIdx === steps.length - 1;
+      const b = add(last ? '🏁 Finish ' + s.name : 'Next ▶', 'button', 'next-btn', () => {
+        if (!last) { stepIdx++; renderStep(); } else finishStage();
+      }, controls);
+      b.focus({ preventScroll: true });
+    }
+  };
+  step.render(arena, api);
+  add('💡 Hint', 'button', 'hint-btn', () => { if (!solved) say('💡 ' + step.hint); }, controls);
+}
+function stageFail() {
+  g.innerHTML = '<div class="emo">💪</div><h3>So close!</h3><p>The gate closed, but every builder tries again. Revisit the pictures — they hold the trick.</p>';
+  say('');
+  add('↻ Try ' + STAGES[stageIdx].name + ' again', 'button', 'wide', () => startStage(stageIdx));
+  add('🏠 Back to the town map', 'button', 'wide', town);
+}
+function finishStage() {
+  const s = STAGES[stageIdx];
+  stars[stageIdx] = Math.max(stars[stageIdx] || 0, hearts);
+  save(); hud(); confetti(26);
+  const allDone = stars.every(v => v > 0);
+  g.innerHTML = '<div class="emo finish-emo">' + s.icon + '</div><h3>' + s.name + ' complete! ' + '⭐'.repeat(hearts) + '</h3>' +
+    '<p class="recap">🧠 <b>Remember:</b> ' + s.recap + '</p>' +
+    '<p class="sub">Town stars: ⭐ ' + totalStars() + ' of 24 · 🪙 ' + coins + '</p>';
+  say(allDone ? '🏆 Congratulations! Town complete — you have ' + totalStars() + ' of 24 stars!' :
+                '✅ ' + s.name + ' complete! You have ' + totalStars() + ' of 24 stars.');
+  const next = (stageIdx + 1) % STAGES.length;
+  add('🚀 Next place: ' + STAGES[next].icon + ' ' + STAGES[next].name, 'button', 'wide', () => startStage(next));
+  add('🏠 Town map', 'button', 'wide', town);
+  add('↻ Replay ' + s.name + ' (new numbers!)', 'button', 'wide', () => startStage(stageIdx));
+  if (allDone) add('➡️ Chapter 8: Introduction to Trigonometry ⭐', 'button', 'wide', () => { location.href = 'maths-town-chapter-8.html'; });
+}
+
+
 
 // --- No guest mode + Premium chapter gate (Dibin, 2026-12-26/27) ---
 // Chapter 7 is beyond the free first-2 chapters: Payment Mode free
@@ -81,15 +385,6 @@ add('← Class 10 Chapters','button','wide',()=>{location.href='./#portal'})}
 function gateScreen(){const a=readGateAccess();if(a==='full')town();else if(a==='premium')premiumGate();else loginGate()}
 $('home').onclick=gateScreen;
 gateScreen();
-</script><style>.pop{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s forwards;pointer-events:none}@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}@media(prefers-reduced-motion:reduce){.pop{display:none}}</style>
-<script>
-const done0=done;done=t=>{done0(t);
-const cheer=['Brilliant!','You’re on a roll!','Super solving!','Your town is proud of you!'][Math.floor(Math.random()*4)];
-$('msg').insertAdjacentHTML('afterbegin','🌟 '+cheer+'<br>');
-for(let i=0;i<14;i++){const e=document.createElement('span');e.className='pop';e.textContent=['🎉','⭐','🪙'][i%3];e.style.left=Math.random()*90+'vw';e.style.animationDelay=Math.random()/2+'s';document.body.append(e);setTimeout(()=>e.remove(),2500)}
-const b=g.lastElementChild,f=b.onclick;
-if(/Finish|Close/.test(b.textContent))b.onclick=()=>{const j=(at+1)%places.length;f();const total=stars.reduce((x,y)=>x+y,0);
-const nb=add('🚀 Well done! You have '+total+' of 12 stars.<br>Play next: '+places[j][0],'button','wide',()=>{at=j;n=0;hearts=3;next()});g.prepend(nb)}};
 </script>
-<script src="town-shell.js?v=20261228-townshell1" defer></script><script src="town-audio.js?v=20261229-languages8" defer></script>
+<script src="town-shell.js?v=20261229-townc10games" defer></script><script src="town-audio.js?v=20261229-townc10games" defer></script>
 </body></html>
