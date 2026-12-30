@@ -1240,17 +1240,23 @@
     .lp-review-item { border:1px solid #e2e8f0; border-radius:12px; padding:.8rem 1rem; background:#fff;
       font-size:.9rem; line-height:1.55; color:#334155; }
     .lp-review-item strong { color:#0a194e; }
-    /* Restricted Guest Demo (2026-12-30): allowlist demos + 2 games only */
+    /* Restricted Guest Demo (2026-12-30): allowlist demos + 3 games only */
+    #guestDemoView, #guestDemoCard { max-width:100%; box-sizing:border-box; overflow-x:hidden; }
+    #guestDemoView .lp-grid, #guestDemoView .lp-grid-3 { grid-template-columns:1fr; }
+    @media (min-width:640px){ #guestDemoView .lp-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (min-width:900px){ #guestDemoView .lp-grid-3{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    #guestDemoView .lp-tile { min-width:0; max-width:100%; overflow-wrap:anywhere; box-sizing:border-box; }
     .guest-notsaved { background:#fff7ed; border:1.5px solid #fdba74; color:#7c2d12;
       border-radius:12px; padding:.7rem 1rem; font-weight:750; font-size:.88rem;
       line-height:1.5; margin:0 0 1rem; }
     .guest-tile { gap:.55rem; }
     .guest-demo-row { display:flex; flex-direction:column; gap:.35rem;
-      border-top:1px solid #e2e8f0; padding-top:.55rem; }
-    .guest-demo-row span { color:#334155; font-size:.88rem; font-weight:700; line-height:1.4; }
-    .guest-demo-row .lp-btn { align-self:flex-start; }
+      border-top:1px solid #e2e8f0; padding-top:.55rem; min-width:0; }
+    .guest-demo-row span { color:#334155; font-size:.88rem; font-weight:700; line-height:1.4; overflow-wrap:anywhere; }
+    .guest-demo-row .lp-btn { align-self:flex-start; max-width:100%; white-space:normal; text-align:left; }
     .guest-games { margin-top:.8rem; }
     .guest-game-row { display:flex; flex-wrap:wrap; gap:.6rem; }
+    .guest-game-row .lp-btn { max-width:100%; white-space:normal; }
     #guestDemoView .lp-options { grid-template-columns:1fr; }
     @media (min-width:640px){ #guestDemoView .lp-options{ grid-template-columns:1fr 1fr; } }
     /* View navigation (2026-12-20): landing / portal / free-test separate views */
@@ -1805,11 +1811,14 @@
       body.sbg-fullscreen .sbg-game{min-height:64px}
     }
     @media(max-width:640px){
-      body.sbg-fullscreen #sbgTopBar{gap:.3rem;padding:.32rem .4rem}
-      body.sbg-fullscreen #sbgTopBar .sbg-top-title{font-size:.86rem}
+      body.sbg-fullscreen #sbgTopBar{gap:.3rem;padding:.32rem .4rem;flex-wrap:wrap;row-gap:.28rem;max-width:100vw;box-sizing:border-box}
+      body.sbg-fullscreen #sbgTopBar .sbg-top-title{font-size:.86rem;min-width:0;overflow:hidden;text-overflow:ellipsis}
+      body.sbg-fullscreen #sbgTopBar .sbg-top-lang{order:10;flex:1 0 100%;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+      body.sbg-fullscreen #sbgTopBar .sbg-top-lang::-webkit-scrollbar{display:none}
       body.sbg-fullscreen #sbgTopBar button{min-height:34px;padding:.22rem .5rem;font-size:.8rem}
-      body.sbg-fullscreen #sbgTopBar .sbg-top-lang button{padding:.22rem .42rem}
-      body.sbg-fullscreen #foundationCard{padding:.35rem .45rem}
+      body.sbg-fullscreen #sbgTopBar .sbg-top-lang button{padding:.22rem .52rem;flex:0 0 auto}
+      body.sbg-fullscreen #foundationView,
+      body.sbg-fullscreen #foundationCard{padding:.35rem .45rem;max-width:100vw;box-sizing:border-box;overflow-x:hidden}
       body.sbg-fullscreen #fmAccessNote{font-size:.76rem}
       body.sbg-fullscreen #sbgTopBar .sbg-top-logo{width:32px;height:32px}
       body.sbg-fullscreen .sbg-char{width:33px}
@@ -2238,7 +2247,7 @@
       <span class="lp-eyebrow">DP MATH WORLD</span>
       <h2>Maths Practice for LKG–Class 12<br/>and Competitive Exams</h2>
       <p class="lp-sub">Chapter-wise tests • Instant scores • Explanations • Weak-area reports</p>
-      <p class="lp-lead">Practice maths at home, without tuition timings. Login free, explore the first 2 chapters of your class or exam, and see your score and weak areas instantly.</p>
+      <p class="lp-lead">Practice maths at home, without tuition timings. Try the no-login Guest Demo (first 2 chapters/topics of every section + 3 games) or login free to save your scores and weak-area reports.</p>
       <p class="lp-trust">Crafted by Educators · <strong>Dedicated to the World of Mathematics</strong></p>
       <p id="freeModeBanner" style="display:none; background:#dcfce7; border:1.5px solid #86efac; color:#14532d; border-radius:12px; padding:0.7rem 1rem; font-weight:800; text-align:center;">🎉 Launch Offer: Everything is FREE for registered members right now — login and practice!</p>
       <div id="dpFutureAd" role="region" aria-label="DP MATH WORLD Premium offer" style="display:none; position:relative; overflow:hidden; margin:0.9rem auto; max-width:880px; border-radius:18px; padding:1.15rem 2.6rem 1.15rem 1.15rem; text-align:center; color:#fff; background:linear-gradient(120deg,#07133d 0%,#1d2a8f 38%,#7c2d92 68%,#0e7490 100%); box-shadow:0 14px 34px rgba(7,19,61,.35); border:1px solid rgba(255,255,255,.35);">
@@ -2264,7 +2273,7 @@
         </div>
         <div class="lp-entry">
           <strong id="guestEntryTitle">👋 Guest Demo — No Login</strong>
-          <span id="guestEntryDesc">Open the complete first 2 chapters/topics of every section (full quiz + notes; Maths Town game for Classes 7–10) + 3 games incl. Vallam Kali. No login, score not saved.</span>
+          <span id="guestEntryDesc">Open the complete first 2 chapters/topics of every section (full quiz + notes; Maths Town game for Classes 5, 7–10) + 3 games incl. Vallam Kali. No login, score not saved.</span>
           <button type="button" class="lp-btn lp-btn-primary lp-btn-small" id="guestEntryBtn" onclick="dpGuestOpen()">▶ Try Guest Demo</button>
         </div>
         <div class="lp-entry">
@@ -2327,10 +2336,10 @@
 
     <section class="lp-section lp-card" id="competitiveExams">
       <h3 class="lp-h">🏆 Competitive Exams</h3>
-      <p class="lp-note">Focused topic-wise tests with instant scores, explanations, and weak-area reports. Login free and explore — first 2 topics are free.</p>
+      <p class="lp-note">Focused topic-wise tests with instant scores, explanations, and weak-area reports. Try the first 2 topics in Guest Demo (no login) or login free to save your progress.</p>
       <div class="lp-grid lp-grid-3 lp-exam-cards">
         <div class="lp-tile lp-tile-featured">
-          <span class="lp-status lp-status-live">LIVE · 4,100 QUESTIONS</span>
+          <span class="lp-status lp-status-live">LIVE · 4,500 QUESTIONS</span>
           <h4>SSC (CGL · CHSL · MTS · GD)</h4>
           <p class="lp-tile-sub">Complete topic-wise bank — Easy, Moderate &amp; Difficult tiers included.</p>
           <ul class="lp-topic-list">
@@ -2375,7 +2384,7 @@
 
     <section class="lp-section lp-card" id="pricing">
       <h3 class="lp-h">🆓 Start Free — Login &amp; Explore</h3>
-      <p class="lp-note" id="pricingNote"><strong>Guest Demo (no login):</strong> open the complete first 2 chapters/topics of every section (full quiz and notes, plus the Maths Town game for Classes 7–10, score not saved) + Tap &amp; Win, Frog Jump and Vallam Kali. <strong>Register free and login</strong> to explore your class/exam's <strong>first 2 chapters/topics free</strong> — <strong>1 quiz of 10 questions per day</strong>, with instant scores saved, explanations and weak-area reports. Everything else opens inside your account after login.</p>
+      <p class="lp-note" id="pricingNote"><strong>Guest Demo (no login):</strong> open the complete first 2 chapters/topics of every section (full quiz and notes, plus the Maths Town game for Classes 5, 7–10, score not saved) + Tap &amp; Win, Frog Jump and Vallam Kali. <strong>Register free and login</strong> to explore your class/exam's <strong>first 2 chapters/topics free</strong> — <strong>1 quiz of 10 questions per day</strong>, with instant scores saved, explanations and weak-area reports. Everything else opens inside your account after login.</p>
       <div class="lp-grid">
         <div class="lp-tile">
           <span class="lp-status lp-status-live">NOW JOINING</span>
@@ -2392,7 +2401,7 @@
         </div>
       </div>
       <div class="lp-faq" style="margin-top:1rem;">
-        <details><summary>What is free? Do I need a PIN?</summary><p id="faqFreeAnswer">Guest Demo needs no login: the complete first 2 chapters/topics of every section (full quiz and notes, plus the Maths Town game for Classes 7–10, score not saved) + Tap &amp; Win, Frog Jump and Vallam Kali games. Register and login free — the first 2 chapters/topics of your class/exam are free (1 quiz of 10 questions per day), with instant scores saved, explanations and SVG infographic study guides. No PIN needed for members; the PIN is only for our school students.</p></details>
+        <details><summary>What is free? Do I need a PIN?</summary><p id="faqFreeAnswer">Guest Demo needs no login: the complete first 2 chapters/topics of every section (full quiz and notes, plus the Maths Town game for Classes 5, 7–10, score not saved) + Tap &amp; Win, Frog Jump and Vallam Kali games. Register and login free — the first 2 chapters/topics of your class/exam are free (1 quiz of 10 questions per day), with instant scores saved, explanations and SVG infographic study guides. No PIN needed for members; the PIN is only for our school students.</p></details>
         
         <details><summary>Which classes and exams are ready today?</summary><p id="faqReadyAnswer">✅ Classes 5–12 (15,700 Qs) · Kerala SCERT Class 9 &amp; SSLC (125+ Qs, EN &amp; മലയാളം) · Kerala PSC LDC (1,600) · SSC (4,500) · RRB Maths (1,500) · UPSC CSAT (500 + 40-Q Mock) · CTET Paper II Maths + SST + CDP + Science (1,033) · Strong Base Maths games (LKG–Class 8) · 3D Beta games (Vallam Kali &amp; Patangbaazi) · Visual SVG Infographic Study Guides.<br>🎯 First 2 chapters/topics free after login.<br>⏳ Coming soon — Banking, other CTET sections.</p></details>
         <details><summary>I am one of your school students. Should I pay?</summary><p>No. Use “DP Students” PIN Login with your class, division, name and personal PIN, exactly as before.</p></details>
@@ -2462,7 +2471,7 @@
           </div>
           <div class="lp-tile">
             <h4>Free to Start</h4>
-            <p><strong>Free:</strong> Guest Demo (no login) opens the complete first 2 chapters/topics of every section (full quiz and notes, plus the Maths Town game for Classes 7–10) + Tap &amp; Win, Frog Jump and Vallam Kali, score not saved. Register and practise the first 2 chapters/topics of your class/exam, 1 quiz of 10 questions per day with scores saved. Everything else opens inside your account after login.</p>
+            <p><strong>Free:</strong> Guest Demo (no login) opens the complete first 2 chapters/topics of every section (full quiz and notes, plus the Maths Town game for Classes 5, 7–10) + Tap &amp; Win, Frog Jump and Vallam Kali, score not saved. Register and practise the first 2 chapters/topics of your class/exam, 1 quiz of 10 questions per day with scores saved. Everything else opens inside your account after login.</p>
           </div>
           <div class="lp-tile">
             <h4>Contact us</h4>
@@ -2488,7 +2497,7 @@
         <p class="lp-note"><strong>Payment and activation.</strong> Payment is manual: you pay by UPI after contacting us on WhatsApp, and we activate your pack after verifying that the payment was actually received. Activation is normally done the same day. A payment screenshot alone is not proof of payment.</p>
         <p class="lp-note"><strong>Expiry and renewal.</strong> A pack stops working when its period ends. Renewal is a fresh payment for a fresh period; there is no automatic charge or auto-renewal.</p>
         <p class="lp-note"><strong>Your account.</strong> One mobile number = one account. Your name, class/exam and mobile number are locked at registration and cannot be changed by you. Do not share your account; access is for one student/aspirant. We may block accounts that misuse the service (for example, trying to access packs without paying or abusing the message facility).</p>
-        <p class="lp-note"><strong>Guest Demo.</strong> Without an account you may open the complete first 2 chapters/topics of each section (full quiz, revision notes and, for Classes 7–10, the Maths Town game) and play Tap &amp; Win, Frog Jump and Vallam Kali. Guest scores are not saved, and the demo can be limited or withdrawn at any time. All other content needs login.</p>
+        <p class="lp-note"><strong>Guest Demo.</strong> Without an account you may open the complete first 2 chapters/topics of each section (full quiz, revision notes and, for Classes 5, 7–10, the Maths Town game) and play Tap &amp; Win, Frog Jump and Vallam Kali. Guest scores are not saved, and the demo can be limited or withdrawn at any time. All other content needs login.</p>
         <p class="lp-note"><strong>Free test.</strong> Each account gets one free 10-question test for its registered class/exam. School students of the teacher's own school get free access as a special concession with a PIN.</p>
         <p class="lp-note"><strong>Content.</strong> Questions are based on CBSE/NCERT textbook concepts and exam patterns, written in original wording. Practice results are for learning; we do not guarantee any exam result, rank, or admission.</p>
         <p class="lp-note"><strong>Availability.</strong> We try to keep the site available at all times, but maintenance or technical issues can cause short interruptions.</p>
@@ -7233,7 +7242,7 @@
               <div>
                 <div style="font-weight: 700; color: #0a194e; font-size: 1rem;">Kerala SCERT — Class 9 &amp; SSLC Maths</div>
                 <div style="font-size: 0.8rem; color: #64748b; margin-top: 0.2rem;">English &amp; മലയാളം മീഡിയം · chapter-wise practice · ${scertStatus === "active" ? "all chapters open" : "first 2 chapters free (1 quiz/day, 10 questions)"}</div>
-                ${scertStatus !== "active" ? '<a href="' + packWaLink("kerala-scert", scertStatus === "expired") + '" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="display:inline-block; margin-top:0.45rem; background:#16a34a; color:#fff; font-weight:700; font-size:0.8rem; padding:0.4rem 0.85rem; border-radius:999px; text-decoration:none;">⭐ Go Premium on WhatsApp — ₹99/month</a>' : ''}
+                ${scertStatus !== "active" ? '<a href="' + packWaLink("kerala-scert", scertStatus === "expired") + '" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="display:inline-block; margin-top:0.45rem; background:#16a34a; color:#fff; font-weight:700; font-size:0.8rem; padding:0.4rem 0.85rem; border-radius:999px; text-decoration:none;">⭐ Go Premium on WhatsApp — ₹29/month</a>' : ''}
               </div>
               <div><span style="font-size: 0.75rem; font-weight: 700; padding: 0.35rem 0.8rem; border-radius: 999px; white-space: nowrap; background:#dcfce7; color:#138808; border:1px solid #86efac;">LIVE ➔</span></div>`;
             scertCard.onclick = function () {
@@ -8348,6 +8357,7 @@
       if (banner) banner.style.display = "none";
       document.body.classList.remove("admin-preview-on");
       if (typeof fmStopGame === "function") fmStopGame(true);
+      if (typeof sbgStopLoops === "function") sbgStopLoops();
       if (typeof lpShowView === "function") lpShowView("admin");
       if (typeof switchRole === "function") switchRole("admin");
       document.getElementById("adminAuthCard").style.display = "none";
@@ -11555,6 +11565,7 @@ if (typeof module !== "undefined" && module.exports) {
       if (typeof sbgStopLoops === "function") sbgStopLoops();
       sbgState = null; sbgLastFinish = null;
       if (typeof fmStopGame === "function") fmStopGame(true);
+      if (typeof sbgStopLoops === "function") sbgStopLoops();
       document.body.classList.remove("focus-mode");
     }
     function sbgExitBack() {
