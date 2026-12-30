@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Manjari:wght@400;700&display=swap" rel="stylesheet">
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="A driving adventure game for CBSE Class 5 Chapter 1 We the Travellers - I (large numbers): toll gates compare numbers, park on a number line, fill fuel from number words, build number plates and plan the route Kochi to Delhi.">
-<link rel="stylesheet" href="town-shell.css?v=20261230-class5town1"><script>try{var dpT=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(dpT==='light'||dpT==='dark')?dpT:'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<link rel="stylesheet" href="town-shell.css?v=20261230-class5stagemap1"><script>try{var dpT=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(dpT==='light'||dpT==='dark')?dpT:'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <style>
 :root{color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85);--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
 :root[data-theme=light]{color-scheme:light;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.85);--line:rgba(19,26,58,.12);--bar:#ffffff}
@@ -16,7 +16,7 @@ main{max-width:720px;margin:auto;padding:14px 14px 20px}
 .dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0}.dp-howto-ml{font-family:Manjari,"Plus Jakarta Sans",sans-serif;opacity:.9}
 #stage{background:#111a2e;border:1px solid var(--line);border-radius:22px;padding:10px 6px 14px;box-shadow:0 18px 44px rgba(10,16,60,.25);position:relative;overflow:hidden}
 #stage:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--grad)}
-canvas{display:block;margin:auto;width:100%;max-width:420px;max-height:72dvh;object-fit:contain;touch-action:none}
+canvas{display:block;margin:auto;width:100%;max-width:420px;max-height:58dvh;object-fit:contain;touch-action:none}
 #ui{max-width:560px;margin:auto;color:#fff}
 #ui button{font:800 17px "Plus Jakarta Sans",system-ui;border:0;border-bottom:4px solid #a86b00;border-radius:12px;background:#ffc830;color:#222;padding:10px 14px;margin:3px;touch-action:none;cursor:pointer}
 .navrow{display:flex;gap:8px;justify-content:space-between;margin:10px 0}
@@ -25,8 +25,8 @@ canvas{display:block;margin:auto;width:100%;max-width:420px;max-height:72dvh;obj
 <div class="dp-brand"><img src="images/dp-logo.svg" alt="DP MATH WORLD logo"><span><span class="dp-brand-name">DP MATH WORLD</span><br><span class="dp-brand-sub">🏘️ Maths Town · Maths Made Easy</span></span><button type="button" class="dp-theme-btn" aria-label="Switch theme">☀️</button></div>
 <div class="navrow"><a href="./#portal">← Class 5 Chapters</a><button type="button" id="dpMuteBtn" aria-label="Sound on or off">🔊</button></div>
 <details class="dp-howto"><summary>▶ How to play — India Road Trip (We the Travellers – I)</summary>
-<p>Drive from Kochi to Delhi in 4 stages. Each stage: drive through the BIGGEST or SMALLEST toll gate, then a city challenge — park on the number line, fill fuel from the number in words, build the largest/smallest number plate, and order towns nearest to farthest. Remember the place-value chart: <b>Ten Thousands | Thousands | Hundreds | Tens | Ones</b> — compare from the leftmost place. Correct moves earn coins and stars ⭐; wrong moves lose fuel. Sound is ON — tap 🔊 to turn it off.</p>
-<p class="dp-howto-ml">Kochi മുതൽ Delhi വരെ 4 stages drive ചെയ്യൂ. ഓരോ stage-ലും BIGGEST അല്ലെങ്കിൽ SMALLEST toll gate വഴി പോകൂ, പിന്നെ city challenge: number line-ൽ park ചെയ്യൂ, വാക്കുകളിൽ എഴുതിയ number നോക്കി fuel നിറയ്ക്കൂ, ഏറ്റവും വലിയ/ചെറിയ number plate ഉണ്ടാക്കൂ, towns അടുത്തത് മുതൽ അകലെയുള്ളത് വരെ ക്രമീകരിക്കൂ. Place value: <b>പതിനായിരം | ആയിരം | നൂറ് | പത്ത് | ഒന്ന്</b> — ഇടത് വശത്ത് നിന്ന് compare ചെയ്യൂ. ശരിയായാൽ coins-ഉം stars-ഉം ⭐, തെറ്റിയാൽ fuel കുറയും. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details>
+<p>Drive from Kochi to Delhi in 4 stages. Each stage: drive through the BIGGEST or SMALLEST toll gate, then a city challenge — park on the number line, fill fuel from the number in words, build the largest/smallest number plate, and order towns nearest to farthest. Remember the place-value chart: <b>Ten Thousands | Thousands | Hundreds | Tens | Ones</b> — compare from the leftmost place. The next stage stays 🔒 locked until you finish this one — pick an open stage from the stage map. Correct moves earn coins and stars ⭐; wrong moves lose fuel. Sound is ON — tap 🔊 to turn it off.</p>
+<p class="dp-howto-ml">Kochi മുതൽ Delhi വരെ 4 stages drive ചെയ്യൂ. ഓരോ stage-ലും BIGGEST അല്ലെങ്കിൽ SMALLEST toll gate വഴി പോകൂ, പിന്നെ city challenge: number line-ൽ park ചെയ്യൂ, വാക്കുകളിൽ എഴുതിയ number നോക്കി fuel നിറയ്ക്കൂ, ഏറ്റവും വലിയ/ചെറിയ number plate ഉണ്ടാക്കൂ, towns അടുത്തത് മുതൽ അകലെയുള്ളത് വരെ ക്രമീകരിക്കൂ. Place value: <b>പതിനായിരം | ആയിരം | നൂറ് | പത്ത് | ഒന്ന്</b> — ഇടത് വശത്ത് നിന്ന് compare ചെയ്യൂ. ഈ stage തീരും വരെ അടുത്ത stage 🔒 locked ആയിരിക്കും — stage map-ൽ നിന്ന് തുറന്ന stage തിരഞ്ഞെടുക്കൂ. ശരിയായാൽ coins-ഉം stars-ഉം ⭐, തെറ്റിയാൽ fuel കുറയും. Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details>
 <div id="stage">
 
 <canvas id="c" width="360" height="520"></canvas><div id="ui"></div><script>
@@ -82,8 +82,11 @@ const li=(t,L)=>'<h2>'+t+'</h2><ul style="padding-left:18px">'+L.map(v=>'<li>'+v
 drive=()=>{const small=leg%2;info(li('🚗 '+CITY[leg]+' → '+CITY[leg+1],['Tap <b>Left</b> or <b>Right</b> to change lanes.','Three toll gates will come. Drive through the <b>'+(small?'SMALLEST':'BIGGEST')+'</b> number.','To compare, look at ten thousands first, then thousands, hundreds, tens and ones.','Avoid other cars and collect ⛽.']),'🚦 Start driving',go)};
 const STEPS=[['🅿️ Parking challenge',['Hold <b>Hold to drive</b> to move. Let go to slow down.','Stop at the number shown, then tap <b>Park here</b>.','Each small mark on the line is 100.']],['⛽ Petrol pump',['Read the number written in words.','Make it with +10,000, +1,000, +100, +10 and +1.','Tap <b>Fill</b> within 60 seconds.']],['🚓 Police check post',['Tap the five digits to build a number plate.','First make the LARGEST number, then the SMALLEST.','A 5-digit number cannot start with 0.']],['🗺️ Route map',['Each town shows its distance in metres.','Tap the towns from the NEAREST to the FARTHEST.']]];
 city=()=>info(li(...STEPS[leg]),'▶ Start challenge',goCity);
-const RULES=li('📖 How to play',['Travel from Kochi to Delhi in 4 stages.','Each stage has a drive and then a city challenge.'])+li('📜 Rules',['Right toll gate: +20 coins. Wrong gate: lose 18 fuel.','Crash: lose 12 fuel. Fuel can ⛽: gain 20 fuel.','Fuel also goes down slowly while driving.','Each finished challenge: +100 coins.','A wrong answer in a challenge costs fuel.','If fuel reaches 0, you drive that stage again.','200 coins can paint your car a new colour.']);
-const menu=()=>{mode='menu';buttons([['📖 How to play',()=>info(RULES,'⬅️ Back',menu)],['▶ Start journey',drive]])};
+const RULES=li('📖 How to play',['Travel from Kochi to Delhi in 4 stages.','Each stage has a drive and then a city challenge.','The next stage stays 🔒 locked until you finish this one.'])+li('📜 Rules',['Right toll gate: +20 coins. Wrong gate: lose 18 fuel.','Crash: lose 12 fuel. Fuel can ⛽: gain 20 fuel.','Fuel also goes down slowly while driving.','Each finished challenge: +100 coins.','A wrong answer in a challenge costs fuel.','If fuel reaches 0, you drive that stage again.','200 coins can paint your car a new colour.']);
+let open_=0;try{open_=Math.max(0,Math.min(4,+localStorage.getItem('tripStage')||0))}catch(e){}
+const menu=()=>{mode='menu';c.style.display='';const L=CITY.slice(0,4).map((n,i)=>[(i<open_?'✅':i===open_?'▶':'🔒')+' Stage '+(i+1)+': '+n+' → '+CITY[i+1],()=>{if(i>open_){beep(150,.2);return say('🔒 Finish Stage '+i+' first!')}leg=i;drive()}]);
+buttons([...L,['📖 How to play',()=>info(RULES,'⬅️ Back',menu)]]);[...ui.children].forEach((b,i)=>{if(i<4){b.style.cssText='display:block;width:92%;margin:5px auto';if(i>open_)b.style.opacity=.5}})};
+const arr=arrive;arrive=s=>{arr(s);open_=Math.max(open_,Math.min(leg,4));try{localStorage.setItem('tripStage',open_)}catch(e){}const b=document.createElement('button');b.textContent='🗺️ Stage map';b.onpointerdown=e=>{e.preventDefault();menu()};ui.append(b)};
 let FX=[],flash=0,tint='',mark='';
 const unlock=()=>{try{ac=ac||new AudioContext();ac.resume()}catch(e){}};addEventListener('pointerdown',unlock);addEventListener('pointerup',unlock);
 function tone(f,at,len,type,f2){try{unlock();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,n);if(f2)o.frequency.exponentialRampToValueAtTime(f2,n+len);g.gain.setValueAtTime(.18,n);g.gain.exponentialRampToValueAtTime(.001,n+len);o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+len)}catch(e){}}
@@ -119,11 +122,11 @@ menu();requestAnimationFrame(frame);
  if(isGuest){try{localStorage.removeItem('roadCoins')}catch(e){} coins=0;
    var ls=localStorage.setItem.bind(localStorage);
    localStorage.setItem=function(k,v){if(k==='roadCoins')return;ls(k,v)};}
- window.__dpC5={stars:function(){return stars.slice()},guest:isGuest,muted:muted};
+ window.__dpC5={stars:function(){return stars.slice()},guest:isGuest,muted:muted,openStage:function(){return open_}};
 })();
 </script>
 </div>
 <div class="navrow"><a href="./#portal">← Class 5 Chapters</a><a href="./">🏠 DP MATH WORLD Home</a></div>
 </main>
-<script src="town-shell.js?v=20261230-class5town1" defer></script>
+<script src="town-shell.js?v=20261230-class5stagemap1" defer></script>
 </body></html>
