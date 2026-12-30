@@ -7427,10 +7427,10 @@
       // the chapter itself (briefing only opens when openable).
       const townBtn = document.getElementById("mathsTownGameBtn");
       if (townBtn) {
-        const isTownChapter = (Number(chapter.grade) === 5 && chapter.id >= 1 && chapter.id <= 2) || (Number(chapter.grade) === 6 && chapter.id === 1) || (Number(chapter.grade) === 10 && chapter.id >= 1 && chapter.id <= 14) || (Number(chapter.grade) === 7 && ((chapter.id >= 1 && chapter.id <= 8) || (chapter.id >= 201 && chapter.id <= 207))) || (Number(chapter.grade) === 8 && ((chapter.id >= 1 && chapter.id <= 7) || (chapter.id >= 201 && chapter.id <= 207))) || (Number(chapter.grade) === 9 && ((chapter.id >= 1 && chapter.id <= 8) || (chapter.id >= 209 && chapter.id <= 214)));
+        const isTownChapter = (Number(chapter.grade) === 5 && chapter.id >= 1 && chapter.id <= 2) || (Number(chapter.grade) === 6 && chapter.id >= 1 && chapter.id <= 2) || (Number(chapter.grade) === 10 && chapter.id >= 1 && chapter.id <= 14) || (Number(chapter.grade) === 7 && ((chapter.id >= 1 && chapter.id <= 8) || (chapter.id >= 201 && chapter.id <= 207))) || (Number(chapter.grade) === 8 && ((chapter.id >= 1 && chapter.id <= 7) || (chapter.id >= 201 && chapter.id <= 207))) || (Number(chapter.grade) === 9 && ((chapter.id >= 1 && chapter.id <= 8) || (chapter.id >= 209 && chapter.id <= 214)));
         townBtn.style.display = isTownChapter ? "" : "none";
         window.dpMathsTownPage = Number(chapter.grade) === 5 ? "class5-" + chapter.id : (Number(chapter.grade) === 6 ? "class6-" + chapter.id : (Number(chapter.grade) === 9 ? "class9-" + (chapter.id >= 200 ? chapter.id - 200 : chapter.id) : (Number(chapter.grade) === 8 ? (chapter.id >= 200 ? "class8-part2-" + (chapter.id - 200) : "class8-part1-" + chapter.id) : (Number(chapter.grade) === 7 ? (chapter.id >= 200 ? "class7-part2-" + (chapter.id - 200) : "class7-" + chapter.id) : (chapter.id >= 2 ? "chapter" + chapter.id : "")))));
-        townBtn.textContent = Number(chapter.grade) === 6 ? "🏺 Play Utsav Pattern Mela Game" : ("🏘️ Play Maths Town" + (Number(chapter.grade) === 10 && chapter.id > 1 ? " " + chapter.id : "") + " Game");
+        townBtn.textContent = Number(chapter.grade) === 6 ? (chapter.id === 1 ? "🏺 Play Utsav Pattern Mela Game" : "🚂 Play Bharat Lines & Tracks Game") : ("🏘️ Play Maths Town" + (Number(chapter.grade) === 10 && chapter.id > 1 ? " " + chapter.id : "") + " Game");
       }
       const langBox = document.getElementById("languageSelectorBox");
       if (langBox) langBox.style.display = chapter.bilingual ? "block" : "none";
@@ -9911,7 +9911,7 @@ if (typeof module !== "undefined" && module.exports) {
       var isC7 = page && page.indexOf("class7-") === 0;
       var isC7P2 = page && page.indexOf("class7-part2-") === 0;
       var dest = isC5 ? page.replace("class5-", "class5-town-") : (isC6 ? page.replace("class6-", "class6-town-") : (isC9 ? page.replace("class9-", "class9-town-") : (isC8 ? page.replace("-part1-", "-part1-town-").replace("-part2-", "-part2-town-") : (isC7P2 ? "class7-part2-town-" + page.replace("class7-part2-", "") : (isC7 ? "class7-town-" + page.replace("class7-", "") : (page ? "maths-town-" + page.replace("chapter", "") : "maths-town"))))));
-      var guestTownPages = ["", "chapter2", "class5-1", "class5-2", "class6-1", "class7-1", "class7-2", "class8-part1-1", "class8-part1-2", "class9-1", "class9-2"];
+      var guestTownPages = ["", "chapter2", "class5-1", "class5-2", "class6-1", "class6-2", "class7-1", "class7-2", "class8-part1-1", "class8-part1-2", "class9-1", "class9-2"];
       if (!dpIsLoggedIn() && guestTownPages.indexOf(page || "") === -1) { dpRequireLogin(dest, isC5 ? "class5" : (isC6 ? "class6" : (isC9 ? "class9" : (isC8 ? "class8" : (isC7 ? "class7" : "class10"))))); return false; }
       try {
         if (typeof dpAdminPreviewActive === "function" && dpAdminPreviewActive()) {
@@ -9950,6 +9950,7 @@ if (typeof module !== "undefined" && module.exports) {
       if (dest === "class5-town-1") { window.location.href = "class5-chapter-1.html"; return true; }
       if (dest === "class5-town-2") { window.location.href = "class5-chapter-2.html"; return true; }
       if (dest === "class6-town-1") { window.location.href = "class6-chapter-1.html"; return true; }
+      if (dest === "class6-town-2") { window.location.href = "class6-chapter-2.html"; return true; }
       if (dest === "class7-town-1") { window.location.href = "class7-chapter-1.html"; return true; }
       if (dest === "class7-town-2") { window.location.href = "class7-chapter-2.html"; return true; }
       if (dest === "class7-town-3") { window.location.href = "class7-chapter-3.html"; return true; }
