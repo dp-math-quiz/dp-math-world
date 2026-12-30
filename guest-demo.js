@@ -285,7 +285,7 @@
   var DP_GUEST_DEMOS = [
     { section: 'class5', label: 'Class 5', items: [
       { id: '1', label: 'Chapter 1: We the Travellers – I', town: 'class5-chapter-1.html' },
-      { id: '2', label: 'Chapter 2: Fractions' } ] },
+      { id: '2', label: 'Chapter 2: Fractions', town: 'class5-chapter-2.html' } ] },
     { section: 'class6', label: 'Class 6', items: [
       { id: '1', label: 'Chapter 1: Patterns in Mathematics' },
       { id: '2', label: 'Chapter 2: Lines and Angles' } ] },
