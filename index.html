@@ -2264,7 +2264,7 @@
         </div>
         <div class="lp-entry">
           <strong id="guestEntryTitle">👋 Guest Demo — No Login</strong>
-          <span id="guestEntryDesc">Open the complete first 2 chapters/topics of every section (full quiz + notes + Maths Town game) + 3 games incl. Vallam Kali. No login, score not saved.</span>
+          <span id="guestEntryDesc">Open the complete first 2 chapters/topics of every section (full quiz + notes; Maths Town game for Classes 7–10) + 3 games incl. Vallam Kali. No login, score not saved.</span>
           <button type="button" class="lp-btn lp-btn-primary lp-btn-small" id="guestEntryBtn" onclick="dpGuestOpen()">▶ Try Guest Demo</button>
         </div>
         <div class="lp-entry">
@@ -2375,7 +2375,7 @@
 
     <section class="lp-section lp-card" id="pricing">
       <h3 class="lp-h">🆓 Start Free — Login &amp; Explore</h3>
-      <p class="lp-note" id="pricingNote"><strong>Guest Demo (no login):</strong> open the complete first 2 chapters/topics of every section (full quiz, notes and Maths Town game, score not saved) + Tap &amp; Win, Frog Jump and Vallam Kali. <strong>Register free and login</strong> to explore your class/exam's <strong>first 2 chapters/topics free</strong> — <strong>1 quiz of 10 questions per day</strong>, with instant scores saved, explanations and weak-area reports. Everything else opens inside your account after login.</p>
+      <p class="lp-note" id="pricingNote"><strong>Guest Demo (no login):</strong> open the complete first 2 chapters/topics of every section (full quiz and notes, plus the Maths Town game for Classes 7–10, score not saved) + Tap &amp; Win, Frog Jump and Vallam Kali. <strong>Register free and login</strong> to explore your class/exam's <strong>first 2 chapters/topics free</strong> — <strong>1 quiz of 10 questions per day</strong>, with instant scores saved, explanations and weak-area reports. Everything else opens inside your account after login.</p>
       <div class="lp-grid">
         <div class="lp-tile">
           <span class="lp-status lp-status-live">NOW JOINING</span>
@@ -2392,7 +2392,7 @@
         </div>
       </div>
       <div class="lp-faq" style="margin-top:1rem;">
-        <details><summary>What is free? Do I need a PIN?</summary><p id="faqFreeAnswer">Guest Demo needs no login: the complete first 2 chapters/topics of every section (full quiz, notes and Maths Town game, score not saved) + Tap &amp; Win, Frog Jump and Vallam Kali games. Register and login free — the first 2 chapters/topics of your class/exam are free (1 quiz of 10 questions per day), with instant scores saved, explanations and SVG infographic study guides. No PIN needed for members; the PIN is only for our school students.</p></details>
+        <details><summary>What is free? Do I need a PIN?</summary><p id="faqFreeAnswer">Guest Demo needs no login: the complete first 2 chapters/topics of every section (full quiz and notes, plus the Maths Town game for Classes 7–10, score not saved) + Tap &amp; Win, Frog Jump and Vallam Kali games. Register and login free — the first 2 chapters/topics of your class/exam are free (1 quiz of 10 questions per day), with instant scores saved, explanations and SVG infographic study guides. No PIN needed for members; the PIN is only for our school students.</p></details>
         
         <details><summary>Which classes and exams are ready today?</summary><p id="faqReadyAnswer">✅ Classes 5–12 (15,700 Qs) · Kerala SCERT Class 9 &amp; SSLC (125+ Qs, EN &amp; മലയാളം) · Kerala PSC LDC (1,600) · SSC (4,500) · RRB Maths (1,500) · UPSC CSAT (500 + 40-Q Mock) · CTET Paper II Maths + SST + CDP + Science (1,033) · Strong Base Maths games (LKG–Class 8) · 3D Beta games (Vallam Kali &amp; Patangbaazi) · Visual SVG Infographic Study Guides.<br>🎯 First 2 chapters/topics free after login.<br>⏳ Coming soon — Banking, other CTET sections.</p></details>
         <details><summary>I am one of your school students. Should I pay?</summary><p>No. Use “DP Students” PIN Login with your class, division, name and personal PIN, exactly as before.</p></details>
@@ -2462,7 +2462,7 @@
           </div>
           <div class="lp-tile">
             <h4>Free to Start</h4>
-            <p><strong>Free:</strong> Guest Demo (no login) opens the complete first 2 chapters/topics of every section (full quiz, notes, Maths Town game) + Tap &amp; Win, Frog Jump and Vallam Kali, score not saved. Register and practise the first 2 chapters/topics of your class/exam, 1 quiz of 10 questions per day with scores saved. Everything else opens inside your account after login.</p>
+            <p><strong>Free:</strong> Guest Demo (no login) opens the complete first 2 chapters/topics of every section (full quiz and notes, plus the Maths Town game for Classes 7–10) + Tap &amp; Win, Frog Jump and Vallam Kali, score not saved. Register and practise the first 2 chapters/topics of your class/exam, 1 quiz of 10 questions per day with scores saved. Everything else opens inside your account after login.</p>
           </div>
           <div class="lp-tile">
             <h4>Contact us</h4>
@@ -2986,6 +2986,9 @@
           Assessment: <strong id="briefingChapterName"></strong>
         </p>
 
+        <button type="button" class="btn-saffron-primary" id="mathsTownGameBtn" style="display: none; width:100%; margin:0 0 1rem; padding:.95rem 1.2rem; font-size:1.05rem;" onclick="return dpOpenMathsTown(event, window.dpMathsTownPage || '')">
+          🏘️ Play Maths Town Game
+        </button>
         <div id="boardRevisionBox" class="brief-panel" style="display:none;"></div>
         <div id="levelSelectorBox" class="brief-panel">
           <div class="brief-panel-title">🎚️ Choose Difficulty Level:</div>
@@ -3035,9 +3038,6 @@
           </button>
           <button class="btn-saffron-primary" onclick="startOfficialQuiz()">
             🚀 Start Official Quiz (20 Questions)
-          </button>
-          <button class="btn-secondary" id="mathsTownGameBtn" style="display: none;" onclick="return dpOpenMathsTown(event, window.dpMathsTownPage || '')">
-            🏘️ Play Maths Town Game
           </button>
         </div>
       </section>
@@ -13173,8 +13173,8 @@ if (typeof module !== "undefined" && module.exports) {
     }
     rqRenderStart();
   </script>
-  <script src="guest-demo.js?v=20261230-guestdemo1" defer></script>
-  <script src="polish.js?v=20261227-layouttext1" defer></script>
+  <script src="guest-demo.js?v=20261230-guestnotes1" defer></script>
+  <script src="polish.js?v=20261230-guestnotes1" defer></script>
   <script src="i18n.js?v=20261229-languages8" defer></script>
   <!-- Section scripts (Kerala PSC/SCERT, Strong Base games, study guides,
        quiz language banks) are NOT loaded here: dpLoadSection() loads each

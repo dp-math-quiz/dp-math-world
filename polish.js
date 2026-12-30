@@ -252,6 +252,7 @@
     var lvl = document.getElementById('levelSelectorBox');
     var lang = document.getElementById('languageSelectorBox');
     var board = document.getElementById('boardRevisionBox');
+    var town = document.getElementById('mathsTownGameBtn');
     if (!lvl) return;
     card.dataset.dpWsBuilt = '1';
     card.classList.add('dp-brief-ws');
@@ -264,6 +265,7 @@
     // Move setup controls to left, policy/trophies/actions to right
     var h3 = children[0];
     var sub = children[1];
+    if (town) left.appendChild(town); // chapter game first, clearly visible (Classes 7-10)
     if (board) left.appendChild(board);
     left.appendChild(lvl);
     if (lang) left.appendChild(lang);

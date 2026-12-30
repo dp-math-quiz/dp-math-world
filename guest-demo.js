@@ -31,14 +31,14 @@
   var STRINGS = {
     en: {
       entryTitle: '👋 Guest Demo — No Login',
-      entryDesc: 'Try the first 2 chapters/topics of every section complete (full quiz + notes + Maths Town game) + 3 games. No login, score not saved.',
+      entryDesc: 'Try the first 2 chapters/topics of every section complete (full quiz + notes; Maths Town game for Classes 7–10) + 3 games. No login, score not saved.',
       entryBtn: '▶ Try Guest Demo',
       title: '👋 Guest Demo',
-      sub: 'No login needed. Pick a section and open the complete first 2 chapters/topics — full quiz, notes and Maths Town game — or play 3 Strong Base games.',
+      sub: 'No login needed. Pick a section and open the complete first 2 chapters/topics — full quiz and notes (Classes 7–10 also get the Maths Town game) — or play 3 Strong Base games.',
       notSaved: '🔒 Guest Demo is limited: your score is NOT saved and no personal data is collected. Everything else needs login.',
       demo10: '▶ Full Chapter Quiz',
       notesBtn: '📖 Notes',
-      townBtn: '🏘️ Maths Town Game',
+      townBtn: '🏘️ Play Maths Town Game',
       finishAnytime: 'Finish & See Result ⭐',
       gamesTitle: '🎮 Guest Games — Strong Base Maths',
       gamesDesc: '3 games are open for guests: Tap & Win, Frog Jump and Vallam Kali battle (2-Player + computer). All other games need login.',
@@ -62,14 +62,14 @@
     },
     ml: {
       entryTitle: '👋 Guest Demo — Login വേണ്ട',
-      entryDesc: 'ഓരോ section-ന്റെയും ആദ്യ 2 chapters/topics complete ആയിട്ട് (full quiz + notes + Maths Town game) + 3 games പരീക്ഷിക്കൂ. Login വേണ്ട, score save ചെയ്യില്ല.',
+      entryDesc: 'ഓരോ section-ന്റെയും ആദ്യ 2 chapters/topics complete ആയിട്ട് (full quiz + notes; Maths Town game for Classes 7–10) + 3 games പരീക്ഷിക്കൂ. Login വേണ്ട, score save ചെയ്യില്ല.',
       entryBtn: '▶ Guest Demo പരീക്ഷിക്കൂ',
       title: '👋 Guest Demo',
-      sub: 'Login വേണ്ട. ഒരു section തിരഞ്ഞെടുത്ത് അതിന്റെ ആദ്യ 2 chapters/topics-ൽ നിന്ന് complete chapters തുറക്കൂ — full quiz, notes, Maths Town game — അല്ലെങ്കിൽ 3 Strong Base games കളിക്കൂ.',
+      sub: 'Login വേണ്ട. ഒരു section തിരഞ്ഞെടുത്ത് അതിന്റെ ആദ്യ 2 chapters/topics-ൽ നിന്ന് complete chapters തുറക്കൂ — full quiz, notes (Classes 7–10: Maths Town game) — അല്ലെങ്കിൽ 3 Strong Base games കളിക്കൂ.',
       notSaved: '🔒 Guest Demo പരിമിതമാണ്: നിങ്ങളുടെ score save ചെയ്യില്ല, personal data ഒന്നും ശേഖരിക്കില്ല. ബാക്കിയെല്ലാത്തിനും login വേണം.',
       demo10: '▶ Full Chapter Quiz',
       notesBtn: '📖 Notes',
-      townBtn: '🏘️ Maths Town Game',
+      townBtn: '🏘️ Play Maths Town Game',
       finishAnytime: 'Finish & See Result ⭐',
       gamesTitle: '🎮 Guest Games — Strong Base Maths',
       gamesDesc: 'Guest-കൾക്ക് 3 games തുറന്നിരിക്കുന്നു: Tap & Win, Frog Jump, Vallam Kali battle (2-Player + computer). മറ്റ് games-ന് login വേണം.',
@@ -93,14 +93,14 @@
     },
     hi: {
       entryTitle: '👋 Guest Demo — लॉगिन नहीं चाहिए',
-      entryDesc: 'हर section के पहले 2 chapters/topics पूरे (full quiz + notes + Maths Town game) + 3 games आज़माएँ। लॉगिन नहीं, score save नहीं होगा।',
+      entryDesc: 'हर section के पहले 2 chapters/topics पूरे (full quiz + notes; Maths Town game for Classes 7–10) + 3 games आज़माएँ। लॉगिन नहीं, score save नहीं होगा।',
       entryBtn: '▶ Guest Demo आज़माएँ',
       title: '👋 Guest Demo',
-      sub: 'लॉगिन नहीं चाहिए। कोई section चुनें और उसके पहले 2 chapters/topics से पूरे chapters खोलें — full quiz, notes, Maths Town game — या 3 Strong Base games खेलें।',
+      sub: 'लॉगिन नहीं चाहिए। कोई section चुनें और उसके पहले 2 chapters/topics से पूरे chapters खोलें — full quiz, notes (Classes 7–10: Maths Town game) — या 3 Strong Base games खेलें।',
       notSaved: '🔒 Guest Demo सीमित है: आपका score save नहीं होगा और कोई personal data नहीं लिया जाएगा। बाकी सबके लिए लॉगिन चाहिए।',
       demo10: '▶ Full Chapter Quiz',
       notesBtn: '📖 Notes',
-      townBtn: '🏘️ Maths Town Game',
+      townBtn: '🏘️ Play Maths Town Game',
       finishAnytime: 'Finish & See Result ⭐',
       gamesTitle: '🎮 Guest Games — Strong Base Maths',
       gamesDesc: 'Guests के लिए 3 games खुले हैं: Tap & Win, Frog Jump और Vallam Kali battle (2-Player + computer)। बाकी games के लिए लॉगिन चाहिए।',
@@ -124,14 +124,14 @@
     },
     ta: {
       entryTitle: '👋 Guest Demo — Login தேவையில்லை',
-      entryDesc: 'ஒவ்வொரு section-இன் முதல் 2 chapters/topics முழுமையாக (full quiz + notes + Maths Town game) + 3 games முயற்சிக்கவும். Login இல்லை, score save ஆகாது.',
+      entryDesc: 'ஒவ்வொரு section-இன் முதல் 2 chapters/topics முழுமையாக (full quiz + notes; Maths Town game for Classes 7–10) + 3 games முயற்சிக்கவும். Login இல்லை, score save ஆகாது.',
       entryBtn: '▶ Guest Demo முயற்சிக்கவும்',
       title: '👋 Guest Demo',
-      sub: 'Login தேவையில்லை. ஒரு section-ஐத் தேர்ந்தெடுத்து அதன் முதல் 2 chapters/topics-இலிருந்து முழு chapters திறக்கவும் — full quiz, notes, Maths Town game — அல்லது 3 Strong Base games விளையாடவும்.',
+      sub: 'Login தேவையில்லை. ஒரு section-ஐத் தேர்ந்தெடுத்து அதன் முதல் 2 chapters/topics-இலிருந்து முழு chapters திறக்கவும் — full quiz, notes (Classes 7–10: Maths Town game) — அல்லது 3 Strong Base games விளையாடவும்.',
       notSaved: '🔒 Guest Demo வரையறுக்கப்பட்டது: உங்கள் score save ஆகாது, personal data எதுவும் சேகரிக்கப்படாது. மற்ற அனைத்திற்கும் login தேவை.',
       demo10: '▶ Full Chapter Quiz',
       notesBtn: '📖 Notes',
-      townBtn: '🏘️ Maths Town Game',
+      townBtn: '🏘️ Play Maths Town Game',
       finishAnytime: 'Finish & See Result ⭐',
       gamesTitle: '🎮 Guest Games — Strong Base Maths',
       gamesDesc: 'Guests-க்கு 3 games திறந்துள்ளன: Tap & Win, Frog Jump மற்றும் Vallam Kali battle (2-Player + computer). மற்ற games-க்கு login தேவை.',
@@ -155,14 +155,14 @@
     },
     te: {
       entryTitle: '👋 Guest Demo — Login అవసరం లేదు',
-      entryDesc: 'ప్రతి section మొదటి 2 chapters/topics పూర్తిగా (full quiz + notes + Maths Town game) + 3 games ప్రయత్నించండి. Login లేదు, score save కాదు.',
+      entryDesc: 'ప్రతి section మొదటి 2 chapters/topics పూర్తిగా (full quiz + notes; Maths Town game for Classes 7–10) + 3 games ప్రయత్నించండి. Login లేదు, score save కాదు.',
       entryBtn: '▶ Guest Demo ప్రయత్నించండి',
       title: '👋 Guest Demo',
-      sub: 'Login అవసరం లేదు. ఒక section ఎంచుకుని దాని మొదటి 2 chapters/topics నుండి పూర్తి chapters తెరవండి — full quiz, notes, Maths Town game — లేదా 3 Strong Base games ఆడండి.',
+      sub: 'Login అవసరం లేదు. ఒక section ఎంచుకుని దాని మొదటి 2 chapters/topics నుండి పూర్తి chapters తెరవండి — full quiz, notes (Classes 7–10: Maths Town game) — లేదా 3 Strong Base games ఆడండి.',
       notSaved: '🔒 Guest Demo పరిమితం: మీ score save కాదు, personal data ఏదీ సేకరించబడదు. మిగిలిన అన్నింటికీ login కావాలి.',
       demo10: '▶ Full Chapter Quiz',
       notesBtn: '📖 Notes',
-      townBtn: '🏘️ Maths Town Game',
+      townBtn: '🏘️ Play Maths Town Game',
       finishAnytime: 'Finish & See Result ⭐',
       gamesTitle: '🎮 Guest Games — Strong Base Maths',
       gamesDesc: 'Guests కోసం 3 games తెరిచి ఉన్నాయి: Tap & Win, Frog Jump మరియు Vallam Kali battle (2-Player + computer). ఇతర games కోసం login కావాలి.',
@@ -186,14 +186,14 @@
     },
     kn: {
       entryTitle: '👋 Guest Demo — Login ಬೇಡ',
-      entryDesc: 'ಪ್ರತಿ section ನ ಮೊದಲ 2 chapters/topics ಪೂರ್ಣವಾಗಿ (full quiz + notes + Maths Town game) + 3 games ಪ್ರಯತ್ನಿಸಿ. Login ಇಲ್ಲ, score save ಆಗುವುದಿಲ್ಲ.',
+      entryDesc: 'ಪ್ರತಿ section ನ ಮೊದಲ 2 chapters/topics ಪೂರ್ಣವಾಗಿ (full quiz + notes; Maths Town game for Classes 7–10) + 3 games ಪ್ರಯತ್ನಿಸಿ. Login ಇಲ್ಲ, score save ಆಗುವುದಿಲ್ಲ.',
       entryBtn: '▶ Guest Demo ಪ್ರಯತ್ನಿಸಿ',
       title: '👋 Guest Demo',
-      sub: 'Login ಬೇಡ. ಒಂದು section ಆಯ್ಕೆಮಾಡಿ ಅದರ ಮೊದಲ 2 chapters/topics ನಿಂದ ಪೂರ್ಣ chapters ತೆರೆಯಿರಿ — full quiz, notes, Maths Town game — ಅಥವಾ 3 Strong Base games ಆಡಿ.',
+      sub: 'Login ಬೇಡ. ಒಂದು section ಆಯ್ಕೆಮಾಡಿ ಅದರ ಮೊದಲ 2 chapters/topics ನಿಂದ ಪೂರ್ಣ chapters ತೆರೆಯಿರಿ — full quiz, notes (Classes 7–10: Maths Town game) — ಅಥವಾ 3 Strong Base games ಆಡಿ.',
       notSaved: '🔒 Guest Demo ಸೀಮಿತ: ನಿಮ್ಮ score save ಆಗುವುದಿಲ್ಲ ಮತ್ತು personal data ಸಂಗ್ರಹಿಸುವುದಿಲ್ಲ. ಉಳಿದ ಎಲ್ಲದಕ್ಕೂ login ಬೇಕು.',
       demo10: '▶ Full Chapter Quiz',
       notesBtn: '📖 Notes',
-      townBtn: '🏘️ Maths Town Game',
+      townBtn: '🏘️ Play Maths Town Game',
       finishAnytime: 'Finish & See Result ⭐',
       gamesTitle: '🎮 Guest Games — Strong Base Maths',
       gamesDesc: 'Guests ಗಾಗಿ 3 games ತೆರೆದಿವೆ: Tap & Win, Frog Jump ಮತ್ತು Vallam Kali battle (2-Player + computer). ಇತರ games ಗೆ login ಬೇಕು.',
@@ -217,14 +217,14 @@
     },
     mr: {
       entryTitle: '👋 Guest Demo — Login नको',
-      entryDesc: 'प्रत्येक section चे पहिले 2 chapters/topics पूर्ण (full quiz + notes + Maths Town game) + 3 games वापरून पहा. Login नाही, score save होणार नाही.',
+      entryDesc: 'प्रत्येक section चे पहिले 2 chapters/topics पूर्ण (full quiz + notes; Maths Town game for Classes 7–10) + 3 games वापरून पहा. Login नाही, score save होणार नाही.',
       entryBtn: '▶ Guest Demo वापरून पहा',
       title: '👋 Guest Demo',
-      sub: 'Login नको. एक section निवडा आणि त्याच्या पहिल्या 2 chapters/topics मधून पूर्ण chapters उघडा — full quiz, notes, Maths Town game — किंवा 3 Strong Base games खेळा.',
+      sub: 'Login नको. एक section निवडा आणि त्याच्या पहिल्या 2 chapters/topics मधून पूर्ण chapters उघडा — full quiz, notes (Classes 7–10: Maths Town game) — किंवा 3 Strong Base games खेळा.',
       notSaved: '🔒 Guest Demo मर्यादित आहे: तुमचा score save होणार नाही आणि personal data घेतला जाणार नाही. बाकी सर्वासाठी login लागेल.',
       demo10: '▶ Full Chapter Quiz',
       notesBtn: '📖 Notes',
-      townBtn: '🏘️ Maths Town Game',
+      townBtn: '🏘️ Play Maths Town Game',
       finishAnytime: 'Finish & See Result ⭐',
       gamesTitle: '🎮 Guest Games — Strong Base Maths',
       gamesDesc: 'Guests साठी 3 games उघडे आहेत: Tap & Win, Frog Jump आणि Vallam Kali battle (2-Player + computer). इतर games साठी login लागेल.',
@@ -248,14 +248,14 @@
     },
     bn: {
       entryTitle: '👋 Guest Demo — Login লাগবে না',
-      entryDesc: 'প্রতিটি section-এর প্রথম 2 chapters/topics সম্পূর্ণ (full quiz + notes + Maths Town game) + 3 games চেষ্টা করুন। Login নেই, score save হবে না।',
+      entryDesc: 'প্রতিটি section-এর প্রথম 2 chapters/topics সম্পূর্ণ (full quiz + notes; Maths Town game for Classes 7–10) + 3 games চেষ্টা করুন। Login নেই, score save হবে না।',
       entryBtn: '▶ Guest Demo চেষ্টা করুন',
       title: '👋 Guest Demo',
-      sub: 'Login লাগবে না। একটি section বেছে তার প্রথম 2 chapters/topics থেকে সম্পূর্ণ chapters খুলুন — full quiz, notes, Maths Town game — অথবা 3 Strong Base games খেলুন।',
+      sub: 'Login লাগবে না। একটি section বেছে তার প্রথম 2 chapters/topics থেকে সম্পূর্ণ chapters খুলুন — full quiz, notes (Classes 7–10: Maths Town game) — অথবা 3 Strong Base games খেলুন।',
       notSaved: '🔒 Guest Demo সীমিত: আপনার score save হবে না এবং কোনো personal data নেওয়া হবে না। বাকি সবকিছুর জন্য login লাগবে।',
       demo10: '▶ Full Chapter Quiz',
       notesBtn: '📖 Notes',
-      townBtn: '🏘️ Maths Town Game',
+      townBtn: '🏘️ Play Maths Town Game',
       finishAnytime: 'Finish & See Result ⭐',
       gamesTitle: '🎮 Guest Games — Strong Base Maths',
       gamesDesc: 'Guests-এর জন্য 3 games খোলা আছে: Tap & Win, Frog Jump এবং Vallam Kali battle (2-Player + computer)। অন্য games-এর জন্য login লাগবে।',
@@ -394,7 +394,7 @@
             '<button type="button" class="lp-btn lp-btn-navy lp-btn-small" ' +
             'onclick="dpGuestOpenNotes(\'' + sec.section + '\',\'' + item.id + '\')">' +
             esc(t('notesBtn')) + '</button>' +
-            (item.town ? '<button type="button" class="lp-btn lp-btn-navy lp-btn-small" ' +
+            (item.town ? '<button type="button" class="lp-btn lp-btn-primary" style="font-size:1rem;padding:.8rem 1.2rem;" ' +
             'onclick="dpGuestOpenTown(\'' + sec.section + '\',\'' + item.id + '\')">' +
             esc(t('townBtn')) + '</button>' : '') + '</div>';
         }).join('') + '</div>';
@@ -629,10 +629,145 @@
       '<button type="button" class="lp-btn lp-btn-primary" ' +
       'onclick="lpGoPortalLogin(\'external\', false, \'' + done.section.section + '\')">' +
       esc(t('loginBtn')) + '</button>' +
+      (done.item.town ? '<button type="button" class="lp-btn lp-btn-primary" ' +
+      'onclick="dpGuestOpenTown(\'' + done.section.section + '\',\'' + done.item.id + '\')">' +
+      esc(t('townBtn')) + '</button>' : '') +
       '<button type="button" class="lp-btn lp-btn-navy" onclick="dpGuestRenderHub()">' +
       esc(t('tryAnother')) + '</button></div>';
     el.setAttribute('lang', lang());
     global.scrollTo(0, 0);
+  }
+
+  /* Chapter descriptor for the note/guide renderers, mirroring the
+   * member briefing objects in index.html (name + grade/packId), so
+   * findGuide()/getPortalChapterNotes() match the same guide a
+   * logged-in member gets for this chapter/topic. */
+  function notesChapter(section, item) {
+    var name = item.label.replace(/^Chapter \d+: /, '');
+    if (/^class\d+$/.test(section)) {
+      return { name: name, grade: Number(section.replace('class', '')),
+        packId: section, id: Number(item.id) };
+    }
+    if (section === 'ssc') {
+      return { name: 'SSC — ' + name, packId: 'ssc', ssc: true, sscTopic: item.id, id: item.id };
+    }
+    if (section === 'rrb') {
+      return { name: 'RRB — ' + name, packId: 'rrb', ssc: true, rrb: true, id: item.id };
+    }
+    if (section === 'ctet') {
+      return { name: 'CTET Paper II — ' + name, packId: 'ctet', ctet: true,
+        ctetBank: item.id, id: item.id };
+    }
+    if (section === 'upsc') {
+      return { name: name, grade: 'upsc', packId: 'upsc', upsc: true, id: Number(item.id) };
+    }
+    return { name: name, packId: section, id: item.id };
+  }
+
+  function guideSheet(badge, title, subtitle, topics, bodyHtml) {
+    return '<div class="dp-study-sheet"><div class="dp-sr-content">' +
+      '<div class="sr-hero"><span class="sr-badge">' + badge + '</span>' +
+      '<h2>' + title + '</h2>' +
+      (subtitle ? '<p>' + subtitle + '</p>' : '') +
+      (topics && topics.length
+        ? '<div class="sr-chips">' + topics.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div>'
+        : '') +
+      '</div>' + bodyHtml + '</div></div>';
+  }
+
+  /* Full revision-note content, shown inline on the guest page.
+   * The member briefing only shows a banner + collapsed card and
+   * opens the SVG guide in a modal via dpOpenStudyGuide(), which
+   * reads the member-only selectedChapter global — null for a
+   * guest, so the modal fell back to a generic card with no SVG
+   * (Dibin, 2026-12-30). Guests therefore get the same guide body
+   * rendered directly here, plus the Quick Study card expanded. */
+  function notesHtml(section, id, found) {
+    var isMl = lang() === 'ml';
+    if (section === 'kerala-psc') {
+      var pNotes = (global.KERALA_NOTES && global.KERALA_NOTES.psc &&
+        global.KERALA_NOTES.psc[id]) || [];
+      var deepPsc = (typeof global.getPscDeepGuideHtml === 'function')
+        ? global.getPscDeepGuideHtml(id, pNotes) : '';
+      var pscBody = deepPsc ||
+        '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">1</span><div>' +
+        '<h4>പ്രധാന പഠന പോയിന്റുകൾ (Key Revision Facts)</h4></div></div>' +
+        '<div class="sr-explain-box"><ul class="sr-ml-list">' +
+        pNotes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') +
+        '</ul></div></section>';
+      if (!deepPsc && !pNotes.length) return '';
+      return guideSheet('കേരള പിഎസ്‌സി LDC · READ-ONLY',
+        esc(found.item.label) + ' — സബ്‌ടോപ്പിക്ക് പഠനക്കുറിപ്പ്',
+        'ക്വിസ് എടുക്കുന്നതിന് മുമ്പ് സബ്‌ടോപ്പിക്ക് തിരിച്ചുള്ള ഈ ഡീറ്റെയിൽഡ് മലയാളം പഠനക്കുറിപ്പ് വായിക്കൂ. (Download / Copy disabled)',
+        ['സബ്‌ടോപ്പിക്ക് നോട്ടുകൾ', 'പട്ടിക &amp; ടൈംലൈൻ', 'OMR −0.33', '45s ടൈമർ'],
+        pscBody);
+    }
+    if (section === 'kerala-scert') {
+      var nAll = (global.KERALA_NOTES && global.KERALA_NOTES.scert &&
+        global.KERALA_NOTES.scert[id]) || null;
+      var noteObj = nAll ? (isMl ? nAll.ml : nAll.en) : null;
+      var kBody = (typeof global.getKeralaScertGuideHtml === 'function')
+        ? global.getKeralaScertGuideHtml(id, isMl, noteObj) : '';
+      if (!kBody && noteObj) {
+        kBody = '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">1</span><div><h4>' +
+          (isMl ? 'പ്രധാന സൂത്രവാക്യങ്ങളും ആശയങ്ങളും' : 'Key Formulas &amp; Concepts') +
+          '</h4></div></div><div class="sr-explain-box"><ul class="sr-ml-list">' +
+          noteObj.f.map(function (ln) { return '<li>' + ln + '</li>'; }).join('') +
+          '</ul></div><div class="sr-solved"><h5>' +
+          (isMl ? '💡 ഉദാഹരണം' : '💡 Worked Example') + '</h5><p>' + noteObj.ex + '</p></div>' +
+          '<div class="sr-callout is-gold"><strong>' +
+          (isMl ? '⚠️ പരീക്ഷാ ടിപ്പ്:' : '⚠️ Exam Tip:') + '</strong> ' + noteObj.tip + '</div></section>';
+      }
+      if (!kBody) return '';
+      return guideSheet(
+        (id.indexOf('sslc-') === 0 ? 'കേരള SSLC' : 'കേരള SCERT Class 9') +
+          ' · READ-ONLY · ' + (isMl ? 'മലയാളം മീഡിയം' : 'ENGLISH MEDIUM'),
+        '📖 ' + esc(found.item.label),
+        isMl ? 'SCERT കേരള പാഠപുസ്തകത്തിലെ ചിത്രങ്ങൾ, ആശയങ്ങൾ, സൂത്രവാക്യങ്ങൾ, ഉദാഹരണം &amp; പരീക്ഷാ ടിപ്പ് (Download / Copy disabled).'
+             : 'SCERT Kerala textbook-aligned visual diagrams, concepts, formulas, worked example &amp; exam tip (Download / Copy disabled).',
+        isMl ? ['SVG ചിത്രം', 'സൂത്രവാക്യങ്ങൾ', 'ഉദാഹരണം', 'പരീക്ഷാ ടിപ്പ്']
+             : ['Visual SVG', 'Key Formulas', 'Solved Example', 'Exam Tip'],
+        kBody);
+    }
+    var chapter = notesChapter(section, found.item);
+    var html = '';
+    var guide = (typeof global.dpGetGuideMeta === 'function')
+      ? global.dpGetGuideMeta(chapter) : null;
+    if (guide && typeof guide.html === 'function') {
+      try {
+        html += guideSheet(esc(guide.badge) + ' · ' + esc(guide.readTime),
+          esc(guide.title), esc(guide.subtitle),
+          (guide.topics || []).map(esc), guide.html());
+      } catch (e) { html = ''; }
+    }
+    if (typeof global.getPortalChapterNotes === 'function') {
+      var c = global.getPortalChapterNotes(chapter);
+      html += '<details class="dp-study-card" open style="margin-top:.85rem;">' +
+        '<summary>' + (isMl
+          ? '📖 പ്രധാന ആശയങ്ങളും സൂത്രവാക്യങ്ങളും (ക്വിസിന് മുമ്പ് വായിക്കൂ)'
+          : '📖 Quick Study — Key Concepts &amp; Formulas') +
+        ' — <span>' + esc(c.t) + '</span></summary>' +
+        '<div class="dp-study-body"><ul>' +
+        c.f.map(function (ln) { return '<li>' + ln + '</li>'; }).join('') + '</ul>' +
+        '<div class="dp-study-ex"><strong>' + (isMl ? '💡 ഉദാഹരണം:' : '💡 Worked Example:') +
+        '</strong> ' + c.ex + '</div>' +
+        '<div class="dp-study-tip"><strong>' + (isMl ? '⚠️ പരീക്ഷാ ടിപ്പ്:' : '⚠️ Exam Tip:') +
+        '</strong> ' + c.tip + '</div></div></details>';
+    }
+    return html;
+  }
+
+  function renderNotesFail(section, id) {
+    var el = bodyEl();
+    if (!el) return;
+    el.innerHTML = '<p class="lp-note" role="alert" style="font-weight:800;">' +
+      esc(t('loadFail')) + '</p>' +
+      '<div class="lp-cta-row" style="justify-content:flex-start;">' +
+      '<button type="button" class="lp-btn lp-btn-primary" ' +
+      'onclick="dpGuestOpenNotes(\'' + section + '\',\'' + id + '\')">' +
+      esc(t('retry')) + '</button>' +
+      '<button type="button" class="lp-btn lp-btn-navy" onclick="dpGuestRenderHub()">' +
+      esc(t('backDemo')) + '</button></div>';
   }
 
   function openNotes(section, id) {
@@ -645,22 +780,28 @@
     if (el) el.innerHTML = '<p class="lp-note" role="status" style="font-weight:800;">' + esc(t('loading')) + '</p>';
     var load = (typeof global.dpLoadSection === 'function')
       ? global.dpLoadSection('study') : Promise.resolve();
+    if ((section === 'kerala-psc' || section === 'kerala-scert') &&
+        typeof global.dpLoadBanks === 'function') {
+      /* The study bundle omits kerala-notes.js; PSC/SCERT note
+       * bodies (KERALA_NOTES) live there, as in the member hub. */
+      load = load.then(function () { return global.dpLoadBanks(['kerala-notes.js']); });
+    }
     load.then(function () {
-      var chapter = { name: found.item.label.replace(/^Chapter \d+: /, ''),
-        grade: /^class\d+$/.test(section) ? Number(section.replace('class', '')) : undefined,
-        id: /^\d+$/.test(id) ? Number(id) : id };
-      var notes = (typeof global.renderPortalNotesHtml === 'function')
-        ? global.renderPortalNotesHtml(chapter) : '';
+      var notes = notesHtml(section, id, found);
+      if (!notes) { renderNotesFail(section, id); return; }
       if (!el) return;
       el.innerHTML = '<h3 class="lp-h">' + esc(found.section.label) + ' · ' + esc(found.item.label) + '</h3>' +
-        '<p class="guest-notsaved" role="note">' + esc(t('notSaved')) + '</p>' + notes +
+        '<p class="guest-notsaved" role="note">' + esc(t('notSaved')) + '</p>' +
+        (found.item.town ? '<div class="lp-cta-row" style="justify-content:flex-start;margin:0 0 1rem;">' +
+          '<button type="button" class="lp-btn lp-btn-primary" style="font-size:1.05rem;padding:.9rem 1.4rem;" onclick="dpGuestOpenTown(\'' + section + '\',\'' + id + '\')">' + esc(t('townBtn')) + '</button></div>' : '') +
+        notes +
         '<div class="lp-cta-row" style="justify-content:flex-start;margin-top:1rem;">' +
         '<button type="button" class="lp-btn lp-btn-primary" onclick="dpGuestStartDemo(\'' + section + '\',\'' + id + '\')">' + esc(t('demo10')) + '</button>' +
         (found.item.town ? '<button type="button" class="lp-btn lp-btn-navy" onclick="dpGuestOpenTown(\'' + section + '\',\'' + id + '\')">' + esc(t('townBtn')) + '</button>' : '') +
         '<button type="button" class="lp-btn lp-btn-navy" onclick="dpGuestRenderHub()">' + esc(t('backDemo')) + '</button></div>';
       el.setAttribute('lang', lang());
       global.scrollTo(0, 0);
-    }, function () { renderLoadFail(section, id); });
+    }, function () { renderNotesFail(section, id); });
     return true;
   }
   function openTown(section, id) {
@@ -702,6 +843,7 @@
   global.dpGuestFinish = finish;
   global.dpGuestText = t;
   global.dpGuestIsAllowedDemo = isAllowed;
+  global.dpGuestNotesChapter = notesChapter;
   global.DP_GUEST_DEMOS = DP_GUEST_DEMOS;
   global.DP_GUEST_GAMES = DP_GUEST_GAMES;
 
