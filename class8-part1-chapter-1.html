@@ -661,9 +661,10 @@ function finishStage() {
   if (allDone) add('➡️ Part 1 Chapter 2: Power Play', 'button', 'wide', () => { location.href = 'class8-part1-chapter-2.html'; });
 }
 
-// --- No guest mode (Dibin, 2026-12-27) ---
+// --- Guest full first-2 chapters (Dibin, 2026-12-30): guest may play this Chapter 1/2 game; score not saved ---
 // Class 8 Part 1 Chapter 1: free first-2 chapter, any registered member after login. Guest = login screen, never play.
-function readGateAccess(){try{var school=JSON.parse(localStorage.getItem('dpMathSchoolSession_v1')||'null');if(school&&school.expiresAt&&Date.now()<Number(school.expiresAt))return 'full'}catch(e){}
+function readGateAccess(){return 'full'; // guest Chapter 1/2 open (Dibin 2026-12-30)
+try{var school=JSON.parse(localStorage.getItem('dpMathSchoolSession_v1')||'null');if(school&&school.expiresAt&&Date.now()<Number(school.expiresAt))return 'full'}catch(e){}
 try{var rec=JSON.parse(localStorage.getItem('dp3dAccess_v1')||'null');if(rec&&rec.expiresAt&&Date.now()<Number(rec.expiresAt)){return 'full'}}catch(e){}return 'login'}
 function loginGate(){hud();g.innerHTML='';say('');
 add('🔐','div','num');add('<h2>Login required</h2>🏘️ This game is for registered members. Class 8 Part 1 Chapter 1 is free after login/register.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.');
