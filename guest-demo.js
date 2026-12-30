@@ -287,7 +287,7 @@
       { id: '1', label: 'Chapter 1: We the Travellers – I', town: 'class5-chapter-1.html' },
       { id: '2', label: 'Chapter 2: Fractions', town: 'class5-chapter-2.html' } ] },
     { section: 'class6', label: 'Class 6', items: [
-      { id: '1', label: 'Chapter 1: Patterns in Mathematics' },
+      { id: '1', label: 'Chapter 1: Patterns in Mathematics', town: 'class6-chapter-1.html' },
       { id: '2', label: 'Chapter 2: Lines and Angles' } ] },
     { section: 'class7', label: 'Class 7', items: [
       { id: '1', label: 'Chapter 1: Large Numbers Around Us', town: 'class7-chapter-1.html' },

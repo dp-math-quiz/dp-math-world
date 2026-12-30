@@ -1,0 +1,845 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Class 6 Chapter 1: Patterns in Mathematics — Utsav Pattern Mela Game | DP MATH WORLD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Manjari:wght@400;700&display=swap" rel="stylesheet">
+<meta name="robots" content="noindex">
+<meta name="description" content="An interactive Indian festival game for CBSE Class 6 Chapter 1 Patterns in Mathematics: Diwali Diya Path (odd/even/step patterns), Onam Pookalam (triangular numbers), Chettinad Tile & Laddu Stack (squares & cubes), King's Chessboard Grain (powers of 2), and Virahanka Garland & Matchstick Toran.">
+<link rel="stylesheet" href="town-shell.css?v=20261230-class6ch1"><script>try{var dpT=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(dpT==='light'||dpT==='dark')?dpT:'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<style>
+:root{color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85);--grad:linear-gradient(90deg,#ff9933,#e91e63,#7c3aed,#2563eb,#16a34a)}
+:root[data-theme=light]{color-scheme:light;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.88);--line:rgba(19,26,58,.12);--bar:#ffffff}
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;text-align:center;background:radial-gradient(900px 500px at 15% -10%,rgba(234,88,12,.34),transparent 60%),radial-gradient(800px 480px at 90% 0%,rgba(124,58,237,.35),transparent 60%),linear-gradient(180deg,#090a22,#111438 55%,#140f2d)}
+:root[data-theme=light] body{background:radial-gradient(900px 500px at 15% -10%,rgba(255,153,51,.25),transparent 60%),radial-gradient(800px 480px at 90% 0%,rgba(124,58,237,.2),transparent 60%),linear-gradient(180deg,#fff7ed,#f5f3ff 50%,#ecfdf5)}
+main{max-width:720px;margin:auto;padding:14px 12px 24px}
+.dp-howto{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left}
+.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0;font-size:.94rem}.dp-howto-ml{font-family:Manjari,"Plus Jakarta Sans",sans-serif;opacity:.92}
+#stage{background:#121735;border:1px solid var(--line);border-radius:22px;padding:10px 6px 14px;box-shadow:0 18px 44px rgba(10,16,60,.3);position:relative;overflow:hidden}
+#stage:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--grad)}
+canvas{display:block;margin:auto;width:100%;max-width:420px;max-height:60dvh;object-fit:contain;touch-action:none;border-radius:14px}
+#ui{max-width:560px;margin:8px auto 0;color:#fff;min-height:46px}
+#ui button{font:800 16px "Plus Jakarta Sans",Manjari,system-ui;border:0;border-bottom:4px solid #b45309;border-radius:12px;background:#fbbf24;color:#1f2937;padding:9px 14px;margin:4px;touch-action:manipulation;cursor:pointer;transition:transform .08s}
+#ui button:active{transform:translateY(2px)}
+#ui button.sec{background:#334155;color:#f8fafc;border-bottom-color:#0f172a}
+#ui button.ok{background:#22c55e;color:#052e16;border-bottom-color:#15803d}
+#ui button.stageBtn{display:block;width:94%;margin:6px auto;text-align:left;padding:11px 14px;background:linear-gradient(135deg,#fef3c7,#fde68a);color:#1e293b}
+#ui button.stageBtn.locked{opacity:.52;background:#475569;color:#e2e8f0;border-bottom-color:#1e293b}
+#ui button.stageBtn.done{background:linear-gradient(135deg,#dcfce7,#86efac);border-bottom-color:#15803d;color:#052e16}
+.info-box{text-align:left;background:#1b2550;color:#f1f5f9;border:1px solid rgba(255,255,255,.16);border-radius:16px;margin:8px;padding:12px 16px;line-height:1.55;font-size:.95rem}
+.info-box h2{margin:.2rem 0 .45rem;font-size:1.18rem;color:#fcd34d}
+.info-box ul{margin:.3rem 0;padding-left:18px}.info-box li{margin:.25rem 0}
+.info-ml{font-family:Manjari,"Plus Jakarta Sans",sans-serif;color:#e2e8f0;margin-top:.55rem;padding-top:.5rem;border-top:1px dashed rgba(255,255,255,.2);font-size:.93rem}
+.navrow{display:flex;gap:8px;justify-content:space-between;align-items:center;margin:10px 0;flex-wrap:wrap}
+.navrow a,.navrow button{background:var(--glass);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:800;text-decoration:none;font:inherit;cursor:pointer}
+</style></head><body><main>
+<div class="dp-brand"><img src="images/dp-logo.svg" alt="DP MATH WORLD logo"><span><span class="dp-brand-name">DP MATH WORLD</span><br><span class="dp-brand-sub">🏘️ Maths Town · Maths Made Easy</span></span><button type="button" class="dp-theme-btn" aria-label="Switch theme">☀️</button></div>
+<div class="navrow"><a href="./#portal">← Class 6 Chapters</a><button type="button" id="dpMuteBtn" aria-label="Sound on or off">🔊</button></div>
+<details class="dp-howto"><summary>How to play — Utsav Pattern Mela (Patterns in Mathematics)</summary>
+<p>Celebrate 5 Indian festival games and master every pattern in Class 6 Chapter 1! <b>1) Diwali Diya Path:</b> Odd, even, equal-step patterns &amp; sum of odd numbers (n²). <b>2) Onam Pookalam:</b> Triangular numbers (1, 3, 6, 10, 15…) &amp; two triangles snapping into a square! <b>3) Chettinad Tile &amp; Laddu Stack:</b> Square L-borders &amp; 3D cube layers (8, 27, 64). <b>4) King's Chessboard Grain:</b> Powers of 2 (doubling &amp; paper folding). <b>5) Virahanka Garland &amp; Matchstick Toran:</b> Virahanka (Fibonacci) flower beads &amp; joined-shape matchstick rules. Next stage stays 🔒 locked until you finish this one. Earn ⭐ stars and 🪙 coins!</p>
+<p class="dp-howto-ml">ഇന്ത്യൻ ഉത്സവങ്ങളുടെ <b>5 രസകരമായ ഗെയിമുകൾ</b> കളിച്ച് ആറാം ക്ലാസ് Chapter 1 മുഴുവൻ പഠിക്കാം! <b>1) Diwali Diya Path:</b> ഒറ്റ/ഇരട്ട സംഖ്യകളും equal-step പാറ്റേണുകളും (1+3+5… = n²). <b>2) Onam Pookalam:</b> ത്രികോണ സംഖ്യകൾ (1, 3, 6, 10, 15…) &amp; രണ്ട് ത്രികോണങ്ങൾ ചേർത്ത് സമചതുരം! <b>3) Chettinad Tile &amp; Laddu Stack:</b> Square ടൈലുകളും 3D Cube ലഡ്ഡു പെട്ടികളും (8, 27, 64). <b>4) King's Chessboard Grain:</b> 2-ന്റെ ഗുണിതങ്ങൾ (×2 ഇരട്ടിപ്പിക്കൽ &amp; പേപ്പർ മടക്കൽ). <b>5) Virahanka Garland &amp; Matchstick Toran:</b> വിരഹാങ്കൻ (Fibonacci) പൂമാലയും തീപ്പെട്ടിക്കൊള്ളി തോരണവും! ഈ stage പൂർത്തിയാക്കുമ്പോൾ അടുത്ത stage തുറക്കും. <b>Sound ON</b> ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details>
+
+<div id="stage">
+<canvas id="c" width="360" height="520"></canvas>
+<div id="ui"></div>
+</div>
+
+<div class="navrow"><a href="./#portal">← Class 6 Chapters</a><a href="./">🏠 DP MATH WORLD Home</a></div>
+</main>
+<script>
+(function(){
+"use strict";
+const cv = document.getElementById('c'), ctx = cv.getContext('2d'), ui = document.getElementById('ui');
+const W = 360, H = 520;
+const R = (a,b) => a + Math.floor(Math.random()*(b-a+1));
+const shuffle = arr => { const a = arr.slice(); for(let i=a.length-1;i>0;i--){ const j=R(0,i); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+
+/* Unified site language & audio */
+const PRAISE = {
+  en:['Brilliant!','Awesome pattern power!','Festival star!','Super sharp!'],
+  ml:['ഗംഭീരം!','അടിപൊളി പാറ്റേൺ ബുദ്ധി!','ഉത്സവ താരം!','കിടിലൻ!'],
+  hi:['बहुत बढ़िया!','कमाल का पैटर्न!','उत्सव स्टार!','शाबाश!'],
+  ta:['பிரமாதம்!','அருமையான பேட்டர்ன்!','திருவிழா நட்சத்திரம்!','சூப்பர்!'],
+  te:['అద్భుతం!','సూపర్ ప్యాటర్న్!','ఉత్సవ తార!','భలే!'],
+  kn:['ಅದ್ಭುತ!','ಸೂಪರ್ ಪ್ಯಾಟರ್ನ್!','ಉತ್ಸವ ತಾರೆ!','ಭರ್ಜರಿ!'],
+  mr:['छान काम!','झकास पॅटर्न!','उत्सव स्टार!','शाब्बास!'],
+  bn:['দারুণ কাজ!','চমৎকার প্যাটার্ন!','উৎসব তারা!','সাবাশ!']
+};
+const TRY = {
+  en:'Nice try — check the pattern rule!',
+  ml:'നല്ല ശ്രമം — പാറ്റേൺ നിയമം നോക്കൂ!',
+  hi:'अच्छा प्रयास — पैटर्न नियम देखो!',
+  ta:'நல்ல முயற்சி — பேட்டர்ன் விதியைப் பார்!',
+  te:'మంచి ప్రయత్నం — ప్యాటర్న్ నియమం చూడు!',
+  kn:'ಒಳ್ಳೆಯ ಪ್ರಯತ್ನ — ಪ್ಯಾಟರ್ನ್ ನಿಯಮ ನೋಡು!',
+  mr:'चांगला प्रयत्न — पॅटर्न नियम पहा!',
+  bn:'ভালো চেষ্টা — প্যাটার্নের নিয়ম দেখো!'
+};
+function siteLang(){ try{ const l = localStorage.getItem('dpSiteLang') || 'en'; return PRAISE[l] ? l : 'en'; }catch(e){ return 'en'; } }
+function isMuted(){ try{ return localStorage.getItem('dpStrongBaseSound') === 'off'; }catch(e){ return false; } }
+const mb = document.getElementById('dpMuteBtn');
+function paintMute(){ if(mb) mb.textContent = isMuted() ? '🔇' : '🔊'; }
+if(mb){ mb.onclick = function(){ try{ localStorage.setItem('dpStrongBaseSound', isMuted() ? 'on' : 'off'); }catch(e){} paintMute(); }; paintMute(); }
+
+let ac = null;
+function unlock(){ try{ ac = ac || new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended') ac.resume(); }catch(e){} }
+addEventListener('pointerdown', unlock, {passive:true});
+function tone(f, at, len, type, f2){
+  if(isMuted()) return;
+  try{
+    unlock();
+    const o = ac.createOscillator(), g = ac.createGain(), n = ac.currentTime + (at||0);
+    o.type = type || 'triangle';
+    o.frequency.setValueAtTime(f, n);
+    if(f2) o.frequency.exponentialRampToValueAtTime(f2, n + len);
+    g.gain.setValueAtTime(0.14, n);
+    g.gain.exponentialRampToValueAtTime(0.001, n + len);
+    o.connect(g); g.connect(ac.destination); o.start(n); o.stop(n + len);
+  }catch(e){}
+}
+const sfxTap = () => tone(520, 0, 0.06, 'sine', 660);
+const sfxGood = () => { [523,659,784,1047].forEach((v,i)=>tone(v, i*0.075, 0.18, 'triangle')); };
+const sfxBad = () => { tone(210, 0, 0.25, 'sawtooth', 95); tone(120, 0.06, 0.25, 'square', 75); };
+const sfxWin = () => { [523,659,784,659,1047].forEach((v,i)=>tone(v, i*0.09, 0.24, 'triangle')); };
+
+/* Guest detection — coins/progress don't persist for guests */
+let isGuest = true;
+try{
+  const r = JSON.parse(localStorage.getItem('dp3dAccess_v1') || 'null');
+  const sc = JSON.parse(localStorage.getItem('dpMathSchoolSession_v1') || 'null');
+  isGuest = !((r && r.expiresAt && Date.now() < Number(r.expiresAt)) || (sc && sc.expiresAt && Date.now() < Number(sc.expiresAt)));
+}catch(e){}
+
+const THEMES = [
+  { name:'Diwali Gold', bg1:'#160c2e', bg2:'#2e1045', acc:'#fbbf24', p1:'#f97316', p2:'#fde047' },
+  { name:'Onam Lotus', bg1:'#062925', bg2:'#0f4c45', acc:'#f472b6', p1:'#ec4899', p2:'#fef08a' },
+  { name:'Jaipur Peacock', bg1:'#0b193c', bg2:'#1e3a8a', acc:'#38bdf8', p1:'#22d3ee', p2:'#a78bfa' }
+];
+let themeIdx = 0, coins = 0, openStage = 0, stars = [0,0,0,0,0];
+if(!isGuest){
+  try{
+    coins = +localStorage.getItem('c6p1Coins') || 0;
+    openStage = Math.max(0, Math.min(5, +localStorage.getItem('c6p1Open') || 0));
+    themeIdx = Math.max(0, Math.min(2, +localStorage.getItem('c6p1Theme') || 0));
+    const st = JSON.parse(localStorage.getItem('c6p1Stars') || 'null');
+    if(Array.isArray(st) && st.length === 5) stars = st.map(v=>Math.max(0,Math.min(3,+v||0)));
+  }catch(e){}
+}
+function save(){
+  if(isGuest) return;
+  try{
+    localStorage.setItem('c6p1Coins', coins);
+    localStorage.setItem('c6p1Open', openStage);
+    localStorage.setItem('c6p1Theme', themeIdx);
+    localStorage.setItem('c6p1Stars', JSON.stringify(stars));
+  }catch(e){}
+}
+
+const STAGES = [
+  { id:0, icon:'🪔', name:'Diwali Diya Path', sub:'Odd, Even, Steps & n²', introEn:['Light the right clay diya along the courtyard path!','Check the jump between numbers (+2, +3, +4, −3…).','Round 5 magic: adding consecutive odd numbers 1 + 3 + 5… forms a square (n²)!'], introMl:'ഒറ്റ/ഇരട്ട സംഖ്യകളും (+2, +3, +4, −3) step പാറ്റേണുകളും നോക്കി ശരിയായ ചിരാത് തെളിക്കൂ! 1+3+5… കൂട്ടുമ്പോൾ ഒരു Square (n²) ഉണ്ടാകും!' },
+  { id:1, icon:'🌸', name:'Onam Pookalam', sub:'Triangular Numbers', introEn:['Build floral triangular Pookalam rows: 1, 2, 3, 4… petals per row!','Tap empty petal slots to plant flowers, then pick the total.','Finale magic: two neighbouring triangles snap into a Square Pookalam!'], introMl:'ഓരോ വരിയിലും 1, 2, 3, 4… പൂക്കൾ ഇട്ട് ത്രികോണ പൂക്കളം ഉണ്ടാക്കൂ! അവസാന റൗണ്ടിൽ രണ്ട് ത്രികോണങ്ങൾ ചേർത്ത് സമചതുര പൂക്കളം കാണാം!' },
+  { id:2, icon:'🟦', name:'Chettinad Tile & Laddu', sub:'Squares & Cubes', introEn:['Grow Chettinad floor squares by adding the next odd L-border (+5, +7, +9…)!','Then stack 3D laddu gift boxes layer by layer (2³ = 8, 3³ = 27, 4³ = 64).'], introMl:'L-border ചേർത്ത് Square ടൈലുകൾ വലുതാക്കൂ (+5, +7, +9…)! പിന്നെ ഓരോ നിരയായി ലഡ്ഡു പെട്ടികൾ അടുക്കി Cube സംഖ്യകൾ (8, 27, 64) കണ്ടെത്തൂ!' },
+  { id:3, icon:'🌾', name:"King's Chessboard", sub:'Powers of 2', introEn:['In the classic Indian legend, grains double (×2) on every chessboard square!','Tap ×2 Double, watch the pile grow, fold paper layers, and solve 1+2+4+8+…!'], introMl:'ചെസ്സ്ബോർഡിലെ ഓരോ കള്ളിയിലും നെല്ല് ഇരട്ടിക്കുന്നു (×2)! കളിയിലൂടെ 2-ന്റെ ഗുണിതങ്ങളും പേപ്പർ മടക്കലും പഠിക്കാം!' },
+  { id:4, icon:'🌼', name:'Virahanka Garland', sub:'Fibonacci & Matchsticks', introEn:['Indian scholar Virahanka discovered 1, 1, 2, 3, 5, 8, 13… (add the last two beads!).','Then build joined triangle (3 + 2 extra) & square (4 + 3 extra) matchstick torans!'], introMl:'വിരഹാങ്കൻ കണ്ടെത്തിയ 1, 1, 2, 3, 5, 8, 13… പൂമാല (അവസാന രണ്ട് മുത്തുകൾ കൂട്ടൂ) കോർക്കാം! പിന്നെ തീപ്പെട്ടിക്കൊള്ളി തോരണം പണിയാം!' }
+];
+
+/* Game state */
+let mode = 'menu', stageIdx = 0, round = 0, totalRounds = 5, lives = 3, locked = false;
+let msg = '', msgT = 0, fx = [], flash = 0, flashCol = '64,220,100', flashTxt = '', time = 0, last = 0;
+let S = {};
+
+function say(t, dur){ msg = t; msgT = dur || 2.8; }
+function burst(cx, cy, n, cols){
+  const list = cols || ['#fbbf24','#f97316','#f472b6','#38bdf8','#4ade80','#fff'];
+  for(let i=0;i<(n||44);i++){
+    const ang = Math.random()*Math.PI*2, sp = 70 + Math.random()*210;
+    fx.push({ x:cx, y:cy, vx:Math.cos(ang)*sp, vy:Math.sin(ang)*sp - 90, r:3+Math.random()*4, c:list[i%list.length], life:1.1+Math.random()*0.6 });
+  }
+}
+function shake(){ try{ cv.animate([{transform:'translateX(-11px)'},{transform:'translateX(11px)'},{transform:'translateX(-7px)'},{transform:'translateX(7px)'},{transform:'none'}],{duration:340}); }catch(e){} }
+function rrect(a,b,w,h,r,fill,stroke,lw){
+  ctx.beginPath(); ctx.roundRect(a,b,w,h,r||8);
+  if(fill){ ctx.fillStyle = fill; ctx.fill(); }
+  if(stroke){ ctx.strokeStyle = stroke; ctx.lineWidth = lw||2; ctx.stroke(); }
+}
+function txt(s,a,b,sz,col,align,maxW){
+  ctx.fillStyle = col || '#fff';
+  ctx.font = '800 ' + (sz||17) + 'px "Plus Jakarta Sans",Manjari,system-ui,sans-serif';
+  ctx.textAlign = align || 'center';
+  ctx.fillText(s, a, b, maxW || 336);
+}
+function setButtons(list){
+  ui.innerHTML = '';
+  list.forEach(([label, fn, cls])=>{
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    if(cls) b.className = cls;
+    b.onclick = function(){ sfxTap(); fn(b); };
+    ui.appendChild(b);
+  });
+}
+function showInfo(html, btnLabel, onGo, backLabel){
+  mode = 'info'; cv.style.display = 'none';
+  ui.innerHTML = '<div class="info-box">' + html + '</div>';
+  const row = document.createElement('div');
+  const b = document.createElement('button'); b.type='button'; b.className='ok'; b.textContent=btnLabel;
+  b.onclick = function(){ sfxTap(); cv.style.display=''; onGo(); };
+  row.appendChild(b);
+  if(backLabel){
+    const bk = document.createElement('button'); bk.type='button'; bk.className='sec'; bk.textContent=backLabel;
+    bk.onclick = function(){ sfxTap(); cv.style.display=''; showMenu(); };
+    row.appendChild(bk);
+  }
+  ui.appendChild(row);
+  window.scrollTo(0,0);
+}
+function winAnswer(bonus, note, nextFn){
+  if(locked) return; locked = true;
+  coins += (bonus || 35); save();
+  sfxGood();
+  flash = 1; flashCol = '52,211,153'; flashTxt = '✅ +' + (bonus||35);
+  burst(180, 230, 52);
+  const p = PRAISE[siteLang()][R(0,3)];
+  say(p + (note ? ' ' + note : ''), 2.2);
+  setTimeout(()=>{ locked = false; nextFn(); }, 1050);
+}
+function wrongAnswer(hint){
+  if(locked) return;
+  lives = Math.max(0, lives - 1);
+  sfxBad(); shake();
+  flash = 1; flashCol = '248,113,113'; flashTxt = '❌';
+  say(TRY[siteLang()] + ' ' + hint, 3.0);
+  if(lives <= 0){
+    locked = true;
+    setTimeout(()=>{
+      locked = false;
+      mode = 'over';
+      setButtons([['🔄 Retry Stage', ()=>startStage(stageIdx), 'ok'], ['🗺️ Stage Map', showMenu, 'sec']]);
+    }, 650);
+  }
+}
+
+/* ============ MENU / STAGE MAP ============ */
+function showMenu(){
+  mode = 'menu'; cv.style.display = ''; locked = false; msg = '';
+  const totalSt = stars.reduce((a,b)=>a+b, 0);
+  const list = STAGES.map((st,i)=>{
+    const done = stars[i] > 0;
+    const isOpen = i <= openStage;
+    const lbl = (done ? '⭐'.repeat(stars[i]) + ' ' : isOpen ? '▶ ' : '🔒 ') + 'Stage ' + (i+1) + ': ' + st.name + '  (' + st.sub + ')';
+    const cls = 'stageBtn' + (done ? ' done' : (isOpen ? '' : ' locked'));
+    return [lbl, ()=>{
+      if(!isOpen){ sfxBad(); say('🔒 Finish Stage ' + i + ' first!', 2.2); return; }
+      openStageIntro(i);
+    }, cls];
+  });
+  list.push(['🎨 ' + THEMES[(themeIdx+1)%3].name + ' (Free Theme)', ()=>{
+    themeIdx = (themeIdx + 1) % 3; save(); say('Theme: ' + THEMES[themeIdx].name, 1.6); showMenu();
+  }, 'sec']);
+  list.push(['🏆 Stars: ' + totalSt + '/15  ·  🪙 ' + coins, ()=>say(isGuest ? 'Guest mode: coins are for fun (not saved).' : 'Your stars & coins are saved!', 2.4), 'sec']);
+  setButtons(list);
+}
+function openStageIntro(idx){
+  stageIdx = idx;
+  const st = STAGES[idx];
+  showInfo(
+    '<h2>' + st.icon + ' Stage ' + (idx+1) + ': ' + st.name + '</h2>' +
+    '<ul>' + st.introEn.map(v=>'<li>'+v+'</li>').join('') + '</ul>' +
+    '<div class="info-ml">' + st.introMl + '</div>',
+    '▶ Start Stage ' + (idx+1),
+    ()=>startStage(idx),
+    '⬅ Stage Map'
+  );
+}
+function finishStage(){
+  const earned = lives >= 3 ? 3 : (lives === 2 ? 2 : 1);
+  stars[stageIdx] = Math.max(stars[stageIdx], earned);
+  if(openStage <= stageIdx && stageIdx < 4) openStage = stageIdx + 1;
+  coins += 80; save();
+  sfxWin(); burst(180, 200, 90); burst(100, 160, 45); burst(260, 160, 45);
+  mode = 'win';
+  S = { earned, totalStars: stars.reduce((a,b)=>a+b, 0) };
+  const btns = [];
+  if(stageIdx < 4) btns.push(['➡ Stage ' + (stageIdx+2) + ': ' + STAGES[stageIdx+1].name, ()=>openStageIntro(stageIdx+1), 'ok']);
+  else btns.push(['🎉 Replay Mela', ()=>showMenu(), 'ok']);
+  btns.push(['🗺️ Stage Map', showMenu, 'sec']);
+  setButtons(btns);
+}
+
+/* ============ STAGE LAUNCHER ============ */
+function startStage(idx){
+  stageIdx = idx; round = 0; lives = 3; locked = false; msg = '';
+  if(idx === 0){ totalRounds = 5; mode = 'diya'; initDiya(); }
+  if(idx === 1){ totalRounds = 4; mode = 'pookalam'; initPookalam(); }
+  if(idx === 2){ totalRounds = 4; mode = 'tiles'; initTiles(); }
+  if(idx === 3){ totalRounds = 4; mode = 'chess'; initChess(); }
+  if(idx === 4){ totalRounds = 4; mode = 'garland'; initGarland(); }
+}
+
+/* ============ STAGE 1: DIWALI DIYA PATH ============ */
+function initDiya(){
+  let seq, ans, hint, label, isOddSum = false, oddN = 0;
+  if(round === 0){ const s = R(0,3)*2 + 1; seq = [s, s+2, s+4, s+6]; ans = s+8; label = 'Next ODD diya?'; hint = 'Odd numbers jump by +2.'; }
+  else if(round === 1){ const s = R(2,6)*2; seq = [s, s+2, s+4, s+6]; ans = s+8; label = 'Next EVEN diya?'; hint = 'Even numbers jump by +2.'; }
+  else if(round === 2){ const st = [3,4,5,6][R(0,3)], s = R(2,9); seq = [s, s+st, s+2*st, s+3*st]; ans = s+4*st; label = 'Equal-step pattern!'; hint = 'Each diya adds +' + st + '.'; }
+  else if(round === 3){ const st = [3,4,5][R(0,2)], s = R(28,45); seq = [s, s-st, s-2*st, s-3*st]; ans = s-4*st; label = 'Countdown step pattern!'; hint = 'Each diya subtracts ' + st + '.'; }
+  else { isOddSum = true; oddN = [3,4,5][R(0,2)]; seq = Array.from({length:oddN},(_,i)=>2*i+1); ans = oddN*oddN; label = 'Magic Odd Sum = Square!'; hint = 'First ' + oddN + ' odds add up to ' + oddN + '²!'; }
+  const optsSet = new Set([ans]);
+  const deltas = isOddSum ? [-(oddN-1), 1, oddN, -2, 2, -oddN] : [1, 2, -1, -2, 3, -3, 4];
+  let di = 0;
+  while(optsSet.size < 3){
+    const cand = ans + deltas[di++ % deltas.length] + (di > 6 ? R(1,4) : 0);
+    if(cand > 0 && cand !== ans) optsSet.add(cand);
+  }
+  const opts = shuffle([...optsSet]);
+  S = { seq, ans, hint, label, opts, isOddSum, oddN, burstSq:false };
+  setButtons(opts.map(v=>['🪔 ' + v, ()=>pickDiya(v)]));
+}
+function pickDiya(v){
+  if(locked) return;
+  if(v === S.ans){
+    if(S.isOddSum) S.burstSq = true;
+    winAnswer(round===4?60:35, S.isOddSum ? (S.oddN + '² = ' + S.ans + '!') : '', ()=>{ round++; if(round>=totalRounds) finishStage(); else initDiya(); });
+  } else {
+    wrongAnswer(S.hint);
+  }
+}
+
+/* ============ STAGE 2: ONAM POOKALAM ============ */
+function initPookalam(){
+  if(round < 2){
+    const rows = round === 0 ? 3 : 4;
+    const prev = rows * (rows - 1) / 2;
+    const total = rows * (rows + 1) / 2;
+    const filled = Array(rows).fill(false);
+    S = { sub:'plant', rows, prev, total, filled, picked:false };
+    setButtons([['💡 Tap empty circles above!', ()=>say('Tap each empty petal in the bottom row!',2), 'sec']]);
+  } else if(round === 2){
+    const rows = [5,6][R(0,1)];
+    const total = rows * (rows + 1) / 2;
+    const opts = shuffle([total, total - rows + 2, total + rows - 1].filter((v,i,a)=>a.indexOf(v)===i));
+    while(opts.length < 3) opts.push(total + R(2,6));
+    S = { sub:'count', rows, total, opts:shuffle(opts) };
+    setButtons(S.opts.map(v=>['🌸 ' + v + ' petals', ()=>{
+      if(locked) return;
+      if(v === S.total) winAnswer(45, rows+'('+rows+'+1)/2 = '+S.total, ()=>{ round++; initPookalam(); });
+      else wrongAnswer('Add rows 1 + 2 + … + ' + rows + '.');
+    }]));
+  } else {
+    const k = [3,4,5][R(0,2)];
+    const t1 = k*(k-1)/2, t2 = k*(k+1)/2, sq = k*k;
+    const opts = shuffle([sq, sq+2, sq-1, sq+k].slice(0,3));
+    if(!opts.includes(sq)) opts[0] = sq;
+    S = { sub:'snap', k, t1, t2, sq, snapped:false, snapProg:0, opts:shuffle(opts) };
+    setButtons([['✨ Snap Triangles Together!', ()=>{
+      if(S.snapped) return;
+      S.snapped = true; sfxTap(); burst(180, 260, 28, ['#f97316','#fde047','#f472b6']);
+      setButtons(S.opts.map(v=>['🟦 ' + v, ()=>{
+        if(locked) return;
+        if(v === S.sq) winAnswer(65, 'T'+ (k-1) +' + T'+k+' = '+k+'² = '+sq, ()=>finishStage());
+        else wrongAnswer(t1 + ' + ' + t2 + ' forms a ' + k + '×' + k + ' square!');
+      }]));
+    }, 'ok']]);
+  }
+}
+function checkPookalamPlant(X, Y){
+  if(S.sub !== 'plant' || S.picked || locked) return;
+  const rows = S.rows, gap = rows === 3 ? 46 : 40;
+  const startY = 175 + (rows - 1) * gap;
+  const rowW = (rows - 1) * gap;
+  for(let i=0;i<rows;i++){
+    if(S.filled[i]) continue;
+    const px = 180 - rowW/2 + i*gap;
+    if(Math.hypot(X - px, Y - startY) < 23){
+      S.filled[i] = true; sfxTap(); burst(px, startY, 10, ['#f97316','#fbbf24','#f472b6']);
+      if(S.filled.every(Boolean)){
+        S.picked = true;
+        const opts = shuffle([S.total, S.total + 2, S.total - 1]);
+        say('Now pick the TOTAL petals!', 2.4);
+        setButtons(opts.map(v=>['🌸 ' + v + ' total', ()=>{
+          if(locked) return;
+          if(v === S.total) winAnswer(40, 'T'+S.rows+' = '+S.total, ()=>{ round++; initPookalam(); });
+          else wrongAnswer('Count all rows: ' + Array.from({length:S.rows},(_,j)=>j+1).join('+') + '!');
+        }]));
+      }
+      return;
+    }
+  }
+}
+
+/* ============ STAGE 3: CHETTINAD TILE & LADDU STACK ============ */
+function initTiles(){
+  if(round < 2){
+    const n = round === 0 ? 2 : 3;
+    const next = n + 1, addOdd = 2*n + 1, sqNext = next*next;
+    const opts = shuffle([addOdd, addOdd + 2, addOdd - 2]);
+    S = { sub:'square', n, next, addOdd, sqNext, borderAdded:false, opts };
+    setButtons(opts.map(v=>['+' + v + ' tiles', ()=>{
+      if(locked) return;
+      if(v === S.addOdd){
+        S.borderAdded = true;
+        winAnswer(45, n+'²+'+addOdd+' = '+next+'² = '+sqNext, ()=>{ round++; initTiles(); });
+      } else {
+        wrongAnswer('Count glowing L-border slots: ' + next + ' + ' + n + ' = ' + addOdd + '.');
+      }
+    }]));
+  } else {
+    const n = round === 2 ? 3 : 4;
+    const targetLayers = n, total = n*n*n;
+    const opts = shuffle([total, n*n, total + n*n]);
+    S = { sub:'cube', n, layers:1, targetLayers, total, opts, ready:false };
+    setButtons([['📦 Add Layer (' + (n*n) + ' laddus)', ()=>{
+      if(S.layers < S.targetLayers){
+        S.layers++; sfxTap(); burst(180, 250 - S.layers*16, 14, ['#fbbf24','#f97316']);
+        if(S.layers === S.targetLayers){
+          S.ready = true;
+          say('Box full! Total laddus = ?', 2.4);
+          setButtons(S.opts.map(v=>['🍬 ' + v, ()=>{
+            if(locked) return;
+            if(v === S.total) winAnswer(55, n+'³ = '+total, ()=>{ round++; if(round>=totalRounds) finishStage(); else initTiles(); });
+            else wrongAnswer(n + ' layers × ' + (n*n) + ' laddus = ' + total + '.');
+          }]));
+        }
+      }
+    }, 'ok']]);
+  }
+}
+
+/* ============ STAGE 4: KING'S CHESSBOARD GRAIN ============ */
+function initChess(){
+  if(round < 2){
+    const target = round === 0 ? 5 : 7; // 1-indexed square: 2^(target-1) -> 16 or 64
+    const ans = Math.pow(2, target - 1);
+    const opts = shuffle([ans, ans/2, ans + 6]);
+    S = { sub:'board', cur:1, target, ans, opts, ready:false };
+    setButtons([['×2 Double Grain!', ()=>{
+      if(S.cur < S.target - 1){
+        S.cur++; sfxTap(); burst(180, 240, 10, ['#fde047','#fbbf24']);
+      } else {
+        S.ready = true;
+        say('Guess Square ' + S.target + '!', 2.4);
+        setButtons(S.opts.map(v=>['🌾 ' + v, ()=>{
+          if(locked) return;
+          if(v === S.ans) winAnswer(45, '2^'+(S.target-1)+' = '+S.ans, ()=>{ round++; initChess(); });
+          else wrongAnswer('Double ' + Math.pow(2, S.target-2) + ' → ×2!');
+        }]));
+      }
+    }, 'ok']]);
+  } else if(round === 2){
+    const goalFolds = [5,6][R(0,1)], ans = Math.pow(2, goalFolds);
+    const opts = shuffle([ans, ans/2, goalFolds*goalFolds]);
+    S = { sub:'fold', folds:1, goalFolds, ans, opts };
+    setButtons([['📄 Fold in Half!', ()=>{
+      if(S.folds < S.goalFolds - 1){
+        S.folds++; sfxTap();
+      } else {
+        say('Layers after ' + S.goalFolds + ' folds?', 2.4);
+        setButtons(S.opts.map(v=>['📄 ' + v + ' layers', ()=>{
+          if(locked) return;
+          if(v === S.ans) winAnswer(50, '2^'+S.goalFolds+' = '+S.ans, ()=>{ round++; initChess(); });
+          else wrongAnswer('Each fold doubles layers: ' + Math.pow(2,S.goalFolds-1) + ' × 2!');
+        }]));
+      }
+    }, 'ok']]);
+  } else {
+    const k = [5,6][R(0,1)]; // 1+2+...+2^(k-1) = 2^k - 1
+    const terms = Array.from({length:k},(_,i)=>Math.pow(2,i));
+    const ans = Math.pow(2,k) - 1;
+    const opts = shuffle([ans, ans+1, ans-2]);
+    S = { sub:'sum', k, terms, ans, opts };
+    setButtons(S.opts.map(v=>['🏆 ' + v, ()=>{
+      if(locked) return;
+      if(v === S.ans) winAnswer(65, 'One less than ' + Math.pow(2,k) + '!', ()=>finishStage());
+      else wrongAnswer('Pattern trick: sum = next power of 2 minus 1!');
+    }]));
+  }
+}
+
+/* ============ STAGE 5: VIRAHANKA GARLAND & MATCHSTICK TORAN ============ */
+function initGarland(){
+  if(round < 2){
+    const starts = [[1,1,2,3,5,8], [2,3,5,8,13,21], [3,5,8,13,21,34], [1,2,3,5,8,13]];
+    const full = starts[round === 0 ? R(0,1) : R(2,3)];
+    const shown = full.slice(0, 5), ans = full[5];
+    const opts = shuffle([ans, ans + 2, ans - 1, shown[4] + 2].filter((v,i,a)=>v>0 && a.indexOf(v)===i).slice(0,3));
+    if(!opts.includes(ans)) opts[0] = ans;
+    S = { sub:'garland', shown, ans, opts:shuffle(opts), tied:false };
+    setButtons(S.opts.map(v=>['🌼 ' + v, ()=>{
+      if(locked) return;
+      if(v === S.ans){
+        S.tied = true;
+        winAnswer(50, shown[3]+' + '+shown[4]+' = '+ans, ()=>{ round++; initGarland(); });
+      } else wrongAnswer('Add the last two beads: ' + shown[3] + ' + ' + shown[4] + '!');
+    }]));
+  } else {
+    const isSq = round === 3;
+    const count = isSq ? [4,5][R(0,1)] : [4,5,6][R(0,2)];
+    const first = isSq ? 4 : 3, extra = isSq ? 3 : 2;
+    const ans = first + extra * (count - 1);
+    const opts = shuffle([ans, first * count, ans + 1].filter((v,i,a)=>a.indexOf(v)===i));
+    while(opts.length < 3) opts.push(ans - 1);
+    S = { sub:'sticks', isSq, count, built:1, first, extra, ans, opts:shuffle(opts), ready:false };
+    setButtons([['➕ Add ' + (isSq?'Square':'Triangle'), ()=>{
+      if(S.built < S.count - 1){
+        S.built++; sfxTap();
+      } else {
+        S.ready = true;
+        say('Sticks for ' + S.count + ' joined ' + (isSq?'squares':'triangles') + '?', 2.6);
+        setButtons(S.opts.map(v=>['🔥 ' + v + ' sticks', ()=>{
+          if(locked) return;
+          if(v === S.ans) winAnswer(60, first+' + '+extra+'×'+(count-1)+' = '+ans, ()=>{ round++; if(round>=totalRounds) finishStage(); else initGarland(); });
+          else wrongAnswer('1st takes ' + first + ' sticks; each extra adds ' + extra + '!');
+        }]));
+      }
+    }, 'ok']]);
+  }
+}
+
+/* ============ CANVAS INPUT ============ */
+cv.onpointerdown = function(e){
+  const r = cv.getBoundingClientRect();
+  const sc = Math.min(r.width/W, r.height/H);
+  const X = (e.clientX - r.left - (r.width - W*sc)/2) / sc;
+  const Y = (e.clientY - r.top) / sc;
+  if(mode === 'pookalam') checkPookalamPlant(X, Y);
+};
+
+/* ============ DRAWING HELPERS ============ */
+function drawBg(){
+  const th = THEMES[themeIdx];
+  const g = ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0, th.bg1); g.addColorStop(1, th.bg2);
+  ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+  // twinkling stars
+  for(let i=0;i<18;i++){
+    const sx = (i*73 + 21) % W, sy = (i*47 + 18) % 210;
+    const al = 0.35 + 0.5*Math.abs(Math.sin(time*2 + i));
+    ctx.fillStyle = 'rgba(255,250,210,' + al.toFixed(2) + ')';
+    ctx.beginPath(); ctx.arc(sx, sy, (i%3===0?2:1.2), 0, Math.PI*2); ctx.fill();
+  }
+  // top mango-leaf festival toran
+  ctx.strokeStyle = 'rgba(251,191,36,.55)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(0, 44);
+  for(let x=0;x<=W;x+=40) ctx.quadraticCurveTo(x+20, 58, x+40, 44);
+  ctx.stroke();
+  for(let x=14;x<W;x+=28){
+    ctx.fillStyle = x%56===14 ? '#f97316' : '#facc15';
+    ctx.beginPath(); ctx.arc(x, 49, 4.5, 0, Math.PI*2); ctx.fill();
+  }
+}
+function drawHud(title){
+  rrect(8, 8, 344, 34, 10, 'rgba(0,0,0,.45)');
+  txt(title, 118, 30, 13.5, '#fde047', 'left', 200);
+  txt('🪔'.repeat(lives) + '   🪙' + coins, 342, 30, 13, '#fff', 'right', 130);
+}
+function drawDiyaIcon(cx, cy, lit, val, unknown){
+  if(lit){
+    const fl = 2*Math.sin(time*9 + cx);
+    const gg = ctx.createRadialGradient(cx, cy-18, 2, cx, cy-18, 28);
+    gg.addColorStop(0,'rgba(253,224,71,.7)'); gg.addColorStop(1,'rgba(253,224,71,0)');
+    ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(cx, cy-18, 28, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#fbbf24';
+    ctx.beginPath(); ctx.moveTo(cx, cy-30+fl); ctx.quadraticCurveTo(cx+9, cy-14, cx, cy-10); ctx.quadraticCurveTo(cx-9, cy-14, cx, cy-30+fl); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(cx, cy-16, 3, 6, 0, 0, Math.PI*2); ctx.fill();
+  }
+  ctx.fillStyle = unknown ? '#334155' : '#b45309';
+  ctx.beginPath(); ctx.ellipse(cx, cy, 24, 12, 0, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = unknown ? '#fde047' : '#fbbf24'; ctx.lineWidth = unknown ? 2.5 : 1.5; ctx.stroke();
+  txt(val, cx, cy+5, 16, unknown ? '#fde047' : '#fff', 'center', 44);
+}
+function drawFlower(cx, cy, r, col){
+  ctx.fillStyle = col;
+  for(let k=0;k<6;k++){
+    const a = k*Math.PI/3 + time*0.3;
+    ctx.beginPath(); ctx.arc(cx + Math.cos(a)*r*0.52, cy + Math.sin(a)*r*0.52, r*0.42, 0, Math.PI*2); ctx.fill();
+  }
+  ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(cx, cy, r*0.32, 0, Math.PI*2); ctx.fill();
+}
+function drawIsoCube(cx, cy, sz, top, left, right){
+  const dx = sz*0.86, dy = sz*0.45;
+  ctx.beginPath(); ctx.moveTo(cx, cy-dy); ctx.lineTo(cx+dx, cy); ctx.lineTo(cx, cy+dy); ctx.lineTo(cx-dx, cy); ctx.closePath(); ctx.fillStyle = top; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(cx-dx, cy); ctx.lineTo(cx, cy+dy); ctx.lineTo(cx, cy+dy+sz*0.85); ctx.lineTo(cx-dx, cy+sz*0.85); ctx.closePath(); ctx.fillStyle = left; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(cx+dx, cy); ctx.lineTo(cx, cy+dy); ctx.lineTo(cx, cy+dy+sz*0.85); ctx.lineTo(cx+dx, cy+sz*0.85); ctx.closePath(); ctx.fillStyle = right; ctx.fill();
+  ctx.strokeStyle = 'rgba(0,0,0,.22)'; ctx.lineWidth = 0.9;
+  ctx.beginPath(); ctx.moveTo(cx, cy-dy); ctx.lineTo(cx+dx, cy); ctx.lineTo(cx+dx, cy+sz*0.85); ctx.lineTo(cx, cy+dy+sz*0.85); ctx.lineTo(cx-dx, cy+sz*0.85); ctx.lineTo(cx-dx, cy); ctx.closePath(); ctx.stroke();
+}
+
+/* ============ STAGE RENDERERS ============ */
+function renderMenu(){
+  txt('🏺 UTSAV PATTERN MELA', 180, 112, 26, '#fde047');
+  txt('Class 6 · Chapter 1 · Patterns in Mathematics', 180, 140, 13.5, '#cbd5e1');
+  // glowing festival mandala
+  const cx = 180, cy = 278;
+  for(let ring=3;ring>=1;ring--){
+    const cnt = ring*6, rad = ring*28;
+    for(let i=0;i<cnt;i++){
+      const a = (i/cnt)*Math.PI*2 + time*(ring%2?0.35:-0.25);
+      drawFlower(cx + Math.cos(a)*rad, cy + Math.sin(a)*rad, 9 + ring*1.5, ['#f97316','#ec4899','#38bdf8'][ring-1]);
+    }
+  }
+  drawDiyaIcon(cx, cy+6, true, '★', false);
+  const ts = stars.reduce((a,b)=>a+b,0);
+  txt('Stars: ' + ts + ' / 15   ·   Coins: ' + coins, 180, 412, 16, '#fef08a');
+  txt(isGuest ? 'Guest Demo — scores are for fun' : 'Play all 5 Indian festival stages!', 180, 438, 13.5, '#cbd5e1');
+}
+function renderDiya(){
+  drawHud('🪔 R' + (round+1) + '/' + totalRounds + ' · Diya Path');
+  txt(S.label, 180, 96, 22, '#fde047');
+  if(!S.isOddSum){
+    rrect(16, 130, 328, 220, 18, 'rgba(255,255,255,.06)', 'rgba(251,191,36,.28)', 1.5);
+    const pts = S.seq.concat(['?']);
+    pts.forEach((v,i)=>{
+      const cx = 44 + i*68, cy = 260;
+      if(i < 4){
+        ctx.strokeStyle = 'rgba(251,191,36,.5)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(cx+22, cy-4); ctx.quadraticCurveTo(cx+34, cy-38, cx+46, cy-4); ctx.stroke();
+      }
+      drawDiyaIcon(cx, cy, i < 4, v, i === 4);
+    });
+    txt('Tap the glowing number for ? below', 180, 328, 14, '#e2e8f0');
+  } else {
+    txt(S.seq.join(' + ') + ' = ?', 180, 134, 24, '#fff');
+    // Draw n×n visual square grid of glowing diyas
+    const n = S.oddN, sz = 36, gx = 180 - (n*sz)/2, gy = 175;
+    let idx = 0;
+    const cols = ['#f97316','#fbbf24','#ec4899','#38bdf8','#4ade80'];
+    for(let layer=0;layer<n;layer++){
+      for(let r=0;r<=layer;r++){
+        for(let c=0;c<=layer;c++){
+          if(r===layer || c===layer){
+            rrect(gx + c*sz + 2, gy + r*sz + 2, sz-4, sz-4, 7, cols[layer%5]);
+            if(S.burstSq) txt('✦', gx+c*sz+sz/2, gy+r*sz+sz/2+6, 15, '#fff');
+          }
+        }
+      }
+      idx++;
+    }
+    txt('L-layers of odd numbers build a ' + n + '×' + n + ' square!', 180, 386, 13.5, '#fde047');
+  }
+}
+function renderPookalam(){
+  drawHud('🌸 R' + (round+1) + '/' + totalRounds + ' · Pookalam');
+  const cols = ['#f97316','#ec4899','#a855f7','#22d3ee','#4ade80','#fbbf24'];
+  if(S.sub === 'plant'){
+    txt('Fill row ' + S.rows + ' with flowers!', 180, 92, 22, '#fde047');
+    txt('Rows: 1 + 2 + … + ' + S.rows + ' = ?', 180, 120, 15, '#f1f5f9');
+    const gap = S.rows === 3 ? 46 : 40;
+    for(let r=1;r<=S.rows;r++){
+      const y = 175 + (r-1)*gap, rw = (r-1)*gap;
+      for(let i=0;i<r;i++){
+        const px = 180 - rw/2 + i*gap;
+        if(r < S.rows){
+          drawFlower(px, y, 16, cols[(r-1)%cols.length]);
+        } else {
+          if(S.filled[i]) drawFlower(px, y, 16, '#fbbf24');
+          else {
+            ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2.5; ctx.setLineDash([4,3]);
+            ctx.beginPath(); ctx.arc(px, y, 16, 0, Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
+            txt('+', px, y+6, 18, '#fde047');
+          }
+        }
+      }
+    }
+    const done = S.filled.filter(Boolean).length;
+    txt('Bottom row: ' + done + ' / ' + S.rows + ' planted', 180, 412, 16, '#fef08a');
+  } else if(S.sub === 'count'){
+    txt(S.rows + '-row Triangular Pookalam', 180, 96, 20, '#fde047');
+    const gap = 32;
+    for(let r=1;r<=S.rows;r++){
+      const y = 148 + (r-1)*gap, rw = (r-1)*gap;
+      for(let i=0;i<r;i++) drawFlower(180 - rw/2 + i*gap, y, 12, cols[(r-1)%cols.length]);
+    }
+    txt('Total petals = ?', 180, 396, 18, '#fff');
+  } else {
+    txt('Two Triangles = 1 Square!', 180, 94, 21, '#fde047');
+    txt('T'+(S.k-1)+' ('+S.t1+') + T'+S.k+' ('+S.t2+') = ?', 180, 122, 16, '#fff');
+    if(S.snapped) S.snapProg = Math.min(1, S.snapProg + 0.05);
+    const sz = 36, gx = 180 - (S.k*sz)/2, gy = 175;
+    for(let r=0;r<S.k;r++){
+      for(let c=0;c<S.k;c++){
+        const isFirst = (r + c < S.k - 1);
+        const ox = isFirst ? (1 - S.snapProg) * -28 : (1 - S.snapProg) * 28;
+        const oy = isFirst ? (1 - S.snapProg) * -14 : (1 - S.snapProg) * 14;
+        rrect(gx + c*sz + ox + 2, gy + r*sz + oy + 2, sz-4, sz-4, 10, isFirst ? '#f97316' : '#38bdf8');
+        drawFlower(gx + c*sz + ox + sz/2, gy + r*sz + oy + sz/2, 11, isFirst ? '#fde047' : '#a7f3d0');
+      }
+    }
+    txt(S.snapped ? (S.k + ' × ' + S.k + ' square formed! Pick total!') : 'Tap Snap below to combine them!', 180, 412, 14, '#fef08a');
+  }
+}
+function renderTiles(){
+  drawHud('🟦 R' + (round+1) + '/' + totalRounds + ' · Tile & Laddu');
+  if(S.sub === 'square'){
+    txt('Grow ' + S.n + '×' + S.n + ' → ' + S.next + '×' + S.next + ' Tile Floor!', 180, 92, 19, '#fde047');
+    const sz = 46, gx = 180 - (S.next*sz)/2, gy = 152;
+    for(let r=0;r<S.next;r++){
+      for(let c=0;c<S.next;c++){
+        const inBase = r < S.n && c < S.n;
+        if(inBase) rrect(gx+c*sz+2, gy+r*sz+2, sz-4, sz-4, 6, '#3b82f6', '#dbeafe', 1.5);
+        else if(S.borderAdded) rrect(gx+c*sz+2, gy+r*sz+2, sz-4, sz-4, 6, '#22c55e', '#dcfce7', 1.5);
+        else {
+          ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2.5; ctx.setLineDash([4,3]);
+          ctx.beginPath(); ctx.roundRect(gx+c*sz+3, gy+r*sz+3, sz-6, sz-6, 6); ctx.stroke(); ctx.setLineDash([]);
+          txt('?', gx+c*sz+sz/2, gy+r*sz+sz/2+6, 18, '#fde047');
+        }
+      }
+    }
+    txt('How many glowing L-border tiles are needed?', 180, 396, 14.5, '#f1f5f9');
+  } else {
+    txt('Stack ' + S.n + '×' + S.n + '×' + S.n + ' Laddu Box!', 180, 92, 20, '#fde047');
+    txt('Layers: ' + S.layers + ' / ' + S.targetLayers + '  (' + (S.n*S.n) + ' per layer)', 180, 120, 14.5, '#e2e8f0');
+    const sz = S.n === 3 ? 22 : 17;
+    const baseY = 340;
+    for(let l=0;l<S.layers;l++){
+      for(let r=0;r<S.n;r++){
+        for(let c=0;c<S.n;c++){
+          const cx = 180 + (c - r)*sz*0.86;
+          const cy = baseY - l*sz*0.85 + (c + r)*sz*0.45 - S.n*sz*0.38;
+          drawIsoCube(cx, cy, sz, '#fde047', '#f59e0b', '#d97706');
+        }
+      }
+    }
+    txt(S.ready ? 'How many laddus fill the whole cube?' : 'Tap Add Layer below!', 180, 422, 15, '#fef08a');
+  }
+}
+function renderChess(){
+  drawHud('🌾 R' + (round+1) + '/' + totalRounds + ' · Chessboard');
+  if(S.sub === 'board'){
+    txt('Doubling Grains (×2 each square)', 180, 90, 19, '#fde047');
+    const cols = Math.min(S.target, 7), sw = Math.floor(312 / cols), gx = 180 - (cols*sw)/2, gy = 148;
+    for(let i=0;i<cols;i++){
+      const sqNum = i + 1;
+      const isCur = sqNum === S.cur, isTarget = sqNum === S.target;
+      const bg = i%2===0 ? '#fef3c7' : '#92400e';
+      rrect(gx+i*sw, gy, sw-2, 92, 6, isTarget ? '#334155' : bg, isCur||isTarget ? '#fde047' : null, 3);
+      txt('#'+sqNum, gx+i*sw+sw/2-1, gy+18, 12, isTarget||i%2 ? '#fff' : '#111');
+      if(sqNum <= S.cur){
+        const val = Math.pow(2, i);
+        txt(val, gx+i*sw+sw/2-1, gy+62, val>=64?14:17, i%2 ? '#fde047' : '#78350f');
+        const dots = Math.min(10, i+1);
+        for(let d=0;d<dots;d++){ ctx.fillStyle='#facc15'; ctx.beginPath(); ctx.arc(gx+i*sw+10+(d%5)*7, gy+76-Math.floor(d/5)*7, 2.5, 0, Math.PI*2); ctx.fill(); }
+      } else if(isTarget){
+        txt('?', gx+i*sw+sw/2-1, gy+62, 26, '#fde047');
+      }
+    }
+    txt('Square 1 = 1  →  ×2 each step  →  Square ' + S.target + ' = ?', 180, 294, 15, '#fff');
+    txt('Currently at Square ' + S.cur + ' (' + Math.pow(2,S.cur-1) + ' grains)', 180, 326, 14, '#fef08a');
+  } else if(S.sub === 'fold'){
+    txt('Fold Paper in Half!', 180, 96, 22, '#fde047');
+    txt('Folds done: ' + S.folds + '  (Target: ' + S.goalFolds + ' folds)', 180, 126, 15, '#e2e8f0');
+    const layers = Math.pow(2, S.folds);
+    const show = Math.min(18, layers);
+    for(let i=0;i<show;i++){
+      rrect(88, 300 - i*7, 184, 16, 4, i%2?'#f1f5f9':'#e2e8f0', '#94a3b8', 1);
+    }
+    txt(layers + ' layers now', 180, 356, 22, '#38bdf8');
+    txt('After ' + S.goalFolds + ' folds, total layers = ?', 180, 394, 15, '#fef08a');
+  } else {
+    txt('Power-of-2 Sum Trick!', 180, 96, 21, '#fde047');
+    txt(S.terms.join(' + ') + ' = ?', 180, 134, 18, '#fff');
+    const maxV = Math.pow(2, S.k);
+    S.terms.forEach((v,i)=>{
+      const w = Math.max(12, Math.floor((v / maxV) * 300));
+      rrect(30, 170 + i*32, w, 24, 6, ['#f97316','#fbbf24','#22c55e','#38bdf8','#a855f7','#ec4899'][i%6]);
+      txt(v, 36 + w + 16, 187 + i*32, 13, '#fff', 'left');
+    });
+    txt('Compare to next power: ' + maxV, 180, 396, 16, '#fde047');
+  }
+}
+function renderGarland(){
+  drawHud('🌼 R' + (round+1) + '/' + totalRounds + ' · Virahanka');
+  if(S.sub === 'garland'){
+    txt('Virahanka Flower Garland', 180, 92, 21, '#fde047');
+    txt('Add the LAST TWO beads to get the next!', 180, 120, 14, '#e2e8f0');
+    ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(10, 195); ctx.quadraticCurveTo(180, 295, 350, 195); ctx.stroke();
+    const pts = S.shown.concat([S.tied ? S.ans : '?']);
+    pts.forEach((v,i)=>{
+      const t = i / 5;
+      const bx = 36 + t*288, by = 198 + 4*t*(1-t)*52;
+      const isLast2 = i === 3 || i === 4;
+      drawFlower(bx, by, 21, i===5 ? (S.tied?'#22c55e':'#475569') : (isLast2?'#f97316':'#ec4899'));
+      txt(v, bx, by+5, 14, '#111');
+    });
+    txt(S.shown[3] + ' + ' + S.shown[4] + ' = ?', 180, 336, 26, '#fde047');
+    txt('Named after Indian scholar Virahanka (c. 600 CE)!', 180, 378, 12.5, '#cbd5e1');
+  } else {
+    txt((S.isSq?'Square':'Triangle') + ' Matchstick Toran', 180, 92, 20, '#fde047');
+    txt('1st = ' + S.first + ' sticks · Each extra = +' + S.extra + ' sticks', 180, 120, 13.5, '#fef08a');
+    const n = S.built, sw = Math.min(54, Math.floor(290 / Math.max(n,1)));
+    const gx = 180 - (n*sw)/2, gy = 260;
+    const drawStick = (x1,y1,x2,y2,shared)=>{
+      ctx.strokeStyle = shared ? '#fde047' : '#d97706'; ctx.lineWidth = shared ? 5.5 : 4.5; ctx.lineCap='round';
+      ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+      ctx.fillStyle='#ef4444'; ctx.beginPath(); ctx.arc(x1,y1,3.2,0,Math.PI*2); ctx.fill();
+    };
+    for(let i=0;i<n;i++){
+      const x0 = gx + i*sw;
+      if(S.isSq){
+        drawStick(x0, gy-sw, x0+sw, gy-sw, false);
+        drawStick(x0, gy, x0+sw, gy, false);
+        drawStick(x0+sw, gy-sw, x0+sw, gy, i < n-1);
+        if(i===0) drawStick(x0, gy-sw, x0, gy, false);
+      } else {
+        drawStick(x0, gy, x0+sw, gy, false);
+        drawStick(x0, gy, x0+sw/2, gy-sw*0.86, i > 0);
+        drawStick(x0+sw/2, gy-sw*0.86, x0+sw, gy, i < n-1);
+      }
+    }
+    const curSticks = S.first + S.extra*(n-1);
+    txt(n + ' built = ' + curSticks + ' sticks', 180, 326, 17, '#38bdf8');
+    txt('Target: ' + S.count + ' joined ' + (S.isSq?'squares':'triangles') + ' = ?', 180, 360, 17, '#fff');
+  }
+}
+
+/* ============ MAIN LOOP ============ */
+function loop(now){
+  const d = Math.min(0.05, (now - last) / 1000 || 0.016);
+  last = now; time += d; msgT -= d;
+  drawBg();
+  if(mode === 'menu') renderMenu();
+  else if(mode === 'diya') renderDiya();
+  else if(mode === 'pookalam') renderPookalam();
+  else if(mode === 'tiles') renderTiles();
+  else if(mode === 'chess') renderChess();
+  else if(mode === 'garland') renderGarland();
+  else if(mode === 'win'){
+    txt('🎉 STAGE ' + (stageIdx+1) + ' COMPLETE!', 180, 150, 25, '#fde047');
+    txt('⭐'.repeat(S.earned), 180, 224, 52, '#fbbf24');
+    txt(STAGES[stageIdx].name, 180, 286, 20, '#fff');
+    txt('Total Stars: ' + S.totalStars + ' / 15  ·  🪙 ' + coins, 180, 326, 17, '#fef08a');
+    if(stageIdx === 4) txt('🏆 You mastered Class 6 Chapter 1!', 180, 368, 17, '#4ade80');
+  } else if(mode === 'over'){
+    txt('🪔 Lamps dimmed!', 180, 220, 28, '#fde047');
+    txt('Try Stage ' + (stageIdx+1) + ' again — you got this!', 180, 266, 16, '#f1f5f9');
+  }
+
+  // floating confetti
+  for(const p of fx){
+    p.x += p.vx*d; p.y += p.vy*d; p.vy += 420*d; p.life -= d;
+    ctx.globalAlpha = Math.max(0, Math.min(1, p.life));
+    ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, p.r, p.r);
+  }
+  ctx.globalAlpha = 1;
+  fx = fx.filter(p => p.life > 0 && p.y < H + 20);
+
+  if(flash > 0){
+    ctx.fillStyle = 'rgba(' + flashCol + ',' + (flash*0.32).toFixed(2) + ')';
+    ctx.fillRect(0,0,W,H);
+    txt(flashTxt, 180, 270 - (1-flash)*45, 42, '#fff');
+    flash -= d * 1.4;
+  }
+  if(msgT > 0 && msg){
+    rrect(10, 466, 340, 42, 12, 'rgba(0,0,0,.78)');
+    txt(msg, 180, 492, 13.5, '#fde047', 'center', 324);
+  }
+  requestAnimationFrame(loop);
+}
+
+window.__dpC6 = { stars: ()=>stars.slice(), openStage: ()=>openStage, guest: isGuest, muted: isMuted };
+showMenu();
+requestAnimationFrame(loop);
+})();
+</script>
+<script src="town-shell.js?v=20261230-class6ch1" defer></script>
+</body></html>
