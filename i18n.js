@@ -462,7 +462,11 @@
     setText('.lp-hero > p.lp-lead', t.heroLead);
     setHtml('.lp-hero > p.lp-trust', t.heroTrust);
 
-    var entries = document.querySelectorAll('.lp-hero .lp-entry');
+    // Guest Demo entry (2026-12-30) has its own 8-language strings in
+    // guest-demo.js; exclude it so Member/School indices stay correct.
+    var entries = Array.prototype.filter.call(
+      document.querySelectorAll('.lp-hero .lp-entry'),
+      function (e) { return !e.querySelector('#guestEntryTitle'); });
     if (entries[0]) {
       var st0 = entries[0].querySelector('strong'); if (st0) st0.textContent = t.entry3dTitle;
       var s0 = entries[0].querySelector('span'); if (s0) s0.textContent = t.entry3dDesc;
