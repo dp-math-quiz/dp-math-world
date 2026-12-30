@@ -1,47 +1,80 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Class 6 Chapter 2: Lines and Angles — Bharat Lines &amp; Tracks Game | DP MATH WORLD</title>
+<title>Class 6 Chapter 2: Lines and Angles — Bharat Lines &amp; Tracks | DP MATH WORLD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Manjari:wght@400;700&display=swap" rel="stylesheet">
 <meta name="robots" content="noindex">
-<meta name="description" content="An interactive Indian real-world game for CBSE Class 6 Chapter 2 Lines and Angles: Lighthouse & Station Map (points, lines, segments, rays), Konkan Railway Track Switcher (parallel & perpendicular), Hand-Fan & Roundabout (angle types & 360°), Howrah Station Clock & Protractor, and Bridge Truss Builder (complementary 90° & supplementary 180°).">
-<link rel="stylesheet" href="town-shell.css?v=20261230-class6ch2"><script>try{var dpT=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(dpT==='light'||dpT==='dark')?dpT:'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<meta name="description" content="An interactive 8-language Indian engineering & railway game for CBSE Class 6 Chapter 2 Lines and Angles.">
+<link rel="stylesheet" href="town-shell.css?v=20261230-class6prem1"><script>try{var dpT=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(dpT==='light'||dpT==='dark')?dpT:'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <style>
-:root{color-scheme:dark;--ink:#f2f4ff;--mut:#aab3d9;--glass:rgba(20,26,64,.72);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.85);--grad:linear-gradient(90deg,#38bdf8,#6366f1,#f59e0b,#10b981)}
-:root[data-theme=light]{color-scheme:light;--ink:#131a3a;--mut:#4b5578;--glass:rgba(255,255,255,.88);--line:rgba(19,26,58,.12);--bar:#ffffff}
-*{box-sizing:border-box}body{margin:0;min-height:100dvh;color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;text-align:center;background:radial-gradient(900px 500px at 15% -10%,rgba(14,165,233,.32),transparent 60%),radial-gradient(800px 480px at 90% 0%,rgba(245,158,11,.25),transparent 60%),linear-gradient(180deg,#081126,#0e1e3a 55%,#091624)}
-:root[data-theme=light] body{background:radial-gradient(900px 500px at 15% -10%,rgba(14,165,233,.2),transparent 60%),radial-gradient(800px 480px at 90% 0%,rgba(245,158,11,.18),transparent 60%),linear-gradient(180deg,#e0f2fe,#f8fafc 50%,#fef3c7)}
-main{max-width:720px;margin:auto;padding:14px 12px 24px}
-.dp-howto{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left}
-.dp-howto summary{cursor:pointer;font-weight:800}.dp-howto p{margin:.5rem 0 0;font-size:.94rem}.dp-howto-ml{font-family:Manjari,"Plus Jakarta Sans",sans-serif;opacity:.92}
-#stage{background:#0f172a;border:1px solid var(--line);border-radius:22px;padding:10px 6px 14px;box-shadow:0 18px 44px rgba(10,16,60,.3);position:relative;overflow:hidden}
+:root{color-scheme:dark;--ink:#f8fafc;--mut:#b6c2e2;--card:#0e1730;--panel:rgba(255,255,255,.06);--panel2:rgba(255,255,255,.10);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.88);--glass:rgba(20,26,64,.78);--glass2:rgba(255,255,255,.08);--acc:#38bdf8;--cueBg:rgba(56,189,248,.12);--cueBd:rgba(56,189,248,.42);--grad:linear-gradient(90deg,#38bdf8,#6366f1,#f59e0b,#10b981)}
+:root[data-theme=light]{color-scheme:light;--ink:#0f172a;--mut:#475569;--card:#ffffff;--panel:#f8fafc;--panel2:#e0f2fe;--line:rgba(15,23,42,.12);--bar:#ffffff;--glass:rgba(255,255,255,.94);--glass2:#f1f5f9;--acc:#0284c7;--cueBg:#f0f9ff;--cueBd:#7dd3fc}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;color:var(--ink);font:16px/1.5 "Plus Jakarta Sans","Manjari",system-ui,sans-serif;text-align:center;
+  background:radial-gradient(900px 520px at 12% -10%,rgba(14,165,233,.28),transparent 60%),radial-gradient(800px 480px at 90% 0%,rgba(245,158,11,.22),transparent 60%),linear-gradient(180deg,#081126,#0e1e3a 55%,#091624)}
+:root[data-theme=light] body{
+  background:radial-gradient(900px 520px at 12% -10%,rgba(14,165,233,.18),transparent 60%),radial-gradient(800px 480px at 90% 0%,rgba(245,158,11,.15),transparent 60%),linear-gradient(180deg,#e0f2fe,#f8fafc 52%,#fef3c7)}
+main{max-width:960px;margin:auto;padding:12px 12px 26px}
+.navrow{display:flex;gap:8px;justify-content:space-between;align-items:center;margin:8px 0;flex-wrap:wrap}
+.navrow a,.navrow button{background:var(--glass);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-weight:800;font-size:.9rem;text-decoration:none;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:5px;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.dp-langbar{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:4px 2px 6px;margin:4px 0 8px}
+.dp-langbar::-webkit-scrollbar{display:none}
+.dp-langbar button{flex:0 0 auto;min-width:max-content;border:1.5px solid var(--line);background:var(--glass);color:var(--ink);border-radius:999px;padding:5px 12px;font:700 .82rem "Plus Jakarta Sans","Manjari",system-ui;cursor:pointer;white-space:nowrap;transition:all .14s}
+.dp-langbar button.sel{background:linear-gradient(135deg,#38bdf8,#0284c7);color:#fff;border-color:#0284c7;box-shadow:0 4px 12px rgba(2,132,199,.32)}
+.dp-howto{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin:0 0 10px;text-align:left;box-shadow:0 8px 22px rgba(0,0,0,.08)}
+.dp-howto summary{cursor:pointer;font-weight:800;font-size:.95rem;color:var(--ink)}
+.dp-howto ul{margin:.55rem 0 .2rem;padding-left:18px;font-size:.92rem;color:var(--ink)}
+.dp-howto li{margin:.25rem 0;font-weight:600}
+#stage{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 12px 16px;box-shadow:0 18px 46px rgba(10,16,60,.22);position:relative;overflow:hidden;text-align:left}
 #stage:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--grad)}
-canvas{display:block;margin:auto;width:100%;max-width:420px;max-height:60dvh;object-fit:contain;touch-action:none;border-radius:14px}
-#ui{max-width:560px;margin:8px auto 0;color:#fff;min-height:46px}
-#ui button{font:800 16px "Plus Jakarta Sans",Manjari,system-ui;border:0;border-bottom:4px solid #0369a1;border-radius:12px;background:#38bdf8;color:#082f49;padding:9px 14px;margin:4px;touch-action:manipulation;cursor:pointer;transition:transform .08s}
-#ui button:active{transform:translateY(2px)}
-#ui button.sec{background:#334155;color:#f8fafc;border-bottom-color:#0f172a}
-#ui button.ok{background:#22c55e;color:#052e16;border-bottom-color:#15803d}
-#ui button.amb{background:#fbbf24;color:#1f2937;border-bottom-color:#b45309}
-#ui button.stageBtn{display:block;width:94%;margin:6px auto;text-align:left;padding:11px 14px;background:linear-gradient(135deg,#e0f2fe,#bae6fd);color:#0f172a}
-#ui button.stageBtn.locked{opacity:.52;background:#475569;color:#e2e8f0;border-bottom-color:#1e293b}
-#ui button.stageBtn.done{background:linear-gradient(135deg,#dcfce7,#86efac);border-bottom-color:#15803d;color:#052e16}
-.info-box{text-align:left;background:#162244;color:#f1f5f9;border:1px solid rgba(255,255,255,.16);border-radius:16px;margin:8px;padding:12px 16px;line-height:1.55;font-size:.95rem}
-.info-box h2{margin:.2rem 0 .45rem;font-size:1.18rem;color:#fde047}
-.info-box ul{margin:.3rem 0;padding-left:18px}.info-box li{margin:.25rem 0}
-.info-ml{font-family:Manjari,"Plus Jakarta Sans",sans-serif;color:#e2e8f0;margin-top:.55rem;padding-top:.5rem;border-top:1px dashed rgba(255,255,255,.2);font-size:.93rem}
-.navrow{display:flex;gap:8px;justify-content:space-between;align-items:center;margin:10px 0;flex-wrap:wrap}
-.navrow a,.navrow button{background:var(--glass);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:800;text-decoration:none;font:inherit;cursor:pointer}
+.dp-shell{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.dp-shell{grid-template-columns:380px minmax(0,1fr);gap:20px;padding:6px 4px 2px}}
+.dp-canvas-wrap{display:flex;justify-content:center;align-items:center}
+canvas{display:block;width:100%;max-width:380px;height:auto;aspect-ratio:360/520;touch-action:none;border-radius:16px;border:1px solid var(--line);box-shadow:0 10px 28px rgba(0,0,0,.18)}
+.dp-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.dp-stats-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 12px;font-weight:800;font-size:.88rem;color:var(--ink)}
+.dp-cue{background:var(--cueBg);border:1.5px solid var(--cueBd);border-radius:14px;padding:9px 12px;font-weight:700;font-size:.96rem;line-height:1.45;color:var(--ink);text-align:left}
+#ui{display:flex;flex-direction:column;gap:8px;min-width:0}
+.dp-btn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dp-btn-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dp-btn-grid.cols-1{grid-template-columns:1fr}
+@media(max-width:420px){.dp-btn-grid.cols-3{gap:6px}}
+button.gbtn{font:800 .95rem "Plus Jakarta Sans","Manjari",system-ui;border:0;border-bottom:4px solid #0369a1;border-radius:13px;background:linear-gradient(180deg,#7dd3fc,#0ea5e9);color:#082f49;padding:10px 10px;touch-action:manipulation;cursor:pointer;transition:transform .08s,filter .12s;min-height:48px;display:flex;align-items:center;justify-content:center;gap:5px;text-align:center}
+button.gbtn:hover{filter:brightness(1.06)}
+button.gbtn:active{transform:translateY(2px)}
+button.gbtn.ok{background:linear-gradient(180deg,#4ade80,#16a34a);color:#052e16;border-bottom-color:#15803d}
+button.gbtn.sec{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-bottom:3px solid rgba(15,23,42,.22)}
+button.stageCard{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:11px 13px;border-radius:14px;border:1px solid var(--line);border-bottom:4px solid #0284c7;background:linear-gradient(135deg,#e0f2fe,#bae6fd);color:#0f172a;cursor:pointer;transition:transform .08s;font-family:inherit}
+:root[data-theme=dark] button.stageCard{background:linear-gradient(135deg,rgba(56,189,248,.18),rgba(99,102,241,.14));color:#f8fafc;border-color:rgba(56,189,248,.35);border-bottom-color:#0284c7}
+button.stageCard.done{background:linear-gradient(135deg,#dcfce7,#86efac);color:#052e16;border-bottom-color:#15803d}
+:root[data-theme=dark] button.stageCard.done{background:linear-gradient(135deg,rgba(34,197,94,.24),rgba(16,185,129,.16));color:#ecfdf5;border-color:rgba(74,222,128,.4);border-bottom-color:#16a34a}
+button.stageCard.locked{opacity:.58;background:var(--panel);color:var(--mut);border-color:var(--line);border-bottom-color:rgba(15,23,42,.2)}
+button.stageCard:active{transform:translateY(2px)}
+.st-main{display:flex;flex-direction:column;gap:2px;min-width:0}
+.st-title{font-weight:800;font-size:.96rem;line-height:1.25}
+.st-sub{font-weight:700;font-size:.78rem;opacity:.82}
+.st-badge{flex:0 0 auto;font-weight:800;font-size:.9rem;white-space:nowrap}
+.dp-quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.dp-quick button{flex:1 1 110px;min-height:40px;font-size:.86rem;padding:7px 10px}
+.info-box{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:13px 15px;line-height:1.55;font-size:.95rem}
+.info-box h2{margin:0 0 .45rem;font-size:1.15rem;color:var(--acc)}
+.info-box p{margin:.35rem 0;font-weight:700}
 </style></head><body><main>
 <div class="dp-brand"><img src="images/dp-logo.svg" alt="DP MATH WORLD logo"><span><span class="dp-brand-name">DP MATH WORLD</span><br><span class="dp-brand-sub">🏘️ Maths Town · Maths Made Easy</span></span><button type="button" class="dp-theme-btn" aria-label="Switch theme">☀️</button></div>
 <div class="navrow"><a href="./#portal">← Class 6 Chapters</a><button type="button" id="dpMuteBtn" aria-label="Sound on or off">🔊</button></div>
-<details class="dp-howto"><summary>How to play — Bharat Lines &amp; Tracks (Lines and Angles)</summary>
-<p>Travel across 5 Indian engineering &amp; railway stages to master Class 6 Chapter 2! <b>1) Lighthouse &amp; Station Map:</b> Points, segments, rays, lines &amp; counting segments n(n−1)/2. <b>2) Konkan Railway Tracks:</b> Parallel (||), Perpendicular (⊥) &amp; Intersecting lines. <b>3) Hand-Fan &amp; Roundabout:</b> Acute, Right, Obtuse, Straight, Reflex, Complete &amp; 360° around a point. <b>4) Howrah Clock &amp; Protractor:</b> Read clock angles (30° per hour), protractor angles &amp; straight-line ratios. <b>5) Bridge Truss Builder:</b> Lock complementary (90°) &amp; supplementary (180°) struts! Finish each stage to unlock the next. Earn ⭐ stars and 🪙 coins!</p>
-<p class="dp-howto-ml">ഇന്ത്യൻ റെയിൽവേ, ലൈറ്റ്ഹൗസ്, പാലം നിർമ്മാണം എന്നിവയുടെ <b>5 രസകരമായ സ്റ്റേജുകൾ</b> കളിച്ച് ആറാം ക്ലാസ് Chapter 2 (<b>Lines and Angles</b>) പൂർണ്ണമായി പഠിക്കാം! <b>1) Lighthouse &amp; Station Map:</b> Point, Segment, Ray, Line &amp; സെഗ്മെന്റ് എണ്ണൽ n(n−1)/2. <b>2) Konkan Railway:</b> Parallel, Perpendicular, Intersecting വരകൾ. <b>3) Hand-Fan &amp; Roundabout:</b> Acute, Right, Obtuse, Straight, Reflex, Complete &amp; 360°! <b>4) Howrah Clock &amp; Protractor:</b> ക്ലോക്ക് കോൺ (1 മണിക്കൂർ = 30°) &amp; പ്രൊട്രാക്ടർ അളവ്. <b>5) Bridge Truss Builder:</b> Complementary (90°) &amp; Supplementary (180°)! Sound ON ആണ്; ഓഫ് ആക്കാൻ 🔊 അമർത്തൂ.</p></details>
+<div class="dp-langbar" id="dpLangBar" role="group" aria-label="Game instruction language"></div>
+<details class="dp-howto" id="dpHowTo"></details>
 
 <div id="stage">
-<canvas id="c" width="360" height="520"></canvas>
-<div id="ui"></div>
+  <div class="dp-shell">
+    <div class="dp-canvas-wrap"><canvas id="c" width="360" height="520"></canvas></div>
+    <div class="dp-side">
+      <div class="dp-stats-bar" id="dpStatsBar"></div>
+      <div class="dp-cue" id="dpCue"></div>
+      <div id="ui"></div>
+      <div class="dp-quick" id="dpQuickBar" style="display:none"></div>
+    </div>
+  </div>
 </div>
 
 <div class="navrow"><a href="./#portal">← Class 6 Chapters</a><a href="./">🏠 DP MATH WORLD Home</a></div>
@@ -49,628 +82,542 @@ canvas{display:block;margin:auto;width:100%;max-width:420px;max-height:60dvh;obj
 <script>
 (function(){
 "use strict";
-const cv = document.getElementById('c'), ctx = cv.getContext('2d'), ui = document.getElementById('ui');
-const W = 360, H = 520;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const ui = document.getElementById('ui'), cueEl = document.getElementById('dpCue'), statsEl = document.getElementById('dpStatsBar'), quickEl = document.getElementById('dpQuickBar'), howToEl = document.getElementById('dpHowTo'), langBar = document.getElementById('dpLangBar');
+const W = 360, H = 520, DPR = Math.min(2, window.devicePixelRatio || 1);
+cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
 const R = (a,b) => a + Math.floor(Math.random()*(b-a+1));
 const shuffle = arr => { const a = arr.slice(); for(let i=a.length-1;i>0;i--){ const j=R(0,i); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const isLight = () => document.documentElement.dataset.theme === 'light';
 
-const PRAISE = {
-  en:['Spot-on geometry!','Great signal switch!','Master engineer!','Angle ace!'],
-  ml:['കൃത്യമായ അളവ്!','അടിപൊളി സിഗ്നൽ!','മാസ്റ്റർ എഞ്ചിനീയർ!','ആംഗിൾ കിംഗ്!'],
-  hi:['बिल्कुल सही कोण!','शानदार सिग्नल!','मास्टर इंजीनियर!','शाबाश!'],
-  ta:['சரியான கோணம்!','சூப்பர் சிக்னல்!','மாஸ்டர் இன்ஜினியர்!','அருமை!'],
-  te:['సరైన కోణం!','సూపర్ సిగ్నల్!','మాస్టర్ ఇంజనీర్!','భలే!'],
-  kn:['ನಿಖರ ಕೋನ!','ಸೂಪರ್ ಸಿಗ್ನಲ್!','ಮಾಸ್ಟರ್ ಎಂಜಿನಿಯರ್!','ಭರ್ಜರಿ!'],
-  mr:['अचूक कोन!','झकास सिग्नल!','मास्टर इंजिनियर!','शाब्बास!'],
-  bn:['নিখুঁত কোণ!','দারুণ সিগন্যাল!','মাস্টার ইঞ্জিনিয়ার!','সাবাশ!']
-};
-const TRY = {
-  en:'Close — check the angle/line clue!',
-  ml:'നല്ല ശ്രമം — വര/കോൺ സൂചന നോക്കൂ!',
-  hi:'करीब था — रेखा/कोण संकेत देखो!',
-  ta:'அருகில் — கோடு/கோணக் குறிப்பைப் பார்!',
-  te:'దగ్గరలోనే — రేఖ/కోణం సూచన చూడు!',
-  kn:'ಹತ್ತಿರ — ರೇಖೆ/ಕೋನ ಸುಳಿವು ನೋಡು!',
-  mr:'जवळ होते — रेषा/कोन इशारा पहा!',
-  bn:'কাছাকাছি — রেখা/কোণের সূত্র দেখো!'
-};
-function siteLang(){ try{ const l = localStorage.getItem('dpSiteLang') || 'en'; return PRAISE[l] ? l : 'en'; }catch(e){ return 'en'; } }
-function isMuted(){ try{ return localStorage.getItem('dpStrongBaseSound') === 'off'; }catch(e){ return false; } }
-const mb = document.getElementById('dpMuteBtn');
-function paintMute(){ if(mb) mb.textContent = isMuted() ? '🔇' : '🔊'; }
-if(mb){ mb.onclick = function(){ try{ localStorage.setItem('dpStrongBaseSound', isMuted() ? 'on' : 'off'); }catch(e){} paintMute(); }; paintMute(); }
-
-let ac = null;
-function unlock(){ try{ ac = ac || new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended') ac.resume(); }catch(e){} }
-addEventListener('pointerdown', unlock, {passive:true});
-function tone(f, at, len, type, f2){
-  if(isMuted()) return;
-  try{
-    unlock();
-    const o = ac.createOscillator(), g = ac.createGain(), n = ac.currentTime + (at||0);
-    o.type = type || 'triangle';
-    o.frequency.setValueAtTime(f, n);
-    if(f2) o.frequency.exponentialRampToValueAtTime(f2, n + len);
-    g.gain.setValueAtTime(0.14, n);
-    g.gain.exponentialRampToValueAtTime(0.001, n + len);
-    o.connect(g); g.connect(ac.destination); o.start(n); o.stop(n + len);
-  }catch(e){}
-}
-const sfxTap = () => tone(520, 0, 0.06, 'sine', 660);
-const sfxGood = () => { [523,659,784,1047].forEach((v,i)=>tone(v, i*0.075, 0.18, 'triangle')); };
-const sfxBad = () => { tone(210, 0, 0.25, 'sawtooth', 95); tone(120, 0.06, 0.25, 'square', 75); };
-const sfxWin = () => { [523,659,784,659,1047].forEach((v,i)=>tone(v, i*0.09, 0.24, 'triangle')); };
-
-let isGuest = true;
-try{
-  const r = JSON.parse(localStorage.getItem('dp3dAccess_v1') || 'null');
-  const sc = JSON.parse(localStorage.getItem('dpMathSchoolSession_v1') || 'null');
-  isGuest = !((r && r.expiresAt && Date.now() < Number(r.expiresAt)) || (sc && sc.expiresAt && Date.now() < Number(sc.expiresAt)));
-}catch(e){}
-
-const THEMES = [
-  { name:'Konkan Blue', bg1:'#081730', bg2:'#12305a', acc:'#38bdf8' },
-  { name:'Malabar Dusk', bg1:'#1a1033', bg2:'#312e81', acc:'#fbbf24' },
-  { name:'Howrah Steel', bg1:'#0f172a', bg2:'#1e293b', acc:'#4ade80' }
-];
-let themeIdx = 0, coins = 0, openStage = 0, stars = [0,0,0,0,0];
-if(!isGuest){
-  try{
-    coins = +localStorage.getItem('c6p2Coins') || 0;
-    openStage = Math.max(0, Math.min(5, +localStorage.getItem('c6p2Open') || 0));
-    themeIdx = Math.max(0, Math.min(2, +localStorage.getItem('c6p2Theme') || 0));
-    const st = JSON.parse(localStorage.getItem('c6p2Stars') || 'null');
-    if(Array.isArray(st) && st.length === 5) stars = st.map(v=>Math.max(0,Math.min(3,+v||0)));
-  }catch(e){}
-}
-function save(){
-  if(isGuest) return;
-  try{
-    localStorage.setItem('c6p2Coins', coins);
-    localStorage.setItem('c6p2Open', openStage);
-    localStorage.setItem('c6p2Theme', themeIdx);
-    localStorage.setItem('c6p2Stars', JSON.stringify(stars));
-  }catch(e){}
-}
-
-const STAGES = [
-  { id:0, icon:'🔦', name:'Lighthouse & Stations', sub:'Point, Segment, Ray, Line', introEn:['Point = exact dot. Segment = 2 endpoints (bridge beam).','Ray = 1 endpoint + arrow (lighthouse beam!). Line = arrows BOTH sides (endless track!).','Station finale: count all segments between n stations using n(n−1)/2!'], introMl:'Point = ഒരു ബിന്ദു, Segment = 2 അറ്റങ്ങൾ (പാലം ബീം), Ray = ഒരു അറ്റം + അമ്പടയാളം (ലൈറ്റ്ഹൗസ്), Line = ഇരുവശത്തും അമ്പടയാളം! പിന്നെ സ്റ്റേഷനുകൾ തമ്മിലുള്ള സെഗ്മെന്റുകൾ n(n−1)/2 ഉപയോഗിച്ച് എണ്ണാം!' },
-  { id:1, icon:'🚆', name:'Konkan Railway Tracks', sub:'Parallel, ⊥ & Intersecting', introEn:['Parallel (||) rails never meet.','Perpendicular (⊥) lines meet at an exact 90° right angle.','Intersecting lines cross at a point. Watch the puzzle: if l || m and p ⊥ l, q ⊥ m, then p || q!'], introMl:'Parallel (||) റെയിൽപാളങ്ങൾ ഒരിക്കലും കൂട്ടിമുട്ടില്ല. Perpendicular (⊥) വരകൾ 90°-ൽ ചേരുന്നു. Intersecting വരകൾ ഒരു ബിന്ദുവിൽ മുറിച്ചുകടക്കുന്നു!' },
-  { id:2, icon:'🦚', name:'Hand-Fan & Roundabout', sub:'Types of Angles & 360°', introEn:['Rotate the folding peacock fan to match Acute (<90°), Right (90°), Obtuse (90°–180°), Straight (180°), Reflex (180°–360°) & Complete (360°)!','Roundabout finale: all angles around a point add up to 360°.'], introMl:'മയിൽപ്പീലി വിശറി തിരിച്ച് Acute, Right, Obtuse, Straight, Reflex, Complete കോണുകൾ ശരിയാക്കൂ! ഒരു ബിന്ദുവിനു ചുറ്റുമുള്ള കോണുകളുടെ തുക 360° ആണ്!' },
-  { id:3, icon:'🕰️', name:'Howrah Clock & Protractor', sub:'Measure & Compare Angles', introEn:['On a clock, 12 hours = 360°, so EACH hour mark is 30°! (3:00 = 90°, 5:00 = 150°).','Then read our golden brass protractor (0°–180°) and solve a straight-line ratio (sum = 180°)!'], introMl:'ക്ലോക്കിൽ 1 മണിക്കൂർ = 30°! (3:00 = 90°, 5:00 = 150°). പിന്നെ പ്രൊട്രാക്ടർ വായിക്കാനും നേർരേഖ 180° ratio കണ്ടുപിടിക്കാനും പഠിക്കാം!' },
-  { id:4, icon:'🌉', name:'Bridge Truss Builder', sub:'Complementary & Supplementary', introEn:['Complementary pairs add to 90° (strong bridge corner!).','Supplementary pairs add to 180° (flat highway deck!).','Finale trick: angle equal to its own complement = 45°; own supplement = 90°!'], introMl:'രണ്ട് കോണുകളുടെ തുക 90° ആയാൽ Complementary; 180° ആയാൽ Supplementary! പാലത്തിന്റെ സ്റ്റീൽ ബീം കൃത്യമായി ബാലൻസ് ചെയ്യൂ!' }
-];
-
-let mode='menu', stageIdx=0, round=0, totalRounds=4, lives=3, locked=false;
-let msg='', msgT=0, fx=[], flash=0, flashCol='52,211,153', flashTxt='', time=0, last=0, S={};
-
-function say(t, dur){ msg = t; msgT = dur || 2.8; }
-function burst(cx, cy, n){
-  const cols = ['#38bdf8','#fbbf24','#4ade80','#f472b6','#fff'];
-  for(let i=0;i<(n||44);i++){
-    const ang = Math.random()*Math.PI*2, sp = 70 + Math.random()*200;
-    fx.push({ x:cx, y:cy, vx:Math.cos(ang)*sp, vy:Math.sin(ang)*sp - 90, r:3+Math.random()*4, c:cols[i%cols.length], life:1.1+Math.random()*0.6 });
+const LANGS = [['en','English'],['ml','മലയാളം'],['hi','हिन्दी'],['ta','தமிழ்'],['te','తెలుగు'],['kn','ಕನ್ನಡ'],['mr','मराठी'],['bn','বাংলা']];
+const T = {
+  en:{
+    howTitle:'How to play — Bharat Lines & Tracks (Lines and Angles)',
+    how:[
+      '🔦 Lighthouse & Stations: Spot Point, Segment, Ray & Line + count links n(n−1)/2.',
+      '🚆 Konkan Railway Tracks: Switch Parallel (||), Perpendicular (⊥) & Intersecting signals.',
+      '🦚 Hand-Fan & Roundabout: Dial Acute, Right, Obtuse, Straight, Reflex & 360°!',
+      '🕰️ Howrah Clock & Protractor: 30° per hour, protractor scale & 180° ratio.',
+      '🌉 Bridge Truss Builder: Lock Complementary (90°) & Supplementary (180°) struts!'
+    ],
+    menuCue:'Pick an unlocked railway stage to play and master Lines and Angles!',
+    praise:['Spot-on geometry!','Great signal switch!','Master engineer!','Angle ace!'],
+    retry:'Close — check the angle/line clue!',
+    map:'⬅ Stage Map', hint:'👀 Hint', start:'▶ Start Stage', theme:'🎨 Theme',
+    guestNote:'Guest fun mode (coins not saved)', savedNote:'Progress saved on device',
+    s1:'Dot = Point, 2 ends = Segment, 1 arrow = Ray, 2 arrows = Line! Links = n(n−1)/2.',
+    s2:'Rails never meet = Parallel (||). 90° corner = Perpendicular (⊥). Cross = Intersecting.',
+    s3:'Turn the fan: <90° Acute, 90° Right, 90°–180° Obtuse, 180° Straight, >180° Reflex. Circle = 360°!',
+    s4:'Each clock hour = 30°! Read the protractor from 0° on the right. Straight line = 180°.',
+    s5:'Complementary pair = 90° (own = 45°). Supplementary pair = 180° (own = 90°).'
+  },
+  ml:{
+    howTitle:'കളിക്കേണ്ട വിധം — Bharat Lines & Tracks (Lines and Angles)',
+    how:[
+      '🔦 Lighthouse & Stations: Point, Segment, Ray, Line തിരിച്ചറിയൂ & സെഗ്മെന്റ് എണ്ണൂ n(n−1)/2.',
+      '🚆 Konkan Railway Tracks: Parallel (||), Perpendicular (⊥), Intersecting സിഗ്നൽ മാറ്റൂ.',
+      '🦚 Hand-Fan & Roundabout: Acute, Right, Obtuse, Straight, Reflex & 360° തിരിക്കൂ!',
+      '🕰️ Howrah Clock & Protractor: 1 മണിക്കൂർ = 30°, പ്രൊട്രാക്ടർ & 180° ratio.',
+      '🌉 Bridge Truss Builder: Complementary (90°) & Supplementary (180°) പാലം കൂട്ടൂ!'
+    ],
+    menuCue:'ഒരു തുറന്ന റെയിൽവേ സ്റ്റേജ് തിരഞ്ഞെടുത്ത് Lines and Angles കളിച്ച് പഠിക്കൂ!',
+    praise:['കൃത്യമായ അളവ്!','അടിപൊളി സിഗ്നൽ!','മാസ്റ്റർ എഞ്ചിനീയർ!','ആംഗിൾ കിംഗ്!'],
+    retry:'നല്ല ശ്രമം — വര/കോൺ സൂചന ഒന്നു നോക്കൂ!',
+    map:'⬅ സ്റ്റേജ് മാപ്പ്', hint:'👀 സൂചന', start:'▶ സ്റ്റേജ് തുടങ്ങൂ', theme:'🎨 തീം',
+    guestNote:'Guest മോഡ് (coins save ചെയ്യില്ല)', savedNote:'പുരോഗതി save ചെയ്യുന്നു',
+    s1:'ബിന്ദു = Point, 2 അറ്റം = Segment, 1 അമ്പടയാളം = Ray, 2 അമ്പടയാളം = Line! Links = n(n−1)/2.',
+    s2:'കൂട്ടിമുട്ടാത്ത പാളം = Parallel (||). 90° മൂല = Perpendicular (⊥). മുറിച്ചുകടക്കൽ = Intersecting.',
+    s3:'വിശറി തിരിക്കൂ: <90° Acute, 90° Right, >90° Obtuse, 180° Straight, >180° Reflex. വട്ടം = 360°!',
+    s4:'ക്ലോക്കിൽ 1 മണിക്കൂർ = 30°! വലതുവശത്തെ 0°-ൽ നിന്ന് പ്രൊട്രാക്ടർ വായിക്കൂ. നേർരേഖ = 180°.',
+    s5:'Complementary = 90° (സ്വന്തം = 45°). Supplementary = 180° (സ്വന്തം = 90°).'
+  },
+  hi:{
+    howTitle:'कैसे खेलें — Bharat Lines & Tracks',
+    how:[
+      '🔦 Lighthouse & Stations: Point, Segment, Ray, Line और n(n−1)/2!',
+      '🚆 Konkan Railway: Parallel (||), Perpendicular (⊥), Intersecting।',
+      '🦚 Hand-Fan: Acute, Right, Obtuse, Straight, Reflex और 360°!',
+      '🕰️ Howrah Clock: हर घंटे 30°, प्रोट्रैक्टर और 180° अनुपात।',
+      '🌉 Bridge Truss: Complementary (90°) और Supplementary (180°)!'
+    ],
+    menuCue:'खुला रेलवे स्टेज चुनें और खेलते हुए Lines and Angles सीखें!',
+    praise:['बिल्कुल सही कोण!','शानदार सिग्नल!','मास्टर इंजीनियर!','शाबाश!'],
+    retry:'करीब था — रेखा/कोण संकेत देखो!',
+    map:'⬅ स्टेज मैप', hint:'👀 संकेत', start:'▶ शुरू करें', theme:'🎨 थीम',
+    guestNote:'गेस्ट मोड', savedNote:'प्रोग्रेस सेव है',
+    s1:'बिंदु = Point, 2 छोर = Segment, 1 तीर = Ray, 2 तीर = Line! Links = n(n−1)/2.',
+    s2:'कभी न मिलें = Parallel (||)। 90° कोण = Perpendicular (⊥)। क्रॉस = Intersecting।',
+    s3:'<90° Acute, 90° Right, 90°–180° Obtuse, 180° Straight, >180° Reflex. पूरा गोल = 360°!',
+    s4:'घड़ी में 1 घंटा = 30°! दाईं ओर 0° से कोण पढ़ें। सीधी रेखा = 180°।',
+    s5:'Complementary = 90° (बराबर = 45°)। Supplementary = 180° (बराबर = 90°)।'
+  },
+  ta:{
+    howTitle:'விளையாடும் முறை — Bharat Lines & Tracks',
+    how:[
+      '🔦 Point, Segment, Ray, Line & n(n−1)/2!',
+      '🚆 Parallel (||), Perpendicular (⊥), Intersecting.',
+      '🦚 Acute, Right, Obtuse, Straight, Reflex & 360°!',
+      '🕰️ 1 மணி = 30°, ப்ரொடிராக்டர் & 180° விகிதம்.',
+      '🌉 Complementary (90°) & Supplementary (180°)!'
+    ],
+    menuCue:'திறந்த ரயில்வே ஸ்டேஜைத் தேர்ந்தெடுத்து Lines & Angles கற்கலாம்!',
+    praise:['சரியான கோணம்!','சூப்பர் சிக்னல்!','மாஸ்டர் இன்ஜினியர்!','அருமை!'],
+    retry:'அருகில் — கோடு/கோணக் குறிப்பைப் பார்!',
+    map:'⬅ ஸ்டேஜ் மேப்', hint:'👀 குறிப்பு', start:'▶ தொடங்கு', theme:'🎨 தீம்',
+    guestNote:'Guest முறை', savedNote:'சேமிக்கப்பட்டது',
+    s1:'புள்ளி = Point, 2 முனை = Segment, 1 அம்பு = Ray, 2 அம்பு = Line!',
+    s2:'சந்திக்காதது = Parallel (||). 90° = Perpendicular (⊥). வெட்டு = Intersecting.',
+    s3:'<90° Acute, 90° Right, >90° Obtuse, 180° Straight, >180° Reflex. முழு வட்டம் = 360°!',
+    s4:'கடிகாரத்தில் 1 மணி = 30°! வலது 0° முதல் அளவிடு. நேர்க்கோடு = 180°.',
+    s5:'Complementary = 90° (45°+45°). Supplementary = 180° (90°+90°).'
+  },
+  te:{
+    howTitle:'ఎలా ఆడాలి — Bharat Lines & Tracks',
+    how:[
+      '🔦 Point, Segment, Ray, Line & n(n−1)/2!',
+      '🚆 Parallel (||), Perpendicular (⊥), Intersecting.',
+      '🦚 Acute, Right, Obtuse, Straight, Reflex & 360°!',
+      '🕰️ 1 గంట = 30°, ప్రొట్రాక్టర్ & 180° నిష్పత్తి.',
+      '🌉 Complementary (90°) & Supplementary (180°)!'
+    ],
+    menuCue:'తెరిచిన రైల్వే స్టేజ్ ఎంచుకుని Lines & Angles నేర్చుకోండి!',
+    praise:['సరైన కోణం!','సూపర్ సిగ్నల్!','మాస్టర్ ఇంజనీర్!','భలే!'],
+    retry:'దగ్గరలోనే — రేఖ/కోణం సూచన చూడు!',
+    map:'⬅ స్టేజ్ మ్యాప్', hint:'👀 సూచన', start:'▶ ప్రారంభించు', theme:'🎨 థీమ్',
+    guestNote:'Guest మోడ్', savedNote:'సేవ్ అయింది',
+    s1:'బిందువు = Point, 2 చివరలు = Segment, 1 బాణం = Ray, 2 బాణాలు = Line!',
+    s2:'కలవని పట్టాలు = Parallel (||). 90° = Perpendicular (⊥). క్రాస్ = Intersecting.',
+    s3:'<90° Acute, 90° Right, >90° Obtuse, 180° Straight, >180° Reflex. వృత్తం = 360°!',
+    s4:'గడియారంలో 1 గంట = 30°! కుడి 0° నుండి కొలువు. సరళ రేఖ = 180°.',
+    s5:'Complementary = 90° (45°+45°). Supplementary = 180° (90°+90°).'
+  },
+  kn:{
+    howTitle:'ಹೇಗೆ ಆಡುವುದು — Bharat Lines & Tracks',
+    how:[
+      '🔦 Point, Segment, Ray, Line & n(n−1)/2!',
+      '🚆 Parallel (||), Perpendicular (⊥), Intersecting.',
+      '🦚 Acute, Right, Obtuse, Straight, Reflex & 360°!',
+      '🕰️ 1 ಗಂಟೆ = 30°, ಪ್ರೊಟ್ರಾಕ್ಟರ್ & 180°.',
+      '🌉 Complementary (90°) & Supplementary (180°)!'
+    ],
+    menuCue:'ತೆರೆದ ರೈಲ್ವೆ ಸ್ಟೇಜ್ ಆಯ್ಕೆಮಾಡಿ Lines & Angles ಕಲಿಯಿರಿ!',
+    praise:['ನಿಖರ ಕೋನ!','ಸೂಪರ್ ಸಿಗ್ನಲ್!','ಮಾಸ್ಟರ್ ಎಂಜಿನಿಯರ್!','ಭರ್ಜರಿ!'],
+    retry:'ಹತ್ತಿರ — ರೇಖೆ/ಕೋನ ಸುಳಿವು ನೋಡು!',
+    map:'⬅ ಸ್ಟೇಜ್ ಮ್ಯಾಪ್', hint:'👀 ಸುಳಿವು', start:'▶ ಪ್ರಾರಂಭಿಸಿ', theme:'🎨 ಥೀಮ್',
+    guestNote:'Guest ಮೋಡ್', savedNote:'ಉಳಿಸಲಾಗಿದೆ',
+    s1:'ಬಿಂದು = Point, 2 ತುದಿ = Segment, 1 ಬಾಣ = Ray, 2 ಬಾಣ = Line!',
+    s2:'ಸೇರದ ಹಳಿ = Parallel (||). 90° = Perpendicular (⊥). ಕ್ರಾಸ್ = Intersecting.',
+    s3:'<90° Acute, 90° Right, >90° Obtuse, 180° Straight, >180° Reflex. ವೃತ್ತ = 360°!',
+    s4:'ಗಡಿಯಾರದಲ್ಲಿ 1 ಗಂಟೆ = 30°! ಬಲ 0° ನಿಂದ ಅಳೆಯಿರಿ.',
+    s5:'Complementary = 90° (45°+45°). Supplementary = 180° (90°+90°).'
+  },
+  mr:{
+    howTitle:'कसे खेळायचे — Bharat Lines & Tracks',
+    how:[
+      '🔦 Point, Segment, Ray, Line व n(n−1)/2!',
+      '🚆 Parallel (||), Perpendicular (⊥), Intersecting.',
+      '🦚 Acute, Right, Obtuse, Straight, Reflex व 360°!',
+      '🕰️ 1 तास = 30°, प्रोट्रॅक्टर व 180° गुणोत्तर.',
+      '🌉 Complementary (90°) व Supplementary (180°)!'
+    ],
+    menuCue:'उघडा रेल्वे स्टेज निवडा आणि Lines & Angles शिका!',
+    praise:['अचूक कोन!','झकास सिग्नल!','मास्टर इंजिनियर!','शाब्बास!'],
+    retry:'जवळ होते — रेषा/कोन इशारा पहा!',
+    map:'⬅ स्टेज मॅप', hint:'👀 इशारा', start:'▶ सुरू करा', theme:'🎨 थीम',
+    guestNote:'Guest मोड', savedNote:'सेव्ह आहे',
+    s1:'बिंदू = Point, 2 टोके = Segment, 1 बाण = Ray, 2 बाण = Line!',
+    s2:'कधी न मिळणारे = Parallel (||). 90° = Perpendicular (⊥). क्रॉस = Intersecting.',
+    s3:'<90° Acute, 90° Right, >90° Obtuse, 180° Straight, >180° Reflex. वर्तुळ = 360°!',
+    s4:'घड्याळात 1 तास = 30°! उजव्या 0° पासून मोजा.',
+    s5:'Complementary = 90° (45°+45°). Supplementary = 180° (90°+90°).'
+  },
+  bn:{
+    howTitle:'কীভাবে খেলবে — Bharat Lines & Tracks',
+    how:[
+      '🔦 Point, Segment, Ray, Line ও n(n−1)/2!',
+      '🚆 Parallel (||), Perpendicular (⊥), Intersecting।',
+      '🦚 Acute, Right, Obtuse, Straight, Reflex ও 360°!',
+      '🕰️ 1 ঘণ্টা = 30°, প্রোট্র্যাক্টর ও 180° অনুপাত।',
+      '🌉 Complementary (90°) ও Supplementary (180°)!'
+    ],
+    menuCue:'একটি খোলা রেলওয়ে স্টেজ বেছে Lines & Angles শেখো!',
+    praise:['নিখুঁত কোণ!','দারুণ সিগন্যাল!','মাস্টার ইঞ্জিনিয়ার!','সাবাশ!'],
+    retry:'কাছাকাছি — রেখা/কোণের সূত্র দেখো!',
+    map:'⬅ স্টেজ ম্যাপ', hint:'👀 ইঙ্গিত', start:'▶ শুরু করো', theme:'🎨 থিম',
+    guestNote:'Guest মোড', savedNote:'সেভ আছে',
+    s1:'বিন্দু = Point, 2 প্রান্ত = Segment, 1 তীর = Ray, 2 তীর = Line!',
+    s2:'না মেলা লাইন = Parallel (||)। 90° = Perpendicular (⊥)। ক্রস = Intersecting।',
+    s3:'<90° Acute, 90° Right, >90° Obtuse, 180° Straight, >180° Reflex. বৃত্ত = 360°!',
+    s4:'ঘড়িতে 1 ঘণ্টা = 30°! ডানদিকের 0° থেকে মাপো।',
+    s5:'Complementary = 90° (45°+45°)। Supplementary = 180° (90°+90°)।'
   }
-}
-function shake(){ try{ cv.animate([{transform:'translateX(-11px)'},{transform:'translateX(11px)'},{transform:'translateX(-7px)'},{transform:'translateX(7px)'},{transform:'none'}],{duration:340}); }catch(e){} }
-function rrect(a,b,w,h,r,fill,stroke,lw){
-  ctx.beginPath(); ctx.roundRect(a,b,w,h,r||8);
-  if(fill){ ctx.fillStyle = fill; ctx.fill(); }
-  if(stroke){ ctx.strokeStyle = stroke; ctx.lineWidth = lw||2; ctx.stroke(); }
-}
-function txt(s,a,b,sz,col,align,maxW){
-  ctx.fillStyle = col || '#fff';
-  ctx.font = '800 ' + (sz||17) + 'px "Plus Jakarta Sans",Manjari,system-ui,sans-serif';
-  ctx.textAlign = align || 'center';
-  ctx.fillText(s, a, b, maxW || 336);
-}
-function arrowLine(x1,y1,x2,y2,col,lw,a1,a2){
-  ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw || 4; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
-  const ang = Math.atan2(y2-y1, x2-x1), hs = 11;
-  const head = (px,py,a)=>{ ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(px-hs*Math.cos(a-0.45),py-hs*Math.sin(a-0.45)); ctx.lineTo(px-hs*Math.cos(a+0.45),py-hs*Math.sin(a+0.45)); ctx.closePath(); ctx.fill(); };
-  if(a1) head(x1,y1,ang+Math.PI);
-  if(a2) head(x2,y2,ang);
-}
-function setButtons(list){
-  ui.innerHTML = '';
-  list.forEach(([label, fn, cls])=>{
-    const b = document.createElement('button');
-    b.type='button'; b.textContent=label;
-    if(cls) b.className = cls;
-    b.onclick = function(){ sfxTap(); fn(b); };
-    ui.appendChild(b);
+};
+let curLang='en';
+try{ const sl=localStorage.getItem('dpSiteLang')||'en'; if(T[sl]) curLang=sl; }catch(e){}
+const L=()=>T[curLang]||T.en;
+
+function renderLangBar(){
+  langBar.innerHTML='';
+  LANGS.forEach(([code,name])=>{
+    const b=document.createElement('button'); b.type='button'; b.textContent=name; if(code===curLang) b.className='sel';
+    b.onclick=()=>{ curLang=code; try{ localStorage.setItem('dpSiteLang',code); }catch(e){} sfxTap(); renderLangBar(); renderHowTo(); refreshCue(); if(mode==='menu') showMenu(); else if(mode==='info') openStageIntro(stageIdx); };
+    langBar.appendChild(b);
   });
 }
-function showInfo(html, btnLabel, onGo, backLabel){
-  mode='info'; cv.style.display='none';
-  ui.innerHTML = '<div class="info-box">' + html + '</div>';
-  const row = document.createElement('div');
-  const b = document.createElement('button'); b.type='button'; b.className='ok'; b.textContent=btnLabel;
-  b.onclick = function(){ sfxTap(); cv.style.display=''; onGo(); };
-  row.appendChild(b);
-  if(backLabel){
-    const bk = document.createElement('button'); bk.type='button'; bk.className='sec'; bk.textContent=backLabel;
-    bk.onclick = function(){ sfxTap(); cv.style.display=''; showMenu(); };
-    row.appendChild(bk);
-  }
-  ui.appendChild(row);
-  window.scrollTo(0,0);
+function renderHowTo(){ const wo=howToEl.open; howToEl.innerHTML='<summary>'+L().howTitle+'</summary><ul>'+L().how.map(v=>'<li>'+v+'</li>').join('')+'</ul>'; howToEl.open=wo; }
+
+function isMuted(){ try{ return localStorage.getItem('dpStrongBaseSound')==='off'; }catch(e){ return false; } }
+const mb=document.getElementById('dpMuteBtn');
+function paintMute(){ if(mb) mb.textContent=isMuted()?'🔇':'🔊'; }
+if(mb){ mb.onclick=()=>{ try{ localStorage.setItem('dpStrongBaseSound',isMuted()?'on':'off'); }catch(e){} paintMute(); }; paintMute(); }
+let ac=null;
+function unlock(){ try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended') ac.resume(); }catch(e){} }
+addEventListener('pointerdown',unlock,{passive:true});
+function tone(f,at,len,type,f2){ if(isMuted()) return; try{ unlock(); const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+(at||0); o.type=type||'triangle'; o.frequency.setValueAtTime(f,n); if(f2) o.frequency.exponentialRampToValueAtTime(f2,n+len); g.gain.setValueAtTime(0.14,n); g.gain.exponentialRampToValueAtTime(0.001,n+len); o.connect(g); g.connect(ac.destination); o.start(n); o.stop(n+len); }catch(e){} }
+const sfxTap=()=>tone(540,0,0.06,'sine',680), sfxGood=()=>[523,659,784,1047].forEach((v,i)=>tone(v,i*0.075,0.18,'triangle')), sfxBad=()=>{ tone(210,0,0.24,'sawtooth',95); tone(120,0.06,0.24,'square',75); }, sfxWin=()=>[523,659,784,659,1047].forEach((v,i)=>tone(v,i*0.09,0.24,'triangle'));
+
+let isGuest=true;
+try{ const r=JSON.parse(localStorage.getItem('dp3dAccess_v1')||'null'),sc=JSON.parse(localStorage.getItem('dpMathSchoolSession_v1')||'null'); isGuest=!((r&&r.expiresAt&&Date.now()<Number(r.expiresAt))||(sc&&sc.expiresAt&&Date.now()<Number(sc.expiresAt))); }catch(e){}
+const THEMES=[
+  { name:'Konkan Blue', d1:'#081730', d2:'#12305a', l1:'#e0f2fe', l2:'#f0f9ff' },
+  { name:'Malabar Dusk', d1:'#1a1033', d2:'#312e81', l1:'#f5f3ff', l2:'#fef3c7' },
+  { name:'Howrah Steel', d1:'#0f172a', d2:'#1e293b', l1:'#f1f5f9', l2:'#ecfdf5' }
+];
+let themeIdx=0, coins=0, openStage=0, stars=[0,0,0,0,0];
+if(!isGuest){ try{ coins=+localStorage.getItem('c6p2Coins')||0; openStage=Math.max(0,Math.min(5,+localStorage.getItem('c6p2Open')||0)); themeIdx=Math.max(0,Math.min(2,+localStorage.getItem('c6p2Theme')||0)); const st=JSON.parse(localStorage.getItem('c6p2Stars')||'null'); if(Array.isArray(st)&&st.length===5) stars=st.map(v=>Math.max(0,Math.min(3,+v||0))); }catch(e){} }
+function save(){ if(isGuest) return; try{ localStorage.setItem('c6p2Coins',coins); localStorage.setItem('c6p2Open',openStage); localStorage.setItem('c6p2Theme',themeIdx); localStorage.setItem('c6p2Stars',JSON.stringify(stars)); }catch(e){} }
+
+const STAGES=[
+  { icon:'🔦', name:'Lighthouse & Stations', sub:'Point, Segment, Ray, Line', hintKey:'s1' },
+  { icon:'🚆', name:'Konkan Railway Tracks', sub:'Parallel, ⊥ & Intersecting', hintKey:'s2' },
+  { icon:'🦚', name:'Hand-Fan & Roundabout', sub:'Angle Types & 360°', hintKey:'s3' },
+  { icon:'🕰️', name:'Howrah Clock & Protractor', sub:'Measure & Ratio', hintKey:'s4' },
+  { icon:'🌉', name:'Bridge Truss Builder', sub:'90° & 180° Pairs', hintKey:'s5' }
+];
+
+let mode='menu',stageIdx=0,round=0,totalRounds=4,lives=3,locked=false,msg='',msgT=0,fx=[],flash=0,flashCol='52,211,153',flashTxt='',time=0,last=0,S={},curHint='';
+function say(t,d){ msg=t; msgT=d||2.8; }
+function ink(){ return isLight()?'#0f172a':'#f8fafc'; }
+function mut(){ return isLight()?'#475569':'#cbd5e1'; }
+function acc(){ return isLight()?'#0369a1':'#38bdf8'; }
+function gold(){ return isLight()?'#b45309':'#fde047'; }
+function updateStats(){ const ts=stars.reduce((a,b)=>a+b,0); statsEl.innerHTML='<span>'+(mode==='menu'||mode==='info'?'🚂 Bharat Tracks':('R'+(round+1)+'/'+totalRounds+' · '+'❤️'.repeat(lives)))+'</span><span>⭐ '+ts+'/15 · 🪙 '+coins+'</span>'; }
+function refreshCue(){
+  if(mode==='menu') cueEl.textContent=L().menuCue;
+  else if(mode==='info') cueEl.textContent=L()[STAGES[stageIdx].hintKey];
+  else if(mode==='win') cueEl.textContent=L().praise[0]+' '+STAGES[stageIdx].name;
+  else if(mode==='over') cueEl.textContent=L().retry;
+  else cueEl.textContent=L()[STAGES[stageIdx].hintKey];
 }
-function winAnswer(bonus, note, nextFn){
-  if(locked) return; locked = true;
-  coins += (bonus||35); save();
-  sfxGood(); flash = 1; flashCol = '52,211,153'; flashTxt = '✅ +' + (bonus||35);
-  burst(180, 230, 52);
-  say(PRAISE[siteLang()][R(0,3)] + (note ? ' ' + note : ''), 2.3);
-  setTimeout(()=>{ locked = false; nextFn(); }, 1050);
+function showQuick(show){
+  if(!show){ quickEl.style.display='none'; quickEl.innerHTML=''; return; }
+  quickEl.style.display='flex'; quickEl.innerHTML='';
+  const bm=document.createElement('button'); bm.type='button'; bm.className='gbtn sec'; bm.textContent=L().map; bm.onclick=()=>{ sfxTap(); showMenu(); };
+  const bh=document.createElement('button'); bh.type='button'; bh.className='gbtn sec'; bh.textContent=L().hint; bh.onclick=()=>{ sfxTap(); say(curHint||L()[STAGES[stageIdx].hintKey],3.4); };
+  quickEl.append(bm,bh);
+}
+function burst(cx,cy,n){ const cols=['#38bdf8','#fbbf24','#22c55e','#f472b6','#fff']; for(let i=0;i<(n||44);i++){ const a=Math.random()*Math.PI*2,sp=70+Math.random()*200; fx.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-90,r:3+Math.random()*4,c:cols[i%cols.length],life:1.1+Math.random()*0.6}); } }
+function shake(){ try{ cv.animate([{transform:'translateX(-10px)'},{transform:'translateX(10px)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:320}); }catch(e){} }
+function rrect(a,b,w,h,r,fill,stroke,lw){ ctx.beginPath(); ctx.roundRect(a,b,w,h,r||8); if(fill){ctx.fillStyle=fill;ctx.fill();} if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||2;ctx.stroke();} }
+function txt(s,a,b,sz,col,align,maxW){ ctx.fillStyle=col||ink(); ctx.font='800 '+(sz||17)+'px "Plus Jakarta Sans","Manjari",system-ui,sans-serif'; ctx.textAlign=align||'center'; ctx.fillText(s,a,b,maxW||336); }
+function arrowLine(x1,y1,x2,y2,col,lw,a1,a2){
+  ctx.strokeStyle=col; ctx.fillStyle=col; ctx.lineWidth=lw||4; ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+  const ang=Math.atan2(y2-y1,x2-x1),hs=11;
+  const hd=(px,py,a)=>{ ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(px-hs*Math.cos(a-0.45),py-hs*Math.sin(a-0.45)); ctx.lineTo(px-hs*Math.cos(a+0.45),py-hs*Math.sin(a+0.45)); ctx.closePath(); ctx.fill(); };
+  if(a1) hd(x1,y1,ang+Math.PI); if(a2) hd(x2,y2,ang);
+}
+function setGridButtons(list, colsClass){
+  ui.innerHTML=''; const g=document.createElement('div');
+  g.className='dp-btn-grid '+(colsClass||(list.length===3?'cols-3':(list.length===1?'cols-1':'')));
+  list.forEach(([label,fn,cls])=>{ const b=document.createElement('button'); b.type='button'; b.className='gbtn'+(cls?' '+cls:''); b.textContent=label; b.onclick=()=>{ sfxTap(); fn(b); }; g.appendChild(b); });
+  ui.appendChild(g);
+}
+function winAnswer(bonus,note,nextFn){
+  if(locked) return; locked=true; coins+=(bonus||35); save(); sfxGood();
+  flash=1; flashCol='52,211,153'; flashTxt='✅ +'+(bonus||35); burst(180,230,52);
+  say(L().praise[R(0,3)]+(note?' '+note:''),2.2); updateStats();
+  setTimeout(()=>{ locked=false; nextFn(); },1050);
 }
 function wrongAnswer(hint){
-  if(locked) return;
-  lives = Math.max(0, lives - 1);
-  sfxBad(); shake(); flash = 1; flashCol = '248,113,113'; flashTxt = '❌';
-  say(TRY[siteLang()] + ' ' + hint, 3.0);
-  if(lives <= 0){
-    locked = true;
-    setTimeout(()=>{
-      locked = false; mode = 'over';
-      setButtons([['🔄 Retry Stage', ()=>startStage(stageIdx), 'ok'], ['🗺️ Stage Map', showMenu, 'sec']]);
-    }, 650);
-  }
+  if(locked) return; lives=Math.max(0,lives-1); sfxBad(); shake();
+  flash=1; flashCol='248,113,113'; flashTxt='❌'; say(L().retry+' '+hint,3.2); updateStats();
+  if(lives<=0){ locked=true; setTimeout(()=>{ locked=false; mode='over'; showQuick(false); setGridButtons([['🔄 Retry Stage',()=>startStage(stageIdx),'ok'],[L().map,showMenu,'sec']]); refreshCue(); },650); }
 }
 
-/* ============ MENU ============ */
 function showMenu(){
-  mode='menu'; cv.style.display=''; locked=false; msg='';
-  const totalSt = stars.reduce((a,b)=>a+b,0);
-  const list = STAGES.map((st,i)=>{
-    const done = stars[i] > 0, isOpen = i <= openStage;
-    const lbl = (done ? '⭐'.repeat(stars[i]) + ' ' : isOpen ? '▶ ' : '🔒 ') + 'Stage ' + (i+1) + ': ' + st.name + '  (' + st.sub + ')';
-    const cls = 'stageBtn' + (done ? ' done' : (isOpen ? '' : ' locked'));
-    return [lbl, ()=>{
-      if(!isOpen){ sfxBad(); say('🔒 Finish Stage ' + i + ' first!', 2.2); return; }
-      openStageIntro(i);
-    }, cls];
+  mode='menu'; locked=false; msg=''; curHint=''; ui.innerHTML=''; showQuick(false); updateStats(); refreshCue();
+  STAGES.forEach((st,i)=>{
+    const done=stars[i]>0, isOpen=i<=openStage;
+    const b=document.createElement('button'); b.type='button'; b.className='stageCard'+(done?' done':(isOpen?'':' locked'));
+    b.innerHTML='<span class="st-main"><span class="st-title">'+st.icon+' Stage '+(i+1)+': '+st.name+'</span><span class="st-sub">'+st.sub+'</span></span><span class="st-badge">'+(done?'⭐'.repeat(stars[i]):(isOpen?'▶':'🔒'))+'</span>';
+    b.onclick=()=>{ if(!isOpen){ sfxBad(); say('🔒 Finish Stage '+i+' first!',2.2); return; } sfxTap(); openStageIntro(i); };
+    ui.appendChild(b);
   });
-  list.push(['🎨 ' + THEMES[(themeIdx+1)%3].name + ' (Free Theme)', ()=>{
-    themeIdx=(themeIdx+1)%3; save(); say('Theme: '+THEMES[themeIdx].name,1.5); showMenu();
-  }, 'sec']);
-  list.push(['🏆 Stars: '+totalSt+'/15  ·  🪙 '+coins, ()=>say(isGuest?'Guest mode: scores are for fun.':'Progress saved!'), 'sec']);
-  setButtons(list);
+  const row=document.createElement('div'); row.className='dp-btn-grid';
+  const bt=document.createElement('button'); bt.type='button'; bt.className='gbtn sec'; bt.textContent=L().theme+': '+THEMES[(themeIdx+1)%3].name;
+  bt.onclick=()=>{ themeIdx=(themeIdx+1)%3; save(); sfxTap(); showMenu(); };
+  const bs=document.createElement('button'); bs.type='button'; bs.className='gbtn sec'; bs.textContent=isGuest?L().guestNote:L().savedNote;
+  bs.onclick=()=>sfxTap();
+  row.append(bt,bs); ui.appendChild(row);
 }
 function openStageIntro(idx){
-  stageIdx = idx;
-  const st = STAGES[idx];
-  showInfo(
-    '<h2>'+st.icon+' Stage '+(idx+1)+': '+st.name+'</h2>' +
-    '<ul>'+st.introEn.map(v=>'<li>'+v+'</li>').join('')+'</ul>' +
-    '<div class="info-ml">'+st.introMl+'</div>',
-    '▶ Start Stage '+(idx+1), ()=>startStage(idx), '⬅ Stage Map'
-  );
+  stageIdx=idx; mode='info'; showQuick(false); updateStats(); refreshCue();
+  const st=STAGES[idx]; ui.innerHTML='<div class="info-box"><h2>'+st.icon+' Stage '+(idx+1)+': '+st.name+'</h2><p>'+L()[st.hintKey]+'</p></div>';
+  const row=document.createElement('div'); row.className='dp-btn-grid';
+  const go=document.createElement('button'); go.type='button'; go.className='gbtn ok'; go.textContent=L().start+' '+(idx+1); go.onclick=()=>{ sfxTap(); startStage(idx); };
+  const bk=document.createElement('button'); bk.type='button'; bk.className='gbtn sec'; bk.textContent=L().map; bk.onclick=()=>{ sfxTap(); showMenu(); };
+  row.append(go,bk); ui.appendChild(row);
 }
 function finishStage(){
-  const earned = lives >= 3 ? 3 : (lives === 2 ? 2 : 1);
-  stars[stageIdx] = Math.max(stars[stageIdx], earned);
-  if(openStage <= stageIdx && stageIdx < 4) openStage = stageIdx + 1;
-  coins += 80; save();
-  sfxWin(); burst(180,190,90); burst(100,150,45); burst(260,150,45);
-  mode = 'win'; S = { earned, totalStars: stars.reduce((a,b)=>a+b,0) };
-  const btns = [];
-  if(stageIdx < 4) btns.push(['➡ Stage '+(stageIdx+2)+': '+STAGES[stageIdx+1].name, ()=>openStageIntro(stageIdx+1), 'ok']);
-  else btns.push(['🎉 Replay Tour', ()=>showMenu(), 'ok']);
-  btns.push(['🗺️ Stage Map', showMenu, 'sec']);
-  setButtons(btns);
+  const earned=lives>=3?3:(lives===2?2:1); stars[stageIdx]=Math.max(stars[stageIdx],earned);
+  if(openStage<=stageIdx && stageIdx<4) openStage=stageIdx+1;
+  coins+=80; save(); sfxWin(); burst(180,190,90); mode='win'; showQuick(false); updateStats(); refreshCue();
+  S={earned,totalStars:stars.reduce((a,b)=>a+b,0)};
+  const list=stageIdx<4?[['➡ Stage '+(stageIdx+2),()=>openStageIntro(stageIdx+1),'ok'],[L().map,showMenu,'sec']]:[['🎉 Replay Tour',showMenu,'ok']];
+  setGridButtons(list,list.length===1?'cols-1':'');
 }
 function startStage(idx){
-  stageIdx=idx; round=0; lives=3; locked=false; msg=''; totalRounds=4;
+  stageIdx=idx; round=0; lives=3; locked=false; msg=''; totalRounds=4; showQuick(true);
   if(idx===0){ mode='geo'; initGeo(); }
   if(idx===1){ mode='rail'; initRail(); }
   if(idx===2){ mode='fan'; initFan(); }
   if(idx===3){ mode='clock'; initClock(); }
   if(idx===4){ mode='bridge'; initBridge(); }
+  updateStats(); refreshCue();
 }
 
-/* ============ STAGE 1: LIGHTHOUSE & STATIONS ============ */
 function initGeo(){
-  if(round < 3){
-    const bank = shuffle([
-      { kind:'ray', title:'Lighthouse Beam', desc:'Starts at tower, shines forever one way!', ans:'Ray', hint:'1 fixed endpoint + 1 arrow = Ray.' },
-      { kind:'segment', title:'Bridge Beam AB', desc:'Fixed ends at pillar A and pillar B!', ans:'Line Segment', hint:'2 fixed endpoints = Line Segment.' },
-      { kind:'line', title:'Endless Straight Highway', desc:'Extends forever in BOTH directions!', ans:'Line', hint:'Arrows both sides = Line.' },
-      { kind:'point', title:'Exact GPS Pin', desc:'Marks location only — zero length or width!', ans:'Point', hint:'Just a dot with no size = Point.' }
+  if(round<3){
+    const bank=shuffle([
+      {kind:'ray',title:'Lighthouse Beam',desc:'Starts at tower, goes forever one way',ans:'Ray',hint:'1 endpoint + 1 arrow = Ray.'},
+      {kind:'segment',title:'Bridge Beam AB',desc:'Fixed at pillar A and pillar B',ans:'Line Segment',hint:'2 fixed endpoints = Line Segment.'},
+      {kind:'line',title:'Endless Highway',desc:'Goes forever BOTH directions',ans:'Line',hint:'Arrows both sides = Line.'},
+      {kind:'point',title:'Exact GPS Pin',desc:'Location only — zero size',ans:'Point',hint:'Just a dot = Point.'}
     ]);
-    const q = bank[round % bank.length];
-    S = { sub:'id', ...q };
-    setButtons(['Point','Line Segment','Ray','Line'].map(lbl=>[lbl, ()=>{
-      if(locked) return;
-      if(lbl === S.ans) winAnswer(35, S.ans+'!', ()=>{ round++; initGeo(); });
-      else wrongAnswer(S.hint);
-    }]));
+    const q=bank[round%4]; curHint=q.hint; S={sub:'id',...q};
+    setGridButtons(['Point','Line Segment','Ray','Line'].map(lbl=>[lbl,()=>{ if(locked) return; if(lbl===S.ans) winAnswer(35,S.ans+'!',()=>{ round++; initGeo(); }); else wrongAnswer(S.hint); }]),'');
   } else {
-    const n = [4,5,6][R(0,2)], ans = n*(n-1)/2;
-    const opts = shuffle([ans, n, n*2].filter((v,i,a)=>a.indexOf(v)===i));
-    while(opts.length < 3) opts.push(ans + 2);
-    S = { sub:'count', n, ans, opts:shuffle(opts), drawn:false };
-    setButtons([['🔗 Draw All Direct Links', ()=>{
-      S.drawn = true; sfxTap();
-      setButtons(S.opts.map(v=>['🎫 ' + v + ' segments', ()=>{
-        if(locked) return;
-        if(v === S.ans) winAnswer(60, n+'×'+(n-1)+'/2 = '+ans, ()=>finishStage());
-        else wrongAnswer('Use n(n−1)/2 = '+n+'×'+(n-1)+'÷2 = '+ans+'.');
-      }]));
-    }, 'ok']]);
+    const n=[4,5,6][R(0,2)], ans=n*(n-1)/2; curHint='n(n−1)/2 = '+n+'×'+(n-1)+'÷2 = '+ans+'.';
+    const opts=shuffle([ans,n,n*2].filter((v,i,a)=>a.indexOf(v)===i)); while(opts.length<3) opts.push(ans+2);
+    S={sub:'count',n,ans,opts:shuffle(opts),drawn:false};
+    setGridButtons([['🔗 Draw All Direct Links',()=>{ S.drawn=true; sfxTap(); setGridButtons(S.opts.map(v=>['🎫 '+v+' links',()=>{ if(locked) return; if(v===ans) winAnswer(60,ans+' segments!',()=>finishStage()); else wrongAnswer(curHint); }]),'cols-3'); },'ok']],'cols-1');
   }
+  updateStats();
 }
-
-/* ============ STAGE 2: KONKAN RAILWAY TRACKS ============ */
 function initRail(){
-  if(round < 3){
-    const kinds = ['parallel','perp','intersect'];
-    const kind = kinds[round];
-    const ans = kind==='parallel'?'Parallel (||)':(kind==='perp'?'Perpendicular (⊥)':'Intersecting');
-    const hint = kind==='parallel'?'Rails never meet — same distance apart!':(kind==='perp'?'Forms an exact 90° square corner!':'They cross at one point (not 90°).');
-    S = { sub:'track', kind, ans, hint, angle: kind==='intersect' ? R(38,62) : 90 };
-    setButtons(['Parallel (||)','Perpendicular (⊥)','Intersecting'].map(lbl=>[lbl, ()=>{
-      if(locked) return;
-      if(lbl === S.ans) winAnswer(40, ans, ()=>{ round++; initRail(); });
-      else wrongAnswer(S.hint);
-    }]));
+  if(round<3){
+    const kind=['parallel','perp','intersect'][round];
+    const ans=kind==='parallel'?'Parallel (||)':(kind==='perp'?'Perpendicular (⊥)':'Intersecting');
+    curHint=kind==='parallel'?'Same gap — never meet!':(kind==='perp'?'Meets at 90°!':'Crosses at a point.');
+    S={sub:'track',kind,ans,hint:curHint};
+    setGridButtons(['Parallel (||)','Perpendicular (⊥)','Intersecting'].map(lbl=>[lbl,()=>{ if(locked) return; if(lbl===ans) winAnswer(40,ans,()=>{ round++; initRail(); }); else wrongAnswer(curHint); }]),'cols-1');
   } else {
-    S = { sub:'theorem', ans:'Parallel (p || q)' };
-    setButtons(['Parallel (p || q)','Perpendicular (p ⊥ q)','Meet at 60°'].map(lbl=>[lbl, ()=>{
-      if(locked) return;
-      if(lbl === S.ans) winAnswer(65, 'Both stand 90° to parallel lines!', ()=>finishStage());
-      else wrongAnswer('Both p and q rise straight up at 90° — so they never meet!');
-    }]));
+    curHint='Both rise at 90° from parallel tracks — so p || q!'; S={sub:'theorem',ans:'Parallel (p || q)'};
+    setGridButtons(['Parallel (p || q)','Perpendicular (p ⊥ q)','Meet at 60°'].map(lbl=>[lbl,()=>{ if(locked) return; if(lbl===S.ans) winAnswer(65,'p || q!',()=>finishStage()); else wrongAnswer(curHint); }]),'cols-1');
   }
+  updateStats();
 }
-
-/* ============ STAGE 3: HAND-FAN & ROUNDABOUT ============ */
 function initFan(){
-  if(round < 3){
-    const specs = [
-      { label:'Make an ACUTE angle (< 90°)', check:a=>a>0 && a<90, hint:'Keep it smaller than 90°!' },
-      { label:'Make a RIGHT angle (= 90°)', check:a=>a===90, hint:'Stop exactly at 90°!' },
-      { label:'Make an OBTUSE angle (90°–180°)', check:a=>a>90 && a<180, hint:'Between 90° and 180°!' },
-      { label:'Make a STRAIGHT angle (= 180°)', check:a=>a===180, hint:'Open completely flat to 180°!' },
-      { label:'Make a REFLEX angle (180°–360°)', check:a=>a>180 && a<360, hint:'Swing past 180° (less than 360°)!' }
+  if(round<3){
+    const specs=[
+      {label:'ACUTE angle (< 90°)',check:a=>a>0&&a<90,hint:'Smaller than 90°!'},
+      {label:'RIGHT angle (= 90°)',check:a=>a===90,hint:'Stop at exact 90°!'},
+      {label:'OBTUSE angle (90°–180°)',check:a=>a>90&&a<180,hint:'Between 90° and 180°!'},
+      {label:'STRAIGHT angle (= 180°)',check:a=>a===180,hint:'Flat line = 180°!'},
+      {label:'REFLEX angle (180°–360°)',check:a=>a>180&&a<360,hint:'Past 180°, under 360°!'}
     ];
-    const q = specs[round === 0 ? R(0,1) : (round === 1 ? R(2,3) : 4)];
-    S = { sub:'fan', cur: round===2 ? 150 : 60, ...q };
-    const upd = d => { S.cur = ((S.cur + d) % 360 + 360) % 360; sfxTap(); };
-    setButtons([
-      ['−30°', ()=>upd(-30), 'sec'],
-      ['+15°', ()=>upd(15)],
-      ['+30°', ()=>upd(30)],
-      ['✅ Lock Angle', ()=>{
-        if(locked) return;
-        if(S.check(S.cur)) winAnswer(45, S.cur+'°!', ()=>{ round++; initFan(); });
-        else wrongAnswer(S.hint + ' (Now ' + S.cur + '°)');
-      }, 'ok']
-    ]);
+    const q=specs[round===0?R(0,1):(round===1?R(2,3):4)]; curHint=q.hint; S={sub:'fan',cur:round===2?150:60,...q};
+    const upd=d=>{ S.cur=((S.cur+d)%360+360)%360; sfxTap(); };
+    setGridButtons([['−30°',()=>upd(-30),'sec'],['+15°',()=>upd(15)],['+30°',()=>upd(30)],['✅ Lock '+S.cur+'°',()=>{ if(locked) return; if(S.check(S.cur)) winAnswer(45,S.cur+'°!',()=>{ round++; initFan(); }); else wrongAnswer(S.hint+' (Now '+S.cur+'°)'); },'ok']],'');
+    const wrapBtn=()=>{ const b=ui.querySelector('button.ok'); if(b) b.textContent='✅ Lock '+S.cur+'°'; };
+    ui.querySelectorAll('button').forEach((b,i)=>{ if(i<3) b.addEventListener('click',wrapBtn); });
   } else {
-    const a = [90,100,110][R(0,2)], b = [120,130,140][R(0,2)], ans = 360 - a - b;
-    const opts = shuffle([ans, 180 - a, ans + 20].filter((v,i,ar)=>v>0 && ar.indexOf(v)===i));
-    while(opts.length < 3) opts.push(ans - 15);
-    S = { sub:'round', a, b, ans, opts:shuffle(opts) };
-    setButtons(S.opts.map(v=>['🧭 ' + v + '°', ()=>{
-      if(locked) return;
-      if(v === S.ans) winAnswer(60, a+'°+'+b+'°+'+ans+'° = 360°!', ()=>finishStage());
-      else wrongAnswer('Full circle = 360°, so x = 360 − ' + a + ' − ' + b + '.');
-    }]));
+    const a=[90,100,110][R(0,2)], b=[120,130,140][R(0,2)], ans=360-a-b; curHint='360° − '+a+'° − '+b+'° = '+ans+'°!';
+    const opts=shuffle([ans,180-a,ans+20].filter((v,i,ar)=>v>0&&ar.indexOf(v)===i)); while(opts.length<3) opts.push(ans-15);
+    S={sub:'round',a,b,ans,opts:shuffle(opts)};
+    setGridButtons(S.opts.map(v=>['🧭 '+v+'°',()=>{ if(locked) return; if(v===ans) winAnswer(60,a+'+'+b+'+'+ans+'=360°',()=>finishStage()); else wrongAnswer(curHint); }]),'cols-3');
   }
+  updateStats();
 }
-
-/* ============ STAGE 4: HOWRAH CLOCK & PROTRACTOR ============ */
 function initClock(){
-  if(round < 2){
-    const hr = round === 0 ? [2,3,4][R(0,2)] : [5,6][R(0,1)];
-    const ans = hr * 30;
-    const opts = shuffle([ans, ans + 30, ans - 30].filter(v=>v>0));
-    S = { sub:'clock', hr, ans, opts };
-    setButtons(opts.map(v=>['🕰️ ' + v + '°', ()=>{
-      if(locked) return;
-      if(v === S.ans) winAnswer(45, hr+' × 30° = '+ans+'°', ()=>{ round++; initClock(); });
-      else wrongAnswer('Each hour gap is 30°: ' + hr + ' × 30°!');
-    }]));
-  } else if(round === 2){
-    const ans = [40,50,70,110,130,140][R(0,5)];
-    const opts = shuffle([ans, 180 - ans, ans + 20].filter((v,i,a)=>v>0 && v<180 && a.indexOf(v)===i));
-    while(opts.length < 3) opts.push(ans - 10);
-    S = { sub:'prot', ans, opts:shuffle(opts) };
-    setButtons(S.opts.map(v=>['📐 ' + v + '°', ()=>{
-      if(locked) return;
-      if(v === S.ans) winAnswer(50, 'Exact '+ans+'°!', ()=>{ round++; initClock(); });
-      else wrongAnswer('Read from 0° on the right baseline up to the golden beam!');
-    }]));
+  if(round<2){
+    const hr=round===0?[2,3,4][R(0,2)]:[5,6][R(0,1)], ans=hr*30; curHint='Each hour mark = 30° → '+hr+' × 30°!';
+    const opts=shuffle([ans,ans+30,ans-30].filter(v=>v>0)); S={sub:'clock',hr,ans,opts};
+    setGridButtons(opts.map(v=>['🕰️ '+v+'°',()=>{ if(locked) return; if(v===ans) winAnswer(45,hr+'×30°='+ans+'°',()=>{ round++; initClock(); }); else wrongAnswer(curHint); }]),'cols-3');
+  } else if(round===2){
+    const ans=[40,50,70,110,130,140][R(0,5)]; curHint='Read from 0° on the right baseline!';
+    const opts=shuffle([ans,180-ans,ans+20].filter((v,i,a)=>v>0&&v<180&&a.indexOf(v)===i)); while(opts.length<3) opts.push(ans-10);
+    S={sub:'prot',ans,opts:shuffle(opts)};
+    setGridButtons(S.opts.map(v=>['📐 '+v+'°',()=>{ if(locked) return; if(v===ans) winAnswer(50,ans+'°!',()=>{ round++; initClock(); }); else wrongAnswer(curHint); }]),'cols-3');
   } else {
-    const rPairs = [[1,2,120],[2,3,108],[1,3,135],[1,5,150]];
-    const [p,q,larger] = rPairs[R(0,3)];
-    const ans = larger, smaller = 180 - larger;
-    const opts = shuffle([ans, smaller, 90].filter((v,i,a)=>a.indexOf(v)===i));
-    while(opts.length < 3) opts.push(ans - 18);
-    S = { sub:'ratio', p, q, ans, smaller, opts:shuffle(opts) };
-    setButtons(S.opts.map(v=>['📏 ' + v + '°', ()=>{
-      if(locked) return;
-      if(v === S.ans) winAnswer(65, smaller+'° + '+ans+'° = 180°', ()=>finishStage());
-      else wrongAnswer('Total parts = '+(p+q)+'. Each part = 180 ÷ '+(p+q)+' = '+(180/(p+q))+'°.');
-    }]));
+    const [p,q,larger]=[[1,2,120],[2,3,108],[1,3,135],[1,5,150]][R(0,3)], ans=larger, smaller=180-larger;
+    curHint='Total parts = '+(p+q)+'. Each part = '+(180/(p+q))+'°!';
+    const opts=shuffle([ans,smaller,90].filter((v,i,a)=>a.indexOf(v)===i)); while(opts.length<3) opts.push(ans-18);
+    S={sub:'ratio',p,q,ans,smaller,opts:shuffle(opts)};
+    setGridButtons(S.opts.map(v=>['📏 '+v+'°',()=>{ if(locked) return; if(v===ans) winAnswer(65,smaller+'+'+ans+'=180°',()=>finishStage()); else wrongAnswer(curHint); }]),'cols-3');
   }
+  updateStats();
 }
-
-/* ============ STAGE 5: BRIDGE TRUSS BUILDER ============ */
 function initBridge(){
-  if(round < 2){
-    const isComp = round === 0;
-    const target = isComp ? 90 : 180;
-    const given = isComp ? [25,35,40,55,65][R(0,4)] : [50,65,75,115,130][R(0,4)];
-    const ans = target - given;
-    const opts = shuffle([ans, Math.abs(180 - target - given) || ans + 15, ans + 10].filter((v,i,a)=>v>0 && a.indexOf(v)===i));
-    while(opts.length < 3) opts.push(ans - 10);
-    S = { sub:'truss', isComp, target, given, ans, opts:shuffle(opts), lockedIn:false };
-    setButtons(S.opts.map(v=>['🔩 ' + v + '° strut', ()=>{
-      if(locked) return;
-      if(v === S.ans){ S.lockedIn = true; winAnswer(50, given+'° + '+ans+'° = '+target+'°!', ()=>{ round++; initBridge(); }); }
-      else wrongAnswer((isComp?'Complementary':'Supplementary')+' pair sums to '+target+'°!');
-    }]));
+  if(round<2){
+    const isComp=round===0, target=isComp?90:180, given=isComp?[25,35,40,55,65][R(0,4)]:[50,65,75,115,130][R(0,4)], ans=target-given;
+    curHint=(isComp?'Complementary':'Supplementary')+' pair sums to '+target+'°!';
+    const opts=shuffle([ans,Math.abs(180-target-given)||ans+15,ans+10].filter((v,i,a)=>v>0&&a.indexOf(v)===i)); while(opts.length<3) opts.push(ans-10);
+    S={sub:'truss',isComp,target,given,ans,opts:shuffle(opts),lockedIn:false};
+    setGridButtons(S.opts.map(v=>['🔩 '+v+'°',()=>{ if(locked) return; if(v===ans){ S.lockedIn=true; winAnswer(50,given+'+'+ans+'='+target+'°',()=>{ round++; initBridge(); }); } else wrongAnswer(curHint); }]),'cols-3');
   } else {
-    const isComp = round === 2;
-    const ans = isComp ? 45 : 90;
-    const opts = shuffle([45, 90, 60]);
-    S = { sub:'self', isComp, target: isComp?90:180, ans, opts, lockedIn:false };
-    setButtons(opts.map(v=>['⭐ ' + v + '°', ()=>{
-      if(locked) return;
-      if(v === S.ans){ S.lockedIn = true; winAnswer(65, ans+'° + '+ans+'° = '+(ans*2)+'°!', ()=>{ round++; if(round>=totalRounds) finishStage(); else initBridge(); }); }
-      else wrongAnswer('Half of '+(isComp?'90°':'180°')+' = '+ans+'°!');
-    }]));
+    const isComp=round===2, ans=isComp?45:90; curHint='Half of '+(isComp?'90°':'180°')+' = '+ans+'°!';
+    S={sub:'self',isComp,target:isComp?90:180,ans,opts:shuffle([45,90,60]),lockedIn:false};
+    setGridButtons(S.opts.map(v=>['⭐ '+v+'°',()=>{ if(locked) return; if(v===ans){ S.lockedIn=true; winAnswer(65,ans+'+'+ans+'='+(ans*2)+'°',()=>{ round++; if(round>=totalRounds) finishStage(); else initBridge(); }); } else wrongAnswer(curHint); }]),'cols-3');
   }
+  updateStats();
 }
 
-/* ============ DRAW HELPERS ============ */
+/* DRAW */
 function drawBg(){
-  const th = THEMES[themeIdx];
-  const g = ctx.createLinearGradient(0,0,0,H);
-  g.addColorStop(0, th.bg1); g.addColorStop(1, th.bg2);
-  ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
-  // blueprint subtle grid
-  ctx.strokeStyle = 'rgba(148,163,184,.08)'; ctx.lineWidth = 1;
+  const th=THEMES[themeIdx], lt=isLight();
+  const g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,lt?th.l1:th.d1); g.addColorStop(1,lt?th.l2:th.d2);
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle=lt?'rgba(2,132,199,.10)':'rgba(148,163,184,.08)'; ctx.lineWidth=1;
   for(let x=0;x<W;x+=30){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
   for(let y=0;y<H;y+=30){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
 }
-function drawHud(title){
-  rrect(8,8,344,34,10,'rgba(0,0,0,.45)');
-  txt(title, 18, 30, 13.5, '#38bdf8', 'left', 210);
-  txt('❤️'.repeat(lives)+'   🪙'+coins, 342, 30, 13, '#fff', 'right', 130);
+function drawHud(t){
+  rrect(10,8,340,32,10,isLight()?'rgba(255,255,255,.85)':'rgba(0,0,0,.42)',isLight()?'rgba(15,23,42,.12)':null,1);
+  txt(t,22,29,13,acc(),'left',210); txt('❤️'.repeat(lives),338,29,13,ink(),'right',90);
 }
 
-/* ============ RENDERERS ============ */
 function renderMenu(){
-  txt('🚂 BHARAT LINES & TRACKS', 180, 110, 24, '#38bdf8');
-  txt('Class 6 · Chapter 2 · Lines and Angles', 180, 138, 13.5, '#cbd5e1');
-  // Animated railway + angle showcase
-  arrowLine(40, 250, 320, 250, '#fbbf24', 4, true, true);
-  arrowLine(40, 290, 320, 290, '#fbbf24', 4, true, true);
-  for(let x=58;x<310;x+=28) rrect(x, 244, 6, 52, 2, '#92400e');
-  const ang = (Math.sin(time*1.2)*0.45 + 0.5) * 1.4;
-  ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4;
-  ctx.beginPath(); ctx.moveTo(180, 360); ctx.lineTo(180 + Math.cos(-ang)*80, 360 + Math.sin(-ang)*80); ctx.stroke();
-  ctx.beginPath(); ctx.arc(180, 360, 28, -ang, 0); ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 3; ctx.stroke();
-  arrowLine(180, 360, 270, 360, '#f8fafc', 4, false, true);
-  const ts = stars.reduce((a,b)=>a+b,0);
-  txt('Stars: '+ts+' / 15   ·   Coins: '+coins, 180, 418, 16, '#fef08a');
-  txt(isGuest ? 'Guest Demo — scores are for fun' : 'Play all 5 Indian engineering stages!', 180, 444, 13.5, '#cbd5e1');
+  txt('🚂 BHARAT LINES & TRACKS',180,108,23,acc());
+  txt('Class 6 · Chapter 2 · Lines and Angles',180,136,13.5,mut());
+  arrowLine(40,248,320,248,'#f59e0b',4,true,true); arrowLine(40,288,320,288,'#f59e0b',4,true,true);
+  for(let x=58;x<310;x+=28) rrect(x,242,6,52,2,'#92400e');
+  const ang=(Math.sin(time*1.2)*0.45+0.5)*1.4;
+  ctx.strokeStyle=acc(); ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(180,360); ctx.lineTo(180+Math.cos(-ang)*80,360+Math.sin(-ang)*80); ctx.stroke();
+  ctx.beginPath(); ctx.arc(180,360,28,-ang,0); ctx.strokeStyle='#16a34a'; ctx.lineWidth=3; ctx.stroke();
+  arrowLine(180,360,270,360,ink(),4,false,true);
+  txt('⭐ '+stars.reduce((a,b)=>a+b,0)+' / 15   ·   🪙 '+coins,180,418,16,gold());
+  txt(THEMES[themeIdx].name,180,446,13,mut());
 }
 function renderGeo(){
   drawHud('🔦 R'+(round+1)+'/4 · Lighthouse');
   if(S.sub==='id'){
-    txt(S.title, 180, 96, 22, '#fde047');
-    txt(S.desc, 180, 124, 14, '#e2e8f0');
-    rrect(24, 165, 312, 190, 18, 'rgba(255,255,255,.06)', 'rgba(56,189,248,.3)', 1.5);
-    if(S.kind==='point'){
-      ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(180,260,10,0,Math.PI*2); ctx.fill();
-      txt('P', 180, 294, 18, '#fde047');
-    } else if(S.kind==='segment'){
-      arrowLine(74,260,286,260,'#38bdf8',6,false,false);
-      ctx.fillStyle='#fbbf24'; ctx.beginPath(); ctx.arc(74,260,8,0,Math.PI*2); ctx.arc(286,260,8,0,Math.PI*2); ctx.fill();
-      txt('A',74,296,17,'#fde047'); txt('B',286,296,17,'#fde047');
-    } else if(S.kind==='ray'){
-      arrowLine(76,260,296,260,'#fde047',6,false,true);
-      ctx.fillStyle='#f97316'; ctx.beginPath(); ctx.arc(76,260,9,0,Math.PI*2); ctx.fill();
-      txt('O (fixed)',86,296,15,'#fde047');
-    } else {
-      arrowLine(46,260,314,260,'#4ade80',6,true,true);
-      txt('← endless both sides →',180,296,14,'#86efac');
-    }
-    txt('Which geometric object is this?', 180, 404, 16, '#fff');
+    txt(S.title,180,96,22,gold()); txt(S.desc,180,124,14,mut());
+    rrect(24,165,312,190,18,isLight()?'rgba(255,255,255,.78)':'rgba(255,255,255,.06)',isLight()?'rgba(2,132,199,.25)':'rgba(56,189,248,.3)',1.5);
+    if(S.kind==='point'){ ctx.fillStyle='#f59e0b'; ctx.beginPath(); ctx.arc(180,260,10,0,Math.PI*2); ctx.fill(); txt('P',180,294,18,gold()); }
+    else if(S.kind==='segment'){ arrowLine(74,260,286,260,acc(),6,false,false); ctx.fillStyle='#f59e0b'; ctx.beginPath(); ctx.arc(74,260,8,0,Math.PI*2); ctx.arc(286,260,8,0,Math.PI*2); ctx.fill(); txt('A',74,296,17,gold()); txt('B',286,296,17,gold()); }
+    else if(S.kind==='ray'){ arrowLine(76,260,296,260,'#eab308',6,false,true); ctx.fillStyle='#ea580c'; ctx.beginPath(); ctx.arc(76,260,9,0,Math.PI*2); ctx.fill(); txt('O (fixed)',86,296,15,gold()); }
+    else { arrowLine(46,260,314,260,'#16a34a',6,true,true); txt('← endless both sides →',180,296,14,'#15803d'); }
+    txt('Which geometric object?',180,404,16,ink());
   } else {
-    txt(S.n + ' Stations in a Straight Line', 180, 96, 20, '#fde047');
-    const gap = Math.floor(270 / (S.n - 1)), x0 = 45, y = 268;
-    if(S.drawn){
-      let k = 0;
-      for(let i=0;i<S.n;i++){
-        for(let j=i+1;j<S.n;j++){
-          const h = (j - i) * 24;
-          ctx.strokeStyle = ['#38bdf8','#fbbf24','#4ade80','#f472b6','#a78bfa'][k++%5];
-          ctx.lineWidth = 2.2;
-          ctx.beginPath(); ctx.moveTo(x0+i*gap,y); ctx.quadraticCurveTo(x0+(i+j)*gap/2, y-h, x0+j*gap, y); ctx.stroke();
-        }
-      }
-    }
-    arrowLine(x0, y, x0+(S.n-1)*gap, y, '#fff', 3, false, false);
-    for(let i=0;i<S.n;i++){
-      ctx.fillStyle='#fde047'; ctx.beginPath(); ctx.arc(x0+i*gap, y, 8, 0, Math.PI*2); ctx.fill();
-      txt(String.fromCharCode(65+i), x0+i*gap, y+28, 15, '#fff');
-    }
-    txt(S.drawn ? 'How many distinct segments connect pairs?' : 'Tap Draw All Direct Links below!', 180, 386, 14.5, '#fef08a');
+    txt(S.n+' Stations in a Line',180,96,20,gold());
+    const gap=Math.floor(270/(S.n-1)),x0=45,y=268;
+    if(S.drawn){ let k=0; for(let i=0;i<S.n;i++) for(let j=i+1;j<S.n;j++){ const h=(j-i)*24; ctx.strokeStyle=['#0284c7','#d97706','#16a34a','#db2777','#7c3aed'][k++%5]; ctx.lineWidth=2.3; ctx.beginPath(); ctx.moveTo(x0+i*gap,y); ctx.quadraticCurveTo(x0+(i+j)*gap/2,y-h,x0+j*gap,y); ctx.stroke(); } }
+    arrowLine(x0,y,x0+(S.n-1)*gap,y,ink(),3,false,false);
+    for(let i=0;i<S.n;i++){ ctx.fillStyle='#f59e0b'; ctx.beginPath(); ctx.arc(x0+i*gap,y,8,0,Math.PI*2); ctx.fill(); txt(String.fromCharCode(65+i),x0+i*gap,y+28,15,ink()); }
+    txt(S.drawn?'Count all distinct segments!':'Tap Draw All Links!',180,386,15,gold());
   }
 }
 function renderRail(){
   drawHud('🚆 R'+(round+1)+'/4 · Konkan Tracks');
   if(S.sub==='track'){
-    txt('Identify the Track Pair!', 180, 96, 22, '#fde047');
-    rrect(24, 145, 312, 225, 18, 'rgba(255,255,255,.06)', 'rgba(251,191,36,.3)', 1.5);
-    if(S.kind==='parallel'){
-      arrowLine(52,215,308,215,'#38bdf8',5,true,true);
-      arrowLine(52,295,308,295,'#fbbf24',5,true,true);
-      txt('same gap everywhere',180,260,13,'#94a3b8');
-    } else if(S.kind==='perp'){
-      arrowLine(52,275,308,275,'#38bdf8',5,true,true);
-      arrowLine(180,165,180,350,'#fbbf24',5,true,true);
-      ctx.strokeStyle='#4ade80'; ctx.lineWidth=3; ctx.strokeRect(180,253,22,22);
-      txt('90°',224,248,14,'#4ade80');
-    } else {
-      arrowLine(56,260,304,260,'#38bdf8',5,true,true);
-      arrowLine(95,342,265,178,'#fbbf24',5,true,true);
-      ctx.fillStyle='#f472b6'; ctx.beginPath(); ctx.arc(180,260,6,0,Math.PI*2); ctx.fill();
-    }
-    txt('Switch the right signal below!', 180, 412, 15, '#e2e8f0');
+    txt('Identify the Track Pair!',180,96,21,gold());
+    rrect(24,145,312,225,18,isLight()?'rgba(255,255,255,.78)':'rgba(255,255,255,.06)',isLight()?'rgba(2,132,199,.25)':'rgba(251,191,36,.3)',1.5);
+    if(S.kind==='parallel'){ arrowLine(52,215,308,215,acc(),5,true,true); arrowLine(52,295,308,295,'#f59e0b',5,true,true); txt('same gap everywhere',180,260,13,mut()); }
+    else if(S.kind==='perp'){ arrowLine(52,275,308,275,acc(),5,true,true); arrowLine(180,165,180,350,'#f59e0b',5,true,true); ctx.strokeStyle='#16a34a'; ctx.lineWidth=3; ctx.strokeRect(180,253,22,22); txt('90°',224,248,14,'#16a34a'); }
+    else { arrowLine(56,260,304,260,acc(),5,true,true); arrowLine(95,342,265,178,'#f59e0b',5,true,true); ctx.fillStyle='#db2777'; ctx.beginPath(); ctx.arc(180,260,6,0,Math.PI*2); ctx.fill(); }
+    txt('Switch the right signal!',180,412,15,ink());
   } else {
-    txt('Konkan Puzzle: p ⊥ l  &  q ⊥ m', 180, 94, 19, '#fde047');
-    txt('Lines l and m are PARALLEL (l || m)', 180, 122, 14, '#e2e8f0');
-    arrowLine(46,200,314,200,'#38bdf8',4,true,true); txt('l',324,205,15,'#38bdf8');
-    arrowLine(46,305,314,305,'#38bdf8',4,true,true); txt('m',324,310,15,'#38bdf8');
-    arrowLine(125,158,125,345,'#fbbf24',4,true,true); txt('p',112,170,15,'#fbbf24');
-    arrowLine(235,158,235,345,'#4ade80',4,true,true); txt('q',248,170,15,'#4ade80');
-    ctx.strokeStyle='#fff'; ctx.lineWidth=2; ctx.strokeRect(125,186,14,14); ctx.strokeRect(235,291,14,14);
-    txt('What is the relation between p and q?', 180, 396, 15.5, '#fff');
+    txt('p ⊥ l  &  q ⊥ m  (l || m)',180,94,19,gold());
+    arrowLine(46,200,314,200,acc(),4,true,true); txt('l',324,205,15,acc());
+    arrowLine(46,305,314,305,acc(),4,true,true); txt('m',324,310,15,acc());
+    arrowLine(125,158,125,345,'#f59e0b',4,true,true); txt('p',112,170,15,'#f59e0b');
+    arrowLine(235,158,235,345,'#16a34a',4,true,true); txt('q',248,170,15,'#16a34a');
+    ctx.strokeStyle=ink(); ctx.lineWidth=2; ctx.strokeRect(125,186,14,14); ctx.strokeRect(235,291,14,14);
+    txt('Relation between p and q?',180,396,16,ink());
   }
 }
 function renderFan(){
   drawHud('🦚 R'+(round+1)+'/4 · Angle Fan');
   if(S.sub==='fan'){
-    txt(S.label, 180, 92, 18, '#fde047');
-    const cx = 180, cy = 285, rad = 112, endA = -S.cur * Math.PI / 180;
-    // shaded fan sector
+    txt(S.label,180,92,18,gold()); const cx=180,cy=285,rad=112,endA=-S.cur*Math.PI/180;
     ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,rad,endA,0,false); ctx.closePath();
-    ctx.fillStyle = S.cur===90?'rgba(74,222,128,.35)':(S.cur<90?'rgba(56,189,248,.35)':'rgba(251,191,36,.35)');
-    ctx.fill();
+    ctx.fillStyle=S.cur===90?'rgba(34,197,94,.32)':(S.cur<90?'rgba(14,165,233,.32)':'rgba(245,158,11,.32)'); ctx.fill();
     ctx.strokeStyle='#94a3b8'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(cx,cy,rad,0,Math.PI*2); ctx.stroke();
-    arrowLine(cx,cy,cx+rad,cy,'#fff',4,false,true);
-    arrowLine(cx,cy,cx+Math.cos(endA)*rad,cy+Math.sin(endA)*rad,'#fbbf24',5,false,true);
-    if(S.cur===90){ ctx.strokeStyle='#4ade80'; ctx.lineWidth=3; ctx.strokeRect(cx,cy-22,22,22); }
-    txt(S.cur + '°', cx, 424, 30, '#38bdf8');
+    arrowLine(cx,cy,cx+rad,cy,ink(),4,false,true); arrowLine(cx,cy,cx+Math.cos(endA)*rad,cy+Math.sin(endA)*rad,'#f59e0b',5,false,true);
+    if(S.cur===90){ ctx.strokeStyle='#16a34a'; ctx.lineWidth=3; ctx.strokeRect(cx,cy-22,22,22); }
+    txt(S.cur+'°',cx,424,30,acc());
   } else {
-    txt('Angles Around a Point = 360°', 180, 94, 20, '#fde047');
-    const cx=180, cy=260, rad=105;
-    const aR = S.a*Math.PI/180, bR = S.b*Math.PI/180;
-    const slice = (s,e,col,lbl)=>{
-      ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,rad,s,e); ctx.closePath(); ctx.fillStyle=col; ctx.fill(); ctx.strokeStyle='#0f172a'; ctx.lineWidth=2; ctx.stroke();
-      const m=(s+e)/2; txt(lbl, cx+Math.cos(m)*62, cy+Math.sin(m)*62+6, 17, '#111');
-    };
-    slice(0, aR, '#38bdf8', S.a+'°');
-    slice(aR, aR+bR, '#fbbf24', S.b+'°');
-    slice(aR+bR, Math.PI*2, '#475569', 'x°');
-    txt('Find missing angle x°!', 180, 408, 17, '#fff');
+    txt('Around a Point = 360°',180,94,20,gold()); const cx=180,cy=260,rad=105,aR=S.a*Math.PI/180,bR=S.b*Math.PI/180;
+    const sl=(s,e,col,lbl)=>{ ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,rad,s,e); ctx.closePath(); ctx.fillStyle=col; ctx.fill(); ctx.strokeStyle=isLight()?'#fff':'#0f172a'; ctx.lineWidth=2; ctx.stroke(); const m=(s+e)/2; txt(lbl,cx+Math.cos(m)*62,cy+Math.sin(m)*62+6,17,'#0f172a'); };
+    sl(0,aR,'#7dd3fc',S.a+'°'); sl(aR,aR+bR,'#fcd34d',S.b+'°'); sl(aR+bR,Math.PI*2,'#cbd5e1','x°');
+    txt('Find missing angle x°!',180,408,17,ink());
   }
 }
 function renderClock(){
-  drawHud('🕰️ R'+(round+1)+'/4 · Clock & Protractor');
+  drawHud('🕰️ R'+(round+1)+'/4 · Clock');
   if(S.sub==='clock'){
-    txt('Howrah Station Clock: '+S.hr+':00', 180, 92, 20, '#fde047');
-    const cx=180, cy=255, rad=112;
-    ctx.fillStyle='#fef3c7'; ctx.beginPath(); ctx.arc(cx,cy,rad,0,Math.PI*2); ctx.fill();
-    ctx.strokeStyle='#b45309'; ctx.lineWidth=7; ctx.stroke();
-    for(let h=1;h<=12;h++){
-      const a = (h*30 - 90)*Math.PI/180;
-      txt(h, cx+Math.cos(a)*88, cy+Math.sin(a)*88+6, 15, '#1e293b');
-    }
-    const hA = (S.hr*30 - 90)*Math.PI/180;
-    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,44,-Math.PI/2,hA); ctx.closePath(); ctx.fillStyle='rgba(56,189,248,.45)'; ctx.fill();
-    arrowLine(cx,cy,cx,cy-78,'#0f172a',5,false,false);
-    arrowLine(cx,cy,cx+Math.cos(hA)*58,cy+Math.sin(hA)*58,'#dc2626',6,false,false);
+    txt('Howrah Clock: '+S.hr+':00',180,92,20,gold()); const cx=180,cy=255,rad=112;
+    ctx.fillStyle='#fef3c7'; ctx.beginPath(); ctx.arc(cx,cy,rad,0,Math.PI*2); ctx.fill(); ctx.strokeStyle='#b45309'; ctx.lineWidth=7; ctx.stroke();
+    for(let h=1;h<=12;h++){ const a=(h*30-90)*Math.PI/180; txt(h,cx+Math.cos(a)*88,cy+Math.sin(a)*88+6,15,'#1e293b'); }
+    const hA=(S.hr*30-90)*Math.PI/180; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,44,-Math.PI/2,hA); ctx.closePath(); ctx.fillStyle='rgba(14,165,233,.40)'; ctx.fill();
+    arrowLine(cx,cy,cx,cy-78,'#0f172a',5,false,false); arrowLine(cx,cy,cx+Math.cos(hA)*58,cy+Math.sin(hA)*58,'#dc2626',6,false,false);
     ctx.fillStyle='#0f172a'; ctx.beginPath(); ctx.arc(cx,cy,6,0,Math.PI*2); ctx.fill();
-    txt('Smaller angle between hands = ?', 180, 406, 15.5, '#fff');
+    txt('Smaller angle between hands?',180,406,15.5,ink());
   } else if(S.sub==='prot'){
-    txt('Read the Brass Protractor!', 180, 92, 21, '#fde047');
-    const cx=180, cy=315, rad=132;
-    ctx.beginPath(); ctx.arc(cx,cy,rad,Math.PI,0); ctx.closePath();
-    ctx.fillStyle='rgba(251,191,36,.18)'; ctx.fill(); ctx.strokeStyle='#fbbf24'; ctx.lineWidth=3; ctx.stroke();
-    for(let d=0;d<=180;d+=10){
-      const a = -d*Math.PI/180, inR = d%30===0 ? rad-20 : rad-10;
-      ctx.strokeStyle='#fde047'; ctx.lineWidth = d%30===0 ? 2 : 1;
-      ctx.beginPath(); ctx.moveTo(cx+Math.cos(a)*inR, cy+Math.sin(a)*inR); ctx.lineTo(cx+Math.cos(a)*rad, cy+Math.sin(a)*rad); ctx.stroke();
-      if(d%30===0) txt(d+'°', cx+Math.cos(a)*(rad-34), cy+Math.sin(a)*(rad-34)+4, 11.5, '#fef08a');
-    }
-    const ta = -S.ans*Math.PI/180;
-    arrowLine(cx,cy,cx+rad,cy,'#fff',4,false,true);
-    arrowLine(cx,cy,cx+Math.cos(ta)*(rad-2),cy+Math.sin(ta)*(rad-2),'#38bdf8',5,false,true);
-    txt('Measure from 0° on the right!', 180, 386, 15, '#e2e8f0');
+    txt('Brass Protractor!',180,92,21,gold()); const cx=180,cy=315,rad=132;
+    ctx.beginPath(); ctx.arc(cx,cy,rad,Math.PI,0); ctx.closePath(); ctx.fillStyle='rgba(245,158,11,.16)'; ctx.fill(); ctx.strokeStyle='#d97706'; ctx.lineWidth=3; ctx.stroke();
+    for(let d=0;d<=180;d+=10){ const a=-d*Math.PI/180,inR=d%30===0?rad-20:rad-10; ctx.strokeStyle=gold(); ctx.lineWidth=d%30===0?2:1; ctx.beginPath(); ctx.moveTo(cx+Math.cos(a)*inR,cy+Math.sin(a)*inR); ctx.lineTo(cx+Math.cos(a)*rad,cy+Math.sin(a)*rad); ctx.stroke(); if(d%30===0) txt(d+'°',cx+Math.cos(a)*(rad-34),cy+Math.sin(a)*(rad-34)+4,11.5,gold()); }
+    const ta=-S.ans*Math.PI/180; arrowLine(cx,cy,cx+rad,cy,ink(),4,false,true); arrowLine(cx,cy,cx+Math.cos(ta)*(rad-2),cy+Math.sin(ta)*(rad-2),acc(),5,false,true);
+    txt('Read from 0° on the right!',180,386,15,mut());
   } else {
-    txt('Straight-Line Angle Ratio', 180, 96, 21, '#fde047');
-    txt('Two angles on a line (180°) in ratio '+S.p+' : '+S.q, 180, 130, 14.5, '#e2e8f0');
-    const cx=180, cy=300, rad=105, splitA = -(S.smaller)*Math.PI/180;
-    arrowLine(40,cy,320,cy,'#fff',5,true,true);
-    arrowLine(cx,cy,cx+Math.cos(splitA)*rad,cy+Math.sin(splitA)*rad,'#fbbf24',5,false,true);
-    txt(S.p+' parts', 240, 260, 16, '#38bdf8');
-    txt(S.q+' parts', 115, 250, 16, '#4ade80');
-    txt('Find the LARGER angle!', 180, 386, 18, '#fff');
+    txt('Line Ratio (180°)',180,96,21,gold()); txt('Ratio '+S.p+' : '+S.q+' on a straight line',180,130,15,mut());
+    const cx=180,cy=300,rad=105,spA=-S.smaller*Math.PI/180;
+    arrowLine(40,cy,320,cy,ink(),5,true,true); arrowLine(cx,cy,cx+Math.cos(spA)*rad,cy+Math.sin(spA)*rad,'#f59e0b',5,false,true);
+    txt(S.p+' part',242,260,15,acc()); txt(S.q+' parts',112,250,15,'#16a34a'); txt('Find LARGER angle!',180,386,18,ink());
   }
 }
 function renderBridge(){
-  drawHud('🌉 R'+(round+1)+'/4 · Bridge Truss');
-  const cx=180, cy=305, rad=112;
+  drawHud('🌉 R'+(round+1)+'/4 · Bridge Truss'); const cx=180,cy=305,rad=112;
   if(S.sub==='truss'){
-    txt((S.isComp?'Complementary (90°)':'Supplementary (180°)')+' Strut', 180, 92, 18.5, '#fde047');
-    const targetA = -S.target*Math.PI/180, gA = -S.given*Math.PI/180;
-    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,rad,gA,0); ctx.closePath(); ctx.fillStyle='rgba(56,189,248,.35)'; ctx.fill();
-    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,rad,targetA,gA); ctx.closePath(); ctx.fillStyle=S.lockedIn?'rgba(74,222,128,.45)':'rgba(251,191,36,.2)'; ctx.fill();
-    arrowLine(cx,cy,cx+rad,cy,'#fff',5,false,true);
-    arrowLine(cx,cy,cx+Math.cos(gA)*rad,cy+Math.sin(gA)*rad,'#38bdf8',5,false,true);
-    arrowLine(cx,cy,cx+Math.cos(targetA)*rad,cy+Math.sin(targetA)*rad,S.lockedIn?'#4ade80':'#fde047',4,false,true);
-    txt(S.given+'°', cx+Math.cos(gA/2)*66, cy+Math.sin(gA/2)*66+5, 16, '#38bdf8');
-    txt(S.lockedIn ? S.ans+'°' : '?', cx+Math.cos((targetA+gA)/2)*66, cy+Math.sin((targetA+gA)/2)*66+5, 18, '#fde047');
-    txt('Given '+S.given+'° + ? = '+S.target+'°', 180, 396, 18, '#fff');
+    txt((S.isComp?'Complementary (90°)':'Supplementary (180°)'),180,92,18.5,gold());
+    const tA=-S.target*Math.PI/180,gA=-S.given*Math.PI/180;
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,rad,gA,0); ctx.closePath(); ctx.fillStyle='rgba(14,165,233,.32)'; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,rad,tA,gA); ctx.closePath(); ctx.fillStyle=S.lockedIn?'rgba(34,197,94,.42)':'rgba(245,158,11,.22)'; ctx.fill();
+    arrowLine(cx,cy,cx+rad,cy,ink(),5,false,true); arrowLine(cx,cy,cx+Math.cos(gA)*rad,cy+Math.sin(gA)*rad,acc(),5,false,true); arrowLine(cx,cy,cx+Math.cos(tA)*rad,cy+Math.sin(tA)*rad,S.lockedIn?'#16a34a':'#f59e0b',4,false,true);
+    txt(S.given+'°',cx+Math.cos(gA/2)*66,cy+Math.sin(gA/2)*66+5,16,acc()); txt(S.lockedIn?S.ans+'°':'?',cx+Math.cos((tA+gA)/2)*66,cy+Math.sin((tA+gA)/2)*66+5,18,gold());
+    txt(S.given+'° + ? = '+S.target+'°',180,396,19,ink());
   } else {
-    txt('Equal Pair Mystery!', 180, 96, 22, '#fde047');
-    txt('An angle equals its OWN '+(S.isComp?'complement':'supplement')+'!', 180, 134, 15.5, '#e2e8f0');
-    const mid = -S.ans*Math.PI/180, top = -S.target*Math.PI/180;
-    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,rad,mid,0); ctx.closePath(); ctx.fillStyle='rgba(56,189,248,.35)'; ctx.fill();
-    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,rad,top,mid); ctx.closePath(); ctx.fillStyle='rgba(251,191,36,.35)'; ctx.fill();
-    arrowLine(cx,cy,cx+rad,cy,'#fff',5,false,true);
-    arrowLine(cx,cy,cx+Math.cos(mid)*rad,cy+Math.sin(mid)*rad,'#fbbf24',5,false,true);
-    arrowLine(cx,cy,cx+Math.cos(top)*rad,cy+Math.sin(top)*rad,'#4ade80',5,false,true);
-    txt('x + x = '+S.target+'°', 180, 396, 22, '#fde047');
+    txt('Equal Pair Mystery!',180,96,22,gold()); txt('Equals its own '+(S.isComp?'complement':'supplement')+'!',180,134,15,mut());
+    const mid=-S.ans*Math.PI/180,top=-S.target*Math.PI/180;
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,rad,mid,0); ctx.closePath(); ctx.fillStyle='rgba(14,165,233,.32)'; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,rad,top,mid); ctx.closePath(); ctx.fillStyle='rgba(245,158,11,.32)'; ctx.fill();
+    arrowLine(cx,cy,cx+rad,cy,ink(),5,false,true); arrowLine(cx,cy,cx+Math.cos(mid)*rad,cy+Math.sin(mid)*rad,'#f59e0b',5,false,true); arrowLine(cx,cy,cx+Math.cos(top)*rad,cy+Math.sin(top)*rad,'#16a34a',5,false,true);
+    txt('x + x = '+S.target+'°',180,396,22,gold());
   }
 }
 
 function loop(now){
-  const d = Math.min(0.05, (now-last)/1000 || 0.016);
-  last = now; time += d; msgT -= d;
-  drawBg();
+  const d=Math.min(0.05,(now-last)/1000||0.016); last=now; time+=d; msgT-=d; drawBg();
   if(mode==='menu') renderMenu();
   else if(mode==='geo') renderGeo();
   else if(mode==='rail') renderRail();
   else if(mode==='fan') renderFan();
   else if(mode==='clock') renderClock();
   else if(mode==='bridge') renderBridge();
-  else if(mode==='win'){
-    txt('🎉 STAGE '+(stageIdx+1)+' COMPLETE!', 180, 150, 25, '#fde047');
-    txt('⭐'.repeat(S.earned), 180, 224, 52, '#fbbf24');
-    txt(STAGES[stageIdx].name, 180, 286, 20, '#fff');
-    txt('Total Stars: '+S.totalStars+' / 15  ·  🪙 '+coins, 180, 326, 17, '#fef08a');
-    if(stageIdx===4) txt('🏆 You mastered Class 6 Chapter 2!', 180, 368, 17, '#4ade80');
-  } else if(mode==='over'){
-    txt('🚦 Signal stopped!', 180, 220, 28, '#fde047');
-    txt('Retry Stage '+(stageIdx+1)+' — you can do it!', 180, 266, 16, '#f1f5f9');
-  }
-  for(const p of fx){
-    p.x+=p.vx*d; p.y+=p.vy*d; p.vy+=420*d; p.life-=d;
-    ctx.globalAlpha=Math.max(0,Math.min(1,p.life)); ctx.fillStyle=p.c; ctx.fillRect(p.x,p.y,p.r,p.r);
-  }
-  ctx.globalAlpha=1; fx=fx.filter(p=>p.life>0 && p.y<H+20);
-  if(flash>0){
-    ctx.fillStyle='rgba('+flashCol+','+(flash*0.32).toFixed(2)+')'; ctx.fillRect(0,0,W,H);
-    txt(flashTxt, 180, 270-(1-flash)*45, 42, '#fff'); flash-=d*1.4;
-  }
-  if(msgT>0 && msg){
-    rrect(10,466,340,42,12,'rgba(0,0,0,.78)'); txt(msg,180,492,13.5,'#fde047','center',324);
-  }
+  else if(mode==='win'){ txt('🎉 STAGE '+(stageIdx+1)+' COMPLETE!',180,150,24,gold()); txt('⭐'.repeat(S.earned),180,224,52,'#fbbf24'); txt(STAGES[stageIdx].name,180,286,20,ink()); txt('Stars: '+S.totalStars+'/15 · 🪙 '+coins,180,326,16,gold()); }
+  else if(mode==='over'){ txt('🚦 Signal stopped!',180,220,27,gold()); txt('Retry Stage '+(stageIdx+1)+'!',180,266,17,ink()); }
+  for(const p of fx){ p.x+=p.vx*d; p.y+=p.vy*d; p.vy+=420*d; p.life-=d; ctx.globalAlpha=Math.max(0,Math.min(1,p.life)); ctx.fillStyle=p.c; ctx.fillRect(p.x,p.y,p.r,p.r); }
+  ctx.globalAlpha=1; fx=fx.filter(p=>p.life>0&&p.y<H+20);
+  if(flash>0){ ctx.fillStyle='rgba('+flashCol+','+(flash*0.30).toFixed(2)+')'; ctx.fillRect(0,0,W,H); txt(flashTxt,180,270-(1-flash)*45,42,'#fff'); flash-=d*1.4; }
+  if(msgT>0&&msg){ rrect(10,464,340,44,12,'rgba(15,23,42,.88)'); txt(msg,180,491,13.5,'#fde047','center',322); }
   requestAnimationFrame(loop);
 }
-window.__dpC6C2 = { stars:()=>stars.slice(), openStage:()=>openStage, guest:isGuest, muted:isMuted };
-showMenu();
-requestAnimationFrame(loop);
+window.__dpC6C2 = { stars:()=>stars.slice(), openStage:()=>openStage, guest:isGuest, muted:isMuted, lang:()=>curLang };
+renderLangBar(); renderHowTo(); showMenu(); requestAnimationFrame(loop);
 })();
 </script>
-<script src="town-shell.js?v=20261230-class6ch2" defer></script>
+<script src="town-shell.js?v=20261230-class6prem1" defer></script>
 </body></html>
