@@ -635,6 +635,138 @@
     global.scrollTo(0, 0);
   }
 
+  /* Chapter descriptor for the note/guide renderers, mirroring the
+   * member briefing objects in index.html (name + grade/packId), so
+   * findGuide()/getPortalChapterNotes() match the same guide a
+   * logged-in member gets for this chapter/topic. */
+  function notesChapter(section, item) {
+    var name = item.label.replace(/^Chapter \d+: /, '');
+    if (/^class\d+$/.test(section)) {
+      return { name: name, grade: Number(section.replace('class', '')),
+        packId: section, id: Number(item.id) };
+    }
+    if (section === 'ssc') {
+      return { name: 'SSC — ' + name, packId: 'ssc', ssc: true, sscTopic: item.id, id: item.id };
+    }
+    if (section === 'rrb') {
+      return { name: 'RRB — ' + name, packId: 'rrb', ssc: true, rrb: true, id: item.id };
+    }
+    if (section === 'ctet') {
+      return { name: 'CTET Paper II — ' + name, packId: 'ctet', ctet: true,
+        ctetBank: item.id, id: item.id };
+    }
+    if (section === 'upsc') {
+      return { name: name, grade: 'upsc', packId: 'upsc', upsc: true, id: Number(item.id) };
+    }
+    return { name: name, packId: section, id: item.id };
+  }
+
+  function guideSheet(badge, title, subtitle, topics, bodyHtml) {
+    return '<div class="dp-study-sheet"><div class="dp-sr-content">' +
+      '<div class="sr-hero"><span class="sr-badge">' + badge + '</span>' +
+      '<h2>' + title + '</h2>' +
+      (subtitle ? '<p>' + subtitle + '</p>' : '') +
+      (topics && topics.length
+        ? '<div class="sr-chips">' + topics.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div>'
+        : '') +
+      '</div>' + bodyHtml + '</div></div>';
+  }
+
+  /* Full revision-note content, shown inline on the guest page.
+   * The member briefing only shows a banner + collapsed card and
+   * opens the SVG guide in a modal via dpOpenStudyGuide(), which
+   * reads the member-only selectedChapter global — null for a
+   * guest, so the modal fell back to a generic card with no SVG
+   * (Dibin, 2026-12-30). Guests therefore get the same guide body
+   * rendered directly here, plus the Quick Study card expanded. */
+  function notesHtml(section, id, found) {
+    var isMl = lang() === 'ml';
+    if (section === 'kerala-psc') {
+      var pNotes = (global.KERALA_NOTES && global.KERALA_NOTES.psc &&
+        global.KERALA_NOTES.psc[id]) || [];
+      var deepPsc = (typeof global.getPscDeepGuideHtml === 'function')
+        ? global.getPscDeepGuideHtml(id, pNotes) : '';
+      var pscBody = deepPsc ||
+        '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">1</span><div>' +
+        '<h4>പ്രധാന പഠന പോയിന്റുകൾ (Key Revision Facts)</h4></div></div>' +
+        '<div class="sr-explain-box"><ul class="sr-ml-list">' +
+        pNotes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') +
+        '</ul></div></section>';
+      if (!deepPsc && !pNotes.length) return '';
+      return guideSheet('കേരള പിഎസ്‌സി LDC · READ-ONLY',
+        esc(found.item.label) + ' — സബ്‌ടോപ്പിക്ക് പഠനക്കുറിപ്പ്',
+        'ക്വിസ് എടുക്കുന്നതിന് മുമ്പ് സബ്‌ടോപ്പിക്ക് തിരിച്ചുള്ള ഈ ഡീറ്റെയിൽഡ് മലയാളം പഠനക്കുറിപ്പ് വായിക്കൂ. (Download / Copy disabled)',
+        ['സബ്‌ടോപ്പിക്ക് നോട്ടുകൾ', 'പട്ടിക &amp; ടൈംലൈൻ', 'OMR −0.33', '45s ടൈമർ'],
+        pscBody);
+    }
+    if (section === 'kerala-scert') {
+      var nAll = (global.KERALA_NOTES && global.KERALA_NOTES.scert &&
+        global.KERALA_NOTES.scert[id]) || null;
+      var noteObj = nAll ? (isMl ? nAll.ml : nAll.en) : null;
+      var kBody = (typeof global.getKeralaScertGuideHtml === 'function')
+        ? global.getKeralaScertGuideHtml(id, isMl, noteObj) : '';
+      if (!kBody && noteObj) {
+        kBody = '<section class="sr-sec"><div class="sr-sec-head"><span class="sr-num">1</span><div><h4>' +
+          (isMl ? 'പ്രധാന സൂത്രവാക്യങ്ങളും ആശയങ്ങളും' : 'Key Formulas &amp; Concepts') +
+          '</h4></div></div><div class="sr-explain-box"><ul class="sr-ml-list">' +
+          noteObj.f.map(function (ln) { return '<li>' + ln + '</li>'; }).join('') +
+          '</ul></div><div class="sr-solved"><h5>' +
+          (isMl ? '💡 ഉദാഹരണം' : '💡 Worked Example') + '</h5><p>' + noteObj.ex + '</p></div>' +
+          '<div class="sr-callout is-gold"><strong>' +
+          (isMl ? '⚠️ പരീക്ഷാ ടിപ്പ്:' : '⚠️ Exam Tip:') + '</strong> ' + noteObj.tip + '</div></section>';
+      }
+      if (!kBody) return '';
+      return guideSheet(
+        (id.indexOf('sslc-') === 0 ? 'കേരള SSLC' : 'കേരള SCERT Class 9') +
+          ' · READ-ONLY · ' + (isMl ? 'മലയാളം മീഡിയം' : 'ENGLISH MEDIUM'),
+        '📖 ' + esc(found.item.label),
+        isMl ? 'SCERT കേരള പാഠപുസ്തകത്തിലെ ചിത്രങ്ങൾ, ആശയങ്ങൾ, സൂത്രവാക്യങ്ങൾ, ഉദാഹരണം &amp; പരീക്ഷാ ടിപ്പ് (Download / Copy disabled).'
+             : 'SCERT Kerala textbook-aligned visual diagrams, concepts, formulas, worked example &amp; exam tip (Download / Copy disabled).',
+        isMl ? ['SVG ചിത്രം', 'സൂത്രവാക്യങ്ങൾ', 'ഉദാഹരണം', 'പരീക്ഷാ ടിപ്പ്']
+             : ['Visual SVG', 'Key Formulas', 'Solved Example', 'Exam Tip'],
+        kBody);
+    }
+    var chapter = notesChapter(section, found.item);
+    var html = '';
+    var guide = (typeof global.dpGetGuideMeta === 'function')
+      ? global.dpGetGuideMeta(chapter) : null;
+    if (guide && typeof guide.html === 'function') {
+      try {
+        html += guideSheet(esc(guide.badge) + ' · ' + esc(guide.readTime),
+          esc(guide.title), esc(guide.subtitle),
+          (guide.topics || []).map(esc), guide.html());
+      } catch (e) { html = ''; }
+    }
+    if (typeof global.getPortalChapterNotes === 'function') {
+      var c = global.getPortalChapterNotes(chapter);
+      html += '<details class="dp-study-card" open style="margin-top:.85rem;">' +
+        '<summary>' + (isMl
+          ? '📖 പ്രധാന ആശയങ്ങളും സൂത്രവാക്യങ്ങളും (ക്വിസിന് മുമ്പ് വായിക്കൂ)'
+          : '📖 Quick Study — Key Concepts &amp; Formulas') +
+        ' — <span>' + esc(c.t) + '</span></summary>' +
+        '<div class="dp-study-body"><ul>' +
+        c.f.map(function (ln) { return '<li>' + ln + '</li>'; }).join('') + '</ul>' +
+        '<div class="dp-study-ex"><strong>' + (isMl ? '💡 ഉദാഹരണം:' : '💡 Worked Example:') +
+        '</strong> ' + c.ex + '</div>' +
+        '<div class="dp-study-tip"><strong>' + (isMl ? '⚠️ പരീക്ഷാ ടിപ്പ്:' : '⚠️ Exam Tip:') +
+        '</strong> ' + c.tip + '</div></div></details>';
+    }
+    return html;
+  }
+
+  function renderNotesFail(section, id) {
+    var el = bodyEl();
+    if (!el) return;
+    el.innerHTML = '<p class="lp-note" role="alert" style="font-weight:800;">' +
+      esc(t('loadFail')) + '</p>' +
+      '<div class="lp-cta-row" style="justify-content:flex-start;">' +
+      '<button type="button" class="lp-btn lp-btn-primary" ' +
+      'onclick="dpGuestOpenNotes(\'' + section + '\',\'' + id + '\')">' +
+      esc(t('retry')) + '</button>' +
+      '<button type="button" class="lp-btn lp-btn-navy" onclick="dpGuestRenderHub()">' +
+      esc(t('backDemo')) + '</button></div>';
+  }
+
   function openNotes(section, id) {
     var found = findDemo(section, id);
     if (!found) {
@@ -645,12 +777,15 @@
     if (el) el.innerHTML = '<p class="lp-note" role="status" style="font-weight:800;">' + esc(t('loading')) + '</p>';
     var load = (typeof global.dpLoadSection === 'function')
       ? global.dpLoadSection('study') : Promise.resolve();
+    if ((section === 'kerala-psc' || section === 'kerala-scert') &&
+        typeof global.dpLoadBanks === 'function') {
+      /* The study bundle omits kerala-notes.js; PSC/SCERT note
+       * bodies (KERALA_NOTES) live there, as in the member hub. */
+      load = load.then(function () { return global.dpLoadBanks(['kerala-notes.js']); });
+    }
     load.then(function () {
-      var chapter = { name: found.item.label.replace(/^Chapter \d+: /, ''),
-        grade: /^class\d+$/.test(section) ? Number(section.replace('class', '')) : undefined,
-        id: /^\d+$/.test(id) ? Number(id) : id };
-      var notes = (typeof global.renderPortalNotesHtml === 'function')
-        ? global.renderPortalNotesHtml(chapter) : '';
+      var notes = notesHtml(section, id, found);
+      if (!notes) { renderNotesFail(section, id); return; }
       if (!el) return;
       el.innerHTML = '<h3 class="lp-h">' + esc(found.section.label) + ' · ' + esc(found.item.label) + '</h3>' +
         '<p class="guest-notsaved" role="note">' + esc(t('notSaved')) + '</p>' + notes +
@@ -660,7 +795,7 @@
         '<button type="button" class="lp-btn lp-btn-navy" onclick="dpGuestRenderHub()">' + esc(t('backDemo')) + '</button></div>';
       el.setAttribute('lang', lang());
       global.scrollTo(0, 0);
-    }, function () { renderLoadFail(section, id); });
+    }, function () { renderNotesFail(section, id); });
     return true;
   }
   function openTown(section, id) {
@@ -702,6 +837,7 @@
   global.dpGuestFinish = finish;
   global.dpGuestText = t;
   global.dpGuestIsAllowedDemo = isAllowed;
+  global.dpGuestNotesChapter = notesChapter;
   global.DP_GUEST_DEMOS = DP_GUEST_DEMOS;
   global.DP_GUEST_GAMES = DP_GUEST_GAMES;
 
