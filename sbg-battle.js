@@ -586,6 +586,12 @@
   }
 
   function start(gameId) {
+    // Guest Demo is single-player Tap & Win / Frog Jump only:
+    // 2-Player Battle and computer opponent stay login-only.
+    if (typeof global.dpGuestIsGuest === 'function' && global.dpGuestIsGuest()) {
+      if (typeof global.dpRequireLogin === 'function') global.dpRequireLogin('foundation', 'foundation');
+      return;
+    }
     var pick = global.sbgPick || { world: 1, section: 'addition' };
     var gId = gameId || pickedGame || 'boat';
     var meta = BATTLE_GAMES.filter(function (g) { return g.id === gId; })[0] || BATTLE_GAMES[0];

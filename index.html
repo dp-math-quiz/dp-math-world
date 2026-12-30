@@ -1154,7 +1154,8 @@
     .lp-btn-wa { background:#128c4b; color:#fff; }
     .lp-btn-small { padding:.55rem .95rem; font-size:.86rem; border-radius:10px; }
     .lp-entry-row { display:grid; grid-template-columns:1fr; gap:.6rem; max-width:640px; margin:0 auto; align-items:stretch; }
-    @media (min-width:640px){ .lp-entry-row{ grid-template-columns:repeat(3,1fr);} }
+    @media (min-width:640px){ .lp-entry-row{ grid-template-columns:repeat(2,1fr); max-width:860px;} }
+    @media (min-width:1020px){ .lp-entry-row{ grid-template-columns:repeat(4,1fr); max-width:1020px;} }
     .lp-entry { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.18);
       border-radius:14px; padding:.9rem .8rem; color:#e2e8f0; display:flex; flex-direction:column; height:100%; box-sizing:border-box; }
     .lp-entry .lp-btn { margin-top:auto; align-self:center; }
@@ -1239,6 +1240,19 @@
     .lp-review-item { border:1px solid #e2e8f0; border-radius:12px; padding:.8rem 1rem; background:#fff;
       font-size:.9rem; line-height:1.55; color:#334155; }
     .lp-review-item strong { color:#0a194e; }
+    /* Restricted Guest Demo (2026-12-30): allowlist demos + 2 games only */
+    .guest-notsaved { background:#fff7ed; border:1.5px solid #fdba74; color:#7c2d12;
+      border-radius:12px; padding:.7rem 1rem; font-weight:750; font-size:.88rem;
+      line-height:1.5; margin:0 0 1rem; }
+    .guest-tile { gap:.55rem; }
+    .guest-demo-row { display:flex; flex-direction:column; gap:.35rem;
+      border-top:1px solid #e2e8f0; padding-top:.55rem; }
+    .guest-demo-row span { color:#334155; font-size:.88rem; font-weight:700; line-height:1.4; }
+    .guest-demo-row .lp-btn { align-self:flex-start; }
+    .guest-games { margin-top:.8rem; }
+    .guest-game-row { display:flex; flex-wrap:wrap; gap:.6rem; }
+    #guestDemoView .lp-options { grid-template-columns:1fr; }
+    @media (min-width:640px){ #guestDemoView .lp-options{ grid-template-columns:1fr 1fr; } }
     /* View navigation (2026-12-20): landing / portal / free-test separate views */
     .lp-back-row { position:relative; z-index:4; margin:0 auto 1rem; }
     .lp-back-btn { display:inline-block; cursor:pointer; font-weight:800; font-size:.92rem;
@@ -2249,6 +2263,11 @@
           </div>
         </div>
         <div class="lp-entry">
+          <strong id="guestEntryTitle">👋 Guest Demo — No Login</strong>
+          <span id="guestEntryDesc">Try the first 2 chapters/topics of every section (10 questions each) + 2 games. No login, score not saved.</span>
+          <button type="button" class="lp-btn lp-btn-primary lp-btn-small" id="guestEntryBtn" onclick="dpGuestOpen()">▶ Try Guest Demo</button>
+        </div>
+        <div class="lp-entry">
           <strong>👤 Member Login</strong>
           <span>For outside students &amp; aspirants. Continue with Google.</span>
           <button type="button" class="lp-btn lp-btn-ghost lp-btn-small" onclick="lpGoPortalLogin('external')">Member Login</button>
@@ -2356,7 +2375,7 @@
 
     <section class="lp-section lp-card" id="pricing">
       <h3 class="lp-h">🆓 Start Free — Login &amp; Explore</h3>
-      <p class="lp-note" id="pricingNote"><strong>Register free and login</strong> to explore your class/exam's <strong>first 2 chapters/topics free</strong> — <strong>1 quiz of 10 questions per day</strong>, with instant scores, explanations and weak-area reports. Everything else opens inside your account after login.</p>
+      <p class="lp-note" id="pricingNote"><strong>Guest Demo (no login):</strong> try the first 2 chapters/topics of every section (10 questions each, score not saved) + 2 Strong Base games. <strong>Register free and login</strong> to explore your class/exam's <strong>first 2 chapters/topics free</strong> — <strong>1 quiz of 10 questions per day</strong>, with instant scores saved, explanations and weak-area reports. Everything else opens inside your account after login.</p>
       <div class="lp-grid">
         <div class="lp-tile">
           <span class="lp-status lp-status-live">NOW JOINING</span>
@@ -2373,7 +2392,7 @@
         </div>
       </div>
       <div class="lp-faq" style="margin-top:1rem;">
-        <details><summary>What is free? Do I need a PIN?</summary><p id="faqFreeAnswer">Register and login free — the first 2 chapters/topics of your class/exam are free (1 quiz of 10 questions per day), with instant scores, explanations and SVG infographic study guides. No PIN needed for members; the PIN is only for our school students.</p></details>
+        <details><summary>What is free? Do I need a PIN?</summary><p id="faqFreeAnswer">Guest Demo needs no login: the first 2 chapters/topics of every section (10 questions each, score not saved) + Tap &amp; Win and Frog Jump games. Register and login free — the first 2 chapters/topics of your class/exam are free (1 quiz of 10 questions per day), with instant scores saved, explanations and SVG infographic study guides. No PIN needed for members; the PIN is only for our school students.</p></details>
         
         <details><summary>Which classes and exams are ready today?</summary><p id="faqReadyAnswer">✅ Classes 5–12 (15,700 Qs) · Kerala SCERT Class 9 &amp; SSLC (125+ Qs, EN &amp; മലയാളം) · Kerala PSC LDC (1,600) · SSC (4,500) · RRB Maths (1,500) · UPSC CSAT (500 + 40-Q Mock) · CTET Paper II Maths + SST + CDP + Science (1,033) · Strong Base Maths games (LKG–Class 8) · 3D Beta games (Vallam Kali &amp; Patangbaazi) · Visual SVG Infographic Study Guides.<br>🎯 First 2 chapters/topics free after login.<br>⏳ Coming soon — Banking, other CTET sections.</p></details>
         <details><summary>I am one of your school students. Should I pay?</summary><p>No. Use “DP Students” PIN Login with your class, division, name and personal PIN, exactly as before.</p></details>
@@ -2422,6 +2441,14 @@
     </section>
     </div><!-- /freeTestView -->
 
+    <!-- ===== Restricted Guest Demo view (2026-12-30): no login, allowlist only ===== -->
+    <div id="guestDemoView" style="display:none;">
+      <div class="lp-back-row"><button type="button" class="lp-back-btn" onclick="lpShowView('home')">← Back to Home</button></div>
+      <section class="lp-section lp-card" id="guestDemoCard">
+        <div id="guestDemoBody"><p class="lp-note" role="status" style="font-weight:800;">⏳ Loading Guest Demo…</p></div>
+      </section>
+    </div><!-- /guestDemoView -->
+
     <!-- ===== Legal views: About & Contact / Terms / Privacy / Refund ===== -->
     <div id="legalView" style="display:none;">
       <div class="lp-back-row"><button type="button" class="lp-back-btn" onclick="lpShowView('home')">← Back to Home</button></div>
@@ -2435,7 +2462,7 @@
           </div>
           <div class="lp-tile">
             <h4>Free to Start</h4>
-            <p><strong>Free:</strong> register and practise the first 2 chapters/topics of your class/exam, 1 quiz of 10 questions per day. Everything else opens inside your account after login.</p>
+            <p><strong>Free:</strong> Guest Demo (no login) tries the first 2 chapters/topics of every section + 2 games, score not saved. Register and practise the first 2 chapters/topics of your class/exam, 1 quiz of 10 questions per day with scores saved. Everything else opens inside your account after login.</p>
           </div>
           <div class="lp-tile">
             <h4>Contact us</h4>
@@ -2461,6 +2488,7 @@
         <p class="lp-note"><strong>Payment and activation.</strong> Payment is manual: you pay by UPI after contacting us on WhatsApp, and we activate your pack after verifying that the payment was actually received. Activation is normally done the same day. A payment screenshot alone is not proof of payment.</p>
         <p class="lp-note"><strong>Expiry and renewal.</strong> A pack stops working when its period ends. Renewal is a fresh payment for a fresh period; there is no automatic charge or auto-renewal.</p>
         <p class="lp-note"><strong>Your account.</strong> One mobile number = one account. Your name, class/exam and mobile number are locked at registration and cannot be changed by you. Do not share your account; access is for one student/aspirant. We may block accounts that misuse the service (for example, trying to access packs without paying or abusing the message facility).</p>
+        <p class="lp-note"><strong>Guest Demo.</strong> Without an account you may try a limited demo: 10 questions from the first 2 chapters/topics of each section and 2 Strong Base games. Guest scores are not saved, and the demo can be limited or withdrawn at any time. All other content needs login.</p>
         <p class="lp-note"><strong>Free test.</strong> Each account gets one free 10-question test for its registered class/exam. School students of the teacher's own school get free access as a special concession with a PIN.</p>
         <p class="lp-note"><strong>Content.</strong> Questions are based on CBSE/NCERT textbook concepts and exam patterns, written in original wording. Practice results are for learning; we do not guarantee any exam result, rank, or admission.</p>
         <p class="lp-note"><strong>Availability.</strong> We try to keep the site available at all times, but maintenance or technical issues can cause short interruptions.</p>
@@ -2470,6 +2498,7 @@
         <h3 class="lp-h">Privacy Policy — DP MATH WORLD</h3>
         <p class="lp-note">Last updated: 27 December 2026.</p>
         <p class="lp-note"><strong>What we collect.</strong> Name, mobile number, class/exam, school/place, Google account email (for login), test scores and weak-topic statistics, pack activation/expiry dates, and messages you send to the admin. School PIN students: name, class and division given by the teacher.</p>
+        <p class="lp-note"><strong>Guest Demo.</strong> The no-login Guest Demo collects no personal data and does not save your score. Only the same anonymous aggregate visit counts described below may count a Guest Demo visit.</p>
         <p class="lp-note"><strong>Why.</strong> To run your account, show your private score card and progress, activate packs you paid for, prevent duplicate accounts, and reply to your messages. We send WhatsApp pack reminders/offers only if you ticked the optional consent box at registration.</p>
         <p class="lp-note"><strong>Anonymous visitor statistics.</strong> We count visits in aggregate only — how many visits per day, which section was opened, and the device type (mobile, tablet or desktop). We do not store your IP address, location, name or phone number for this, and we use no tracking cookies or advertising trackers.</p>
         <p class="lp-note"><strong>Children.</strong> If the student is under 18, a parent/guardian must give consent at registration. We do not show ads, do not do targeted advertising or behavioural tracking of children, and do not sell personal data to anyone.</p>
@@ -6077,7 +6106,7 @@
       const freeHtmlSwaps = {
         pricingNote: "🎉 <strong>Launch Offer:</strong> Everything is currently <strong>FREE</strong> for registered members — login to practice all chapters, Strong Base Maths games, 3D Beta games and Visual SVG Infographic Study Guides with instant scores and weak-area reports.",
         pricingTileCopy: "🎉 Just register and login — all chapters &amp; packs open FREE right now.",
-        faqFreeAnswer: "🎉 <strong>Launch Offer:</strong> Everything is currently <strong>FREE</strong> for registered members! Just register and login free to practice all chapters, games and Visual SVG Infographic Study Guides with no daily quiz limit. No PIN needed for members; the PIN is only for our school students.",
+        faqFreeAnswer: "🎉 <strong>Launch Offer:</strong> Everything is currently <strong>FREE</strong> for registered members! Just register and login free to practice all chapters, games and Visual SVG Infographic Study Guides with no daily quiz limit. Guest Demo (no login) stays limited with scores not saved. No PIN needed for members; the PIN is only for our school students.",
         faqReadyAnswer: "✅ Classes 5–12 (15,700 Qs) · Kerala SCERT Class 9 &amp; SSLC (125+ Qs, EN &amp; മലയാളം) · Kerala PSC LDC (1,600) · SSC (4,500) · RRB Maths (1,500) · UPSC CSAT (500 + 40-Q Mock) · CTET Paper II Maths + SST + CDP + Science (1,033) · Strong Base Maths games (LKG–Class 8) · 3D Beta games (Vallam Kali &amp; Patangbaazi) · Visual SVG Infographic Study Guides.<br>🎉 <strong>Launch Offer:</strong> All chapters &amp; packs are FREE after login right now.<br>⏳ Coming soon — Banking, other CTET sections.",
         faqRefundSummary: "Need help or support?",
         faqRefundAnswer: "Everything is FREE right now during the launch offer — if you need help or want updates, message us on WhatsApp."
@@ -6118,7 +6147,7 @@
       const faq = document.getElementById("faqPackPriceAnswer");
       if (faq && faq.dataset.pmOriginal) {
         faq.innerHTML = free
-          ? "Right now every pack is <strong>FREE for registered members</strong> (launch offer) — Classes 5–12, SSC, CTET, RRB, Kerala PSC, SCERT and Strong Base Maths including 3D Beta. Login/register first (no guest mode), then practice free; no payment or activation wait. When the free period ends, school packs return to ₹29/month (less than ₹1 per day), competitive exam packs to ₹99/month, and Strong Base to ₹299/year (free with any Premium pack). Coming Soon packs are free for members when they launch during the offer; the waitlist only reserves your intimation."
+          ? "Right now every pack is <strong>FREE for registered members</strong> (launch offer) — Classes 5–12, SSC, CTET, RRB, Kerala PSC, SCERT and Strong Base Maths including 3D Beta. Login/register first for full practice (Guest Demo is limited and scores are not saved), then practice free; no payment or activation wait. When the free period ends, school packs return to ₹29/month (less than ₹1 per day), competitive exam packs to ₹99/month, and Strong Base to ₹299/year (free with any Premium pack). Coming Soon packs are free for members when they launch during the offer; the waitlist only reserves your intimation."
           : faq.dataset.pmOriginal;
       }
       const meta = document.getElementById("metaDescription");
@@ -7965,6 +7994,7 @@
       } catch (e) { return []; }
     }
     function saveLocalProfileHistory(record) {
+      if (typeof dpIsLoggedIn === "function" && !dpIsLoggedIn()) return; // guest: no profile history
       if (typeof dpAdminPreviewActive === "function" && dpAdminPreviewActive()) return; // preview
       try {
         const key = profileHistoryKey();
@@ -8171,6 +8201,7 @@
     }
 
     function recordGradeScore(name, gradeKey, section, chapter, sc, total, trophyObj) {
+      if (!dpIsLoggedIn()) return; // Guest Demo: scores are never saved
       if (dpAdminPreviewActive()) return; // Admin Preview: scores are not saved
       const key = `dpMathRoster_G${gradeKey}`;
       let list = getGradeRankings(gradeKey);
@@ -9490,7 +9521,7 @@ if (typeof module !== "undefined" && module.exports) {
       return "https://wa.me/" + LP_WA_NUMBER + "?text=" + encodeURIComponent(message);
     }
     // --- View router: landing / portal / free-test as separate page-like views ---
-    var LP_VIEWS = ["home", "free-test", "ssc", "rrb", "ctet", "kerala-psc", "kerala-scert", "foundation", "school-login", "member-login", "portal", "gk", "admin", "profile", "about", "terms", "privacy", "refund", "ramanujan-quiz"];
+    var LP_VIEWS = ["home", "guest-demo", "free-test", "ssc", "rrb", "ctet", "kerala-psc", "kerala-scert", "foundation", "school-login", "member-login", "portal", "gk", "admin", "profile", "about", "terms", "privacy", "refund", "ramanujan-quiz"];
     var LP_LANDING_ANCHORS = ["landingTop", "foundationMaths", "schoolMaths", "competitiveExams", "pricing", "exam-rrb", "exam-banking", "exam-upsc", "exam-kerala-psc"];
     var __dpCurrentView = "home";
     var sbgReturnView = "home"; // where Strong Base Back returns to
@@ -9596,6 +9627,7 @@ if (typeof module !== "undefined" && module.exports) {
       if (view !== "foundation" && typeof dpStopAllAudio === "function") dpStopAllAudio();
       var landing = document.getElementById("landingView");
       var free = document.getElementById("freeTestView");
+      var guestDemo = document.getElementById("guestDemoView");
       var ctet = document.getElementById("ctetView");
       var ssc = document.getElementById("sscView");
       var rrb = document.getElementById("rrbView");
@@ -9607,6 +9639,7 @@ if (typeof module !== "undefined" && module.exports) {
       var ramanujan = document.getElementById("ramanujanView");
       if (!landing || !free || !portal) return;
       var isFree = view === "free-test";
+      var isGuestDemo = view === "guest-demo";
       var isCtet = view === "ctet";
       var isSsc = view === "ssc";
       var isRrb = view === "rrb";
@@ -9616,7 +9649,7 @@ if (typeof module !== "undefined" && module.exports) {
       var isPortal = ["school-login", "member-login", "portal", "gk", "admin", "profile"].indexOf(view) !== -1;
       var isLegal = ["about", "terms", "privacy", "refund"].indexOf(view) !== -1;
       var isRamanujan = view === "ramanujan-quiz";
-      landing.style.display = (!isFree && !isSsc && !isRrb && !isCtet && !isKpsc && !isKscert && !isFoundation && !isPortal && !isLegal && !isRamanujan) ? "block" : "none";
+      landing.style.display = (!isFree && !isGuestDemo && !isSsc && !isRrb && !isCtet && !isKpsc && !isKscert && !isFoundation && !isPortal && !isLegal && !isRamanujan) ? "block" : "none";
       if (ramanujan) ramanujan.style.display = isRamanujan ? "block" : "none";
       if (!isRamanujan && typeof rqStopTimer === "function") rqStopTimer();
       if (legal) {
@@ -9627,6 +9660,9 @@ if (typeof module !== "undefined" && module.exports) {
         });
       }
       free.style.display = isFree ? "block" : "none";
+      if (guestDemo) guestDemo.style.display = isGuestDemo ? "block" : "none";
+      if (isGuestDemo && typeof dpGuestRenderHub === "function") dpGuestRenderHub();
+      if (!isFoundation && typeof dpGuestClearGame === "function") dpGuestClearGame();
       if (ctet) ctet.style.display = isCtet ? "block" : "none";
       if (ssc) ssc.style.display = isSsc ? "block" : "none";
       if (rrb) rrb.style.display = isRrb ? "block" : "none";
@@ -9653,11 +9689,20 @@ if (typeof module !== "undefined" && module.exports) {
       window.scrollTo(0, 0);
     }
 
-    // --- No guest mode (Dibin, 2026-12-26) ---
+    // --- Restricted Guest Demo (Dibin, 2026-12-30; replaces the
+    // 2026-12-26 no-guest rule for the allowlist only) ---
     // Landing details/pricing/about/legal are public to view.
-    // Any actual use (quiz/game/3D) needs register/login, even in
-    // Free Mode. Returning member/PIN sessions restore directly;
-    // only Sign Out / expiry / invalid session asks login again.
+    // Guests may open ONLY the Guest Demo allowlist in guest-demo.js
+    // (first 2 chapters/topics per section, 10 questions, score not
+    // saved) plus exactly 2 Strong Base games (Tap & Win, Frog Jump;
+    // Rainbow World/Level 1, Addition, single player). Every other
+    // use (quiz/game/3D/mocks/notes/profile/admin) needs
+    // register/login, even in Free Mode, including direct URLs.
+    // Returning member/PIN sessions restore directly; only Sign Out /
+    // expiry / invalid session asks login again. No guest identity is
+    // ever created: activeStudent stays null for guests, so pack,
+    // PIN, Premium and score-saving checks cannot mistake a guest
+    // for a member or school student.
     var DP_USE_VIEWS = { "foundation": "foundation", "kerala-psc": "kerala-psc",
       "kerala-scert": "kerala-scert", "gk": "", "ramanujan-quiz": "", "free-test": "" };
     var DP_PENDING_KEY = "dpPendingView_v1";
@@ -9695,17 +9740,50 @@ if (typeof module !== "undefined" && module.exports) {
             : "🎮 Login free with Google to play Strong Base Maths games!";
           banner.style.display = "block";
         } else if (!trackHint && !DP_USE_VIEWS[view]) {
-          banner.textContent = isMl
-            ? "🔐 തുടരാൻ login/register ചെയ്യൂ — trial Free Mode-ൽ login ചെയ്താൽ എല്ലാം free ആണ്."
-            : "🔐 Login/register to continue — during the trial Free Mode everything is free after login.";
+          banner.textContent = (typeof dpGuestText === "function")
+            ? "🔐 " + dpGuestText("lockedNote") + " " + dpGuestText("loginBtn")
+            : (isMl
+              ? "🔐 തുടരാൻ login/register ചെയ്യൂ — trial Free Mode-ൽ login ചെയ്താൽ എല്ലാം free ആണ്."
+              : "🔐 Login/register to continue — during the trial Free Mode everything is free after login.");
           banner.style.display = "block";
         }
       }
       return false;
     }
+    var DP_GUEST_GAME_IDS = ["tap", "frog"];
+    var DP_GUEST_GAME_KEY = "dpGuestGame_v1";
+    function dpGuestIsGuest() { return !dpIsLoggedIn(); }
+    function dpGuestGameId() {
+      try {
+        var g = sessionStorage.getItem(DP_GUEST_GAME_KEY) || "";
+        return DP_GUEST_GAME_IDS.indexOf(g) !== -1 ? g : "";
+      } catch (e) { return ""; }
+    }
+    function dpGuestSetGame(gameId) {
+      try {
+        if (DP_GUEST_GAME_IDS.indexOf(gameId) !== -1) {
+          sessionStorage.setItem(DP_GUEST_GAME_KEY, gameId);
+          if (typeof sbgPick !== "undefined") {
+            sbgPick.world = 1; sbgPick.section = "addition"; sbgPick.game = gameId;
+          }
+          if (typeof fmPick !== "undefined") {
+            fmPick.section = "addition"; fmPick.level = 1; fmPick.mode = "practice";
+          }
+        }
+      } catch (e) {}
+    }
+    function dpGuestClearGame() {
+      try { sessionStorage.removeItem(DP_GUEST_GAME_KEY); } catch (e) {}
+    }
+    window.dpGuestIsGuest = dpGuestIsGuest;
+    window.dpGuestSetGame = dpGuestSetGame;
     function dpGateView(view) {
+      if (view === "guest-demo") return true;
       if (!(view in DP_USE_VIEWS)) return true;
       if (dpIsLoggedIn()) return true;
+      // The 2 guest games enter Strong Base only via Guest Demo
+      // (session flag); a bare #foundation direct URL still asks login.
+      if (view === "foundation" && dpGuestGameId()) return true;
       return dpRequireLogin(view);
     }
     // 3D access flag: main site refreshes this same-origin flag on
@@ -10633,6 +10711,7 @@ if (typeof module !== "undefined" && module.exports) {
       catch (e) { return {}; }
     }
     function fmSaveBest(score) {
+      if (typeof dpGuestIsGuest === "function" && dpGuestIsGuest()) return false; // guest: not saved
       try {
         var all = fmLoadBest(), k = fmBestKey();
         if (typeof dpAdminPreviewActive === "function" && dpAdminPreviewActive()) return false; // preview: not saved
@@ -10674,8 +10753,15 @@ if (typeof module !== "undefined" && module.exports) {
         var m = el.getAttribute("data-fm-mode");
         el.textContent = m === "practice" ? "⭐ 10 Questions" : "⏱️ 60-Second Challenge" + (full ? "" : " 🔒");
       });
+      var guestSb = typeof dpGuestIsGuest === "function" && dpGuestIsGuest();
+      var classicBox = document.querySelector(".sbg-classic");
+      if (classicBox) classicBox.style.display = guestSb ? "none" : "";
       var note = document.getElementById("fmAccessNote");
-      if (note) note.textContent = full
+      if (note && guestSb) {
+        note.textContent = (typeof dpGuestText === "function")
+          ? dpGuestText("gamesDesc") + " " + dpGuestText("notSaved")
+          : "Guest Demo: Tap & Win and Frog Jump only (Level 1, Addition). Score is not saved; everything else needs login.";
+      } else if (note) note.textContent = full
         ? (fmIsSchoolStudent()
             ? "Pick a game. Full Strong Base Maths is free for our school students. 🌟"
             : (typeof isFreeMode === "function" && isFreeMode() &&
@@ -10740,7 +10826,7 @@ if (typeof module !== "undefined" && module.exports) {
       window.scrollTo(0, 0);
     }
     async function fmStart() {
-      if (!dpIsLoggedIn()) { dpRequireLogin("foundation", "foundation"); return; }
+      if (!dpIsLoggedIn()) { dpRequireLogin("foundation", "foundation"); return; } // Classic Practice: login only, not Guest Demo
       // Member entitlement / payment mode may still be loading;
       // check both before gating.
       if (typeof ensurePaymentModeLoaded === "function") {
@@ -11568,6 +11654,7 @@ if (typeof module !== "undefined" && module.exports) {
       catch (e) { return 0; }
     }
     function sbgAddStars(n) {
+      if (typeof dpGuestIsGuest === "function" && dpGuestIsGuest()) return; // guest: stars not saved
       if (typeof dpAdminPreviewActive === "function" && dpAdminPreviewActive()) return; // preview: stars not saved
       try { localStorage.setItem("dpStrongBaseGameStars", String(sbgStarsTotal() + n)); } catch (e) {}
     }
@@ -11656,8 +11743,13 @@ if (typeof module !== "undefined" && module.exports) {
       root.setAttribute("data-sbg-lang", sbgLang());
       root.setAttribute("lang", sbgLang());
       var full = fmHasFullAccess(), t = sbgT();
+      var guestSb = typeof dpGuestIsGuest === "function" && dpGuestIsGuest();
+      if (guestSb) {
+        sbgPick.world = 1; sbgPick.section = "addition";
+        if (["tap", "frog"].indexOf(sbgPick.game) === -1) sbgPick.game = dpGuestGameId() || "tap";
+      }
       var bt = window.sbgBattle;
-      var isBattle = bt && bt.getMode() === "battle";
+      var isBattle = !guestSb && bt && bt.getMode() === "battle";
       if (!sbgWelcomeLine) sbgWelcomeLine = sbgSay("welcome");
       var gamesBlock = isBattle
         ? '<div class="sbg-section-block">' +
@@ -11668,8 +11760,8 @@ if (typeof module !== "undefined" && module.exports) {
           '</div>'
         : '<div class="sbg-section-block">' +
           '<div class="fm-row-label">' + t.pickGame + '</div><div class="sbg-games">' +
-          SBG_GAMES.map(function (g) {
-            var best = sbgGetBest(g.id);
+          SBG_GAMES.filter(function (g) { return !guestSb || ["tap", "frog"].indexOf(g.id) !== -1; }).map(function (g) {
+            var best = guestSb ? 0 : sbgGetBest(g.id);
             var bestChip = best > 0 ? '<span class="sbg-best-chip">🏆 ' + best + '</span>' : '';
             return '<button type="button" class="sbg-game' + (sbgPick.game === g.id ? " sbg-sel" : "") +
               '" aria-pressed="' + (sbgPick.game === g.id) + '" onclick="sbgPickGame(\'' + g.id + '\')">' +
@@ -11689,13 +11781,13 @@ if (typeof module !== "undefined" && module.exports) {
         '</div>' +
         '<div class="sbg-hero-copy">' +
         '<div class="sbg-speech-glass" lang="' + sbgLang() + '" aria-live="polite">' + sbgWelcomeLine + '</div>' +
-        '<div class="sbg-stats">' + (bt ? bt.modeSwitchHtml() : '') +
-        (bt ? bt.diffSwitchHtml() : '') +
-        '<span class="sbg-stat">⭐ ' + t.myStars + ": " + sbgStarsTotal() + "</span></div>" +
+        '<div class="sbg-stats">' + (!guestSb && bt ? bt.modeSwitchHtml() : '') +
+        (!guestSb && bt ? bt.diffSwitchHtml() : '') +
+        (guestSb ? '<span class="sbg-stat">👋 Guest Demo</span>' : '<span class="sbg-stat">⭐ ' + t.myStars + ": " + sbgStarsTotal() + "</span>") + "</div>" +
         '</div></div>' +
         '<div class="sbg-section-block">' +
         '<div class="fm-row-label">' + t.chooseWorld + '</div><div class="sbg-worlds">' +
-        SBG_WORLDS.map(function (w) {
+        SBG_WORLDS.filter(function (w) { return !guestSb || w.level === 1; }).map(function (w) {
           var locked = !full && w.level > 1;
           return '<button type="button" class="sbg-world' + (sbgPick.world === w.level ? " sbg-sel" : "") +
             '" aria-pressed="' + (sbgPick.world === w.level) + '" onclick="sbgPickWorld(' + w.level + ')">' +
@@ -11705,25 +11797,46 @@ if (typeof module !== "undefined" && module.exports) {
         }).join("") + "</div></div>" +
         '<div class="sbg-section-block">' +
         '<div class="fm-row-label">' + t.levelMap + '</div><div class="sbg-map">' +
-        FM_SECTIONS.map(function (sec) {
+        FM_SECTIONS.filter(function (sec) { return !guestSb || sec.id === "addition"; }).map(function (sec) {
           return '<button type="button" class="sbg-stage' + (sbgPick.section === sec.id ? " sbg-sel" : "") +
             '" aria-pressed="' + (sbgPick.section === sec.id) + '" onclick="sbgPickSection(\'' + sec.id + '\')">' +
             '<span class="sbg-sico" aria-hidden="true">' + sec.icon + "</span><span>" + sec.name + "</span></button>";
         }).join("") + "</div></div>" +
                 gamesBlock +
+        (guestSb ? '<div class="sbg-section-block"><p class="lp-note" style="margin:0;color:#e2e8f0;">' +
+          ((typeof dpGuestText === "function") ? dpGuestText("lockedNote") + " " + dpGuestText("loginMore") : "Everything else needs login.") +
+          ' <button type="button" class="lp-btn lp-btn-navy lp-btn-small" onclick="lpGoPortalLogin(\'external\', false, \'foundation\')">' +
+          ((typeof dpGuestText === "function") ? dpGuestText("loginBtn") : "🔐 Login / Register Free") +
+          '</button></p></div>' :
         '<div class="sbg-section-block sbg-3d-beta-block">' +
         '<div class="fm-row-label">🎮 3D Maths Game Beta</div>' +
         '<div class="sbg-cta-row">' +
         '<a class="sb-3d-beta is-lobby" href="3d/vallam-kali.html" onclick="return dpOpen3dBeta(event)">🚤 Vallam Kali (Beta)</a>' +
         '<a class="sb-3d-beta is-lobby" href="3d/patangbaazi.html" onclick="return dpOpen3dBeta(event, \'patangbaazi\')">🪁 Patangbaazi (Beta)</a>' +
-        '</div></div></div>';
+        '</div></div>') + '</div>';
     }
-    function sbgPickWorld(level) { sbgPick.world = level; sbgRender(); }
-    function sbgPickSection(id) { sbgPick.section = id; sbgRender(); }
-    function sbgPickGame(id) { sbgPick.game = id; sbgRender(); }
+    function sbgPickWorld(level) {
+      if (dpGuestIsGuest() && level !== 1) { dpRequireLogin("foundation", "foundation"); return; }
+      sbgPick.world = level; sbgRender();
+    }
+    function sbgPickSection(id) {
+      if (dpGuestIsGuest() && id !== "addition") { dpRequireLogin("foundation", "foundation"); return; }
+      sbgPick.section = id; sbgRender();
+    }
+    function sbgPickGame(id) {
+      if (dpGuestIsGuest() && ["tap", "frog"].indexOf(id) === -1) { dpRequireLogin("foundation", "foundation"); return; }
+      sbgPick.game = id; sbgRender();
+    }
     async function sbgStart() {
       if (window.sbgAudio && typeof window.sbgAudio.unlock === "function") window.sbgAudio.unlock();
-      if (!dpIsLoggedIn()) { dpRequireLogin("foundation", "foundation"); return; }
+      if (!dpIsLoggedIn()) {
+        // Guest Demo: exactly Tap & Win / Frog Jump, Level 1, Addition,
+        // single player. Battle (2-player/computer) stays login-only.
+        var guestOk = ["tap", "frog"].indexOf(sbgPick.game) !== -1 &&
+          sbgPick.world === 1 && sbgPick.section === "addition" &&
+          !(window.sbgBattle && window.sbgBattle.getMode() === "battle");
+        if (!guestOk) { dpRequireLogin("foundation", "foundation"); return; }
+      }
       if (window.sbgBattle && window.sbgBattle.getMode() === "battle") {
         if (sbgPick.world > 1 && !fmHasFullAccess()) { fmShowLocked(); return; }
         window.sbgBattle.start();
@@ -11733,7 +11846,7 @@ if (typeof module !== "undefined" && module.exports) {
       if (typeof ensureMemberEntitlementLoaded === "function") { try { await ensureMemberEntitlementLoaded(); } catch (e) {} }
       // Same gate as classic practice: login required, Level 1 free for members;
       // Levels 2-3 need bundle / school PIN / Free Mode member.
-      if (!fmHasFullAccess() && !fmPreviewAllowed(sbgPick.world, "practice")) { fmShowLocked(); return; }
+      if (dpIsLoggedIn() && !fmHasFullAccess() && !fmPreviewAllowed(sbgPick.world, "practice")) { fmShowLocked(); return; }
       fmStopGame(true);
       sbgState = { world: sbgPick.world, section: sbgPick.section, game: sbgPick.game,
                    index: 0, score: 0, streak: 0, bestStreak: 0, hearts: 3, locked: false, q: null,
@@ -11767,6 +11880,7 @@ if (typeof module !== "undefined" && module.exports) {
       return isFinite(v) && v > 0 ? Math.floor(v) : 0;
     }
     function sbgSaveBest(gameId, score) {
+      if (typeof dpGuestIsGuest === "function" && dpGuestIsGuest()) return; // guest: not saved
       var m = sbgReadBestMap();
       m[gameId] = Math.floor(score);
       try { localStorage.setItem(SBG_BEST_KEY, JSON.stringify(m)); } catch (e) {}
@@ -12550,8 +12664,9 @@ if (typeof module !== "undefined" && module.exports) {
       var st = sbgState;
       if (!st) return;
       sbgStopLoops();
-      var prevBest = sbgGetBest(st.game);
-      var isNewBest = st.score > 0 && st.score > prevBest;
+      var guestFin = typeof dpGuestIsGuest === "function" && dpGuestIsGuest();
+      var prevBest = guestFin ? 0 : sbgGetBest(st.game);
+      var isNewBest = !guestFin && st.score > 0 && st.score > prevBest;
       if (isNewBest) sbgSaveBest(st.game, st.score);
       var best = isNewBest ? st.score : prevBest;
       var stars = st.score >= 9 ? 3 : (st.score >= 7 ? 2 : 1);
@@ -12599,9 +12714,11 @@ if (typeof module !== "undefined" && module.exports) {
         "⭐".repeat(stars) + "☆".repeat(3 - stars) + "</div>" +
         '<div class="lp-score-big">' + fin.score + ' / 10</div>' +
         '<p class="fm-result-msg">' +
-        bestLabel + "<strong>" + fin.best + "</strong><br/>" +
-        (fin.bestStreak >= 3 ? "🔥 " + sbgFill(t.bestStreak, { n: fin.bestStreak }) + "<br/>" : "") +
-        "⭐ " + sbgFill(t.myStarsDevice, { n: sbgStarsTotal() }) + "</p>" +
+        ((typeof dpGuestIsGuest === "function" && dpGuestIsGuest())
+          ? ((typeof dpGuestText === "function") ? dpGuestText("resultMsg") : "This score was not saved. Login free to save scores and play all games.") + "<br/>"
+          : bestLabel + "<strong>" + fin.best + "</strong><br/>" +
+            (fin.bestStreak >= 3 ? "🔥 " + sbgFill(t.bestStreak, { n: fin.bestStreak }) + "<br/>" : "") +
+            "⭐ " + sbgFill(t.myStarsDevice, { n: sbgStarsTotal() })) + "</p>" +
         '<div class="fm-result-btns">' +
         '<button type="button" class="lp-btn lp-btn-primary" onclick="sbgStart()">▶ ' + t.playAgain + "</button>" +
         '<button type="button" class="lp-btn lp-btn-navy" onclick="sbgQuit()">' + t.chooseAnother + "</button>" +
@@ -13047,6 +13164,7 @@ if (typeof module !== "undefined" && module.exports) {
     }
     rqRenderStart();
   </script>
+  <script src="guest-demo.js?v=20261230-guestdemo1" defer></script>
   <script src="polish.js?v=20261227-layouttext1" defer></script>
   <script src="i18n.js?v=20261229-languages8" defer></script>
   <!-- Section scripts (Kerala PSC/SCERT, Strong Base games, study guides,
