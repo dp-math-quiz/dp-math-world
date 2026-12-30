@@ -56,6 +56,7 @@
     } catch (e) { if (fallbackFn) fallbackFn(); return false; }
   }
   var ALL_CLIPS = ['countdown-1','countdown-2','countdown-3','countdown-go','new-best','nice-catch','p1-wins','p2-wins','praise-1','praise-2','streak','hero-catcher','hero-buddy','hero-frog'];
+  var EXT_CLIPS = ALL_CLIPS.concat(['praise-3','praise-4','nice-catch-2','streak-2']);
   var VOICE_MANIFEST = {
     ml: ALL_CLIPS,
     en: ALL_CLIPS,
@@ -63,7 +64,8 @@
     ta: ALL_CLIPS,
     te: ALL_CLIPS
   };
-  var AUDIO_VER = '20261227-voiceclean1';
+  var AUDIO_VER = '20261230-antirepeat1';
+  var lastPickedClip = {};
   var mp3Cache = {};
   var activeVoiceEl = null;
   var unlocked = false;
@@ -130,14 +132,27 @@
       return false;
     }
   }
+  function pickNoRepeat(lang, slot, candidates) {
+    var avail = VOICE_MANIFEST[lang] || [];
+    var pool = candidates.filter(function (c) { return avail.indexOf(c) !== -1; });
+    if (!pool.length) return null;
+    if (pool.length === 1) return pool[0];
+    var key = lang + ':' + slot;
+    var last = lastPickedClip[key];
+    var filtered = pool.filter(function (c) { return c !== last; });
+    var chosen = filtered[Math.floor(Math.random() * filtered.length)] || pool[0];
+    lastPickedClip[key] = chosen;
+    return chosen;
+  }
   function playCheer(kind, streak, fallbackText) {
     if (!soundOn()) return false;
-    var clip = 'praise-1';
-    if (kind === 'newbest') clip = 'new-best';
-    else if (kind === 'catch') clip = 'nice-catch';
-    else if (streak >= 3) clip = 'streak';
-    else clip = Math.random() < 0.5 ? 'praise-1' : 'praise-2';
-    return playVoiceClip(clip, fallbackText);
+    var lang = typeof global.sbgLang === 'function' ? global.sbgLang() : 'en';
+    var clip = null;
+    if (kind === 'newbest') clip = pickNoRepeat(lang, 'newbest', ['new-best']);
+    else if (kind === 'catch') clip = pickNoRepeat(lang, 'catch', ['nice-catch', 'nice-catch-2']);
+    else if (streak >= 3) clip = pickNoRepeat(lang, 'streak', ['streak', 'streak-2']);
+    else clip = pickNoRepeat(lang, 'praise', ['praise-1', 'praise-2', 'praise-3', 'praise-4']);
+    return clip ? playVoiceClip(clip, fallbackText) : false;
   }
 
   function soundOn() {
