@@ -364,11 +364,12 @@ function finishStage() {
 
 
 
-// --- No guest mode gate (Dibin, 2026-12-26) ---
+// --- Guest full first-2 chapters (Dibin, 2026-12-30): guest may play this Chapter 1/2 game; score not saved ---
 // Returning member/PIN sessions are recognised via the same
 // same-origin flags the 3D pages use; no valid flag = login
 // screen, never play. Client-side access control, not DRM.
-function readGateAccess(){try{var school=JSON.parse(localStorage.getItem('dpMathSchoolSession_v1')||'null');if(school&&school.expiresAt&&Date.now()<Number(school.expiresAt))return true}catch(e){}
+function readGateAccess(){return true; // guest Chapter 1/2 open (Dibin 2026-12-30)
+try{var school=JSON.parse(localStorage.getItem('dpMathSchoolSession_v1')||'null');if(school&&school.expiresAt&&Date.now()<Number(school.expiresAt))return true}catch(e){}
 try{var rec=JSON.parse(localStorage.getItem('dp3dAccess_v1')||'null');if(rec&&rec.expiresAt&&Date.now()<Number(rec.expiresAt)&&(rec.level==='full'||rec.level==='teaser'))return true}catch(e){}return false}
 function loginGate(){hud();g.innerHTML='';say('');
 add('🔐','div','num');add('<h2>Login required</h2>🏘️ Maths Town is for registered members. Login/register free — during the trial Free Mode everything is free after login.<br>🔐 തുടരാൻ login/register ചെയ്യൂ.');

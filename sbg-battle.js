@@ -175,7 +175,8 @@
 
   function battleCardsHtml() {
     var t = T();
-    return '<div class="sbg-battle-grid">' + BATTLE_GAMES.map(function (g) {
+    var guestBt = typeof global.dpGuestIsGuest === 'function' && global.dpGuestIsGuest();
+    return '<div class="sbg-battle-grid">' + BATTLE_GAMES.filter(function (g) { return !guestBt || g.id === 'boat'; }).map(function (g) {
       var sel = pickedGame === g.id;
       var thumbMap = {
         boat: 'images/bt-boat-blue-3d.png',
@@ -237,6 +238,10 @@
     if (typeof global.sbgRender === 'function') global.sbgRender();
   }
   function pickGame(id) {
+    if (typeof global.dpGuestIsGuest === 'function' && global.dpGuestIsGuest() && id !== 'boat') {
+      if (typeof global.dpRequireLogin === 'function') global.dpRequireLogin('foundation', 'foundation');
+      return;
+    }
     pickedGame = id;
     if (typeof global.sbgRender === 'function') global.sbgRender();
   }
@@ -586,9 +591,10 @@
   }
 
   function start(gameId) {
-    // Guest Demo is single-player Tap & Win / Frog Jump only:
-    // 2-Player Battle and computer opponent stay login-only.
-    if (typeof global.dpGuestIsGuest === 'function' && global.dpGuestIsGuest()) {
+    // Guest Demo: Vallam Kali battle only (2-Player same device +
+    // computer opponent, Addition); other battle games login-only.
+    if (typeof global.dpGuestIsGuest === 'function' && global.dpGuestIsGuest() &&
+        (gameId || pickedGame || 'boat') !== 'boat') {
       if (typeof global.dpRequireLogin === 'function') global.dpRequireLogin('foundation', 'foundation');
       return;
     }
