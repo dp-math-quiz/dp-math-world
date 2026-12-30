@@ -1803,13 +1803,16 @@ html[data-theme="dark"] #foundationMaths .sb-caption{color:#cbd5e1!important}
   body.sbg-fullscreen #sbgTopBar #sbgTopSoundBtn{order:4;margin-left:0!important;flex-shrink:0!important}
   body.sbg-fullscreen #sbgTopBar #sbgEndGameBtn{order:5;padding:0 .5rem!important;font-size:.72rem!important;flex-shrink:0!important}
   body.sbg-fullscreen #sbgTopBar .sbg-top-lang{
-    order:10!important;flex:1 0 100%!important;width:100%!important;
-    display:flex!important;flex-direction:row!important;justify-content:space-between!important;
-    gap:.18rem!important;padding:2px!important;
+    order:10!important;flex:1 0 100%!important;width:100%!important;max-width:100%!important;
+    display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+    justify-content:flex-start!important;gap:.32rem!important;padding:2px 2px 4px!important;
+    overflow-x:auto!important;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+    box-sizing:border-box!important;
   }
+  body.sbg-fullscreen #sbgTopBar .sbg-top-lang::-webkit-scrollbar{display:none}
   body.sbg-fullscreen #sbgTopBar .sbg-top-lang button{
-    flex:1 1 0!important;min-width:0!important;padding:0 .2rem!important;
-    font-size:.72rem!important;text-align:center!important;white-space:nowrap!important;
+    flex:0 0 auto!important;min-width:max-content!important;padding:.2rem .66rem!important;
+    font-size:.76rem!important;text-align:center!important;white-space:nowrap!important;
   }
 
   /* 5. Mobile gameplay stack — Next button, hint text, arena & arrow buttons ALL clear! */
@@ -3177,81 +3180,3 @@ html:not([data-theme="light"]) .kh-opt{background:#1e293b;border-color:rgba(255,
 .sbg-opp-switch{margin-top:10px}
 .bt-pad.is-bot .bt-key{opacity:.45;cursor:not-allowed}
 .bt-bot-thinking{font-size:.78rem;font-weight:800;color:#fde047;text-align:center;min-height:1em}
-
-
-/* =====================================================================
-   STRONG BASE CONTRAST FIX (20261227-sbcontrast1, Dibin screenshot)
-   Fullscreen Strong Base is always the dark Velvet Midnight stage,
-   whichever site theme is chosen. Classic Practice / locked /
-   classic finish text was navy/slate on that stage (unreadable).
-   Direct-on-stage text is now premium light; light game themes keep
-   navy text, dark game themes keep cream text - in both site themes.
-   ===================================================================== */
-/* Classic player / locked / classic finish: direct children of
-   #fmPlayer sit on the dark stage (single games have .sbg-play). */
-body.sbg-fullscreen #fmPlayer>.fm-play-head{color:#f8fafc!important}
-body.sbg-fullscreen #fmPlayer>.fm-question{
-  color:#ffffff!important;text-shadow:0 3px 18px rgba(56,189,248,.45)}
-body.sbg-fullscreen #fmPlayer>.fm-feedback{color:#e2e8f0}
-body.sbg-fullscreen #fmPlayer>.fm-feedback.fm-good{color:#4ade80!important}
-body.sbg-fullscreen #fmPlayer>.fm-feedback.fm-try{color:#fbbf24!important}
-body.sbg-fullscreen #fmPlayer>.fm-stars{color:#fde68a}
-body.sbg-fullscreen #fmPlayer>.lp-score-big{
-  color:#facc15!important;text-shadow:0 2px 14px rgba(250,204,21,.45)}
-body.sbg-fullscreen #fmPlayer>.fm-result-msg{color:#e2e8f0!important}
-body.sbg-fullscreen #fmPlayer>.fm-result-btns .lp-btn-ghost{
-  color:#ffffff!important;border-color:rgba(255,255,255,.6)!important;
-  background:rgba(255,255,255,.08)!important}
-body.sbg-fullscreen #fmPlayer>.fm-result-btns .lp-btn-navy{
-  background:linear-gradient(135deg,#1e3a8a,#2563eb)!important;
-  border:1px solid rgba(147,197,253,.65)!important;color:#ffffff!important}
-body.sbg-fullscreen #fmPlayer .fm-next{
-  background:linear-gradient(135deg,#2563eb,#1d4ed8)!important;color:#ffffff!important;
-  border:1.5px solid rgba(147,197,253,.7)!important;
-  box-shadow:0 6px 18px rgba(37,99,235,.45)}
-/* Premium glass panel behind the classic screens (progressive:
-   without :has the light text above still reads on the dark stage). */
-body.sbg-fullscreen #fmPlayer:not(:has(.sbg-play)):not(:has(.bt-stage)){
-  max-width:44rem;width:100%;margin:auto;padding:1.1rem 1rem 1.3rem;
-  border-radius:22px;border:1px solid rgba(250,204,21,.35);
-  background:linear-gradient(160deg,rgba(30,41,59,.72),rgba(15,23,42,.82));
-  box-shadow:0 18px 44px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14)}
-/* Lobby text that sits directly on the dark stage. */
-body.sbg-fullscreen .fm-best{color:#cbd5e1!important}
-body.sbg-fullscreen #fmBundleNote{color:#cbd5e1!important}
-body.sbg-fullscreen .sbg-classic .fm-row-label{color:#f5c563!important}
-body.sbg-fullscreen .sbg-classic summary{color:#cbd5e1!important}
-body.sbg-fullscreen .sbg-char small{color:#cbd5e1!important}
-/* Speed-timer number follows the GAME theme, not the site theme. */
-.sbg-balloon-theme .sbg-qtimer-num,.sbg-tap-theme .sbg-qtimer-num,
-.sbg-frog-theme .sbg-qtimer-num,.sbg-shop-theme .sbg-qtimer-num,
-.sbg-play:not(.sbg-treasure-theme):not(.sbg-shoot-theme):not(.sbg-rk-theme) .sbg-qtimer-num{
-  color:#1e3a8a!important}
-.sbg-treasure-theme .sbg-qtimer-num,.sbg-shoot-theme .sbg-qtimer-num,
-.sbg-rk-theme .sbg-qtimer-num{color:#fde68a!important}
-.sbg-play .sbg-qtimer-num.is-danger{color:#dc2626!important}
-.sbg-treasure-theme .sbg-qtimer-num.is-danger,
-.sbg-shoot-theme .sbg-qtimer-num.is-danger,
-.sbg-rk-theme .sbg-qtimer-num.is-danger{color:#f87171!important}
-/* Correct/try feedback keeps its meaning on dark game themes too. */
-.sbg-treasure-theme .fm-feedback.fm-good,.sbg-shoot-theme .fm-feedback.fm-good,
-.sbg-rk-theme .fm-feedback.fm-good{color:#4ade80!important}
-.sbg-treasure-theme .fm-feedback.fm-try,.sbg-shoot-theme .fm-feedback.fm-try,
-.sbg-rk-theme .fm-feedback.fm-try{color:#fbbf24!important}
-/* Selected lobby cards: white text needs a deeper gradient end. */
-body.sbg-fullscreen .sbg-stage.sbg-sel{
-  background:linear-gradient(180deg,#0284c7 0%,#075985 100%)!important}
-body.sbg-fullscreen .sbg-game.sbg-sel{
-  background:linear-gradient(180deg,#059669 0%,#065f46 100%)!important}
-.sbg-battle-card.sbg-sel span:last-child{
-  color:#ffffff!important;text-shadow:0 1px 3px rgba(124,45,18,.65)}
-.sbg-mode-switch button.is-active,.sbg-diff-switch button.is-active{
-  text-shadow:0 1px 3px rgba(0,0,0,.45)}
-/* Small text on bright/dark arena art. */
-.sbg-rk-meter span{color:#e2e8f0!important}
-.sbg-rk-meter span.is-lit{color:#1a1002!important}
-.bt-gilli-ticks{color:#ffffff!important;text-shadow:0 1px 4px rgba(69,26,3,.85)}
-.sbg-tray-empty{color:#64748b!important}
-.sbg-note.n-100,.sbg-note.n-50,.sbg-note.n-10{
-  text-shadow:0 1px 3px rgba(0,0,0,.5)}
-.sbg-hd-balloon,.sbg-hd-tap{text-shadow:0 2px 4px rgba(0,0,0,.35)}
