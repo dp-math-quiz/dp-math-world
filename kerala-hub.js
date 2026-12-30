@@ -621,11 +621,22 @@
               '<button type="button" class="kh-tab kh-tab-med' + (isMl ? ' is-active' : '') + '" lang="ml" onclick="window.khScertMedium(\'ml\')">മലയാളം മീഡിയം</button>' +
             '</div>' +
           '</div>' +
-          (window.KERALA_GEN
-            ? '<div class="kh-gen-row"><button type="button" class="kh-gen-btn" onclick="window.khScertStartGen()">' +
-                (scertUnlocked ? (isMl ? '♾️ അനന്തമായ പ്രാക്ടീസ് (പുതിയ ചോദ്യങ്ങൾ!)' : '♾️ Unlimited Practice (New Questions!)') : (isMl ? '🔒 അനന്തമായ പ്രാക്ടീസ് (' + (isKhFreeMode() ? 'ലോഗിൻ ചെയ്യൂ' : '₹29/മാസം') + ')' : '🔒 Unlimited Practice (' + (isKhFreeMode() ? 'Login Free' : '₹29/month') + ')')) +
-              '</button></div>'
-            : '') +
+          '<div class="kh-gen-row" style="display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;">' +
+            '<button type="button" class="kh-gen-btn" style="background:linear-gradient(135deg,#0f234c,#1e3a8a);border-color:#f59e0b;color:#fde68a;" onclick="window.khScertStartMock()">' +
+              (scertUnlocked
+                ? (gKey === 'sslc'
+                    ? (isMl ? '🏆 SSLC ബോർഡ് മോക്ക് പരീക്ഷ (40 Qs · 13 അദ്ധ്യായങ്ങൾ)' : '🏆 SSLC Board Mock (40 Qs · All 13 Ch)')
+                    : (isMl ? '🏆 സമ്പൂർണ്ണ മോക്ക് പരീക്ഷ (30 Qs · 15 അദ്ധ്യായങ്ങൾ)' : '🏆 Full-Syllabus Mock (30 Qs · All 15 Ch)'))
+                : (gKey === 'sslc'
+                    ? (isMl ? '🔒 SSLC ബോർഡ് മോക്ക് (' + (isKhFreeMode() ? 'ലോഗിൻ ചെയ്യൂ' : '₹29/മാസം') + ')' : '🔒 SSLC Board Mock (' + (isKhFreeMode() ? 'Login Free' : '₹29/month') + ')')
+                    : (isMl ? '🔒 സമ്പൂർണ്ണ മോക്ക് (' + (isKhFreeMode() ? 'ലോഗിൻ ചെയ്യൂ' : '₹29/മാസം') + ')' : '🔒 Full-Syllabus Mock (' + (isKhFreeMode() ? 'Login Free' : '₹29/month') + ')'))) +
+            '</button>' +
+            (window.KERALA_GEN
+              ? '<button type="button" class="kh-gen-btn" onclick="window.khScertStartGen()">' +
+                  (scertUnlocked ? (isMl ? '♾️ അനന്തമായ പ്രാക്ടീസ് (പുതിയ ചോദ്യങ്ങൾ!)' : '♾️ Unlimited Practice (New Questions!)') : (isMl ? '🔒 അനന്തമായ പ്രാക്ടീസ് (' + (isKhFreeMode() ? 'ലോഗിൻ ചെയ്യൂ' : '₹29/മാസം') + ')' : '🔒 Unlimited Practice (' + (isKhFreeMode() ? 'Login Free' : '₹29/month') + ')')) +
+                '</button>'
+              : '') +
+          '</div>' +
         '</div>' +
         '<div class="kh-grid">' +
           g.chapters.map(function (c, cIdx) {
@@ -645,12 +656,15 @@
     }
 
     var isGen = state.scert.chapterId === '__gen__';
-    var chFull = isGen ? null : getScertChapter(gKey, state.scert.chapterId);
+    var isMock = state.scert.chapterId === '__mock__';
+    var chFull = (isGen || isMock) ? null : getScertChapter(gKey, state.scert.chapterId);
     var ch = isGen
       ? { id: '__gen__', name: isMl ? 'അനന്തമായ പ്രാക്ടീസ്' : 'Unlimited Practice', ml: 'അനന്തമായ പ്രാക്ടീസ്', qs: state.scert.customQs || [] }
-      : (chFull && state.scert.sessionQs
-          ? { id: chFull.id, name: chFull.name, ml: chFull.ml, qs: state.scert.sessionQs }
-          : chFull);
+      : isMock
+        ? { id: '__mock__', name: gKey === 'sslc' ? 'SSLC Board Mock (40 Qs)' : 'Full-Syllabus Mock (30 Qs)', ml: gKey === 'sslc' ? 'SSLC ബോർഡ് മോക്ക് (40 Qs)' : 'സമ്പൂർണ്ണ മോക്ക് (30 Qs)', qs: state.scert.customQs || [] }
+        : (chFull && state.scert.sessionQs
+            ? { id: chFull.id, name: chFull.name, ml: chFull.ml, qs: state.scert.sessionQs }
+            : chFull);
     if (!ch || !ch.qs.length) { state.scert.chapterId = null; renderScert(); return; }
 
     if (state.scert.showNotes && !isGen) {
@@ -718,7 +732,7 @@
     }
 
     var baseQ = ch.qs[state.scert.idx];
-    var mlQ = (!isGen && isMl && mlMap[ch.id] && mlMap[ch.id][state.scert.idx]) ? mlMap[ch.id][state.scert.idx] : null;
+    var mlQ = (isMl && baseQ._ml) ? baseQ._ml : ((!isGen && !isMock && isMl && mlMap[ch.id] && mlMap[ch.id][state.scert.idx]) ? mlMap[ch.id][state.scert.idx] : null);
     var qText = mlQ ? mlQ.q : baseQ.q;
     var rawOpts = mlQ ? mlQ.o : baseQ.o;
     var perm = (state.scert.sessionPerms && state.scert.sessionPerms[state.scert.idx]) || [0, 1, 2, 3];
@@ -795,6 +809,7 @@
   };
   window.khScertStart = async function (id) {
     if (id === '__gen__') { window.khScertStartGen(); return; }
+    if (id === '__mock__') { window.khScertStartMock(); return; }
     var g = window.KERALA_SCERT_DATA && window.KERALA_SCERT_DATA.grades[state.scert.grade];
     if (!khScertUnlocked(state.scert.grade) && g && khSubjectIndex(g.chapters, id) >= 2) {
       khPromptUnlock(state.scert.medium === 'ml', 'kerala-scert');
@@ -817,9 +832,46 @@
     state.scert.idx = 0; state.scert.picked = null; state.scert.correct = 0; state.scert.done = false;
     renderScert();
   };
+  function shuffleList(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  window.khScertStartMock = function () {
+    var gKey = state.scert.grade;
+    if (!khScertUnlocked(gKey)) { khPromptUnlock(state.scert.medium === 'ml', 'kerala-scert'); return; }
+    var d = window.KERALA_SCERT_DATA;
+    var g = d && d.grades && d.grades[gKey];
+    if (!g || !g.chapters || !g.chapters.length) return;
+    var mlMap = window.KERALA_SCERT_ML || {};
+    var perCh = gKey === 'sslc' ? 3 : 2;
+    var target = gKey === 'sslc' ? 40 : 30;
+    var picked = [], leftover = [];
+    g.chapters.forEach(function (c) {
+      var mArr = mlMap[c.id] || [];
+      var items = c.qs.map(function (q, qi) {
+        return { q: q.q, o: q.o, a: q.a, e: q.e, _ml: mArr[qi] || null };
+      });
+      var sh = shuffleList(items);
+      sh.slice(0, perCh).forEach(function (x) { picked.push(x); });
+      sh.slice(perCh).forEach(function (x) { leftover.push(x); });
+    });
+    if (picked.length < target && leftover.length) {
+      shuffleList(leftover).slice(0, target - picked.length).forEach(function (x) { picked.push(x); });
+    }
+    picked = shuffleList(picked).slice(0, target);
+    state.scert.chapterId = '__mock__'; state.scert.sessionQs = null;
+    state.scert.customQs = picked;
+    state.scert.sessionPerms = picked.map(function (q) { return makePerm(q.o.length); });
+    state.scert.idx = 0; state.scert.picked = null; state.scert.correct = 0; state.scert.done = false;
+    renderScert();
+  };
   window.khScertPick = function (i) {
     if (state.scert.picked !== null) return;
-    var ch = state.scert.chapterId === '__gen__' ? { qs: state.scert.customQs || [] }
+    var ch = (state.scert.chapterId === '__gen__' || state.scert.chapterId === '__mock__') ? { qs: state.scert.customQs || [] }
       : { qs: state.scert.sessionQs || (getScertChapter(state.scert.grade, state.scert.chapterId) || {}).qs || [] };
     if (!ch || !ch.qs[state.scert.idx]) return;
     var perm = (state.scert.sessionPerms && state.scert.sessionPerms[state.scert.idx]) || [0, 1, 2, 3];
@@ -829,7 +881,7 @@
     renderScert();
   };
   window.khScertNext = function () {
-    var ch = state.scert.chapterId === '__gen__' ? { qs: state.scert.customQs || [] }
+    var ch = (state.scert.chapterId === '__gen__' || state.scert.chapterId === '__mock__') ? { qs: state.scert.customQs || [] }
       : { qs: state.scert.sessionQs || (getScertChapter(state.scert.grade, state.scert.chapterId) || {}).qs || [] };
     if (!ch) return;
     if (state.scert.idx + 1 >= ch.qs.length) state.scert.done = true;
