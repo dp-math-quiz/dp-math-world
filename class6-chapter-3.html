@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Class 6 Chapter 3: Number Play — Kaprekar's Bazaar &amp; Magic Vault | DP MATH WORLD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Manjari:wght@400;700&display=swap" rel="stylesheet">
+<meta name="robots" content="noindex">
+<meta name="description" content="An interactive 8-language Indian game for CBSE Class 6 Chapter 3 Number Play: Supercells, Estimation, Palindromes, Kaprekar's 6174 Vault, Collatz steps, Clock & Calendar.">
+<link rel="stylesheet" href="town-shell.css?v=20261230-class6ch3"><script>try{var dpT=localStorage.getItem('dpMathTheme');document.documentElement.dataset.theme=(dpT==='light'||dpT==='dark')?dpT:'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<style>
+:root{color-scheme:dark;--ink:#f8fafc;--mut:#b6c2e2;--card:#141236;--panel:rgba(255,255,255,.06);--panel2:rgba(255,255,255,.10);--line:rgba(255,255,255,.14);--bar:rgba(13,18,48,.88);--glass:rgba(20,26,64,.78);--glass2:rgba(255,255,255,.08);--acc:#a78bfa;--cueBg:rgba(167,139,250,.14);--cueBd:rgba(167,139,250,.45);--grad:linear-gradient(90deg,#a855f7,#ec4899,#f59e0b,#10b981)}
+:root[data-theme=light]{color-scheme:light;--ink:#0f172a;--mut:#475569;--card:#ffffff;--panel:#f8fafc;--panel2:#f3e8ff;--line:rgba(15,23,42,.12);--bar:#ffffff;--glass:rgba(255,255,255,.94);--glass2:#f1f5f9;--acc:#7c3aed;--cueBg:#faf5ff;--cueBd:#c4b5fd}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;color:var(--ink);font:16px/1.5 "Plus Jakarta Sans","Manjari",system-ui,sans-serif;text-align:center;
+  background:radial-gradient(900px 520px at 12% -10%,rgba(168,85,247,.32),transparent 60%),radial-gradient(800px 480px at 90% 0%,rgba(236,72,153,.24),transparent 60%),linear-gradient(180deg,#0c0824,#16103a 55%,#0f132e)}
+:root[data-theme=light] body{
+  background:radial-gradient(900px 520px at 12% -10%,rgba(168,85,247,.18),transparent 60%),radial-gradient(800px 480px at 90% 0%,rgba(245,158,11,.15),transparent 60%),linear-gradient(180deg,#faf5ff,#f8fafc 52%,#fffbeb)}
+main{max-width:960px;margin:auto;padding:12px 12px 26px}
+.navrow{display:flex;gap:8px;justify-content:space-between;align-items:center;margin:8px 0;flex-wrap:wrap}
+.navrow a,.navrow button{background:var(--glass);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-weight:800;font-size:.9rem;text-decoration:none;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:5px;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.dp-langbar{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:4px 2px 6px;margin:4px 0 8px}
+.dp-langbar::-webkit-scrollbar{display:none}
+.dp-langbar button{flex:0 0 auto;min-width:max-content;border:1.5px solid var(--line);background:var(--glass);color:var(--ink);border-radius:999px;padding:5px 12px;font:700 .82rem "Plus Jakarta Sans","Manjari",system-ui;cursor:pointer;white-space:nowrap;transition:all .14s}
+.dp-langbar button.sel{background:linear-gradient(135deg,#a855f7,#ec4899);color:#fff;border-color:#9333ea;box-shadow:0 4px 12px rgba(147,51,234,.35)}
+.dp-howto{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin:0 0 10px;text-align:left;box-shadow:0 8px 22px rgba(0,0,0,.08)}
+.dp-howto summary{cursor:pointer;font-weight:800;font-size:.95rem;color:var(--ink)}
+.dp-howto ul{margin:.55rem 0 .2rem;padding-left:18px;font-size:.92rem;color:var(--ink)}
+.dp-howto li{margin:.25rem 0;font-weight:600}
+#stage{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 12px 16px;box-shadow:0 18px 46px rgba(10,16,60,.22);position:relative;overflow:hidden;text-align:left}
+#stage:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--grad)}
+.dp-shell{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.dp-shell{grid-template-columns:380px minmax(0,1fr);gap:20px;padding:6px 4px 2px}}
+.dp-canvas-wrap{display:flex;justify-content:center;align-items:center}
+canvas{display:block;width:100%;max-width:380px;height:auto;aspect-ratio:360/520;touch-action:none;border-radius:16px;border:1px solid var(--line);box-shadow:0 10px 28px rgba(0,0,0,.18)}
+.dp-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.dp-stats-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 12px;font-weight:800;font-size:.88rem;color:var(--ink)}
+.dp-cue{background:var(--cueBg);border:1.5px solid var(--cueBd);border-radius:14px;padding:9px 12px;font-weight:700;font-size:.96rem;line-height:1.45;color:var(--ink);text-align:left}
+#ui{display:flex;flex-direction:column;gap:8px;min-width:0}
+.dp-btn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dp-btn-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dp-btn-grid.cols-1{grid-template-columns:1fr}
+@media(max-width:420px){.dp-btn-grid.cols-3{gap:6px}}
+button.gbtn{font:800 .95rem "Plus Jakarta Sans","Manjari",system-ui;border:0;border-bottom:4px solid #6d28d9;border-radius:13px;background:linear-gradient(180deg,#c4b5fd,#8b5cf6);color:#1e1b4b;padding:10px 10px;touch-action:manipulation;cursor:pointer;transition:transform .08s,filter .12s;min-height:48px;display:flex;align-items:center;justify-content:center;gap:5px;text-align:center}
+button.gbtn:hover{filter:brightness(1.06)}
+button.gbtn:active{transform:translateY(2px)}
+button.gbtn.ok{background:linear-gradient(180deg,#4ade80,#16a34a);color:#052e16;border-bottom-color:#15803d}
+button.gbtn.amb{background:linear-gradient(180deg,#fcd34d,#f59e0b);color:#1f2937;border-bottom-color:#b45309}
+button.gbtn.sec{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-bottom:3px solid rgba(15,23,42,.22)}
+button.stageCard{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:11px 13px;border-radius:14px;border:1px solid var(--line);border-bottom:4px solid #7c3aed;background:linear-gradient(135deg,#f3e8ff,#e9d5ff);color:#1e1b4b;cursor:pointer;transition:transform .08s;font-family:inherit}
+:root[data-theme=dark] button.stageCard{background:linear-gradient(135deg,rgba(168,85,247,.20),rgba(236,72,153,.14));color:#f8fafc;border-color:rgba(196,181,253,.35);border-bottom-color:#7c3aed}
+button.stageCard.done{background:linear-gradient(135deg,#dcfce7,#86efac);color:#052e16;border-bottom-color:#15803d}
+:root[data-theme=dark] button.stageCard.done{background:linear-gradient(135deg,rgba(34,197,94,.24),rgba(16,185,129,.16));color:#ecfdf5;border-color:rgba(74,222,128,.4);border-bottom-color:#16a34a}
+button.stageCard.locked{opacity:.58;background:var(--panel);color:var(--mut);border-color:var(--line);border-bottom-color:rgba(15,23,42,.2)}
+button.stageCard:active{transform:translateY(2px)}
+.st-main{display:flex;flex-direction:column;gap:2px;min-width:0}
+.st-title{font-weight:800;font-size:.96rem;line-height:1.25}
+.st-sub{font-weight:700;font-size:.78rem;opacity:.82}
+.st-badge{flex:0 0 auto;font-weight:800;font-size:.9rem;white-space:nowrap}
+.dp-quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.dp-quick button{flex:1 1 110px;min-height:40px;font-size:.86rem;padding:7px 10px}
+.info-box{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:13px 15px;line-height:1.55;font-size:.95rem}
+.info-box h2{margin:0 0 .45rem;font-size:1.15rem;color:var(--acc)}
+.info-box p{margin:.35rem 0;font-weight:700}
+</style></head><body><main>
+<div class="dp-brand"><img src="images/dp-logo.svg" alt="DP MATH WORLD logo"><span><span class="dp-brand-name">DP MATH WORLD</span><br><span class="dp-brand-sub">🏘️ Maths Town · Maths Made Easy</span></span><button type="button" class="dp-theme-btn" aria-label="Switch theme">☀️</button></div>
+<div class="navrow"><a href="./#portal">← Class 6 Chapters</a><button type="button" id="dpMuteBtn" aria-label="Sound on or off">🔊</button></div>
+<div class="dp-langbar" id="dpLangBar" role="group" aria-label="Game instruction language"></div>
+<details class="dp-howto" id="dpHowTo"></details>
+
+<div id="stage">
+  <div class="dp-shell">
+    <div class="dp-canvas-wrap"><canvas id="c" width="360" height="520"></canvas></div>
+    <div class="dp-side">
+      <div class="dp-stats-bar" id="dpStatsBar"></div>
+      <div class="dp-cue" id="dpCue"></div>
+      <div id="ui"></div>
+      <div class="dp-quick" id="dpQuickBar" style="display:none"></div>
+    </div>
+  </div>
+</div>
+
+<div class="navrow"><a href="./#portal">← Class 6 Chapters</a><a href="./">🏠 DP MATH WORLD Home</a></div>
+</main>
+<script>
+(function(){
+"use strict";
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const ui = document.getElementById('ui'), cueEl = document.getElementById('dpCue'), statsEl = document.getElementById('dpStatsBar'), quickEl = document.getElementById('dpQuickBar'), howToEl = document.getElementById('dpHowTo'), langBar = document.getElementById('dpLangBar');
+const W = 360, H = 520, DPR = Math.min(2, window.devicePixelRatio || 1);
+cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+const R = (a,b) => a + Math.floor(Math.random()*(b-a+1));
+const shuffle = arr => { const a = arr.slice(); for(let i=a.length-1;i>0;i--){ const j=R(0,i); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const isLight = () => document.documentElement.dataset.theme === 'light';
+
+const LANGS = [['en','English'],['ml','മലയാളം'],['hi','हिन्दी'],['ta','தமிழ்'],['te','తెలుగు'],['kn','ಕನ್ನಡ'],['mr','मराठी'],['bn','বাংলা']];
+const T = {
+  en:{
+    howTitle:"How to play — Kaprekar's Bazaar (Number Play)",
+    how:[
+      '🏔️ Nilgiri Supercells: Tap numbers bigger than ALL up/down/left/right neighbours + Mandi estimate!',
+      '🪞 Mirror Palindromes: Spot palindromes & reverse-and-add (57 + 75 = 132 → 363)!',
+      "🎩 Kaprekar's 6174 Vault: Subtract descending − ascending digits to unlock 6174!",
+      '🚀 Collatz Bounce: Even ÷2, Odd 3n+1 down to 1 + reverse magic machine!',
+      '📅 Clock & Calendar: Add train minutes past 12:00 & count camp calendar days!'
+    ],
+    menuCue:"Pick an unlocked stage to play India's coolest number mysteries (Chapter 3)!",
+    praise:['Magic cracked!','Number wizard!','Kaprekar proud!','Super sharp!'],
+    retry:'Close — check the number clue!',
+    map:'⬅ Stage Map', hint:'👀 Hint', start:'▶ Start Stage', theme:'🎨 Theme',
+    guestNote:'Guest fun mode (not saved)', savedNote:'Progress saved on device',
+    s1:'A Supercell is STRICTLY greater than its up, down, left & right neighbours! Round to 100s for Mandi.',
+    s2:'Palindromes read the same forward & backward (like 121, 343). Reverse-and-add makes new palindromes!',
+    s3:'D.R. Kaprekar (India) proved: arrange 4 digits Largest − Smallest and repeat — you ALWAYS hit 6174!',
+    s4:'Collatz rule: if EVEN tap ÷2, if ODD tap 3n+1! For the reverse machine, undo operations backwards.',
+    s5:'60 min = 1 hour. For camp days counting Day 1, end day = start + days − 1!'
+  },
+  ml:{
+    howTitle:"കളിക്കേണ്ട വിധം — Kaprekar's Bazaar (Number Play)",
+    how:[
+      '🏔️ Nilgiri Supercells: ചുറ്റുമുള്ള (മുകളിൽ/താഴെ/ഇടത്/വലത്) എല്ലാ സംഖ്യകളെക്കാളും വലിയ സംഖ്യ തൊടൂ!',
+      '🪞 Mirror Palindromes: മുന്നോട്ടും പിന്നോട്ടും ഒരുപോലെ വായിക്കുന്ന സംഖ്യകൾ & reverse-and-add!',
+      "🎩 Kaprekar's 6174: 4 അക്കങ്ങളുടെ വലിയ − ചെറിയ സംഖ്യ കുറച്ച് 6174 തുറക്കൂ!",
+      '🚀 Collatz Bounce: Even ആയാൽ ÷2, Odd ആയാൽ 3n+1 → 1-ലേക്ക്! + റിവേഴ്സ് മെഷീൻ.',
+      '📅 Clock & Calendar: ട്രെയിൻ സമയം കൂട്ടാനും കലണ്ടർ തീയതി കണ്ടുപിടിക്കാനും പഠിക്കാം!'
+    ],
+    menuCue:'തുറന്ന ഒരു സ്റ്റേജ് തിരഞ്ഞെടുത്ത് Chapter 3 (Number Play) കളിച്ച് പഠിക്കൂ!',
+    praise:['മാജിക് തകർത്തു!','നമ്പർ വിസാർഡ്!','അടിപൊളി!','കിടിലൻ!'],
+    retry:'നല്ല ശ്രമം — നമ്പർ സൂചന ഒന്നു നോക്കൂ!',
+    map:'⬅ സ്റ്റേജ് മാപ്പ്', hint:'👀 സൂചന', start:'▶ സ്റ്റേജ് തുടങ്ങൂ', theme:'🎨 തീം',
+    guestNote:'Guest മോഡ് (save ചെയ്യില്ല)', savedNote:'പുരോഗതി save ചെയ്യുന്നു',
+    s1:'മുകളിൽ/താഴെ/ഇടത്/വലത് അയൽക്കാരെക്കാൾ വലിയ സംഖ്യയാണ് Supercell! Mandi-ൽ 100-ലേക്ക് റൗണ്ട് ചെയ്യൂ.',
+    s2:'മുന്നോട്ടും പിന്നോട്ടും ഒന്നായ സംഖ്യയാണ് Palindrome (121, 343). തിരിച്ച് എഴുതി കൂട്ടിയാൽ പുതിയത് കിട്ടും!',
+    s3:'ഇന്ത്യൻ ഗണിതജ്ഞൻ D.R. Kaprekar: 4 അക്കങ്ങളുടെ വലിയ − ചെറിയത് കുറച്ചാൽ എപ്പോഴും 6174 കിട്ടും!',
+    s4:'Collatz നിയമം: Even = ÷2, Odd = 3n+1! റിവേഴ്സ് മെഷീനിൽ പിന്നിൽ നിന്ന് തിരിച്ച് കണക്കുകൂട്ടൂ.',
+    s5:'60 മിനിറ്റ് = 1 മണിക്കൂർ. Day 1 എണ്ണിയാൽ അവസാന തീയതി = start + days − 1!'
+  },
+  hi:{
+    howTitle:"कैसे खेलें — Kaprekar's Bazaar (Number Play)",
+    how:[
+      '🏔️ Supercells: सभी पड़ोसियों से बड़ी संख्या चुनें + मंडी अनुमान!',
+      '🪞 Palindromes: आगे-पीछे समान संख्याएँ और reverse-and-add!',
+      '🎩 Kaprekar 6174: बड़ा − छोटा अंक घटाकर 6174 अनलॉक करें!',
+      '🚀 Collatz: सम ÷2, विषम 3n+1 और उलटी मैजिक मशीन!',
+      '📅 Clock & Calendar: ट्रेन समय और कैंप तारीख!'
+    ],
+    menuCue:'खुला स्टेज चुनें और खेलते हुए Number Play सीखें!',
+    praise:['कमाल!','नंबर जादूगर!','कापरेकर गर्व!','शाबाश!'],
+    retry:'करीब था — संकेत देखो!',
+    map:'⬅ स्टेज मैप', hint:'👀 संकेत', start:'▶ शुरू करें', theme:'🎨 थीम',
+    guestNote:'गेस्ट मोड', savedNote:'प्रोग्रेस सेव है',
+    s1:'Supercell अपने ऊपर/नीचे/बाएँ/दाएँ पड़ोसियों से बड़ा होता है! मंडी में 100 तक गोल करें।',
+    s2:'Palindrome आगे और पीछे से एक समान होता है (121, 343)।',
+    s3:'D.R. Kaprekar (भारत): 4 अंकों की बड़ी − छोटी घटाने पर हमेशा 6174 आता है!',
+    s4:'सम संख्या ÷2, विषम संख्या 3n+1! उलटी मशीन में पीछे से हल करें।',
+    s5:'60 मिनट = 1 घंटा। Day 1 गिनने पर अंतिम दिन = start + days − 1!'
+  },
+  ta:{
+    howTitle:"விளையாடும் முறை — Kaprekar's Bazaar",
+    how:['🏔️ Supercells & மதிப்பீடு!','🪞 Palindromes!','🎩 Kaprekar 6174!','🚀 Collatz & இயந்திரம்!','📅 கடிகாரம் & நாட்காட்டி!'],
+    menuCue:'திறந்த ஸ்டேஜைத் தேர்ந்தெடுத்து Number Play கற்கலாம்!',
+    praise:['அருமை!','எண் மந்திரவாதி!','சூப்பர்!','பிரமாதம்!'],
+    retry:'நல்ல முயற்சி — குறிப்பைப் பார்!',
+    map:'⬅ மேப்', hint:'👀 குறிப்பு', start:'▶ தொடங்கு', theme:'🎨 தீம்',
+    guestNote:'Guest முறை', savedNote:'சேமிக்கப்பட்டது',
+    s1:'Supercell அருகிலுள்ள எல்லா எண்களையும் விட பெரியது!',
+    s2:'Palindrome முன்னாலும் பின்னாலும் ஒன்றே (121, 343).',
+    s3:'காப்ரேகர் (இந்தியா): பெரிய − சிறிய 4 இலக்க எண் = எப்போதும் 6174!',
+    s4:'இரட்டை = ÷2, ஒற்றை = 3n+1!',
+    s5:'60 நிமிடம் = 1 மணி. கடைசி நாள் = start + days − 1!'
+  },
+  te:{
+    howTitle:"ఎలా ఆడాలి — Kaprekar's Bazaar",
+    how:['🏔️ Supercells & అంచనా!','🪞 Palindromes!','🎩 Kaprekar 6174!','🚀 Collatz & మెషిన్!','📅 గడియారం & క్యాలెండర్!'],
+    menuCue:'స్టేజ్ ఎంచుకుని ఆడుతూ Number Play నేర్చుకోండి!',
+    praise:['అద్భుతం!','నంబర్ మాంత్రికుడు!','సూపర్!','భలే!'],
+    retry:'దగ్గరలోనే — సూచన చూడు!',
+    map:'⬅ మ్యాప్', hint:'👀 సూచన', start:'▶ ప్రారంభించు', theme:'🎨 థీమ్',
+    guestNote:'Guest మోడ్', savedNote:'సేవ్ అయింది',
+    s1:'Supercell చుట్టుపక్కల అన్ని సంఖ్యల కంటే పెద్దది!',
+    s2:'Palindrome ముందు వెనుక ఒకేలా ఉంటుంది (121, 343).',
+    s3:'కాప్రేకర్ (భారత్): పెద్ద − చిన్న 4 అంకెల సంఖ్య = 6174!',
+    s4:'సరి = ÷2, బేసి = 3n+1!',
+    s5:'60 నిమిషాలు = 1 గంట. చివరి రోజు = start + days − 1!'
+  },
+  kn:{
+    howTitle:"ಹೇಗೆ ಆಡುವುದು — Kaprekar's Bazaar",
+    how:['🏔️ Supercells & ಅಂದಾಜು!','🪞 Palindromes!','🎩 Kaprekar 6174!','🚀 Collatz & ಯಂತ್ರ!','📅 ಗಡಿಯಾರ & ಕ್ಯಾಲೆಂಡರ್!'],
+    menuCue:'ಸ್ಟೇಜ್ ಆಯ್ಕೆಮಾಡಿ Number Play ಕಲಿಯಿರಿ!',
+    praise:['ಅದ್ಭುತ!','ನಂಬರ್ ಮಾಂತ್ರಿಕ!','ಸೂಪರ್!','ಭರ್ಜರಿ!'],
+    retry:'ಹತ್ತಿರ — ಸುಳಿವು ನೋಡು!',
+    map:'⬅ ಮ್ಯಾಪ್', hint:'👀 ಸುಳಿವು', start:'▶ ಪ್ರಾರಂಭಿಸಿ', theme:'🎨 ಥೀಮ್',
+    guestNote:'Guest ಮೋಡ್', savedNote:'ಉಳಿಸಲಾಗಿದೆ',
+    s1:'Supercell ಸುತ್ತಲಿನ ಎಲ್ಲಾ ಸಂಖ್ಯೆಗಳಿಗಿಂತ ದೊಡ್ಡದು!',
+    s2:'Palindrome ಮುಂದೆ ಹಿಂದೆ ಒಂದೇ (121, 343).',
+    s3:'ಕಾಪ್ರೇಕರ್ (ಭಾರತ): ದೊಡ್ಡ − ಚಿಕ್ಕ 4 ಅಂಕಿ = 6174!',
+    s4:'ಸಮ = ÷2, ಬೆಸ = 3n+1!',
+    s5:'60 ನಿಮಿಷ = 1 ಗಂಟೆ. ಕೊನೆಯ ದಿನ = start + days − 1!'
+  },
+  mr:{
+    howTitle:"कसे खेळायचे — Kaprekar's Bazaar",
+    how:['🏔️ Supercells व अंदाज!','🪞 Palindromes!','🎩 Kaprekar 6174!','🚀 Collatz व मशीन!','📅 घड्याळ व कॅलेंडर!'],
+    menuCue:'स्टेज निवडा आणि Number Play शिका!',
+    praise:['छान!','नंबर जादूगार!','कापरेकर अभिमान!','शाब्बास!'],
+    retry:'जवळ होते — इशारा पहा!',
+    map:'⬅ मॅप', hint:'👀 इशारा', start:'▶ सुरू करा', theme:'🎨 थीम',
+    guestNote:'Guest मोड', savedNote:'सेव्ह आहे',
+    s1:'Supercell सर्व शेजारच्या संख्यांपेक्षा मोठा असतो!',
+    s2:'Palindrome पुढून-मागून सारखा असतो (121, 343).',
+    s3:'कापरेकर (भारत): मोठी − लहान 4 अंकी संख्या = 6174!',
+    s4:'सम = ÷2, विषम = 3n+1!',
+    s5:'60 मिनिटे = 1 तास. शेवटचा दिवस = start + days − 1!'
+  },
+  bn:{
+    howTitle:"কীভাবে খেলবে — Kaprekar's Bazaar",
+    how:['🏔️ Supercells ও অনুমান!','🪞 Palindromes!','🎩 Kaprekar 6174!','🚀 Collatz ও মেশিন!','📅 ঘড়ি ও ক্যালেন্ডার!'],
+    menuCue:'স্টেজ বেছে খেলে খেলে Number Play শেখো!',
+    praise:['দারুণ!','নম্বর জাদুকর!','সুপার!','সাবাশ!'],
+    retry:'কাছাকাছি — ইঙ্গিত দেখো!',
+    map:'⬅ ম্যাপ', hint:'👀 ইঙ্গিত', start:'▶ শুরু করো', theme:'🎨 থিম',
+    guestNote:'Guest মোড', savedNote:'সেভ আছে',
+    s1:'Supercell চারপাশের সব সংখ্যার চেয়ে বড়!',
+    s2:'Palindrome সামনে-পেছনে একই (121, 343)।',
+    s3:'কাপ্রেকর (ভারত): বড় − ছোট 4 অঙ্কের সংখ্যা = 6174!',
+    s4:'জোড় = ÷2, বিজোড় = 3n+1!',
+    s5:'60 মিনিট = 1 ঘণ্টা। শেষ দিন = start + days − 1!'
+  }
+};
+let curLang='en'; try{ const sl=localStorage.getItem('dpSiteLang')||'en'; if(T[sl]) curLang=sl; }catch(e){}
+const L=()=>T[curLang]||T.en;
+function renderLangBar(){ langBar.innerHTML=''; LANGS.forEach(([code,name])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=name; if(code===curLang) b.className='sel'; b.onclick=()=>{ curLang=code; try{ localStorage.setItem('dpSiteLang',code); }catch(e){} sfxTap(); renderLangBar(); renderHowTo(); refreshCue(); if(mode==='menu') showMenu(); else if(mode==='info') openStageIntro(stageIdx); }; langBar.appendChild(b); }); }
+function renderHowTo(){ const wo=howToEl.open; howToEl.innerHTML='<summary>'+L().howTitle+'</summary><ul>'+L().how.map(v=>'<li>'+v+'</li>').join('')+'</ul>'; howToEl.open=wo; }
+
+function isMuted(){ try{ return localStorage.getItem('dpStrongBaseSound')==='off'; }catch(e){ return false; } }
+const mb=document.getElementById('dpMuteBtn');
+function paintMute(){ if(mb) mb.textContent=isMuted()?'🔇':'🔊'; }
+if(mb){ mb.onclick=()=>{ try{ localStorage.setItem('dpStrongBaseSound',isMuted()?'on':'off'); }catch(e){} paintMute(); }; paintMute(); }
+let ac=null; function unlock(){ try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended') ac.resume(); }catch(e){} }
+addEventListener('pointerdown',unlock,{passive:true});
+function tone(f,at,len,type,f2){ if(isMuted()) return; try{ unlock(); const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+(at||0); o.type=type||'triangle'; o.frequency.setValueAtTime(f,n); if(f2) o.frequency.exponentialRampToValueAtTime(f2,n+len); g.gain.setValueAtTime(0.14,n); g.gain.exponentialRampToValueAtTime(0.001,n+len); o.connect(g); g.connect(ac.destination); o.start(n); o.stop(n+len); }catch(e){} }
+const sfxTap=()=>tone(540,0,0.06,'sine',680), sfxGood=()=>[523,659,784,1047].forEach((v,i)=>tone(v,i*0.075,0.18,'triangle')), sfxBad=()=>{ tone(210,0,0.24,'sawtooth',95); tone(120,0.06,0.24,'square',75); }, sfxWin=()=>[523,659,784,659,1047].forEach((v,i)=>tone(v,i*0.09,0.24,'triangle'));
+
+let isGuest=true;
+try{ const r=JSON.parse(localStorage.getItem('dp3dAccess_v1')||'null'),sc=JSON.parse(localStorage.getItem('dpMathSchoolSession_v1')||'null'); isGuest=!((r&&r.expiresAt&&Date.now()<Number(r.expiresAt))||(sc&&sc.expiresAt&&Date.now()<Number(sc.expiresAt))); }catch(e){}
+const THEMES=[
+  { name:'Royal Violet', d1:'#120a2e', d2:'#28154e', l1:'#faf5ff', l2:'#f3e8ff' },
+  { name:'Nashik Gold', d1:'#1d1208', d2:'#3f230d', l1:'#fffbeb', l2:'#fef3c7' },
+  { name:'Nilgiri Mint', d1:'#062520', d2:'#0d423a', l1:'#ecfdf5', l2:'#e0f2fe' }
+];
+let themeIdx=0, coins=0, openStage=0, stars=[0,0,0,0,0];
+if(!isGuest){ try{ coins=+localStorage.getItem('c6p3Coins')||0; openStage=Math.max(0,Math.min(5,+localStorage.getItem('c6p3Open')||0)); themeIdx=Math.max(0,Math.min(2,+localStorage.getItem('c6p3Theme')||0)); const st=JSON.parse(localStorage.getItem('c6p3Stars')||'null'); if(Array.isArray(st)&&st.length===5) stars=st.map(v=>Math.max(0,Math.min(3,+v||0))); }catch(e){} }
+function save(){ if(isGuest) return; try{ localStorage.setItem('c6p3Coins',coins); localStorage.setItem('c6p3Open',openStage); localStorage.setItem('c6p3Theme',themeIdx); localStorage.setItem('c6p3Stars',JSON.stringify(stars)); }catch(e){} }
+
+const STAGES=[
+  { icon:'🏔️', name:'Nilgiri Supercells', sub:'Supercells & Estimation', hintKey:'s1' },
+  { icon:'🪞', name:'Mirror Palindromes', sub:'Palindromes & Reversing', hintKey:'s2' },
+  { icon:'🎩', name:"Kaprekar's 6174 Vault", sub:'Magic Constant 6174', hintKey:'s3' },
+  { icon:'🚀', name:'Collatz & Machine', sub:'÷2 / 3n+1 & Reverse', hintKey:'s4' },
+  { icon:'📅', name:'Clock & Calendar', sub:'Time & Camp Days', hintKey:'s5' }
+];
+
+let mode='menu',stageIdx=0,round=0,totalRounds=4,lives=3,locked=false,msg='',msgT=0,fx=[],flash=0,flashCol='52,211,153',flashTxt='',time=0,last=0,S={},curHint='';
+function say(t,d){ msg=t; msgT=d||2.8; }
+function ink(){ return isLight()?'#0f172a':'#f8fafc'; }
+function mut(){ return isLight()?'#475569':'#cbd5e1'; }
+function acc(){ return isLight()?'#6d28d9':'#c4b5fd'; }
+function gold(){ return isLight()?'#b45309':'#fde047'; }
+function updateStats(){ const ts=stars.reduce((a,b)=>a+b,0); statsEl.innerHTML='<span>'+(mode==='menu'||mode==='info'?'🔮 Number Play':('R'+(round+1)+'/'+totalRounds+' · '+'💎'.repeat(lives)))+'</span><span>⭐ '+ts+'/15 · 🪙 '+coins+'</span>'; }
+function refreshCue(){
+  if(mode==='menu') cueEl.textContent=L().menuCue;
+  else if(mode==='info') cueEl.textContent=L()[STAGES[stageIdx].hintKey];
+  else if(mode==='win') cueEl.textContent=L().praise[0]+' '+STAGES[stageIdx].name;
+  else if(mode==='over') cueEl.textContent=L().retry;
+  else cueEl.textContent=L()[STAGES[stageIdx].hintKey];
+}
+function showQuick(show){
+  if(!show){ quickEl.style.display='none'; quickEl.innerHTML=''; return; }
+  quickEl.style.display='flex'; quickEl.innerHTML='';
+  const bm=document.createElement('button'); bm.type='button'; bm.className='gbtn sec'; bm.textContent=L().map; bm.onclick=()=>{ sfxTap(); showMenu(); };
+  const bh=document.createElement('button'); bh.type='button'; bh.className='gbtn sec'; bh.textContent=L().hint; bh.onclick=()=>{ sfxTap(); say(curHint||L()[STAGES[stageIdx].hintKey],3.4); };
+  quickEl.append(bm,bh);
+}
+function burst(cx,cy,n){ const cols=['#a855f7','#ec4899','#fbbf24','#38bdf8','#22c55e','#fff']; for(let i=0;i<(n||44);i++){ const a=Math.random()*Math.PI*2,sp=70+Math.random()*200; fx.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-90,r:3+Math.random()*4,c:cols[i%cols.length],life:1.1+Math.random()*0.6}); } }
+function shake(){ try{ cv.animate([{transform:'translateX(-10px)'},{transform:'translateX(10px)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:320}); }catch(e){} }
+function rrect(a,b,w,h,r,fill,stroke,lw){ ctx.beginPath(); ctx.roundRect(a,b,w,h,r||8); if(fill){ctx.fillStyle=fill;ctx.fill();} if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||2;ctx.stroke();} }
+function txt(s,a,b,sz,col,align,maxW){ ctx.fillStyle=col||ink(); ctx.font='800 '+(sz||17)+'px "Plus Jakarta Sans","Manjari",system-ui,sans-serif'; ctx.textAlign=align||'center'; ctx.fillText(s,a,b,maxW||336); }
+function setGridButtons(list,colsClass){
+  ui.innerHTML=''; const g=document.createElement('div');
+  g.className='dp-btn-grid '+(colsClass||(list.length===3?'cols-3':(list.length===1?'cols-1':'')));
+  list.forEach(([label,fn,cls])=>{ const b=document.createElement('button'); b.type='button'; b.className='gbtn'+(cls?' '+cls:''); b.textContent=label; b.onclick=()=>{ sfxTap(); fn(b); }; g.appendChild(b); });
+  ui.appendChild(g);
+}
+function winAnswer(bonus,note,nextFn){
+  if(locked) return; locked=true; coins+=(bonus||35); save(); sfxGood();
+  flash=1; flashCol='52,211,153'; flashTxt='✅ +'+(bonus||35); burst(180,230,52);
+  say(L().praise[R(0,3)]+(note?' '+note:''),2.2); updateStats();
+  setTimeout(()=>{ locked=false; nextFn(); },1050);
+}
+function wrongAnswer(hint){
+  if(locked) return; lives=Math.max(0,lives-1); sfxBad(); shake();
+  flash=1; flashCol='248,113,113'; flashTxt='❌'; say(L().retry+' '+hint,3.2); updateStats();
+  if(lives<=0){ locked=true; setTimeout(()=>{ locked=false; mode='over'; showQuick(false); setGridButtons([['🔄 Retry Stage',()=>startStage(stageIdx),'ok'],[L().map,showMenu,'sec']]); refreshCue(); },650); }
+}
+
+function showMenu(){
+  mode='menu'; locked=false; msg=''; curHint=''; ui.innerHTML=''; showQuick(false); updateStats(); refreshCue();
+  STAGES.forEach((st,i)=>{
+    const done=stars[i]>0, isOpen=i<=openStage;
+    const b=document.createElement('button'); b.type='button'; b.className='stageCard'+(done?' done':(isOpen?'':' locked'));
+    b.innerHTML='<span class="st-main"><span class="st-title">'+st.icon+' Stage '+(i+1)+': '+st.name+'</span><span class="st-sub">'+st.sub+'</span></span><span class="st-badge">'+(done?'⭐'.repeat(stars[i]):(isOpen?'▶':'🔒'))+'</span>';
+    b.onclick=()=>{ if(!isOpen){ sfxBad(); say('🔒 Finish Stage '+i+' first!',2.2); return; } sfxTap(); openStageIntro(i); };
+    ui.appendChild(b);
+  });
+  const row=document.createElement('div'); row.className='dp-btn-grid';
+  const bt=document.createElement('button'); bt.type='button'; bt.className='gbtn sec'; bt.textContent=L().theme+': '+THEMES[(themeIdx+1)%3].name;
+  bt.onclick=()=>{ themeIdx=(themeIdx+1)%3; save(); sfxTap(); showMenu(); };
+  const bs=document.createElement('button'); bs.type='button'; bs.className='gbtn sec'; bs.textContent=isGuest?L().guestNote:L().savedNote;
+  bs.onclick=()=>sfxTap();
+  row.append(bt,bs); ui.appendChild(row);
+}
+function openStageIntro(idx){
+  stageIdx=idx; mode='info'; showQuick(false); updateStats(); refreshCue();
+  const st=STAGES[idx]; ui.innerHTML='<div class="info-box"><h2>'+st.icon+' Stage '+(idx+1)+': '+st.name+'</h2><p>'+L()[st.hintKey]+'</p></div>';
+  const row=document.createElement('div'); row.className='dp-btn-grid';
+  const go=document.createElement('button'); go.type='button'; go.className='gbtn ok'; go.textContent=L().start+' '+(idx+1); go.onclick=()=>{ sfxTap(); startStage(idx); };
+  const bk=document.createElement('button'); bk.type='button'; bk.className='gbtn sec'; bk.textContent=L().map; bk.onclick=()=>{ sfxTap(); showMenu(); };
+  row.append(go,bk); ui.appendChild(row);
+}
+function finishStage(){
+  const earned=lives>=3?3:(lives===2?2:1); stars[stageIdx]=Math.max(stars[stageIdx],earned);
+  if(openStage<=stageIdx && stageIdx<4) openStage=stageIdx+1;
+  coins+=80; save(); sfxWin(); burst(180,190,90); mode='win'; showQuick(false); updateStats(); refreshCue();
+  S={earned,totalStars:stars.reduce((a,b)=>a+b,0)};
+  const list=stageIdx<4?[['➡ Stage '+(stageIdx+2),()=>openStageIntro(stageIdx+1),'ok'],[L().map,showMenu,'sec']]:[['🎉 Replay Bazaar',showMenu,'ok']];
+  setGridButtons(list,list.length===1?'cols-1':'');
+}
+function startStage(idx){
+  stageIdx=idx; round=0; lives=3; locked=false; msg=''; totalRounds=4; showQuick(true);
+  if(idx===0){ mode='super'; initSuper(); }
+  if(idx===1){ mode='pal'; initPal(); }
+  if(idx===2){ mode='kap'; initKap(); }
+  if(idx===3){ mode='collatz'; initCollatz(); }
+  if(idx===4){ mode='cal'; initCal(); }
+  updateStats(); refreshCue();
+}
+
+/* STAGE 1: SUPERCELLS & ESTIMATION */
+function initSuper(){
+  if(round<2){
+    const presets=[
+      [[43,38,14],[26,45,60],[3,2,5]],
+      [[18,72,29],[64,40,51],[22,88,33]],
+      [[90,41,52],[35,77,49],[12,63,84]]
+    ];
+    const grid=presets[round===0?R(0,1):2];
+    const isSup=(r,c)=>{ const v=grid[r][c]; const dirs=[[-1,0],[1,0],[0,-1],[0,1]]; return dirs.every(([dr,dc])=>{ const nr=r+dr,nc=c+dc; return nr<0||nr>2||nc<0||nc>2||v>grid[nr][nc]; }); };
+    const sups=[]; for(let r=0;r<3;r++) for(let c=0;c<3;c++) if(isSup(r,c)) sups.push(r*3+c);
+    curHint='Check up, down, left & right neighbours! ('+sups.length+' peaks here)';
+    S={sub:'grid',grid,sups,picked:[]};
+    setGridButtons([['🚩 Tap all Supercell peaks above!',()=>say(curHint,2.4),'sec']],'cols-1');
+  } else {
+    const a=[382,452,618,247][R(0,3)], b=[219,384,271,563][R(0,3)];
+    const rA=Math.round(a/100)*100, rB=Math.round(b/100)*100, ans=rA+rB;
+    curHint='Round '+a+' → '+rA+' and '+b+' → '+rB+', then add!';
+    const opts=shuffle([ans,ans+100,ans-100]); S={sub:'est',a,b,rA,rB,ans,opts};
+    setGridButtons(opts.map(v=>['₹'+v,()=>{ if(locked) return; if(v===ans) winAnswer(45,rA+'+'+rB+'='+ans,()=>{ round++; if(round>=totalRounds) finishStage(); else initSuper(); }); else wrongAnswer(curHint); }]),'cols-3');
+  }
+  updateStats();
+}
+function checkSuperTap(X,Y){
+  if(S.sub!=='grid'||locked) return;
+  const gx=54,gy=155,sz=84;
+  for(let r=0;r<3;r++) for(let c=0;c<3;c++){
+    const idx=r*3+c, cx=gx+c*sz, cy=gy+r*sz;
+    if(X>=cx&&X<=cx+sz-6&&Y>=cy&&Y<=cy+sz-6){
+      if(S.picked.includes(idx)) return;
+      if(S.sups.includes(idx)){
+        S.picked.push(idx); sfxTap(); burst(cx+40,cy+40,14);
+        if(S.picked.length===S.sups.length) winAnswer(50,S.sups.length+' Supercells found!',()=>{ round++; initSuper(); });
+      } else wrongAnswer(S.grid[r][c]+' has a bigger neighbour!');
+      return;
+    }
+  }
+}
+
+/* STAGE 2: PALINDROMES */
+function initPal(){
+  if(round<2){
+    const pals=[121,343,525,707,1221,3443], non=[123,341,528,712,1231,3453];
+    const isP=R(0,1)===1, num=isP?pals[R(0,5)]:non[R(0,5)];
+    curHint='Read '+num+' backwards: '+String(num).split('').reverse().join('')+'!';
+    S={sub:'check',num,isP};
+    setGridButtons([['✅ Yes, Palindrome',()=>{ if(locked) return; if(S.isP) winAnswer(35,'Palindrome!',()=>{ round++; initPal(); }); else wrongAnswer(curHint); },'ok'],['❌ Not Palindrome',()=>{ if(locked) return; if(!S.isP) winAnswer(35,'Good eye!',()=>{ round++; initPal(); }); else wrongAnswer(curHint); },'sec']],'');
+  } else {
+    const start=[47,57,68,78][R(0,3)];
+    const rev=n=>Number(String(n).split('').reverse().join(''));
+    const r1=rev(start), ans=start+r1;
+    curHint=start+' reversed is '+r1+' → '+start+' + '+r1+' = '+ans+'!';
+    const opts=shuffle([ans,ans+9,ans-11]); S={sub:'rev',start,r1,ans,opts};
+    setGridButtons(opts.map(v=>['🪞 '+v,()=>{ if(locked) return; if(v===ans) winAnswer(50,start+'+'+r1+'='+ans,()=>{ round++; if(round>=totalRounds) finishStage(); else initPal(); }); else wrongAnswer(curHint); }]),'cols-3');
+  }
+  updateStats();
+}
+
+/* STAGE 3: KAPREKAR'S 6174 VAULT */
+function kapStep(n){
+  const s=String(n).padStart(4,'0').split('');
+  const desc=Number(s.slice().sort((a,b)=>b-a).join(''));
+  const asc=Number(s.slice().sort((a,b)=>a-b).join(''));
+  return {desc,asc,diff:desc-asc};
+}
+function initKap(){
+  if(round<3){
+    const seeds=[3524,2111,8352];
+    const start=round===2?8352:(round===0?3524:3087);
+    const st=kapStep(start); curHint='Arrange largest − smallest: '+st.desc+' − '+String(st.asc).padStart(4,'0')+'!';
+    const opts=shuffle([st.diff,st.diff+90,st.diff-18]); S={sub:'step',start,...st,opts,unlocked:st.diff===6174};
+    setGridButtons(opts.map(v=>['🔑 '+v,()=>{ if(locked) return; if(v===st.diff) winAnswer(55,st.diff===6174?'🎉 6174 UNLOCKED!':st.diff,()=>{ round++; initKap(); }); else wrongAnswer(curHint); }]),'cols-3');
+  } else {
+    curHint="Kaprekar's famous 4-digit magic constant is 6174!";
+    S={sub:'const',ans:6174};
+    setGridButtons(shuffle([6174,495,9999,1089]).map(v=>['🏆 '+v,()=>{ if(locked) return; if(v===6174) winAnswer(70,'D.R. Kaprekar!',()=>finishStage()); else wrongAnswer(curHint); }]),'');
+  }
+  updateStats();
+}
+
+/* STAGE 4: COLLATZ & REVERSE MACHINE */
+function initCollatz(){
+  if(round<2){
+    const start=round===0?6:10; curHint='Even → ÷2 · Odd → 3n+1 until you hit 1!';
+    S={sub:'ride',cur:start,path:[start]};
+    setGridButtons([
+      ['÷2 (if Even)',()=>{ if(locked) return; if(S.cur%2===0){ S.cur=S.cur/2; S.path.push(S.cur); sfxTap(); burst(180,220,10); if(S.cur===1) winAnswer(55,'Reached 1!',()=>{ round++; initCollatz(); }); } else wrongAnswer(S.cur+' is ODD — use 3n+1!'); }],
+      ['3n+1 (if Odd)',()=>{ if(locked) return; if(S.cur%2===1){ S.cur=3*S.cur+1; S.path.push(S.cur); sfxTap(); burst(180,220,10); } else wrongAnswer(S.cur+' is EVEN — use ÷2!'); },'amb']
+    ],'');
+  } else {
+    const start=[6,12,18,24][R(0,3)], add=R(4,9), mul=3, out=(start+add)*mul;
+    curHint='Go backwards: '+out+' ÷ '+mul+' = '+(out/mul)+', then − '+add+' = '+start+'!';
+    const opts=shuffle([start,start+2,start-3].filter(v=>v>0)); S={sub:'mach',start,add,mul,out,opts};
+    setGridButtons(opts.map(v=>['⚙️ '+v,()=>{ if(locked) return; if(v===start) winAnswer(60,'Input = '+start,()=>{ round++; if(round>=totalRounds) finishStage(); else initCollatz(); }); else wrongAnswer(curHint); }]),'cols-3');
+  }
+  updateStats();
+}
+
+/* STAGE 5: CLOCK & CALENDAR */
+function initCal(){
+  if(round<2){
+    const h=round===0?4:7, m=round===0?30:45, add=[50,75,95][R(0,2)];
+    const tot=h*60+m+add, nh=Math.floor(tot/60)%12||12, nm=tot%60;
+    const fmt=(hh,mm)=>hh+':'+String(mm).padStart(2,'0');
+    const ans=fmt(nh,nm); curHint='Add '+add+' min to '+fmt(h,m)+' (60 min = 1 hr)!';
+    const d1=fmt(Math.floor((tot+15)/60)%12||12,(tot+15)%60), d2=fmt(Math.floor((tot-20)/60)%12||12,(tot-20)%60);
+    S={sub:'clock',h,m,add,startStr:fmt(h,m),ans,opts:shuffle([ans,d1,d2])};
+    setGridButtons(S.opts.map(v=>['🕰️ '+v,()=>{ if(locked) return; if(v===ans) winAnswer(45,ans+'!',()=>{ round++; initCal(); }); else wrongAnswer(curHint); }]),'cols-3');
+  } else {
+    const start=round===2?10:12, dur=round===2?8:15, ans=start+dur-1;
+    curHint='Counting Day 1: '+start+' + '+dur+' − 1 = '+ans+' June!';
+    const opts=shuffle([ans,start+dur,ans-1]); S={sub:'camp',start,dur,ans,opts};
+    setGridButtons(opts.map(v=>['📅 '+v+' June',()=>{ if(locked) return; if(v===ans) winAnswer(55,ans+' June!',()=>{ round++; if(round>=totalRounds) finishStage(); else initCal(); }); else wrongAnswer(curHint); }]),'cols-3');
+  }
+  updateStats();
+}
+
+cv.onpointerdown = function(e){
+  const r=cv.getBoundingClientRect(), sc=Math.min(r.width/W,r.height/H);
+  const X=(e.clientX-r.left-(r.width-W*sc)/2)/sc, Y=(e.clientY-r.top)/sc;
+  if(mode==='super') checkSuperTap(X,Y);
+};
+
+/* DRAW */
+function drawBg(){
+  const th=THEMES[themeIdx], lt=isLight();
+  const g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,lt?th.l1:th.d1); g.addColorStop(1,lt?th.l2:th.d2);
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  if(!lt){ for(let i=0;i<18;i++){ const sx=(i*67+19)%W,sy=(i*53+23)%220,al=0.3+0.5*Math.abs(Math.sin(time*2+i)); ctx.fillStyle='rgba(233,213,255,'+al.toFixed(2)+')'; ctx.beginPath(); ctx.arc(sx,sy,i%3===0?2:1.2,0,Math.PI*2); ctx.fill(); } }
+}
+function drawHud(t){ rrect(10,8,340,32,10,isLight()?'rgba(255,255,255,.85)':'rgba(0,0,0,.42)',isLight()?'rgba(15,23,42,.12)':null,1); txt(t,22,29,13,acc(),'left',210); txt('💎'.repeat(lives),338,29,13,ink(),'right',90); }
+
+function renderMenu(){
+  txt("🔮 KAPREKAR'S BAZAAR",180,108,23,acc());
+  txt('Class 6 · Chapter 3 · Number Play',180,136,13.5,mut());
+  rrect(88,186,184,184,28,isLight()?'#f3e8ff':'rgba(168,85,247,.16)',acc(),3);
+  txt('6174',180,296,52,gold());
+  txt('India’s Magic Constant',180,336,13.5,mut());
+  txt('⭐ '+stars.reduce((a,b)=>a+b,0)+' / 15   ·   🪙 '+coins,180,418,16,gold());
+  txt(THEMES[themeIdx].name,180,446,13,mut());
+}
+function renderSuper(){
+  drawHud('🏔️ R'+(round+1)+'/4 · Supercells');
+  if(S.sub==='grid'){
+    txt('Tap ALL Supercell Peaks!',180,92,20,gold()); txt('Found: '+S.picked.length+' / '+S.sups.length,180,120,15,acc());
+    const gx=54,gy=155,sz=84;
+    for(let r=0;r<3;r++) for(let c=0;c<3;c++){
+      const idx=r*3+c, hit=S.picked.includes(idx);
+      rrect(gx+c*sz,gy+r*sz,sz-6,sz-6,14,hit?'#16a34a':(isLight()?'#fff':'rgba(255,255,255,.10)'),hit?'#dcfce7':acc(),2);
+      txt((hit?'🚩':'')+S.grid[r][c],gx+c*sz+39,gy+r*sz+48,22,hit?'#fff':ink());
+    }
+    txt('Bigger than up, down, left & right!',180,432,14,mut());
+  } else {
+    txt('Mandi Quick Estimate',180,96,21,gold());
+    rrect(32,150,296,170,18,isLight()?'#fff':'rgba(255,255,255,.08)',acc(),2);
+    txt('₹'+S.a+'  +  ₹'+S.b,180,224,28,ink());
+    txt('Round each to nearest 100!',180,274,15,mut());
+    txt('Estimated sum = ?',180,382,19,gold());
+  }
+}
+function renderPal(){
+  drawHud('🪞 R'+(round+1)+'/4 · Palindromes');
+  if(S.sub==='check'){
+    txt('Mirror Palace Check',180,96,21,gold());
+    rrect(44,168,272,150,20,isLight()?'#fff':'rgba(255,255,255,.08)',acc(),2.5);
+    txt(S.num,180,258,48,gold());
+    txt('Same forward & backward?',180,380,18,ink());
+  } else {
+    txt('Reverse-and-Add Mirror',180,96,20,gold());
+    rrect(32,156,296,160,18,isLight()?'#fff':'rgba(255,255,255,.08)',acc(),2);
+    txt(S.start+'  +  '+S.r1+'  =  ?',180,248,32,ink());
+    txt('Flip digits of '+S.start+' → '+S.r1,180,378,16,gold());
+  }
+}
+function renderKap(){
+  drawHud("🎩 R"+(round+1)+"/4 · Kaprekar Vault");
+  if(S.sub==='step'){
+    txt("Kaprekar's Subtraction",180,94,20,gold());
+    rrect(30,148,300,186,20,isLight()?'#fff':'rgba(255,255,255,.08)',gold(),2.5);
+    txt('Start: '+S.start,180,192,18,mut());
+    txt(S.desc+'  −  '+String(S.asc).padStart(4,'0'),180,248,28,ink());
+    txt('=  ?',180,302,30,gold());
+    txt('Largest − Smallest arrangement!',180,386,15,acc());
+  } else {
+    txt('D.R. Kaprekar’s Secret',180,98,22,gold());
+    rrect(70,156,220,170,26,isLight()?'#fef3c7':'rgba(251,191,36,.16)',gold(),3);
+    txt('? ? ? ?',180,254,42,gold());
+    txt('Every 4-digit number reaches…',180,384,16,ink());
+  }
+}
+function renderCollatz(){
+  drawHud('🚀 R'+(round+1)+'/4 · Collatz & Machine');
+  if(S.sub==='ride'){
+    txt('Ride Down to 1!',180,92,22,gold());
+    rrect(90,146,180,108,22,S.cur%2===0?'#0284c7':'#d97706','#fff',2.5);
+    txt(S.cur,180,214,48,'#fff');
+    txt(S.cur%2===0?'EVEN → tap ÷2':'ODD → tap 3n+1',180,296,17,acc());
+    txt('Path: '+S.path.join(' → '),180,356,13.5,mut(),null,330);
+  } else {
+    txt('Reverse Magic Machine',180,96,21,gold());
+    rrect(22,158,316,144,18,isLight()?'#fff':'rgba(255,255,255,.08)',acc(),2);
+    txt('[ ? ]  →  +'+S.add+'  →  ×'+S.mul+'  →  '+S.out,180,240,22,ink(),null,300);
+    txt('Undo backwards to find [ ? ]!',180,368,16,gold());
+  }
+}
+function renderCal(){
+  drawHud('📅 R'+(round+1)+'/4 · Clock & Calendar');
+  if(S.sub==='clock'){
+    txt('Train Time Forward',180,96,21,gold());
+    rrect(32,158,296,160,20,isLight()?'#fef3c7':'rgba(255,255,255,.08)',gold(),2.5);
+    txt(S.startStr,180,228,44,ink());
+    txt('+ '+S.add+' minutes  =  ?',180,284,22,acc());
+  } else {
+    txt('June Camp Calendar',180,96,21,gold());
+    rrect(36,156,288,170,18,isLight()?'#fff':'rgba(255,255,255,.08)',acc(),2.5);
+    txt('Starts: '+S.start+' June (Day 1)',180,220,20,ink());
+    txt('Lasts: '+S.dur+' days',180,264,20,acc());
+    txt('Ends on what day of June?',180,382,18,gold());
+  }
+}
+
+function loop(now){
+  const d=Math.min(0.05,(now-last)/1000||0.016); last=now; time+=d; msgT-=d; drawBg();
+  if(mode==='menu') renderMenu();
+  else if(mode==='super') renderSuper();
+  else if(mode==='pal') renderPal();
+  else if(mode==='kap') renderKap();
+  else if(mode==='collatz') renderCollatz();
+  else if(mode==='cal') renderCal();
+  else if(mode==='win'){ txt('🎉 STAGE '+(stageIdx+1)+' COMPLETE!',180,150,24,gold()); txt('⭐'.repeat(S.earned),180,224,52,'#fbbf24'); txt(STAGES[stageIdx].name,180,286,20,ink()); txt('Stars: '+S.totalStars+'/15 · 🪙 '+coins,180,326,16,gold()); }
+  else if(mode==='over'){ txt('🔮 Vault locked!',180,220,27,gold()); txt('Retry Stage '+(stageIdx+1)+'!',180,266,17,ink()); }
+  for(const p of fx){ p.x+=p.vx*d; p.y+=p.vy*d; p.vy+=420*d; p.life-=d; ctx.globalAlpha=Math.max(0,Math.min(1,p.life)); ctx.fillStyle=p.c; ctx.fillRect(p.x,p.y,p.r,p.r); }
+  ctx.globalAlpha=1; fx=fx.filter(p=>p.life>0&&p.y<H+20);
+  if(flash>0){ ctx.fillStyle='rgba('+flashCol+','+(flash*0.30).toFixed(2)+')'; ctx.fillRect(0,0,W,H); txt(flashTxt,180,270-(1-flash)*45,42,'#fff'); flash-=d*1.4; }
+  if(msgT>0&&msg){ rrect(10,464,340,44,12,'rgba(15,23,42,.88)'); txt(msg,180,491,13.5,'#fde047','center',322); }
+  requestAnimationFrame(loop);
+}
+window.__dpC6C3 = { stars:()=>stars.slice(), openStage:()=>openStage, guest:isGuest, muted:isMuted, lang:()=>curLang };
+renderLangBar(); renderHowTo(); showMenu(); requestAnimationFrame(loop);
+})();
+</script>
+<script src="town-shell.js?v=20261230-class6ch3" defer></script>
+</body></html>
