@@ -295,3 +295,72 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })(typeof window !== 'undefined' ? window : globalThis);
+
+/* ===== Touch panel scroll buttons + mode cleanup (2027-01-02) =====
+   Classroom interactive panels may deliver touch as mouse-drag, which
+   does not scroll the page, and show no usable scrollbar. These large
+   fixed buttons appear only on long list pages and never during a
+   game/quiz (sbg-fullscreen / focus-mode / quiz-clean-mode). */
+(function () {
+  'use strict';
+  if (typeof document === 'undefined') return;
+  var wrap = null;
+  function inPlay() {
+    var b = document.body;
+    return b && (b.classList.contains('sbg-fullscreen') ||
+      b.classList.contains('focus-mode') ||
+      b.classList.contains('quiz-clean-mode'));
+  }
+  function cleanupStuckModes() {
+    /* Safety net: leaving Strong Base / a quiz must restore scrolling. */
+    var b = document.body; if (!b) return;
+    var fv = document.getElementById('foundationView');
+    if (b.classList.contains('sbg-fullscreen') && fv &&
+        getComputedStyle(fv).display === 'none') {
+      b.classList.remove('sbg-fullscreen');
+    }
+    var qa = document.getElementById('questionArea');
+    var qc = document.getElementById('quizCard');
+    var quizGone = (!qc || getComputedStyle(qc).display === 'none') &&
+                   (!qa || getComputedStyle(qa).display === 'none');
+    if (quizGone && b.classList.contains('focus-mode')) {
+      b.classList.remove('focus-mode');
+    }
+  }
+  function ensure() {
+    if (wrap) return wrap;
+    wrap = document.createElement('div');
+    wrap.id = 'dpScrollBtns';
+    wrap.setAttribute('aria-label', 'Scroll');
+    [['▲', 'Scroll up', -1], ['▼', 'Scroll down', 1]].forEach(function (cfg) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = cfg[0];
+      btn.setAttribute('aria-label', cfg[1]);
+      btn.addEventListener('click', function () {
+        window.scrollBy({ top: cfg[2] * window.innerHeight * 0.8, behavior: 'smooth' });
+      });
+      wrap.appendChild(btn);
+    });
+    document.body.appendChild(wrap);
+    return wrap;
+  }
+  function update() {
+    cleanupStuckModes();
+    var el = ensure();
+    var longPage = document.documentElement.scrollHeight > window.innerHeight * 1.6;
+    el.classList.toggle('dp-show', !!longPage && !inPlay());
+  }
+  var timer = null;
+  function schedule() { clearTimeout(timer); timer = setTimeout(update, 250); }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', schedule);
+  } else { schedule(); }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  if (window.MutationObserver && document.body) {
+    new MutationObserver(schedule).observe(document.body,
+      { attributes: true, attributeFilter: ['class'], childList: true, subtree: true });
+  }
+  setInterval(update, 3000);
+})();

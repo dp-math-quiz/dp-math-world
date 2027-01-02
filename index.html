@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://dpmathworld.in/images/dp-logo.svg" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:image" content="https://dpmathworld.in/images/dp-logo.svg" />
-  <link rel="stylesheet" href="style.css?v=20261227-layouttext1" />
+  <link rel="stylesheet" href="style.css?v=20270102-touchfix1" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@500;700;800&amp;family=Baloo+2:wght@600;800&amp;family=Cinzel:wght@600;700;800&amp;family=Manjari:wght@400;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700;800&amp;family=Noto+Sans+Malayalam:wght@400;600;700;800&amp;family=Noto+Sans+Tamil:wght@400;600;700;800&amp;family=Noto+Sans+Telugu:wght@400;600;700;800&amp;family=Noto+Sans+Kannada:wght@400;600;700;800&amp;family=Noto+Sans+Bengali:wght@400;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" />
@@ -5245,14 +5245,17 @@
     // --- Persistent login session (2026-12-20) ---
     // Member: Firebase Auth LOCAL persistence (above) restores the
     // Google session; profile + paid-lock entitlement are reloaded
-    // on every restore. School PIN: device-local session for
-    // 30 days WITHOUT storing the raw PIN (only a hash reference
-    // + name/grade/division). Anyone with the unlocked device can
-    // resume that school session until Sign Out/expiry, so Sign
-    // Out is prominent; no personal data beyond name/class is
-    // stored, and Chapter Controls are re-checked on restore.
+    // on every restore. School PIN (2027-01-02, Dibin): shared
+    // classroom panel safety — sessionStorage ONLY (tab close =
+    // logout) and expiry at end of the same day, so the next
+    // child / next day always asks the PIN again. No raw PIN is
+    // stored (hash reference + name/grade/division only). Member
+    // (registered/Google) persistence is unchanged.
     const SCHOOL_SESSION_KEY = "dpMathSchoolSession_v1";
-    const SCHOOL_SESSION_MS = 30 * 24 * 60 * 60 * 1000;
+    function schoolSessionExpiry() {
+      const end = new Date(); end.setHours(23, 59, 59, 999);
+      return Math.min(Date.now() + 12 * 60 * 60 * 1000, end.getTime());
+    }
     let persistentRestoreDone = false;
     function sessionHash(str) {
       let h = 5381; const t = String(str || "");
@@ -5261,24 +5264,26 @@
     }
     function saveSchoolSession(student, pin) {
       try {
-        localStorage.setItem(SCHOOL_SESSION_KEY, JSON.stringify({
+        localStorage.removeItem(SCHOOL_SESSION_KEY); // legacy 30-day session
+        sessionStorage.setItem(SCHOOL_SESSION_KEY, JSON.stringify({
           v: 1, name: student.name, grade: student.grade, section: student.section,
           pinHash: sessionHash(String(pin) + ":" + student.name),
           profileKey: "dpMathProfileHistory_v1_" + sessionHash("school:" + pin + ":" + student.name),
-          expiresAt: Date.now() + SCHOOL_SESSION_MS
+          expiresAt: schoolSessionExpiry()
         }));
       } catch (e) {}
     }
     function loadSchoolSession() {
       try {
-        const data = JSON.parse(localStorage.getItem(SCHOOL_SESSION_KEY) || "null");
+        localStorage.removeItem(SCHOOL_SESSION_KEY); // legacy: never auto-login PIN next day
+        const data = JSON.parse(sessionStorage.getItem(SCHOOL_SESSION_KEY) || "null");
         if (!data || !data.name || !data.grade || !data.section || !data.expiresAt) return null;
-        if (Date.now() > Number(data.expiresAt)) { localStorage.removeItem(SCHOOL_SESSION_KEY); return null; }
+        if (Date.now() > Number(data.expiresAt)) { sessionStorage.removeItem(SCHOOL_SESSION_KEY); return null; }
         return data;
       } catch (e) { return null; }
     }
     function clearSchoolSession() {
-      try { localStorage.removeItem(SCHOOL_SESSION_KEY); } catch (e) {}
+      try { sessionStorage.removeItem(SCHOOL_SESSION_KEY); localStorage.removeItem(SCHOOL_SESSION_KEY); } catch (e) {}
     }
     function renderSessionBar() {
       const bar = document.getElementById("sessionBar");
@@ -9864,7 +9869,9 @@ if (typeof module !== "undefined" && module.exports) {
       try {
         if (!dpIsLoggedIn()) { localStorage.removeItem(DP_3D_ACCESS_KEY); return null; }
         var level = (typeof fmHasFullAccess === "function" && fmHasFullAccess()) ? "full" : "teaser";
-        var rec = { level: level, expiresAt: Date.now() + DP_3D_ACCESS_MS,
+        var rec = { level: level, expiresAt: (activeStudent && activeStudent.studentType !== "EXTERNAL" && !activeStudent.adminPreview)
+            ? Math.min(Date.now() + 12 * 60 * 60 * 1000, new Date().setHours(23, 59, 59, 999))
+            : Date.now() + DP_3D_ACCESS_MS,
           class10: (typeof effectivePackStatus === "function" && effectivePackStatus("class10") === "active") ||
             !!(activeStudent && activeStudent.studentType !== "EXTERNAL"),
           class7: (typeof effectivePackStatus === "function" && effectivePackStatus("class7") === "active") ||
@@ -13244,7 +13251,7 @@ if (typeof module !== "undefined" && module.exports) {
     rqRenderStart();
   </script>
   <script src="guest-demo.js?v=20261230-guestnotes1" defer></script>
-  <script src="polish.js?v=20261230-guestnotes1" defer></script>
+  <script src="polish.js?v=20270102-touchfix1" defer></script>
   <script src="i18n.js?v=20261229-languages8" defer></script>
   <!-- Section scripts (Kerala PSC/SCERT, Strong Base games, study guides,
        quiz language banks) are NOT loaded here: dpLoadSection() loads each
