@@ -31,7 +31,7 @@
     return id;
   }
 
-  /* ---- Pro Hybrid Real Audio Layer (70 live Gemini TTS clips — ₹0 studio quality!) ----
+  /* ---- Pro Hybrid Real Audio Layer (124 live Gemini TTS clips across 8 languages — ₹0 studio quality!) ----
    * VOICE_MANIFEST lists exact uploaded WAV clips so missing clips NEVER trigger 404 errors.
    * 7 real CC0 Foley SFX (.ogg) live in audio/sfx/ with automatic Web Audio fallback for iOS/Safari. */
   var REAL_SFX_ENABLED = false;
@@ -62,9 +62,12 @@
     en: ALL_CLIPS,
     hi: ALL_CLIPS,
     ta: ALL_CLIPS,
-    te: ALL_CLIPS
+    te: ALL_CLIPS,
+    kn: EXT_CLIPS,
+    mr: EXT_CLIPS,
+    bn: EXT_CLIPS
   };
-  var AUDIO_VER = '20261230-antirepeat1';
+  var AUDIO_VER = '20270102-voice8lang1';
   var lastPickedClip = {};
   var mp3Cache = {};
   var activeVoiceEl = null;
