@@ -5,7 +5,7 @@
  *     DP_GUEST_DEMOS below (30 chapters/topics across 14 sections;
  *     Kerala SCERT = first 2 chapters of Class 9 AND first 2 of SSLC):
  *     full chapter quiz (every question in the bank, finish anytime),
- *     revision/study notes, and for Classes 5, 7-10 the Maths Town
+ *     revision/study notes, and for Classes 5-10 the Maths Town
  *     Chapter 1-2 games, and
  *   - 3 Strong Base games: Tap & Win, Frog Jump (Rainbow World /
  *     Level 1, Addition, single player) and Vallam Kali battle
@@ -31,10 +31,10 @@
   var STRINGS = {
     en: {
       entryTitle: '👋 Guest Demo — No Login',
-      entryDesc: 'Try the first 2 chapters/topics of every section complete (full quiz + notes; Maths Town game for Classes 5, 7–10) + 3 games. No login, score not saved.',
+      entryDesc: 'Try the first 2 chapters/topics of every section complete (full quiz + notes; Maths Town game for Classes 5–10) + 3 games. No login, score not saved.',
       entryBtn: '▶ Try Guest Demo',
       title: '👋 Guest Demo',
-      sub: 'No login needed. Pick a section and open the complete first 2 chapters/topics — full quiz and notes (Classes 5, 7–10 also get the Maths Town game) — or play 3 Strong Base games.',
+      sub: 'No login needed. Pick a section and open the complete first 2 chapters/topics — full quiz and notes (Classes 5–10 also get the Maths Town game) — or play 3 Strong Base games.',
       notSaved: '🔒 Guest Demo is limited: your score is NOT saved and no personal data is collected. Everything else needs login.',
       demo10: '▶ Full Chapter Quiz',
       notesBtn: '📖 Notes',
@@ -62,10 +62,10 @@
     },
     ml: {
       entryTitle: '👋 Guest Demo — Login വേണ്ട',
-      entryDesc: 'ഓരോ section-ന്റെയും ആദ്യ 2 chapters/topics complete ആയിട്ട് (full quiz + notes; Maths Town game for Classes 5, 7–10) + 3 games പരീക്ഷിക്കൂ. Login വേണ്ട, score save ചെയ്യില്ല.',
+      entryDesc: 'ഓരോ section-ന്റെയും ആദ്യ 2 chapters/topics complete ആയിട്ട് (full quiz + notes; Maths Town game for Classes 5–10) + 3 games പരീക്ഷിക്കൂ. Login വേണ്ട, score save ചെയ്യില്ല.',
       entryBtn: '▶ Guest Demo പരീക്ഷിക്കൂ',
       title: '👋 Guest Demo',
-      sub: 'Login വേണ്ട. ഒരു section തിരഞ്ഞെടുത്ത് അതിന്റെ ആദ്യ 2 chapters/topics-ൽ നിന്ന് complete chapters തുറക്കൂ — full quiz, notes (Classes 5, 7–10: Maths Town game) — അല്ലെങ്കിൽ 3 Strong Base games കളിക്കൂ.',
+      sub: 'Login വേണ്ട. ഒരു section തിരഞ്ഞെടുത്ത് അതിന്റെ ആദ്യ 2 chapters/topics-ൽ നിന്ന് complete chapters തുറക്കൂ — full quiz, notes (Classes 5–10: Maths Town game) — അല്ലെങ്കിൽ 3 Strong Base games കളിക്കൂ.',
       notSaved: '🔒 Guest Demo പരിമിതമാണ്: നിങ്ങളുടെ score save ചെയ്യില്ല, personal data ഒന്നും ശേഖരിക്കില്ല. ബാക്കിയെല്ലാത്തിനും login വേണം.',
       demo10: '▶ Full Chapter Quiz',
       notesBtn: '📖 Notes',
@@ -93,10 +93,10 @@
     },
     hi: {
       entryTitle: '👋 Guest Demo — लॉगिन नहीं चाहिए',
-      entryDesc: 'हर section के पहले 2 chapters/topics पूरे (full quiz + notes; Maths Town game for Classes 5, 7–10) + 3 games आज़माएँ। लॉगिन नहीं, score save नहीं होगा।',
+      entryDesc: 'हर section के पहले 2 chapters/topics पूरे (full quiz + notes; Maths Town game for Classes 5–10) + 3 games आज़माएँ। लॉगिन नहीं, score save नहीं होगा।',
       entryBtn: '▶ Guest Demo आज़माएँ',
       title: '👋 Guest Demo',
-      sub: 'लॉगिन नहीं चाहिए। कोई section चुनें और उसके पहले 2 chapters/topics से पूरे chapters खोलें — full quiz, notes (Classes 5, 7–10: Maths Town game) — या 3 Strong Base games खेलें।',
+      sub: 'लॉगिन नहीं चाहिए। कोई section चुनें और उसके पहले 2 chapters/topics से पूरे chapters खोलें — full quiz, notes (Classes 5–10: Maths Town game) — या 3 Strong Base games खेलें।',
       notSaved: '🔒 Guest Demo सीमित है: आपका score save नहीं होगा और कोई personal data नहीं लिया जाएगा। बाकी सबके लिए लॉगिन चाहिए।',
       demo10: '▶ Full Chapter Quiz',
       notesBtn: '📖 Notes',
@@ -124,10 +124,10 @@
     },
     ta: {
       entryTitle: '👋 Guest Demo — Login தேவையில்லை',
-      entryDesc: 'ஒவ்வொரு section-இன் முதல் 2 chapters/topics முழுமையாக (full quiz + notes; Maths Town game for Classes 5, 7–10) + 3 games முயற்சிக்கவும். Login இல்லை, score save ஆகாது.',
+      entryDesc: 'ஒவ்வொரு section-இன் முதல் 2 chapters/topics முழுமையாக (full quiz + notes; Maths Town game for Classes 5–10) + 3 games முயற்சிக்கவும். Login இல்லை, score save ஆகாது.',
       entryBtn: '▶ Guest Demo முயற்சிக்கவும்',
       title: '👋 Guest Demo',
-      sub: 'Login தேவையில்லை. ஒரு section-ஐத் தேர்ந்தெடுத்து அதன் முதல் 2 chapters/topics-இலிருந்து முழு chapters திறக்கவும் — full quiz, notes (Classes 5, 7–10: Maths Town game) — அல்லது 3 Strong Base games விளையாடவும்.',
+      sub: 'Login தேவையில்லை. ஒரு section-ஐத் தேர்ந்தெடுத்து அதன் முதல் 2 chapters/topics-இலிருந்து முழு chapters திறக்கவும் — full quiz, notes (Classes 5–10: Maths Town game) — அல்லது 3 Strong Base games விளையாடவும்.',
       notSaved: '🔒 Guest Demo வரையறுக்கப்பட்டது: உங்கள் score save ஆகாது, personal data எதுவும் சேகரிக்கப்படாது. மற்ற அனைத்திற்கும் login தேவை.',
       demo10: '▶ Full Chapter Quiz',
       notesBtn: '📖 Notes',
@@ -155,10 +155,10 @@
     },
     te: {
       entryTitle: '👋 Guest Demo — Login అవసరం లేదు',
-      entryDesc: 'ప్రతి section మొదటి 2 chapters/topics పూర్తిగా (full quiz + notes; Maths Town game for Classes 5, 7–10) + 3 games ప్రయత్నించండి. Login లేదు, score save కాదు.',
+      entryDesc: 'ప్రతి section మొదటి 2 chapters/topics పూర్తిగా (full quiz + notes; Maths Town game for Classes 5–10) + 3 games ప్రయత్నించండి. Login లేదు, score save కాదు.',
       entryBtn: '▶ Guest Demo ప్రయత్నించండి',
       title: '👋 Guest Demo',
-      sub: 'Login అవసరం లేదు. ఒక section ఎంచుకుని దాని మొదటి 2 chapters/topics నుండి పూర్తి chapters తెరవండి — full quiz, notes (Classes 5, 7–10: Maths Town game) — లేదా 3 Strong Base games ఆడండి.',
+      sub: 'Login అవసరం లేదు. ఒక section ఎంచుకుని దాని మొదటి 2 chapters/topics నుండి పూర్తి chapters తెరవండి — full quiz, notes (Classes 5–10: Maths Town game) — లేదా 3 Strong Base games ఆడండి.',
       notSaved: '🔒 Guest Demo పరిమితం: మీ score save కాదు, personal data ఏదీ సేకరించబడదు. మిగిలిన అన్నింటికీ login కావాలి.',
       demo10: '▶ Full Chapter Quiz',
       notesBtn: '📖 Notes',
@@ -186,10 +186,10 @@
     },
     kn: {
       entryTitle: '👋 Guest Demo — Login ಬೇಡ',
-      entryDesc: 'ಪ್ರತಿ section ನ ಮೊದಲ 2 chapters/topics ಪೂರ್ಣವಾಗಿ (full quiz + notes; Maths Town game for Classes 5, 7–10) + 3 games ಪ್ರಯತ್ನಿಸಿ. Login ಇಲ್ಲ, score save ಆಗುವುದಿಲ್ಲ.',
+      entryDesc: 'ಪ್ರತಿ section ನ ಮೊದಲ 2 chapters/topics ಪೂರ್ಣವಾಗಿ (full quiz + notes; Maths Town game for Classes 5–10) + 3 games ಪ್ರಯತ್ನಿಸಿ. Login ಇಲ್ಲ, score save ಆಗುವುದಿಲ್ಲ.',
       entryBtn: '▶ Guest Demo ಪ್ರಯತ್ನಿಸಿ',
       title: '👋 Guest Demo',
-      sub: 'Login ಬೇಡ. ಒಂದು section ಆಯ್ಕೆಮಾಡಿ ಅದರ ಮೊದಲ 2 chapters/topics ನಿಂದ ಪೂರ್ಣ chapters ತೆರೆಯಿರಿ — full quiz, notes (Classes 5, 7–10: Maths Town game) — ಅಥವಾ 3 Strong Base games ಆಡಿ.',
+      sub: 'Login ಬೇಡ. ಒಂದು section ಆಯ್ಕೆಮಾಡಿ ಅದರ ಮೊದಲ 2 chapters/topics ನಿಂದ ಪೂರ್ಣ chapters ತೆರೆಯಿರಿ — full quiz, notes (Classes 5–10: Maths Town game) — ಅಥವಾ 3 Strong Base games ಆಡಿ.',
       notSaved: '🔒 Guest Demo ಸೀಮಿತ: ನಿಮ್ಮ score save ಆಗುವುದಿಲ್ಲ ಮತ್ತು personal data ಸಂಗ್ರಹಿಸುವುದಿಲ್ಲ. ಉಳಿದ ಎಲ್ಲದಕ್ಕೂ login ಬೇಕು.',
       demo10: '▶ Full Chapter Quiz',
       notesBtn: '📖 Notes',
@@ -217,10 +217,10 @@
     },
     mr: {
       entryTitle: '👋 Guest Demo — Login नको',
-      entryDesc: 'प्रत्येक section चे पहिले 2 chapters/topics पूर्ण (full quiz + notes; Maths Town game for Classes 5, 7–10) + 3 games वापरून पहा. Login नाही, score save होणार नाही.',
+      entryDesc: 'प्रत्येक section चे पहिले 2 chapters/topics पूर्ण (full quiz + notes; Maths Town game for Classes 5–10) + 3 games वापरून पहा. Login नाही, score save होणार नाही.',
       entryBtn: '▶ Guest Demo वापरून पहा',
       title: '👋 Guest Demo',
-      sub: 'Login नको. एक section निवडा आणि त्याच्या पहिल्या 2 chapters/topics मधून पूर्ण chapters उघडा — full quiz, notes (Classes 5, 7–10: Maths Town game) — किंवा 3 Strong Base games खेळा.',
+      sub: 'Login नको. एक section निवडा आणि त्याच्या पहिल्या 2 chapters/topics मधून पूर्ण chapters उघडा — full quiz, notes (Classes 5–10: Maths Town game) — किंवा 3 Strong Base games खेळा.',
       notSaved: '🔒 Guest Demo मर्यादित आहे: तुमचा score save होणार नाही आणि personal data घेतला जाणार नाही. बाकी सर्वासाठी login लागेल.',
       demo10: '▶ Full Chapter Quiz',
       notesBtn: '📖 Notes',
@@ -248,10 +248,10 @@
     },
     bn: {
       entryTitle: '👋 Guest Demo — Login লাগবে না',
-      entryDesc: 'প্রতিটি section-এর প্রথম 2 chapters/topics সম্পূর্ণ (full quiz + notes; Maths Town game for Classes 5, 7–10) + 3 games চেষ্টা করুন। Login নেই, score save হবে না।',
+      entryDesc: 'প্রতিটি section-এর প্রথম 2 chapters/topics সম্পূর্ণ (full quiz + notes; Maths Town game for Classes 5–10) + 3 games চেষ্টা করুন। Login নেই, score save হবে না।',
       entryBtn: '▶ Guest Demo চেষ্টা করুন',
       title: '👋 Guest Demo',
-      sub: 'Login লাগবে না। একটি section বেছে তার প্রথম 2 chapters/topics থেকে সম্পূর্ণ chapters খুলুন — full quiz, notes (Classes 5, 7–10: Maths Town game) — অথবা 3 Strong Base games খেলুন।',
+      sub: 'Login লাগবে না। একটি section বেছে তার প্রথম 2 chapters/topics থেকে সম্পূর্ণ chapters খুলুন — full quiz, notes (Classes 5–10: Maths Town game) — অথবা 3 Strong Base games খেলুন।',
       notSaved: '🔒 Guest Demo সীমিত: আপনার score save হবে না এবং কোনো personal data নেওয়া হবে না। বাকি সবকিছুর জন্য login লাগবে।',
       demo10: '▶ Full Chapter Quiz',
       notesBtn: '📖 Notes',
