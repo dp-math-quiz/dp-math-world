@@ -644,22 +644,6 @@ html, body { overscroll-behavior-y: auto; }
 @media (pointer: coarse) {
   #legendsFloatingLayer, #legendsFloatingLayer .legend-orb { pointer-events: none !important; }
 }
-/* Large panel scroll buttons (injected by polish.js on long lists). */
-#dpScrollBtns {
-  position: fixed; right: 14px; bottom: 96px; z-index: 9000;
-  display: none; flex-direction: column; gap: 10px;
-}
-#dpScrollBtns.dp-show { display: flex; }
-#dpScrollBtns button {
-  width: 60px; height: 60px; border-radius: 50%; border: 2px solid rgba(255,255,255,.65);
-  background: rgba(10,25,78,.88); color: #fff; font-size: 26px; line-height: 1;
-  box-shadow: 0 8px 22px rgba(2,6,23,.45); cursor: pointer; touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-}
-html[data-theme="light"] #dpScrollBtns button { background: rgba(10,25,78,.92); }
-/* Never during play: game/quiz keep their full-screen, no-scroll fit. */
-body.sbg-fullscreen #dpScrollBtns, body.focus-mode #dpScrollBtns,
-body.quiz-clean-mode #dpScrollBtns { display: none !important; }
 
 /* 2 Player battle: two children touch left/right keypads at the same
    time. touch-action:none stops the browser turning the second touch

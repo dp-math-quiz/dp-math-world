@@ -468,7 +468,6 @@ body.focus-mode .dp-spinner{animation:dp-spin .8s linear infinite!important} /* 
   body:not(.admin-preview-on) main.container:has(#rrbView:not([style*="display: none"]):not([style*="display:none"])),
   body:not(.admin-preview-on) main.container:has(#ctetView:not([style*="display: none"]):not([style*="display:none"])),
   body:not(.admin-preview-on) main.container:has(#freeTestView:not([style*="display: none"]):not([style*="display:none"])),
-  body:not(.admin-preview-on) main.container:has(#chapterSelectionCard:not([style*="display: none"]):not([style*="display:none"])),
   body:not(.admin-preview-on) main.container:has(#studentBriefingCard:not([style*="display: none"]):not([style*="display:none"])),
   body:not(.admin-preview-on) main.container:has(#studentQuizCard:not([style*="display: none"]):not([style*="display:none"])){
     max-width:min(1440px,97vw)!important;
@@ -571,8 +570,7 @@ body.focus-mode .dp-spinner{animation:dp-spin .8s linear infinite!important} /* 
     min-width:0!important;
   }
 
-  /* Portal Wrapper inside Desktop Zero-Scroll (never in Admin Preview!) */
-  body:not(.admin-preview-on) #portalView:has(#chapterSelectionCard:not([style*="display: none"]):not([style*="display:none"])),
+  /* Portal Wrapper inside Desktop Zero-Scroll (Briefing/Quiz only; Chapter Hub scrolls naturally!) */
   body:not(.admin-preview-on) #portalView:has(#studentBriefingCard:not([style*="display: none"]):not([style*="display:none"])),
   body:not(.admin-preview-on) #portalView:has(#studentQuizCard:not([style*="display: none"]):not([style*="display:none"])){
     display:flex!important;
@@ -580,7 +578,6 @@ body.focus-mode .dp-spinner{animation:dp-spin .8s linear infinite!important} /* 
     height:100%!important;
     min-height:0!important;
   }
-  body:not(.admin-preview-on) #studentRoleView:has(#chapterSelectionCard:not([style*="display: none"]):not([style*="display:none"])),
   body:not(.admin-preview-on) #studentRoleView:has(#studentBriefingCard:not([style*="display: none"]):not([style*="display:none"])),
   body:not(.admin-preview-on) #studentRoleView:has(#studentQuizCard:not([style*="display: none"]):not([style*="display:none"])){
     display:flex!important;
@@ -589,15 +586,16 @@ body.focus-mode .dp-spinner{animation:dp-spin .8s linear infinite!important} /* 
     min-height:0!important;
   }
 
-  /* Chapter Selection Hub (Classes 5-10): fit all 10-15 chapters on 1 screen */
+  /* Chapter Selection Hub (Classes 5-12): natural page scroll (no nested trap!)
+     while keeping Briefing, Quiz & Strong Base Games full-screen Zero-Scroll. */
   #chapterSelectionCard{
-    flex:1 1 auto;
-    min-height:0;
-    margin:0!important;
-    padding:.95rem 1.25rem!important;
+    height:auto;
+    max-height:none;
+    margin:0 0 1.25rem!important;
+    padding:.95rem 1.25rem 1.2rem!important;
     display:flex;
     flex-direction:column;
-    overflow:hidden;
+    overflow:visible;
   }
   #chapterSelectionCard .portal-hero{
     display:flex;
@@ -611,9 +609,8 @@ body.focus-mode .dp-spinner{animation:dp-spin .8s linear infinite!important} /* 
   }
   #chapterSelectionCard .portal-hero p{margin:0!important}
   #chapterSelectionCard .chapters-grid{
-    flex:1 1 auto;
-    min-height:0;
-    overflow-y:auto;
+    overflow:visible;
+    max-height:none;
     margin-top:0!important;
     grid-template-columns:repeat(4,minmax(0,1fr))!important;
     gap:.65rem!important;
